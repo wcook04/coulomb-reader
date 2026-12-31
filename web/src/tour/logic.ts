@@ -44,8 +44,8 @@ export interface Placed {
   side: Side | "over" | "centre";
   /** How far along the card's edge its pointer sits (pixels from the card's left or top), under the middle of the thing. */
   caret: number;
-  /** The card covers none of the other lit things. */
-  clear: boolean;
+  /** How much of what the step lights is under the card, in square pixels: 0 wherever there is room. */
+  covers: number;
 }
 
 const EDGE = 12;
@@ -53,15 +53,17 @@ const GAP = 16;
 /** The pointer keeps this far from the card's corners. */
 const CORNER = 22;
 
-/** Whether two boxes share any ground. */
-const overlap = (a: Box, b: Box) => a.left < b.left + b.width && b.left < a.left + a.width && a.top < b.top + b.height && b.top < a.top + a.height;
+/** The ground that two boxes share, in square pixels. */
+const shared = (a: Box, b: Box) =>
+  Math.max(0, Math.min(a.left + a.width, b.left + b.width) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.top + a.height, b.top + b.height) - Math.max(a.top, b.top));
+const overlap = (a: Box, b: Box) => shared(a, b) > 0;
 
 /**
- * Where the card goes: on the first of the step's sides with room where it covers none of `avoid`
- * (the other things the step lights), else the first with room. It is centred on the middle of its
- * thing (the part of it in the window), kept inside the window and under the top bar (`top`), with
- * its pointer under that middle. With no side free it sits inside its subject, at the foot; with no
- * subject, in the middle of the window.
+ * Where the card goes: on the first of the step's sides where it has room and covers none of `avoid`
+ * (the other things the step lights). It is centred on the middle of its thing (the part of it in the
+ * window), kept inside the window and under the top bar (`top`), with its pointer under that middle.
+ * With no side free it takes the nearest place that covers nothing lit, or else the one that covers
+ * least, without a pointer. With no subject it sits in the middle of the window.
  */
 export function placeCard(
   box: Box | null,
@@ -73,7 +75,7 @@ export function placeCard(
   const { width: w, height: h } = card;
   const within = (value: number, low: number, high: number) => Math.max(low, Math.min(value, Math.max(low, high)));
   const top = view.top + EDGE;
-  if (!box) return { left: Math.round((view.width - w) / 2), top: Math.round(within((view.height - h) / 2, top, view.height - h - EDGE)), side: "centre", caret: 0, clear: true };
+  if (!box) return { left: Math.round((view.width - w) / 2), top: Math.round(within((view.height - h) / 2, top, view.height - h - EDGE)), side: "centre", caret: 0, covers: 0 };
   const right = box.left + box.width;
   const bottom = box.top + box.height;
   // The middle of the part of the thing that is in the window.
@@ -126,14 +128,33 @@ export function placeCard(
     }
   }
   const free = sides.find(clear);
-  const side = free ?? sides.find((each) => at[each]);
-  if (side && apart.has(side)) {
-    const where = at[side] as { left: number; top: number };
-    return { left: Math.round(where.left), top: Math.round(where.top), side: "over", caret: 0, clear: true };
+  const where = free && at[free];
+  if (free && where && !apart.has(free)) {
+    const along = free === "left" || free === "right" ? within(midY - where.top, CORNER, h - CORNER) : within(midX - where.left, CORNER, w - CORNER);
+    return { left: Math.round(where.left), top: Math.round(where.top), side: free, caret: Math.round(along), covers: 0 };
   }
-  const where = (side && at[side]) || { left: x, top: within(bottom - h - GAP, top, view.height - h - EDGE) };
-  const along = side === "left" || side === "right" ? within(midY - where.top, CORNER, h - CORNER) : within(midX - where.left, CORNER, w - CORNER);
-  return { left: Math.round(where.left), top: Math.round(where.top), side: side ?? "over", caret: Math.round(along), clear: !!free || !avoid.some((other) => overlap({ ...where, width: w, height: h }, other)) };
+  if (where) return { left: Math.round(where.left), top: Math.round(where.top), side: "over", caret: 0, covers: 0 };
+  // Still none: over, under or beside any lit thing, or at the foot of the window, where it covers least, and of those places the nearest.
+  const lit = [box, ...avoid];
+  const foot = view.height - h - EDGE;
+  const under = (to: { left: number; top: number }) => lit.reduce((sum, each) => sum + shared({ ...to, width: w, height: h }, each), 0);
+  const far = (to: { left: number; top: number }) => Math.hypot(to.left + w / 2 - midX, to.top + h / 2 - midY);
+  const places = lit
+    .flatMap((each) => {
+      const level = within(each.top + each.height / 2 - h / 2, top, foot);
+      const middle = within(each.left + each.width / 2 - w / 2, EDGE, view.width - w - EDGE);
+      return [
+        { left: middle, top: each.top + each.height + GAP },
+        { left: middle, top: each.top - GAP - h },
+        { left: middle, top: foot },
+        { left: each.left + each.width + GAP, top: level },
+        { left: each.left - GAP - w, top: level },
+      ];
+    })
+    .filter((to) => to.left >= EDGE && to.left + w <= view.width - EDGE && to.top >= top && to.top <= foot)
+    .sort((a, b) => under(a) - under(b) || far(a) - far(b));
+  const best = places[0] ?? { left: x, top: foot };
+  return { left: Math.round(best.left), top: Math.round(best.top), side: "over", caret: 0, covers: Math.round(under(best)) };
 }
 
 /**

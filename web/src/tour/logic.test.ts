@@ -95,7 +95,7 @@ describe("where the card goes", () => {
   const card = { width: 336, height: 180 };
 
   it("goes on the first side with room", () => {
-    expect(placeCard({ left: 400, top: 200, width: 300, height: 100 }, card, view, ["below"])).toEqual({ left: 382, top: 316, side: "below", caret: 168, clear: true });
+    expect(placeCard({ left: 400, top: 200, width: 300, height: 100 }, card, view, ["below"])).toEqual({ left: 382, top: 316, side: "below", caret: 168, covers: 0 });
     expect(placeCard({ left: 900, top: 56, width: 540, height: 844 }, card, view, ["left", "below"]).side).toBe("left");
   });
 
@@ -109,7 +109,7 @@ describe("where the card goes", () => {
   });
 
   it("sits in the middle of the window when there is nothing to ring", () => {
-    expect(placeCard(null, card, view, ["below"])).toEqual({ left: 552, top: 360, side: "centre", caret: 0, clear: true });
+    expect(placeCard(null, card, view, ["below"])).toEqual({ left: 552, top: 360, side: "centre", caret: 0, covers: 0 });
   });
 });
 
@@ -136,14 +136,31 @@ describe("the card when no side beside its thing is free", () => {
     const switched = { left: 40, top: 200, width: 300, height: 40 };
     const under = { left: 70, top: 260, width: 300, height: 40 };
     const placed = placeCard(switched, card, view, ["below", "right"], [under]);
-    expect(placed).toMatchObject({ side: "below", top: 316, clear: true });
+    expect(placed).toMatchObject({ side: "below", top: 316, covers: 0 });
   });
 
   it("stands further to the left with no pointer, past the lit thing a control at its foot changes", () => {
     const control = { left: 1280, top: 850, width: 150, height: 40 };
     const notes = { left: 960, top: 110, width: 470, height: 730 };
     const placed = placeCard(control, card, view, ["left", "above"], [notes]);
-    expect(placed).toMatchObject({ side: "over", left: 624, top: 728, clear: true });
+    expect(placed).toMatchObject({ side: "over", left: 624, top: 728, covers: 0 });
+  });
+
+  it("stands under a figure when the figure and its steps fill a window of 1440 by 790", () => {
+    const steps = { left: 994, top: 112, width: 430, height: 577 };
+    const figure = { left: 300, top: 90, width: 615, height: 558 };
+    const low = { width: 1440, height: 790, top: 50 };
+    const flat = { width: 470, height: 104 };
+    const placed = placeCard(steps, flat, low, ["left", "above", "below"], [figure]);
+    expect(placed).toEqual({ left: 373, top: 664, side: "over", caret: 0, covers: 0 });
+    expect(placeCard(steps, { width: 338, height: 171 }, low, ["left", "above", "below"], [figure]).covers).toBeGreaterThan(0);
+  });
+
+  it("stands at the foot of a window that they fill, where it covers least", () => {
+    const steps = { left: 994, top: 112, width: 430, height: 577 };
+    const figure = { left: 305, top: 66, width: 606, height: 549 };
+    const placed = placeCard(steps, { width: 508, height: 100 }, { width: 1440, height: 700, top: 50 }, ["left", "above", "below"], [figure]);
+    expect(placed).toEqual({ left: 354, top: 588, side: "over", caret: 0, covers: 508 * 27 });
   });
 });
 

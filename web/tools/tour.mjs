@@ -3,7 +3,8 @@
 //   OUT=folder    keeps a picture of the page every EVERY milliseconds (default 800)
 //   AT=address    where the reader is when the tour starts (default #/3.5-1)
 //   DARK=1        by night
-//   ONLY=film     only the film, or leave (ends it half way, from several places) or still (with less movement). They can run side by side.
+//   ONLY=film     only the film, or leave (ends it half way, from several places), still (with less movement) or places (goes through the
+//                 steps with the arrow key and looks where the card stands, at many window sizes). They can run side by side.
 // Every step must show, with nothing lit under the card and the card inside the window. At the end the address, the line at the top, the
 // pane and the focus must be as they were, also when the reader leaves the tour with Back or Escape, began it from another place, or
 // asked for less movement.
@@ -120,11 +121,41 @@ async function still() {
   compare(says, "after the tour", before, await found(page));
   await context.close();
 }
+/** Where the card stands at every step, at the window sizes of common screens: it must cover nothing lit. */
+const WINDOWS = ["1000x700", "1050x800", "1100x640", "1180x820", "1280x600", "1280x720", "1280x800", "1366x650", "1366x768", "1440x700", "1440x790", "1440x900", "1512x860", "1536x730", "1600x900", "1680x930", "1728x990", "1920x950", "1920x1080", "2000x1040", "2560x1313", "360x640", "390x844", "412x915", "768x1024", "820x1180"];
+async function places(size) {
+  const { page, context, says, width, height } = await fresh(size), sides = [];
+  await page.goto(`${SITE}#/`); await page.waitForSelector(".blk"); await page.waitForTimeout(900);
+  await page.click(".topbar__tour");
+  for (let n = 0; n < 7; n++) {
+    await page.waitForFunction((n) => { const card = document.querySelector(".tour"); return card && !card.hasAttribute("data-waiting") && card.querySelectorAll(".tour__dots [data-done]").length === n; }, n, { timeout: 8000 });
+    let now = await stage(page);
+    for (let same = 0, tries = 0; same < 3 && tries < 20; tries++) {
+      await page.waitForTimeout(150);
+      const next = await stage(page);
+      same = JSON.stringify([next?.card, next?.rings]) === JSON.stringify([now?.card, now?.rings]) ? same + 1 : 0; now = next;
+    }
+    if (!now) { says(`the tour ended before step ${n + 1}`); break; }
+    const [x, y, w, h] = now.card; sides.push(now.side);
+    if (x < 0 || y < 0 || x + w > width + 1 || y + h > height + 1) says(`“${now.title}”: the card is outside the window at ${now.card}`);
+    for (const [a, b, c, d] of now.rings) {
+      const over = Math.min(x + w, a + c - 7) - Math.max(x, a + 7), down = Math.min(y + h, b + d - 7) - Math.max(y, b + 7);
+      if (over > 0 && down > 0) says(`“${now.title}”: the card ${now.card} covers ${over} by ${down} of the lit ${[a, b, c, d]}`);
+    }
+    if (n < 6) await page.keyboard.press("ArrowRight");
+  }
+  console.log(`${size.padStart(9)}  ${sides.join(", ")}`);
+  await context.close();
+}
 const job = (name, run) => run().catch((e) => faults.push(`${name}: ${e.message.split("\n")[0]}`)), jobs = [];
 if (!ONLY || ONLY === "film") jobs.push(...sizes.map((x) => job(x, () => film(x))));
 if (!ONLY || ONLY === "leave") jobs.push(...sizes.map((x) => job(x, () => leaves(x))));
 if (!ONLY || ONLY === "still") jobs.push(job("less movement", still));
+if (ONLY === "places") {
+  const queue = process.argv.slice(2).length ? [...sizes] : [...WINDOWS];
+  jobs.push(...Array.from({ length: 4 }, async () => { while (queue.length) { const x = queue.shift(); await job(x, () => places(x)); } }));
+}
 await Promise.all(jobs);
 await browser.close();
-console.log(faults.length ? `${faults.length} faults\n${faults.join("\n")}` : `${ONLY ?? "tour"}: no faults at ${ONLY === "still" ? "1280x800" : sizes.join(", ")}.`);
+console.log(faults.length ? `${faults.length} faults\n${faults.join("\n")}` : `${ONLY ?? "tour"}: no faults at ${ONLY === "still" ? "1280x800" : ONLY === "places" && !process.argv[2] ? `${WINDOWS.length} window sizes` : sizes.join(", ")}.`);
 process.exit(faults.length ? 1 : 0);

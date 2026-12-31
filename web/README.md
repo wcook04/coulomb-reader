@@ -47,7 +47,7 @@ node --experimental-strip-types tools/check.mjs
 
 The first command exercises the example in both texts. The passage check opens each follow-up answer and checks that the maths renders and fits the pane. Without IDs the passage check covers every passage on a laptop and a sample on a phone. The last command checks layout, navigation, keyboard controls and both colour schemes at eight window sizes.
 
-`node tools/tour.mjs` plays the tour at five sizes. It checks that every step shows, that the card covers nothing lit, and that the reader is back in the same place afterwards. Add `OUT=folder` for pictures of it.
+`node tools/tour.mjs` plays the tour at five sizes. It checks that every step shows, that the card covers nothing lit, and that the reader is back in the same place afterwards. Add `OUT=folder` for pictures of it. `ONLY=places node tools/tour.mjs` goes through the steps at 26 window sizes and checks only where the card stands.
 
 To check every passage in both texts on both laptop and phone, pass all the IDs from the joined records. Each browser check runs in turn.
 

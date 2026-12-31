@@ -156,6 +156,8 @@ interface Lit {
   wide: boolean;
   /** Nothing below this is lit: the card stands there. */
   foot: number;
+  /** The card, where the window had no place for it that covers nothing lit. What it covers is lit down to its upper edge. */
+  under: Box | null;
   /** The rings glide to their things until this time, then keep to them exactly. */
   glideUntil: number;
 }
@@ -214,7 +216,7 @@ export function Tour() {
   const placedFor = useRef(-1);
   const step = steps[n];
   const ended = useRef(false);
-  const lit = useRef<Lit>({ el: helpOpener(), none: false, also: [], link: false, words: "", shut: false, wide: false, foot: Infinity, glideUntil: 0 });
+  const lit = useRef<Lit>({ el: helpOpener(), none: false, also: [], link: false, words: "", shut: false, wide: false, foot: Infinity, under: null, glideUntil: 0 });
   const edgeLabel = useRef<HTMLDivElement>(null);
   const dim = useRef<SVGPathElement>(null);
   const veil = useRef<SVGPathElement>(null);
@@ -329,7 +331,7 @@ export function Tour() {
       // With nothing to ring, the ring shrinks to a point in the middle of the window and only the dimming stays.
       setBox(to ?? { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 });
       setCurtain(false);
-      lit.current = { shut: false, wide: false, foot, el: to ? el : null, none: !to, also: step.also ?? [], link: !!step.link, words: step.linkWords ?? "", glideUntil: still() ? 0 : performance.now() + 760 };
+      lit.current = { shut: false, wide: false, foot, el: to ? el : null, none: !to, also: step.also ?? [], under: null, link: !!step.link, words: step.linkWords ?? "", glideUntil: still() ? 0 : performance.now() + 760 };
       setFound(n);
       setTravel(true);
       // The other things the step lights are brought on screen too (a chart for the charts switch),
@@ -483,19 +485,21 @@ export function Tour() {
       // just above that, or under another lit thing, or failing that at the top of the window. The lit
       // things can still be moving into place, so this is looked at again until the step changes.
       const place = () => {
-        const lit = [...(missing || !box ? [] : [ring(box)]), ...(step.also ?? []).flatMap((selectors) => {
+        const lights = [...(missing || !box ? [] : [ring(box)]), ...(step.also ?? []).flatMap((selectors) => {
           const other = find(selectors);
           return other ? [ring(seen(other))] : [];
         })].filter((each) => each.height > 0);
         const top0 = port ? port.offsetTop : 0;
         const foot = top0 + (port ? port.height : window.innerHeight);
         const height = node.offsetHeight;
-        const clear = (y: number) => y >= top0 && y + height <= foot + 1 && lit.every((each) => y >= each.top + each.height + 8 || y + height <= each.top - 8);
-        const highest = Math.min(...lit.map((each) => each.top), foot);
-        const under = Math.max(...lit.map((each) => each.top + each.height), 0) + 12;
-        const beside = lit.flatMap((each) => [each.top - height - 12, each.top + each.height + 12]).filter((y) => y >= topEdge() + 4);
+        const clear = (y: number) => y >= top0 && y + height <= foot + 1 && lights.every((each) => y >= each.top + each.height + 8 || y + height <= each.top - 8);
+        const highest = Math.min(...lights.map((each) => each.top), foot);
+        const under = Math.max(...lights.map((each) => each.top + each.height), 0) + 12;
+        const beside = lights.flatMap((each) => [each.top - height - 12, each.top + each.height + 12]).filter((y) => y >= topEdge() + 4);
         const edge = { top: topEdge() + 8, foot: foot - height };
-        const y = step.edge ? edge[step.edge] : ([foot - height, highest - height - 12, under, ...beside, topEdge() + 4, top0].find(clear) ?? foot - height);
+        const free = [foot - height, highest - height - 12, under, ...beside, topEdge() + 4, top0].find(clear);
+        const y = step.edge ? edge[step.edge] : (free ?? foot - height);
+        if (!step.edge) lit.current.under = free === undefined ? { left: 0, top: y, width: window.innerWidth, height } : null;
         if (Math.abs(parseFloat(node.style.top) - y) < 2 && node.dataset.side?.startsWith("sheet")) return;
         node.style.top = `${Math.round(y)}px`;
         node.dataset.side = y === foot - height ? "sheet" : "sheet-up";
@@ -521,7 +525,7 @@ export function Tour() {
       return;
     }
     // Beside its thing if it can be: as it is, or narrower, or wide and flat, its words and its buttons
-    // in one row. With no room beside it, the first of these that covers nothing lit.
+    // in one row. With no room beside it, the first of these that covers nothing lit, or else least.
     const as = ([width, flat]: readonly [string, boolean]) => {
       node.style.width = width;
       node.toggleAttribute("data-flat", flat);
@@ -529,11 +533,13 @@ export function Tour() {
     };
     const forms = [["", false], ["19rem", false], ["", true]] as const;
     let placed = as(forms[0]);
-    if (!placed.clear || placed.side === "over") {
+    if (placed.side === "over") {
       const tried = [placed, as(forms[1]), as(forms[2])];
-      const beside = tried.findIndex((each) => each.clear && each.side !== "over");
-      placed = as(forms[beside >= 0 ? beside : Math.max(0, tried.findIndex((each) => each.clear))]);
+      const beside = tried.findIndex((each) => each.side !== "over");
+      const least = Math.min(...tried.map((each) => each.covers));
+      placed = as(forms[beside >= 0 ? beside : tried.findIndex((each) => each.covers === least)]);
     }
+    lit.current.under = placed.covers ? { left: placed.left, top: placed.top, width: node.offsetWidth, height: node.offsetHeight } : null;
     // A new step's card opens in its place; only within a step does it glide to a better one.
     const fresh = placedFor.current !== n;
     placedFor.current = n;
@@ -610,11 +616,18 @@ export function Tour() {
       then = now;
       const width = window.innerWidth;
       const height = window.innerHeight;
+      /** What is lit of a thing: down to the card, where the card stands over the foot of it. */
+      const shown = (el: HTMLElement): Box => {
+        const box = seen(el, state.foot);
+        const over = state.under;
+        const covered = over && box.top < over.top - 40 && box.left < over.left + over.width && over.left < box.left + box.width;
+        return covered ? { ...box, height: Math.min(box.height, over.top - 16 - box.top) } : box;
+      };
       if (state.wide) main = toward(0, main ?? { left: width / 2, top: height / 2, width: 0, height: 0 }, { left: -60, top: -60, width: width + 120, height: height + 120 }, k);
       else if (state.shut) main = close(main, dt);
       else if (state.none) main = null;
       else if (state.el?.isConnected && drawn(state.el)) {
-        const want = ring(seen(state.el, state.foot), roof(state.el));
+        const want = ring(shown(state.el), roof(state.el));
         main = toward(0, reopen || !main ? centre(want) : main, want, k);
       }
       // The other lit things are looked up a few times a second, not every frame, and measured every frame.
@@ -630,7 +643,7 @@ export function Tour() {
       const count = Math.max(also.length, state.also.length);
       for (let i = 0; i < count; i += 1) {
         const other = state.also[i] ? others[i] : null;
-        let want = other ? ring(seen(other, state.foot), roof(other)) : null;
+        let want = other ? ring(shown(other), roof(other)) : null;
         // Nothing of it in the window, or it is the step's own thing: no second hole.
         if (want && (want.width < 8 || want.height < 8)) want = null;
         if (state.shut) also[i] = close(also[i] ?? null, dt);
