@@ -1,0 +1,125 @@
+<!doctype html><meta charset="utf-8"><title>Regular.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import CoulombFloer.Disk</span>
+<span id="L9">   9  public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic</span>
+<span id="L10">  10  public import Mathlib.LinearAlgebra.Matrix.Notation</span>
+<span id="L11">  11  </span>
+<span id="L12">  12  /-!</span>
+<span id="L13">  13  # Regular triples of Lagrangians</span>
+<span id="L14">  14  </span>
+<span id="L15">  15  The counts of triangles are taken for a generic choice of the wrapped Lagrangians, with the given</span>
+<span id="L16">  16  complex structure (Section 8.3 of the paper). This file says what generic means: there are no</span>
+<span id="L17">  17  holomorphic bigons except the constant ones, all triangles are transverse to the divisors, and no</span>
+<span id="L18">  18  triangle has a first-order deformation. The first two conditions are asked for weak disks, which</span>
+<span id="L19">  19  include the holomorphic disks in `M^×(Γ, d)` and also families that violate `Lifts`.</span>
+<span id="L20">  20  </span>
+<span id="L21">  21  A first-order deformation of `(P, Q)` is a pair `(A, B)` of families of polynomials, the derivatives</span>
+<span id="L22">  22  of `P` and `Q`. A root `y` of `P` moves with the velocity `-A(y) / P&#x27;(y)`. Over a matter point the</span>
+<span id="L23">  23  zero of `Q` has to move with the intersection point. Over a root point there is no condition. At a</span>
+<span id="L24">  24  corner the conditions on the two boundary arcs together force the velocities of `y` and `u` to be</span>
+<span id="L25">  25  zero, because the two Lagrangians are transverse there.</span>
+<span id="L26">  26  </span>
+<span id="L27">  27  ## Main definitions</span>
+<span id="L28">  28  </span>
+<span id="L29">  29  * `Coulomb.IsWeakBigon`, `Coulomb.RegularPair`: bigons, and pairs without nonconstant bigons.</span>
+<span id="L30">  30  * `Coulomb.IsDeformation`: the first-order deformations of a triangle.</span>
+<span id="L31">  31  * `Coulomb.RegularTriple`: the triples of Lagrangians for which triangles are counted.</span>
+<span id="L32">  32  -/</span>
+<span id="L33">  33  </span>
+<span id="L34">  34  @[expose] public noncomputable section</span>
+<span id="L35">  35  </span>
+<span id="L36">  36  open Polynomial Set</span>
+<span id="L37">  37  open scoped Real</span>
+<span id="L38">  38  </span>
+<span id="L39">  39  namespace Coulomb</span>
+<span id="L40">  40  </span>
+<span id="L41">  41  variable {G : FramedQuiver} {stop : ℝ} {c c&#x27; c₁ c₂ c₃ : Config G}</span>
+<span id="L42">  42  </span>
+<span id="L43">  43  /-- A weak disk with the upper half of the boundary on `L` and the lower half on `L&#x27;`: a bigon with</span>
+<span id="L44">  44  corners at `1` and `-1`, which may be any two intersection points. -/</span>
+<span id="L45">  45  def IsWeakBigon (L : Wrapped stop c) (L&#x27; : Wrapped stop c&#x27;) (T : DiskData G) : Prop :=</span>
+<span id="L46">  46    IsWeakDisk T ∧ (∀ z ∈ arc 0 π, ∃ ρ r, T.On z L ρ r) ∧</span>
+<span id="L47">  47      ∀ z ∈ arc π (2 * π), ∃ ρ r, T.On z L&#x27; ρ r</span>
+<span id="L48">  48  </span>
+<span id="L49">  49  /-- The family does not depend on the point of the closed disk. -/</span>
+<span id="L50">  50  def IsConstantDisk (T : DiskData G) : Prop :=</span>
+<span id="L51">  51    ∀ i, ∀ z ∈ 𝔻c, T.P i z = T.P i 0 ∧ T.Q i z = T.Q i 0</span>
+<span id="L52">  52  </span>
+<span id="L53">  53  /-- The velocity of the simple root `y` of `P` when `P` moves with the velocity `A`. -/</span>
+<span id="L54">  54  def rootVel (P A : ℂ[X]) (y : ℂ) : ℂ := -A.eval y / P.derivative.eval y</span>
+<span id="L55">  55  </span>
+<span id="L56">  56  /-- The velocity of `log u`, where `u = Q(y) / P&#x27;(y)` at the simple root `y` of `P`, when `P` and</span>
+<span id="L57">  57  `Q` move with the velocities `A` and `B`. It is used where `u ≠ 0`, so that no denominator is</span>
+<span id="L58">  58  zero. -/</span>
+<span id="L59">  59  def fibreVel (P Q A B : ℂ[X]) (y : ℂ) : ℂ :=</span>
+<span id="L60">  60    (B.eval y + Q.derivative.eval y * rootVel P A y) / Q.eval y -</span>
+<span id="L61">  61      (A.derivative.eval y + P.derivative.derivative.eval y * rootVel P A y) / P.derivative.eval y</span>
+<span id="L62">  62  </span>
+<span id="L63">  63  /-- The deformation `V` of `T` is tangent to `L` at the boundary point `z`, where `T` is the point</span>
+<span id="L64">  64  of `L` with the coordinates `(ρ, r)`. With `y = exp (ρ + i g(ρ))` the velocity `v` of `log y` has to</span>
+<span id="L65">  65  satisfy `Im v = g&#x27;(ρ) Re v`, and in the same way for `u` and `h`. On `L` the `y_p` of equal label</span>
+<span id="L66">  66  are distinct and `u_p ≠ 0`, so the velocities are defined. -/</span>
+<span id="L67">  67  def TangentOn (T V : DiskData G) (z : ℂ) (L : Wrapped stop c) (ρ r : Strand G → ℝ) : Prop :=</span>
+<span id="L68">  68    ∀ p : Strand G,</span>
+<span id="L69">  69      let v := rootVel (T.P p.1 z) (V.P p.1 z) (L.y ρ p) / L.y ρ p</span>
+<span id="L70">  70      let w := fibreVel (T.P p.1 z) (T.Q p.1 z) (V.P p.1 z) (V.Q p.1 z) (L.y ρ p)</span>
+<span id="L71">  71      v.im = deriv (L.g p) (ρ p) * v.re ∧ w.im = deriv (L.h p) (r p) * w.re</span>
+<span id="L72">  72  </span>
+<span id="L73">  73  /-- The derivative in `z` of the value of a family of polynomials at the fixed point `y`. -/</span>
+<span id="L74">  74  def dz (F : ℂ → ℂ[X]) (z y : ℂ) : ℂ := deriv (fun w ↦ (F w).eval y) z</span>
+<span id="L75">  75  </span>
+<span id="L76">  76  /-- `V` is a first-order deformation of the triangle `T`: its components `V.P`, `V.Q` are the</span>
+<span id="L77">  77  velocities of `T.P`, `T.Q`. They have degree less than `d i`, since `P i` stays monic. On the</span>
+<span id="L78">  78  boundary `V` is tangent to the Lagrangians. By `red` and `internal` the conditions (2) and (3) of</span>
+<span id="L79">  79  Theorem 3.11 are preserved: the equation in `red` says that the zeros in `z` of `P(a_r)` and</span>
+<span id="L80">  80  `Q(a_r)` move together, and the determinant in `internal` is zero exactly when the three equations</span>
+<span id="L81">  81  `P i = P j = Q k = 0` in `(z, y)` have a common solution to first order, where the gradients of the</span>
+<span id="L82">  82  first two are linearly independent by transversality. -/</span>
+<span id="L83">  83  structure IsDeformation (L₁ : Wrapped stop c₁) (L₂ : Wrapped stop c₂) (L₃ : Wrapped stop c₃)</span>
+<span id="L84">  84      (T V : DiskData G) : Prop where</span>
+<span id="L85">  85    off : ∀ i, ∀ z ∉ 𝔻c, V.P i z = 0 ∧ V.Q i z = 0</span>
+<span id="L86">  86    degree_lt : ∀ i z, (V.P i z).degree &lt; G.d i ∧ (V.Q i z).degree &lt; G.d i</span>
+<span id="L87">  87    holo : ∀ i k, DiffContOnCl ℂ (fun z ↦ (V.P i z).coeff k) 𝔻 ∧</span>
+<span id="L88">  88      DiffContOnCl ℂ (fun z ↦ (V.Q i z).coeff k) 𝔻</span>
+<span id="L89">  89    arc₁ : ∀ z ∈ arc 0 (2 * π / 3), ∀ ρ r, T.On z L₁ ρ r → TangentOn T V z L₁ ρ r</span>
+<span id="L90">  90    arc₂ : ∀ z ∈ arc (2 * π / 3) (4 * π / 3), ∀ ρ r, T.On z L₂ ρ r → TangentOn T V z L₂ ρ r</span>
+<span id="L91">  91    arc₃ : ∀ z ∈ arc (4 * π / 3) (2 * π), ∀ ρ r, T.On z L₃ ρ r → TangentOn T V z L₃ ρ r</span>
+<span id="L92">  92    red : ∀ r, ∀ z ∈ 𝔻, (T.P (G.redLab r) z).IsRoot (G.a r) →</span>
+<span id="L93">  93      dz (T.P (G.redLab r)) z (G.a r) * (V.Q (G.redLab r) z).eval (G.a r) =</span>
+<span id="L94">  94        dz (T.Q (G.redLab r)) z (G.a r) * (V.P (G.redLab r) z).eval (G.a r)</span>
+<span id="L95">  95    internal : ∀ i j k, G.arr i j → (k = i ∨ k = j) → ∀ z ∈ 𝔻, ∀ y,</span>
+<span id="L96">  96      (T.P i z).IsRoot y → (T.P j z).IsRoot y → (T.Q k z).IsRoot y →</span>
+<span id="L97">  97      Matrix.det !![dz (T.P i) z y, (T.P i z).derivative.eval y, (V.P i z).eval y;</span>
+<span id="L98">  98                    dz (T.P j) z y, (T.P j z).derivative.eval y, (V.P j z).eval y;</span>
+<span id="L99">  99                    dz (T.Q k) z y, (T.Q k z).derivative.eval y, (V.Q k z).eval y] = 0</span>
+<span id="L100"> 100  </span>
+<span id="L101"> 101  /-- `L &gt; L&#x27;` in the sense of Section 5.3, and every weak bigon between them is constant. Weak bigons</span>
+<span id="L102"> 102  include all holomorphic bigons in `M^×(Γ, d)`, and also families that violate the lifting conditions</span>
+<span id="L103"> 103  of Theorem 3.11, so this asks for more than the absence of holomorphic bigons. Nonconstant bigons</span>
+<span id="L104"> 104  occur in one-parameter families of Lagrangians; there the basis of intersection points changes</span>
+<span id="L105"> 105  (Section 8.2). -/</span>
+<span id="L106"> 106  structure RegularPair (L : Wrapped stop c) (L&#x27; : Wrapped stop c&#x27;) : Prop where</span>
+<span id="L107"> 107    pos : Positive L L&#x27;</span>
+<span id="L108"> 108    bigon : ∀ T, IsWeakBigon L L&#x27; T → IsConstantDisk T</span>
+<span id="L109"> 109  </span>
+<span id="L110"> 110  /-- The three Lagrangians are in general position, as in the &quot;generic choice of base and fiber</span>
+<span id="L111"> 111  Lagrangian positions&quot; of Section 8.3. Every morphism has degree `0`, so a triangle has index `0`,</span>
+<span id="L112"> 112  and it is regular when it has no first-order deformation except zero. The field `transverse` is</span>
+<span id="L113"> 113  asked for all weak triangles, also for those that do not satisfy `Lifts`. -/</span>
+<span id="L114"> 114  structure RegularTriple (L₁ : Wrapped stop c₁) (L₂ : Wrapped stop c₂) (L₃ : Wrapped stop c₃) :</span>
+<span id="L115"> 115      Prop where</span>
+<span id="L116"> 116    pair₁₂ : RegularPair L₁ L₂</span>
+<span id="L117"> 117    pair₂₃ : RegularPair L₂ L₃</span>
+<span id="L118"> 118    pair₁₃ : RegularPair L₁ L₃</span>
+<span id="L119"> 119    transverse : ∀ T, IsWeakTriangle L₁ L₂ L₃ T → IsTransverse T</span>
+<span id="L120"> 120    rigid : ∀ D₁₂ D₂₃ D₁₃, ∀ T ∈ Triangles L₁ L₂ L₃ D₁₂ D₂₃ D₁₃, ∀ V,</span>
+<span id="L121"> 121      IsDeformation L₁ L₂ L₃ T V → V = ⟨fun _ _ ↦ 0, fun _ _ ↦ 0⟩</span>
+<span id="L122"> 122  </span>
+<span id="L123"> 123  end Coulomb</span>
+<span id="L124"> 124  </span>
+<span id="L125"> 125  end</span></pre>

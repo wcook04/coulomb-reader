@@ -1,0 +1,122 @@
+<!doctype html><meta charset="utf-8"><title>Generators.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import CoulombFloer.DiagramCrossings</span>
+<span id="L9">   9  public import CoulombFloer.Intersections</span>
+<span id="L10">  10  public import CoulombFloer.Model</span>
+<span id="L11">  11  public import Mathlib.Tactic</span>
+<span id="L12">  12  </span>
+<span id="L13">  13  /-!</span>
+<span id="L14">  14  # Generators of the Floer cochains</span>
+<span id="L15">  15  </span>
+<span id="L16">  16  The cochains of `Coulomb.IsWrappedModel` are spanned by the intersection points whose Lagrangians</span>
+<span id="L17">  17  are wrapped far enough for the dots and the crossings of the point (`Coulomb.IsGenerator`). This</span>
+<span id="L18">  18  file proves that the condition leaves out no diagram in the limit of wrapping, and that it passes to</span>
+<span id="L19">  19  the outputs of triangles as soon as their size is bounded by that of the inputs.</span>
+<span id="L20">  20  </span>
+<span id="L21">  21  ## Main results</span>
+<span id="L22">  22  </span>
+<span id="L23">  23  * `Coulomb.exists_isGenerator`: every weighted diagram is a generator for some wrapping.</span>
+<span id="L24">  24  * `Coulomb.IsGenerator.of_size_le`: an intersection point of `L₁` and `L₃` is a generator if its</span>
+<span id="L25">  25    size is at most the sum of the sizes of a generator for `L₁`, `L₂` and one for `L₂`, `L₃`.</span>
+<span id="L26">  26  * `Coulomb.Positive.room`: if one strand of `L` and one of `L&#x27;` meet with weight `n`, all smaller</span>
+<span id="L27">  27    weights occur as well near `u = 0`.</span>
+<span id="L28">  28  -/</span>
+<span id="L29">  29  </span>
+<span id="L30">  30  @[expose] public noncomputable section</span>
+<span id="L31">  31  </span>
+<span id="L32">  32  open Set Filter</span>
+<span id="L33">  33  open scoped Real Topology</span>
+<span id="L34">  34  </span>
+<span id="L35">  35  namespace Coulomb</span>
+<span id="L36">  36  </span>
+<span id="L37">  37  variable {G : FramedQuiver} {stop : ℝ} {c c&#x27; c₁ c₂ c₃ : Config G}</span>
+<span id="L38">  38  </span>
+<span id="L39">  39  /-- A differentiable function that has a positive derivative at each of its zeros is negative on the</span>
+<span id="L40">  40  left of a zero. -/</span>
+<span id="L41">  41  theorem neg_of_zero_of_deriv_pos {f : ℝ → ℝ} (hf : Differentiable ℝ f)</span>
+<span id="L42">  42      (h : ∀ x, f x = 0 → 0 &lt; deriv f x) {a x : ℝ} (ha : f a = 0) (hx : x &lt; a) : f x &lt; 0 := by</span>
+<span id="L43">  43    by_contra hc</span>
+<span id="L44">  44    have hpos : ∀ y ∈ Icc x (a + 1), 0 ≤ f y := by</span>
+<span id="L45">  45      intro y hy</span>
+<span id="L46">  46      have := image_le_of_deriv_right_lt_deriv_boundary (f := fun x ↦ - f x)</span>
+<span id="L47">  47        (f&#x27; := fun x ↦ - deriv f x) (a := x) (b := a + 1) (B := fun _ ↦ 0) (B&#x27; := fun _ ↦ 0)</span>
+<span id="L48">  48        hf.continuous.neg.continuousOn (fun x _ ↦ (hf x).hasDerivAt.neg.hasDerivWithinAt)</span>
+<span id="L49">  49        (by simpa using hc) (fun x ↦ hasDerivAt_const x 0)</span>
+<span id="L50">  50        (fun x _ hx ↦ by simpa using h x (by simpa using hx)) hy</span>
+<span id="L51">  51      simpa using this</span>
+<span id="L52">  52    have hmin : IsLocalMin f a := by</span>
+<span id="L53">  53      filter_upwards [Icc_mem_nhds hx (lt_add_one a)] with y hy</span>
+<span id="L54">  54      rw [ha]</span>
+<span id="L55">  55      exact hpos y hy</span>
+<span id="L56">  56    exact (h a ha).ne&#x27; hmin.deriv_eq_zero</span>
+<span id="L57">  57  </span>
+<span id="L58">  58  /-- If the strand `p` of `L` meets the strand `q` of `L&#x27;` with the weight `n`, then near `u = 0` the</span>
+<span id="L59">  59  strand `p` is behind `q` by more than `n` turns. -/</span>
+<span id="L60">  60  theorem Positive.room {L : Wrapped stop c} {L&#x27; : Wrapped stop c&#x27;} (hL : Positive L L&#x27;)</span>
+<span id="L61">  61      {p q : Strand G} (hpq : p.1 = q.1) {n : ℕ} {r₀ : ℝ}</span>
+<span id="L62">  62      (h : L.h p r₀ = L&#x27;.h q r₀ - 2 * π * n) :</span>
+<span id="L63">  63      ∀ᶠ r in atBot, L.h p r - L&#x27;.h q r &lt; -(2 * π * n) := by</span>
+<span id="L64">  64    have hd : ∀ x, deriv (fun r ↦ L.h p r - L&#x27;.h q r + 2 * π * n) x =</span>
+<span id="L65">  65        deriv (L.h p) x - deriv (L&#x27;.h q) x := fun x ↦ by</span>
+<span id="L66">  66      rw [deriv_add_const, deriv_fun_sub (L.differentiable_h p x) (L&#x27;.differentiable_h q x)]</span>
+<span id="L67">  67    filter_upwards [eventually_lt_atBot r₀] with r hr</span>
+<span id="L68">  68    have := neg_of_zero_of_deriv_pos (f := fun r ↦ L.h p r - L&#x27;.h q r + 2 * π * n)</span>
+<span id="L69">  69      (((L.differentiable_h p).sub (L&#x27;.differentiable_h q)).add_const _)</span>
+<span id="L70">  70      (fun x hx ↦ by</span>
+<span id="L71">  71        rw [hd]</span>
+<span id="L72">  72        have := hL.fibre p q hpq x (-n) (by push_cast; linarith)</span>
+<span id="L73">  73        linarith) (a := r₀) (by linarith) hr</span>
+<span id="L74">  74    linarith</span>
+<span id="L75">  75  </span>
+<span id="L76">  76  /-- The strand diagram without winding in which the strand `⟨i, α⟩` ends at `⟨i, β⟩`, with the</span>
+<span id="L77">  77  weight `n` on every strand. -/</span>
+<span id="L78">  78  def WDiag.swap (i : Fin G.n) (α β : Fin (G.d i)) (n : ℕ) : WDiag G :=</span>
+<span id="L79">  79    ⟨⟨Function.update (fun _ ↦ 1) i (Equiv.swap α β), 0⟩, fun _ ↦ n⟩</span>
+<span id="L80">  80  </span>
+<span id="L81">  81  theorem WDiag.act_swap (i : Fin G.n) (α β : Fin (G.d i)) (n : ℕ) :</span>
+<span id="L82">  82      (WDiag.swap i α β n).act ⟨i, α⟩ = ⟨i, β⟩ := by</span>
+<span id="L83">  83    simp [WDiag.swap, Diag.act]</span>
+<span id="L84">  84  </span>
+<span id="L85">  85  /-- **The condition on generators leaves out no diagram.** Every weighted taut strand diagram is a</span>
+<span id="L86">  86  generator of the Floer cochains of `T_c` and `T_{c&#x27;}` for some wrapping. -/</span>
+<span id="L87">  87  theorem exists_isGenerator (h : stop ∈ Ioo 0 (2 * π)) (c c&#x27; : Config G) (D : WDiag G) :</span>
+<span id="L88">  88      ∃ (L : Wrapped stop c) (L&#x27; : Wrapped stop c&#x27;), Positive L L&#x27; ∧ IsGenerator L L&#x27; D := by</span>
+<span id="L89">  89    obtain ⟨N, hN⟩ := (Set.finite_range fun p ↦ max (D.wind p).natAbs (D.wt p)).bddAbove</span>
+<span id="L90">  90    obtain ⟨L, hL, hD⟩ := exists_positive_straight h c c&#x27; (max N (D.size c c&#x27;))</span>
+<span id="L91">  91    refine ⟨L, _, hL, hD D fun p ↦ ?_, ?_⟩</span>
+<span id="L92">  92    · obtain ⟨h1, h2⟩ := max_le_iff.1 (hN ⟨p, rfl⟩)</span>
+<span id="L93">  93      refine ⟨?_, h2.trans (le_max_left _ _)⟩</span>
+<span id="L94">  94      rw [Int.abs_eq_natAbs]</span>
+<span id="L95">  95      exact_mod_cast h1.trans (le_max_left _ _)</span>
+<span id="L96">  96    · rintro ⟨i, α⟩ ⟨j, β⟩ hpq</span>
+<span id="L97">  97      obtain rfl : i = j := hpq</span>
+<span id="L98">  98      obtain ⟨ρ, r, hm⟩ := hD (WDiag.swap i α β (D.size c c&#x27;)) fun p ↦</span>
+<span id="L99">  99        ⟨by simp [WDiag.swap], le_max_right _ _⟩</span>
+<span id="L100"> 100      have := hm.fibre ⟨i, α⟩</span>
+<span id="L101"> 101      rw [WDiag.act_swap] at this</span>
+<span id="L102"> 102      exact hL.room rfl this</span>
+<span id="L103"> 103  </span>
+<span id="L104"> 104  /-- The conditions on two generators add up: an intersection point of `L₁` and `L₃` is a generator</span>
+<span id="L105"> 105  if its size is at most the sum of the sizes of a generator `D₁₂` for `L₁`, `L₂` and a generator</span>
+<span id="L106"> 106  `D₂₃` for `L₂`, `L₃`. So the clause on outputs in `IsWrappedModel.mul` says that a triangle does not</span>
+<span id="L107"> 107  increase the size. -/</span>
+<span id="L108"> 108  theorem IsGenerator.of_size_le {L₁ : Wrapped stop c₁} {L₂ : Wrapped stop c₂} {L₃ : Wrapped stop c₃}</span>
+<span id="L109"> 109      {D₁₂ D₂₃ D₁₃ : WDiag G} (h₁₂ : IsGenerator L₁ L₂ D₁₂) (h₂₃ : IsGenerator L₂ L₃ D₂₃)</span>
+<span id="L110"> 110      (h : IsInter L₁ L₃ D₁₃) (hs : D₁₃.size c₁ c₃ ≤ D₁₂.size c₁ c₂ + D₂₃.size c₂ c₃) :</span>
+<span id="L111"> 111      IsGenerator L₁ L₃ D₁₃ := by</span>
+<span id="L112"> 112    refine ⟨h, fun p q hpq ↦ ?_⟩</span>
+<span id="L113"> 113    filter_upwards [h₁₂.room p p rfl, h₂₃.room p q hpq] with r h1 h2</span>
+<span id="L114"> 114    have hs&#x27; : (D₁₃.size c₁ c₃ : ℝ) ≤ D₁₂.size c₁ c₂ + D₂₃.size c₂ c₃ := by exact_mod_cast hs</span>
+<span id="L115"> 115    nlinarith [Real.pi_pos]</span>
+<span id="L116"> 116  </span>
+<span id="L117"> 117  @[simp] theorem WDiag.size_one (c : Config G) : (WDiag.one : WDiag G).size c c = 0 := by</span>
+<span id="L118"> 118    simp [WDiag.size, WDiag.one]</span>
+<span id="L119"> 119  </span>
+<span id="L120"> 120  end Coulomb</span>
+<span id="L121"> 121  </span>
+<span id="L122"> 122  end</span></pre>

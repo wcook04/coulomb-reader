@@ -1,0 +1,439 @@
+<!doctype html><meta charset="utf-8"><title>CrossingOperators.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import CoulombFloer.StrandLevels</span>
+<span id="L9">   9  public import CoulombFloer.Reflections</span>
+<span id="L10">  10  public import Mathlib.LinearAlgebra.Finsupp.LinearCombination</span>
+<span id="L11">  11  public import Mathlib.Tactic</span>
+<span id="L12">  12  </span>
+<span id="L13">  13  /-!</span>
+<span id="L14">  14  # The operators of the elementary diagrams</span>
+<span id="L15">  15  </span>
+<span id="L16">  16  Lemma 4.10 of the paper implies that the weighted taut diagrams are linearly independent in the KLRW</span>
+<span id="L17">  17  category. Here this is proved with a representation, which is an addition of this development and</span>
+<span id="L18">  18  does not occur in the paper. The KLRW category acts on the vector space with the basis of all taut</span>
+<span id="L19">  19  diagrams `X` that start at a fixed configuration, over a field that contains one variable for each</span>
+<span id="L20">  20  strand. An elementary diagram `D` sends `X` to a combination of straightened concatenations. The</span>
+<span id="L21">  21  coefficients depend on the variables of the strands of `X`, and a red strand has the variable `0`.</span>
+<span id="L22">  22  </span>
+<span id="L23">  23  * A dot on a strand multiplies `X` by the variable of this strand.</span>
+<span id="L24">  24  * A crossing of two strands `p`, `q` of equal label, with `p` going from left to right, sends `X` to</span>
+<span id="L25">  25    `ħ / (y_p - y_q)` times the sum of the concatenation and the resolved concatenation.</span>
+<span id="L26">  26  * A crossing of two strands that are joined by an arrow, with the head of the arrow going from right</span>
+<span id="L27">  27    to left, sends `X` to `η (y_head - y_tail)` times the concatenation.</span>
+<span id="L28">  28  * Every other crossing sends `X` to the concatenation.</span>
+<span id="L29">  29  </span>
+<span id="L30">  30  This file has the operators for crossings that are moved to the bottom of the diagram, and the</span>
+<span id="L31">  31  identities behind the relations of Figure 1.</span>
+<span id="L32">  32  </span>
+<span id="L33">  33  ## Main definitions</span>
+<span id="L34">  34  </span>
+<span id="L35">  35  * `Coulomb.Diag.val`: the variable of a strand.</span>
+<span id="L36">  36  * `Coulomb.transl`: straightened concatenation with a diagram, as a linear map.</span>
+<span id="L37">  37  * `Coulomb.mulOp`: multiplication of each basis vector by a scalar.</span>
+<span id="L38">  38  * `Coulomb.crossOp`: the operator of a crossing at the bottom of the diagram.</span>
+<span id="L39">  39  </span>
+<span id="L40">  40  ## Main statements</span>
+<span id="L41">  41  </span>
+<span id="L42">  42  * `Coulomb.crossOp_comm`: crossings without a common strand commute.</span>
+<span id="L43">  43  * `Coulomb.crossOp_triangle`: the braid relation.</span>
+<span id="L44">  44  * `Coulomb.crossOp_triangle_special`: the braid relation with the correction of Figure 1(d), (e).</span>
+<span id="L45">  45  -/</span>
+<span id="L46">  46  </span>
+<span id="L47">  47  @[expose] public noncomputable section</span>
+<span id="L48">  48  </span>
+<span id="L49">  49  namespace Coulomb</span>
+<span id="L50">  50  </span>
+<span id="L51">  51  variable {G : FramedQuiver}</span>
+<span id="L52">  52  </span>
+<span id="L53">  53  /-- There is an arrow from the label of `u` to the label of `v` in the framed quiver: an arrow of</span>
+<span id="L54">  54  `G`, or the arrow from a red strand `[i]` to a strand `(i)`. -/</span>
+<span id="L55">  55  def Pt.Arrow : Pt G → Pt G → Prop</span>
+<span id="L56">  56    | .inl p, .inl q =&gt; G.arr p.1 q.1</span>
+<span id="L57">  57    | .inr r, .inl q =&gt; G.redLab r = q.1</span>
+<span id="L58">  58    | _, .inr _ =&gt; False</span>
+<span id="L59">  59  </span>
+<span id="L60">  60  /-- The strands `u` and `v` are black and have the same label. -/</span>
+<span id="L61">  61  def Pt.Same : Pt G → Pt G → Prop</span>
+<span id="L62">  62    | .inl p, .inl q =&gt; q.1 = p.1</span>
+<span id="L63">  63    | _, _ =&gt; False</span>
+<span id="L64">  64  </span>
+<span id="L65">  65  theorem Pt.Same.exists_eq {u v : Pt G} (h : Pt.Same u v) :</span>
+<span id="L66">  66      ∃ p q : Strand G, u = .inl p ∧ v = .inl q ∧ q.1 = p.1 := by</span>
+<span id="L67">  67    rcases u with p | r &lt;;&gt; rcases v with q | s</span>
+<span id="L68">  68    · exact ⟨p, q, rfl, rfl, h⟩</span>
+<span id="L69">  69    all_goals exact h.elim</span>
+<span id="L70">  70  </span>
+<span id="L71">  71  theorem Pt.Same.symm {u v : Pt G} (huv : Pt.Same u v) : Pt.Same v u := by</span>
+<span id="L72">  72    obtain ⟨p, q, rfl, rfl, h⟩ := huv.exists_eq</span>
+<span id="L73">  73    exact Eq.symm h</span>
+<span id="L74">  74  </span>
+<span id="L75">  75  theorem Pt.Same.trans {u v w : Pt G} (huv : Pt.Same u v) (h&#x27; : Pt.Same v w) : Pt.Same u w := by</span>
+<span id="L76">  76    obtain ⟨p, q, rfl, rfl, h⟩ := huv.exists_eq</span>
+<span id="L77">  77    obtain ⟨p&#x27;, q&#x27;, hp, rfl, h&#x27;⟩ := h&#x27;.exists_eq</span>
+<span id="L78">  78    cases hp</span>
+<span id="L79">  79    exact Eq.trans h&#x27; h</span>
+<span id="L80">  80  </span>
+<span id="L81">  81  theorem Pt.Same.not_arrow {u v : Pt G} (huv : Pt.Same u v) : ¬ Pt.Arrow u v := by</span>
+<span id="L82">  82    obtain ⟨p, q, rfl, rfl, h⟩ := huv.exists_eq</span>
+<span id="L83">  83    intro h&#x27;</span>
+<span id="L84">  84    change G.arr p.1 q.1 at h&#x27;</span>
+<span id="L85">  85    rw [h] at h&#x27;</span>
+<span id="L86">  86    exact G.irrefl _ h&#x27;</span>
+<span id="L87">  87  </span>
+<span id="L88">  88  theorem Pt.Same.arrow_left {u v : Pt G} (huv : Pt.Same u v) (w : Pt G) :</span>
+<span id="L89">  89      Pt.Arrow u w ↔ Pt.Arrow v w := by</span>
+<span id="L90">  90    obtain ⟨p, q, rfl, rfl, h⟩ := huv.exists_eq</span>
+<span id="L91">  91    rcases w with s | r</span>
+<span id="L92">  92    · change G.arr p.1 s.1 ↔ G.arr q.1 s.1</span>
+<span id="L93">  93      rw [h]</span>
+<span id="L94">  94    · exact Iff.rfl</span>
+<span id="L95">  95  </span>
+<span id="L96">  96  theorem Pt.Same.arrow_right {u v : Pt G} (huv : Pt.Same u v) (w : Pt G) :</span>
+<span id="L97">  97      Pt.Arrow w u ↔ Pt.Arrow w v := by</span>
+<span id="L98">  98    obtain ⟨p, q, rfl, rfl, h⟩ := huv.exists_eq</span>
+<span id="L99">  99    rcases w with s | r</span>
+<span id="L100"> 100    · change G.arr s.1 p.1 ↔ G.arr s.1 q.1</span>
+<span id="L101"> 101      rw [h]</span>
+<span id="L102"> 102    · change G.redLab r = p.1 ↔ G.redLab r = q.1</span>
+<span id="L103"> 103      rw [h]</span>
+<span id="L104"> 104  </span>
+<span id="L105"> 105  variable {K : Type} [Field K] (y : Strand G → K) (η ħ : K)</span>
+<span id="L106"> 106  </span>
+<span id="L107"> 107  /-- The variable of the strand of `X` that ends at `u`. It is `0` for a red strand. -/</span>
+<span id="L108"> 108  def Diag.val (X : Diag G) : Pt G → K</span>
+<span id="L109"> 109    | .inl p =&gt; y ⟨p.1, (X.perm p.1).symm p.2⟩</span>
+<span id="L110"> 110    | .inr _ =&gt; 0</span>
+<span id="L111"> 111  </span>
+<span id="L112"> 112  theorem Diag.val_comp (X E : Diag G) (u : Pt G) :</span>
+<span id="L113"> 113      (X.comp E).val y (E.actPt u) = X.val y u := by</span>
+<span id="L114"> 114    rcases u with p | r</span>
+<span id="L115"> 115    · have h : ((X.comp E).perm p.1).symm (E.perm p.1 p.2) = (X.perm p.1).symm p.2 := by</span>
+<span id="L116"> 116        change (X.perm p.1).symm ((E.perm p.1).symm (E.perm p.1 p.2)) = _</span>
+<span id="L117"> 117        rw [Equiv.symm_apply_apply]</span>
+<span id="L118"> 118      change y ⟨p.1, ((X.comp E).perm p.1).symm (E.perm p.1 p.2)⟩ = _</span>
+<span id="L119"> 119      rw [h]</span>
+<span id="L120"> 120      rfl</span>
+<span id="L121"> 121    · rfl</span>
+<span id="L122"> 122  </span>
+<span id="L123"> 123  theorem Diag.val_one (u : Strand G) : (one : Diag G).val y (.inl u) = y u := rfl</span>
+<span id="L124"> 124  </span>
+<span id="L125"> 125  variable {y} in</span>
+<span id="L126"> 126  theorem Diag.val_ne (hy : Function.Injective y) (X : Diag G) {p q : Strand G} (h : p ≠ q) :</span>
+<span id="L127"> 127      X.val y (.inl p) - X.val y (.inl q) ≠ 0 := by</span>
+<span id="L128"> 128    intro h&#x27;</span>
+<span id="L129"> 129    have h₁ := hy (sub_eq_zero.1 h&#x27;)</span>
+<span id="L130"> 130    obtain ⟨i, α⟩ := p</span>
+<span id="L131"> 131    obtain ⟨j, β⟩ := q</span>
+<span id="L132"> 132    obtain rfl : i = j := congrArg Sigma.fst h₁</span>
+<span id="L133"> 133    have h₂ := eq_of_heq (Sigma.mk.inj h₁).2</span>
+<span id="L134"> 134    exact h (congrArg _ ((X.perm i).symm.injective h₂))</span>
+<span id="L135"> 135  </span>
+<span id="L136"> 136  theorem Diag.val_reflect (X : Diag G) {p q : Strand G} (h : q.1 = p.1) (k : ℤ) (s : Strand G) :</span>
+<span id="L137"> 137      (X.comp (reflect p q k)).val y (.inl s) = X.val y (.inl (Equiv.swap p q s)) := by</span>
+<span id="L138"> 138    have := X.val_comp y (reflect p q k) (.inl (Equiv.swap p q s))</span>
+<span id="L139"> 139    rwa [actPt_inl, reflect_act h, Equiv.swap_apply_self] at this</span>
+<span id="L140"> 140  </span>
+<span id="L141"> 141  theorem Diag.val_reflect_of_ne (X : Diag G) {p q : Strand G} (h : q.1 = p.1) (k : ℤ) {u : Pt G}</span>
+<span id="L142"> 142      (h₁ : u ≠ .inl p) (h₂ : u ≠ .inl q) :</span>
+<span id="L143"> 143      (X.comp (reflect p q k)).val y u = X.val y u := by</span>
+<span id="L144"> 144    rcases u with s | r</span>
+<span id="L145"> 145    · rw [X.val_reflect y h, Equiv.swap_apply_of_ne_of_ne]</span>
+<span id="L146"> 146      · exact fun h ↦ h₁ (congrArg _ h)</span>
+<span id="L147"> 147      · exact fun h ↦ h₂ (congrArg _ h)</span>
+<span id="L148"> 148    · rfl</span>
+<span id="L149"> 149  </span>
+<span id="L150"> 150  /-- The vector space with the basis of all taut diagrams. -/</span>
+<span id="L151"> 151  abbrev DiagSpace (G : FramedQuiver) (K : Type) [Field K] := Diag G →₀ K</span>
+<span id="L152"> 152  </span>
+<span id="L153"> 153  /-- The basis vector of a diagram. -/</span>
+<span id="L154"> 154  def vec (X : Diag G) : DiagSpace G K := Finsupp.single X 1</span>
+<span id="L155"> 155  </span>
+<span id="L156"> 156  /-- The linear map with given values on the basis vectors. -/</span>
+<span id="L157"> 157  def ofVec (f : Diag G → DiagSpace G K) : DiagSpace G K →ₗ[K] DiagSpace G K :=</span>
+<span id="L158"> 158    Finsupp.linearCombination K f</span>
+<span id="L159"> 159  </span>
+<span id="L160"> 160  @[simp] theorem ofVec_vec (f : Diag G → DiagSpace G K) (X : Diag G) : ofVec f (vec X) = f X := by</span>
+<span id="L161"> 161    simp [ofVec, vec]</span>
+<span id="L162"> 162  </span>
+<span id="L163"> 163  theorem linearMap_ext_vec {f g : DiagSpace G K →ₗ[K] DiagSpace G K}</span>
+<span id="L164"> 164      (h : ∀ X, f (vec X) = g (vec X)) : f = g :=</span>
+<span id="L165"> 165    Finsupp.lhom_ext&#x27; fun X ↦ LinearMap.ext_ring (h X)</span>
+<span id="L166"> 166  </span>
+<span id="L167"> 167  /-- Concatenation with `D` on top, followed by straightening. -/</span>
+<span id="L168"> 168  def transl (D : Diag G) : DiagSpace G K →ₗ[K] DiagSpace G K := ofVec fun X ↦ vec (X.comp D)</span>
+<span id="L169"> 169  </span>
+<span id="L170"> 170  @[simp] theorem transl_vec (D X : Diag G) :</span>
+<span id="L171"> 171      transl D (vec X : DiagSpace G K) = vec (X.comp D) := ofVec_vec _ _</span>
+<span id="L172"> 172  </span>
+<span id="L173"> 173  /-- The operator that multiplies the basis vector of `X` by `f X`. -/</span>
+<span id="L174"> 174  def mulOp (f : Diag G → K) : DiagSpace G K →ₗ[K] DiagSpace G K := ofVec fun X ↦ f X • vec X</span>
+<span id="L175"> 175  </span>
+<span id="L176"> 176  @[simp] theorem mulOp_vec (f : Diag G → K) (X : Diag G) : mulOp f (vec X) = f X • vec X :=</span>
+<span id="L177"> 177    ofVec_vec _ _</span>
+<span id="L178"> 178  </span>
+<span id="L179"> 179  open Classical in</span>
+<span id="L180"> 180  /-- The scalar of a crossing of two strands with different labels. It is `η (y_head - y_tail)` if</span>
+<span id="L181"> 181  the labels are joined by an arrow and the strand at the head goes from right to left. -/</span>
+<span id="L182"> 182  def crossCoef (e : Crossing (Pt G)) (X : Diag G) : K :=</span>
+<span id="L183"> 183    if Pt.Arrow e.fst e.snd then η * (X.val y e.snd - X.val y e.fst) else 1</span>
+<span id="L184"> 184  </span>
+<span id="L185"> 185  /-- The operator of a crossing of two strands of equal label, moved to the bottom. -/</span>
+<span id="L186"> 186  def reflectOp (p q : Strand G) (k : ℤ) : DiagSpace G K →ₗ[K] DiagSpace G K :=</span>
+<span id="L187"> 187    ofVec fun X ↦ (ħ * (X.val y (.inl p) - X.val y (.inl q))⁻¹) •</span>
+<span id="L188"> 188      (vec X + vec (X.comp (.reflect p q k)))</span>
+<span id="L189"> 189  </span>
+<span id="L190"> 190  /-- The operator of a crossing, moved to the bottom of the diagram. -/</span>
+<span id="L191"> 191  def crossOp (e : Crossing (Pt G)) : DiagSpace G K →ₗ[K] DiagSpace G K :=</span>
+<span id="L192"> 192    match e.fst, e.snd with</span>
+<span id="L193"> 193    | .inl p, .inl q =&gt; if q.1 = p.1 then reflectOp y ħ p q e.lift else mulOp (crossCoef y η e)</span>
+<span id="L194"> 194    | _, _ =&gt; mulOp (crossCoef y η e)</span>
+<span id="L195"> 195  </span>
+<span id="L196"> 196  theorem crossOp_same {p q : Strand G} (h : q.1 = p.1) (k : ℤ) :</span>
+<span id="L197"> 197      crossOp y η ħ ⟨.inl p, .inl q, k⟩ = reflectOp y ħ p q k := ite_eq_left h</span>
+<span id="L198"> 198  </span>
+<span id="L199"> 199  theorem crossOp_of_not_same {e : Crossing (Pt G)} (h : ¬ Pt.Same e.fst e.snd) :</span>
+<span id="L200"> 200      crossOp y η ħ e = mulOp (crossCoef y η e) := by</span>
+<span id="L201"> 201    obtain ⟨u, v, k⟩ := e</span>
+<span id="L202"> 202    rcases u with p | r &lt;;&gt; rcases v with q | s</span>
+<span id="L203"> 203    · exact ite_eq_right h</span>
+<span id="L204"> 204    all_goals rfl</span>
+<span id="L205"> 205  </span>
+<span id="L206"> 206  @[simp] theorem reflectOp_vec (p q : Strand G) (k : ℤ) (X : Diag G) :</span>
+<span id="L207"> 207      reflectOp y ħ p q k (vec X) = (ħ * (X.val y (.inl p) - X.val y (.inl q))⁻¹) •</span>
+<span id="L208"> 208        (vec X + vec (X.comp (.reflect p q k))) := ofVec_vec _ _</span>
+<span id="L209"> 209  </span>
+<span id="L210"> 210  theorem crossCoef_reflect {p q : Strand G} (h : q.1 = p.1) (k : ℤ) {e : Crossing (Pt G)}</span>
+<span id="L211"> 211      (h₁ : e.fst ≠ .inl p) (h₂ : e.fst ≠ .inl q) (h₃ : e.snd ≠ .inl p) (h₄ : e.snd ≠ .inl q)</span>
+<span id="L212"> 212      (X : Diag G) : crossCoef y η e (X.comp (.reflect p q k)) = crossCoef y η e X := by</span>
+<span id="L213"> 213    unfold crossCoef</span>
+<span id="L214"> 214    rw [X.val_reflect_of_ne y h k h₁ h₂, X.val_reflect_of_ne y h k h₃ h₄]</span>
+<span id="L215"> 215  </span>
+<span id="L216"> 216  /-- Multiplication by `f` commutes with a crossing of `p` and `q` if `f` does not change under the</span>
+<span id="L217"> 217  exchange of the two strands. -/</span>
+<span id="L218"> 218  theorem mulOp_reflectOp {f : Diag G → K} {p q : Strand G} {k : ℤ}</span>
+<span id="L219"> 219      (hf : ∀ X, f (X.comp (.reflect p q k)) = f X) :</span>
+<span id="L220"> 220      mulOp f ∘ₗ reflectOp y ħ p q k = reflectOp y ħ p q k ∘ₗ mulOp f := by</span>
+<span id="L221"> 221    refine linearMap_ext_vec fun X ↦ ?_</span>
+<span id="L222"> 222    simp only [LinearMap.comp_apply, reflectOp_vec, mulOp_vec, map_smul, map_add, hf]</span>
+<span id="L223"> 223    module</span>
+<span id="L224"> 224  </span>
+<span id="L225"> 225  /-- Crossings without a common strand commute. -/</span>
+<span id="L226"> 226  theorem crossOp_comm {e f : Crossing (Pt G)} (h : e.Disjoint f) :</span>
+<span id="L227"> 227      crossOp y η ħ f ∘ₗ crossOp y η ħ e = crossOp y η ħ e ∘ₗ crossOp y η ħ f := by</span>
+<span id="L228"> 228    obtain ⟨h₁, h₂, h₃, h₄⟩ := h</span>
+<span id="L229"> 229    by_cases he : Pt.Same e.fst e.snd &lt;;&gt; by_cases hf : Pt.Same f.fst f.snd</span>
+<span id="L230"> 230    · obtain ⟨u, v, k⟩ := e</span>
+<span id="L231"> 231      obtain ⟨u&#x27;, v&#x27;, k&#x27;⟩ := f</span>
+<span id="L232"> 232      obtain ⟨p, q, rfl, rfl, h⟩ := he.exists_eq</span>
+<span id="L233"> 233      obtain ⟨p&#x27;, q&#x27;, rfl, rfl, h&#x27;⟩ := hf.exists_eq</span>
+<span id="L234"> 234      simp only [ne_eq, Sum.inl.injEq] at h₁ h₂ h₃ h₄</span>
+<span id="L235"> 235      rw [crossOp_same y η ħ h, crossOp_same y η ħ h&#x27;]</span>
+<span id="L236"> 236      refine linearMap_ext_vec fun X ↦ ?_</span>
+<span id="L237"> 237      have a₁ : ∀ s, s ≠ p → s ≠ q →</span>
+<span id="L238"> 238          (X.comp (.reflect p q k)).val y (.inl s) = X.val y (.inl s) := fun s hs hs&#x27; ↦</span>
+<span id="L239"> 239        X.val_reflect_of_ne y h k (by simpa using hs) (by simpa using hs&#x27;)</span>
+<span id="L240"> 240      have a₂ : ∀ s, s ≠ p&#x27; → s ≠ q&#x27; →</span>
+<span id="L241"> 241          (X.comp (.reflect p&#x27; q&#x27; k&#x27;)).val y (.inl s) = X.val y (.inl s) := fun s hs hs&#x27; ↦</span>
+<span id="L242"> 242        X.val_reflect_of_ne y h&#x27; k&#x27; (by simpa using hs) (by simpa using hs&#x27;)</span>
+<span id="L243"> 243      simp only [LinearMap.comp_apply, reflectOp_vec, map_smul, map_add,</span>
+<span id="L244"> 244        a₁ p&#x27; (Ne.symm h₁) (Ne.symm h₃), a₁ q&#x27; (Ne.symm h₂) (Ne.symm h₄), a₂ p h₁ h₂, a₂ q h₃ h₄,</span>
+<span id="L245"> 245        Diag.comp_assoc, Diag.reflect_comm h h&#x27; h₁ h₂ h₃ h₄ k k&#x27;]</span>
+<span id="L246"> 246      module</span>
+<span id="L247"> 247    · obtain ⟨u, v, k⟩ := e</span>
+<span id="L248"> 248      obtain ⟨p, q, rfl, rfl, h⟩ := he.exists_eq</span>
+<span id="L249"> 249      rw [crossOp_same y η ħ h, crossOp_of_not_same y η ħ hf]</span>
+<span id="L250"> 250      exact mulOp_reflectOp y ħ</span>
+<span id="L251"> 251        (crossCoef_reflect y η h k (Ne.symm h₁) (Ne.symm h₃) (Ne.symm h₂) (Ne.symm h₄))</span>
+<span id="L252"> 252    · obtain ⟨u, v, k⟩ := f</span>
+<span id="L253"> 253      obtain ⟨p, q, rfl, rfl, h⟩ := hf.exists_eq</span>
+<span id="L254"> 254      rw [crossOp_same y η ħ h, crossOp_of_not_same y η ħ he]</span>
+<span id="L255"> 255      exact (mulOp_reflectOp y ħ (crossCoef_reflect y η h k h₁ h₂ h₃ h₄)).symm</span>
+<span id="L256"> 256    · rw [crossOp_of_not_same y η ħ he, crossOp_of_not_same y η ħ hf]</span>
+<span id="L257"> 257      refine linearMap_ext_vec fun X ↦ ?_</span>
+<span id="L258"> 258      simp only [LinearMap.comp_apply, mulOp_vec, map_smul]</span>
+<span id="L259"> 259      module</span>
+<span id="L260"> 260  </span>
+<span id="L261"> 261  /-- The braid relation for three strands of equal label. -/</span>
+<span id="L262"> 262  theorem reflectOp_triangle (hy : Function.Injective y) {a b c : Strand G} (hab : b.1 = a.1)</span>
+<span id="L263"> 263      (hac : c.1 = a.1) (h₁ : a ≠ b) (h₂ : b ≠ c) (h₃ : a ≠ c) (m n : ℤ) :</span>
+<span id="L264"> 264      reflectOp y ħ b c n ∘ₗ reflectOp y ħ a c (m + n) ∘ₗ reflectOp y ħ a b m =</span>
+<span id="L265"> 265        reflectOp y ħ a b m ∘ₗ reflectOp y ħ a c (m + n) ∘ₗ reflectOp y ħ b c n := by</span>
+<span id="L266"> 266    have hbc := hac.trans hab.symm</span>
+<span id="L267"> 267    have e₁ := Diag.reflect_triangle₁ hab hac h₁ h₂ h₃ m n</span>
+<span id="L268"> 268    have e₂ := Diag.reflect_triangle₂ hab hac h₁ h₂ h₃ m n</span>
+<span id="L269"> 269    have a₁ := Diag.reflect_reflect hab h₁ m</span>
+<span id="L270"> 270    have b₁ := Diag.reflect_reflect hbc h₂ n</span>
+<span id="L271"> 271    have v₁ : ∀ Y : Diag G, (Y.comp (.reflect a b m)).val y (.inl a) = Y.val y (.inl b) ∧</span>
+<span id="L272"> 272        (Y.comp (.reflect a b m)).val y (.inl b) = Y.val y (.inl a) ∧</span>
+<span id="L273"> 273        (Y.comp (.reflect a b m)).val y (.inl c) = Y.val y (.inl c) := fun Y ↦ by</span>
+<span id="L274"> 274      simp only [Y.val_reflect y hab, Equiv.swap_apply_left, Equiv.swap_apply_right,</span>
+<span id="L275"> 275        Equiv.swap_apply_of_ne_of_ne h₃.symm h₂.symm, and_self]</span>
+<span id="L276"> 276    have v₂ : ∀ Y : Diag G, (Y.comp (.reflect b c n)).val y (.inl a) = Y.val y (.inl a) ∧</span>
+<span id="L277"> 277        (Y.comp (.reflect b c n)).val y (.inl b) = Y.val y (.inl c) ∧</span>
+<span id="L278"> 278        (Y.comp (.reflect b c n)).val y (.inl c) = Y.val y (.inl b) := fun Y ↦ by</span>
+<span id="L279"> 279      simp only [Y.val_reflect y hbc, Equiv.swap_apply_left, Equiv.swap_apply_right,</span>
+<span id="L280"> 280        Equiv.swap_apply_of_ne_of_ne h₁ h₃, and_self]</span>
+<span id="L281"> 281    have v₃ : ∀ Y : Diag G, (Y.comp (.reflect a c (m + n))).val y (.inl a) = Y.val y (.inl c) ∧</span>
+<span id="L282"> 282        (Y.comp (.reflect a c (m + n))).val y (.inl b) = Y.val y (.inl b) ∧</span>
+<span id="L283"> 283        (Y.comp (.reflect a c (m + n))).val y (.inl c) = Y.val y (.inl a) := fun Y ↦ by</span>
+<span id="L284"> 284      simp only [Y.val_reflect y hac, Equiv.swap_apply_left, Equiv.swap_apply_right,</span>
+<span id="L285"> 285        Equiv.swap_apply_of_ne_of_ne h₁.symm h₂, and_self]</span>
+<span id="L286"> 286    refine linearMap_ext_vec fun X ↦ ?_</span>
+<span id="L287"> 287    simp only [LinearMap.comp_apply, reflectOp_vec, map_smul, map_add, v₁, v₂, v₃]</span>
+<span id="L288"> 288    simp only [Diag.comp_assoc]</span>
+<span id="L289"> 289    generalize Diag.reflect a b m = A at *</span>
+<span id="L290"> 290    generalize Diag.reflect b c n = B at *</span>
+<span id="L291"> 291    generalize Diag.reflect a c (m + n) = C at *</span>
+<span id="L292"> 292    have e₃ : C = A.comp (B.comp A) := by rw [← e₁, ← Diag.comp_assoc, a₁, Diag.one_comp]</span>
+<span id="L293"> 293    have e₄ : C = B.comp (A.comp B) := by</span>
+<span id="L294"> 294      rw [← Diag.comp_assoc, ← e₂, Diag.comp_assoc, b₁, Diag.comp_one]</span>
+<span id="L295"> 295    have e₅ : C.comp A = A.comp B := by</span>
+<span id="L296"> 296      rw [e₃, Diag.comp_assoc, Diag.comp_assoc, a₁, Diag.comp_one]</span>
+<span id="L297"> 297    have e₆ : B.comp C = A.comp B := by rw [e₄, ← Diag.comp_assoc, b₁, Diag.one_comp]</span>
+<span id="L298"> 298    rw [e₁, e₂, e₅, e₆, ← e₃, ← e₄]</span>
+<span id="L299"> 299    have x₁ := X.val_ne hy h₁</span>
+<span id="L300"> 300    have x₂ := X.val_ne hy h₂</span>
+<span id="L301"> 301    have x₃ := X.val_ne hy h₃</span>
+<span id="L302"> 302    have x₄ := X.val_ne hy h₁.symm</span>
+<span id="L303"> 303    have x₅ := X.val_ne hy h₂.symm</span>
+<span id="L304"> 304    have x₆ := X.val_ne hy h₃.symm</span>
+<span id="L305"> 305    generalize X.val y (.inl a) = a&#x27; at *</span>
+<span id="L306"> 306    generalize X.val y (.inl b) = b&#x27; at *</span>
+<span id="L307"> 307    generalize X.val y (.inl c) = c&#x27; at *</span>
+<span id="L308"> 308    match_scalars &lt;;&gt; field_simp &lt;;&gt; ring</span>
+<span id="L309"> 309  </span>
+<span id="L310"> 310  /-- The two orders of the crossings of three strands, if the outer strands have the same label and</span>
+<span id="L311"> 311  the strand between them has another label. The difference is the correction in Figure 1(d), (e). -/</span>
+<span id="L312"> 312  theorem crossOp_triangle_special (hy : Function.Injective y) {a c : Strand G} {b : Pt G}</span>
+<span id="L313"> 313      (hac : c.1 = a.1) (h : a ≠ c) (hab : ¬ Pt.Same (.inl a) b) (m n : ℤ) (κ : K)</span>
+<span id="L314"> 314      (hκ : (Pt.Arrow b (.inl c) ∧ ¬ Pt.Arrow (.inl a) b ∧ κ = η * ħ) ∨</span>
+<span id="L315"> 315        (Pt.Arrow (.inl a) b ∧ ¬ Pt.Arrow b (.inl c) ∧ κ = -(η * ħ)) ∨</span>
+<span id="L316"> 316        (¬ Pt.Arrow (.inl a) b ∧ ¬ Pt.Arrow b (.inl c) ∧ κ = 0)) :</span>
+<span id="L317"> 317      crossOp y η ħ ⟨b, .inl c, n⟩ ∘ₗ crossOp y η ħ ⟨.inl a, .inl c, m + n⟩ ∘ₗ</span>
+<span id="L318"> 318          crossOp y η ħ ⟨.inl a, b, m⟩ =</span>
+<span id="L319"> 319        crossOp y η ħ ⟨.inl a, b, m⟩ ∘ₗ crossOp y η ħ ⟨.inl a, .inl c, m + n⟩ ∘ₗ</span>
+<span id="L320"> 320          crossOp y η ħ ⟨b, .inl c, n⟩ + κ • transl (.reflect a c (m + n)) := by</span>
+<span id="L321"> 321    have hs : Pt.Same (.inl a : Pt G) (.inl c) := hac</span>
+<span id="L322"> 322    have hbc : ¬ Pt.Same b (.inl c) := fun h ↦ hab (hs.trans h.symm)</span>
+<span id="L323"> 323    have ha : b ≠ .inl a := by</span>
+<span id="L324"> 324      rintro rfl</span>
+<span id="L325"> 325      exact hab rfl</span>
+<span id="L326"> 326    have hc : b ≠ .inl c := by</span>
+<span id="L327"> 327      rintro rfl</span>
+<span id="L328"> 328      exact hbc rfl</span>
+<span id="L329"> 329    rw [crossOp_of_not_same y η ħ (e := ⟨.inl a, b, m⟩) hab,</span>
+<span id="L330"> 330      crossOp_of_not_same y η ħ (e := ⟨b, .inl c, n⟩) hbc, crossOp_same y η ħ hac]</span>
+<span id="L331"> 331    refine linearMap_ext_vec fun X ↦ ?_</span>
+<span id="L332"> 332    simp only [LinearMap.comp_apply, reflectOp_vec, mulOp_vec, map_smul, map_add, crossCoef,</span>
+<span id="L333"> 333      LinearMap.add_apply, LinearMap.smul_apply, transl_vec, X.val_reflect y hac,</span>
+<span id="L334"> 334      X.val_reflect_of_ne y hac _ ha hc, Equiv.swap_apply_left, Equiv.swap_apply_right]</span>
+<span id="L335"> 335    have x₁ := X.val_ne hy h</span>
+<span id="L336"> 336    generalize X.val y (.inl a) = a&#x27; at *</span>
+<span id="L337"> 337    generalize X.val y (.inl c) = c&#x27; at *</span>
+<span id="L338"> 338    generalize X.val y b = b&#x27; at *</span>
+<span id="L339"> 339    rcases hκ with ⟨k₁, k₂, rfl⟩ | ⟨k₁, k₂, rfl⟩ | ⟨k₁, k₂, rfl⟩ &lt;;&gt;</span>
+<span id="L340"> 340      simp only [k₁, k₂, ite_true, ite_false] &lt;;&gt; match_scalars &lt;;&gt; field_simp &lt;;&gt; ring</span>
+<span id="L341"> 341  </span>
+<span id="L342"> 342  /-- The braid relation for the triples that are not in Figure 1(d), (e). -/</span>
+<span id="L343"> 343  theorem crossOp_triangle (hy : Function.Injective y) {a b c : Pt G} (hab : a ≠ b) (hbc : b ≠ c)</span>
+<span id="L344"> 344      (hac : a ≠ c) (m n : ℤ)</span>
+<span id="L345"> 345      (h : Pt.Same a c → ¬ Pt.Same a b → ¬ Pt.Arrow a b ∧ ¬ Pt.Arrow b c) :</span>
+<span id="L346"> 346      crossOp y η ħ ⟨b, c, n⟩ ∘ₗ crossOp y η ħ ⟨a, c, m + n⟩ ∘ₗ crossOp y η ħ ⟨a, b, m⟩ =</span>
+<span id="L347"> 347        crossOp y η ħ ⟨a, b, m⟩ ∘ₗ crossOp y η ħ ⟨a, c, m + n⟩ ∘ₗ crossOp y η ħ ⟨b, c, n⟩ := by</span>
+<span id="L348"> 348    by_cases h₁ : Pt.Same a b</span>
+<span id="L349"> 349    · by_cases h₂ : Pt.Same b c</span>
+<span id="L350"> 350      · obtain ⟨a, b, rfl, rfl, e₁⟩ := h₁.exists_eq</span>
+<span id="L351"> 351        obtain ⟨b&#x27;, c, hb, rfl, e₂⟩ := h₂.exists_eq</span>
+<span id="L352"> 352        cases hb</span>
+<span id="L353"> 353        rw [crossOp_same y η ħ e₁, crossOp_same y η ħ e₂, crossOp_same y η ħ (e₂.trans e₁)]</span>
+<span id="L354"> 354        simp only [ne_eq, Sum.inl.injEq] at hab hbc hac</span>
+<span id="L355"> 355        exact reflectOp_triangle y ħ hy e₁ (e₂.trans e₁) hab hbc hac m n</span>
+<span id="L356"> 356      · have h₃ : ¬ Pt.Same a c := fun h ↦ h₂ (h₁.symm.trans h)</span>
+<span id="L357"> 357        have h₄ := h₁.arrow_left c</span>
+<span id="L358"> 358        obtain ⟨a, b, rfl, rfl, e₁⟩ := h₁.exists_eq</span>
+<span id="L359"> 359        rw [crossOp_same y η ħ e₁, crossOp_of_not_same y η ħ (e := ⟨.inl b, c, n⟩) h₂,</span>
+<span id="L360"> 360          crossOp_of_not_same y η ħ (e := ⟨.inl a, c, m + n⟩) h₃]</span>
+<span id="L361"> 361        refine linearMap_ext_vec fun X ↦ ?_</span>
+<span id="L362"> 362        simp only [LinearMap.comp_apply, reflectOp_vec, mulOp_vec, map_smul, map_add, crossCoef,</span>
+<span id="L363"> 363          X.val_reflect y e₁, X.val_reflect_of_ne y e₁ _ hac.symm hbc.symm, Equiv.swap_apply_left,</span>
+<span id="L364"> 364          Equiv.swap_apply_right]</span>
+<span id="L365"> 365        by_cases h₅ : Pt.Arrow (.inl a) c</span>
+<span id="L366"> 366        · simp only [h₅, h₄.1 h₅, ite_true]</span>
+<span id="L367"> 367          module</span>
+<span id="L368"> 368        · simp only [h₅, mt h₄.2 h₅, ite_false]</span>
+<span id="L369"> 369          module</span>
+<span id="L370"> 370    · by_cases h₂ : Pt.Same b c</span>
+<span id="L371"> 371      · have h₃ : ¬ Pt.Same a c := fun h ↦ h₁ (h.trans h₂.symm)</span>
+<span id="L372"> 372        have h₄ := h₂.arrow_right a</span>
+<span id="L373"> 373        obtain ⟨b, c, rfl, rfl, e₂⟩ := h₂.exists_eq</span>
+<span id="L374"> 374        rw [crossOp_same y η ħ e₂, crossOp_of_not_same y η ħ (e := ⟨a, .inl b, m⟩) h₁,</span>
+<span id="L375"> 375          crossOp_of_not_same y η ħ (e := ⟨a, .inl c, m + n⟩) h₃]</span>
+<span id="L376"> 376        refine linearMap_ext_vec fun X ↦ ?_</span>
+<span id="L377"> 377        simp only [LinearMap.comp_apply, reflectOp_vec, mulOp_vec, map_smul, map_add, crossCoef,</span>
+<span id="L378"> 378          X.val_reflect y e₂, X.val_reflect_of_ne y e₂ _ hab hac, Equiv.swap_apply_left,</span>
+<span id="L379"> 379          Equiv.swap_apply_right]</span>
+<span id="L380"> 380        by_cases h₅ : Pt.Arrow a (.inl b)</span>
+<span id="L381"> 381        · simp only [h₅, h₄.1 h₅, ite_true]</span>
+<span id="L382"> 382          module</span>
+<span id="L383"> 383        · simp only [h₅, mt h₄.2 h₅, ite_false]</span>
+<span id="L384"> 384          module</span>
+<span id="L385"> 385      · by_cases h₃ : Pt.Same a c</span>
+<span id="L386"> 386        · obtain ⟨h₄, h₅⟩ := h h₃ h₁</span>
+<span id="L387"> 387          obtain ⟨a, c, rfl, rfl, e₃⟩ := h₃.exists_eq</span>
+<span id="L388"> 388          have := crossOp_triangle_special y η ħ hy e₃ (fun h ↦ hac (congrArg _ h)) h₁ m n 0</span>
+<span id="L389"> 389            (.inr (.inr ⟨h₄, h₅, rfl⟩))</span>
+<span id="L390"> 390          rwa [zero_smul, add_zero] at this</span>
+<span id="L391"> 391        · rw [crossOp_of_not_same y η ħ (e := ⟨a, b, m⟩) h₁,</span>
+<span id="L392"> 392            crossOp_of_not_same y η ħ (e := ⟨b, c, n⟩) h₂,</span>
+<span id="L393"> 393            crossOp_of_not_same y η ħ (e := ⟨a, c, m + n⟩) h₃]</span>
+<span id="L394"> 394          refine linearMap_ext_vec fun X ↦ ?_</span>
+<span id="L395"> 395          simp only [LinearMap.comp_apply, mulOp_vec, map_smul]</span>
+<span id="L396"> 396          module</span>
+<span id="L397"> 397  </span>
+<span id="L398"> 398  /-- Two strands of equal label that cross and cross back give `0`, as in Figure 1(a). -/</span>
+<span id="L399"> 399  theorem reflectOp_reflectOp {p q : Strand G} (h : q.1 = p.1) (hpq : p ≠ q) (k : ℤ) :</span>
+<span id="L400"> 400      reflectOp y ħ q p (-k) ∘ₗ reflectOp y ħ p q k = 0 := by</span>
+<span id="L401"> 401    refine linearMap_ext_vec fun X ↦ ?_</span>
+<span id="L402"> 402    simp only [LinearMap.comp_apply, reflectOp_vec, map_smul, map_add, X.val_reflect y h,</span>
+<span id="L403"> 403      Equiv.swap_apply_left, Equiv.swap_apply_right, Diag.reflect_symm h hpq, Diag.comp_assoc,</span>
+<span id="L404"> 404      Diag.reflect_reflect h hpq, Diag.comp_one, LinearMap.zero_apply]</span>
+<span id="L405"> 405    rw [← neg_sub (X.val y (.inl p)), inv_neg]</span>
+<span id="L406"> 406    module</span>
+<span id="L407"> 407  </span>
+<span id="L408"> 408  /-- Moving a dot through a crossing of equal labels, for the strand that goes from left to right.</span>
+<span id="L409"> 409  This is Figure 1(g). -/</span>
+<span id="L410"> 410  theorem reflectOp_dot_right (hy : Function.Injective y) {p q : Strand G} (h : q.1 = p.1)</span>
+<span id="L411"> 411      (hpq : p ≠ q) (k : ℤ) :</span>
+<span id="L412"> 412      reflectOp y ħ p q k ∘ₗ mulOp (fun X ↦ X.val y (.inl p)) =</span>
+<span id="L413"> 413        mulOp (fun X ↦ X.val y (.inl p)) ∘ₗ reflectOp y ħ p q k + ħ • transl (.reflect p q k) := by</span>
+<span id="L414"> 414    refine linearMap_ext_vec fun X ↦ ?_</span>
+<span id="L415"> 415    simp only [LinearMap.comp_apply, reflectOp_vec, mulOp_vec, map_smul, map_add, X.val_reflect y h,</span>
+<span id="L416"> 416      Equiv.swap_apply_left, LinearMap.add_apply, LinearMap.smul_apply, transl_vec]</span>
+<span id="L417"> 417    have := X.val_ne hy hpq</span>
+<span id="L418"> 418    match_scalars</span>
+<span id="L419"> 419    · field_simp</span>
+<span id="L420"> 420    · field_simp</span>
+<span id="L421"> 421      ring</span>
+<span id="L422"> 422  </span>
+<span id="L423"> 423  /-- The same for the strand that goes from right to left, as in Figure 1(f). -/</span>
+<span id="L424"> 424  theorem reflectOp_dot_left (hy : Function.Injective y) {p q : Strand G} (h : q.1 = p.1)</span>
+<span id="L425"> 425      (hpq : p ≠ q) (k : ℤ) :</span>
+<span id="L426"> 426      mulOp (fun X ↦ X.val y (.inl q)) ∘ₗ reflectOp y ħ p q k =</span>
+<span id="L427"> 427        reflectOp y ħ p q k ∘ₗ mulOp (fun X ↦ X.val y (.inl q)) + ħ • transl (.reflect p q k) := by</span>
+<span id="L428"> 428    refine linearMap_ext_vec fun X ↦ ?_</span>
+<span id="L429"> 429    simp only [LinearMap.comp_apply, reflectOp_vec, mulOp_vec, map_smul, map_add, X.val_reflect y h,</span>
+<span id="L430"> 430      Equiv.swap_apply_right, LinearMap.add_apply, LinearMap.smul_apply, transl_vec]</span>
+<span id="L431"> 431    have := X.val_ne hy hpq</span>
+<span id="L432"> 432    match_scalars</span>
+<span id="L433"> 433    · field_simp</span>
+<span id="L434"> 434    · field_simp</span>
+<span id="L435"> 435      ring</span>
+<span id="L436"> 436  </span>
+<span id="L437"> 437  end Coulomb</span>
+<span id="L438"> 438  </span>
+<span id="L439"> 439  end</span></pre>

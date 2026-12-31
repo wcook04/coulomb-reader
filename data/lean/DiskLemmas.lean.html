@@ -1,0 +1,433 @@
+<!doctype html><meta charset="utf-8"><title>DiskLemmas.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import CoulombFloer.Disk</span>
+<span id="L9">   9  public import Mathlib.Analysis.Analytic.IsolatedZeros</span>
+<span id="L10">  10  public import Mathlib.Analysis.Complex.CauchyIntegral</span>
+<span id="L11">  11  public import Mathlib.Analysis.Complex.Polynomial.Basic</span>
+<span id="L12">  12  public import Mathlib.LinearAlgebra.Lagrange</span>
+<span id="L13">  13  public import Mathlib.Tactic</span>
+<span id="L14">  14  </span>
+<span id="L15">  15  /-!</span>
+<span id="L16">  16  # Lemmas on the families of polynomials that describe disks</span>
+<span id="L17">  17  </span>
+<span id="L18">  18  The first part concerns a point of `T/W` and the pair of polynomials `P = ∏ (t - y_α)`,</span>
+<span id="L19">  19  `Q (y_α) = u_α P&#x27; (y_α)`. The sum of the `u_α` is a coefficient of `Q`, so the superpotential</span>
+<span id="L20">  20  `W = ∑ u_p` has no pole at the root divisor. The functions `matterFn` and `rootFn` are zero exactly</span>
+<span id="L21">  21  on the walls that Section 3.4 removes from `T`.</span>
+<span id="L22">  22  </span>
+<span id="L23">  23  The second part concerns weak triangles. A wrapped Lagrangian lies over `T_O`, so a weak triangle</span>
+<span id="L24">  24  does not meet the divisors on the boundary of the disk, and by the identity theorem it meets them</span>
+<span id="L25">  25  in finitely many points. The coordinates of a boundary point are determined by the polynomials.</span>
+<span id="L26">  26  </span>
+<span id="L27">  27  ## Main statements</span>
+<span id="L28">  28  </span>
+<span id="L29">  29  * `Coulomb.superpotential`, `Coulomb.DiskData.AtPoint.sum_u_eq`: the sum of the `u_p`.</span>
+<span id="L30">  30  * `Coulomb.matterFn_eq_zero_iff`, `Coulomb.rootFn_eq_zero_iff`: the zero loci.</span>
+<span id="L31">  31  * `Coulomb.DiskData.On.eq_of_on`: the coordinates of a boundary point are unique.</span>
+<span id="L32">  32  * `Coulomb.IsWeakTriangle.finite_zeros`: a weak triangle meets the divisors in finitely many points.</span>
+<span id="L33">  33  -/</span>
+<span id="L34">  34  </span>
+<span id="L35">  35  @[expose] public noncomputable section</span>
+<span id="L36">  36  </span>
+<span id="L37">  37  open Polynomial Set</span>
+<span id="L38">  38  open scoped Real</span>
+<span id="L39">  39  </span>
+<span id="L40">  40  namespace Coulomb</span>
+<span id="L41">  41  </span>
+<span id="L42">  42  variable {G : FramedQuiver} {stop : ℝ} {c c₁ c₂ c₃ : Config G}</span>
+<span id="L43">  43  </span>
+<span id="L44">  44  /-! ### Polynomials in one variable -/</span>
+<span id="L45">  45  </span>
+<span id="L46">  46  /-- For pairwise distinct `y_α` and a polynomial `Q` of degree less than `d`, the sum of the values</span>
+<span id="L47">  47  `Q (y_α) / P&#x27; (y_α)` with `P = ∏ (t - y_α)` is the coefficient of `t ^ (d - 1)` in `Q`. -/</span>
+<span id="L48">  48  theorem superpotential {d : ℕ} {y : Fin d → ℂ} (hy : Function.Injective y) {Q : ℂ[X]}</span>
+<span id="L49">  49      (hQ : Q.degree &lt; d) :</span>
+<span id="L50">  50      ∑ α, Q.eval (y α) / (∏ β, (X - C (y β))).derivative.eval (y α) = Q.coeff (d - 1) := by</span>
+<span id="L51">  51    have h := Lagrange.coeff_eq_sum (s := Finset.univ) (v := y) hy.injOn (P := Q) (by simpa using hQ)</span>
+<span id="L52">  52    rw [Finset.card_univ, Fintype.card_fin] at h</span>
+<span id="L53">  53    rw [h]</span>
+<span id="L54">  54    refine Finset.sum_congr rfl fun α _ ↦ ?_</span>
+<span id="L55">  55    have h&#x27; := Lagrange.eval_nodal_derivative_eval_node_eq (s := Finset.univ) (v := y)</span>
+<span id="L56">  56      (Finset.mem_univ α)</span>
+<span id="L57">  57    rw [Lagrange.eval_nodal] at h&#x27;</span>
+<span id="L58">  58    rw [← h&#x27;, Lagrange.nodal]</span>
+<span id="L59">  59  </span>
+<span id="L60">  60  /-- The derivative of `∏ (t - y_α)` does not vanish at `y_α` if the `y_α` are distinct. -/</span>
+<span id="L61">  61  theorem eval_derivative_prod_ne_zero {d : ℕ} {y : Fin d → ℂ} (hy : Function.Injective y)</span>
+<span id="L62">  62      (α : Fin d) : (∏ β, (X - C (y β))).derivative.eval (y α) ≠ 0 := by</span>
+<span id="L63">  63    have h := Lagrange.eval_nodal_derivative_eval_node_eq (s := Finset.univ) (v := y)</span>
+<span id="L64">  64      (Finset.mem_univ α)</span>
+<span id="L65">  65    rw [Lagrange.eval_nodal, Lagrange.nodal] at h</span>
+<span id="L66">  66    rw [h, Finset.prod_ne_zero_iff]</span>
+<span id="L67">  67    exact fun β hβ ↦ sub_ne_zero.2 fun e ↦ (Finset.mem_erase.1 hβ).1 (hy e).symm</span>
+<span id="L68">  68  </span>
+<span id="L69">  69  /-- The resultant over `ℂ` of a monic polynomial and a second polynomial is zero exactly if they</span>
+<span id="L70">  70  have a common root. -/</span>
+<span id="L71">  71  theorem resultant_eq_zero_iff_exists_isRoot {P Q : ℂ[X]} (hP : P.Monic) :</span>
+<span id="L72">  72      P.resultant Q = 0 ↔ ∃ y, P.IsRoot y ∧ Q.IsRoot y := by</span>
+<span id="L73">  73    rw [resultant_eq_zero_iff, and_iff_right (Or.inl hP.ne_zero),</span>
+<span id="L74">  74      isCoprime_iff_aeval_ne_zero_of_isAlgClosed ℂ ℂ]</span>
+<span id="L75">  75    simp [IsRoot.def, not_or]</span>
+<span id="L76">  76  </span>
+<span id="L77">  77  /-- The discriminant of a monic polynomial over `ℂ` is zero exactly if there is a multiple root. -/</span>
+<span id="L78">  78  theorem discr_eq_zero_iff_exists_isRoot {P : ℂ[X]} (hP : P.Monic) :</span>
+<span id="L79">  79      P.discr = 0 ↔ ∃ y, P.IsRoot y ∧ P.derivative.IsRoot y := by</span>
+<span id="L80">  80    obtain h0 | h0 := Nat.eq_zero_or_pos P.natDegree</span>
+<span id="L81">  81    · rw [eq_one_of_monic_natDegree_zero hP h0, ← C_1, discr_C]</span>
+<span id="L82">  82      simp</span>
+<span id="L83">  83    have h := resultant_deriv (natDegree_pos_iff_degree_pos.1 h0)</span>
+<span id="L84">  84    rw [← natDegree_derivative, hP.leadingCoeff, mul_one] at h</span>
+<span id="L85">  85    rw [← resultant_eq_zero_iff_exists_isRoot hP, h, mul_eq_zero, or_iff_right]</span>
+<span id="L86">  86    exact pow_ne_zero _ (by norm_num)</span>
+<span id="L87">  87  </span>
+<span id="L88">  88  /-! ### The zero loci of the equations of the divisors -/</span>
+<span id="L89">  89  </span>
+<span id="L90">  90  /-- `matterFn` is zero exactly if the disk meets a matter divisor: a root of `P i` is the red point</span>
+<span id="L91">  91  `a_r` with label `i`, or `P i` and `P j` have a common root for an arrow `(i) → (j)`. -/</span>
+<span id="L92">  92  theorem matterFn_eq_zero_iff {T : DiskData G} {z : ℂ} (hT : ∀ i, (T.P i z).Monic) :</span>
+<span id="L93">  93      matterFn T z = 0 ↔ (∃ r, (T.P (G.redLab r) z).IsRoot (G.a r)) ∨</span>
+<span id="L94">  94        ∃ i j, G.arr i j ∧ ∃ y, (T.P i z).IsRoot y ∧ (T.P j z).IsRoot y := by</span>
+<span id="L95">  95    rw [matterFn, mul_eq_zero, Finset.prod_eq_zero_iff, Finset.prod_eq_zero_iff]</span>
+<span id="L96">  96    refine or_congr (by simp [IsRoot.def]) ⟨?_, ?_⟩</span>
+<span id="L97">  97    · rintro ⟨x, -, hx⟩</span>
+<span id="L98">  98      split_ifs at hx with ha</span>
+<span id="L99">  99      · exact ⟨x.1, x.2, ha, (resultant_eq_zero_iff_exists_isRoot (hT _)).1 hx⟩</span>
+<span id="L100"> 100      · exact absurd hx one_ne_zero</span>
+<span id="L101"> 101    · rintro ⟨i, j, ha, hy⟩</span>
+<span id="L102"> 102      refine ⟨(i, j), Finset.mem_univ _, ?_⟩</span>
+<span id="L103"> 103      rw [ite_eq_left ha]</span>
+<span id="L104"> 104      exact (resultant_eq_zero_iff_exists_isRoot (hT _)).2 hy</span>
+<span id="L105"> 105  </span>
+<span id="L106"> 106  /-- `rootFn` is zero exactly if the disk meets the root divisor: some `P i` has a multiple root. -/</span>
+<span id="L107"> 107  theorem rootFn_eq_zero_iff {T : DiskData G} {z : ℂ} (hT : ∀ i, (T.P i z).Monic) :</span>
+<span id="L108"> 108      rootFn T z = 0 ↔ ∃ i y, (T.P i z).IsRoot y ∧ (T.P i z).derivative.IsRoot y := by</span>
+<span id="L109"> 109    simp [rootFn, Finset.prod_eq_zero_iff, discr_eq_zero_iff_exists_isRoot (hT _)]</span>
+<span id="L110"> 110  </span>
+<span id="L111"> 111  namespace DiskData.AtPoint</span>
+<span id="L112"> 112  </span>
+<span id="L113"> 113  variable {T : DiskData G} {z : ℂ} {u y : Strand G → ℂ}</span>
+<span id="L114"> 114  </span>
+<span id="L115"> 115  theorem monic (h : T.AtPoint z u y) (i : Fin G.n) : (T.P i z).Monic := by</span>
+<span id="L116"> 116    rw [h.base]</span>
+<span id="L117"> 117    exact monic_prod_X_sub_C _ _</span>
+<span id="L118"> 118  </span>
+<span id="L119"> 119  theorem isRoot_iff (h : T.AtPoint z u y) (i : Fin G.n) (x : ℂ) :</span>
+<span id="L120"> 120      (T.P i z).IsRoot x ↔ ∃ α, x = y ⟨i, α⟩ := by</span>
+<span id="L121"> 121    rw [h.base, IsRoot.def, eval_prod, Finset.prod_eq_zero_iff]</span>
+<span id="L122"> 122    simp [sub_eq_zero]</span>
+<span id="L123"> 123  </span>
+<span id="L124"> 124  /-- In coordinates, `matterFn` is zero exactly on the walls `y_p = a_r` and `y_p = y_q`, for `r`</span>
+<span id="L125"> 125  with the label of `p` and for an arrow from the label of `p` to the label of `q`. -/</span>
+<span id="L126"> 126  theorem matterFn_eq_zero_iff (h : T.AtPoint z u y) :</span>
+<span id="L127"> 127      matterFn T z = 0 ↔ (∃ p r, G.redLab r = p.1 ∧ y p = G.a r) ∨</span>
+<span id="L128"> 128        ∃ p q, G.arr p.1 q.1 ∧ y p = y q := by</span>
+<span id="L129"> 129    rw [Coulomb.matterFn_eq_zero_iff h.monic]</span>
+<span id="L130"> 130    simp only [h.isRoot_iff]</span>
+<span id="L131"> 131    refine or_congr ⟨?_, ?_⟩ ⟨?_, ?_⟩</span>
+<span id="L132"> 132    · rintro ⟨r, α, hr⟩</span>
+<span id="L133"> 133      exact ⟨⟨_, α⟩, r, rfl, hr.symm⟩</span>
+<span id="L134"> 134    · rintro ⟨⟨i, α⟩, r, rfl, hr⟩</span>
+<span id="L135"> 135      exact ⟨r, α, hr.symm⟩</span>
+<span id="L136"> 136    · rintro ⟨i, j, ha, _, ⟨α, rfl⟩, β, hβ⟩</span>
+<span id="L137"> 137      exact ⟨⟨i, α⟩, ⟨j, β⟩, ha, hβ⟩</span>
+<span id="L138"> 138    · rintro ⟨⟨i, α⟩, ⟨j, β⟩, ha, e⟩</span>
+<span id="L139"> 139      exact ⟨i, j, ha, _, ⟨α, rfl⟩, β, e⟩</span>
+<span id="L140"> 140  </span>
+<span id="L141"> 141  /-- In coordinates, `rootFn` is zero exactly if two coordinates `y_p`, `y_q` with the same label are</span>
+<span id="L142"> 142  equal. -/</span>
+<span id="L143"> 143  theorem rootFn_eq_zero_iff (h : T.AtPoint z u y) :</span>
+<span id="L144"> 144      rootFn T z = 0 ↔ ∃ p q, p ≠ q ∧ p.1 = q.1 ∧ y p = y q := by</span>
+<span id="L145"> 145    rw [Coulomb.rootFn_eq_zero_iff h.monic]</span>
+<span id="L146"> 146    constructor</span>
+<span id="L147"> 147    · rintro ⟨i, x, hx, hx&#x27;⟩</span>
+<span id="L148"> 148      obtain ⟨α, rfl⟩ := (h.isRoot_iff i x).1 hx</span>
+<span id="L149"> 149      by_contra! hne</span>
+<span id="L150"> 150      rw [h.base] at hx&#x27;</span>
+<span id="L151"> 151      refine eval_derivative_prod_ne_zero (y := fun β ↦ y ⟨i, β⟩) (fun β γ e ↦ ?_) α hx&#x27;</span>
+<span id="L152"> 152      by_contra hβ</span>
+<span id="L153"> 153      exact hne ⟨i, β⟩ ⟨i, γ⟩ (by simpa using hβ) rfl e</span>
+<span id="L154"> 154    · rintro ⟨⟨i, α⟩, ⟨j, β⟩, hne, hl, e⟩</span>
+<span id="L155"> 155      obtain rfl : i = j := hl</span>
+<span id="L156"> 156      have hαβ : α ≠ β := fun e&#x27; ↦ hne (by rw [e&#x27;])</span>
+<span id="L157"> 157      refine ⟨i, y ⟨i, α⟩, (h.isRoot_iff _ _).2 ⟨α, rfl⟩, ?_⟩</span>
+<span id="L158"> 158      have hP : T.P i z = (X - C (y ⟨i, α⟩)) * ((X - C (y ⟨i, α⟩)) *</span>
+<span id="L159"> 159          ∏ γ ∈ (Finset.univ.erase α).erase β, (X - C (y ⟨i, γ⟩))) := by</span>
+<span id="L160"> 160        rw [h.base, ← Finset.mul_prod_erase _ _ (Finset.mem_univ α),</span>
+<span id="L161"> 161          ← Finset.mul_prod_erase (Finset.univ.erase α) _</span>
+<span id="L162"> 162            (Finset.mem_erase.2 ⟨hαβ.symm, Finset.mem_univ β⟩), ← e]</span>
+<span id="L163"> 163      rw [hP]</span>
+<span id="L164"> 164      simp [IsRoot.def, derivative_mul]</span>
+<span id="L165"> 165  </span>
+<span id="L166"> 166  /-- The sum of the coordinates `u_{i,α}` over `α` is the coefficient of `t ^ (d i - 1)` in `Q i`,</span>
+<span id="L167"> 167  at a point where the `y_{i,α}` are distinct. -/</span>
+<span id="L168"> 168  theorem sum_u (h : T.AtPoint z u y) (i : Fin G.n)</span>
+<span id="L169"> 169      (hy : Function.Injective fun α ↦ y ⟨i, α⟩) (hQ : (T.Q i z).degree &lt; G.d i) :</span>
+<span id="L170"> 170      ∑ α, u ⟨i, α⟩ = (T.Q i z).coeff (G.d i - 1) := by</span>
+<span id="L171"> 171    rw [← superpotential hy hQ]</span>
+<span id="L172"> 172    refine Finset.sum_congr rfl fun α _ ↦ ?_</span>
+<span id="L173"> 173    have hf := h.fibre ⟨i, α⟩</span>
+<span id="L174"> 174    rw [h.base] at hf</span>
+<span id="L175"> 175    exact (eq_div_iff (eval_derivative_prod_ne_zero hy α)).2 hf.symm</span>
+<span id="L176"> 176  </span>
+<span id="L177"> 177  /-- **The superpotential** `W = ∑ u_p` of Theorem 1.2 on a family of pairs: it is the sum of the</span>
+<span id="L178"> 178  coefficients of `t ^ (d i - 1)` in `Q i`. These are holomorphic functions on a weak disk, so that</span>
+<span id="L179"> 179  `W` has no pole where the disk meets the root divisor. -/</span>
+<span id="L180"> 180  theorem sum_u_eq (h : T.AtPoint z u y) (hy : rootFn T z ≠ 0)</span>
+<span id="L181"> 181      (hQ : ∀ i, (T.Q i z).degree &lt; G.d i) :</span>
+<span id="L182"> 182      ∑ p, u p = ∑ i, (T.Q i z).coeff (G.d i - 1) := by</span>
+<span id="L183"> 183    rw [Fintype.sum_sigma]</span>
+<span id="L184"> 184    refine Finset.sum_congr rfl fun i _ ↦ h.sum_u i (fun α β e ↦ ?_) (hQ i)</span>
+<span id="L185"> 185    by_contra hne</span>
+<span id="L186"> 186    exact hy (h.rootFn_eq_zero_iff.2 ⟨⟨i, α⟩, ⟨i, β⟩, by simpa using hne, rfl, e⟩)</span>
+<span id="L187"> 187  </span>
+<span id="L188"> 188  end DiskData.AtPoint</span>
+<span id="L189"> 189  </span>
+<span id="L190"> 190  /-! ### Points of a wrapped Lagrangian -/</span>
+<span id="L191"> 191  </span>
+<span id="L192"> 192  /-- Equal values of `exp (a + i b)` have equal `a`, and the `b` differ by a multiple of `2π`. -/</span>
+<span id="L193"> 193  theorem exp_add_mul_I_inj {a b a&#x27; b&#x27; : ℝ}</span>
+<span id="L194"> 194      (h : Complex.exp (a + b * Complex.I) = Complex.exp (a&#x27; + b&#x27; * Complex.I)) :</span>
+<span id="L195"> 195      a = a&#x27; ∧ ∃ m : ℤ, b - b&#x27; = 2 * π * m := by</span>
+<span id="L196"> 196    obtain ⟨m, hm⟩ := Complex.exp_eq_exp_iff_exists_int.1 h</span>
+<span id="L197"> 197    have h₁ : a = a&#x27; := by simpa using congrArg Complex.re hm</span>
+<span id="L198"> 198    have h₂ : b = b&#x27; + m * (2 * π) := by simpa using congrArg Complex.im hm</span>
+<span id="L199"> 199    exact ⟨h₁, m, by linarith⟩</span>
+<span id="L200"> 200  </span>
+<span id="L201"> 201  /-- The Lagrangian `T_c^w` lies over `T_O`: two coordinates `y_p` with linked labels are</span>
+<span id="L202"> 202  different. -/</span>
+<span id="L203"> 203  theorem Wrapped.eq_of_y_eq (L : Wrapped stop c) {ρ ρ&#x27; : Strand G → ℝ} {p q : Strand G}</span>
+<span id="L204"> 204      (hl : Linked p.1 q.1) (h : L.y ρ p = L.y ρ&#x27; q) : p = q ∧ ρ p = ρ&#x27; q := by</span>
+<span id="L205"> 205    obtain ⟨hρ, m, hm⟩ := exp_add_mul_I_inj h</span>
+<span id="L206"> 206    refine ⟨?_, hρ⟩</span>
+<span id="L207"> 207    by_contra hne</span>
+<span id="L208"> 208    rw [← hρ] at hm</span>
+<span id="L209"> 209    exact (L.avoids_strand p q hne hl (ρ p)).1 m hm</span>
+<span id="L210"> 210  </span>
+<span id="L211"> 211  /-- The Lagrangian `T_c^w` lies over `T_O`: a coordinate `y_p` is different from the red points</span>
+<span id="L212"> 212  with the label of `p`. -/</span>
+<span id="L213"> 213  theorem Wrapped.y_ne_red (L : Wrapped stop c) (ρ : Strand G → ℝ) {p : Strand G} {r : G.Red}</span>
+<span id="L214"> 214      (hl : G.redLab r = p.1) : L.y ρ p ≠ G.a r := by</span>
+<span id="L215"> 215    intro h</span>
+<span id="L216"> 216    obtain ⟨hρ, m, hm⟩ := exp_add_mul_I_inj h</span>
+<span id="L217"> 217    rw [hρ] at hm</span>
+<span id="L218"> 218    exact (L.avoids_red p r hl).1 m hm</span>
+<span id="L219"> 219  </span>
+<span id="L220"> 220  namespace DiskData.On</span>
+<span id="L221"> 221  </span>
+<span id="L222"> 222  variable {T : DiskData G} {z : ℂ} {L : Wrapped stop c} {ρ r ρ&#x27; r&#x27; : Strand G → ℝ}</span>
+<span id="L223"> 223  </span>
+<span id="L224"> 224  /-- Where a family lies on a wrapped Lagrangian it does not meet a matter divisor. -/</span>
+<span id="L225"> 225  theorem matterFn_ne_zero (h : T.On z L ρ r) : matterFn T z ≠ 0 := by</span>
+<span id="L226"> 226    rw [Ne, DiskData.AtPoint.matterFn_eq_zero_iff h]</span>
+<span id="L227"> 227    rintro (⟨p, s, hl, e⟩ | ⟨p, q, ha, e⟩)</span>
+<span id="L228"> 228    · exact L.y_ne_red ρ hl e</span>
+<span id="L229"> 229    · obtain rfl := (L.eq_of_y_eq (Or.inr (Or.inl ha)) e).1</span>
+<span id="L230"> 230      exact G.irrefl _ ha</span>
+<span id="L231"> 231  </span>
+<span id="L232"> 232  /-- Where a family lies on a wrapped Lagrangian it does not meet the root divisor. -/</span>
+<span id="L233"> 233  theorem rootFn_ne_zero (h : T.On z L ρ r) : rootFn T z ≠ 0 := by</span>
+<span id="L234"> 234    rw [Ne, DiskData.AtPoint.rootFn_eq_zero_iff h]</span>
+<span id="L235"> 235    rintro ⟨p, q, hne, hl, e⟩</span>
+<span id="L236"> 236    exact hne (L.eq_of_y_eq (Or.inl hl) e).1</span>
+<span id="L237"> 237  </span>
+<span id="L238"> 238  /-- The coordinates `(ρ, r)` of a point of a wrapped Lagrangian are determined by the pair of</span>
+<span id="L239"> 239  polynomials. So a pair of polynomials is one point of the Lagrangian, although the strands of `c`</span>
+<span id="L240"> 240  are numbered. -/</span>
+<span id="L241"> 241  theorem eq_of_on (h : T.On z L ρ r) (h&#x27; : T.On z L ρ&#x27; r&#x27;) : ρ = ρ&#x27; ∧ r = r&#x27; := by</span>
+<span id="L242"> 242    have hy : ∀ p, ρ p = ρ&#x27; p := fun p ↦ by</span>
+<span id="L243"> 243      obtain ⟨α, hα⟩ := (DiskData.AtPoint.isRoot_iff h&#x27; p.1 (L.y ρ p)).1</span>
+<span id="L244"> 244        ((DiskData.AtPoint.isRoot_iff h p.1 _).2 ⟨p.2, rfl⟩)</span>
+<span id="L245"> 245      obtain ⟨e, e&#x27;⟩ := L.eq_of_y_eq (p := p) (q := ⟨p.1, α⟩) (Or.inl rfl) hα</span>
+<span id="L246"> 246      rwa [← e] at e&#x27;</span>
+<span id="L247"> 247    obtain rfl : ρ = ρ&#x27; := funext hy</span>
+<span id="L248"> 248    refine ⟨rfl, funext fun p ↦ ?_⟩</span>
+<span id="L249"> 249    have hne : (T.P p.1 z).derivative.eval (L.y ρ p) ≠ 0 := by</span>
+<span id="L250"> 250      rw [h.base]</span>
+<span id="L251"> 251      refine eval_derivative_prod_ne_zero (y := fun β ↦ L.y ρ ⟨p.1, β⟩) (fun β γ e ↦ ?_) p.2</span>
+<span id="L252"> 252      simpa using (L.eq_of_y_eq (p := ⟨p.1, β⟩) (q := ⟨p.1, γ⟩) (Or.inl rfl) e).1</span>
+<span id="L253"> 253    exact (exp_add_mul_I_inj (mul_right_cancel₀ hne ((h.fibre p).symm.trans (h&#x27;.fibre p)))).1</span>
+<span id="L254"> 254  </span>
+<span id="L255"> 255  end DiskData.On</span>
+<span id="L256"> 256  </span>
+<span id="L257"> 257  /-! ### Holomorphic dependence on the point of the disk -/</span>
+<span id="L258"> 258  </span>
+<span id="L259"> 259  theorem closure_𝔻 : closure 𝔻 = 𝔻c := closure_ball 0 one_ne_zero</span>
+<span id="L260"> 260  </span>
+<span id="L261"> 261  theorem isOpen_𝔻 : IsOpen 𝔻 := Metric.isOpen_ball</span>
+<span id="L262"> 262  </span>
+<span id="L263"> 263  theorem 𝔻_subset_𝔻c : 𝔻 ⊆ 𝔻c := Metric.ball_subset_closedBall</span>
+<span id="L264"> 264  </span>
+<span id="L265"> 265  section DiffContOnCl</span>
+<span id="L266"> 266  </span>
+<span id="L267"> 267  variable {s : Set ℂ} {f g : ℂ → ℂ}</span>
+<span id="L268"> 268  </span>
+<span id="L269"> 269  theorem diffContOnCl_congr (hf : DiffContOnCl ℂ f s) (h : EqOn g f (closure s)) :</span>
+<span id="L270"> 270      DiffContOnCl ℂ g s :=</span>
+<span id="L271"> 271    ⟨hf.differentiableOn.congr fun _ hz ↦ h (subset_closure hz), hf.continuousOn.congr h⟩</span>
+<span id="L272"> 272  </span>
+<span id="L273"> 273  theorem diffContOnCl_mul (hf : DiffContOnCl ℂ f s) (hg : DiffContOnCl ℂ g s) :</span>
+<span id="L274"> 274      DiffContOnCl ℂ (fun z ↦ f z * g z) s :=</span>
+<span id="L275"> 275    hf.smul hg</span>
+<span id="L276"> 276  </span>
+<span id="L277"> 277  theorem diffContOnCl_finsetSum {ι : Type*} (t : Finset ι) {f : ι → ℂ → ℂ}</span>
+<span id="L278"> 278      (hf : ∀ i ∈ t, DiffContOnCl ℂ (f i) s) : DiffContOnCl ℂ (fun z ↦ ∑ i ∈ t, f i z) s :=</span>
+<span id="L279"> 279    ⟨DifferentiableOn.fun_sum fun i hi ↦ (hf i hi).differentiableOn,</span>
+<span id="L280"> 280      continuousOn_finsetSum _ fun i hi ↦ (hf i hi).continuousOn⟩</span>
+<span id="L281"> 281  </span>
+<span id="L282"> 282  theorem diffContOnCl_finsetProd {ι : Type*} (t : Finset ι) {f : ι → ℂ → ℂ}</span>
+<span id="L283"> 283      (hf : ∀ i ∈ t, DiffContOnCl ℂ (f i) s) : DiffContOnCl ℂ (fun z ↦ ∏ i ∈ t, f i z) s :=</span>
+<span id="L284"> 284    ⟨DifferentiableOn.fun_finsetProd fun i hi ↦ (hf i hi).differentiableOn,</span>
+<span id="L285"> 285      continuousOn_finsetProd _ fun i hi ↦ (hf i hi).continuousOn⟩</span>
+<span id="L286"> 286  </span>
+<span id="L287"> 287  /-- The resultant, at fixed degrees, of two families with holomorphic coefficients. -/</span>
+<span id="L288"> 288  theorem diffContOnCl_resultant {P Q : ℂ → ℂ[X]} (m n : ℕ)</span>
+<span id="L289"> 289      (hP : ∀ k, DiffContOnCl ℂ (fun z ↦ (P z).coeff k) s)</span>
+<span id="L290"> 290      (hQ : ∀ k, DiffContOnCl ℂ (fun z ↦ (Q z).coeff k) s) :</span>
+<span id="L291"> 291      DiffContOnCl ℂ (fun z ↦ (P z).resultant (Q z) m n) s := by</span>
+<span id="L292"> 292    simp only [resultant, Matrix.det_apply&#x27;, sylvester, Matrix.of_apply]</span>
+<span id="L293"> 293    refine diffContOnCl_finsetSum _ fun σ _ ↦ diffContOnCl_mul diffContOnCl_const</span>
+<span id="L294"> 294      (diffContOnCl_finsetProd _ fun j _ ↦ ?_)</span>
+<span id="L295"> 295    induction j using Fin.addCases with</span>
+<span id="L296"> 296    | left j =&gt;</span>
+<span id="L297"> 297      simp only [Fin.addCases_left]</span>
+<span id="L298"> 298      split_ifs</span>
+<span id="L299"> 299      exacts [hQ _, diffContOnCl_const]</span>
+<span id="L300"> 300    | right j =&gt;</span>
+<span id="L301"> 301      simp only [Fin.addCases_right]</span>
+<span id="L302"> 302      split_ifs</span>
+<span id="L303"> 303      exacts [hP _, diffContOnCl_const]</span>
+<span id="L304"> 304  </span>
+<span id="L305"> 305  end DiffContOnCl</span>
+<span id="L306"> 306  </span>
+<span id="L307"> 307  namespace IsWeakDisk</span>
+<span id="L308"> 308  </span>
+<span id="L309"> 309  variable {T : DiskData G}</span>
+<span id="L310"> 310  </span>
+<span id="L311"> 311  /-- The equation of the matter divisors is holomorphic along a weak disk. -/</span>
+<span id="L312"> 312  theorem diffContOnCl_matterFn (hT : IsWeakDisk T) : DiffContOnCl ℂ (matterFn T) 𝔻 := by</span>
+<span id="L313"> 313    refine diffContOnCl_mul (diffContOnCl_finsetProd _ fun r _ ↦ ?_)</span>
+<span id="L314"> 314      (diffContOnCl_finsetProd _ fun x _ ↦ ?_)</span>
+<span id="L315"> 315    · refine diffContOnCl_congr (diffContOnCl_finsetSum (Finset.range (G.d (G.redLab r) + 1))</span>
+<span id="L316"> 316        fun k _ ↦ (hT.holo (G.redLab r) k).1.smul_const (G.a r ^ k)) fun z hz ↦ ?_</span>
+<span id="L317"> 317      rw [closure_𝔻] at hz</span>
+<span id="L318"> 318      simp only [eval_eq_sum_range, (hT.monic _ z hz).2, smul_eq_mul]</span>
+<span id="L319"> 319    · split_ifs</span>
+<span id="L320"> 320      · refine diffContOnCl_congr (diffContOnCl_resultant (G.d x.1) (G.d x.2)</span>
+<span id="L321"> 321          (fun k ↦ (hT.holo x.1 k).1) fun k ↦ (hT.holo x.2 k).1) fun z hz ↦ ?_</span>
+<span id="L322"> 322        rw [closure_𝔻] at hz</span>
+<span id="L323"> 323        simp only [(hT.monic _ z hz).2]</span>
+<span id="L324"> 324      · exact diffContOnCl_const</span>
+<span id="L325"> 325  </span>
+<span id="L326"> 326  /-- The equation of the root divisor is holomorphic along a weak disk. -/</span>
+<span id="L327"> 327  theorem diffContOnCl_rootFn (hT : IsWeakDisk T) : DiffContOnCl ℂ (rootFn T) 𝔻 := by</span>
+<span id="L328"> 328    refine diffContOnCl_finsetProd _ fun i _ ↦ ?_</span>
+<span id="L329"> 329    obtain h0 | h0 := Nat.eq_zero_or_pos (G.d i)</span>
+<span id="L330"> 330    · refine diffContOnCl_congr (diffContOnCl_const (c := 1)) fun z hz ↦ ?_</span>
+<span id="L331"> 331      rw [closure_𝔻] at hz</span>
+<span id="L332"> 332      obtain ⟨hm, hd⟩ := hT.monic i z hz</span>
+<span id="L333"> 333      simp only [eq_one_of_monic_natDegree_zero hm (hd.trans h0)]</span>
+<span id="L334"> 334      rw [← C_1, discr_C]</span>
+<span id="L335"> 335    · refine diffContOnCl_congr ((diffContOnCl_const</span>
+<span id="L336"> 336        (c := ((-1) ^ (G.d i * (G.d i - 1) / 2) : ℂ))).smul</span>
+<span id="L337"> 337        (diffContOnCl_resultant (G.d i) (G.d i - 1) (fun k ↦ (hT.holo i k).1)</span>
+<span id="L338"> 338          (Q := fun z ↦ (T.P i z).derivative) fun k ↦ ?_)) fun z hz ↦ ?_</span>
+<span id="L339"> 339      · simp only [coeff_derivative]</span>
+<span id="L340"> 340        exact (hT.holo i (k + 1)).1.smul_const _</span>
+<span id="L341"> 341      · rw [closure_𝔻] at hz</span>
+<span id="L342"> 342        obtain ⟨hm, hd⟩ := hT.monic i z hz</span>
+<span id="L343"> 343        have h := resultant_deriv (natDegree_pos_iff_degree_pos.1 (hd ▸ h0))</span>
+<span id="L344"> 344        rw [hd, hm.leadingCoeff, mul_one] at h</span>
+<span id="L345"> 345        simp only [h, smul_eq_mul, ← mul_assoc, ← mul_pow]</span>
+<span id="L346"> 346        simp</span>
+<span id="L347"> 347  </span>
+<span id="L348"> 348  end IsWeakDisk</span>
+<span id="L349"> 349  </span>
+<span id="L350"> 350  /-- A function that is holomorphic in the open disk, continuous on the closed disk and without zeros</span>
+<span id="L351"> 351  on the circle has finitely many zeros. -/</span>
+<span id="L352"> 352  theorem finite_zeros_of_diffContOnCl {f : ℂ → ℂ} (hf : DiffContOnCl ℂ f 𝔻)</span>
+<span id="L353"> 353      (h : ∀ z ∈ Metric.sphere (0 : ℂ) 1, f z ≠ 0) : {z ∈ 𝔻 | f z = 0}.Finite := by</span>
+<span id="L354"> 354    by_contra hinf</span>
+<span id="L355"> 355    have hc : ContinuousOn f 𝔻c := closure_𝔻 ▸ hf.continuousOn</span>
+<span id="L356"> 356    obtain ⟨z₀, hz₀, hacc⟩ := Set.Infinite.exists_accPt_of_subset_isCompact hinf</span>
+<span id="L357"> 357      (isCompact_closedBall (0 : ℂ) 1) fun z hz ↦ 𝔻_subset_𝔻c hz.1</span>
+<span id="L358"> 358    rw [accPt_iff_frequently_nhdsNE] at hacc</span>
+<span id="L359"> 359    have h0 : f z₀ = 0 := by</span>
+<span id="L360"> 360      have hcl : IsClosed (𝔻c ∩ f ⁻¹&#x27; {0}) :=</span>
+<span id="L361"> 361        hc.preimage_isClosed_of_isClosed Metric.isClosed_closedBall isClosed_singleton</span>
+<span id="L362"> 362      have : z₀ ∈ closure (𝔻c ∩ f ⁻¹&#x27; {0}) :=</span>
+<span id="L363"> 363        mem_closure_iff_frequently.2 ((hacc.filter_mono nhdsWithin_le_nhds).mono</span>
+<span id="L364"> 364          fun z hz ↦ ⟨𝔻_subset_𝔻c hz.1, hz.2⟩)</span>
+<span id="L365"> 365      exact (hcl.closure_eq ▸ this).2</span>
+<span id="L366"> 366    have hz : z₀ ∈ 𝔻 := by</span>
+<span id="L367"> 367      rcases (Metric.mem_closedBall.1 hz₀).lt_or_eq with h&#x27; | h&#x27;</span>
+<span id="L368"> 368      · exact h&#x27;</span>
+<span id="L369"> 369      · exact absurd h0 (h z₀ h&#x27;)</span>
+<span id="L370"> 370    have he : EqOn f 0 𝔻 :=</span>
+<span id="L371"> 371      (hf.differentiableOn.analyticOnNhd isOpen_𝔻).eqOn_zero_of_preconnected_of_frequently_eq_zero</span>
+<span id="L372"> 372        (convex_ball (0 : ℂ) 1).isPreconnected hz (hacc.mono fun z hz ↦ hz.2)</span>
+<span id="L373"> 373    have he&#x27; : EqOn f 0 𝔻c := he.of_subset_closure hc continuousOn_const 𝔻_subset_𝔻c</span>
+<span id="L374"> 374      closure_𝔻.ge</span>
+<span id="L375"> 375    exact h 1 (by simp) (he&#x27; (by simp [𝔻c]))</span>
+<span id="L376"> 376  </span>
+<span id="L377"> 377  /-- Each point of the circle lies on one of the three arcs of a triangle. -/</span>
+<span id="L378"> 378  theorem mem_arc_of_mem_sphere {z : ℂ} (hz : z ∈ Metric.sphere (0 : ℂ) 1) :</span>
+<span id="L379"> 379      z ∈ arc 0 (2 * π / 3) ∨ z ∈ arc (2 * π / 3) (4 * π / 3) ∨ z ∈ arc (4 * π / 3) (2 * π) := by</span>
+<span id="L380"> 380    obtain ⟨t, h0, h1, rfl⟩ : ∃ t : ℝ, 0 ≤ t ∧ t ≤ 2 * π ∧ Complex.exp (t * Complex.I) = z := by</span>
+<span id="L381"> 381      have hz&#x27; : Complex.exp (z.arg * Complex.I) = z := by</span>
+<span id="L382"> 382        have := Complex.norm_mul_exp_arg_mul_I z</span>
+<span id="L383"> 383        rwa [mem_sphere_zero_iff_norm.1 hz, Complex.ofReal_one, one_mul] at this</span>
+<span id="L384"> 384      obtain ⟨h₁, h₂⟩ := Complex.arg_mem_Ioc z</span>
+<span id="L385"> 385      obtain h | h := le_total 0 z.arg</span>
+<span id="L386"> 386      · exact ⟨z.arg, h, by linarith [Real.pi_pos], hz&#x27;⟩</span>
+<span id="L387"> 387      · refine ⟨z.arg + 2 * π, by linarith [Real.pi_pos], by linarith, ?_⟩</span>
+<span id="L388"> 388        push_cast</span>
+<span id="L389"> 389        rw [add_mul, Complex.exp_add, Complex.exp_two_pi_mul_I, mul_one, hz&#x27;]</span>
+<span id="L390"> 390    obtain h | h := le_total t (2 * π / 3)</span>
+<span id="L391"> 391    · exact Or.inl ⟨t, ⟨h0, h⟩, rfl⟩</span>
+<span id="L392"> 392    obtain h&#x27; | h&#x27; := le_total t (4 * π / 3)</span>
+<span id="L393"> 393    · exact Or.inr (Or.inl ⟨t, ⟨h, h&#x27;⟩, rfl⟩)</span>
+<span id="L394"> 394    · exact Or.inr (Or.inr ⟨t, ⟨h&#x27;, h1⟩, rfl⟩)</span>
+<span id="L395"> 395  </span>
+<span id="L396"> 396  namespace IsWeakTriangle</span>
+<span id="L397"> 397  </span>
+<span id="L398"> 398  variable {L₁ : Wrapped stop c₁} {L₂ : Wrapped stop c₂} {L₃ : Wrapped stop c₃} {T : DiskData G}</span>
+<span id="L399"> 399  </span>
+<span id="L400"> 400  /-- A weak triangle does not meet the divisors on the boundary of the disk. -/</span>
+<span id="L401"> 401  theorem ne_zero_of_mem_sphere (hT : IsWeakTriangle L₁ L₂ L₃ T) {z : ℂ}</span>
+<span id="L402"> 402      (hz : z ∈ Metric.sphere (0 : ℂ) 1) : matterFn T z ≠ 0 ∧ rootFn T z ≠ 0 := by</span>
+<span id="L403"> 403    obtain h | h | h := mem_arc_of_mem_sphere hz</span>
+<span id="L404"> 404    · obtain ⟨ρ, r, h⟩ := hT.arc₁ z h</span>
+<span id="L405"> 405      exact ⟨h.matterFn_ne_zero, h.rootFn_ne_zero⟩</span>
+<span id="L406"> 406    · obtain ⟨ρ, r, h⟩ := hT.arc₂ z h</span>
+<span id="L407"> 407      exact ⟨h.matterFn_ne_zero, h.rootFn_ne_zero⟩</span>
+<span id="L408"> 408    · obtain ⟨ρ, r, h⟩ := hT.arc₃ z h</span>
+<span id="L409"> 409      exact ⟨h.matterFn_ne_zero, h.rootFn_ne_zero⟩</span>
+<span id="L410"> 410  </span>
+<span id="L411"> 411  /-- A weak triangle meets the matter divisors in finitely many points and the root divisor in</span>
+<span id="L412"> 412  finitely many points, so that the intersection numbers of Section 7 and Section 8 are numbers of</span>
+<span id="L413"> 413  points of finite sets. -/</span>
+<span id="L414"> 414  theorem finite_zeros (hT : IsWeakTriangle L₁ L₂ L₃ T) :</span>
+<span id="L415"> 415      {z ∈ 𝔻 | matterFn T z = 0}.Finite ∧ {z ∈ 𝔻 | rootFn T z = 0}.Finite :=</span>
+<span id="L416"> 416    ⟨finite_zeros_of_diffContOnCl hT.diffContOnCl_matterFn fun _ hz ↦ (hT.ne_zero_of_mem_sphere hz).1,</span>
+<span id="L417"> 417      finite_zeros_of_diffContOnCl hT.diffContOnCl_rootFn fun _ hz ↦ (hT.ne_zero_of_mem_sphere hz).2⟩</span>
+<span id="L418"> 418  </span>
+<span id="L419"> 419  /-- The points over arrows `(i) → (j)` at which `u` is zero on the strand of label `(i)` are</span>
+<span id="L420"> 420  finitely many. Their number gives the sign of a triangle. -/</span>
+<span id="L421"> 421  theorem finite_tail (hT : IsWeakTriangle L₁ L₂ L₃ T) :</span>
+<span id="L422"> 422      {z ∈ 𝔻 | ∃ i j y, G.arr i j ∧ (T.P i z).IsRoot y ∧ (T.P j z).IsRoot y ∧</span>
+<span id="L423"> 423        (T.Q i z).IsRoot y}.Finite := by</span>
+<span id="L424"> 424    refine hT.finite_zeros.1.subset ?_</span>
+<span id="L425"> 425    rintro z ⟨hz, i, j, y, ha, hi, hj, -⟩</span>
+<span id="L426"> 426    exact ⟨hz, (matterFn_eq_zero_iff fun k ↦ (hT.monic k z (𝔻_subset_𝔻c hz)).1).2</span>
+<span id="L427"> 427      (Or.inr ⟨i, j, ha, y, hi, hj⟩)⟩</span>
+<span id="L428"> 428  </span>
+<span id="L429"> 429  end IsWeakTriangle</span>
+<span id="L430"> 430  </span>
+<span id="L431"> 431  end Coulomb</span>
+<span id="L432"> 432  </span>
+<span id="L433"> 433  end</span></pre>

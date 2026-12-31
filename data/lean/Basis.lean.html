@@ -1,0 +1,218 @@
+<!doctype html><meta charset="utf-8"><title>Basis.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import CoulombFloer.LastCrossing</span>
+<span id="L9">   9  public import CoulombFloer.Representation</span>
+<span id="L10">  10  </span>
+<span id="L11">  11  /-!</span>
+<span id="L12">  12  # The taut diagrams are linearly independent</span>
+<span id="L13">  13  </span>
+<span id="L14">  14  By Lemma 4.10 the weighted taut diagrams with `k` crossings of equal label form a basis of the</span>
+<span id="L15">  15  `k`-th graded piece of the morphisms of the KLRW category over `ℂ[η, ħ]`. So all weighted taut</span>
+<span id="L16">  16  diagrams together form a basis of the morphisms. This file proves that every weighted taut diagram</span>
+<span id="L17">  17  is drawn by a chain of elementary diagrams, and that the classes of such chains are linearly</span>
+<span id="L18">  18  independent over a domain with `η` and `ħ` different from `0`. It does not prove that they span the</span>
+<span id="L19">  19  morphisms.</span>
+<span id="L20">  20  </span>
+<span id="L21">  21  ## Main statements</span>
+<span id="L22">  22  </span>
+<span id="L23">  23  * `Coulomb.exists_represents`: every weighted taut diagram is represented by a chain.</span>
+<span id="L24">  24  * `Coulomb.linearIndependent_taut`: the classes of the taut diagrams are linearly independent.</span>
+<span id="L25">  25  * `Coulomb.linearIndependent_of_sub_mem`: the same for morphisms that agree with the taut diagrams</span>
+<span id="L26">  26    up to diagrams with fewer crossings of equal label.</span>
+<span id="L27">  27  -/</span>
+<span id="L28">  28  </span>
+<span id="L29">  29  @[expose] public noncomputable section</span>
+<span id="L30">  30  </span>
+<span id="L31">  31  open CategoryTheory</span>
+<span id="L32">  32  </span>
+<span id="L33">  33  namespace Coulomb</span>
+<span id="L34">  34  </span>
+<span id="L35">  35  variable {G : FramedQuiver}</span>
+<span id="L36">  36  </span>
+<span id="L37">  37  /-- Every weighted taut diagram of Definition 4.2 is represented by a chain of elementary</span>
+<span id="L38">  38  diagrams. -/</span>
+<span id="L39">  39  theorem exists_represents (c c&#x27; : Config G) (D : WDiag G) : ∃ w : Word c c&#x27;, w.Represents D := by</span>
+<span id="L40">  40    obtain ⟨v, hv⟩ := D.toDiag.exists_isTaut c c&#x27;</span>
+<span id="L41">  41    exact ⟨_, v, hv, rfl⟩</span>
+<span id="L42">  42  </span>
+<span id="L43">  43  /-- The monomial of the dots of a weighted diagram. -/</span>
+<span id="L44">  44  def dotMonomial {K : Type} [CommRing K] (y : Strand G → K) (wt : Strand G → ℕ) : K :=</span>
+<span id="L45">  45    ∏ p, y p ^ wt p</span>
+<span id="L46">  46  </span>
+<span id="L47">  47  section Field</span>
+<span id="L48">  48  </span>
+<span id="L49">  49  variable {K : Type} [Field K] (y : Strand G → K) (η ħ : K) {c c&#x27; : Config G}</span>
+<span id="L50">  50  </span>
+<span id="L51">  51  theorem pathOp_dots (l : List (Strand G)) :</span>
+<span id="L52">  52      pathOp y η ħ (l.foldr (fun p (w : Word c c) ↦ dotW c p ≫ w)</span>
+<span id="L53">  53        (𝟙 ((Paths.of (Config G)).obj c))) (vec Diag.one) =</span>
+<span id="L54">  54        (l.map y).prod • vec Diag.one := by</span>
+<span id="L55">  55    induction l with</span>
+<span id="L56">  56    | nil =&gt; exact (one_smul K _).symm</span>
+<span id="L57">  57    | cons p l ih =&gt;</span>
+<span id="L58">  58      rw [List.foldr_cons, pathOp_word_comp, LinearMap.comp_apply, pathOp_dotW, mulOp_vec,</span>
+<span id="L59">  59        Diag.val_one, map_smul, ih, smul_smul, List.map_cons, List.prod_cons]</span>
+<span id="L60">  60  </span>
+<span id="L61">  61  theorem pathOp_dotsW (wt : Strand G → ℕ) :</span>
+<span id="L62">  62      pathOp y η ħ (dotsW c wt) (vec Diag.one) = dotMonomial y wt • vec Diag.one := by</span>
+<span id="L63">  63    have h : (((Finset.univ : Finset (Strand G)).toList.flatMap</span>
+<span id="L64">  64        fun p ↦ List.replicate (wt p) p).map y).prod = dotMonomial y wt := by</span>
+<span id="L65">  65      unfold dotMonomial</span>
+<span id="L66">  66      rw [← Finset.prod_map_toList]</span>
+<span id="L67">  67      induction (Finset.univ : Finset (Strand G)).toList with</span>
+<span id="L68">  68      | nil =&gt; rfl</span>
+<span id="L69">  69      | cons p l ih =&gt; simp [ih]</span>
+<span id="L70">  70    rw [← h]</span>
+<span id="L71">  71    exact pathOp_dots y η ħ _</span>
+<span id="L72">  72  </span>
+<span id="L73">  73  /-- The leading term of the operator of a chain that represents a weighted taut diagram. -/</span>
+<span id="L74">  74  theorem Word.Represents.exists_lead {w : Word c c&#x27;} {D : WDiag G} (h : w.Represents D) :</span>
+<span id="L75">  75      ∃ l, Chain c.lev l (D.toDiag.lev c&#x27;) ∧</span>
+<span id="L76">  76        pathOp y η ħ w (vec Diag.one) - (dotMonomial y D.wt * leadProd y η ħ l) • vec D.toDiag ∈</span>
+<span id="L77">  77          low K c c&#x27; (D.toDiag.sameCross c c&#x27;) := by</span>
+<span id="L78">  78    obtain ⟨v, hv, rfl⟩ := h</span>
+<span id="L79">  79    obtain ⟨l, h₁, h₂⟩ := hv.exists_lead y η ħ</span>
+<span id="L80">  80    refine ⟨l, h₁, ?_⟩</span>
+<span id="L81">  81    have h₃ := Submodule.smul_mem _ (dotMonomial y D.wt) h₂</span>
+<span id="L82">  82    rwa [smul_sub, smul_smul, ← map_smul, ← pathOp_dotsW y η ħ (c := c), ← LinearMap.comp_apply,</span>
+<span id="L83">  83      ← pathOp_word_comp] at h₃</span>
+<span id="L84">  84  </span>
+<span id="L85">  85  /-- The coefficient of a diagram `X` in the operator of a chain that represents `D`, if `D` has at</span>
+<span id="L86">  86  most as many crossings of equal label as `X`. -/</span>
+<span id="L87">  87  theorem Word.Represents.apply_eq {w : Word c c&#x27;} {D : WDiag G} (h : w.Represents D) {X : Diag G}</span>
+<span id="L88">  88      (hX : D.toDiag.sameCross c c&#x27; ≤ X.sameCross c c&#x27;) {l : List (Crossing (Pt G))}</span>
+<span id="L89">  89      (hl : Chain c.lev l (X.lev c&#x27;)) [Decidable (D.toDiag = X)] :</span>
+<span id="L90">  90      pathOp y η ħ w (vec Diag.one) X =</span>
+<span id="L91">  91        if D.toDiag = X then dotMonomial y D.wt * leadProd y η ħ l else 0 := by</span>
+<span id="L92">  92    obtain ⟨l&#x27;, h₁, h₂⟩ := h.exists_lead y η ħ</span>
+<span id="L93">  93    have h₃ := apply_eq_zero_of_mem_low h₂ hX</span>
+<span id="L94">  94    rw [sub_apply, smul_apply, sub_eq_zero] at h₃</span>
+<span id="L95">  95    rw [h₃]</span>
+<span id="L96">  96    split_ifs with e</span>
+<span id="L97">  97    · subst e</span>
+<span id="L98">  98      rw [lead_prod_eq y η ħ hl h₁, vec, Finsupp.single_eq_same, smul_eq_mul, mul_one]</span>
+<span id="L99">  99    · rw [vec, Finsupp.single_eq_of_ne (Ne.symm e), smul_zero]</span>
+<span id="L100"> 100  </span>
+<span id="L101"> 101  variable {R : Type} [CommRing R] [Algebra R K] {a b : R}</span>
+<span id="L102"> 102  </span>
+<span id="L103"> 103  theorem Word.CrossLE.pathOp_mem_low {w : Word c c&#x27;} {k : ℕ} (h : w.CrossLE k) :</span>
+<span id="L104"> 104      pathOp y η ħ w (vec Diag.one) ∈ low K c c&#x27; (k + 1) := by</span>
+<span id="L105"> 105    induction h with</span>
+<span id="L106"> 106    | nil k =&gt;</span>
+<span id="L107"> 107      exact vec_mem_low (by rw [Diag.sameCross_one]; exact Nat.succ_pos _)</span>
+<span id="L108"> 108    | dot w p k _ ih =&gt;</span>
+<span id="L109"> 109      refine map_low_le (f := mulOp fun X ↦ X.val y (.inl p)) (fun X hX ↦ ?_) ih</span>
+<span id="L110"> 110      rw [mulOp_vec]</span>
+<span id="L111"> 111      exact Submodule.smul_mem _ _ (vec_mem_low hX)</span>
+<span id="L112"> 112    | move w E h k _ ih =&gt;</span>
+<span id="L113"> 113      have := moveOp_mem_low y η ħ h ih</span>
+<span id="L114"> 114      rwa [Nat.add_right_comm] at this</span>
+<span id="L115"> 115  </span>
+<span id="L116"> 116  /-- The representation respects the crossing number filtration. -/</span>
+<span id="L117"> 117  theorem repHom_mem_low (hy : Function.Injective y) {n : ℕ}</span>
+<span id="L118"> 118      {f : klrwObj R a b c ⟶ klrwObj R a b c&#x27;} (hf : f ∈ crossLT R a b c c&#x27; n) :</span>
+<span id="L119"> 119      repHom y hy a b c c&#x27; f (vec Diag.one) ∈ low K c c&#x27; n := by</span>
+<span id="L120"> 120    induction hf using Submodule.span_induction with</span>
+<span id="L121"> 121    | mem f hf =&gt;</span>
+<span id="L122"> 122      obtain ⟨w, j, hj, hw, rfl⟩ := hf</span>
+<span id="L123"> 123      rw [repHom_cls]</span>
+<span id="L124"> 124      exact low_mono hj (hw.pathOp_mem_low y _ _)</span>
+<span id="L125"> 125    | zero =&gt;</span>
+<span id="L126"> 126      rw [map_zero, LinearMap.zero_apply]</span>
+<span id="L127"> 127      exact Submodule.zero_mem _</span>
+<span id="L128"> 128    | add f g _ _ hf hg =&gt;</span>
+<span id="L129"> 129      rw [map_add, LinearMap.add_apply]</span>
+<span id="L130"> 130      exact Submodule.add_mem _ hf hg</span>
+<span id="L131"> 131    | smul r f _ hf =&gt;</span>
+<span id="L132"> 132      rw [map_smul, LinearMap.smul_apply, ← algebraMap_smul K]</span>
+<span id="L133"> 133      exact Submodule.smul_mem _ _ hf</span>
+<span id="L134"> 134  </span>
+<span id="L135"> 135  end Field</span>
+<span id="L136"> 136  </span>
+<span id="L137"> 137  theorem dotMonomial_strandVar (R : Type) [CommRing R] (wt : Strand G → ℕ) :</span>
+<span id="L138"> 138      dotMonomial (strandVar R) wt = algebraMap (MvPolynomial (Strand G) R) (StrandField R G)</span>
+<span id="L139"> 139        (.monomial (Finsupp.equivFunOnFinite.symm wt) 1) := by</span>
+<span id="L140"> 140    rw [MvPolynomial.monomial_eq, map_one, one_mul, Finsupp.prod_fintype _ _ fun _ ↦ pow_zero _,</span>
+<span id="L141"> 141      map_prod]</span>
+<span id="L142"> 142    simp [dotMonomial, strandVar]</span>
+<span id="L143"> 143  </span>
+<span id="L144"> 144  variable {R : Type} [CommRing R] [IsDomain R] {η ħ : R} {c c&#x27; : Config G}</span>
+<span id="L145"> 145  </span>
+<span id="L146"> 146  /-- Clause (3) of `MainTheoremFor` follows from clause (2): if morphisms `Φ D` agree with the</span>
+<span id="L147"> 147  classes of the taut diagrams up to diagrams with fewer crossings of equal label, then they are</span>
+<span id="L148"> 148  linearly independent, over a domain with `η` and `ħ` different from `0`. The chains that clause (2)</span>
+<span id="L149"> 149  needs exist by `exists_represents`. -/</span>
+<span id="L150"> 150  theorem linearIndependent_of_sub_mem (hη : η ≠ 0) (hħ : ħ ≠ 0)</span>
+<span id="L151"> 151      (Φ : WDiag G → (klrwObj R η ħ c ⟶ klrwObj R η ħ c&#x27;))</span>
+<span id="L152"> 152      (h : ∀ D : WDiag G, ∃ w : Word c c&#x27;, w.Represents D ∧</span>
+<span id="L153"> 153        Φ D - cls R η ħ w ∈ crossLT R η ħ c c&#x27; (D.toDiag.sameCross c c&#x27;)) :</span>
+<span id="L154"> 154      LinearIndependent R Φ := by</span>
+<span id="L155"> 155    choose w hw h using h</span>
+<span id="L156"> 156    classical</span>
+<span id="L157"> 157    rw [linearIndependent_iff&#x27;]</span>
+<span id="L158"> 158    intro s a h₀</span>
+<span id="L159"> 159    by_contra! hne</span>
+<span id="L160"> 160    obtain ⟨D₁, hD₁, ha₁⟩ := hne</span>
+<span id="L161"> 161    obtain ⟨D₀, hD₀, hmax⟩ := (s.filter fun D ↦ a D ≠ 0).exists_max_image</span>
+<span id="L162"> 162      (fun D ↦ D.toDiag.sameCross c c&#x27;) ⟨D₁, Finset.mem_filter.2 ⟨hD₁, ha₁⟩⟩</span>
+<span id="L163"> 163    obtain ⟨hs₀, ha₀⟩ := Finset.mem_filter.1 hD₀</span>
+<span id="L164"> 164    obtain ⟨l, hl, -⟩ := (hw D₀).exists_lead (strandVar R) (algebraMap R _ η) (algebraMap R _ ħ)</span>
+<span id="L165"> 165    have hu := leadProd_ne_zero (strandVar_injective R) (strandVar_ne_zero R)</span>
+<span id="L166"> 166      (algebraMap_strandField_ne_zero R hη) (algebraMap_strandField_ne_zero R hħ) hl</span>
+<span id="L167"> 167    have h₁ := congrArg (fun f ↦ repHom (strandVar R) (strandVar_injective R) η ħ c c&#x27; f</span>
+<span id="L168"> 168      (vec Diag.one) D₀.toDiag) h₀</span>
+<span id="L169"> 169    simp only [map_sum, map_smul, map_zero, LinearMap.sum_apply, LinearMap.smul_apply,</span>
+<span id="L170"> 170      LinearMap.zero_apply, sum_apply, smul_apply, zero_apply] at h₁</span>
+<span id="L171"> 171    have h₂ : ∀ D ∈ s, a D • repHom (strandVar R) (strandVar_injective R) η ħ c c&#x27; (Φ D)</span>
+<span id="L172"> 172        (vec Diag.one) D₀.toDiag = algebraMap (MvPolynomial (Strand G) R) (StrandField R G)</span>
+<span id="L173"> 173          (if D.toDiag = D₀.toDiag then</span>
+<span id="L174"> 174            .monomial (Finsupp.equivFunOnFinite.symm D.wt) (a D) else 0) *</span>
+<span id="L175"> 175          leadProd (strandVar R) (algebraMap R _ η) (algebraMap R _ ħ) l := by</span>
+<span id="L176"> 176      intro D hD</span>
+<span id="L177"> 177      by_cases ha : a D = 0</span>
+<span id="L178"> 178      · simp [ha]</span>
+<span id="L179"> 179      · have h₃ := hmax D (Finset.mem_filter.2 ⟨hD, ha⟩)</span>
+<span id="L180"> 180        have h₄ := apply_eq_zero_of_mem_low</span>
+<span id="L181"> 181          (repHom_mem_low (strandVar R) (strandVar_injective R) (h D)) h₃</span>
+<span id="L182"> 182        rw [map_sub, LinearMap.sub_apply, sub_apply, sub_eq_zero, repHom_cls] at h₄</span>
+<span id="L183"> 183        rw [h₄, (hw D).apply_eq _ _ _ h₃ hl]</span>
+<span id="L184"> 184        split_ifs</span>
+<span id="L185"> 185        · rw [dotMonomial_strandVar, Algebra.smul_def, algebraMap_strandField, ← mul_assoc, ← map_mul,</span>
+<span id="L186"> 186            MvPolynomial.C_mul_monomial, mul_one]</span>
+<span id="L187"> 187        · rw [smul_zero, map_zero, zero_mul]</span>
+<span id="L188"> 188    rw [Finset.sum_congr rfl h₂, ← Finset.sum_mul, ← map_sum] at h₁</span>
+<span id="L189"> 189    have h₃ := (map_eq_zero_iff _ (algebraMap_polynomial_injective R)).1</span>
+<span id="L190"> 190      ((mul_eq_zero.1 h₁).resolve_right hu)</span>
+<span id="L191"> 191    have h₄ := congrArg (MvPolynomial.lcoeff (R := R) (Finsupp.equivFunOnFinite.symm D₀.wt)) h₃</span>
+<span id="L192"> 192    rw [map_sum, map_zero, Finset.sum_eq_single_of_mem D₀ hs₀] at h₄</span>
+<span id="L193"> 193    · refine ha₀ ?_</span>
+<span id="L194"> 194      simpa [MvPolynomial.lcoeff, MvPolynomial.coeff_monomial] using h₄</span>
+<span id="L195"> 195    · intro D _ hD</span>
+<span id="L196"> 196      split_ifs with e</span>
+<span id="L197"> 197      · have : Finsupp.equivFunOnFinite.symm D₀.wt ≠ Finsupp.equivFunOnFinite.symm D.wt := by</span>
+<span id="L198"> 198          intro e&#x27;</span>
+<span id="L199"> 199          have e&#x27;&#x27; := Finsupp.equivFunOnFinite.symm.injective e&#x27;</span>
+<span id="L200"> 200          rcases D with ⟨D, k⟩</span>
+<span id="L201"> 201          rcases D₀ with ⟨D₀, k₀⟩</span>
+<span id="L202"> 202          simp only at e e&#x27;&#x27;</span>
+<span id="L203"> 203          exact hD (by rw [e, e&#x27;&#x27;])</span>
+<span id="L204"> 204        simp [MvPolynomial.lcoeff, MvPolynomial.coeff_monomial, this]</span>
+<span id="L205"> 205      · exact map_zero _</span>
+<span id="L206"> 206  </span>
+<span id="L207"> 207  /-- The linear independence in Lemma 4.10: over a domain with `η` and `ħ` different from `0`, the</span>
+<span id="L208"> 208  classes of the weighted taut diagrams are linearly independent, for every choice of chains that</span>
+<span id="L209"> 209  represent them. -/</span>
+<span id="L210"> 210  theorem linearIndependent_taut (hη : η ≠ 0) (hħ : ħ ≠ 0) (w : WDiag G → Word c c&#x27;)</span>
+<span id="L211"> 211      (hw : ∀ D, (w D).Represents D) : LinearIndependent R fun D ↦ cls R η ħ (w D) := by</span>
+<span id="L212"> 212    refine linearIndependent_of_sub_mem hη hħ _ fun D ↦ ⟨w D, hw D, ?_⟩</span>
+<span id="L213"> 213    rw [sub_self]</span>
+<span id="L214"> 214    exact Submodule.zero_mem _</span>
+<span id="L215"> 215  </span>
+<span id="L216"> 216  end Coulomb</span>
+<span id="L217"> 217  </span>
+<span id="L218"> 218  end</span></pre>

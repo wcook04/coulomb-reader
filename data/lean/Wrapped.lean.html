@@ -1,0 +1,116 @@
+<!doctype html><meta charset="utf-8"><title>Wrapped.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import CoulombFloer.Diagram</span>
+<span id="L9">   9  public import Mathlib.Analysis.Calculus.ContDiff.Basic</span>
+<span id="L10">  10  public import Mathlib.Analysis.Calculus.Deriv.Basic</span>
+<span id="L11">  11  </span>
+<span id="L12">  12  /-!</span>
+<span id="L13">  13  # The Lagrangians and their wrapped versions</span>
+<span id="L14">  14  </span>
+<span id="L15">  15  Section 5 of the paper: the Lagrangian `T_c` of a configuration `c` (Definition 5.1), its wrapped</span>
+<span id="L16">  16  versions, the relation `T_c^w &gt; T_{c&#x27;}^w`, and the intersection points as weighted taut strand</span>
+<span id="L17">  17  diagrams (Section 5.3, Proposition 5.10).</span>
+<span id="L18">  18  </span>
+<span id="L19">  19  A wrapped version is a product of curves, one in `ℂ*_y` and one in `ℂ*_u` for each strand, modulo</span>
+<span id="L20">  20  the Weyl group. Every curve is a section of `log|·|`, so it is given by its argument as a function</span>
+<span id="L21">  21  of `log|·|`. The arguments are functions to `ℝ` and not to the circle: the lift records the isotopy</span>
+<span id="L22">  22  from `T_c`, which is what the diagram of an intersection point depends on.</span>
+<span id="L23">  23  </span>
+<span id="L24">  24  ## Main definitions</span>
+<span id="L25">  25  </span>
+<span id="L26">  26  * `Coulomb.Wrapped`: a wrapped version of `T_c`.</span>
+<span id="L27">  27  * `Coulomb.Positive`: the relation `T_c^w &gt; T_{c&#x27;}^w`.</span>
+<span id="L28">  28  * `Coulomb.MeetsAt`, `Coulomb.IsInter`: the intersection points and their diagrams.</span>
+<span id="L29">  29  * `Coulomb.Wrapped.y`, `Coulomb.Wrapped.u`: the coordinates of a point of a wrapped version.</span>
+<span id="L30">  30  -/</span>
+<span id="L31">  31  </span>
+<span id="L32">  32  @[expose] public noncomputable section</span>
+<span id="L33">  33  </span>
+<span id="L34">  34  open Set</span>
+<span id="L35">  35  open scoped ContDiff Real</span>
+<span id="L36">  36  </span>
+<span id="L37">  37  namespace Coulomb</span>
+<span id="L38">  38  </span>
+<span id="L39">  39  variable {G : FramedQuiver}</span>
+<span id="L40">  40  </span>
+<span id="L41">  41  /-- The vertices are equal or joined by an arrow. For two different strands whose labels are linked,</span>
+<span id="L42">  42  the set `T_O` of Section 5.1 excludes `y_p = y_q`. -/</span>
+<span id="L43">  43  def Linked (i j : Fin G.n) : Prop := i = j ∨ G.arr i j ∨ G.arr j i</span>
+<span id="L44">  44  </span>
+<span id="L45">  45  /-- `x` is not a multiple of `2π`, and no multiple of `2π` separates it from `x₀`. It is used for</span>
+<span id="L46">  46  `x₀` that is not a multiple of `2π`; then the segment from `x₀` to `x` contains none. -/</span>
+<span id="L47">  47  def SameSide (x x₀ : ℝ) : Prop := (∀ m : ℤ, x ≠ 2 * π * m) ∧ level x = level x₀</span>
+<span id="L48">  48  </span>
+<span id="L49">  49  /-- A wrapped version `T_c^w` of the Lagrangian `T_c` of Definition 5.1 (Section 5.3). The factor of</span>
+<span id="L50">  50  the strand `p` in `ℂ*_y` is the curve `{exp (ρ + i g p ρ)}`, and in `ℂ*_u` it is</span>
+<span id="L51">  51  `{exp (r + i h p r)}`; for `T_c` itself `g p = c.ang p` and `h p = 0`. Both curves are sections of</span>
+<span id="L52">  52  `log|·|` with conical ends, that is, the arguments are constant near the ends.</span>
+<span id="L53">  53  </span>
+<span id="L54">  54  The superpotential puts a stop at `u = ∞` in the direction `stop`, the small positive angle `ε` of</span>
+<span id="L55">  55  Section 5.3. The wrapping does not cross it, so the value of `h p` near `+∞` stays in the interval</span>
+<span id="L56">  56  `(stop - 2π, stop)`, which contains the value `0` of `T_c` for `0 &lt; stop &lt; 2π`. There is no stop at</span>
+<span id="L57">  57  `u = 0` or at the ends of `ℂ*_y`.</span>
+<span id="L58">  58  </span>
+<span id="L59">  59  By `avoids_strand` and `avoids_red` the straight isotopy of the arguments from `T_c` stays in the</span>
+<span id="L60">  60  complement of the divisors, so `T_c^w` lies in `(T^∨ × T_O)/W` in the isotopy class of `T_c`. -/</span>
+<span id="L61">  61  structure Wrapped (stop : ℝ) (c : Config G) where</span>
+<span id="L62">  62    /-- The argument of `y_p` as a function of `log|y_p|`. -/</span>
+<span id="L63">  63    g : Strand G → ℝ → ℝ</span>
+<span id="L64">  64    /-- The argument of `u_p` as a function of `log|u_p|`. -/</span>
+<span id="L65">  65    h : Strand G → ℝ → ℝ</span>
+<span id="L66">  66    contDiff_g : ∀ p, ContDiff ℝ ∞ (g p)</span>
+<span id="L67">  67    contDiff_h : ∀ p, ContDiff ℝ ∞ (h p)</span>
+<span id="L68">  68    conical : ∀ p, ∃ R g₀ g₁ h₀ h₁ : ℝ, h₁ ∈ Ioo (stop - 2 * π) stop ∧</span>
+<span id="L69">  69      (∀ ρ ≤ -R, g p ρ = g₀ ∧ h p ρ = h₀) ∧ (∀ ρ ≥ R, g p ρ = g₁ ∧ h p ρ = h₁)</span>
+<span id="L70">  70    avoids_strand : ∀ p q, p ≠ q → Linked p.1 q.1 → ∀ ρ,</span>
+<span id="L71">  71      SameSide (g p ρ - g q ρ) (c.ang p - c.ang q)</span>
+<span id="L72">  72    avoids_red : ∀ p r, G.redLab r = p.1 →</span>
+<span id="L73">  73      SameSide (g p (G.redRad r) - G.redAng r) (c.ang p - G.redAng r)</span>
+<span id="L74">  74  </span>
+<span id="L75">  75  variable {stop : ℝ} {c c&#x27; : Config G}</span>
+<span id="L76">  76  </span>
+<span id="L77">  77  /-- The relation `T_c^w &gt; T_{c&#x27;}^w` of Section 5.3: for any two strands of equal label the curves</span>
+<span id="L78">  78  satisfy the relation of Definition 5.2, in `ℂ*_y` and in `ℂ*_u`. All intersections are transverse</span>
+<span id="L79">  79  and of degree `0`, that is, at each of them the argument has the larger slope on the first curve.</span>
+<span id="L80">  80  Near `u = ∞` the first curve is ahead of the second, which is the inequality `R₁ &gt; R₂` in the proof</span>
+<span id="L81">  81  of Lemma 5.3. -/</span>
+<span id="L82">  82  structure Positive (L : Wrapped stop c) (L&#x27; : Wrapped stop c&#x27;) : Prop where</span>
+<span id="L83">  83    base : ∀ p q, p.1 = q.1 → ∀ ρ, ∀ m : ℤ, L.g p ρ - L&#x27;.g q ρ = 2 * π * m →</span>
+<span id="L84">  84      deriv (L&#x27;.g q) ρ &lt; deriv (L.g p) ρ</span>
+<span id="L85">  85    fibre : ∀ p q, p.1 = q.1 → ∀ r, ∀ m : ℤ, L.h p r - L&#x27;.h q r = 2 * π * m →</span>
+<span id="L86">  86      deriv (L&#x27;.h q) r &lt; deriv (L.h p) r</span>
+<span id="L87">  87    fibre_end : ∀ p q, p.1 = q.1 → ∀ᶠ r in Filter.atTop, L&#x27;.h q r &lt; L.h p r</span>
+<span id="L88">  88  </span>
+<span id="L89">  89  /-- The point of `L` with `log|y_p| = ρ p` and `log|u_p| = r p` lies on `L&#x27;`, and `D` is its</span>
+<span id="L90">  90  weighted taut strand diagram (Section 5.3). The strand `p` of `L` meets the strand `D.act p` of</span>
+<span id="L91">  91  `L&#x27;`. Its winding number is read off in `ℂ*_y`: along `L` to the point and back along `L&#x27;` the</span>
+<span id="L92">  92  argument goes from `c.ang p` to `c&#x27;.ang (D.act p) + 2π wind p`. Its weight is the number of</span>
+<span id="L93">  93  clockwise turns around `u = 0` of the path in `ℂ*_u` that is formed in the same way. With clockwise</span>
+<span id="L94">  94  turns the weight is nonnegative for `L &gt; L&#x27;`, since the first curve is ahead near `u = ∞`; the</span>
+<span id="L95">  95  description of the diagram in Section 5.3 has the word &quot;counter-clockwise&quot; here. -/</span>
+<span id="L96">  96  structure MeetsAt (L : Wrapped stop c) (L&#x27; : Wrapped stop c&#x27;) (D : WDiag G)</span>
+<span id="L97">  97      (ρ r : Strand G → ℝ) : Prop where</span>
+<span id="L98">  98    base : ∀ p, L.g p (ρ p) = L&#x27;.g (D.act p) (ρ p) + 2 * π * D.wind p</span>
+<span id="L99">  99    fibre : ∀ p, L.h p (r p) = L&#x27;.h (D.act p) (r p) - 2 * π * D.wt p</span>
+<span id="L100"> 100  </span>
+<span id="L101"> 101  /-- `L` and `L&#x27;` have an intersection point with the diagram `D`: `D` lies in the image of the map</span>
+<span id="L102"> 102  of Proposition 5.10. -/</span>
+<span id="L103"> 103  def IsInter (L : Wrapped stop c) (L&#x27; : Wrapped stop c&#x27;) (D : WDiag G) : Prop :=</span>
+<span id="L104"> 104    ∃ ρ r, MeetsAt L L&#x27; D ρ r</span>
+<span id="L105"> 105  </span>
+<span id="L106"> 106  /-- The coordinates `y_p` of the point of `L` with `log|y_p| = ρ p`. -/</span>
+<span id="L107"> 107  def Wrapped.y (L : Wrapped stop c) (ρ : Strand G → ℝ) (p : Strand G) : ℂ :=</span>
+<span id="L108"> 108    Complex.exp (ρ p + L.g p (ρ p) * Complex.I)</span>
+<span id="L109"> 109  </span>
+<span id="L110"> 110  /-- The coordinates `u_p` of the point of `L` with `log|u_p| = r p`. -/</span>
+<span id="L111"> 111  def Wrapped.u (L : Wrapped stop c) (r : Strand G → ℝ) (p : Strand G) : ℂ :=</span>
+<span id="L112"> 112    Complex.exp (r p + L.h p (r p) * Complex.I)</span>
+<span id="L113"> 113  </span>
+<span id="L114"> 114  end Coulomb</span>
+<span id="L115"> 115  </span>
+<span id="L116"> 116  end</span></pre>

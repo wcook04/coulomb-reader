@@ -1,0 +1,293 @@
+<!doctype html><meta charset="utf-8"><title>DiskExamples.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import CoulombFloer.DiskLemmas</span>
+<span id="L9">   9  </span>
+<span id="L10">  10  /-!</span>
+<span id="L11">  11  # Disks that satisfy the lifting conditions, and disks that do not</span>
+<span id="L12">  12  </span>
+<span id="L13">  13  For a quiver with `d i = 1` at each vertex a family of pairs of polynomials is given by its</span>
+<span id="L14">  14  coordinates `y i` and `u i`, and the conditions of Theorem 3.11 are conditions on these functions.</span>
+<span id="L15">  15  The examples are transverse weak disks for one vertex with one red point, and for the quiver</span>
+<span id="L16">  16  `(0) → (1)`. Each meets a matter divisor at `z = 0`. Conditions (2) and (3) of Theorem 3.11 decide</span>
+<span id="L17">  17  which functions `u` are allowed there.</span>
+<span id="L18">  18  </span>
+<span id="L19">  19  ## Main statements</span>
+<span id="L20">  20  </span>
+<span id="L21">  21  * `Coulomb.lineDisk`, `Coulomb.isWeakDisk_lineDisk`, `Coulomb.lifts_lineDisk_iff`: families with</span>
+<span id="L22">  22    `d i = 1`.</span>
+<span id="L23">  23  * `Coulomb.not_lifts_redDisk`, `Coulomb.lifts_redDisk`: condition (2) for one red point.</span>
+<span id="L24">  24  * `Coulomb.not_lifts_arrowDisk`, `Coulomb.lifts_arrowDisk`: condition (3) for one arrow.</span>
+<span id="L25">  25  -/</span>
+<span id="L26">  26  </span>
+<span id="L27">  27  @[expose] public noncomputable section</span>
+<span id="L28">  28  </span>
+<span id="L29">  29  open Polynomial Set</span>
+<span id="L30">  30  </span>
+<span id="L31">  31  namespace Coulomb</span>
+<span id="L32">  32  </span>
+<span id="L33">  33  variable {G : FramedQuiver}</span>
+<span id="L34">  34  </span>
+<span id="L35">  35  /-! ### Disks for dimension vectors with all entries one -/</span>
+<span id="L36">  36  </span>
+<span id="L37">  37  open Classical in</span>
+<span id="L38">  38  /-- The family with the coordinates `y i` and `u i`, for a quiver with `d i = 1` at each vertex:</span>
+<span id="L39">  39  `P i = t - y i` and `Q i = u i` on the closed disk. -/</span>
+<span id="L40">  40  def lineDisk (G : FramedQuiver) (y u : Fin G.n → ℂ → ℂ) : DiskData G where</span>
+<span id="L41">  41    P i z := if z ∈ 𝔻c then X - C (y i z) else 0</span>
+<span id="L42">  42    Q i z := if z ∈ 𝔻c then C (u i z) else 0</span>
+<span id="L43">  43  </span>
+<span id="L44">  44  section LineDisk</span>
+<span id="L45">  45  </span>
+<span id="L46">  46  variable {y u : Fin G.n → ℂ → ℂ} {z : ℂ}</span>
+<span id="L47">  47  </span>
+<span id="L48">  48  theorem lineDisk_P (hz : z ∈ 𝔻c) (i : Fin G.n) : (lineDisk G y u).P i z = X - C (y i z) :=</span>
+<span id="L49">  49    ite_eq_left hz</span>
+<span id="L50">  50  </span>
+<span id="L51">  51  theorem lineDisk_Q (hz : z ∈ 𝔻c) (i : Fin G.n) : (lineDisk G y u).Q i z = C (u i z) :=</span>
+<span id="L52">  52    ite_eq_left hz</span>
+<span id="L53">  53  </span>
+<span id="L54">  54  theorem isRoot_lineDisk_P (hz : z ∈ 𝔻c) (i : Fin G.n) (x : ℂ) :</span>
+<span id="L55">  55      ((lineDisk G y u).P i z).IsRoot x ↔ x = y i z := by</span>
+<span id="L56">  56    rw [lineDisk_P hz, root_X_sub_C, eq_comm]</span>
+<span id="L57">  57  </span>
+<span id="L58">  58  theorem isRoot_lineDisk_Q (hz : z ∈ 𝔻c) (i : Fin G.n) (x : ℂ) :</span>
+<span id="L59">  59      ((lineDisk G y u).Q i z).IsRoot x ↔ u i z = 0 := by</span>
+<span id="L60">  60    rw [lineDisk_Q hz, IsRoot.def, eval_C]</span>
+<span id="L61">  61  </span>
+<span id="L62">  62  /-- A family with nonzero holomorphic coordinates `y i` is a weak disk if the holomorphic functions</span>
+<span id="L63">  63  `u i` are zero only over matter divisors. -/</span>
+<span id="L64">  64  theorem isWeakDisk_lineDisk (hd : ∀ i, G.d i = 1) (hy : ∀ i, Differentiable ℂ (y i))</span>
+<span id="L65">  65      (hu : ∀ i, Differentiable ℂ (u i)) (h0 : ∀ i, ∀ z ∈ 𝔻c, y i z ≠ 0)</span>
+<span id="L66">  66      (hz : ∀ i, ∀ z ∈ 𝔻, u i z = 0 → (∃ r, G.redLab r = i ∧ y i z = G.a r) ∨</span>
+<span id="L67">  67        ∃ j, (G.arr i j ∨ G.arr j i) ∧ y i z = y j z) :</span>
+<span id="L68">  68      IsWeakDisk (lineDisk G y u) where</span>
+<span id="L69">  69    off i z hz&#x27; := ⟨ite_eq_right hz&#x27;, ite_eq_right hz&#x27;⟩</span>
+<span id="L70">  70    monic i z hz&#x27; := by</span>
+<span id="L71">  71      rw [lineDisk_P hz&#x27;, hd]</span>
+<span id="L72">  72      exact ⟨monic_X_sub_C _, natDegree_X_sub_C _⟩</span>
+<span id="L73">  73    eval_zero i z hz&#x27; := by</span>
+<span id="L74">  74      rw [lineDisk_P hz&#x27;]</span>
+<span id="L75">  75      simpa using h0 i z hz&#x27;</span>
+<span id="L76">  76    degree_lt i z := by</span>
+<span id="L77">  77      rw [hd]</span>
+<span id="L78">  78      by_cases hz&#x27; : z ∈ 𝔻c</span>
+<span id="L79">  79      · rw [lineDisk_Q hz&#x27;]</span>
+<span id="L80">  80        exact degree_C_lt</span>
+<span id="L81">  81      · rw [show (lineDisk G y u).Q i z = 0 from ite_eq_right hz&#x27;, degree_zero]</span>
+<span id="L82">  82        exact WithBot.bot_lt_coe 1</span>
+<span id="L83">  83    holo i k := by</span>
+<span id="L84">  84      constructor</span>
+<span id="L85">  85      · refine diffContOnCl_congr (f := fun z ↦ (X : ℂ[X]).coeff k - if k = 0 then y i z else 0)</span>
+<span id="L86">  86          (Differentiable.diffContOnCl ?_) fun z hz&#x27; ↦ ?_</span>
+<span id="L87">  87        · split_ifs</span>
+<span id="L88">  88          exacts [(hy i).const_sub _, differentiable_const _]</span>
+<span id="L89">  89        · rw [closure_𝔻] at hz&#x27;</span>
+<span id="L90">  90          simp only [lineDisk_P hz&#x27;, coeff_sub, coeff_C]</span>
+<span id="L91">  91      · refine diffContOnCl_congr (f := fun z ↦ if k = 0 then u i z else 0)</span>
+<span id="L92">  92          (Differentiable.diffContOnCl ?_) fun z hz&#x27; ↦ ?_</span>
+<span id="L93">  93        · split_ifs</span>
+<span id="L94">  94          exacts [hu i, differentiable_const _]</span>
+<span id="L95">  95        · rw [closure_𝔻] at hz&#x27;</span>
+<span id="L96">  96          simp only [lineDisk_Q hz&#x27;, coeff_C]</span>
+<span id="L97">  97    zeros i z hz&#x27; x hx hx&#x27; := by</span>
+<span id="L98">  98      have hc := 𝔻_subset_𝔻c hz&#x27;</span>
+<span id="L99">  99      obtain rfl := (isRoot_lineDisk_P hc i x).1 hx</span>
+<span id="L100"> 100      simpa only [isRoot_lineDisk_P hc] using hz i z hz&#x27; ((isRoot_lineDisk_Q hc i _).1 hx&#x27;)</span>
+<span id="L101"> 101  </span>
+<span id="L102"> 102  theorem matterFn_lineDisk (hz : z ∈ 𝔻c) :</span>
+<span id="L103"> 103      matterFn (lineDisk G y u) z = (∏ r : G.Red, (G.a r - y (G.redLab r) z)) *</span>
+<span id="L104"> 104        ∏ x : Fin G.n × Fin G.n, if G.arr x.1 x.2 then y x.1 z - y x.2 z else 1 := by</span>
+<span id="L105"> 105    have h : ∀ i j, ((lineDisk G y u).P i z).resultant ((lineDisk G y u).P j z) = y i z - y j z :=</span>
+<span id="L106"> 106      fun i j ↦ by</span>
+<span id="L107"> 107        rw [lineDisk_P hz, lineDisk_P hz, natDegree_X_sub_C, natDegree_X_sub_C,</span>
+<span id="L108"> 108          resultant_X_sub_C_left _ _ _ (natDegree_X_sub_C_le _), eval_sub, eval_X, eval_C]</span>
+<span id="L109"> 109    simp only [matterFn, h]</span>
+<span id="L110"> 110    simp only [lineDisk_P hz, eval_sub, eval_X, eval_C]</span>
+<span id="L111"> 111  </span>
+<span id="L112"> 112  theorem rootFn_lineDisk (hz : z ∈ 𝔻c) : rootFn (lineDisk G y u) z = 1 :=</span>
+<span id="L113"> 113    Finset.prod_eq_one fun i _ ↦ by rw [lineDisk_P hz, discr_of_degree_eq_one (degree_X_sub_C _)]</span>
+<span id="L114"> 114  </span>
+<span id="L115"> 115  /-- The hypothesis of Theorem 3.11 for a family with `d i = 1`: the product of the equations of the</span>
+<span id="L116"> 116  matter divisors has simple zeros. -/</span>
+<span id="L117"> 117  theorem isTransverse_lineDisk {F : ℂ → ℂ} (hF : ∀ z ∈ 𝔻, matterFn (lineDisk G y u) z = F z)</span>
+<span id="L118"> 118      (h : ∀ z ∈ 𝔻, F z = 0 → deriv F z ≠ 0) : IsTransverse (lineDisk G y u) := by</span>
+<span id="L119"> 119    have he : EqOn (fun w ↦ matterFn (lineDisk G y u) w * rootFn (lineDisk G y u) w) F 𝔻 :=</span>
+<span id="L120"> 120      fun w hw ↦ by simp only [rootFn_lineDisk (𝔻_subset_𝔻c hw), mul_one, hF w hw]</span>
+<span id="L121"> 121    intro z hz h0</span>
+<span id="L122"> 122    rw [(he.eventuallyEq_of_mem (isOpen_𝔻.mem_nhds hz)).deriv_eq]</span>
+<span id="L123"> 123    exact h z hz ((he hz).symm.trans h0)</span>
+<span id="L124"> 124  </span>
+<span id="L125"> 125  /-- The lifting conditions for a family with `d i = 1`, in terms of the coordinates. -/</span>
+<span id="L126"> 126  theorem lifts_lineDisk_iff (hd : ∀ i, G.d i = 1) :</span>
+<span id="L127"> 127      Lifts (lineDisk G y u) ↔</span>
+<span id="L128"> 128        (∀ r, ∀ z ∈ 𝔻, y (G.redLab r) z = G.a r → u (G.redLab r) z = 0) ∧</span>
+<span id="L129"> 129        (∀ i j, G.arr i j → ∀ z ∈ 𝔻, y i z = y j z → (u i z = 0 ↔ u j z ≠ 0)) ∧</span>
+<span id="L130"> 130        ∀ i, ∀ z ∈ 𝔻, u i z = 0 → deriv (u i) z ≠ 0 := by</span>
+<span id="L131"> 131    have hs : ∀ i, EqOn (fun w ↦ ((lineDisk G y u).P i w).resultant ((lineDisk G y u).Q i w)</span>
+<span id="L132"> 132        (G.d i) (G.d i - 1)) (u i) 𝔻 := fun i w hw ↦ by</span>
+<span id="L133"> 133      beta_reduce</span>
+<span id="L134"> 134      rw [lineDisk_P (𝔻_subset_𝔻c hw), lineDisk_Q (𝔻_subset_𝔻c hw), hd,</span>
+<span id="L135"> 135        resultant_X_sub_C_left _ _ _ (natDegree_C _).le, eval_C]</span>
+<span id="L136"> 136    have hs&#x27; : ∀ i, ∀ z ∈ 𝔻, _ = deriv (u i) z := fun i z hz ↦</span>
+<span id="L137"> 137      ((hs i).eventuallyEq_of_mem (isOpen_𝔻.mem_nhds hz)).deriv_eq</span>
+<span id="L138"> 138    constructor</span>
+<span id="L139"> 139    · refine fun h ↦ ⟨fun r z hz e ↦ ?_, fun i j ha z hz e ↦ ?_, fun i z hz e ↦ ?_⟩</span>
+<span id="L140"> 140      · have hc := 𝔻_subset_𝔻c hz</span>
+<span id="L141"> 141        exact (isRoot_lineDisk_Q hc _ _).1 (h.red r z hz ((isRoot_lineDisk_P hc _ _).2 e.symm))</span>
+<span id="L142"> 142      · have hc := 𝔻_subset_𝔻c hz</span>
+<span id="L143"> 143        have := h.internal i j ha z hz (y i z) ((isRoot_lineDisk_P hc _ _).2 rfl)</span>
+<span id="L144"> 144          ((isRoot_lineDisk_P hc _ _).2 e)</span>
+<span id="L145"> 145        simpa only [isRoot_lineDisk_Q hc] using this</span>
+<span id="L146"> 146      · rw [← hs&#x27; i z hz]</span>
+<span id="L147"> 147        exact h.simple i z hz ((hs i hz).trans e)</span>
+<span id="L148"> 148    · rintro ⟨h₁, h₂, h₃⟩</span>
+<span id="L149"> 149      refine ⟨fun r z hz e ↦ ?_, fun i j ha z hz x hi hj ↦ ?_, fun i z hz e ↦ ?_⟩</span>
+<span id="L150"> 150      · have hc := 𝔻_subset_𝔻c hz</span>
+<span id="L151"> 151        exact (isRoot_lineDisk_Q hc _ _).2 (h₁ r z hz ((isRoot_lineDisk_P hc _ _).1 e).symm)</span>
+<span id="L152"> 152      · have hc := 𝔻_subset_𝔻c hz</span>
+<span id="L153"> 153        rw [isRoot_lineDisk_P hc] at hi hj</span>
+<span id="L154"> 154        simpa only [isRoot_lineDisk_Q hc] using h₂ i j ha z hz (hi.symm.trans hj)</span>
+<span id="L155"> 155      · rw [hs&#x27; i z hz]</span>
+<span id="L156"> 156        exact h₃ i z hz ((hs i hz).symm.trans e)</span>
+<span id="L157"> 157  </span>
+<span id="L158"> 158  end LineDisk</span>
+<span id="L159"> 159  </span>
+<span id="L160"> 160  /-- The point `1 + z / 2` moves through the red point `1` at `z = 0` and stays away from `0`. -/</span>
+<span id="L161"> 161  theorem one_add_half_ne_zero {z : ℂ} (hz : z ∈ 𝔻c) : 1 + z / 2 ≠ 0 := by</span>
+<span id="L162"> 162    intro h</span>
+<span id="L163"> 163    have h&#x27; : z = -2 := by linear_combination 2 * h</span>
+<span id="L164"> 164    have : ‖z‖ ≤ 1 := by simpa [𝔻c] using hz</span>
+<span id="L165"> 165    rw [h&#x27;] at this</span>
+<span id="L166"> 166    norm_num at this</span>
+<span id="L167"> 167  </span>
+<span id="L168"> 168  /-! #### One vertex and one red point -/</span>
+<span id="L169"> 169  </span>
+<span id="L170"> 170  /-- One vertex with `d = 1` and one red point at `1`. -/</span>
+<span id="L171"> 171  abbrev oneRed : FramedQuiver where</span>
+<span id="L172"> 172    n := 1</span>
+<span id="L173"> 173    arr _ _ := False</span>
+<span id="L174"> 174    irrefl _ h := h</span>
+<span id="L175"> 175    asymm _ _ h := h.elim</span>
+<span id="L176"> 176    d _ := 1</span>
+<span id="L177"> 177    Red := Unit</span>
+<span id="L178"> 178    redLab _ := 0</span>
+<span id="L179"> 179    redAng _ := 0</span>
+<span id="L180"> 180    redRad _ := 0</span>
+<span id="L181"> 181    redAng_mem _ := ⟨le_rfl, by positivity⟩</span>
+<span id="L182"> 182    redAng_inj _ _ _ := rfl</span>
+<span id="L183"> 183  </span>
+<span id="L184"> 184  theorem oneRed_a (r : oneRed.Red) : oneRed.a r = 1 := by simp [FramedQuiver.a]</span>
+<span id="L185"> 185  </span>
+<span id="L186"> 186  /-- The disk `y = 1 + z / 2`, which meets the framing divisor at `z = 0`, with a function `u`. -/</span>
+<span id="L187"> 187  def redDisk (u : ℂ → ℂ) : DiskData oneRed := lineDisk oneRed (fun _ z ↦ 1 + z / 2) fun _ ↦ u</span>
+<span id="L188"> 188  </span>
+<span id="L189"> 189  theorem isWeakDisk_redDisk {u : ℂ → ℂ} (hu : Differentiable ℂ u) (h : ∀ z, u z = 0 → z = 0) :</span>
+<span id="L190"> 190      IsWeakDisk (redDisk u) :=</span>
+<span id="L191"> 191    isWeakDisk_lineDisk (fun _ ↦ rfl) (fun _ ↦ by fun_prop) (fun _ ↦ hu)</span>
+<span id="L192"> 192      (fun _ _ ↦ one_add_half_ne_zero) fun _ z _ e ↦</span>
+<span id="L193"> 193        Or.inl ⟨(), Subsingleton.elim (α := Fin 1) _ _, by rw [oneRed_a, h z e]; simp⟩</span>
+<span id="L194"> 194  </span>
+<span id="L195"> 195  theorem isTransverse_redDisk (u : ℂ → ℂ) : IsTransverse (redDisk u) := by</span>
+<span id="L196"> 196    refine isTransverse_lineDisk (F := fun z ↦ -(z / 2)) (fun z hz ↦ ?_) fun z _ _ ↦ ?_</span>
+<span id="L197"> 197    · rw [matterFn_lineDisk (𝔻_subset_𝔻c hz)]</span>
+<span id="L198"> 198      simp [oneRed_a, Finset.prod_const, oneRed]</span>
+<span id="L199"> 199    · simp</span>
+<span id="L200"> 200  </span>
+<span id="L201"> 201  /-- **A disk that does not lift.** With `u = 1` the disk is a transverse weak disk over the framing</span>
+<span id="L202"> 202  divisor, and condition (2) of Theorem 3.11 fails, since `u` is not zero there. -/</span>
+<span id="L203"> 203  theorem not_lifts_redDisk : IsWeakDisk (redDisk fun _ ↦ 1) ∧ IsTransverse (redDisk fun _ ↦ 1) ∧</span>
+<span id="L204"> 204      ¬ Lifts (redDisk fun _ ↦ 1) := by</span>
+<span id="L205"> 205    refine ⟨isWeakDisk_redDisk (by fun_prop) (by simp), isTransverse_redDisk _, fun h ↦ ?_⟩</span>
+<span id="L206"> 206    exact one_ne_zero (((lifts_lineDisk_iff fun _ ↦ rfl).1 h).1 () 0 (by simp [𝔻])</span>
+<span id="L207"> 207      (by simp [oneRed_a]))</span>
+<span id="L208"> 208  </span>
+<span id="L209"> 209  /-- With `u = z` the same disk satisfies the lifting conditions. -/</span>
+<span id="L210"> 210  theorem lifts_redDisk : IsWeakDisk (redDisk id) ∧ IsTransverse (redDisk id) ∧</span>
+<span id="L211"> 211      Lifts (redDisk id) := by</span>
+<span id="L212"> 212    refine ⟨isWeakDisk_redDisk differentiable_id (by simp), isTransverse_redDisk _,</span>
+<span id="L213"> 213      (lifts_lineDisk_iff fun _ ↦ rfl).2 ⟨fun r z _ e ↦ ?_, fun _ _ h ↦ h.elim, fun _ z _ _ ↦ ?_⟩⟩</span>
+<span id="L214"> 214    · simpa [oneRed_a] using e</span>
+<span id="L215"> 215    · simp</span>
+<span id="L216"> 216  </span>
+<span id="L217"> 217  /-! #### Two vertices and one arrow -/</span>
+<span id="L218"> 218  </span>
+<span id="L219"> 219  /-- The quiver `(0) → (1)` of type `A₂` with `d = (1, 1)` and no red points. -/</span>
+<span id="L220"> 220  abbrev oneArrow : FramedQuiver where</span>
+<span id="L221"> 221    n := 2</span>
+<span id="L222"> 222    arr i j := i = 0 ∧ j = 1</span>
+<span id="L223"> 223    irrefl i h := by simp [h.1] at h</span>
+<span id="L224"> 224    asymm i j h h&#x27; := by simp [h.1] at h&#x27;</span>
+<span id="L225"> 225    d _ := 1</span>
+<span id="L226"> 226    Red := Empty</span>
+<span id="L227"> 227    redLab r := r.elim</span>
+<span id="L228"> 228    redAng r := r.elim</span>
+<span id="L229"> 229    redRad r := r.elim</span>
+<span id="L230"> 230    redAng_mem r := r.elim</span>
+<span id="L231"> 231    redAng_inj r := r.elim</span>
+<span id="L232"> 232  </span>
+<span id="L233"> 233  /-- The disk `y₀ = 1 + z / 2`, `y₁ = 1`, which meets the divisor of the arrow at `z = 0`, with</span>
+<span id="L234"> 234  functions `u₀`, `u₁`. -/</span>
+<span id="L235"> 235  def arrowDisk (u : Fin 2 → ℂ → ℂ) : DiskData oneArrow :=</span>
+<span id="L236"> 236    lineDisk oneArrow (![fun z ↦ 1 + z / 2, fun _ ↦ 1] : Fin 2 → ℂ → ℂ) u</span>
+<span id="L237"> 237  </span>
+<span id="L238"> 238  theorem isWeakDisk_arrowDisk {u : Fin 2 → ℂ → ℂ} (hu : ∀ i, Differentiable ℂ (u i))</span>
+<span id="L239"> 239      (h : ∀ i z, u i z = 0 → z = 0) : IsWeakDisk (arrowDisk u) := by</span>
+<span id="L240"> 240    refine isWeakDisk_lineDisk (fun _ ↦ rfl) (Fin.forall_fin_two.2 ⟨?_, ?_⟩) hu</span>
+<span id="L241"> 241      (Fin.forall_fin_two.2 ⟨fun _ ↦ one_add_half_ne_zero, fun _ _ ↦ one_ne_zero⟩)</span>
+<span id="L242"> 242      (Fin.forall_fin_two.2 ⟨fun z _ e ↦ Or.inr ⟨(1 : Fin 2), Or.inl ⟨rfl, rfl⟩, ?_⟩,</span>
+<span id="L243"> 243        fun z _ e ↦ Or.inr ⟨(0 : Fin 2), Or.inr ⟨rfl, rfl⟩, ?_⟩⟩)</span>
+<span id="L244"> 244    · exact (differentiable_id.div_const 2).const_add 1</span>
+<span id="L245"> 245    · exact differentiable_const 1</span>
+<span id="L246"> 246    · simp [h _ z e]</span>
+<span id="L247"> 247    · simp [h _ z e]</span>
+<span id="L248"> 248  </span>
+<span id="L249"> 249  theorem isTransverse_arrowDisk (u : Fin 2 → ℂ → ℂ) : IsTransverse (arrowDisk u) := by</span>
+<span id="L250"> 250    refine isTransverse_lineDisk (F := fun z ↦ z / 2) (fun z hz ↦ ?_) fun z _ _ ↦ ?_</span>
+<span id="L251"> 251    · rw [matterFn_lineDisk (𝔻_subset_𝔻c hz), Fintype.prod_eq_single ((0, 1) : Fin 2 × Fin 2)]</span>
+<span id="L252"> 252      · simp [oneArrow]</span>
+<span id="L253"> 253      · exact fun x hx ↦ ite_eq_right fun h ↦ hx (Prod.ext h.1 h.2)</span>
+<span id="L254"> 254    · simp</span>
+<span id="L255"> 255  </span>
+<span id="L256"> 256  theorem lifts_arrowDisk_iff {u : Fin 2 → ℂ → ℂ} : Lifts (arrowDisk u) ↔</span>
+<span id="L257"> 257      (u 0 0 = 0 ↔ u 1 0 ≠ 0) ∧ ∀ i, ∀ z ∈ 𝔻, u i z = 0 → deriv (u i) z ≠ 0 := by</span>
+<span id="L258"> 258    refine (lifts_lineDisk_iff fun _ ↦ rfl).trans ⟨fun h ↦ ⟨?_, h.2.2⟩, fun h ↦</span>
+<span id="L259"> 259      ⟨fun r ↦ r.elim, ?_, h.2⟩⟩</span>
+<span id="L260"> 260    · exact h.2.1 (0 : Fin 2) (1 : Fin 2) ⟨rfl, rfl⟩ 0 (by simp [𝔻]) (by simp)</span>
+<span id="L261"> 261    · rintro _ _ ⟨rfl, rfl⟩ z _ e</span>
+<span id="L262"> 262      obtain rfl : z = 0 := by simpa using e</span>
+<span id="L263"> 263      exact h.1</span>
+<span id="L264"> 264  </span>
+<span id="L265"> 265  /-- **Two disks that do not lift.** Over the divisor of the arrow, `u₀` and `u₁` are both different</span>
+<span id="L266"> 266  from zero, or both zero. The disks are transverse weak disks, the zeros of `u₀` and `u₁` are simple,</span>
+<span id="L267"> 267  and condition (3) of Theorem 3.11 fails, since exactly one of the two values has to be zero. -/</span>
+<span id="L268"> 268  theorem not_lifts_arrowDisk :</span>
+<span id="L269"> 269      (IsWeakDisk (arrowDisk fun _ _ ↦ 1) ∧ IsTransverse (arrowDisk fun _ _ ↦ 1) ∧</span>
+<span id="L270"> 270        ¬ Lifts (arrowDisk fun _ _ ↦ 1)) ∧</span>
+<span id="L271"> 271      IsWeakDisk (arrowDisk fun _ ↦ id) ∧ IsTransverse (arrowDisk fun _ ↦ id) ∧</span>
+<span id="L272"> 272        ¬ Lifts (arrowDisk fun _ ↦ id) := by</span>
+<span id="L273"> 273    refine ⟨⟨isWeakDisk_arrowDisk (by fun_prop) (by simp), isTransverse_arrowDisk _, ?_⟩,</span>
+<span id="L274"> 274      isWeakDisk_arrowDisk (fun _ ↦ differentiable_id) (by simp), isTransverse_arrowDisk _, ?_⟩</span>
+<span id="L275"> 275    · simp [lifts_arrowDisk_iff]</span>
+<span id="L276"> 276    · simp [lifts_arrowDisk_iff]</span>
+<span id="L277"> 277  </span>
+<span id="L278"> 278  /-- If exactly one of `u₀`, `u₁` is zero over the divisor of the arrow, and the zero is simple, the</span>
+<span id="L279"> 279  disk satisfies the lifting conditions. These are the two terms of Figure 1(b). -/</span>
+<span id="L280"> 280  theorem lifts_arrowDisk (k : Fin 2) :</span>
+<span id="L281"> 281      IsWeakDisk (arrowDisk fun i z ↦ if i = k then z else 1) ∧</span>
+<span id="L282"> 282        IsTransverse (arrowDisk fun i z ↦ if i = k then z else 1) ∧</span>
+<span id="L283"> 283        Lifts (arrowDisk fun i z ↦ if i = k then z else 1) := by</span>
+<span id="L284"> 284    refine ⟨isWeakDisk_arrowDisk (fun i ↦ ?_) fun i z ↦ ?_, isTransverse_arrowDisk _,</span>
+<span id="L285"> 285      lifts_arrowDisk_iff.2 ⟨?_, fun i z _ ↦ ?_⟩⟩</span>
+<span id="L286"> 286    · split_ifs &lt;;&gt; fun_prop</span>
+<span id="L287"> 287    · split_ifs &lt;;&gt; simp</span>
+<span id="L288"> 288    · fin_cases k &lt;;&gt; simp</span>
+<span id="L289"> 289    · split_ifs &lt;;&gt; simp</span>
+<span id="L290"> 290  </span>
+<span id="L291"> 291  end Coulomb</span>
+<span id="L292"> 292  </span>
+<span id="L293"> 293  end</span></pre>

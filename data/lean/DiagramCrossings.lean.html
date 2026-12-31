@@ -1,0 +1,532 @@
+<!doctype html><meta charset="utf-8"><title>DiagramCrossings.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import CoulombFloer.Diagram</span>
+<span id="L9">   9  public import Mathlib.Tactic</span>
+<span id="L10">  10  </span>
+<span id="L11">  11  /-!</span>
+<span id="L12">  12  # Crossing numbers of taut strand diagrams</span>
+<span id="L13">  13  </span>
+<span id="L14">  14  Concatenation of taut strand diagrams is associative and has units, and the signed crossing numbers</span>
+<span id="L15">  15  of two strands are additive under concatenation. So a concatenation loses an even number of</span>
+<span id="L16">  16  crossings, and the bigon numbers of Lemma 4.4 are exact divisions.</span>
+<span id="L17">  17  </span>
+<span id="L18">  18  ## Main statements</span>
+<span id="L19">  19  </span>
+<span id="L20">  20  * `Coulomb.Diag.comp_assoc`, `Coulomb.Diag.one_comp`, `Coulomb.Diag.comp_one`.</span>
+<span id="L21">  21  * `Coulomb.Diag.signed_comp`: signed crossing numbers are additive.</span>
+<span id="L22">  22  * `Coulomb.Diag.cross_comm`, `Coulomb.Diag.cross_one`, `Coulomb.Diag.cross_comp`, and</span>
+<span id="L23">  23    `Coulomb.Diag.crossRed_one`, `Coulomb.Diag.crossRed_comp` for red strands.</span>
+<span id="L24">  24  * `Coulomb.two_mul_bigon`, `Coulomb.bigon_cocycle`, and the same for red strands.</span>
+<span id="L25">  25  * `Coulomb.Diag.totalCross_comp`, `Coulomb.Diag.sameCross_comp`: a concatenation loses two</span>
+<span id="L26">  26    crossings for each bigon.</span>
+<span id="L27">  27  -/</span>
+<span id="L28">  28  </span>
+<span id="L29">  29  @[expose] public noncomputable section</span>
+<span id="L30">  30  </span>
+<span id="L31">  31  open Set</span>
+<span id="L32">  32  open scoped Real</span>
+<span id="L33">  33  </span>
+<span id="L34">  34  namespace Coulomb</span>
+<span id="L35">  35  </span>
+<span id="L36">  36  variable {G : FramedQuiver}</span>
+<span id="L37">  37  </span>
+<span id="L38">  38  /-! ### Concatenation -/</span>
+<span id="L39">  39  </span>
+<span id="L40">  40  namespace Diag</span>
+<span id="L41">  41  </span>
+<span id="L42">  42  @[simp] theorem act_fst (D : Diag G) (p : Strand G) : (D.act p).1 = p.1 := rfl</span>
+<span id="L43">  43  </span>
+<span id="L44">  44  @[simp] theorem act_one (p : Strand G) : (one : Diag G).act p = p := rfl</span>
+<span id="L45">  45  </span>
+<span id="L46">  46  @[simp] theorem act_comp (D E : Diag G) (p : Strand G) :</span>
+<span id="L47">  47      (D.comp E).act p = E.act (D.act p) := rfl</span>
+<span id="L48">  48  </span>
+<span id="L49">  49  theorem act_injective (D : Diag G) : Function.Injective D.act := by</span>
+<span id="L50">  50    rintro ⟨i, α⟩ ⟨j, β⟩ h</span>
+<span id="L51">  51    obtain rfl : i = j := congrArg Sigma.fst h</span>
+<span id="L52">  52    have h&#x27; : D.perm i α = D.perm i β := eq_of_heq (Sigma.mk.inj h).2</span>
+<span id="L53">  53    rw [(D.perm i).injective h&#x27;]</span>
+<span id="L54">  54  </span>
+<span id="L55">  55  /-- Concatenation of taut diagrams, followed by straightening, is associative. -/</span>
+<span id="L56">  56  theorem comp_assoc (D E F : Diag G) : (D.comp E).comp F = D.comp (E.comp F) := by</span>
+<span id="L57">  57    ext p</span>
+<span id="L58">  58    · rfl</span>
+<span id="L59">  59    · exact add_assoc _ _ _</span>
+<span id="L60">  60  </span>
+<span id="L61">  61  @[simp] theorem one_comp (D : Diag G) : one.comp D = D := by</span>
+<span id="L62">  62    ext p</span>
+<span id="L63">  63    · rfl</span>
+<span id="L64">  64    · exact zero_add _</span>
+<span id="L65">  65  </span>
+<span id="L66">  66  @[simp] theorem comp_one (D : Diag G) : D.comp one = D := by</span>
+<span id="L67">  67    ext p</span>
+<span id="L68">  68    · rfl</span>
+<span id="L69">  69    · exact add_zero _</span>
+<span id="L70">  70  </span>
+<span id="L71">  71  end Diag</span>
+<span id="L72">  72  </span>
+<span id="L73">  73  /-! ### The level of a real number -/</span>
+<span id="L74">  74  </span>
+<span id="L75">  75  theorem level_add_int (x : ℝ) (k : ℤ) : level (x + 2 * π * k) = level x + k := by</span>
+<span id="L76">  76    unfold level</span>
+<span id="L77">  77    rw [add_div, mul_div_cancel_left₀ _ Real.two_pi_pos.ne&#x27;, Int.floor_add_intCast]</span>
+<span id="L78">  78  </span>
+<span id="L79">  79  theorem level_zero : level 0 = 0 := by simp [level]</span>
+<span id="L80">  80  </span>
+<span id="L81">  81  theorem level_neg {x : ℝ} (hx : ∀ m : ℤ, x ≠ 2 * π * m) : level (-x) = -level x - 1 := by</span>
+<span id="L82">  82    have h2 := Real.two_pi_pos</span>
+<span id="L83">  83    unfold level</span>
+<span id="L84">  84    rw [Int.floor_eq_iff]</span>
+<span id="L85">  85    have h₁ := Int.floor_le (x / (2 * π))</span>
+<span id="L86">  86    have h₃ := Int.lt_floor_add_one (x / (2 * π))</span>
+<span id="L87">  87    have h₄ : (⌊x / (2 * π)⌋ : ℝ) ≠ x / (2 * π) := fun h ↦ hx ⌊x / (2 * π)⌋ (by</span>
+<span id="L88">  88      rw [h, mul_div_cancel₀ _ h2.ne&#x27;])</span>
+<span id="L89">  89    have h₅ := lt_of_le_of_ne h₁ h₄</span>
+<span id="L90">  90    rw [neg_div]</span>
+<span id="L91">  91    push_cast</span>
+<span id="L92">  92    constructor &lt;;&gt; linarith</span>
+<span id="L93">  93  </span>
+<span id="L94">  94  theorem level_add_le (x y : ℝ) : level x + level y ≤ level (x + y) := by</span>
+<span id="L95">  95    unfold level</span>
+<span id="L96">  96    rw [add_div]</span>
+<span id="L97">  97    exact Int.le_floor_add _ _</span>
+<span id="L98">  98  </span>
+<span id="L99">  99  theorem level_add_le_add_one (x y : ℝ) : level (x + y) ≤ level x + level y + 1 := by</span>
+<span id="L100"> 100    unfold level</span>
+<span id="L101"> 101    rw [add_div]</span>
+<span id="L102"> 102    have := Int.le_floor_add_floor (x / (2 * π)) (y / (2 * π))</span>
+<span id="L103"> 103    omega</span>
+<span id="L104"> 104  </span>
+<span id="L105"> 105  /-- The difference of the arguments of two points of a configuration is not a multiple of `2π`. -/</span>
+<span id="L106"> 106  theorem Config.ang_sub_ne (c : Config G) {p q : Strand G} (h : p ≠ q) (m : ℤ) :</span>
+<span id="L107"> 107      c.ang p - c.ang q ≠ 2 * π * m := by</span>
+<span id="L108"> 108    intro hm</span>
+<span id="L109"> 109    have hp := c.ang_mem p</span>
+<span id="L110"> 110    have hq := c.ang_mem q</span>
+<span id="L111"> 111    have h2 := Real.two_pi_pos</span>
+<span id="L112"> 112    have h₁ : (m : ℝ) &lt; 1 := by</span>
+<span id="L113"> 113      by_contra hc</span>
+<span id="L114"> 114      have := mul_le_mul_of_nonneg_left (not_lt.1 hc) h2.le</span>
+<span id="L115"> 115      linarith [hp.2, hq.1]</span>
+<span id="L116"> 116    have h₃ : (-1 : ℝ) &lt; m := by</span>
+<span id="L117"> 117      by_contra hc</span>
+<span id="L118"> 118      have := mul_le_mul_of_nonneg_left (not_lt.1 hc) h2.le</span>
+<span id="L119"> 119      linarith [hp.1, hq.2]</span>
+<span id="L120"> 120    have h₄ : m = 0 := by</span>
+<span id="L121"> 121      have a : m &lt; 1 := by exact_mod_cast h₁</span>
+<span id="L122"> 122      have b : -1 &lt; m := by exact_mod_cast h₃</span>
+<span id="L123"> 123      omega</span>
+<span id="L124"> 124    subst h₄</span>
+<span id="L125"> 125    exact h (c.ang_inj (by simpa [sub_eq_zero] using hm))</span>
+<span id="L126"> 126  </span>
+<span id="L127"> 127  namespace Diag</span>
+<span id="L128"> 128  </span>
+<span id="L129"> 129  /-! ### Signed crossing numbers -/</span>
+<span id="L130"> 130  </span>
+<span id="L131"> 131  /-- The signed number of crossings of two black strands. It is `-1` if `p` crosses one lift of `q`</span>
+<span id="L132"> 132  from left to right. -/</span>
+<span id="L133"> 133  def signed (D : Diag G) (c c&#x27; : Config G) (p q : Strand G) : ℤ :=</span>
+<span id="L134"> 134    level (D.top c&#x27; p - D.top c&#x27; q) - level (c.ang p - c.ang q)</span>
+<span id="L135"> 135  </span>
+<span id="L136"> 136  /-- The signed number of crossings of a black strand with a red strand. -/</span>
+<span id="L137"> 137  def signedRed (D : Diag G) (c c&#x27; : Config G) (p : Strand G) (r : G.Red) : ℤ :=</span>
+<span id="L138"> 138    level (D.top c&#x27; p - G.redAng r) - level (c.ang p - G.redAng r)</span>
+<span id="L139"> 139  </span>
+<span id="L140"> 140  theorem natAbs_signed (D : Diag G) (c c&#x27; : Config G) (p q : Strand G) :</span>
+<span id="L141"> 141      (D.signed c c&#x27; p q).natAbs = D.cross c c&#x27; p q := rfl</span>
+<span id="L142"> 142  </span>
+<span id="L143"> 143  theorem natAbs_signedRed (D : Diag G) (c c&#x27; : Config G) (p : Strand G) (r : G.Red) :</span>
+<span id="L144"> 144      (D.signedRed c c&#x27; p r).natAbs = D.crossRed c c&#x27; p r := rfl</span>
+<span id="L145"> 145  </span>
+<span id="L146"> 146  theorem crossesRight_iff {D : Diag G} {c c&#x27; : Config G} {p q : Strand G} :</span>
+<span id="L147"> 147      D.CrossesRight c c&#x27; p q ↔ D.signed c c&#x27; p q = -1 := by</span>
+<span id="L148"> 148    unfold CrossesRight signed</span>
+<span id="L149"> 149    omega</span>
+<span id="L150"> 150  </span>
+<span id="L151"> 151  theorem CrossesRight.cross_eq_one {D : Diag G} {c c&#x27; : Config G} {p q : Strand G}</span>
+<span id="L152"> 152      (h : D.CrossesRight c c&#x27; p q) : D.cross c c&#x27; p q = 1 := by</span>
+<span id="L153"> 153    rw [← natAbs_signed, crossesRight_iff.1 h]</span>
+<span id="L154"> 154    rfl</span>
+<span id="L155"> 155  </span>
+<span id="L156"> 156  theorem top_comp (D E : Diag G) (c₃ : Config G) (p : Strand G) :</span>
+<span id="L157"> 157      (D.comp E).top c₃ p = E.top c₃ (D.act p) + 2 * π * D.wind p := by</span>
+<span id="L158"> 158    have h : (D.comp E).wind p = D.wind p + E.wind (D.act p) := rfl</span>
+<span id="L159"> 159    simp only [top, act_comp, h]</span>
+<span id="L160"> 160    push_cast</span>
+<span id="L161"> 161    ring</span>
+<span id="L162"> 162  </span>
+<span id="L163"> 163  theorem top_sub_ne (D : Diag G) (c&#x27; : Config G) {p q : Strand G} (h : p ≠ q) (m : ℤ) :</span>
+<span id="L164"> 164      D.top c&#x27; p - D.top c&#x27; q ≠ 2 * π * m := by</span>
+<span id="L165"> 165    intro hm</span>
+<span id="L166"> 166    refine c&#x27;.ang_sub_ne (D.act_injective.ne h) (m - D.wind p + D.wind q) ?_</span>
+<span id="L167"> 167    simp only [top] at hm</span>
+<span id="L168"> 168    push_cast</span>
+<span id="L169"> 169    linarith</span>
+<span id="L170"> 170  </span>
+<span id="L171"> 171  /-- Signed crossing numbers are additive under concatenation. -/</span>
+<span id="L172"> 172  theorem signed_comp (D E : Diag G) (c₁ c₂ c₃ : Config G) (p q : Strand G) :</span>
+<span id="L173"> 173      (D.comp E).signed c₁ c₃ p q =</span>
+<span id="L174"> 174        D.signed c₁ c₂ p q + E.signed c₂ c₃ (D.act p) (D.act q) := by</span>
+<span id="L175"> 175    unfold signed</span>
+<span id="L176"> 176    have h₁ : (D.comp E).top c₃ p - (D.comp E).top c₃ q =</span>
+<span id="L177"> 177        (E.top c₃ (D.act p) - E.top c₃ (D.act q)) + 2 * π * (D.wind p - D.wind q : ℤ) := by</span>
+<span id="L178"> 178      rw [top_comp, top_comp]</span>
+<span id="L179"> 179      push_cast</span>
+<span id="L180"> 180      ring</span>
+<span id="L181"> 181    have h₂ : D.top c₂ p - D.top c₂ q =</span>
+<span id="L182"> 182        (c₂.ang (D.act p) - c₂.ang (D.act q)) + 2 * π * (D.wind p - D.wind q : ℤ) := by</span>
+<span id="L183"> 183      simp only [top]</span>
+<span id="L184"> 184      push_cast</span>
+<span id="L185"> 185      ring</span>
+<span id="L186"> 186    rw [h₁, h₂, level_add_int, level_add_int]</span>
+<span id="L187"> 187    ring</span>
+<span id="L188"> 188  </span>
+<span id="L189"> 189  theorem signedRed_comp (D E : Diag G) (c₁ c₂ c₃ : Config G) (p : Strand G) (r : G.Red) :</span>
+<span id="L190"> 190      (D.comp E).signedRed c₁ c₃ p r = D.signedRed c₁ c₂ p r + E.signedRed c₂ c₃ (D.act p) r := by</span>
+<span id="L191"> 191    unfold signedRed</span>
+<span id="L192"> 192    have h₁ : (D.comp E).top c₃ p - G.redAng r =</span>
+<span id="L193"> 193        (E.top c₃ (D.act p) - G.redAng r) + 2 * π * (D.wind p : ℤ) := by</span>
+<span id="L194"> 194      rw [top_comp]</span>
+<span id="L195"> 195      ring</span>
+<span id="L196"> 196    have h₂ : D.top c₂ p - G.redAng r =</span>
+<span id="L197"> 197        (c₂.ang (D.act p) - G.redAng r) + 2 * π * (D.wind p : ℤ) := by</span>
+<span id="L198"> 198      simp only [top]</span>
+<span id="L199"> 199      ring</span>
+<span id="L200"> 200    rw [h₁, h₂, level_add_int, level_add_int]</span>
+<span id="L201"> 201    ring</span>
+<span id="L202"> 202  </span>
+<span id="L203"> 203  theorem signed_comm (D : Diag G) (c c&#x27; : Config G) {p q : Strand G} (h : p ≠ q) :</span>
+<span id="L204"> 204      D.signed c c&#x27; q p = -D.signed c c&#x27; p q := by</span>
+<span id="L205"> 205    unfold signed</span>
+<span id="L206"> 206    rw [← neg_sub (D.top c&#x27; p), ← neg_sub (c.ang p), level_neg (D.top_sub_ne c&#x27; h),</span>
+<span id="L207"> 207      level_neg (c.ang_sub_ne h)]</span>
+<span id="L208"> 208    ring</span>
+<span id="L209"> 209  </span>
+<span id="L210"> 210  @[simp] theorem signed_self (D : Diag G) (c c&#x27; : Config G) (p : Strand G) :</span>
+<span id="L211"> 211      D.signed c c&#x27; p p = 0 := by</span>
+<span id="L212"> 212    simp [signed]</span>
+<span id="L213"> 213  </span>
+<span id="L214"> 214  @[simp] theorem signed_one (c : Config G) (p q : Strand G) :</span>
+<span id="L215"> 215      (one : Diag G).signed c c p q = 0 := by</span>
+<span id="L216"> 216    simp [signed, top, one, act]</span>
+<span id="L217"> 217  </span>
+<span id="L218"> 218  @[simp] theorem signedRed_one (c : Config G) (p : Strand G) (r : G.Red) :</span>
+<span id="L219"> 219      (one : Diag G).signedRed c c p r = 0 := by</span>
+<span id="L220"> 220    simp [signedRed, top, one, act]</span>
+<span id="L221"> 221  </span>
+<span id="L222"> 222  /-! ### Crossing numbers -/</span>
+<span id="L223"> 223  </span>
+<span id="L224"> 224  theorem cross_comm (D : Diag G) (c c&#x27; : Config G) {p q : Strand G} (h : p ≠ q) :</span>
+<span id="L225"> 225      D.cross c c&#x27; p q = D.cross c c&#x27; q p := by</span>
+<span id="L226"> 226    rw [← natAbs_signed, ← natAbs_signed, D.signed_comm c c&#x27; h, Int.natAbs_neg]</span>
+<span id="L227"> 227  </span>
+<span id="L228"> 228  @[simp] theorem cross_self (D : Diag G) (c c&#x27; : Config G) (p : Strand G) :</span>
+<span id="L229"> 229      D.cross c c&#x27; p p = 0 := by</span>
+<span id="L230"> 230    rw [← natAbs_signed, signed_self, Int.natAbs_zero]</span>
+<span id="L231"> 231  </span>
+<span id="L232"> 232  @[simp] theorem cross_one (c : Config G) (p q : Strand G) :</span>
+<span id="L233"> 233      (one : Diag G).cross c c p q = 0 := by</span>
+<span id="L234"> 234    rw [← natAbs_signed, signed_one, Int.natAbs_zero]</span>
+<span id="L235"> 235  </span>
+<span id="L236"> 236  @[simp] theorem crossRed_one (c : Config G) (p : Strand G) (r : G.Red) :</span>
+<span id="L237"> 237      (one : Diag G).crossRed c c p r = 0 := by</span>
+<span id="L238"> 238    rw [← natAbs_signedRed, signedRed_one, Int.natAbs_zero]</span>
+<span id="L239"> 239  </span>
+<span id="L240"> 240  @[simp] theorem totalCross_one (c : Config G) : (one : Diag G).totalCross c c = 0 := by</span>
+<span id="L241"> 241    simp [totalCross]</span>
+<span id="L242"> 242  </span>
+<span id="L243"> 243  @[simp] theorem sameCross_one (c : Config G) : (one : Diag G).sameCross c c = 0 := by</span>
+<span id="L244"> 244    simp [sameCross]</span>
+<span id="L245"> 245  </span>
+<span id="L246"> 246  /-- Straightening a concatenation does not create crossings, and it removes them in pairs</span>
+<span id="L247"> 247  (Lemma 4.4). -/</span>
+<span id="L248"> 248  theorem cross_comp (D E : Diag G) (c₁ c₂ c₃ : Config G) (p q : Strand G) :</span>
+<span id="L249"> 249      (D.comp E).cross c₁ c₃ p q ≤ D.cross c₁ c₂ p q + E.cross c₂ c₃ (D.act p) (D.act q) ∧</span>
+<span id="L250"> 250        Even (D.cross c₁ c₂ p q + E.cross c₂ c₃ (D.act p) (D.act q) -</span>
+<span id="L251"> 251          (D.comp E).cross c₁ c₃ p q) := by</span>
+<span id="L252"> 252    simp only [← natAbs_signed, signed_comp D E c₁ c₂ c₃, Nat.even_iff]</span>
+<span id="L253"> 253    omega</span>
+<span id="L254"> 254  </span>
+<span id="L255"> 255  /-- The analogue of `Coulomb.Diag.cross_comp` for a red strand. -/</span>
+<span id="L256"> 256  theorem crossRed_comp (D E : Diag G) (c₁ c₂ c₃ : Config G) (p : Strand G) (r : G.Red) :</span>
+<span id="L257"> 257      (D.comp E).crossRed c₁ c₃ p r ≤ D.crossRed c₁ c₂ p r + E.crossRed c₂ c₃ (D.act p) r ∧</span>
+<span id="L258"> 258        Even (D.crossRed c₁ c₂ p r + E.crossRed c₂ c₃ (D.act p) r -</span>
+<span id="L259"> 259          (D.comp E).crossRed c₁ c₃ p r) := by</span>
+<span id="L260"> 260    simp only [← natAbs_signedRed, signedRed_comp D E c₁ c₂ c₃, Nat.even_iff]</span>
+<span id="L261"> 261    omega</span>
+<span id="L262"> 262  </span>
+<span id="L263"> 263  end Diag</span>
+<span id="L264"> 264  </span>
+<span id="L265"> 265  /-! ### Bigons -/</span>
+<span id="L266"> 266  </span>
+<span id="L267"> 267  /-- The division in the definition of `bigon` is exact. -/</span>
+<span id="L268"> 268  theorem two_mul_bigon (D E : Diag G) (c₁ c₂ c₃ : Config G) (p q : Strand G) :</span>
+<span id="L269"> 269      2 * bigon D E c₁ c₂ c₃ p q + (D.comp E).cross c₁ c₃ p q =</span>
+<span id="L270"> 270        D.cross c₁ c₂ p q + E.cross c₂ c₃ (D.act p) (D.act q) := by</span>
+<span id="L271"> 271    obtain ⟨h, h&#x27;⟩ := D.cross_comp E c₁ c₂ c₃ p q</span>
+<span id="L272"> 272    rw [Nat.even_iff] at h&#x27;</span>
+<span id="L273"> 273    unfold bigon</span>
+<span id="L274"> 274    omega</span>
+<span id="L275"> 275  </span>
+<span id="L276"> 276  /-- The division in the definition of `bigonRed` is exact. -/</span>
+<span id="L277"> 277  theorem two_mul_bigonRed (D E : Diag G) (c₁ c₂ c₃ : Config G) (p : Strand G) (r : G.Red) :</span>
+<span id="L278"> 278      2 * bigonRed D E c₁ c₂ c₃ p r + (D.comp E).crossRed c₁ c₃ p r =</span>
+<span id="L279"> 279        D.crossRed c₁ c₂ p r + E.crossRed c₂ c₃ (D.act p) r := by</span>
+<span id="L280"> 280    obtain ⟨h, h&#x27;⟩ := D.crossRed_comp E c₁ c₂ c₃ p r</span>
+<span id="L281"> 281    rw [Nat.even_iff] at h&#x27;</span>
+<span id="L282"> 282    unfold bigonRed</span>
+<span id="L283"> 283    omega</span>
+<span id="L284"> 284  </span>
+<span id="L285"> 285  theorem bigon_comm (D E : Diag G) (c₁ c₂ c₃ : Config G) {p q : Strand G} (h : p ≠ q) :</span>
+<span id="L286"> 286      bigon D E c₁ c₂ c₃ p q = bigon D E c₁ c₂ c₃ q p := by</span>
+<span id="L287"> 287    unfold bigon</span>
+<span id="L288"> 288    rw [D.cross_comm c₁ c₂ h, E.cross_comm c₂ c₃ (D.act_injective.ne h),</span>
+<span id="L289"> 289      (D.comp E).cross_comm c₁ c₃ h]</span>
+<span id="L290"> 290  </span>
+<span id="L291"> 291  /-- The two ways to straighten a concatenation of three diagrams remove the same number of bigons</span>
+<span id="L292"> 292  between two black strands. -/</span>
+<span id="L293"> 293  theorem bigon_cocycle (D E F : Diag G) (c₁ c₂ c₃ c₄ : Config G) (p q : Strand G) :</span>
+<span id="L294"> 294      bigon D E c₁ c₂ c₃ p q + bigon (D.comp E) F c₁ c₃ c₄ p q =</span>
+<span id="L295"> 295        bigon E F c₂ c₃ c₄ (D.act p) (D.act q) + bigon D (E.comp F) c₁ c₂ c₄ p q := by</span>
+<span id="L296"> 296    have h₁ := two_mul_bigon D E c₁ c₂ c₃ p q</span>
+<span id="L297"> 297    have h₂ := two_mul_bigon (D.comp E) F c₁ c₃ c₄ p q</span>
+<span id="L298"> 298    have h₃ := two_mul_bigon E F c₂ c₃ c₄ (D.act p) (D.act q)</span>
+<span id="L299"> 299    have h₄ := two_mul_bigon D (E.comp F) c₁ c₂ c₄ p q</span>
+<span id="L300"> 300    rw [Diag.comp_assoc] at h₂</span>
+<span id="L301"> 301    simp only [Diag.act_comp] at h₂</span>
+<span id="L302"> 302    omega</span>
+<span id="L303"> 303  </span>
+<span id="L304"> 304  /-- The analogue of `Coulomb.bigon_cocycle` for a red strand. -/</span>
+<span id="L305"> 305  theorem bigonRed_cocycle (D E F : Diag G) (c₁ c₂ c₃ c₄ : Config G) (p : Strand G) (r : G.Red) :</span>
+<span id="L306"> 306      bigonRed D E c₁ c₂ c₃ p r + bigonRed (D.comp E) F c₁ c₃ c₄ p r =</span>
+<span id="L307"> 307        bigonRed E F c₂ c₃ c₄ (D.act p) r + bigonRed D (E.comp F) c₁ c₂ c₄ p r := by</span>
+<span id="L308"> 308    have h₁ := two_mul_bigonRed D E c₁ c₂ c₃ p r</span>
+<span id="L309"> 309    have h₂ := two_mul_bigonRed (D.comp E) F c₁ c₃ c₄ p r</span>
+<span id="L310"> 310    have h₃ := two_mul_bigonRed E F c₂ c₃ c₄ (D.act p) r</span>
+<span id="L311"> 311    have h₄ := two_mul_bigonRed D (E.comp F) c₁ c₂ c₄ p r</span>
+<span id="L312"> 312    rw [Diag.comp_assoc] at h₂</span>
+<span id="L313"> 313    simp only [Diag.act_comp] at h₂</span>
+<span id="L314"> 314    omega</span>
+<span id="L315"> 315  </span>
+<span id="L316"> 316  /-! ### Sums over pairs of strands -/</span>
+<span id="L317"> 317  </span>
+<span id="L318"> 318  theorem two_mul_sum_strandPairs (f : Strand G → Strand G → ℕ) (hs : ∀ p q, f p q = f q p)</span>
+<span id="L319"> 319      (h0 : ∀ p, f p p = 0) :</span>
+<span id="L320"> 320      2 * ∑ x ∈ strandPairs G, f x.1 x.2 = ∑ p, ∑ q, f p q := by</span>
+<span id="L321"> 321    let P : Strand G × Strand G → Prop :=</span>
+<span id="L322"> 322      fun x ↦ x.1.1 &lt; x.2.1 ∨ (x.1.1 = x.2.1 ∧ x.1.2.val &lt; x.2.2.val)</span>
+<span id="L323"> 323    have h₁ : ∑ x ∈ strandPairs G, f x.1 x.2 = ∑ x : Strand G × Strand G,</span>
+<span id="L324"> 324        if P x then f x.1 x.2 else 0 := Finset.sum_filter _ _</span>
+<span id="L325"> 325    have h₂ : ∑ x : Strand G × Strand G, (if P x then f x.1 x.2 else 0) =</span>
+<span id="L326"> 326        ∑ x : Strand G × Strand G, if P x.swap then f x.1 x.2 else 0 := by</span>
+<span id="L327"> 327      refine Fintype.sum_equiv (Equiv.prodComm _ _) _ _ fun x ↦ ?_</span>
+<span id="L328"> 328      simp only [Equiv.prodComm_apply, Prod.swap_swap, Prod.fst_swap, Prod.snd_swap, hs x.2 x.1]</span>
+<span id="L329"> 329    rw [← Fintype.sum_prod_type&#x27;, two_mul, h₁]</span>
+<span id="L330"> 330    nth_rw 2 [h₂]</span>
+<span id="L331"> 331    rw [← Finset.sum_add_distrib]</span>
+<span id="L332"> 332    refine Finset.sum_congr rfl fun x _ ↦ ?_</span>
+<span id="L333"> 333    obtain ⟨⟨i, α⟩, ⟨j, β⟩⟩ := x</span>
+<span id="L334"> 334    simp only [P, Prod.swap]</span>
+<span id="L335"> 335    rcases lt_trichotomy i j with h | h | h</span>
+<span id="L336"> 336    · simp [h, h.not_gt, h.ne&#x27;]</span>
+<span id="L337"> 337    · subst h</span>
+<span id="L338"> 338      rcases lt_trichotomy α.val β.val with h | h | h</span>
+<span id="L339"> 339      · simp [h, show ¬β &lt; α from h.not_gt]</span>
+<span id="L340"> 340      · obtain rfl : α = β := Fin.ext h</span>
+<span id="L341"> 341        simp [h0]</span>
+<span id="L342"> 342      · simp [h, show ¬α &lt; β from h.not_gt]</span>
+<span id="L343"> 343    · simp [h, h.not_gt, h.ne&#x27;]</span>
+<span id="L344"> 344  </span>
+<span id="L345"> 345  /-- The strands different from `p` and `q`. -/</span>
+<span id="L346"> 346  def others (p q : Strand G) : Finset (Strand G) := (Finset.univ.erase p).erase q</span>
+<span id="L347"> 347  </span>
+<span id="L348"> 348  theorem mem_others {p q s : Strand G} : s ∈ others p q ↔ s ≠ p ∧ s ≠ q := by</span>
+<span id="L349"> 349    simp [others, and_comm]</span>
+<span id="L350"> 350  </span>
+<span id="L351"> 351  theorem sum_eq_add_others {p q : Strand G} (h : p ≠ q) (g : Strand G → ℕ) :</span>
+<span id="L352"> 352      ∑ a, g a = g p + (g q + ∑ a ∈ others p q, g a) := by</span>
+<span id="L353"> 353    unfold others</span>
+<span id="L354"> 354    rw [Finset.add_sum_erase _ g (Finset.mem_erase.2 ⟨h.symm, Finset.mem_univ q⟩),</span>
+<span id="L355"> 355      Finset.add_sum_erase _ g (Finset.mem_univ p)]</span>
+<span id="L356"> 356  </span>
+<span id="L357"> 357  /-- A sum over pairs of strands, sorted by the number of members in `{p, q}`. -/</span>
+<span id="L358"> 358  theorem sum_strandPairs_split (f : Strand G → Strand G → ℕ) (hs : ∀ p q, f p q = f q p)</span>
+<span id="L359"> 359      (h0 : ∀ p, f p p = 0) {p q : Strand G} (h : p ≠ q) :</span>
+<span id="L360"> 360      2 * ∑ x ∈ strandPairs G, f x.1 x.2 =</span>
+<span id="L361"> 361        2 * f p q + 2 * ∑ s ∈ others p q, (f p s + f q s) +</span>
+<span id="L362"> 362          ∑ a ∈ others p q, ∑ b ∈ others p q, f a b := by</span>
+<span id="L363"> 363    have key := sum_eq_add_others h</span>
+<span id="L364"> 364    rw [two_mul_sum_strandPairs f hs h0, key]</span>
+<span id="L365"> 365    have e : ∀ t, ∑ a ∈ others p q, f a t =</span>
+<span id="L366"> 366        ∑ a ∈ others p q, f t a := fun t ↦</span>
+<span id="L367"> 367      Finset.sum_congr rfl fun a _ ↦ hs a t</span>
+<span id="L368"> 368    have e&#x27; : ∑ a ∈ others p q, ∑ b, f a b =</span>
+<span id="L369"> 369        ∑ a ∈ others p q, f p a + (∑ a ∈ others p q, f q a +</span>
+<span id="L370"> 370          ∑ a ∈ others p q, ∑ b ∈ others p q, f a b) := by</span>
+<span id="L371"> 371      rw [← e p, ← e q, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]</span>
+<span id="L372"> 372      exact Finset.sum_congr rfl fun a _ ↦ key (f a)</span>
+<span id="L373"> 373    rw [e&#x27;, key (f p), key (f q), Finset.sum_add_distrib, h0, h0, hs q p]</span>
+<span id="L374"> 374    ring</span>
+<span id="L375"> 375  </span>
+<span id="L376"> 376  /-- A concatenation permutes the pairs of strands. -/</span>
+<span id="L377"> 377  theorem sum_strandPairs_act (D : Diag G) (f : Strand G → Strand G → ℕ)</span>
+<span id="L378"> 378      (hs : ∀ p q, f p q = f q p) (h0 : ∀ p, f p p = 0) :</span>
+<span id="L379"> 379      ∑ x ∈ strandPairs G, f (D.act x.1) (D.act x.2) = ∑ x ∈ strandPairs G, f x.1 x.2 := by</span>
+<span id="L380"> 380    have hb : Function.Bijective D.act := Finite.injective_iff_bijective.1 D.act_injective</span>
+<span id="L381"> 381    have h₁ := two_mul_sum_strandPairs (fun p q ↦ f (D.act p) (D.act q)) (fun _ _ ↦ hs _ _)</span>
+<span id="L382"> 382      fun _ ↦ h0 _</span>
+<span id="L383"> 383    have h₂ := two_mul_sum_strandPairs f hs h0</span>
+<span id="L384"> 384    have h₃ : ∑ p, ∑ q, f (D.act p) (D.act q) = ∑ p, ∑ q, f p q := by</span>
+<span id="L385"> 385      refine Fintype.sum_bijective D.act hb _ _ fun p ↦ ?_</span>
+<span id="L386"> 386      exact Fintype.sum_bijective D.act hb _ _ fun q ↦ rfl</span>
+<span id="L387"> 387    omega</span>
+<span id="L388"> 388  </span>
+<span id="L389"> 389  namespace Diag</span>
+<span id="L390"> 390  </span>
+<span id="L391"> 391  theorem cross_comm&#x27; (D : Diag G) (c c&#x27; : Config G) (p q : Strand G) :</span>
+<span id="L392"> 392      D.cross c c&#x27; p q = D.cross c c&#x27; q p := by</span>
+<span id="L393"> 393    by_cases h : p = q</span>
+<span id="L394"> 394    · rw [h]</span>
+<span id="L395"> 395    · exact D.cross_comm c c&#x27; h</span>
+<span id="L396"> 396  </span>
+<span id="L397"> 397  theorem sameCross_eq (D : Diag G) (c c&#x27; : Config G) :</span>
+<span id="L398"> 398      D.sameCross c c&#x27; =</span>
+<span id="L399"> 399        ∑ x ∈ strandPairs G, if x.1.1 = x.2.1 then D.cross c c&#x27; x.1 x.2 else 0 :=</span>
+<span id="L400"> 400    Finset.sum_filter _ _</span>
+<span id="L401"> 401  </span>
+<span id="L402"> 402  theorem sameCross_le_totalCross (D : Diag G) (c c&#x27; : Config G) :</span>
+<span id="L403"> 403      D.sameCross c c&#x27; ≤ D.totalCross c c&#x27; :=</span>
+<span id="L404"> 404    (Finset.sum_le_sum_of_subset (Finset.filter_subset _ _)).trans (Nat.le_add_right _ _)</span>
+<span id="L405"> 405  </span>
+<span id="L406"> 406  /-- A concatenation loses two crossings for each bigon (Lemma 4.4). -/</span>
+<span id="L407"> 407  theorem totalCross_comp (D E : Diag G) (c₁ c₂ c₃ : Config G) :</span>
+<span id="L408"> 408      (D.comp E).totalCross c₁ c₃ + 2 * ((∑ x ∈ strandPairs G, bigon D E c₁ c₂ c₃ x.1 x.2) +</span>
+<span id="L409"> 409          ∑ p : Strand G, ∑ r : G.Red, bigonRed D E c₁ c₂ c₃ p r) =</span>
+<span id="L410"> 410        D.totalCross c₁ c₂ + E.totalCross c₂ c₃ := by</span>
+<span id="L411"> 411    have hb : Function.Bijective D.act := Finite.injective_iff_bijective.1 D.act_injective</span>
+<span id="L412"> 412    have h₁ : (∑ x ∈ strandPairs G, 2 * bigon D E c₁ c₂ c₃ x.1 x.2) +</span>
+<span id="L413"> 413        ∑ x ∈ strandPairs G, (D.comp E).cross c₁ c₃ x.1 x.2 =</span>
+<span id="L414"> 414        ∑ x ∈ strandPairs G, D.cross c₁ c₂ x.1 x.2 + ∑ x ∈ strandPairs G, E.cross c₂ c₃ x.1 x.2 := by</span>
+<span id="L415"> 415      rw [← sum_strandPairs_act D (E.cross c₂ c₃) (E.cross_comm&#x27; c₂ c₃) (E.cross_self c₂ c₃),</span>
+<span id="L416"> 416        ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]</span>
+<span id="L417"> 417      exact Finset.sum_congr rfl fun x _ ↦ two_mul_bigon D E c₁ c₂ c₃ x.1 x.2</span>
+<span id="L418"> 418    have h₂ : (∑ p : Strand G, ∑ r : G.Red, 2 * bigonRed D E c₁ c₂ c₃ p r) +</span>
+<span id="L419"> 419        ∑ p : Strand G, ∑ r : G.Red, (D.comp E).crossRed c₁ c₃ p r =</span>
+<span id="L420"> 420        ∑ p : Strand G, ∑ r : G.Red, D.crossRed c₁ c₂ p r +</span>
+<span id="L421"> 421          ∑ p : Strand G, ∑ r : G.Red, E.crossRed c₂ c₃ p r := by</span>
+<span id="L422"> 422      rw [← Fintype.sum_bijective D.act hb (fun p ↦ ∑ r, E.crossRed c₂ c₃ (D.act p) r)</span>
+<span id="L423"> 423        (fun p ↦ ∑ r, E.crossRed c₂ c₃ p r)</span>
+<span id="L424"> 424        fun _ ↦ rfl]</span>
+<span id="L425"> 425      simp only [← Finset.sum_add_distrib, two_mul_bigonRed]</span>
+<span id="L426"> 426    simp only [← Finset.mul_sum] at h₁ h₂</span>
+<span id="L427"> 427    unfold totalCross</span>
+<span id="L428"> 428    omega</span>
+<span id="L429"> 429  </span>
+<span id="L430"> 430  /-- The analogue of `Coulomb.Diag.totalCross_comp` for crossings of equal label. -/</span>
+<span id="L431"> 431  theorem sameCross_comp (D E : Diag G) (c₁ c₂ c₃ : Config G) :</span>
+<span id="L432"> 432      (D.comp E).sameCross c₁ c₃ +</span>
+<span id="L433"> 433          2 * (∑ x ∈ strandPairs G, if x.1.1 = x.2.1 then bigon D E c₁ c₂ c₃ x.1 x.2 else 0) =</span>
+<span id="L434"> 434        D.sameCross c₁ c₂ + E.sameCross c₂ c₃ := by</span>
+<span id="L435"> 435    have h : (∑ x ∈ strandPairs G,</span>
+<span id="L436"> 436        if x.1.1 = x.2.1 then E.cross c₂ c₃ (D.act x.1) (D.act x.2) else 0) =</span>
+<span id="L437"> 437          ∑ x ∈ strandPairs G, if x.1.1 = x.2.1 then E.cross c₂ c₃ x.1 x.2 else 0 :=</span>
+<span id="L438"> 438      sum_strandPairs_act D (fun p q ↦ if p.1 = q.1 then E.cross c₂ c₃ p q else 0)</span>
+<span id="L439"> 439        (fun p q ↦ by simp only [eq_comm (a := p.1), E.cross_comm&#x27; c₂ c₃ p q]) fun p ↦ by simp</span>
+<span id="L440"> 440    rw [sameCross_eq, sameCross_eq, sameCross_eq, ← h, Finset.mul_sum, ← Finset.sum_add_distrib,</span>
+<span id="L441"> 441      ← Finset.sum_add_distrib]</span>
+<span id="L442"> 442    refine Finset.sum_congr rfl fun x _ ↦ ?_</span>
+<span id="L443"> 443    have := two_mul_bigon D E c₁ c₂ c₃ x.1 x.2</span>
+<span id="L444"> 444    by_cases hx : x.1.1 = x.2.1</span>
+<span id="L445"> 445    · simp only [ite_eq_left hx]</span>
+<span id="L446"> 446      omega</span>
+<span id="L447"> 447    · simp only [ite_eq_right hx, mul_zero, add_zero]</span>
+<span id="L448"> 448  </span>
+<span id="L449"> 449  theorem totalCross_comp_le (D E : Diag G) (c₁ c₂ c₃ : Config G) :</span>
+<span id="L450"> 450      (D.comp E).totalCross c₁ c₃ ≤ D.totalCross c₁ c₂ + E.totalCross c₂ c₃ := by</span>
+<span id="L451"> 451    have := totalCross_comp D E c₁ c₂ c₃</span>
+<span id="L452"> 452    omega</span>
+<span id="L453"> 453  </span>
+<span id="L454"> 454  theorem sameCross_comp_le (D E : Diag G) (c₁ c₂ c₃ : Config G) :</span>
+<span id="L455"> 455      (D.comp E).sameCross c₁ c₃ ≤ D.sameCross c₁ c₂ + E.sameCross c₂ c₃ := by</span>
+<span id="L456"> 456    have := sameCross_comp D E c₁ c₂ c₃</span>
+<span id="L457"> 457    omega</span>
+<span id="L458"> 458  </span>
+<span id="L459"> 459  /-- A concatenation is taut exactly when it has no bigons (Lemma 4.4). -/</span>
+<span id="L460"> 460  theorem totalCross_comp_eq_iff (D E : Diag G) (c₁ c₂ c₃ : Config G) :</span>
+<span id="L461"> 461      (D.comp E).totalCross c₁ c₃ = D.totalCross c₁ c₂ + E.totalCross c₂ c₃ ↔</span>
+<span id="L462"> 462        (∀ p q, p ≠ q → bigon D E c₁ c₂ c₃ p q = 0) ∧ ∀ p r, bigonRed D E c₁ c₂ c₃ p r = 0 := by</span>
+<span id="L463"> 463    have h := totalCross_comp D E c₁ c₂ c₃</span>
+<span id="L464"> 464    have h0 : ∀ p, bigon D E c₁ c₂ c₃ p p = 0 := fun p ↦ by simp [bigon]</span>
+<span id="L465"> 465    have hs : ∀ p q, bigon D E c₁ c₂ c₃ p q = bigon D E c₁ c₂ c₃ q p := fun p q ↦ by</span>
+<span id="L466"> 466      by_cases hpq : p = q</span>
+<span id="L467"> 467      · rw [hpq]</span>
+<span id="L468"> 468      · exact bigon_comm D E c₁ c₂ c₃ hpq</span>
+<span id="L469"> 469    have h₁ := two_mul_sum_strandPairs (bigon D E c₁ c₂ c₃) hs h0</span>
+<span id="L470"> 470    constructor</span>
+<span id="L471"> 471    · intro ht</span>
+<span id="L472"> 472      have h₂ : ∑ p, ∑ q, bigon D E c₁ c₂ c₃ p q = 0 := by omega</span>
+<span id="L473"> 473      have h₃ : ∑ p : Strand G, ∑ r : G.Red, bigonRed D E c₁ c₂ c₃ p r = 0 := by omega</span>
+<span id="L474"> 474      simp only [Finset.sum_eq_zero_iff, Finset.mem_univ, true_implies] at h₂ h₃</span>
+<span id="L475"> 475      exact ⟨fun p q _ ↦ h₂ p q, h₃⟩</span>
+<span id="L476"> 476    · rintro ⟨h₂, h₃⟩</span>
+<span id="L477"> 477      have h₄ : ∑ p, ∑ q, bigon D E c₁ c₂ c₃ p q = 0 :=</span>
+<span id="L478"> 478        Finset.sum_eq_zero fun p _ ↦ Finset.sum_eq_zero fun q _ ↦ by</span>
+<span id="L479"> 479          by_cases hpq : p = q</span>
+<span id="L480"> 480          · rw [hpq, h0]</span>
+<span id="L481"> 481          · exact h₂ p q hpq</span>
+<span id="L482"> 482      have h₅ : ∑ p : Strand G, ∑ r : G.Red, bigonRed D E c₁ c₂ c₃ p r = 0 :=</span>
+<span id="L483"> 483        Finset.sum_eq_zero fun p _ ↦ Finset.sum_eq_zero fun r _ ↦ h₃ p r</span>
+<span id="L484"> 484      omega</span>
+<span id="L485"> 485  </span>
+<span id="L486"> 486  theorem cross_add_cross_le_totalCross (D : Diag G) (c c&#x27; : Config G) {p q s : Strand G}</span>
+<span id="L487"> 487      (h : p ≠ q) (hp : s ≠ p) (hq : s ≠ q) :</span>
+<span id="L488"> 488      D.cross c c&#x27; p q + (D.cross c c&#x27; p s + D.cross c c&#x27; q s) ≤ D.totalCross c c&#x27; := by</span>
+<span id="L489"> 489    have h₁ := sum_strandPairs_split (D.cross c c&#x27;) (D.cross_comm&#x27; c c&#x27;) (D.cross_self c c&#x27;) h</span>
+<span id="L490"> 490    have h₂ := Finset.single_le_sum (f := fun s ↦ D.cross c c&#x27; p s + D.cross c c&#x27; q s)</span>
+<span id="L491"> 491      (fun _ _ ↦ Nat.zero_le _)</span>
+<span id="L492"> 492      (mem_others.2 ⟨hp, hq⟩)</span>
+<span id="L493"> 493    unfold totalCross</span>
+<span id="L494"> 494    omega</span>
+<span id="L495"> 495  </span>
+<span id="L496"> 496  theorem cross_add_crossRed_le_totalCross (D : Diag G) (c c&#x27; : Config G) {p q : Strand G}</span>
+<span id="L497"> 497      (r : G.Red) (h : p ≠ q) :</span>
+<span id="L498"> 498      D.cross c c&#x27; p q + (D.crossRed c c&#x27; p r + D.crossRed c c&#x27; q r) ≤ D.totalCross c c&#x27; := by</span>
+<span id="L499"> 499    have h₁ := sum_strandPairs_split (D.cross c c&#x27;) (D.cross_comm&#x27; c c&#x27;) (D.cross_self c c&#x27;) h</span>
+<span id="L500"> 500    have h₂ := Finset.sum_le_sum_of_subset (f := fun p ↦ ∑ r, D.crossRed c c&#x27; p r)</span>
+<span id="L501"> 501      (Finset.subset_univ {p, q})</span>
+<span id="L502"> 502    rw [Finset.sum_pair h] at h₂</span>
+<span id="L503"> 503    have h₃ : ∀ p, D.crossRed c c&#x27; p r ≤ ∑ r, D.crossRed c c&#x27; p r := fun p ↦</span>
+<span id="L504"> 504      Finset.single_le_sum (fun _ _ ↦ Nat.zero_le _) (Finset.mem_univ r)</span>
+<span id="L505"> 505    have h₄ := h₃ p</span>
+<span id="L506"> 506    have h₅ := h₃ q</span>
+<span id="L507"> 507    unfold totalCross</span>
+<span id="L508"> 508    omega</span>
+<span id="L509"> 509  </span>
+<span id="L510"> 510  theorem cross_le_totalCross (D : Diag G) (c c&#x27; : Config G) (p q : Strand G) :</span>
+<span id="L511"> 511      D.cross c c&#x27; p q ≤ D.totalCross c c&#x27; := by</span>
+<span id="L512"> 512    by_cases h : p = q</span>
+<span id="L513"> 513    · rw [h, cross_self]</span>
+<span id="L514"> 514      exact Nat.zero_le _</span>
+<span id="L515"> 515    · have h₁ := sum_strandPairs_split (D.cross c c&#x27;) (D.cross_comm&#x27; c c&#x27;) (D.cross_self c c&#x27;) h</span>
+<span id="L516"> 516      unfold totalCross</span>
+<span id="L517"> 517      omega</span>
+<span id="L518"> 518  </span>
+<span id="L519"> 519  theorem crossRed_le_totalCross (D : Diag G) (c c&#x27; : Config G) (p : Strand G) (r : G.Red) :</span>
+<span id="L520"> 520      D.crossRed c c&#x27; p r ≤ D.totalCross c c&#x27; := by</span>
+<span id="L521"> 521    have h₂ := Finset.single_le_sum (f := fun p ↦ ∑ r, D.crossRed c c&#x27; p r)</span>
+<span id="L522"> 522      (fun _ _ ↦ Nat.zero_le _) (Finset.mem_univ p)</span>
+<span id="L523"> 523    have h₃ : D.crossRed c c&#x27; p r ≤ ∑ r, D.crossRed c c&#x27; p r :=</span>
+<span id="L524"> 524      Finset.single_le_sum (fun _ _ ↦ Nat.zero_le _) (Finset.mem_univ r)</span>
+<span id="L525"> 525    unfold totalCross</span>
+<span id="L526"> 526    omega</span>
+<span id="L527"> 527  </span>
+<span id="L528"> 528  end Diag</span>
+<span id="L529"> 529  </span>
+<span id="L530"> 530  end Coulomb</span>
+<span id="L531"> 531  </span>
+<span id="L532"> 532  end</span></pre>

@@ -1,0 +1,260 @@
+<!doctype html><meta charset="utf-8"><title>ConcatAssoc.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import CoulombFloer.Concat</span>
+<span id="L9">   9  public import CoulombFloer.DiagramLaws</span>
+<span id="L10">  10  public import Mathlib.Algebra.MvPolynomial.Rename</span>
+<span id="L11">  11  public import Mathlib.Algebra.BigOperators.Finprod</span>
+<span id="L12">  12  public import Mathlib.Tactic</span>
+<span id="L13">  13  </span>
+<span id="L14">  14  /-!</span>
+<span id="L15">  15  # The product at `ħ = 0` is associative</span>
+<span id="L16">  16  </span>
+<span id="L17">  17  The product of weighted taut diagrams with the coefficients `stage2Coeff`, which Theorem 7.1 of the</span>
+<span id="L18">  18  paper compares with counts of disks away from the root divisor, is associative.</span>
+<span id="L19">  19  </span>
+<span id="L20">  20  The two ways to straighten a concatenation of three diagrams remove the same number of bigons</span>
+<span id="L21">  21  between every two strands (`Coulomb.bigon_cocycle`), because the signed number of crossings is</span>
+<span id="L22">  22  additive under concatenation. The factors of Figure 1(b), (c) then agree, and so do the conditions</span>
+<span id="L23">  23  of Figure 1(a).</span>
+<span id="L24">  24  </span>
+<span id="L25">  25  ## Main statements</span>
+<span id="L26">  26  </span>
+<span id="L27">  27  * `Coulomb.noRootBigon_assoc`: the condition of Figure 1(a) for three diagrams.</span>
+<span id="L28">  28  * `Coulomb.bigonPoly_assoc`: the factors of Figure 1(b), (c) for three diagrams.</span>
+<span id="L29">  29  * `Coulomb.finite_stage2Coeff_ne_zero`: a product has finitely many nonzero coefficients.</span>
+<span id="L30">  30  * `Coulomb.stage2_assoc`: associativity of the product.</span>
+<span id="L31">  31  -/</span>
+<span id="L32">  32  </span>
+<span id="L33">  33  @[expose] public noncomputable section</span>
+<span id="L34">  34  </span>
+<span id="L35">  35  namespace Coulomb</span>
+<span id="L36">  36  </span>
+<span id="L37">  37  variable {G : FramedQuiver}</span>
+<span id="L38">  38  </span>
+<span id="L39">  39  /-! ### Bigons in a concatenation of three diagrams -/</span>
+<span id="L40">  40  </span>
+<span id="L41">  41  variable (D₁ D₂ D₃ : Diag G) (c₁ c₂ c₃ c₄ : Config G)</span>
+<span id="L42">  42  </span>
+<span id="L43">  43  /-- The map from the lower to the upper ends of the strands, as a permutation. -/</span>
+<span id="L44">  44  private def actEquiv (D : Diag G) : Equiv.Perm (Strand G) := Equiv.sigmaCongrRight D.perm</span>
+<span id="L45">  45  </span>
+<span id="L46">  46  private theorem actEquiv_apply (D : Diag G) (p : Strand G) : actEquiv D p = D.act p := rfl</span>
+<span id="L47">  47  </span>
+<span id="L48">  48  /-- The condition that no bigon between strands of equal label is removed does not depend on the</span>
+<span id="L49">  49  order in which a concatenation of three diagrams is straightened. -/</span>
+<span id="L50">  50  theorem noRootBigon_assoc :</span>
+<span id="L51">  51      NoRootBigon D₁ D₂ c₁ c₂ c₃ ∧ NoRootBigon (D₁.comp D₂) D₃ c₁ c₃ c₄ ↔</span>
+<span id="L52">  52        NoRootBigon D₂ D₃ c₂ c₃ c₄ ∧ NoRootBigon D₁ (D₂.comp D₃) c₁ c₂ c₄ := by</span>
+<span id="L53">  53    constructor</span>
+<span id="L54">  54    · rintro ⟨h, h&#x27;⟩</span>
+<span id="L55">  55      refine ⟨fun p q hpq hl ↦ ?_, fun p q hpq hl ↦ ?_⟩</span>
+<span id="L56">  56      · obtain ⟨p, rfl⟩ := (actEquiv D₁).surjective p</span>
+<span id="L57">  57        obtain ⟨q, rfl⟩ := (actEquiv D₁).surjective q</span>
+<span id="L58">  58        have hne : p ≠ q := fun e ↦ hpq (congrArg _ e)</span>
+<span id="L59">  59        have := bigon_cocycle D₁ D₂ D₃ c₁ c₂ c₃ c₄ p q</span>
+<span id="L60">  60        rw [h p q hne hl, h&#x27; p q hne hl] at this</span>
+<span id="L61">  61        simp only [actEquiv_apply]</span>
+<span id="L62">  62        omega</span>
+<span id="L63">  63      · have := bigon_cocycle D₁ D₂ D₃ c₁ c₂ c₃ c₄ p q</span>
+<span id="L64">  64        rw [h p q hpq hl, h&#x27; p q hpq hl] at this</span>
+<span id="L65">  65        omega</span>
+<span id="L66">  66    · rintro ⟨h, h&#x27;⟩</span>
+<span id="L67">  67      have key : ∀ p q, p ≠ q → p.1 = q.1 →</span>
+<span id="L68">  68          bigon D₁ D₂ c₁ c₂ c₃ p q + bigon (D₁.comp D₂) D₃ c₁ c₃ c₄ p q = 0 := by</span>
+<span id="L69">  69        intro p q hpq hl</span>
+<span id="L70">  70        rw [bigon_cocycle, h&#x27; p q hpq hl,</span>
+<span id="L71">  71          h (D₁.act p) (D₁.act q) (fun e ↦ hpq ((actEquiv D₁).injective e)) hl]</span>
+<span id="L72">  72      exact ⟨fun p q hpq hl ↦ by have := key p q hpq hl; omega,</span>
+<span id="L73">  73        fun p q hpq hl ↦ by have := key p q hpq hl; omega⟩</span>
+<span id="L74">  74  </span>
+<span id="L75">  75  /-- The factors of Figure 1(b), (c) for a concatenation of three diagrams do not depend on the</span>
+<span id="L76">  76  order in which it is straightened. Here `e` is the inverse of `D₁.act`: it moves a dot on the</span>
+<span id="L77">  77  strand of `D₂` that starts at `D₁.act p` down to the strand of `D₁` that starts at `p`. -/</span>
+<span id="L78">  78  theorem bigonPoly_assoc (e : Strand G → Strand G) (he : ∀ p, e (D₁.act p) = p) :</span>
+<span id="L79">  79      bigonPoly D₁ D₂ c₁ c₂ c₃ * bigonPoly (D₁.comp D₂) D₃ c₁ c₃ c₄ =</span>
+<span id="L80">  80        MvPolynomial.rename e (bigonPoly D₂ D₃ c₂ c₃ c₄) *</span>
+<span id="L81">  81          bigonPoly D₁ (D₂.comp D₃) c₁ c₂ c₄ := by</span>
+<span id="L82">  82    have h : MvPolynomial.rename e (bigonPoly D₂ D₃ c₂ c₃ c₄) =</span>
+<span id="L83">  83        (∏ p : Strand G, ∏ r : G.Red, if G.redLab r = p.1 then</span>
+<span id="L84">  84          (MvPolynomial.X p : MvPolynomial (Strand G) ℤ) ^</span>
+<span id="L85">  85            bigonRed D₂ D₃ c₂ c₃ c₄ (D₁.act p) r else 1) *</span>
+<span id="L86">  86        ∏ p : Strand G, ∏ q : Strand G, if G.arr q.1 p.1 then</span>
+<span id="L87">  87          (MvPolynomial.X p - MvPolynomial.X q) ^</span>
+<span id="L88">  88            bigon D₂ D₃ c₂ c₃ c₄ (D₁.act p) (D₁.act q) else 1 := by</span>
+<span id="L89">  89      rw [bigonPoly, map_mul, map_prod, map_prod]</span>
+<span id="L90">  90      congr 1</span>
+<span id="L91">  91      · rw [← Equiv.prod_comp (actEquiv D₁)]</span>
+<span id="L92">  92        refine Finset.prod_congr rfl fun p _ ↦ ?_</span>
+<span id="L93">  93        rw [map_prod]</span>
+<span id="L94">  94        refine Finset.prod_congr rfl fun r _ ↦ ?_</span>
+<span id="L95">  95        rw [apply_ite (MvPolynomial.rename e), map_pow, map_one, MvPolynomial.rename_X,</span>
+<span id="L96">  96          actEquiv_apply, he]</span>
+<span id="L97">  97        rfl</span>
+<span id="L98">  98      · rw [← Equiv.prod_comp (actEquiv D₁)]</span>
+<span id="L99">  99        refine Finset.prod_congr rfl fun p _ ↦ ?_</span>
+<span id="L100"> 100        rw [map_prod, ← Equiv.prod_comp (actEquiv D₁)]</span>
+<span id="L101"> 101        refine Finset.prod_congr rfl fun q _ ↦ ?_</span>
+<span id="L102"> 102        rw [apply_ite (MvPolynomial.rename e), map_pow, map_one, map_sub, MvPolynomial.rename_X,</span>
+<span id="L103"> 103          MvPolynomial.rename_X, actEquiv_apply, actEquiv_apply, he, he]</span>
+<span id="L104"> 104        rfl</span>
+<span id="L105"> 105    rw [h, bigonPoly, bigonPoly, bigonPoly]</span>
+<span id="L106"> 106    refine (mul_mul_mul_comm _ _ _ _).trans</span>
+<span id="L107"> 107      ((congrArg₂ (· * ·) ?_ ?_).trans (mul_mul_mul_comm _ _ _ _))</span>
+<span id="L108"> 108    · simp only [← Finset.prod_mul_distrib]</span>
+<span id="L109"> 109      refine Finset.prod_congr rfl fun p _ ↦ Finset.prod_congr rfl fun r _ ↦ ?_</span>
+<span id="L110"> 110      split_ifs</span>
+<span id="L111"> 111      · rw [← pow_add, ← pow_add, bigonRed_cocycle]</span>
+<span id="L112"> 112      · rfl</span>
+<span id="L113"> 113    · simp only [← Finset.prod_mul_distrib]</span>
+<span id="L114"> 114      refine Finset.prod_congr rfl fun p _ ↦ Finset.prod_congr rfl fun q _ ↦ ?_</span>
+<span id="L115"> 115      split_ifs</span>
+<span id="L116"> 116      · rw [← pow_add, ← pow_add, bigon_cocycle]</span>
+<span id="L117"> 117      · rfl</span>
+<span id="L118"> 118  </span>
+<span id="L119"> 119  /-! ### Associativity -/</span>
+<span id="L120"> 120  </span>
+<span id="L121"> 121  /-- A sum over the weighted diagrams with a given diagram, for weights in the support of a</span>
+<span id="L122"> 122  polynomial. -/</span>
+<span id="L123"> 123  private theorem finsum_wdiag (X : Diag G) (P : MvPolynomial (Strand G) ℤ) (f : WDiag G → ℤ)</span>
+<span id="L124"> 124      (hf : ∀ E, f E ≠ 0 →</span>
+<span id="L125"> 125        E.toDiag = X ∧ P.coeff (Finsupp.equivFunOnFinite.symm E.wt) ≠ 0) :</span>
+<span id="L126"> 126      ∑ᶠ E, f E = ∑ s ∈ P.support, f ⟨X, s⟩ := by</span>
+<span id="L127"> 127    classical</span>
+<span id="L128"> 128    let g : (Strand G →₀ ℕ) ↪ WDiag G :=</span>
+<span id="L129"> 129      ⟨fun s ↦ ⟨X, s⟩, fun s t h ↦ DFunLike.coe_injective (congrArg WDiag.wt h)⟩</span>
+<span id="L130"> 130    rw [finsum_eq_sum_of_support_subset (s := P.support.map g) f, Finset.sum_map]</span>
+<span id="L131"> 131    · rfl</span>
+<span id="L132"> 132    · intro E hE</span>
+<span id="L133"> 133      obtain ⟨h₁, h₂⟩ := hf E hE</span>
+<span id="L134"> 134      rw [Finset.mem_coe, Finset.mem_map]</span>
+<span id="L135"> 135      refine ⟨_, MvPolynomial.mem_support_iff.2 h₂, ?_⟩</span>
+<span id="L136"> 136      cases E</span>
+<span id="L137"> 137      cases h₁</span>
+<span id="L138"> 138      rfl</span>
+<span id="L139"> 139  </span>
+<span id="L140"> 140  /-- The product of two weighted diagrams at `ħ = 0` has finitely many nonzero coefficients. -/</span>
+<span id="L141"> 141  theorem finite_stage2Coeff_ne_zero (D₁ D₂ : WDiag G) :</span>
+<span id="L142"> 142      {E | stage2Coeff c₁ c₂ c₃ D₁ D₂ E ≠ 0}.Finite := by</span>
+<span id="L143"> 143    classical</span>
+<span id="L144"> 144    let P := MvPolynomial.monomial</span>
+<span id="L145"> 145      (Finsupp.equivFunOnFinite.symm fun p ↦ D₁.wt p + D₂.wt (D₁.toDiag.act p)) 1 *</span>
+<span id="L146"> 146        bigonPoly D₁.toDiag D₂.toDiag c₁ c₂ c₃</span>
+<span id="L147"> 147    refine (P.support.finite_toSet.image</span>
+<span id="L148"> 148      fun s : Strand G →₀ ℕ ↦ (⟨D₁.toDiag.comp D₂.toDiag, s⟩ : WDiag G)).subset fun E hE ↦ ?_</span>
+<span id="L149"> 149    rw [Set.mem_ofPred_eq, stage2Coeff] at hE</span>
+<span id="L150"> 150    split_ifs at hE with h</span>
+<span id="L151"> 151    · refine ⟨Finsupp.equivFunOnFinite.symm E.wt, MvPolynomial.mem_support_iff.2 hE, ?_⟩</span>
+<span id="L152"> 152      exact WDiag.ext (congrArg Diag.perm h.1.symm) (congrArg Diag.wind h.1.symm) rfl</span>
+<span id="L153"> 153    · exact absurd rfl hE</span>
+<span id="L154"> 154  </span>
+<span id="L155"> 155  private theorem sum_coeff {σ : Type} (P Q : MvPolynomial σ ℤ) (e : σ → σ) (a t : σ →₀ ℕ) :</span>
+<span id="L156"> 156      ∑ s ∈ P.support, P.coeff s * (MvPolynomial.monomial (a + s.mapDomain e) 1 * Q).coeff t =</span>
+<span id="L157"> 157        (MvPolynomial.monomial a 1 * MvPolynomial.rename e P * Q).coeff t := by</span>
+<span id="L158"> 158    conv_rhs =&gt; rw [P.as_sum]</span>
+<span id="L159"> 159    rw [map_sum, Finset.mul_sum, Finset.sum_mul, MvPolynomial.coeff_sum]</span>
+<span id="L160"> 160    refine Finset.sum_congr rfl fun s _ ↦ ?_</span>
+<span id="L161"> 161    rw [MvPolynomial.rename_monomial, MvPolynomial.monomial_mul_monomial, one_mul,</span>
+<span id="L162"> 162      ← MvPolynomial.coeff_C_mul, ← mul_assoc, MvPolynomial.C_mul_monomial, mul_one]</span>
+<span id="L163"> 163  </span>
+<span id="L164"> 164  /-- **The product of Section 7 is associative.** The left-hand side is the coefficient of `F` in</span>
+<span id="L165"> 165  `D₃ ∘ (D₂ ∘ D₁)`, and the right-hand side is its coefficient in `(D₃ ∘ D₂) ∘ D₁`, at `ħ = 0` and</span>
+<span id="L166"> 166  `η = 1`. Both sums are finite, by `finite_stage2Coeff_ne_zero`. -/</span>
+<span id="L167"> 167  theorem stage2_assoc (D₁ D₂ D₃ F : WDiag G) :</span>
+<span id="L168"> 168      ∑ᶠ E, stage2Coeff c₁ c₂ c₃ D₁ D₂ E * stage2Coeff c₁ c₃ c₄ E D₃ F =</span>
+<span id="L169"> 169        ∑ᶠ E, stage2Coeff c₂ c₃ c₄ D₂ D₃ E * stage2Coeff c₁ c₂ c₄ D₁ E F := by</span>
+<span id="L170"> 170    classical</span>
+<span id="L171"> 171    let w (v : Strand G → ℕ) : Strand G →₀ ℕ := Finsupp.equivFunOnFinite.symm v</span>
+<span id="L172"> 172    let e := (actEquiv D₁.toDiag).symm</span>
+<span id="L173"> 173    have he (p) : e (D₁.toDiag.act p) = p := (actEquiv D₁.toDiag).symm_apply_apply p</span>
+<span id="L174"> 174    let A := D₁.toDiag.comp D₂.toDiag</span>
+<span id="L175"> 175    let B := D₂.toDiag.comp D₃.toDiag</span>
+<span id="L176"> 176    let P := MvPolynomial.monomial (w fun p ↦ D₁.wt p + D₂.wt (D₁.toDiag.act p)) 1 *</span>
+<span id="L177"> 177      bigonPoly D₁.toDiag D₂.toDiag c₁ c₂ c₃</span>
+<span id="L178"> 178    let Q := MvPolynomial.monomial (w fun p ↦ D₂.wt p + D₃.wt (D₂.toDiag.act p)) 1 *</span>
+<span id="L179"> 179      bigonPoly D₂.toDiag D₃.toDiag c₂ c₃ c₄</span>
+<span id="L180"> 180    have hl : ∑ᶠ E, stage2Coeff c₁ c₂ c₃ D₁ D₂ E * stage2Coeff c₁ c₃ c₄ E D₃ F =</span>
+<span id="L181"> 181        if F.toDiag = A.comp D₃.toDiag ∧ NoRootBigon D₁.toDiag D₂.toDiag c₁ c₂ c₃ ∧</span>
+<span id="L182"> 182          NoRootBigon A D₃.toDiag c₁ c₃ c₄ then</span>
+<span id="L183"> 183        (MvPolynomial.monomial (w fun p ↦ D₃.wt (A.act p)) 1 * MvPolynomial.rename id P *</span>
+<span id="L184"> 184          bigonPoly A D₃.toDiag c₁ c₃ c₄).coeff (w F.wt) else 0 := by</span>
+<span id="L185"> 185      rw [finsum_wdiag A P]</span>
+<span id="L186"> 186      · split_ifs with h</span>
+<span id="L187"> 187        · rw [← sum_coeff]</span>
+<span id="L188"> 188          refine Finset.sum_congr rfl fun s _ ↦ ?_</span>
+<span id="L189"> 189          have hs : (w fun p ↦ s p + D₃.wt (A.act p)) =</span>
+<span id="L190"> 190              (w fun p ↦ D₃.wt (A.act p)) + s.mapDomain id := by</span>
+<span id="L191"> 191            ext p</span>
+<span id="L192"> 192            rw [Finsupp.mapDomain_id, add_comm]</span>
+<span id="L193"> 193            rfl</span>
+<span id="L194"> 194          rw [stage2Coeff, ite_eq_left ⟨rfl, h.2.1⟩, stage2Coeff, ite_eq_left ⟨h.1, h.2.2⟩, ← hs]</span>
+<span id="L195"> 195          exact congrArg (fun t ↦ P.coeff t * _) (Finsupp.ext fun _ ↦ rfl :</span>
+<span id="L196"> 196            Finsupp.equivFunOnFinite.symm ⇑s = s)</span>
+<span id="L197"> 197        · refine Finset.sum_eq_zero fun s _ ↦ ?_</span>
+<span id="L198"> 198          by_cases h₁ : NoRootBigon D₁.toDiag D₂.toDiag c₁ c₂ c₃</span>
+<span id="L199"> 199          · rw [mul_eq_zero]</span>
+<span id="L200"> 200            exact Or.inr (ite_eq_right fun h&#x27; ↦ h ⟨h&#x27;.1, h₁, h&#x27;.2⟩)</span>
+<span id="L201"> 201          · rw [mul_eq_zero]</span>
+<span id="L202"> 202            exact Or.inl (ite_eq_right fun h&#x27; ↦ h₁ h&#x27;.2)</span>
+<span id="L203"> 203      · intro E hE</span>
+<span id="L204"> 204        have h := left_ne_zero_of_mul hE</span>
+<span id="L205"> 205        rw [stage2Coeff] at h</span>
+<span id="L206"> 206        split_ifs at h with h&#x27;</span>
+<span id="L207"> 207        · exact ⟨h&#x27;.1, h⟩</span>
+<span id="L208"> 208        · exact absurd rfl h</span>
+<span id="L209"> 209    have hr : ∑ᶠ E, stage2Coeff c₂ c₃ c₄ D₂ D₃ E * stage2Coeff c₁ c₂ c₄ D₁ E F =</span>
+<span id="L210"> 210        if F.toDiag = D₁.toDiag.comp B ∧ NoRootBigon D₂.toDiag D₃.toDiag c₂ c₃ c₄ ∧</span>
+<span id="L211"> 211          NoRootBigon D₁.toDiag B c₁ c₂ c₄ then</span>
+<span id="L212"> 212        (MvPolynomial.monomial (w D₁.wt) 1 * MvPolynomial.rename e Q *</span>
+<span id="L213"> 213          bigonPoly D₁.toDiag B c₁ c₂ c₄).coeff (w F.wt) else 0 := by</span>
+<span id="L214"> 214      rw [finsum_wdiag B Q]</span>
+<span id="L215"> 215      · split_ifs with h</span>
+<span id="L216"> 216        · rw [← sum_coeff]</span>
+<span id="L217"> 217          refine Finset.sum_congr rfl fun s _ ↦ ?_</span>
+<span id="L218"> 218          have hs : (w fun p ↦ D₁.wt p + s (D₁.toDiag.act p)) =</span>
+<span id="L219"> 219              w D₁.wt + s.mapDomain e := by</span>
+<span id="L220"> 220            ext p</span>
+<span id="L221"> 221            have := Finsupp.mapDomain_apply_of_injective e.injective s (D₁.toDiag.act p)</span>
+<span id="L222"> 222            rw [he] at this</span>
+<span id="L223"> 223            rw [add_apply, this]</span>
+<span id="L224"> 224            rfl</span>
+<span id="L225"> 225          rw [stage2Coeff, ite_eq_left ⟨rfl, h.2.1⟩, stage2Coeff, ite_eq_left ⟨h.1, h.2.2⟩, ← hs]</span>
+<span id="L226"> 226          exact congrArg (fun t ↦ Q.coeff t * _) (Finsupp.ext fun _ ↦ rfl :</span>
+<span id="L227"> 227            Finsupp.equivFunOnFinite.symm ⇑s = s)</span>
+<span id="L228"> 228        · refine Finset.sum_eq_zero fun s _ ↦ ?_</span>
+<span id="L229"> 229          by_cases h₁ : NoRootBigon D₂.toDiag D₃.toDiag c₂ c₃ c₄</span>
+<span id="L230"> 230          · rw [mul_eq_zero]</span>
+<span id="L231"> 231            exact Or.inr (ite_eq_right fun h&#x27; ↦ h ⟨h&#x27;.1, h₁, h&#x27;.2⟩)</span>
+<span id="L232"> 232          · rw [mul_eq_zero]</span>
+<span id="L233"> 233            exact Or.inl (ite_eq_right fun h&#x27; ↦ h₁ h&#x27;.2)</span>
+<span id="L234"> 234      · intro E hE</span>
+<span id="L235"> 235        have h := left_ne_zero_of_mul hE</span>
+<span id="L236"> 236        rw [stage2Coeff] at h</span>
+<span id="L237"> 237        split_ifs at h with h&#x27;</span>
+<span id="L238"> 238        · exact ⟨h&#x27;.1, h⟩</span>
+<span id="L239"> 239        · exact absurd rfl h</span>
+<span id="L240"> 240    rw [hl, hr]</span>
+<span id="L241"> 241    refine if_congr (and_congr (by rw [Diag.comp_assoc]) (noRootBigon_assoc ..)) ?_ rfl</span>
+<span id="L242"> 242    congr 1</span>
+<span id="L243"> 243    have hw : (w fun p ↦ D₃.wt (A.act p)) + (w fun p ↦ D₁.wt p + D₂.wt (D₁.toDiag.act p)) =</span>
+<span id="L244"> 244        w D₁.wt + (w fun p ↦ D₂.wt p + D₃.wt (D₂.toDiag.act p)).mapDomain e := by</span>
+<span id="L245"> 245      ext p</span>
+<span id="L246"> 246      have := Finsupp.mapDomain_apply_of_injective e.injective</span>
+<span id="L247"> 247        (w fun p ↦ D₂.wt p + D₃.wt (D₂.toDiag.act p)) (D₁.toDiag.act p)</span>
+<span id="L248"> 248      rw [he] at this</span>
+<span id="L249"> 249      rw [add_apply, add_apply, this]</span>
+<span id="L250"> 250      change D₃.wt (D₂.toDiag.act (D₁.toDiag.act p)) + (D₁.wt p + D₂.wt (D₁.toDiag.act p)) =</span>
+<span id="L251"> 251        D₁.wt p + (D₂.wt (D₁.toDiag.act p) + D₃.wt (D₂.toDiag.act (D₁.toDiag.act p)))</span>
+<span id="L252"> 252      ring</span>
+<span id="L253"> 253    have hP := bigonPoly_assoc D₁.toDiag D₂.toDiag D₃.toDiag c₁ c₂ c₃ c₄ e he</span>
+<span id="L254"> 254    rw [MvPolynomial.rename_id_apply, map_mul, MvPolynomial.rename_monomial, ← mul_assoc,</span>
+<span id="L255"> 255      ← mul_assoc, MvPolynomial.monomial_mul_monomial, MvPolynomial.monomial_mul_monomial,</span>
+<span id="L256"> 256      mul_assoc, mul_assoc, hP, hw]</span>
+<span id="L257"> 257  </span>
+<span id="L258"> 258  end Coulomb</span>
+<span id="L259"> 259  </span>
+<span id="L260"> 260  end</span></pre>

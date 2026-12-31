@@ -1,0 +1,487 @@
+<!doctype html><meta charset="utf-8"><title>Relations.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import CoulombFloer.KLRWLift</span>
+<span id="L9">   9  public import CoulombFloer.TautOperators</span>
+<span id="L10">  10  </span>
+<span id="L11">  11  /-!</span>
+<span id="L12">  12  # The relations of the KLRW category hold for the operators</span>
+<span id="L13">  13  </span>
+<span id="L14">  14  The operators of the elementary diagrams satisfy the relations of Figure 1. So they define a functor</span>
+<span id="L15">  15  from the KLRW category to vector spaces.</span>
+<span id="L16">  16  </span>
+<span id="L17">  17  ## Main definitions</span>
+<span id="L18">  18  </span>
+<span id="L19">  19  * `Coulomb.DiagCat`: the target category; the morphisms are linear maps of the vector space with the</span>
+<span id="L20">  20    basis of all taut diagrams.</span>
+<span id="L21">  21  * `Coulomb.repOver`: the functor, over a field with one element for each strand.</span>
+<span id="L22">  22  </span>
+<span id="L23">  23  ## Main statements</span>
+<span id="L24">  24  </span>
+<span id="L25">  25  * `Coulomb.dot_right_op`, `Coulomb.dot_left_op`: Figure 1(g), (f).</span>
+<span id="L26">  26  * `Coulomb.bigon_same_op`, `Coulomb.bigon_scalar_op`: Figure 1(a), and (b), (c).</span>
+<span id="L27">  27  * `Coulomb.braid_op`: Figure 1(d), (e).</span>
+<span id="L28">  28  * `Coulomb.pathEval_rel`: all relations hold for the operators.</span>
+<span id="L29">  29  -/</span>
+<span id="L30">  30  </span>
+<span id="L31">  31  @[expose] public noncomputable section</span>
+<span id="L32">  32  </span>
+<span id="L33">  33  open CategoryTheory</span>
+<span id="L34">  34  </span>
+<span id="L35">  35  namespace Coulomb</span>
+<span id="L36">  36  </span>
+<span id="L37">  37  variable {G : FramedQuiver} {K : Type} [Field K] (y : Strand G → K) (η ħ : K)</span>
+<span id="L38">  38    {c c&#x27; c&#x27;&#x27; : Config G}</span>
+<span id="L39">  39  </span>
+<span id="L40">  40  /-! ### The operators satisfy the relations -/</span>
+<span id="L41">  41  </span>
+<span id="L42">  42  theorem pathOp_word_comp (v : Word c c&#x27;) (w : Word c&#x27; c&#x27;&#x27;) :</span>
+<span id="L43">  43      pathOp y η ħ (v ≫ w) = pathOp y η ħ w ∘ₗ pathOp y η ħ v := pathOp_comp y η ħ v w</span>
+<span id="L44">  44  </span>
+<span id="L45">  45  theorem pathOp_dotW (c : Config G) (p : Strand G) :</span>
+<span id="L46">  46      pathOp y η ħ (dotW c p) = mulOp fun X ↦ X.val y (.inl p) := rfl</span>
+<span id="L47">  47  </span>
+<span id="L48">  48  theorem pathOp_moveW (D : Diag G) (h : D.totalCross c c&#x27; ≤ 1) :</span>
+<span id="L49">  49      pathOp y η ħ (moveW D h) = moveOp y η ħ c c&#x27; D := rfl</span>
+<span id="L50">  50  </span>
+<span id="L51">  51  /-- A dot moves along its strand. -/</span>
+<span id="L52">  52  theorem dot_transl (D : Diag G) (p : Strand G) :</span>
+<span id="L53">  53      mulOp (fun X ↦ X.val y (.inl (D.act p))) ∘ₗ transl D =</span>
+<span id="L54">  54        transl D ∘ₗ mulOp fun X ↦ X.val y (.inl p) := by</span>
+<span id="L55">  55    refine linearMap_ext_vec fun X ↦ ?_</span>
+<span id="L56">  56    have := X.val_comp y D (.inl p)</span>
+<span id="L57">  57    rw [Diag.actPt_inl] at this</span>
+<span id="L58">  58    simp only [LinearMap.comp_apply, transl_vec, mulOp_vec, map_smul, this]</span>
+<span id="L59">  59  </span>
+<span id="L60">  60  theorem dot_comm (p q : Strand G) :</span>
+<span id="L61">  61      mulOp (fun X ↦ X.val y (.inl p)) ∘ₗ mulOp (fun X ↦ X.val y (.inl q)) =</span>
+<span id="L62">  62        mulOp (fun X ↦ X.val y (.inl q)) ∘ₗ mulOp fun X ↦ X.val y (.inl p) := by</span>
+<span id="L63">  63    refine linearMap_ext_vec fun X ↦ ?_</span>
+<span id="L64">  64    simp only [LinearMap.comp_apply, mulOp_vec, map_smul]</span>
+<span id="L65">  65    module</span>
+<span id="L66">  66  </span>
+<span id="L67">  67  /-- A dot moves through a diagram in which its strand crosses no strand of its own label. -/</span>
+<span id="L68">  68  theorem dot_slide_op {D : Diag G} (h : D.totalCross c c&#x27; ≤ 1) {p : Strand G}</span>
+<span id="L69">  69      (hp : ∀ q, q ≠ p → q.1 = p.1 → D.cross c c&#x27; p q = 0) :</span>
+<span id="L70">  70      moveOp y η ħ c c&#x27; D ∘ₗ mulOp (fun X ↦ X.val y (.inl p)) =</span>
+<span id="L71">  71        mulOp (fun X ↦ X.val y (.inl (D.act p))) ∘ₗ moveOp y η ħ c c&#x27; D := by</span>
+<span id="L72">  72    rcases Nat.le_one_iff_eq_zero_or_eq_one.1 h with h₀ | h₀</span>
+<span id="L73">  73    · rw [moveOp_of_totalCross y η ħ h₀, dot_transl]</span>
+<span id="L74">  74    · obtain ⟨u, v, huv, h₄⟩ := Diag.exists_of_totalCross h₀</span>
+<span id="L75">  75      rw [moveOp_of_lev y η ħ h huv h₄, ← LinearMap.comp_assoc, dot_transl, LinearMap.comp_assoc,</span>
+<span id="L76">  76        LinearMap.comp_assoc]</span>
+<span id="L77">  77      congr 1</span>
+<span id="L78">  78      by_cases hs : Pt.Same u v</span>
+<span id="L79">  79      · obtain ⟨a, b, rfl, rfl, hab⟩ := hs.exists_eq</span>
+<span id="L80">  80        have h₅ : D.cross c c&#x27; a b ≠ 0 := by</span>
+<span id="L81">  81          rw [← D.crossPt_inl_inl, Diag.crossPt]</span>
+<span id="L82">  82          omega</span>
+<span id="L83">  83        have hpa : p ≠ a := by</span>
+<span id="L84">  84          rintro rfl</span>
+<span id="L85">  85          exact h₅ (hp b (fun e ↦ huv (congrArg _ e.symm)) hab)</span>
+<span id="L86">  86        have hpb : p ≠ b := by</span>
+<span id="L87">  87          rintro rfl</span>
+<span id="L88">  88          rw [D.cross_comm&#x27;] at h₅</span>
+<span id="L89">  89          exact h₅ (hp a (fun e ↦ huv (congrArg _ e)) hab.symm)</span>
+<span id="L90">  90        rw [crossOp_same y η ħ hab]</span>
+<span id="L91">  91        exact (mulOp_reflectOp y ħ fun X ↦ X.val_reflect_of_ne y hab _</span>
+<span id="L92">  92          (fun e ↦ hpa (Sum.inl.inj e)) (fun e ↦ hpb (Sum.inl.inj e))).symm</span>
+<span id="L93">  93      · rw [crossOp_of_not_same y η ħ (e := ⟨u, v, _⟩) hs]</span>
+<span id="L94">  94        refine linearMap_ext_vec fun X ↦ ?_</span>
+<span id="L95">  95        simp only [LinearMap.comp_apply, mulOp_vec, map_smul]</span>
+<span id="L96">  96        module</span>
+<span id="L97">  97  </span>
+<span id="L98">  98  theorem transl_reflect_comp (D : Diag G) (c : Config G) (i : Fin G.n) (α β : Fin (G.d i)) :</span>
+<span id="L99">  99      transl D ∘ₗ transl (.reflect ⟨i, α⟩ ⟨i, β⟩ (c.lev (.inl ⟨i, α⟩) (.inl ⟨i, β⟩))) =</span>
+<span id="L100"> 100        (transl (D.resolve c i α β) : DiagSpace G K →ₗ[K] _) := by</span>
+<span id="L101"> 101    rw [← D.reflect_comp c i α β]</span>
+<span id="L102"> 102    exact LinearMap.ext fun x ↦ transl_transl _ _ x</span>
+<span id="L103"> 103  </span>
+<span id="L104"> 104  /-- Figure 1(g). -/</span>
+<span id="L105"> 105  theorem dot_right_op (hy : Function.Injective y) {D : Diag G} (h : D.totalCross c c&#x27; ≤ 1)</span>
+<span id="L106"> 106      {i : Fin G.n} {α β : Fin (G.d i)} (hαβ : α ≠ β) (hc : D.CrossesRight c c&#x27; ⟨i, α⟩ ⟨i, β⟩) :</span>
+<span id="L107"> 107      moveOp y η ħ c c&#x27; D ∘ₗ mulOp (fun X ↦ X.val y (.inl ⟨i, α⟩)) =</span>
+<span id="L108"> 108        mulOp (fun X ↦ X.val y (.inl (D.act ⟨i, α⟩))) ∘ₗ moveOp y η ħ c c&#x27; D +</span>
+<span id="L109"> 109          ħ • moveOp y η ħ c c&#x27; (D.resolve c i α β) := by</span>
+<span id="L110"> 110    have hne : (⟨i, α⟩ : Strand G) ≠ ⟨i, β⟩ := fun e ↦ hαβ (eq_of_heq (Sigma.mk.inj e).2)</span>
+<span id="L111"> 111    have h₀ := Diag.resolve_totalCross (le_antisymm h</span>
+<span id="L112"> 112      (hc.cross_eq_one.symm.trans_le (D.cross_le_totalCross c c&#x27; _ _))) hαβ hc</span>
+<span id="L113"> 113    rw [moveOp_of_totalCross y η ħ h₀, moveOp_of_lev y η ħ h (fun e ↦ hne (Sum.inl.inj e))</span>
+<span id="L114"> 114      (crossesRight_iff_lev.1 hc),</span>
+<span id="L115"> 115      crossOp_same y η ħ (p := ⟨i, α⟩) (q := ⟨i, β⟩) rfl, LinearMap.comp_assoc,</span>
+<span id="L116"> 116      reflectOp_dot_right y ħ hy (p := ⟨i, α⟩) (q := ⟨i, β⟩) rfl hne,</span>
+<span id="L117"> 117      ← LinearMap.comp_assoc, dot_transl, LinearMap.comp_add,</span>
+<span id="L118"> 118      LinearMap.comp_smul, transl_reflect_comp, LinearMap.comp_assoc]</span>
+<span id="L119"> 119  </span>
+<span id="L120"> 120  /-- Figure 1(f). -/</span>
+<span id="L121"> 121  theorem dot_left_op (hy : Function.Injective y) {D : Diag G} (h : D.totalCross c c&#x27; ≤ 1)</span>
+<span id="L122"> 122      {i : Fin G.n} {α β : Fin (G.d i)} (hαβ : α ≠ β) (hc : D.CrossesRight c c&#x27; ⟨i, α⟩ ⟨i, β⟩) :</span>
+<span id="L123"> 123      mulOp (fun X ↦ X.val y (.inl (D.act ⟨i, β⟩))) ∘ₗ moveOp y η ħ c c&#x27; D =</span>
+<span id="L124"> 124        moveOp y η ħ c c&#x27; D ∘ₗ mulOp (fun X ↦ X.val y (.inl ⟨i, β⟩)) +</span>
+<span id="L125"> 125          ħ • moveOp y η ħ c c&#x27; (D.resolve c i α β) := by</span>
+<span id="L126"> 126    have hne : (⟨i, α⟩ : Strand G) ≠ ⟨i, β⟩ := fun e ↦ hαβ (eq_of_heq (Sigma.mk.inj e).2)</span>
+<span id="L127"> 127    have h₀ := Diag.resolve_totalCross (le_antisymm h</span>
+<span id="L128"> 128      (hc.cross_eq_one.symm.trans_le (D.cross_le_totalCross c c&#x27; _ _))) hαβ hc</span>
+<span id="L129"> 129    rw [moveOp_of_totalCross y η ħ h₀, moveOp_of_lev y η ħ h (fun e ↦ hne (Sum.inl.inj e))</span>
+<span id="L130"> 130      (crossesRight_iff_lev.1 hc),</span>
+<span id="L131"> 131      crossOp_same y η ħ (p := ⟨i, α⟩) (q := ⟨i, β⟩) rfl, ← LinearMap.comp_assoc, dot_transl,</span>
+<span id="L132"> 132      LinearMap.comp_assoc, reflectOp_dot_left y ħ hy (p := ⟨i, α⟩) (q := ⟨i, β⟩) rfl hne,</span>
+<span id="L133"> 133      LinearMap.comp_add,</span>
+<span id="L134"> 134      LinearMap.comp_smul, transl_reflect_comp, LinearMap.comp_assoc]</span>
+<span id="L135"> 135  </span>
+<span id="L136"> 136  /-- Two strands that cross once cross in one of the two directions. -/</span>
+<span id="L137"> 137  theorem lev_of_crossPt {D : Diag G} {u v : Pt G} (h : D.crossPt c c&#x27; u v = 1) :</span>
+<span id="L138"> 138      u ≠ v ∧ (D.lev c&#x27; u v = c.lev u v - 1 ∨ D.lev c&#x27; v u = c.lev v u - 1) := by</span>
+<span id="L139"> 139    have huv : u ≠ v := by</span>
+<span id="L140"> 140      rintro rfl</span>
+<span id="L141"> 141      simp [Diag.crossPt, Diag.lev, Config.lev, level_zero] at h</span>
+<span id="L142"> 142    have h₁ := c.isLevel.swap u v huv</span>
+<span id="L143"> 143    have h₂ := (D.isLevel c&#x27;).swap u v huv</span>
+<span id="L144"> 144    unfold Diag.crossPt at h</span>
+<span id="L145"> 145    exact ⟨huv, by omega⟩</span>
+<span id="L146"> 146  </span>
+<span id="L147"> 147  /-- A bigon: two strands cross and cross back. -/</span>
+<span id="L148"> 148  theorem bigon_op {D E : Diag G} (h : D.totalCross c c&#x27; ≤ 1) (h&#x27; : E.totalCross c&#x27; c&#x27;&#x27; ≤ 1)</span>
+<span id="L149"> 149      (h0 : (D.comp E).totalCross c c&#x27;&#x27; = 0) {u v : Pt G} (huv : u ≠ v)</span>
+<span id="L150"> 150      (hD : D.lev c&#x27; u v = c.lev u v - 1) :</span>
+<span id="L151"> 151      moveOp y η ħ c&#x27; c&#x27;&#x27; E ∘ₗ moveOp y η ħ c c&#x27; D = transl (D.comp E) ∘ₗ</span>
+<span id="L152"> 152        crossOp y η ħ ⟨v, u, -c.lev u v⟩ ∘ₗ crossOp y η ħ ⟨u, v, c.lev u v⟩ := by</span>
+<span id="L153"> 153    have h₁ := (D.comp E).crossPt_le c c&#x27;&#x27; v u</span>
+<span id="L154"> 154    have h₂ := D.lev_comp E c&#x27;&#x27; v u</span>
+<span id="L155"> 155    have h₃ : D.lev c&#x27; v u = c&#x27;.lev (D.actPt v) (D.actPt u) + D.windPt v - D.windPt u := rfl</span>
+<span id="L156"> 156    have h₄ := (D.isLevel c&#x27;).swap u v huv</span>
+<span id="L157"> 157    have h₅ := c.isLevel.swap u v huv</span>
+<span id="L158"> 158    have h₆ : D.lev c&#x27; v u = -c.lev u v := by omega</span>
+<span id="L159"> 159    simp only [Diag.crossPt] at h₁</span>
+<span id="L160"> 160    rw [moveOp_of_lev y η ħ h huv hD]</span>
+<span id="L161"> 161    refine LinearMap.ext fun x ↦ ?_</span>
+<span id="L162"> 162    simp only [LinearMap.comp_apply]</span>
+<span id="L163"> 163    rw [moveOp_transl y η ħ D h&#x27; huv.symm (by omega), h₆]</span>
+<span id="L164"> 164  </span>
+<span id="L165"> 165  /-- Figure 1(a). -/</span>
+<span id="L166"> 166  theorem bigon_same_op {D E : Diag G} (h : D.totalCross c c&#x27; ≤ 1) (h&#x27; : E.totalCross c&#x27; c&#x27;&#x27; ≤ 1)</span>
+<span id="L167"> 167      (h0 : (D.comp E).totalCross c c&#x27;&#x27; = 0) {p q : Strand G} (hl : p.1 = q.1)</span>
+<span id="L168"> 168      (hD : D.cross c c&#x27; p q = 1) :</span>
+<span id="L169"> 169      moveOp y η ħ c&#x27; c&#x27;&#x27; E ∘ₗ moveOp y η ħ c c&#x27; D = 0 := by</span>
+<span id="L170"> 170    rw [← D.crossPt_inl_inl] at hD</span>
+<span id="L171"> 171    obtain ⟨hne, hD | hD⟩ := lev_of_crossPt hD</span>
+<span id="L172"> 172    · rw [bigon_op y η ħ h h&#x27; h0 hne hD, crossOp_same y η ħ hl, crossOp_same y η ħ hl.symm,</span>
+<span id="L173"> 173        reflectOp_reflectOp y ħ hl.symm (fun e ↦ hne (congrArg _ e)), LinearMap.comp_zero]</span>
+<span id="L174"> 174    · rw [bigon_op y η ħ h h&#x27; h0 hne.symm hD, crossOp_same y η ħ hl, crossOp_same y η ħ hl.symm,</span>
+<span id="L175"> 175        reflectOp_reflectOp y ħ hl (fun e ↦ hne (congrArg _ e.symm)), LinearMap.comp_zero]</span>
+<span id="L176"> 176  </span>
+<span id="L177"> 177  /-- A bigon between strands with different labels, or with a red strand. -/</span>
+<span id="L178"> 178  theorem bigon_scalar_op {D E : Diag G} (h : D.totalCross c c&#x27; ≤ 1) (h&#x27; : E.totalCross c&#x27; c&#x27;&#x27; ≤ 1)</span>
+<span id="L179"> 179      (h0 : (D.comp E).totalCross c c&#x27;&#x27; = 0) {u v : Pt G} (hs : ¬ Pt.Same u v)</span>
+<span id="L180"> 180      (hD : D.crossPt c c&#x27; u v = 1) :</span>
+<span id="L181"> 181      moveOp y η ħ c&#x27; c&#x27;&#x27; E ∘ₗ moveOp y η ħ c c&#x27; D = transl (D.comp E) ∘ₗ</span>
+<span id="L182"> 182        mulOp fun X ↦ crossCoef y η ⟨u, v, 0⟩ X * crossCoef y η ⟨v, u, 0⟩ X := by</span>
+<span id="L183"> 183    obtain ⟨hne, hD | hD⟩ := lev_of_crossPt hD</span>
+<span id="L184"> 184    · rw [bigon_op y η ħ h h&#x27; h0 hne hD, crossOp_of_not_same y η ħ (e := ⟨u, v, _⟩) hs,</span>
+<span id="L185"> 185        crossOp_of_not_same y η ħ (e := ⟨v, u, _⟩) fun e ↦ hs e.symm]</span>
+<span id="L186"> 186      congr 1</span>
+<span id="L187"> 187      refine linearMap_ext_vec fun X ↦ ?_</span>
+<span id="L188"> 188      simp only [LinearMap.comp_apply, mulOp_vec, map_smul, smul_smul]</span>
+<span id="L189"> 189      rfl</span>
+<span id="L190"> 190    · rw [bigon_op y η ħ h h&#x27; h0 hne.symm hD, crossOp_of_not_same y η ħ (e := ⟨u, v, _⟩) hs,</span>
+<span id="L191"> 191        crossOp_of_not_same y η ħ (e := ⟨v, u, _⟩) fun e ↦ hs e.symm]</span>
+<span id="L192"> 192      congr 1</span>
+<span id="L193"> 193      refine linearMap_ext_vec fun X ↦ ?_</span>
+<span id="L194"> 194      simp only [LinearMap.comp_apply, mulOp_vec, map_smul, smul_smul]</span>
+<span id="L195"> 195      rw [mul_comm]</span>
+<span id="L196"> 196      rfl</span>
+<span id="L197"> 197  </span>
+<span id="L198"> 198  /-- The first crossing of a chain that draws a taut diagram. -/</span>
+<span id="L199"> 199  theorem exists_head {c₁ : Config G} {D : Diag G} (h : D.totalCross c c₁ ≤ 1) (w : Word c₁ c&#x27;)</span>
+<span id="L200"> 200      {F : Diag G} {k : ℕ} (hw : Word.IsTaut (moveW D h ≫ w) F k) {u v : Pt G}</span>
+<span id="L201"> 201      (hD : D.crossPt c c₁ u v = 1) :</span>
+<span id="L202"> 202      ∃ e l, (e :: l).length = k ∧ Chain c.lev (e :: l) (F.lev c&#x27;) ∧</span>
+<span id="L203"> 203        (e.fst = u ∧ e.snd = v ∨ e.fst = v ∧ e.snd = u) ∧</span>
+<span id="L204"> 204        ∀ x, pathOp y η ħ (moveW D h ≫ w) x = transl F (crossOps y η ħ (e :: l) x) := by</span>
+<span id="L205"> 205    obtain ⟨h₁, h₂, h₃, h₄⟩ := hw.path</span>
+<span id="L206"> 206    have a₁ : D.totalCross c c₁ = 1 :=</span>
+<span id="L207"> 207      le_antisymm h (hD.symm.trans_le (D.crossPt_le c c₁ u v))</span>
+<span id="L208"> 208    have h₁&#x27; : Dotless (c := c₁) (c&#x27; := c&#x27;) w := ((dotless_comp _ _).1 h₁).2</span>
+<span id="L209"> 209    have h₂&#x27; : D.comp (pathDiag (c := c₁) (c&#x27; := c&#x27;) w) = F := by</span>
+<span id="L210"> 210      rw [← h₂]</span>
+<span id="L211"> 211      refine Eq.trans ?_ (pathDiag_comp (c := c) (c&#x27; := c₁) (c&#x27;&#x27; := c&#x27;) (moveW D h) w).symm</span>
+<span id="L212"> 212      exact congrArg (fun D&#x27; : Diag G ↦ D&#x27;.comp (pathDiag (c := c₁) (c&#x27; := c&#x27;) w))</span>
+<span id="L213"> 213        (Diag.one_comp D).symm</span>
+<span id="L214"> 214    have h₃&#x27; : 1 + pathCross (c := c₁) (c&#x27; := c&#x27;) w = k := by</span>
+<span id="L215"> 215      rw [← h₃, ← a₁]</span>
+<span id="L216"> 216      refine Eq.trans ?_ (pathCross_comp (c := c) (c&#x27; := c₁) (c&#x27;&#x27; := c&#x27;) (moveW D h) w).symm</span>
+<span id="L217"> 217      exact congrArg (fun n ↦ n + pathCross (c := c₁) (c&#x27; := c&#x27;) w) (zero_add _).symm</span>
+<span id="L218"> 218    obtain ⟨hne, hlev⟩ := lev_of_crossPt hD</span>
+<span id="L219"> 219    have e₁ : ∀ a : Pt G, (Diag.one : Diag G).actPt a = a := by rintro (p | r) &lt;;&gt; rfl</span>
+<span id="L220"> 220    have key : ∀ a b, a ≠ b → D.lev c₁ a b = c.lev a b - 1 → ∃ l,</span>
+<span id="L221"> 221        (⟨a, b, c.lev a b⟩ :: l : List (Crossing (Pt G))).length = k ∧</span>
+<span id="L222"> 222        Chain c.lev (⟨a, b, c.lev a b⟩ :: l) (F.lev c&#x27;) ∧</span>
+<span id="L223"> 223        ∀ x, pathOp y η ħ (moveW D h ≫ w) x =</span>
+<span id="L224"> 224          transl F (crossOps y η ħ (⟨a, b, c.lev a b⟩ :: l) x) := by</span>
+<span id="L225"> 225      intro a b hab hl</span>
+<span id="L226"> 226      have hs := Diag.isStep_comp Diag.one D h hab (by rwa [e₁, e₁])</span>
+<span id="L227"> 227      rw [Diag.one_comp, Diag.lev_one] at hs</span>
+<span id="L228"> 228      have hc : Chain c.lev [⟨a, b, c.lev a b⟩] (D.lev c₁) :=</span>
+<span id="L229"> 229        .snoc _ .nil (D.isLevel c₁) hs le_rfl</span>
+<span id="L230"> 230      obtain ⟨l, b₁, b₂, b₃⟩ := pathOp_transl (c := c₁) (c&#x27; := c&#x27;) y η ħ w h₁&#x27; D hc (by</span>
+<span id="L231"> 231        rw [h₂&#x27;, a₁, h₃&#x27;, h₄])</span>
+<span id="L232"> 232      rw [h₂&#x27;] at b₂ b₃</span>
+<span id="L233"> 233      refine ⟨l, ?_, b₂, fun x ↦ ?_⟩</span>
+<span id="L234"> 234      · rw [List.length_cons, b₁, add_comm]</span>
+<span id="L235"> 235        exact h₃&#x27;</span>
+<span id="L236"> 236      · rw [pathOp_word_comp, pathOp_moveW, moveOp_of_lev y η ħ h hab hl]</span>
+<span id="L237"> 237        exact b₃ _</span>
+<span id="L238"> 238    rcases hlev with hl | hl</span>
+<span id="L239"> 239    · obtain ⟨l, b₁, b₂, b₃⟩ := key u v hne hl</span>
+<span id="L240"> 240      exact ⟨_, l, b₁, b₂, .inl ⟨rfl, rfl⟩, b₃⟩</span>
+<span id="L241"> 241    · obtain ⟨l, b₁, b₂, b₃⟩ := key v u hne.symm hl</span>
+<span id="L242"> 242      exact ⟨_, l, b₁, b₂, .inr ⟨rfl, rfl⟩, b₃⟩</span>
+<span id="L243"> 243  </span>
+<span id="L244"> 244  /-- The parts of a taut chain that begins with the elementary diagram `D`. -/</span>
+<span id="L245"> 245  theorem Word.IsTaut.split {c₁ : Config G} {D : Diag G} {h : D.totalCross c c₁ ≤ 1}</span>
+<span id="L246"> 246      {w : Word c₁ c&#x27;} {F : Diag G} {k : ℕ} (hw : Word.IsTaut (moveW D h ≫ w) F k) :</span>
+<span id="L247"> 247      ∃ D&#x27;, D.comp D&#x27; = F ∧ F.totalCross c c&#x27; = D.totalCross c c₁ + D&#x27;.totalCross c₁ c&#x27; ∧</span>
+<span id="L248"> 248        F.totalCross c c&#x27; = k := by</span>
+<span id="L249"> 249    obtain ⟨-, h₂, h₃, h₄⟩ := hw.path</span>
+<span id="L250"> 250    have h₂&#x27; : D.comp (pathDiag (c := c₁) (c&#x27; := c&#x27;) w) = F := by</span>
+<span id="L251"> 251      rw [← h₂]</span>
+<span id="L252"> 252      refine Eq.trans ?_ (pathDiag_comp (c := c) (c&#x27; := c₁) (c&#x27;&#x27; := c&#x27;) (moveW D h) w).symm</span>
+<span id="L253"> 253      exact congrArg (fun D&#x27; : Diag G ↦ D&#x27;.comp (pathDiag (c := c₁) (c&#x27; := c&#x27;) w))</span>
+<span id="L254"> 254        (Diag.one_comp D).symm</span>
+<span id="L255"> 255    have h₃&#x27; : D.totalCross c c₁ + pathCross (c := c₁) (c&#x27; := c&#x27;) w = k := by</span>
+<span id="L256"> 256      rw [← h₃]</span>
+<span id="L257"> 257      refine Eq.trans ?_ (pathCross_comp (c := c) (c&#x27; := c₁) (c&#x27;&#x27; := c&#x27;) (moveW D h) w).symm</span>
+<span id="L258"> 258      exact congrArg (fun n ↦ n + pathCross (c := c₁) (c&#x27; := c&#x27;) w) (zero_add _).symm</span>
+<span id="L259"> 259    have h₅ := totalCross_pathDiag_le (c := c₁) (c&#x27; := c&#x27;) w</span>
+<span id="L260"> 260    have h₆ := D.totalCross_comp_le (pathDiag (c := c₁) (c&#x27; := c&#x27;) w) c c₁ c&#x27;</span>
+<span id="L261"> 261    rw [h₂&#x27;] at h₆</span>
+<span id="L262"> 262    exact ⟨_, h₂&#x27;, by omega, h₄⟩</span>
+<span id="L263"> 263  </span>
+<span id="L264"> 264  /-- The corrected diagram in Figure 1(d) has no crossings. -/</span>
+<span id="L265"> 265  theorem resolve_totalCross_of_isTaut {c₁ c₂ : Config G} {D E F : Diag G}</span>
+<span id="L266"> 266      (h : D.totalCross c c₁ ≤ 1) (h&#x27; : E.totalCross c c₂ ≤ 1) {w : Word c₁ c&#x27;} {w&#x27; : Word c₂ c&#x27;}</span>
+<span id="L267"> 267      (hw : Word.IsTaut (moveW D h ≫ w) F 3) (hw&#x27; : Word.IsTaut (moveW E h&#x27; ≫ w&#x27;) F 3)</span>
+<span id="L268"> 268      {i : Fin G.n} {α β : Fin (G.d i)} (hαβ : α ≠ β) {s : Strand G} (hs : s.1 ≠ i)</span>
+<span id="L269"> 269      (hc : F.CrossesRight c c&#x27; ⟨i, α⟩ ⟨i, β⟩) (hD : D.cross c c₁ ⟨i, α⟩ s = 1)</span>
+<span id="L270"> 270      (hE : E.cross c c₂ ⟨i, β⟩ s = 1) : (F.resolve c i α β).totalCross c c&#x27; = 0 := by</span>
+<span id="L271"> 271    obtain ⟨D&#x27;, a₁, a₂, a₃⟩ := hw.split</span>
+<span id="L272"> 272    obtain ⟨E&#x27;, b₁, b₂, -⟩ := hw&#x27;.split</span>
+<span id="L273"> 273    exact Diag.resolve_totalCross_triple a₁ b₁ a₂ b₂ a₃ h h&#x27; hαβ hs hc hD hE</span>
+<span id="L274"> 274  </span>
+<span id="L275"> 275  /-- The corrected diagram in Figure 1(e) has no crossings. -/</span>
+<span id="L276"> 276  theorem resolve_totalCross_of_isTaut_red {c₁ c₂ : Config G} {D E F : Diag G}</span>
+<span id="L277"> 277      (h : D.totalCross c c₁ ≤ 1) (h&#x27; : E.totalCross c c₂ ≤ 1) {w : Word c₁ c&#x27;} {w&#x27; : Word c₂ c&#x27;}</span>
+<span id="L278"> 278      (hw : Word.IsTaut (moveW D h ≫ w) F 3) (hw&#x27; : Word.IsTaut (moveW E h&#x27; ≫ w&#x27;) F 3)</span>
+<span id="L279"> 279      {i : Fin G.n} {α β : Fin (G.d i)} (hαβ : α ≠ β) {r : G.Red}</span>
+<span id="L280"> 280      (hc : F.CrossesRight c c&#x27; ⟨i, α⟩ ⟨i, β⟩) (hD : D.crossRed c c₁ ⟨i, α⟩ r = 1)</span>
+<span id="L281"> 281      (hE : E.crossRed c c₂ ⟨i, β⟩ r = 1) : (F.resolve c i α β).totalCross c c&#x27; = 0 := by</span>
+<span id="L282"> 282    obtain ⟨D&#x27;, a₁, a₂, a₃⟩ := hw.split</span>
+<span id="L283"> 283    obtain ⟨E&#x27;, b₁, b₂, -⟩ := hw&#x27;.split</span>
+<span id="L284"> 284    exact Diag.resolve_totalCross_triple_red a₁ b₁ a₂ b₂ a₃ h h&#x27; hαβ hc hD hE</span>
+<span id="L285"> 285  </span>
+<span id="L286"> 286  /-- Figure 1(d), (e): the two orders of the crossings of `(i, α)`, `(i, β)` and a strand `s` of</span>
+<span id="L287"> 287  another label, which may be red. -/</span>
+<span id="L288"> 288  theorem braid_op (hy : Function.Injective y) {c₁ c₂ : Config G} {D E F : Diag G}</span>
+<span id="L289"> 289      (h : D.totalCross c c₁ ≤ 1) (h&#x27; : E.totalCross c c₂ ≤ 1) (w : Word c₁ c&#x27;) (w&#x27; : Word c₂ c&#x27;)</span>
+<span id="L290"> 290      {i : Fin G.n} {α β : Fin (G.d i)} (hαβ : α ≠ β) {s : Pt G}</span>
+<span id="L291"> 291      (hs : ¬ Pt.Same (.inl ⟨i, α⟩) s) (hw : Word.IsTaut (moveW D h ≫ w) F 3)</span>
+<span id="L292"> 292      (hw&#x27; : Word.IsTaut (moveW E h&#x27; ≫ w&#x27;) F 3) (hc : F.CrossesRight c c&#x27; ⟨i, α⟩ ⟨i, β⟩)</span>
+<span id="L293"> 293      (hD : D.crossPt c c₁ (.inl ⟨i, α⟩) s = 1) (hE : E.crossPt c c₂ (.inl ⟨i, β⟩) s = 1) (κ : K)</span>
+<span id="L294"> 294      (hκ : (Pt.Arrow s (.inl ⟨i, β⟩) ∧ ¬ Pt.Arrow (.inl ⟨i, α⟩) s ∧ κ = η * ħ) ∨</span>
+<span id="L295"> 295        (Pt.Arrow (.inl ⟨i, α⟩) s ∧ ¬ Pt.Arrow s (.inl ⟨i, β⟩) ∧ κ = -(η * ħ)) ∨</span>
+<span id="L296"> 296        (¬ Pt.Arrow (.inl ⟨i, α⟩) s ∧ ¬ Pt.Arrow s (.inl ⟨i, β⟩) ∧ κ = 0)) :</span>
+<span id="L297"> 297      pathOp y η ħ (moveW D h ≫ w) =</span>
+<span id="L298"> 298        pathOp y η ħ (moveW E h&#x27; ≫ w&#x27;) + κ • transl (F.resolve c i α β) := by</span>
+<span id="L299"> 299    have hne : (⟨i, α⟩ : Strand G) ≠ ⟨i, β⟩ := fun e ↦ hαβ (eq_of_heq (Sigma.mk.inj e).2)</span>
+<span id="L300"> 300    obtain ⟨e, l, a₁, a₂, a₃, a₄⟩ := exists_head y η ħ h w hw hD</span>
+<span id="L301"> 301    obtain ⟨e&#x27;, l&#x27;, b₁, b₂, b₃, b₄⟩ := exists_head y η ħ h&#x27; w&#x27; hw&#x27; hE</span>
+<span id="L302"> 302    obtain ⟨m, n, hmn, r₁, r₂⟩ := a₂.eq_triangle_of_head c.isLevel b₂ a₁.le b₁.le</span>
+<span id="L303"> 303      (lev_of_crossPt hD).1 (lev_of_crossPt hE).1.symm (fun e ↦ hne (Sum.inl.inj e))</span>
+<span id="L304"> 304      (crossesRight_iff_lev.1 hc) a₃ b₃</span>
+<span id="L305"> 305    rw [← transl_reflect_comp, ← hmn]</span>
+<span id="L306"> 306    refine LinearMap.ext fun x ↦ ?_</span>
+<span id="L307"> 307    rw [a₄, r₁, LinearMap.add_apply, b₄, r₂]</span>
+<span id="L308"> 308    have := LinearMap.congr_fun (crossOp_triangle_special y η ħ hy (a := ⟨i, α⟩) (c := ⟨i, β⟩) rfl</span>
+<span id="L309"> 309      hne hs m n κ hκ) x</span>
+<span id="L310"> 310    refine (congrArg (transl F) this).trans ?_</span>
+<span id="L311"> 311    rw [LinearMap.add_apply, map_add, LinearMap.smul_apply, map_smul]</span>
+<span id="L312"> 312    rfl</span>
+<span id="L313"> 313  </span>
+<span id="L314"> 314  /-! ### The functor -/</span>
+<span id="L315"> 315  </span>
+<span id="L316"> 316  /-- The target of the representation: the objects are the configurations, and the morphisms are the</span>
+<span id="L317"> 317  linear maps between vector spaces with the basis of all taut diagrams. -/</span>
+<span id="L318"> 318  structure DiagCat (G : FramedQuiver) (K : Type) where</span>
+<span id="L319"> 319    /-- The configuration. -/</span>
+<span id="L320"> 320    conf : Config G</span>
+<span id="L321"> 321  </span>
+<span id="L322"> 322  instance : Category (DiagCat G K) where</span>
+<span id="L323"> 323    Hom _ _ := DiagSpace G K →ₗ[K] DiagSpace G K</span>
+<span id="L324"> 324    id _ := LinearMap.id</span>
+<span id="L325"> 325    comp f g := g ∘ₗ f</span>
+<span id="L326"> 326  </span>
+<span id="L327"> 327  instance : Preadditive (DiagCat G K) where</span>
+<span id="L328"> 328    homGroup _ _ := inferInstanceAs (AddCommGroup (DiagSpace G K →ₗ[K] DiagSpace G K))</span>
+<span id="L329"> 329    add_comp _ _ _ f f&#x27; g := LinearMap.comp_add f f&#x27; g</span>
+<span id="L330"> 330    comp_add _ _ _ f g g&#x27; := LinearMap.add_comp f g&#x27; g</span>
+<span id="L331"> 331  </span>
+<span id="L332"> 332  variable (R : Type) [CommRing R] [Algebra R K]</span>
+<span id="L333"> 333  </span>
+<span id="L334"> 334  theorem comp_smul_tower (r : R) (f g : DiagSpace G K →ₗ[K] DiagSpace G K) :</span>
+<span id="L335"> 335      g ∘ₗ (r • f) = r • g ∘ₗ f := LinearMap.ext fun x ↦ g.map_smul_of_tower r (f x)</span>
+<span id="L336"> 336  </span>
+<span id="L337"> 337  instance : Linear R (DiagCat G K) where</span>
+<span id="L338"> 338    homModule _ _ := inferInstanceAs (Module R (DiagSpace G K →ₗ[K] DiagSpace G K))</span>
+<span id="L339"> 339    smul_comp _ _ _ r f g := comp_smul_tower R r f g</span>
+<span id="L340"> 340    comp_smul _ _ _ _ _ _ := rfl</span>
+<span id="L341"> 341  </span>
+<span id="L342"> 342  /-- The operators as a functor on the chains of elementary diagrams. -/</span>
+<span id="L343"> 343  def pathRep : Paths (Config G) ⥤ DiagCat G K :=</span>
+<span id="L344"> 344    chainFunctor DiagCat.mk (fun _ p ↦ mulOp fun X ↦ X.val y (.inl p))</span>
+<span id="L345"> 345      fun {c c&#x27;} D _ ↦ moveOp y η ħ c c&#x27; D</span>
+<span id="L346"> 346  </span>
+<span id="L347"> 347  theorem pathRep_map (w : Quiver.Path c c&#x27;) :</span>
+<span id="L348"> 348      (pathRep y η ħ).map (X := (Paths.of (Config G)).obj c) (Y := (Paths.of (Config G)).obj c&#x27;) w =</span>
+<span id="L349"> 349        pathOp y η ħ w := by</span>
+<span id="L350"> 350    induction w with</span>
+<span id="L351"> 351    | nil =&gt; rfl</span>
+<span id="L352"> 352    | cons w g ih =&gt;</span>
+<span id="L353"> 353      refine Eq.trans ?_ (congrArg (fun f ↦ genOp y η ħ g ∘ₗ f) ih)</span>
+<span id="L354"> 354      cases g &lt;;&gt; rfl</span>
+<span id="L355"> 355  </span>
+<span id="L356"> 356  /-- The operator of a linear combination of chains. -/</span>
+<span id="L357"> 357  def pathEval (c c&#x27; : Config G) :</span>
+<span id="L358"> 358      (fobj R c ⟶ fobj R c&#x27;) →ₗ[R] (DiagSpace G K →ₗ[K] DiagSpace G K) :=</span>
+<span id="L359"> 359    chainEval R (pathRep y η ħ) c c&#x27;</span>
+<span id="L360"> 360  </span>
+<span id="L361"> 361  theorem pathEval_word (w : Word c c&#x27;) : pathEval y η ħ R c c&#x27; (word R w) = pathOp y η ħ w :=</span>
+<span id="L362"> 362    (chainEval_word R (pathRep y η ħ) w).trans (pathRep_map y η ħ w)</span>
+<span id="L363"> 363  </span>
+<span id="L364"> 364  variable {R} in</span>
+<span id="L365"> 365  /-- The relations of Figure 1 hold for the operators. -/</span>
+<span id="L366"> 366  theorem pathEval_rel (hy : Function.Injective y) (η ħ : R) {ρ : fobj R c ⟶ fobj R c&#x27;}</span>
+<span id="L367"> 367      (h : Rel R η ħ ρ) :</span>
+<span id="L368"> 368      pathEval y (algebraMap R K η) (algebraMap R K ħ) R c c&#x27; ρ = 0 := by</span>
+<span id="L369"> 369    have hsm : ∀ (r : R) (f : DiagSpace G K →ₗ[K] DiagSpace G K), r • f = algebraMap R K r • f :=</span>
+<span id="L370"> 370      fun r f ↦ (algebraMap_smul K r f).symm</span>
+<span id="L371"> 371    have h0 : ∀ {c c&#x27; : Config G} {D : Diag G}, D.totalCross c c&#x27; = 0 →</span>
+<span id="L372"> 372        moveOp y (algebraMap R K η) (algebraMap R K ħ) c c&#x27; D = transl D :=</span>
+<span id="L373"> 373      fun h ↦ moveOp_of_totalCross _ _ _ h</span>
+<span id="L374"> 374    cases h with</span>
+<span id="L375"> 375    | isotopy w w&#x27; D k hk h h&#x27; hs =&gt;</span>
+<span id="L376"> 376      rw [map_sub, pathEval_word, pathEval_word, sub_eq_zero]</span>
+<span id="L377"> 377      exact pathOp_eq_of_isTaut y _ _ hy hk h h&#x27; hs</span>
+<span id="L378"> 378    | dot_dot p q =&gt;</span>
+<span id="L379"> 379      simp only [map_sub, pathEval_word, pathOp_word_comp, pathOp_dotW]</span>
+<span id="L380"> 380      rw [dot_comm, sub_self]</span>
+<span id="L381"> 381    | dot_slide D h p hp =&gt;</span>
+<span id="L382"> 382      simp only [map_sub, pathEval_word, pathOp_word_comp, pathOp_dotW, pathOp_moveW]</span>
+<span id="L383"> 383      rw [dot_slide_op y _ _ h hp, sub_self]</span>
+<span id="L384"> 384    | dot_right D h i α β hαβ hc h&#x27; =&gt;</span>
+<span id="L385"> 385      simp only [map_sub, map_smul, pathEval_word, pathOp_word_comp, pathOp_dotW, pathOp_moveW, hsm]</span>
+<span id="L386"> 386      rw [dot_right_op y _ _ hy h hαβ hc]</span>
+<span id="L387"> 387      abel</span>
+<span id="L388"> 388    | dot_left D h i α β hαβ hc h&#x27; =&gt;</span>
+<span id="L389"> 389      simp only [map_sub, map_smul, pathEval_word, pathOp_word_comp, pathOp_dotW, pathOp_moveW, hsm]</span>
+<span id="L390"> 390      rw [dot_left_op y _ _ hy h hαβ hc]</span>
+<span id="L391"> 391      abel</span>
+<span id="L392"> 392    | bigon_same D E h h&#x27; p q hpq hl hD h0&#x27; =&gt;</span>
+<span id="L393"> 393      simp only [pathEval_word, pathOp_word_comp, pathOp_moveW]</span>
+<span id="L394"> 394      exact bigon_same_op y _ _ h h&#x27; h0&#x27; hl hD</span>
+<span id="L395"> 395    | bigon_adj D E h h&#x27; p q hl hD h0&#x27; h&#x27;&#x27; =&gt;</span>
+<span id="L396"> 396      simp only [map_sub, map_smul, pathEval_word, pathOp_word_comp, pathOp_dotW, pathOp_moveW, hsm]</span>
+<span id="L397"> 397      rw [h0 h0&#x27;, bigon_scalar_op y _ _ h h&#x27; h0&#x27; (u := .inl p) (v := .inl q)</span>
+<span id="L398"> 398        (fun e ↦ e.symm.not_arrow hl) (D.crossPt_inl_inl _ _ p q ▸ hD), sub_eq_zero]</span>
+<span id="L399"> 399      refine linearMap_ext_vec fun X ↦ ?_</span>
+<span id="L400"> 400      have h₁ : Pt.Arrow (.inl q : Pt G) (.inl p) := hl</span>
+<span id="L401"> 401      have h₂ : ¬ Pt.Arrow (.inl p : Pt G) (.inl q) := G.asymm _ _ hl</span>
+<span id="L402"> 402      simp only [LinearMap.comp_apply, LinearMap.smul_apply, LinearMap.sub_apply, mulOp_vec, map_smul,</span>
+<span id="L403"> 403        crossCoef, h₁, h₂, ite_true, ite_false]</span>
+<span id="L404"> 404      module</span>
+<span id="L405"> 405    | bigon_far D E h h&#x27; p q hpq hl hl&#x27; hD h0&#x27; h&#x27;&#x27; =&gt;</span>
+<span id="L406"> 406      simp only [map_sub, pathEval_word, pathOp_word_comp, pathOp_moveW]</span>
+<span id="L407"> 407      rw [h0 h0&#x27;, bigon_scalar_op y _ _ h h&#x27; h0&#x27; (u := .inl p) (v := .inl q)</span>
+<span id="L408"> 408        (fun e ↦ hpq (Eq.symm e)) (D.crossPt_inl_inl _ _ p q ▸ hD), sub_eq_zero]</span>
+<span id="L409"> 409      refine linearMap_ext_vec fun X ↦ ?_</span>
+<span id="L410"> 410      have h₁ : ¬ Pt.Arrow (.inl q : Pt G) (.inl p) := hl</span>
+<span id="L411"> 411      have h₂ : ¬ Pt.Arrow (.inl p : Pt G) (.inl q) := hl&#x27;</span>
+<span id="L412"> 412      simp only [LinearMap.comp_apply, mulOp_vec, map_smul, crossCoef, h₁, h₂, ite_false]</span>
+<span id="L413"> 413      module</span>
+<span id="L414"> 414    | bigon_red D E h h&#x27; p r hl hD h0&#x27; h&#x27;&#x27; =&gt;</span>
+<span id="L415"> 415      simp only [map_sub, map_smul, pathEval_word, pathOp_word_comp, pathOp_dotW, pathOp_moveW, hsm]</span>
+<span id="L416"> 416      rw [h0 h0&#x27;, bigon_scalar_op y _ _ h h&#x27; h0&#x27; (u := .inl p) (v := .inr r)</span>
+<span id="L417"> 417        (fun e ↦ e) (D.crossPt_inl_inr _ _ p r ▸ hD), sub_eq_zero]</span>
+<span id="L418"> 418      refine linearMap_ext_vec fun X ↦ ?_</span>
+<span id="L419"> 419      have h₁ : Pt.Arrow (.inr r : Pt G) (.inl p) := hl</span>
+<span id="L420"> 420      have h₂ : ¬ Pt.Arrow (.inl p : Pt G) (.inr r) := fun e ↦ e</span>
+<span id="L421"> 421      have h₃ : X.val y (.inr r) = 0 := rfl</span>
+<span id="L422"> 422      simp only [LinearMap.comp_apply, LinearMap.smul_apply, mulOp_vec, map_smul,</span>
+<span id="L423"> 423        crossCoef, h₁, h₂, h₃, ite_true, ite_false]</span>
+<span id="L424"> 424      module</span>
+<span id="L425"> 425    | bigon_red_far D E h h&#x27; p r hl hD h0&#x27; h&#x27;&#x27; =&gt;</span>
+<span id="L426"> 426      simp only [map_sub, pathEval_word, pathOp_word_comp, pathOp_moveW]</span>
+<span id="L427"> 427      rw [h0 h0&#x27;, bigon_scalar_op y _ _ h h&#x27; h0&#x27; (u := .inl p) (v := .inr r)</span>
+<span id="L428"> 428        (fun e ↦ e) (D.crossPt_inl_inr _ _ p r ▸ hD), sub_eq_zero]</span>
+<span id="L429"> 429      refine linearMap_ext_vec fun X ↦ ?_</span>
+<span id="L430"> 430      have h₁ : ¬ Pt.Arrow (.inr r : Pt G) (.inl p) := hl</span>
+<span id="L431"> 431      have h₂ : ¬ Pt.Arrow (.inl p : Pt G) (.inr r) := fun e ↦ e</span>
+<span id="L432"> 432      simp only [LinearMap.comp_apply, mulOp_vec, map_smul, crossCoef, h₁, h₂, ite_false]</span>
+<span id="L433"> 433      module</span>
+<span id="L434"> 434    | braid_adj D E h h&#x27; w w&#x27; i α β hαβ s hs F hw hw&#x27; hc hD hE h&#x27;&#x27; =&gt;</span>
+<span id="L435"> 435      have hsi : s.1 ≠ i := by</span>
+<span id="L436"> 436        rintro rfl</span>
+<span id="L437"> 437        exact hs.elim (G.irrefl _) (G.irrefl _)</span>
+<span id="L438"> 438      have hres : (F.resolve _ i α β).totalCross _ _ = 0 :=</span>
+<span id="L439"> 439        resolve_totalCross_of_isTaut h h&#x27; hw hw&#x27; hαβ hsi hc hD hE</span>
+<span id="L440"> 440      simp only [map_sub, map_smul, pathEval_word, pathOp_moveW, hsm]</span>
+<span id="L441"> 441      rw [h0 hres, braid_op y _ _ hy h h&#x27; w w&#x27; hαβ (s := .inl s) hsi hw hw&#x27; hc</span>
+<span id="L442"> 442        (D.crossPt_inl_inl _ _ _ s ▸ hD) (E.crossPt_inl_inl _ _ _ s ▸ hE)</span>
+<span id="L443"> 443        (algebraMap R K ((if G.arr s.1 i then 1 else -1) * η * ħ)) ?_]</span>
+<span id="L444"> 444      · abel</span>
+<span id="L445"> 445      · by_cases ha : G.arr s.1 i</span>
+<span id="L446"> 446        · exact .inl ⟨ha, G.asymm _ _ ha, by simp [ha]⟩</span>
+<span id="L447"> 447        · exact .inr (.inl ⟨hs.resolve_left ha, ha, by simp [ha]⟩)</span>
+<span id="L448"> 448    | braid_red D E h h&#x27; w w&#x27; i α β hαβ r hs F hw hw&#x27; hc hD hE h&#x27;&#x27; =&gt;</span>
+<span id="L449"> 449      have hres : (F.resolve _ i α β).totalCross _ _ = 0 :=</span>
+<span id="L450"> 450        resolve_totalCross_of_isTaut_red h h&#x27; hw hw&#x27; hαβ hc hD hE</span>
+<span id="L451"> 451      simp only [map_sub, map_smul, pathEval_word, pathOp_moveW, hsm]</span>
+<span id="L452"> 452      rw [h0 hres, braid_op y _ _ hy h h&#x27; w w&#x27; hαβ (s := .inr r) (fun e ↦ e) hw hw&#x27; hc</span>
+<span id="L453"> 453        (D.crossPt_inl_inr _ _ _ r ▸ hD) (E.crossPt_inl_inr _ _ _ r ▸ hE)</span>
+<span id="L454"> 454        (algebraMap R K (η * ħ)) (.inl ⟨hs, fun e ↦ e, by simp⟩)]</span>
+<span id="L455"> 455      abel</span>
+<span id="L456"> 456  </span>
+<span id="L457"> 457  variable {R} in</span>
+<span id="L458"> 458  /-- The representation of the KLRW category over a field `K` with one element for each strand. -/</span>
+<span id="L459"> 459  def repOver (hy : Function.Injective y) (η ħ : R) : KLRW R η ħ G ⥤ DiagCat G K :=</span>
+<span id="L460"> 460    KLRW.lift R η ħ (pathRep y (algebraMap R K η) (algebraMap R K ħ))</span>
+<span id="L461"> 461      fun _ h ↦ pathEval_rel y hy η ħ h</span>
+<span id="L462"> 462  </span>
+<span id="L463"> 463  variable {R} in</span>
+<span id="L464"> 464  theorem repOver_cls (hy : Function.Injective y) (η ħ : R) (w : Word c c&#x27;) :</span>
+<span id="L465"> 465      (repOver y hy η ħ).map (cls R η ħ w) = pathOp y (algebraMap R K η) (algebraMap R K ħ) w :=</span>
+<span id="L466"> 466    (KLRW.lift_cls R η ħ _ _ w).trans (pathRep_map y _ _ w)</span>
+<span id="L467"> 467  </span>
+<span id="L468"> 468  instance repOver_additive (hy : Function.Injective y) (η ħ : R) : (repOver y hy η ħ).Additive :=</span>
+<span id="L469"> 469    KLRW.lift_additive R η ħ _ _</span>
+<span id="L470"> 470  </span>
+<span id="L471"> 471  instance repOver_linear (hy : Function.Injective y) (η ħ : R) : (repOver y hy η ħ).Linear R :=</span>
+<span id="L472"> 472    KLRW.lift_linear R η ħ _ _</span>
+<span id="L473"> 473  </span>
+<span id="L474"> 474  variable {R} in</span>
+<span id="L475"> 475  /-- The representation as a linear map on the morphisms between two configurations. -/</span>
+<span id="L476"> 476  def repHom (hy : Function.Injective y) (η ħ : R) (c c&#x27; : Config G) :</span>
+<span id="L477"> 477      (klrwObj R η ħ c ⟶ klrwObj R η ħ c&#x27;) →ₗ[R] (DiagSpace G K →ₗ[K] DiagSpace G K) :=</span>
+<span id="L478"> 478    (repOver y hy η ħ).mapLinearMap R</span>
+<span id="L479"> 479  </span>
+<span id="L480"> 480  variable {R} in</span>
+<span id="L481"> 481  theorem repHom_cls (hy : Function.Injective y) (η ħ : R) (w : Word c c&#x27;) :</span>
+<span id="L482"> 482      repHom y hy η ħ c c&#x27; (cls R η ħ w) =</span>
+<span id="L483"> 483        pathOp y (algebraMap R K η) (algebraMap R K ħ) w := repOver_cls y hy η ħ w</span>
+<span id="L484"> 484  </span>
+<span id="L485"> 485  end Coulomb</span>
+<span id="L486"> 486  </span>
+<span id="L487"> 487  end</span></pre>

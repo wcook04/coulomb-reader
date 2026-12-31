@@ -1,0 +1,385 @@
+<!doctype html><meta charset="utf-8"><title>ReaderCalculus.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import CoulombFloer.DiagramCrossings</span>
+<span id="L9">   9  public import CoulombFloer.Uniqueness</span>
+<span id="L10">  10  public import CoulombFloer.Winding</span>
+<span id="L11">  11  public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic</span>
+<span id="L12">  12  </span>
+<span id="L13">  13  /-!</span>
+<span id="L14">  14  # Local calculations in Sections 5 and 6</span>
+<span id="L15">  15  </span>
+<span id="L16">  16  The cylinder triangle and winding test are separate from the calculations on the lifts.</span>
+<span id="L17">  17  -/</span>
+<span id="L18">  18  </span>
+<span id="L19">  19  @[expose] public noncomputable section</span>
+<span id="L20">  20  </span>
+<span id="L21">  21  open Set Filter</span>
+<span id="L22">  22  open scoped Real Topology ContDiff</span>
+<span id="L23">  23  </span>
+<span id="L24">  24  namespace Coulomb</span>
+<span id="L25">  25  </span>
+<span id="L26">  26  /-- Opposite signs give existence. Positive derivatives at the zeros ensure uniqueness. -/</span>
+<span id="L27">  27  theorem existsUnique_of_ends {f : ℝ → ℝ} (hf : Differentiable ℝ f)</span>
+<span id="L28">  28      (h : ∀ x, f x = 0 → 0 &lt; deriv f x) {a b : ℝ} (hab : a ≤ b)</span>
+<span id="L29">  29      (ha : f a ≤ 0) (hb : 0 ≤ f b) : ∃! x, f x = 0 := by</span>
+<span id="L30">  30    obtain ⟨x, -, hx⟩ := intermediate_value_Icc hab hf.continuous.continuousOn</span>
+<span id="L31">  31      (show (0 : ℝ) ∈ Icc (f a) (f b) from ⟨ha, hb⟩)</span>
+<span id="L32">  32    exact ⟨x, hx, fun _ hy ↦ eq_of_zero_of_deriv_pos hf h hy hx⟩</span>
+<span id="L33">  33  </span>
+<span id="L34">  34  /-- The two possible vertical slices of the open region between three lifts. -/</span>
+<span id="L35">  35  def liftedRegion (g₁ g₂ g₃ : ℝ → ℝ) (a b : ℝ) : Set (ℝ × ℝ) :=</span>
+<span id="L36">  36    {x | (x.1 ∈ Ioo b a ∧ x.2 ∈ Ioo (max (g₁ x.1) (g₃ x.1)) (g₂ x.1)) ∨</span>
+<span id="L37">  37      (x.1 ∈ Ioo a b ∧ x.2 ∈ Ioo (g₂ x.1) (min (g₁ x.1) (g₃ x.1)))}</span>
+<span id="L38">  38  </span>
+<span id="L39">  39  theorem liftedRegion_empty (g₁ g₂ g₃ : ℝ → ℝ) (a : ℝ) : liftedRegion g₁ g₂ g₃ a a = ∅ := by</span>
+<span id="L40">  40    simp [liftedRegion]</span>
+<span id="L41">  41  </span>
+<span id="L42">  42  /-- Boundary values and inputs of a cylinder triangle, in counterclockwise order. -/</span>
+<span id="L43">  43  def BaseTriangle (g₁ g₂ g₃ : ℝ → ℝ) (x y : ℂ) (f : ℂ → ℂ) : Prop :=</span>
+<span id="L44">  44    DiffContOnCl ℂ f 𝔻 ∧ (∀ z ∈ 𝔻c, f z ≠ 0) ∧</span>
+<span id="L45">  45    (∀ z ∈ arc 0 (2 * π / 3), f z ∈ argCurve g₁) ∧</span>
+<span id="L46">  46    (∀ z ∈ arc (2 * π / 3) (4 * π / 3), f z ∈ argCurve g₂) ∧</span>
+<span id="L47">  47    (∀ z ∈ arc (4 * π / 3) (2 * π), f z ∈ argCurve g₃) ∧</span>
+<span id="L48">  48    f (Complex.exp (2 * π / 3 * Complex.I)) = x ∧</span>
+<span id="L49">  49    f (Complex.exp (4 * π / 3 * Complex.I)) = y</span>
+<span id="L50">  50  </span>
+<span id="L51">  51  /-- The order on two lifted curves, tested at every translate. -/</span>
+<span id="L52">  52  def PositiveCurve (g h : ℝ → ℝ) : Prop :=</span>
+<span id="L53">  53    ∀ r, ∀ n : ℤ, g r - h r = 2 * π * n → deriv h r &lt; deriv g r</span>
+<span id="L54">  54  </span>
+<span id="L55">  55  /-- Lemma 5.3 for smooth conical graphs. Equality means equality on the closed disk. -/</span>
+<span id="L56">  56  def BaseTriangleExistsUnique : Prop :=</span>
+<span id="L57">  57    ∀ g₁ g₂ g₃ : ℝ → ℝ,</span>
+<span id="L58">  58      (∀ g ∈ ({g₁, g₂, g₃} : Set (ℝ → ℝ)), ContDiff ℝ ∞ g ∧</span>
+<span id="L59">  59        ∃ a b R, (∀ r ≤ -R, g r = a) ∧ ∀ r ≥ R, g r = b) →</span>
+<span id="L60">  60      PositiveCurve g₁ g₂ → PositiveCurve g₂ g₃ → PositiveCurve g₁ g₃ →</span>
+<span id="L61">  61      ∀ x ∈ argCurve g₁ ∩ argCurve g₂, ∀ y ∈ argCurve g₂ ∩ argCurve g₃,</span>
+<span id="L62">  62        ∃ f, BaseTriangle g₁ g₂ g₃ x y f ∧</span>
+<span id="L63">  63          ∀ f&#x27;, BaseTriangle g₁ g₂ g₃ x y f&#x27; → EqOn f f&#x27; 𝔻c</span>
+<span id="L64">  64  </span>
+<span id="L65">  65  /-- The signs record the order of the two chosen lifts on successive sides. -/</span>
+<span id="L66">  66  def BigonSigns (a b c : Bool) : Prop := a = c ∧ a ≠ b</span>
+<span id="L67">  67  </span>
+<span id="L68">  68  theorem bigonSigns_iff (a b c : Bool) : BigonSigns a b c ↔ a ≠ b ∧ b ≠ c := by</span>
+<span id="L69">  69    unfold BigonSigns</span>
+<span id="L70">  70    cases a &lt;;&gt; cases b &lt;;&gt; cases c &lt;;&gt; decide</span>
+<span id="L71">  71  </span>
+<span id="L72">  72  /-- The winding assertion for one pair of lifts in the proof of the diagonal test.</span>
+<span id="L73">  73  The corner signs are the inequalities obtained from the positive crossings. -/</span>
+<span id="L74">  74  def DiagonalTurns : Prop :=</span>
+<span id="L75">  75    ∀ (h : ℂ → ℂ) (a b c : Bool), ContinuousOn h 𝔻c →</span>
+<span id="L76">  76      (∀ z ∈ arc 0 (2 * π / 3), (h z).re = 0 → if a then 0 &lt; (h z).im else (h z).im &lt; 0) →</span>
+<span id="L77">  77      (∀ z ∈ arc (2 * π / 3) (4 * π / 3), (h z).re = 0 →</span>
+<span id="L78">  78        if b then 0 &lt; (h z).im else (h z).im &lt; 0) →</span>
+<span id="L79">  79      (∀ z ∈ arc (4 * π / 3) (2 * π), (h z).re = 0 →</span>
+<span id="L80">  80        if c then 0 &lt; (h z).im else (h z).im &lt; 0) →</span>
+<span id="L81">  81      (a ≠ b → if a then (h (circ (2 * π / 3))).re &lt; 0 else 0 &lt; (h (circ (2 * π / 3))).re) →</span>
+<span id="L82">  82      (b ≠ c → if b then (h (circ (4 * π / 3))).re &lt; 0 else 0 &lt; (h (circ (4 * π / 3))).re) →</span>
+<span id="L83">  83      (a ≠ c → if a then (h (circ 0)).re &lt; 0 else 0 &lt; (h (circ 0)).re) →</span>
+<span id="L84">  84      Turns h (if a = c ∧ a ≠ b then 1 else 0)</span>
+<span id="L85">  85  </span>
+<span id="L86">  86  /-- The potential of a closed affine embedding. -/</span>
+<span id="L87">  87  def algebraicPotential {X E : Type*} [NormedAddCommGroup E] (ξ : X → E) (x : X) : ℝ :=</span>
+<span id="L88">  88    Real.log (1 + ‖ξ x‖ ^ 2)</span>
+<span id="L89">  89  </span>
+<span id="L90">  90  /-- The form in local coordinates, on a tangent vector. -/</span>
+<span id="L91">  91  def liouvilleForm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]</span>
+<span id="L92">  92      (φ : E → ℝ) (J : E → E → E) (x v : E) : ℝ :=</span>
+<span id="L93">  93    -fderiv ℝ φ x (J x v)</span>
+<span id="L94">  94  </span>
+<span id="L95">  95  /-- The potential on the divisor complement. -/</span>
+<span id="L96">  96  def divisorPotential {X : Type*} (φ : X → ℝ) (χ : ℝ → ℝ) (f : X → ℂ) (x : X) : ℝ :=</span>
+<span id="L97">  97    φ x + χ (-Real.log ‖f x‖)</span>
+<span id="L98">  98  </span>
+<span id="L99">  99  theorem divisorPotential_eq {X : Type*} (φ : X → ℝ) {χ : ℝ → ℝ} {f : X → ℂ}</span>
+<span id="L100"> 100      {ε : ℝ} (hε : 0 &lt; ε) (hχ : ∀ r ≤ Real.log (1 / ε), χ r = 0)</span>
+<span id="L101"> 101      {x : X} (hx : ε ≤ ‖f x‖) : divisorPotential φ χ f x = φ x := by</span>
+<span id="L102"> 102    have h := Real.log_le_log hε hx</span>
+<span id="L103"> 103    rw [divisorPotential, hχ _ (by rw [one_div, Real.log_inv]; linarith), add_zero]</span>
+<span id="L104"> 104  </span>
+<span id="L105"> 105  theorem divisorPotential_levels {X : Type*} (φ : X → ℝ) {χ : ℝ → ℝ} {f : X → ℂ}</span>
+<span id="L106"> 106      {ε : ℝ} (hε : 0 &lt; ε) (hχ : ∀ r ≤ Real.log (1 / ε), χ r = 0)</span>
+<span id="L107"> 107      {x : X} (hx : ε ≤ ‖f x‖) (C : ℝ) :</span>
+<span id="L108"> 108      (divisorPotential φ χ f x ≤ C ↔ φ x ≤ C) ∧ (divisorPotential φ χ f x = C ↔ φ x = C) := by</span>
+<span id="L109"> 109    rw [divisorPotential_eq φ hε hχ hx]</span>
+<span id="L110"> 110    exact ⟨Iff.rfl, Iff.rfl⟩</span>
+<span id="L111"> 111  </span>
+<span id="L112"> 112  /-- Coefficient of a single negative logarithmic differential in a normal crossings chart. -/</span>
+<span id="L113"> 113  def logCoeff (k k&#x27; b s t : ℝ) : ℝ := (1 - t) * (2 * k + s * b) + 2 * t * k&#x27;</span>
+<span id="L114"> 114  </span>
+<span id="L115"> 115  /-- A uniform bound on a contributing coordinate. In the second case the cutoff has</span>
+<span id="L116"> 116  reached its positive final slope. -/</span>
+<span id="L117"> 117  theorem logCoeff_lower {k k&#x27; b s t ν : ℝ} (hk&#x27; : 1 ≤ k&#x27;) (ht : t ∈ Icc 0 1)</span>
+<span id="L118"> 118      (h : (1 ≤ k ∧ -1 ≤ s * b) ∨ (k = 0 ∧ s = ν ∧ 1 ≤ b ∧ 0 &lt; ν)) :</span>
+<span id="L119"> 119      min 1 ν ≤ logCoeff k k&#x27; b s t := by</span>
+<span id="L120"> 120    have h₁ : min 1 ν ≤ 2 * k + s * b := by</span>
+<span id="L121"> 121      rcases h with ⟨hk, hs⟩ | ⟨hk, hs, hb, hν⟩</span>
+<span id="L122"> 122      · exact (min_le_left _ _).trans (by linarith)</span>
+<span id="L123"> 123      · rw [hk, hs, mul_zero, zero_add]</span>
+<span id="L124"> 124        exact (min_le_right _ _).trans (le_mul_of_one_le_right hν.le hb)</span>
+<span id="L125"> 125    have h₂ : min 1 ν ≤ 2 * k&#x27; := (min_le_left _ _).trans (by linarith)</span>
+<span id="L126"> 126    unfold logCoeff</span>
+<span id="L127"> 127    linarith [mul_le_mul_of_nonneg_left h₁ (sub_nonneg.mpr ht.2), mul_le_mul_of_nonneg_left h₂ ht.1]</span>
+<span id="L128"> 128  </span>
+<span id="L129"> 129  /-- The divergence condition for a chosen minimum speed. -/</span>
+<span id="L130"> 130  def CofinalSpeed (v : ℝ → ℝ) : Prop :=</span>
+<span id="L131"> 131    Tendsto (fun T ↦ ∫ t in (0 : ℝ)..T, v t) atTop atTop</span>
+<span id="L132"> 132  </span>
+<span id="L133"> 133  theorem cofinalSpeed_congr {v w : ℝ → ℝ} (h : ∀ t, v t = w t) :</span>
+<span id="L134"> 134      CofinalSpeed v ↔ CofinalSpeed w := by rw [funext h]</span>
+<span id="L135"> 135  </span>
+<span id="L136"> 136  /-- The product cutting out the walls of Section 5.5. The root pairs are ordered. -/</span>
+<span id="L137"> 137  def wallProduct (G : FramedQuiver) (y : Strand G → ℂ) : ℂ :=</span>
+<span id="L138"> 138    (∏ p : Strand G, ∏ q : Strand G,</span>
+<span id="L139"> 139      if p.1 = q.1 ∧ p ≠ q then 1 - y p / y q else 1) *</span>
+<span id="L140"> 140    (∏ p : Strand G, ∏ q : Strand G, if G.arr p.1 q.1 then 1 - y p / y q else 1) *</span>
+<span id="L141"> 141    ∏ p : Strand G, ∏ r : G.Red, if G.redLab r = p.1 then 1 - G.a r / y p else 1</span>
+<span id="L142"> 142  </span>
+<span id="L143"> 143  theorem no_uniform_lower_of_tendsto_zero {v : ℕ → ℝ} (h : Tendsto v atTop (𝓝 0)) :</span>
+<span id="L144"> 144      ¬ ∃ ε &gt; 0, ∀ n, ε ≤ v n := by</span>
+<span id="L145"> 145    rintro ⟨ε, hε, hv⟩</span>
+<span id="L146"> 146    obtain ⟨n, hn⟩ := (h.eventually (gt_mem_nhds hε)).exists</span>
+<span id="L147"> 147    exact (hv n).not_gt hn</span>
+<span id="L148"> 148  </span>
+<span id="L149"> 149  /-! ### The two degrees of Section 6 -/</span>
+<span id="L150"> 150  </span>
+<span id="L151"> 151  variable {G : FramedQuiver}</span>
+<span id="L152"> 152  </span>
+<span id="L153"> 153  /-- The equivariant grading uses the product of the base coordinates of a single label. -/</span>
+<span id="L154"> 154  def vertexProduct (y : Strand G → ℂ) (i : Fin G.n) : ℂ :=</span>
+<span id="L155"> 155    ∏ a : Fin (G.d i), y ⟨i, a⟩</span>
+<span id="L156"> 156  </span>
+<span id="L157"> 157  theorem vertexProduct_ne_zero {y : Strand G → ℂ} (hy : ∀ p, y p ≠ 0) (i : Fin G.n) :</span>
+<span id="L158"> 158      vertexProduct y i ≠ 0 :=</span>
+<span id="L159"> 159    Finset.prod_ne_zero_iff.mpr fun _ _ ↦ hy _</span>
+<span id="L160"> 160  </span>
+<span id="L161"> 161  /-- Twice the degree, to keep the two half-integral terms integral. -/</span>
+<span id="L162"> 162  def WDiag.twiceQ (D : WDiag G) (c c&#x27; : Config G) : ℤ :=</span>
+<span id="L163"> 163    2 * (∑ p : Strand G, (D.wt p : ℤ)) - 2 * (D.toDiag.sameCross c c&#x27; : ℤ) +</span>
+<span id="L164"> 164    (∑ x ∈ strandPairs G, if G.arr x.1.1 x.2.1 ∨ G.arr x.2.1 x.1.1 then</span>
+<span id="L165"> 165      (D.toDiag.cross c c&#x27; x.1 x.2 : ℤ) else 0) +</span>
+<span id="L166"> 166    ∑ p : Strand G, ∑ r : G.Red, if G.redLab r = p.1 then</span>
+<span id="L167"> 167      (D.toDiag.crossRed c c&#x27; p r : ℤ) else 0</span>
+<span id="L168"> 168  </span>
+<span id="L169"> 169  /-- Signed passages of one strand through the cut, with the cut in the lower end of</span>
+<span id="L170"> 170  each half-open interval. -/</span>
+<span id="L171"> 171  def Diag.cutCount (D : Diag G) (c c&#x27; : Config G) (cut : ℝ) (p : Strand G) : ℤ :=</span>
+<span id="L172"> 172    level (D.top c&#x27; p - cut) - level (c.ang p - cut)</span>
+<span id="L173"> 173  </span>
+<span id="L174"> 174  /-- Rule 6, summed over all strands of label i. -/</span>
+<span id="L175"> 175  def Diag.vertexDegree (D : Diag G) (c c&#x27; : Config G) (cut : ℝ) (i : Fin G.n) : ℤ :=</span>
+<span id="L176"> 176    ∑ a : Fin (G.d i), D.cutCount c c&#x27; cut ⟨i, a⟩</span>
+<span id="L177"> 177  </span>
+<span id="L178"> 178  theorem Diag.cutCount_comp (D E : Diag G) (c₁ c₂ c₃ : Config G) (cut : ℝ) (p : Strand G) :</span>
+<span id="L179"> 179      (D.comp E).cutCount c₁ c₃ cut p =</span>
+<span id="L180"> 180        D.cutCount c₁ c₂ cut p + E.cutCount c₂ c₃ cut (D.act p) := by</span>
+<span id="L181"> 181    unfold cutCount</span>
+<span id="L182"> 182    rw [top_comp, add_sub_right_comm, level_add_int]</span>
+<span id="L183"> 183    have h : D.top c₂ p - cut = c₂.ang (D.act p) - cut + 2 * π * D.wind p := by</span>
+<span id="L184"> 184      unfold top</span>
+<span id="L185"> 185      ring</span>
+<span id="L186"> 186    rw [h, level_add_int]</span>
+<span id="L187"> 187    ring</span>
+<span id="L188"> 188  </span>
+<span id="L189"> 189  theorem Diag.vertexDegree_comp (D E : Diag G) (c₁ c₂ c₃ : Config G) (cut : ℝ) (i : Fin G.n) :</span>
+<span id="L190"> 190      (D.comp E).vertexDegree c₁ c₃ cut i =</span>
+<span id="L191"> 191        D.vertexDegree c₁ c₂ cut i + E.vertexDegree c₂ c₃ cut i := by</span>
+<span id="L192"> 192    simp only [vertexDegree, cutCount_comp D E c₁ c₂ c₃, Finset.sum_add_distrib]</span>
+<span id="L193"> 193    exact congrArg (_ + ·) (Equiv.sum_comp (D.perm i)</span>
+<span id="L194"> 194      (fun a ↦ E.cutCount c₂ c₃ cut ⟨i, a⟩))</span>
+<span id="L195"> 195  </span>
+<span id="L196"> 196  /-- Correction of a change of argument by the two chosen endpoint arguments. -/</span>
+<span id="L197"> 197  def correctedDegree (change start finish : ℝ) : ℝ :=</span>
+<span id="L198"> 198    (change - finish + start) / (2 * π)</span>
+<span id="L199"> 199  </span>
+<span id="L200"> 200  theorem correctedDegree_add (x y a b c : ℝ) :</span>
+<span id="L201"> 201      correctedDegree x a b + correctedDegree y b c = correctedDegree (x + y) a c := by</span>
+<span id="L202"> 202    unfold correctedDegree</span>
+<span id="L203"> 203    ring</span>
+<span id="L204"> 204  </span>
+<span id="L205"> 205  theorem correctedDegree_shift (x a b : ℝ) (m n : ℤ) :</span>
+<span id="L206"> 206      correctedDegree x (a + 2 * π * m) (b + 2 * π * n) =</span>
+<span id="L207"> 207        correctedDegree x a b + m - n := by</span>
+<span id="L208"> 208    unfold correctedDegree</span>
+<span id="L209"> 209    field_simp</span>
+<span id="L210"> 210    ring</span>
+<span id="L211"> 211  </span>
+<span id="L212"> 212  theorem correctedDegree_closed (x a : ℝ) :</span>
+<span id="L213"> 213      correctedDegree x a a = x / (2 * π) := by simp [correctedDegree]</span>
+<span id="L214"> 214  </span>
+<span id="L215"> 215  theorem correctedDegree_half_integral {x a b : ℝ} {m : ℤ} (h : x - b + a = π * m) :</span>
+<span id="L216"> 216      2 * correctedDegree x a b = m := by</span>
+<span id="L217"> 217    rw [correctedDegree, h]</span>
+<span id="L218"> 218    field_simp</span>
+<span id="L219"> 219  </span>
+<span id="L220"> 220  theorem sinh_factor (Z : ℂ) :</span>
+<span id="L221"> 221      1 - Complex.exp (-Z) = Complex.exp (-(Z / 2)) * (2 * Complex.sinh (Z / 2)) := by</span>
+<span id="L222"> 222    rw [Complex.sinh, mul_div_cancel₀ _ (by norm_num : (2 : ℂ) ≠ 0), mul_sub,</span>
+<span id="L223"> 223      ← Complex.exp_add, ← Complex.exp_add, neg_add_cancel, Complex.exp_zero,</span>
+<span id="L224"> 224      show -(Z / 2) + -(Z / 2) = -Z by ring]</span>
+<span id="L225"> 225  </span>
+<span id="L226"> 226  theorem sinh_pair (Z : ℂ) :</span>
+<span id="L227"> 227      (1 - Complex.exp Z) * (1 - Complex.exp (-Z)) = -(2 * Complex.sinh (Z / 2)) ^ 2 := by</span>
+<span id="L228"> 228    have h := sinh_factor (-Z)</span>
+<span id="L229"> 229    rw [neg_neg, neg_div, neg_neg, Complex.sinh_neg] at h</span>
+<span id="L230"> 230    rw [h, sinh_factor, mul_mul_mul_comm, ← Complex.exp_add, add_neg_cancel, Complex.exp_zero]</span>
+<span id="L231"> 231    ring</span>
+<span id="L232"> 232  </span>
+<span id="L233"> 233  /-- The single-factor lemma after moving the two ends onto the imaginary axis. A lift in</span>
+<span id="L234"> 234  the right half-plane runs from a lower to a higher interval. The left case is reversed.</span>
+<span id="L235"> 235  The paths must miss the zeros of the hyperbolic sine. -/</span>
+<span id="L236"> 236  def OneFactor : Prop :=</span>
+<span id="L237"> 237    ∀ (Z : ℝ → ℂ) (θ : ℝ → ℝ), ContinuousOn Z (Icc 0 1) → ContinuousOn θ (Icc 0 1) →</span>
+<span id="L238"> 238      (Z 0).re = 0 → (Z 1).re = 0 →</span>
+<span id="L239"> 239      (∀ t ∈ Icc (0 : ℝ) 1, let s := 2 * Complex.sinh (Z t / 2)</span>
+<span id="L240"> 240        s ≠ 0 ∧ s = ‖s‖ * Complex.exp (θ t * Complex.I)) →</span>
+<span id="L241"> 241      ((level (Z 0).im ≤ level (Z 1).im ∧ ∀ t ∈ Icc (0 : ℝ) 1, 0 ≤ (Z t).re) ∨</span>
+<span id="L242"> 242       (level (Z 1).im ≤ level (Z 0).im ∧ ∀ t ∈ Icc (0 : ℝ) 1, (Z t).re ≤ 0)) →</span>
+<span id="L243"> 243      θ 1 - θ 0 = π * (level (Z 1).im - level (Z 0).im).natAbs</span>
+<span id="L244"> 244  </span>
+<span id="L245"> 245  /-- The scalar kernel in the linearized triangle problem is zero. Only continuity of the</span>
+<span id="L246"> 246  two boundary slopes at the output and their strict order there are needed. -/</span>
+<span id="L247"> 247  theorem regular_triangle_kernel {f : ℂ → ℂ} {a b c : ℂ → ℝ}</span>
+<span id="L248"> 248      (hf : DiffContOnCl ℂ f 𝔻) (h₀ : f 1 = 0)</span>
+<span id="L249"> 249      (ha : ContinuousAt a 1) (hc : ContinuousAt c 1) (h : c 1 &lt; a 1)</span>
+<span id="L250"> 250      (h₁ : ∀ z ∈ arc 0 (2 * π / 3), (f z).im = a z * (f z).re)</span>
+<span id="L251"> 251      (h₂ : ∀ z ∈ arc (2 * π / 3) (4 * π / 3), (f z).im = b z * (f z).re)</span>
+<span id="L252"> 252      (h₃ : ∀ z ∈ arc (4 * π / 3) (2 * π), (f z).im = c z * (f z).re) :</span>
+<span id="L253"> 253      ∀ z ∈ 𝔻c, f z = 0 := by</span>
+<span id="L254"> 254    obtain ⟨m, hm, hm&#x27;⟩ := exists_between h</span>
+<span id="L255"> 255    apply eq_zero_of_boundary hf h₀ (m := m)</span>
+<span id="L256"> 256    · intro z hz hz&#x27;</span>
+<span id="L257"> 257      apply Complex.ext</span>
+<span id="L258"> 258      · exact hz&#x27;</span>
+<span id="L259"> 259      · rcases mem_arc_of_mem_sphere hz with h | h | h</span>
+<span id="L260"> 260        · simp [h₁ z h, hz&#x27;]</span>
+<span id="L261"> 261        · simp [h₂ z h, hz&#x27;]</span>
+<span id="L262"> 262        · simp [h₃ z h, hz&#x27;]</span>
+<span id="L263"> 263    · filter_upwards [eventually_mem_arc, ha.eventually (lt_mem_nhds hm&#x27;)] with z hz hs hS him</span>
+<span id="L264"> 264      rw [h₁ z ((hz hS).1 him), ← sub_mul, mul_assoc]</span>
+<span id="L265"> 265      exact mul_nonneg (sub_nonneg.mpr hs.le) (mul_self_nonneg _)</span>
+<span id="L266"> 266    · filter_upwards [eventually_mem_arc, hc.eventually (gt_mem_nhds hm)] with z hz hs hS him</span>
+<span id="L267"> 267      rw [h₃ z ((hz hS).2 him), ← sub_mul, mul_assoc]</span>
+<span id="L268"> 268      exact mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hs.le) (mul_self_nonneg _)</span>
+<span id="L269"> 269  </span>
+<span id="L270"> 270  /-- The derivative of the cutoff vanishes even at the endpoint of the interval on which</span>
+<span id="L271"> 271  it is constant. -/</span>
+<span id="L272"> 272  theorem cutoff_deriv_zero {χ : ℝ → ℝ} {x t : ℝ} (h : ∀ s ≤ t, χ s = 0)</span>
+<span id="L273"> 273      (hx : x ≤ t) (hd : DifferentiableAt ℝ χ x) : deriv χ x = 0 := by</span>
+<span id="L274"> 274    have h₀ : HasDerivWithinAt χ 0 (Iic x) x :=</span>
+<span id="L275"> 275      (hasDerivAt_const x (0 : ℝ)).hasDerivWithinAt.congr</span>
+<span id="L276"> 276        (fun s hs ↦ h s (le_trans hs hx)) (h _ hx)</span>
+<span id="L277"> 277    rw [← hd.derivWithin (uniqueDiffWithinAt_Iic x)]</span>
+<span id="L278"> 278    exact h₀.derivWithin (uniqueDiffWithinAt_Iic x)</span>
+<span id="L279"> 279  </span>
+<span id="L280"> 280  /-- Equality of the two Liouville forms on the common part of their domains. -/</span>
+<span id="L281"> 281  theorem divisorPotential_form {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]</span>
+<span id="L282"> 282      {φ : E → ℝ} {χ : ℝ → ℝ} {f : E → ℂ} (J : E → E → E) {x : E} (v : E)</span>
+<span id="L283"> 283      {ε : ℝ} (hε : 0 &lt; ε) (hχ : ∀ r ≤ Real.log (1 / ε), χ r = 0)</span>
+<span id="L284"> 284      (hx : ε ≤ ‖f x‖) (hd : DifferentiableAt ℝ χ (-Real.log ‖f x‖))</span>
+<span id="L285"> 285      (hf : DifferentiableAt ℝ (fun y ↦ -Real.log ‖f y‖) x) (hφ : DifferentiableAt ℝ φ x) :</span>
+<span id="L286"> 286      liouvilleForm (divisorPotential φ χ f) J x v = liouvilleForm φ J x v := by</span>
+<span id="L287"> 287    have h := Real.log_le_log hε hx</span>
+<span id="L288"> 288    have hz := cutoff_deriv_zero hχ (by rw [one_div, Real.log_inv]; linarith) hd</span>
+<span id="L289"> 289    have hz&#x27; := hd.hasDerivAt.comp_hasFDerivAt x hf.hasFDerivAt</span>
+<span id="L290"> 290    simp only [hz, zero_smul] at hz&#x27;</span>
+<span id="L291"> 291    have hf&#x27; : HasFDerivAt (divisorPotential φ χ f) (fderiv ℝ φ x) x := by</span>
+<span id="L292"> 292      have he : divisorPotential φ χ f = φ + (χ ∘ fun y ↦ -Real.log ‖f y‖) := by</span>
+<span id="L293"> 293        ext y</span>
+<span id="L294"> 294        simp [divisorPotential]</span>
+<span id="L295"> 295      rw [he]</span>
+<span id="L296"> 296      simpa only [add_zero] using hφ.hasFDerivAt.add hz&#x27;</span>
+<span id="L297"> 297    rw [liouvilleForm, hf&#x27;.fderiv, liouvilleForm]</span>
+<span id="L298"> 298  </span>
+<span id="L299"> 299  /-! ### The endpoint arguments and the path through a corner -/</span>
+<span id="L300"> 300  </span>
+<span id="L301"> 301  /-- The exponent eᵢ. Each incoming strand contributes one, each outgoing strand</span>
+<span id="L302"> 302  subtracts one, and each red point of label i contributes one. -/</span>
+<span id="L303"> 303  def symmetryExponent (G : FramedQuiver) (i : Fin G.n) : ℤ :=</span>
+<span id="L304"> 304    (∑ r : G.Red, if G.redLab r = i then (1 : ℤ) else 0) +</span>
+<span id="L305"> 305      (∑ j, if G.arr j i then (G.d j : ℤ) else 0) -</span>
+<span id="L306"> 306      ∑ j, if G.arr i j then (G.d j : ℤ) else 0</span>
+<span id="L307"> 307  </span>
+<span id="L308"> 308  /-- The logarithms on the unwrapped product of rays, with the specified radii. -/</span>
+<span id="L309"> 309  def rayLogs (a : Config G) (ρ : Strand G → ℝ) (p : Strand G) : ℂ :=</span>
+<span id="L310"> 310    ρ p + a.ang p * Complex.I</span>
+<span id="L311"> 311  </span>
+<span id="L312"> 312  /-- Angle measured from the imaginary half-axis in the same half-plane as s(Z).</span>
+<span id="L313"> 313  The endpoint arguments used below have nonzero imaginary part. -/</span>
+<span id="L314"> 314  def endpointAngle (Z : ℂ) : ℝ :=</span>
+<span id="L315"> 315    let s := 2 * Complex.sinh (Z / 2)</span>
+<span id="L316"> 316    if 0 &lt; s.im then Complex.arg s - π / 2 else Complex.arg s + π / 2</span>
+<span id="L317"> 317  </span>
+<span id="L318"> 318  /-- The endpoint correction A. The arrow is read from q to p. Unordered root pairs</span>
+<span id="L319"> 319  occur with coefficient −2. -/</span>
+<span id="L320"> 320  def endpointA (a : Config G) (ρ : Strand G → ℝ) : ℝ :=</span>
+<span id="L321"> 321    let Y := rayLogs a ρ</span>
+<span id="L322"> 322    (∑ p : Strand G, ∑ q : Strand G, if G.arr q.1 p.1 then endpointAngle (Y p - Y q) else 0) +</span>
+<span id="L323"> 323      (∑ p : Strand G, ∑ r : G.Red, if G.redLab r = p.1 then</span>
+<span id="L324"> 324        endpointAngle (Y p - (G.redRad r + G.redAng r * Complex.I)) else 0) -</span>
+<span id="L325"> 325      2 * ∑ x ∈ strandPairs G, if x.1.1 = x.2.1 then endpointAngle (Y x.2 - Y x.1) else 0</span>
+<span id="L326"> 326  </span>
+<span id="L327"> 327  /-- The endpoint correction Bᵢ using representatives in [cut,cut+2π). -/</span>
+<span id="L328"> 328  def endpointB (a : Config G) (cut : ℝ) (i : Fin G.n) : ℝ :=</span>
+<span id="L329"> 329    ∑ j : Fin (G.d i), (a.ang ⟨i, j⟩ - 2 * π * level (a.ang ⟨i, j⟩ - cut))</span>
+<span id="L330"> 330  </span>
+<span id="L331"> 331  /-- The corrected q-degree, given the changes of argument of f₀ and of the vertex products</span>
+<span id="L332"> 332  and the logarithmic radii at the two endpoints. -/</span>
+<span id="L333"> 333  def qPathDegree (a b : Config G) (ρ ρ&#x27; : Strand G → ℝ) (δ₀ : ℝ) (δ : Fin G.n → ℝ) : ℝ :=</span>
+<span id="L334"> 334    correctedDegree (δ₀ + (∑ i, symmetryExponent G i * δ i) / 2)</span>
+<span id="L335"> 335      (endpointA a ρ) (endpointA b ρ&#x27;)</span>
+<span id="L336"> 336  </span>
+<span id="L337"> 337  /-- The equivariant degree for the same choice of cut at the two endpoints. -/</span>
+<span id="L338"> 338  def vertexPathDegree (a b : Config G) (cut : ℝ) (δ : Fin G.n → ℝ) (i : Fin G.n) : ℝ :=</span>
+<span id="L339"> 339    correctedDegree (δ i) (endpointB a cut i) (endpointB b cut i)</span>
+<span id="L340"> 340  </span>
+<span id="L341"> 341  /-- On an endomorphism represented by a closed path the endpoint corrections cancel. -/</span>
+<span id="L342"> 342  theorem pathDegrees_closed (a : Config G) (ρ : Strand G → ℝ) (δ₀ : ℝ) (δ : Fin G.n → ℝ)</span>
+<span id="L343"> 343      (cut : ℝ) :</span>
+<span id="L344"> 344      qPathDegree a a ρ ρ δ₀ δ =</span>
+<span id="L345"> 345        δ₀ / (2 * π) + (∑ i, symmetryExponent G i * (δ i / (2 * π))) / 2 ∧</span>
+<span id="L346"> 346      ∀ i, vertexPathDegree a a cut δ i = δ i / (2 * π) := by</span>
+<span id="L347"> 347    constructor</span>
+<span id="L348"> 348    · rw [qPathDegree, correctedDegree_closed]</span>
+<span id="L349"> 349      simp only [← mul_div_assoc, ← Finset.sum_div]</span>
+<span id="L350"> 350      ring</span>
+<span id="L351"> 351    · intro i</span>
+<span id="L352"> 352      exact correctedDegree_closed _ _</span>
+<span id="L353"> 353  </span>
+<span id="L354"> 354  /-- From time zero to one, interpolate the arguments at unit radius. From one to two,</span>
+<span id="L355"> 355  follow the wrapped graph up to the given logarithmic radius. -/</span>
+<span id="L356"> 356  def cornerLeg (θ : ℝ) (g : ℝ → ℝ) (ρ t : ℝ) : ℂ :=</span>
+<span id="L357"> 357    if t ≤ 1 then Complex.exp (((1 - t) * θ + t * g 0 : ℝ) * Complex.I)</span>
+<span id="L358"> 358    else Complex.exp (((t - 1) * ρ : ℝ) + g ((t - 1) * ρ) * Complex.I)</span>
+<span id="L359"> 359  </span>
+<span id="L360"> 360  /-- A continuous argument of the given nonzero function changes by δ in four time units. -/</span>
+<span id="L361"> 361  def ArgumentChange (f : ℝ → ℂ) (δ : ℝ) : Prop :=</span>
+<span id="L362"> 362    ∃ θ : ℝ → ℝ, ContinuousOn θ (Icc 0 4) ∧ θ 4 - θ 0 = δ ∧</span>
+<span id="L363"> 363      ∀ t ∈ Icc (0 : ℝ) 4, f t ≠ 0 ∧ f t = ‖f t‖ * Complex.exp (θ t * Complex.I)</span>
+<span id="L364"> 364  </span>
+<span id="L365"> 365  /-- Part (1) of Proposition 6.0c for the straight isotopies. We follow both copies</span>
+<span id="L366"> 366  to the common point, traversing the second leg backwards. The chart expression for</span>
+<span id="L367"> 367  f₀ is the product of x = uFactor / u. Both ends have logarithmic radii zero. -/</span>
+<span id="L368"> 368  def DiagramPathDegrees (G : FramedQuiver) (stop : ℝ) : Prop :=</span>
+<span id="L369"> 369    ∀ {a b : Config G} {A : Wrapped stop a} {B : Wrapped stop b}, Positive A B →</span>
+<span id="L370"> 370      ∀ {D : WDiag G} {ρ r : Strand G → ℝ}, MeetsAt A B D ρ r →</span>
+<span id="L371"> 371      let y := fun (t : ℝ) (p : Strand G) ↦</span>
+<span id="L372"> 372        if t ≤ 2 then cornerLeg (a.ang p) (A.g p) (ρ p) t</span>
+<span id="L373"> 373        else cornerLeg (b.ang (D.act p)) (B.g (D.act p)) (ρ p) (4 - t)</span>
+<span id="L374"> 374      let u := fun (t : ℝ) (p : Strand G) ↦</span>
+<span id="L375"> 375        if t ≤ 2 then cornerLeg 0 (A.h p) (r p) t</span>
+<span id="L376"> 376        else cornerLeg 0 (B.h (D.act p)) (r p) (4 - t)</span>
+<span id="L377"> 377      ∃ (δ₀ : ℝ) (δ : Fin G.n → ℝ),</span>
+<span id="L378"> 378        ArgumentChange (fun t ↦ ∏ p, uFactor G (y t) p / u t p) δ₀ ∧</span>
+<span id="L379"> 379        (∀ i, ArgumentChange (fun t ↦ vertexProduct (y t) i) (δ i)) ∧</span>
+<span id="L380"> 380        2 * qPathDegree a b 0 0 δ₀ δ = D.twiceQ a b ∧</span>
+<span id="L381"> 381        ∀ cut i, vertexPathDegree a b cut δ i = D.toDiag.vertexDegree a b cut i</span>
+<span id="L382"> 382  </span>
+<span id="L383"> 383  end Coulomb</span>
+<span id="L384"> 384  </span>
+<span id="L385"> 385  end</span></pre>

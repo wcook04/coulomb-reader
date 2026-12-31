@@ -1,0 +1,222 @@
+<!doctype html><meta charset="utf-8"><title>LeadingTerms.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import CoulombFloer.Relations</span>
+<span id="L9">   9  </span>
+<span id="L10">  10  /-!</span>
+<span id="L11">  11  # Leading terms</span>
+<span id="L12">  12  </span>
+<span id="L13">  13  The last step before the linear independence of the taut diagrams (Lemma 4.10). The operator of a</span>
+<span id="L14">  14  chain that draws a taut diagram `D` sends the diagram of vertical strands to a non-zero multiple of</span>
+<span id="L15">  15  `D`, plus a combination of diagrams with fewer crossings of equal label. The multiple depends on `D`</span>
+<span id="L16">  16  only.</span>
+<span id="L17">  17  </span>
+<span id="L18">  18  ## Main definitions</span>
+<span id="L19">  19  </span>
+<span id="L20">  20  * `Coulomb.low`: the combinations of diagrams with fewer than `n` crossings of equal label.</span>
+<span id="L21">  21  * `Coulomb.leadCoef`: the factor of a crossing in the leading coefficient.</span>
+<span id="L22">  22  </span>
+<span id="L23">  23  ## Main statements</span>
+<span id="L24">  24  </span>
+<span id="L25">  25  * `Coulomb.Word.IsTaut.exists_lead`: the leading term of the operator of a taut chain.</span>
+<span id="L26">  26  * `Coulomb.lead_prod_eq`: the leading coefficient depends on the diagram only.</span>
+<span id="L27">  27  -/</span>
+<span id="L28">  28  </span>
+<span id="L29">  29  @[expose] public noncomputable section</span>
+<span id="L30">  30  </span>
+<span id="L31">  31  open CategoryTheory</span>
+<span id="L32">  32  </span>
+<span id="L33">  33  namespace Coulomb</span>
+<span id="L34">  34  </span>
+<span id="L35">  35  variable {G : FramedQuiver} {K : Type} [Field K] (y : Strand G → K) (η ħ : K)</span>
+<span id="L36">  36    {c c&#x27; c&#x27;&#x27; : Config G}</span>
+<span id="L37">  37  </span>
+<span id="L38">  38  /-- The combinations of diagrams with fewer than `n` crossings of equal label. -/</span>
+<span id="L39">  39  def low (K : Type) [Field K] (c c&#x27; : Config G) (n : ℕ) : Submodule K (DiagSpace G K) :=</span>
+<span id="L40">  40    Finsupp.supported K K {X | X.sameCross c c&#x27; &lt; n}</span>
+<span id="L41">  41  </span>
+<span id="L42">  42  theorem vec_mem_low {X : Diag G} {n : ℕ} (h : X.sameCross c c&#x27; &lt; n) : vec X ∈ low K c c&#x27; n :=</span>
+<span id="L43">  43    Finsupp.single_mem_supported K 1 h</span>
+<span id="L44">  44  </span>
+<span id="L45">  45  theorem low_mono {m n : ℕ} (h : m ≤ n) : low K c c&#x27; m ≤ low K c c&#x27; n :=</span>
+<span id="L46">  46    Finsupp.supported_mono fun _ hX ↦ lt_of_lt_of_le hX h</span>
+<span id="L47">  47  </span>
+<span id="L48">  48  theorem apply_eq_zero_of_mem_low {x : DiagSpace G K} {n : ℕ} (hx : x ∈ low K c c&#x27; n) {X : Diag G}</span>
+<span id="L49">  49      (h : n ≤ X.sameCross c c&#x27;) : x X = 0 := by</span>
+<span id="L50">  50    by_contra hne</span>
+<span id="L51">  51    exact absurd ((Finsupp.mem_supported K x).1 hx (Finsupp.mem_support_iff.2 hne)) (not_lt.2 h)</span>
+<span id="L52">  52  </span>
+<span id="L53">  53  theorem map_low_le {f : DiagSpace G K →ₗ[K] DiagSpace G K} {n : ℕ} {N : Submodule K (DiagSpace G K)}</span>
+<span id="L54">  54      (h : ∀ X, X.sameCross c c&#x27; &lt; n → f (vec X) ∈ N) {x : DiagSpace G K} (hx : x ∈ low K c c&#x27; n) :</span>
+<span id="L55">  55      f x ∈ N := by</span>
+<span id="L56">  56    have : low K c c&#x27; n ≤ N.comap f := by</span>
+<span id="L57">  57      unfold low</span>
+<span id="L58">  58      rw [Finsupp.supported_eq_span_single, Submodule.span_le]</span>
+<span id="L59">  59      rintro _ ⟨X, hX, rfl⟩</span>
+<span id="L60">  60      exact h X hX</span>
+<span id="L61">  61    exact this hx</span>
+<span id="L62">  62  </span>
+<span id="L63">  63  open Classical in</span>
+<span id="L64">  64  /-- The factor of a crossing of the strands that end at `u` and `v` in the leading coefficient. -/</span>
+<span id="L65">  65  def leadCoef (X : Diag G) (u v : Pt G) : K :=</span>
+<span id="L66">  66    if Pt.Same u v then ħ * (X.val y u - X.val y v)⁻¹ else crossCoef y η ⟨u, v, 0⟩ X</span>
+<span id="L67">  67  </span>
+<span id="L68">  68  variable {y η ħ} in</span>
+<span id="L69">  69  theorem leadCoef_ne_zero (hy : Function.Injective y) (hy0 : ∀ p, y p ≠ 0) (hη : η ≠ 0) (hħ : ħ ≠ 0)</span>
+<span id="L70">  70      (X : Diag G) {u v : Pt G} (huv : u ≠ v) : leadCoef y η ħ X u v ≠ 0 := by</span>
+<span id="L71">  71    have hv : X.val y u - X.val y v ≠ 0 ∨ ¬ Pt.Same u v ∧ ¬ Pt.Arrow u v := by</span>
+<span id="L72">  72      rcases u with p | r &lt;;&gt; rcases v with q | s</span>
+<span id="L73">  73      · exact .inl (X.val_ne hy fun e ↦ huv (congrArg _ e))</span>
+<span id="L74">  74      · exact .inr ⟨fun e ↦ e, fun e ↦ e⟩</span>
+<span id="L75">  75      · refine .inl ?_</span>
+<span id="L76">  76        change 0 - X.val y (.inl q) ≠ 0</span>
+<span id="L77">  77        rw [zero_sub]</span>
+<span id="L78">  78        exact neg_ne_zero.2 (hy0 _)</span>
+<span id="L79">  79      · exact .inr ⟨fun e ↦ e, fun e ↦ e⟩</span>
+<span id="L80">  80    unfold leadCoef crossCoef</span>
+<span id="L81">  81    rcases hv with hv | ⟨h₁, h₂⟩</span>
+<span id="L82">  82    · split_ifs</span>
+<span id="L83">  83      · exact mul_ne_zero hħ (inv_ne_zero hv)</span>
+<span id="L84">  84      · refine mul_ne_zero hη ?_</span>
+<span id="L85">  85        rw [← neg_sub]</span>
+<span id="L86">  86        exact neg_ne_zero.2 hv</span>
+<span id="L87">  87      · exact one_ne_zero</span>
+<span id="L88">  88    · simp only [h₁, h₂, ite_false]</span>
+<span id="L89">  89      exact one_ne_zero</span>
+<span id="L90">  90  </span>
+<span id="L91">  91  theorem leadCoef_actPt (P : Diag G) (u v : Pt G) :</span>
+<span id="L92">  92      leadCoef y η ħ P (P.actPt u) (P.actPt v) = leadCoef y η ħ Diag.one u v := by</span>
+<span id="L93">  93    have h₁ := Diag.one.val_comp y P u</span>
+<span id="L94">  94    have h₂ := Diag.one.val_comp y P v</span>
+<span id="L95">  95    rw [Diag.one_comp] at h₁ h₂</span>
+<span id="L96">  96    have h : Pt.Same (P.actPt u) (P.actPt v) ↔ Pt.Same u v := by</span>
+<span id="L97">  97      rcases u with p | r &lt;;&gt; rcases v with q | s &lt;;&gt; exact Iff.rfl</span>
+<span id="L98">  98    have ha : Pt.Arrow (P.actPt u) (P.actPt v) ↔ Pt.Arrow u v := by</span>
+<span id="L99">  99      rcases u with p | r &lt;;&gt; rcases v with q | s &lt;;&gt; exact Iff.rfl</span>
+<span id="L100"> 100    unfold leadCoef crossCoef</span>
+<span id="L101"> 101    simp only [h₁, h₂]</span>
+<span id="L102"> 102    by_cases h₃ : Pt.Same u v &lt;;&gt; by_cases h₄ : Pt.Arrow u v &lt;;&gt;</span>
+<span id="L103"> 103      simp only [h₃, h₄, h.2, ha.2, mt h.1, mt ha.1, ite_true, ite_false, not_false_eq_true]</span>
+<span id="L104"> 104  </span>
+<span id="L105"> 105  /-- The leading term of an elementary diagram with one crossing. -/</span>
+<span id="L106"> 106  theorem moveOp_vec_sub_mem {E : Diag G} (h : E.totalCross c&#x27; c&#x27;&#x27; ≤ 1) {u v : Pt G} (huv : u ≠ v)</span>
+<span id="L107"> 107      (h&#x27; : E.lev c&#x27;&#x27; u v = c&#x27;.lev u v - 1) (X : Diag G) :</span>
+<span id="L108"> 108      moveOp y η ħ c&#x27; c&#x27;&#x27; E (vec X) - leadCoef y η ħ X u v • vec (X.comp E) ∈</span>
+<span id="L109"> 109        low K c c&#x27;&#x27; (X.sameCross c c&#x27; + E.sameCross c&#x27; c&#x27;&#x27;) := by</span>
+<span id="L110"> 110    rw [moveOp_of_lev y η ħ h huv h&#x27;, LinearMap.comp_apply]</span>
+<span id="L111"> 111    by_cases hs : Pt.Same u v</span>
+<span id="L112"> 112    · have e₁ : leadCoef y η ħ X u v = ħ * (X.val y u - X.val y v)⁻¹ := ite_eq_left hs</span>
+<span id="L113"> 113      rw [e₁]</span>
+<span id="L114"> 114      obtain ⟨⟨i, α⟩, ⟨j, β⟩, rfl, rfl, hij⟩ := hs.exists_eq</span>
+<span id="L115"> 115      obtain rfl : j = i := hij</span>
+<span id="L116"> 116      have hαβ : α ≠ β := fun e ↦ huv (by rw [e])</span>
+<span id="L117"> 117      have hc := crossesRight_iff_lev.2 h&#x27;</span>
+<span id="L118"> 118      have h₁ := Diag.resolve_sameCross_add_one_le hαβ hc</span>
+<span id="L119"> 119      have h₂ := X.sameCross_comp_le (E.resolve c&#x27; j α β) c c&#x27; c&#x27;&#x27;</span>
+<span id="L120"> 120      rw [crossOp_same y η ħ (p := ⟨j, α⟩) (q := ⟨j, β⟩) rfl, reflectOp_vec, map_smul, map_add,</span>
+<span id="L121"> 121        transl_vec, transl_vec, Diag.comp_assoc, smul_add, add_sub_cancel_left]</span>
+<span id="L122"> 122      refine Submodule.smul_mem _ _ (vec_mem_low ?_)</span>
+<span id="L123"> 123      have h₃ : (Diag.reflect ⟨j, α⟩ ⟨j, β⟩ (c&#x27;.lev (.inl ⟨j, α⟩) (.inl ⟨j, β⟩))).comp E =</span>
+<span id="L124"> 124        E.resolve c&#x27; j α β := E.reflect_comp c&#x27; j α β</span>
+<span id="L125"> 125      rw [h₃]</span>
+<span id="L126"> 126      omega</span>
+<span id="L127"> 127    · have e₁ : leadCoef y η ħ X u v = crossCoef y η ⟨u, v, 0⟩ X := ite_eq_right hs</span>
+<span id="L128"> 128      rw [e₁, crossOp_of_not_same y η ħ (e := ⟨u, v, _⟩) hs, mulOp_vec, map_smul, transl_vec]</span>
+<span id="L129"> 129      have e₂ : crossCoef y η ⟨u, v, c&#x27;.lev u v⟩ X = crossCoef y η ⟨u, v, 0⟩ X := rfl</span>
+<span id="L130"> 130      rw [e₂, sub_self]</span>
+<span id="L131"> 131      exact Submodule.zero_mem _</span>
+<span id="L132"> 132  </span>
+<span id="L133"> 133  theorem moveOp_mem_low {E : Diag G} (h : E.totalCross c&#x27; c&#x27;&#x27; ≤ 1) {n : ℕ} {x : DiagSpace G K}</span>
+<span id="L134"> 134      (hx : x ∈ low K c c&#x27; n) :</span>
+<span id="L135"> 135      moveOp y η ħ c&#x27; c&#x27;&#x27; E x ∈ low K c c&#x27;&#x27; (n + E.sameCross c&#x27; c&#x27;&#x27;) := by</span>
+<span id="L136"> 136    refine map_low_le (fun X hX ↦ ?_) hx</span>
+<span id="L137"> 137    have h₁ := X.sameCross_comp_le E c c&#x27; c&#x27;&#x27;</span>
+<span id="L138"> 138    have h₂ : vec (X.comp E) ∈ low K c c&#x27;&#x27; (n + E.sameCross c&#x27; c&#x27;&#x27;) := vec_mem_low (by omega)</span>
+<span id="L139"> 139    rcases Nat.le_one_iff_eq_zero_or_eq_one.1 h with h₀ | h₀</span>
+<span id="L140"> 140    · rw [moveOp_of_totalCross y η ħ h₀, transl_vec]</span>
+<span id="L141"> 141      exact h₂</span>
+<span id="L142"> 142    · obtain ⟨u, v, huv, h&#x27;⟩ := Diag.exists_of_totalCross h₀</span>
+<span id="L143"> 143      have h₃ := low_mono (n := n + E.sameCross c&#x27; c&#x27;&#x27;) (Nat.add_le_add_right hX.le _)</span>
+<span id="L144"> 144        (moveOp_vec_sub_mem (c := c) y η ħ h huv h&#x27; X)</span>
+<span id="L145"> 145      exact (Submodule.sub_mem_iff_left _ (Submodule.smul_mem _ _ h₂)).1 h₃</span>
+<span id="L146"> 146  </span>
+<span id="L147"> 147  /-- In a taut concatenation the numbers of crossings of equal label add up. -/</span>
+<span id="L148"> 148  theorem Diag.sameCross_comp_of_taut {D E : Diag G} {c₁ c₂ c₃ : Config G}</span>
+<span id="L149"> 149      (h : (D.comp E).totalCross c₁ c₃ = D.totalCross c₁ c₂ + E.totalCross c₂ c₃) :</span>
+<span id="L150"> 150      (D.comp E).sameCross c₁ c₃ = D.sameCross c₁ c₂ + E.sameCross c₂ c₃ := by</span>
+<span id="L151"> 151    have h₁ := D.sameCross_comp E c₁ c₂ c₃</span>
+<span id="L152"> 152    have h₂ := ((D.totalCross_comp_eq_iff E c₁ c₂ c₃).1 h).1</span>
+<span id="L153"> 153    rw [Finset.sum_eq_zero, mul_zero, add_zero] at h₁</span>
+<span id="L154"> 154    · exact h₁</span>
+<span id="L155"> 155    · intro x _</span>
+<span id="L156"> 156      by_cases hx : x.1 = x.2</span>
+<span id="L157"> 157      · simp [bigon, hx]</span>
+<span id="L158"> 158      · rw [h₂ _ _ hx, ite_self]</span>
+<span id="L159"> 159  </span>
+<span id="L160"> 160  /-- The leading coefficient of a list of crossings. -/</span>
+<span id="L161"> 161  def leadProd (l : List (Crossing (Pt G))) : K :=</span>
+<span id="L162"> 162    (l.map fun e ↦ leadCoef y η ħ Diag.one e.fst e.snd).prod</span>
+<span id="L163"> 163  </span>
+<span id="L164"> 164  /-- The operator of a taut chain has the leading term `D`. -/</span>
+<span id="L165"> 165  theorem Word.IsTaut.exists_lead {w : Word c c&#x27;} {D : Diag G} {k : ℕ} (h : w.IsTaut D k) :</span>
+<span id="L166"> 166      ∃ l, Chain c.lev l (D.lev c&#x27;) ∧</span>
+<span id="L167"> 167        pathOp y η ħ w (vec Diag.one) - leadProd y η ħ l • vec D ∈</span>
+<span id="L168"> 168          low K c c&#x27; (D.sameCross c c&#x27;) := by</span>
+<span id="L169"> 169    induction h with</span>
+<span id="L170"> 170    | nil =&gt;</span>
+<span id="L171"> 171      refine ⟨[], chain_nil _, ?_⟩</span>
+<span id="L172"> 172      have : pathOp y η ħ (𝟙 ((Paths.of (Config G)).obj c)) (vec Diag.one) = vec Diag.one := rfl</span>
+<span id="L173"> 173      simp only [leadProd, List.map_nil, List.prod_nil, one_smul]</span>
+<span id="L174"> 174      exact (sub_self (vec (Diag.one : Diag G) : DiagSpace G K)).symm ▸ Submodule.zero_mem _</span>
+<span id="L175"> 175    | @cons c₁ c₂ w D E _ h _ ht ih =&gt;</span>
+<span id="L176"> 176      obtain ⟨l, h₁, h₂⟩ := ih</span>
+<span id="L177"> 177      have e₁ : pathOp y η ħ (w ≫ moveW E h) (vec Diag.one) =</span>
+<span id="L178"> 178        moveOp y η ħ c₁ c₂ E (pathOp y η ħ w (vec Diag.one)) := rfl</span>
+<span id="L179"> 179      have h₃ := moveOp_mem_low y η ħ h h₂</span>
+<span id="L180"> 180      rw [map_sub, map_smul, ← Diag.sameCross_comp_of_taut ht, ← e₁] at h₃</span>
+<span id="L181"> 181      rcases Nat.le_one_iff_eq_zero_or_eq_one.1 h with h₀ | h₀</span>
+<span id="L182"> 182      · refine ⟨l, ?_, ?_⟩</span>
+<span id="L183"> 183        · have : (D.comp E).lev c₂ = D.lev c₁ := by</span>
+<span id="L184"> 184            ext u v</span>
+<span id="L185"> 185            refine D.lev_comp_of_crossPt E c₁ c₂ ?_</span>
+<span id="L186"> 186            have := E.crossPt_le c₁ c₂ (D.actPt u) (D.actPt v)</span>
+<span id="L187"> 187            omega</span>
+<span id="L188"> 188          rwa [this]</span>
+<span id="L189"> 189        · rwa [moveOp_of_totalCross y η ħ h₀, transl_vec] at h₃</span>
+<span id="L190"> 190      · obtain ⟨u, v, huv, h₄⟩ := Diag.exists_of_totalCross h₀</span>
+<span id="L191"> 191        obtain ⟨u, rfl⟩ := D.actPt_bijective.2 u</span>
+<span id="L192"> 192        obtain ⟨v, rfl⟩ := D.actPt_bijective.2 v</span>
+<span id="L193"> 193        have h₅ := D.isStep_comp E h (fun e ↦ huv (congrArg _ e)) h₄</span>
+<span id="L194"> 194        refine ⟨l ++ [⟨u, v, D.lev c₁ u v⟩],</span>
+<span id="L195"> 195          .snoc _ h₁ ((D.comp E).isLevel c₂) h₅ (Diag.lev_le_of_taut ht h₅.after), ?_⟩</span>
+<span id="L196"> 196        have h₆ := moveOp_vec_sub_mem (c := c) y η ħ h huv h₄ D</span>
+<span id="L197"> 197        rw [← Diag.sameCross_comp_of_taut ht, leadCoef_actPt] at h₆</span>
+<span id="L198"> 198        have h₇ := Submodule.add_mem _ h₃ (Submodule.smul_mem _ (leadProd y η ħ l) h₆)</span>
+<span id="L199"> 199        rw [smul_sub, sub_add_sub_cancel, smul_smul] at h₇</span>
+<span id="L200"> 200        simpa [leadProd] using h₇</span>
+<span id="L201"> 201  </span>
+<span id="L202"> 202  /-- The leading coefficient depends on the diagram only. -/</span>
+<span id="L203"> 203  theorem lead_prod_eq {l l&#x27; : List (Crossing (Pt G))} {L : Pt G → Pt G → ℤ}</span>
+<span id="L204"> 204      (h : Chain c.lev l L) (h&#x27; : Chain c.lev l&#x27; L) : leadProd y η ħ l = leadProd y η ħ l&#x27; := by</span>
+<span id="L205"> 205    refine List.Perm.prod_eq (List.Perm.map _ ?_)</span>
+<span id="L206"> 206    rw [List.perm_ext_iff_of_nodup (h.nodup c.isLevel) (h&#x27;.nodup c.isLevel)]</span>
+<span id="L207"> 207    exact fun e ↦</span>
+<span id="L208"> 208      ⟨fun he ↦ (h&#x27;.mem_iff c.isLevel e (h.ne e he)).2 ((h.mem_iff c.isLevel e (h.ne e he)).1 he),</span>
+<span id="L209"> 209        fun he ↦ (h.mem_iff c.isLevel e (h&#x27;.ne e he)).2</span>
+<span id="L210"> 210          ((h&#x27;.mem_iff c.isLevel e (h&#x27;.ne e he)).1 he)⟩</span>
+<span id="L211"> 211  </span>
+<span id="L212"> 212  variable {y η ħ} in</span>
+<span id="L213"> 213  theorem leadProd_ne_zero (hy : Function.Injective y) (hy0 : ∀ p, y p ≠ 0) (hη : η ≠ 0)</span>
+<span id="L214"> 214      (hħ : ħ ≠ 0) {l : List (Crossing (Pt G))} {L : Pt G → Pt G → ℤ} (h : Chain c.lev l L) :</span>
+<span id="L215"> 215      leadProd y η ħ l ≠ 0 := by</span>
+<span id="L216"> 216    refine List.prod_ne_zero fun h₀ ↦ ?_</span>
+<span id="L217"> 217    obtain ⟨e, he, h₁⟩ := List.mem_map.1 h₀</span>
+<span id="L218"> 218    exact leadCoef_ne_zero hy hy0 hη hħ _ (h.ne e he) h₁</span>
+<span id="L219"> 219  </span>
+<span id="L220"> 220  end Coulomb</span>
+<span id="L221"> 221  </span>
+<span id="L222"> 222  end</span></pre>

@@ -1,0 +1,473 @@
+<!doctype html><meta charset="utf-8"><title>Embedding.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import CoulombFloer.Statement</span>
+<span id="L9">   9  public import Mathlib.CategoryTheory.Linear.LinearFunctor</span>
+<span id="L10">  10  public import Mathlib.Tactic</span>
+<span id="L11">  11  </span>
+<span id="L12">  12  /-!</span>
+<span id="L13">  13  # The embedding of the KLRW category</span>
+<span id="L14">  14  </span>
+<span id="L15">  15  Theorem 1.7 of the paper says that the cylindrical KLRW category embeds in the Fukaya category of</span>
+<span id="L16">  16  `M^×(Γ, d)`, and that a configuration `c` goes to the Lagrangian `T_c`. This file derives the</span>
+<span id="L17">  17  embedding from the main theorem in the form `Coulomb.MainTheoremFor`: there is a full and faithful</span>
+<span id="L18">  18  linear functor from the KLRW category to every linear category whose morphisms and products are</span>
+<span id="L19">  19  computed by the weighted counts of triangles (`Coulomb.IsWrappedModel`) with the signs of the main</span>
+<span id="L20">  20  theorem.</span>
+<span id="L21">  21  </span>
+<span id="L22">  22  The argument is formal. Two wrapped models for the same signs have the same cochains, the same</span>
+<span id="L23">  23  continuation maps and the same products of cochains, so their morphisms correspond to each other:</span>
+<span id="L24">  24  two morphisms correspond if one cochain on a regular pair represents both.</span>
+<span id="L25">  25  </span>
+<span id="L26">  26  ## Main definitions</span>
+<span id="L27">  27  </span>
+<span id="L28">  28  * `Coulomb.cochainMul`: the product of Floer cochains on a triple of Lagrangians.</span>
+<span id="L29">  29  * `Coulomb.Matches`: two morphisms of two models are represented by one cochain.</span>
+<span id="L30">  30  * `Coulomb.IsWrappedModel.homEquiv`: the linear bijection between the morphisms of two models.</span>
+<span id="L31">  31  * `Coulomb.IsWrappedModel.embedding`: the functor from the KLRW category to a wrapped model.</span>
+<span id="L32">  32  * `Coulomb.RootSign.IsRealized`: with these signs the KLRW category is a wrapped model.</span>
+<span id="L33">  33  </span>
+<span id="L34">  34  ## Main statements</span>
+<span id="L35">  35  </span>
+<span id="L36">  36  * `Coulomb.Cochain.eval_eq_of_step`: a continuation map does not change the morphism that a cochain</span>
+<span id="L37">  37    represents.</span>
+<span id="L38">  38  * `Coulomb.IsWrappedModel.homEquiv_comp`, `Coulomb.IsWrappedModel.homEquiv_id`,</span>
+<span id="L39">  39    `Coulomb.IsWrappedModel.homEquiv_inter`: the bijection respects composition and identities, and it</span>
+<span id="L40">  40    sends the class of a generator to the class of the same generator.</span>
+<span id="L41">  41  * `Coulomb.exists_embedding`: if the KLRW category is a wrapped model, it embeds in every other one.</span>
+<span id="L42">  42  * `Coulomb.MainTheoremFor.embeds`, `Coulomb.mainTheorem_embeds`: the embedding of Theorem 1.7,</span>
+<span id="L43">  43    derived from the main theorem.</span>
+<span id="L44">  44  * `Coulomb.IsWrappedModel.eqvGen_zero`: a category without nonzero morphisms is a wrapped model only</span>
+<span id="L45">  45    if continuation maps relate every cochain to zero.</span>
+<span id="L46">  46  -/</span>
+<span id="L47">  47  </span>
+<span id="L48">  48  @[expose] public noncomputable section</span>
+<span id="L49">  49  </span>
+<span id="L50">  50  open CategoryTheory Set</span>
+<span id="L51">  51  open scoped Real</span>
+<span id="L52">  52  </span>
+<span id="L53">  53  namespace Coulomb</span>
+<span id="L54">  54  </span>
+<span id="L55">  55  variable {G : FramedQuiver} {stop : ℝ} {R : Type} [CommRing R] {η ħ : R}</span>
+<span id="L56">  56    {ε : RootSign G stop} {c c&#x27; c₁ c₂ c₃ : Config G}</span>
+<span id="L57">  57  </span>
+<span id="L58">  58  section Product</span>
+<span id="L59">  59  </span>
+<span id="L60">  60  variable {L₁ : Wrapped stop c₁} {L₂ : Wrapped stop c₂} {L₃ : Wrapped stop c₃}</span>
+<span id="L61">  61  </span>
+<span id="L62">  62  /-- A diagram that occurs in a product of intersection points is the output of a triangle. -/</span>
+<span id="L63">  63  theorem nonempty_of_muCoeff_ne_zero {D₁₂ D₂₃ D₁₃ : WDiag G}</span>
+<span id="L64">  64      (h : muCoeff η ħ ε L₁ L₂ L₃ D₁₂ D₂₃ D₁₃ ≠ 0) :</span>
+<span id="L65">  65      (Triangles L₁ L₂ L₃ D₁₂ D₂₃ D₁₃).Nonempty := by</span>
+<span id="L66">  66    obtain ⟨T, hT, -⟩ := exists_ne_zero_of_finsum_mem_ne_zero h</span>
+<span id="L67">  67    exact ⟨T, hT⟩</span>
+<span id="L68">  68  </span>
+<span id="L69">  69  variable (η ħ ε L₁ L₂ L₃) in</span>
+<span id="L70">  70  open Classical in</span>
+<span id="L71">  71  /-- The product `μ₂(D₂₃, D₁₂)` of two intersection points as a cochain. If infinitely many diagrams</span>
+<span id="L72">  72  occur in the product, which does not happen for a regular triple in a wrapped model, the value is</span>
+<span id="L73">  73  `0`. -/</span>
+<span id="L74">  74  def muCochain (D₁₂ D₂₃ : WDiag G) : WDiag G →₀ R :=</span>
+<span id="L75">  75    if h : (Function.support (muCoeff η ħ ε L₁ L₂ L₃ D₁₂ D₂₃)).Finite then</span>
+<span id="L76">  76      Finsupp.ofSupportFinite _ h else 0</span>
+<span id="L77">  77  </span>
+<span id="L78">  78  variable (η ħ ε L₁ L₂ L₃) in</span>
+<span id="L79">  79  /-- The product of Floer cochains on a triple of Lagrangians, the bilinear extension of the products</span>
+<span id="L80">  80  of intersection points (Section 5.4 and Section 8). -/</span>
+<span id="L81">  81  def cochainMul (a b : WDiag G →₀ R) : WDiag G →₀ R :=</span>
+<span id="L82">  82    a.sum fun D r ↦ b.sum fun E s ↦ (r * s) • muCochain η ħ ε L₁ L₂ L₃ D E</span>
+<span id="L83">  83  </span>
+<span id="L84">  84  theorem cochainMul_single_left (D : WDiag G) (b : WDiag G →₀ R) :</span>
+<span id="L85">  85      cochainMul η ħ ε L₁ L₂ L₃ (Finsupp.single D 1) b =</span>
+<span id="L86">  86        b.sum fun E s ↦ s • muCochain η ħ ε L₁ L₂ L₃ D E := by</span>
+<span id="L87">  87    simp [cochainMul, Finsupp.sum_single_index]</span>
+<span id="L88">  88  </span>
+<span id="L89">  89  theorem cochainMul_single_right (a : WDiag G →₀ R) (E : WDiag G) :</span>
+<span id="L90">  90      cochainMul η ħ ε L₁ L₂ L₃ a (Finsupp.single E 1) =</span>
+<span id="L91">  91        a.sum fun D r ↦ r • muCochain η ħ ε L₁ L₂ L₃ D E := by</span>
+<span id="L92">  92    simp [cochainMul, Finsupp.sum_single_index]</span>
+<span id="L93">  93  </span>
+<span id="L94">  94  end Product</span>
+<span id="L95">  95  </span>
+<span id="L96">  96  universe v u v&#x27; u&#x27;</span>
+<span id="L97">  97  </span>
+<span id="L98">  98  variable {𝓔 : Type u&#x27;} [Category.{v&#x27;} 𝓔] [Preadditive 𝓔] [Linear R 𝓔]</span>
+<span id="L99">  99    {𝓕 : Type u} [Category.{v} 𝓕] [Preadditive 𝓕] [Linear R 𝓕]</span>
+<span id="L100"> 100    {S : Config G → 𝓔} {T : Config G → 𝓕}</span>
+<span id="L101"> 101    {Φ : ∀ {c c&#x27; : Config G}, Wrapped stop c → Wrapped stop c&#x27; → WDiag G → (S c ⟶ S c&#x27;)}</span>
+<span id="L102"> 102    {ι : ∀ {c c&#x27; : Config G}, Wrapped stop c → Wrapped stop c&#x27; → WDiag G → (T c ⟶ T c&#x27;)}</span>
+<span id="L103"> 103  </span>
+<span id="L104"> 104  section Model</span>
+<span id="L105"> 105  </span>
+<span id="L106"> 106  variable {L₁ : Wrapped stop c₁} {L₂ : Wrapped stop c₂} {L₃ : Wrapped stop c₃}</span>
+<span id="L107"> 107  </span>
+<span id="L108"> 108  /-- For a regular triple in a wrapped model only finitely many diagrams occur in a product. -/</span>
+<span id="L109"> 109  theorem IsWrappedModel.finite_support (h : IsWrappedModel η ħ ε T ι)</span>
+<span id="L110"> 110      (hL : RegularTriple L₁ L₂ L₃) {D₁₂ D₂₃ : WDiag G} (h₁₂ : IsGenerator L₁ L₂ D₁₂)</span>
+<span id="L111"> 111      (h₂₃ : IsGenerator L₂ L₃ D₂₃) :</span>
+<span id="L112"> 112      (Function.support (muCoeff η ħ ε L₁ L₂ L₃ D₁₂ D₂₃)).Finite := by</span>
+<span id="L113"> 113    refine ((h.mul L₁ L₂ L₃ hL D₁₂ D₂₃ h₁₂ h₂₃).1.image Prod.fst).subset fun D hD ↦ ?_</span>
+<span id="L114"> 114    obtain ⟨A, hA, -⟩ := exists_ne_zero_of_finsum_mem_ne_zero hD</span>
+<span id="L115"> 115    exact ⟨(D, A), hA, rfl⟩</span>
+<span id="L116"> 116  </span>
+<span id="L117"> 117  theorem IsWrappedModel.muCochain_apply (h : IsWrappedModel η ħ ε T ι)</span>
+<span id="L118"> 118      (hL : RegularTriple L₁ L₂ L₃) {D₁₂ D₂₃ : WDiag G} (h₁₂ : IsGenerator L₁ L₂ D₁₂)</span>
+<span id="L119"> 119      (h₂₃ : IsGenerator L₂ L₃ D₂₃) (E : WDiag G) :</span>
+<span id="L120"> 120      muCochain η ħ ε L₁ L₂ L₃ D₁₂ D₂₃ E = muCoeff η ħ ε L₁ L₂ L₃ D₁₂ D₂₃ E := by</span>
+<span id="L121"> 121    rw [muCochain, dite_eq_left (h.finite_support hL h₁₂ h₂₃)]</span>
+<span id="L122"> 122    rfl</span>
+<span id="L123"> 123  </span>
+<span id="L124"> 124  theorem IsWrappedModel.muCochain_mem (h : IsWrappedModel η ħ ε T ι)</span>
+<span id="L125"> 125      (hL : RegularTriple L₁ L₂ L₃) {D₁₂ D₂₃ : WDiag G} (h₁₂ : IsGenerator L₁ L₂ D₁₂)</span>
+<span id="L126"> 126      (h₂₃ : IsGenerator L₂ L₃ D₂₃) :</span>
+<span id="L127"> 127      muCochain η ħ ε L₁ L₂ L₃ D₁₂ D₂₃ ∈ Finsupp.supported R R {D | IsGenerator L₁ L₃ D} := by</span>
+<span id="L128"> 128    refine (Finsupp.mem_supported R _).2 fun E hE ↦ ?_</span>
+<span id="L129"> 129    rw [Finset.mem_coe, Finsupp.mem_support_iff, h.muCochain_apply hL h₁₂ h₂₃] at hE</span>
+<span id="L130"> 130    exact (h.mul L₁ L₂ L₃ hL D₁₂ D₂₃ h₁₂ h₂₃).2.1 E (nonempty_of_muCoeff_ne_zero hE)</span>
+<span id="L131"> 131  </span>
+<span id="L132"> 132  /-- In a wrapped model the product of cochains is again a combination of generators. -/</span>
+<span id="L133"> 133  theorem IsWrappedModel.cochainMul_mem (h : IsWrappedModel η ħ ε T ι)</span>
+<span id="L134"> 134      (hL : RegularTriple L₁ L₂ L₃) {a b : WDiag G →₀ R}</span>
+<span id="L135"> 135      (ha : ∀ D ∈ a.support, IsGenerator L₁ L₂ D) (hb : ∀ D ∈ b.support, IsGenerator L₂ L₃ D) :</span>
+<span id="L136"> 136      ∀ D ∈ (cochainMul η ħ ε L₁ L₂ L₃ a b).support, IsGenerator L₁ L₃ D := by</span>
+<span id="L137"> 137    have : cochainMul η ħ ε L₁ L₂ L₃ a b ∈ Finsupp.supported R R {D | IsGenerator L₁ L₃ D} :=</span>
+<span id="L138"> 138      Submodule.sum_mem _ fun D hD ↦ Submodule.sum_mem _ fun E hE ↦</span>
+<span id="L139"> 139        Submodule.smul_mem _ _ (h.muCochain_mem hL (ha D hD) (hb E hE))</span>
+<span id="L140"> 140    exact fun D hD ↦ (Finsupp.mem_supported R _).1 this hD</span>
+<span id="L141"> 141  </span>
+<span id="L142"> 142  /-- In a wrapped model the cochain `μ₂(D₂₃, D₁₂)` represents the composite of the classes of the two</span>
+<span id="L143"> 143  intersection points. -/</span>
+<span id="L144"> 144  theorem IsWrappedModel.comp_inter (h : IsWrappedModel η ħ ε T ι)</span>
+<span id="L145"> 145      (hL : RegularTriple L₁ L₂ L₃) {D₁₂ D₂₃ : WDiag G} (h₁₂ : IsGenerator L₁ L₂ D₁₂)</span>
+<span id="L146"> 146      (h₂₃ : IsGenerator L₂ L₃ D₂₃) :</span>
+<span id="L147"> 147      ι L₁ L₂ D₁₂ ≫ ι L₂ L₃ D₂₃ =</span>
+<span id="L148"> 148        Finsupp.linearCombination R (ι L₁ L₃) (muCochain η ħ ε L₁ L₂ L₃ D₁₂ D₂₃) := by</span>
+<span id="L149"> 149    rw [(h.mul L₁ L₂ L₃ hL D₁₂ D₂₃ h₁₂ h₂₃).2.2, Finsupp.linearCombination_apply, Finsupp.sum,</span>
+<span id="L150"> 150      finsum_eq_sum_of_support_subset]</span>
+<span id="L151"> 151    · exact Finset.sum_congr rfl fun E _ ↦ by rw [h.muCochain_apply hL h₁₂ h₂₃]</span>
+<span id="L152"> 152    · intro E hE</span>
+<span id="L153"> 153      rw [Finset.mem_coe, Finsupp.mem_support_iff, h.muCochain_apply hL h₁₂ h₂₃]</span>
+<span id="L154"> 154      exact fun h0 ↦ hE (by simp [h0])</span>
+<span id="L155"> 155  </span>
+<span id="L156"> 156  /-- In a wrapped model the product of cochains on a regular triple represents the composite. -/</span>
+<span id="L157"> 157  theorem IsWrappedModel.comp_eval (h : IsWrappedModel η ħ ε T ι) (hL : RegularTriple L₁ L₂ L₃)</span>
+<span id="L158"> 158      {a b : WDiag G →₀ R} (ha : ∀ D ∈ a.support, IsGenerator L₁ L₂ D)</span>
+<span id="L159"> 159      (hb : ∀ D ∈ b.support, IsGenerator L₂ L₃ D) :</span>
+<span id="L160"> 160      Finsupp.linearCombination R (ι L₁ L₂) a ≫ Finsupp.linearCombination R (ι L₂ L₃) b =</span>
+<span id="L161"> 161        Finsupp.linearCombination R (ι L₁ L₃) (cochainMul η ħ ε L₁ L₂ L₃ a b) := by</span>
+<span id="L162"> 162    simp only [cochainMul, Finsupp.sum, map_sum, map_smul]</span>
+<span id="L163"> 163    rw [Finsupp.linearCombination_apply, Finsupp.linearCombination_apply, Finsupp.sum, Finsupp.sum,</span>
+<span id="L164"> 164      Preadditive.sum_comp]</span>
+<span id="L165"> 165    refine Finset.sum_congr rfl fun D hD ↦ ?_</span>
+<span id="L166"> 166    rw [Preadditive.comp_sum]</span>
+<span id="L167"> 167    refine Finset.sum_congr rfl fun E hE ↦ ?_</span>
+<span id="L168"> 168    rw [Linear.smul_comp, Linear.comp_smul, smul_smul, h.comp_inter hL (ha D hD) (hb E hE)]</span>
+<span id="L169"> 169  </span>
+<span id="L170"> 170  /-- **Continuation maps do not change the class of a cochain.** In a wrapped model two cochains that</span>
+<span id="L171"> 171  are related by one continuation map represent the same morphism, since the continuation element is</span>
+<span id="L172"> 172  the identity (Corollary 7.3). -/</span>
+<span id="L173"> 173  theorem Cochain.eval_eq_of_step (h : IsWrappedModel η ħ ε T ι) {x y : Cochain R stop c c&#x27;}</span>
+<span id="L174"> 174      (hs : ContStep η ħ ε x y) : x.eval ι = y.eval ι := by</span>
+<span id="L175"> 175    obtain ⟨K, K&#x27;, w, hw⟩ := y</span>
+<span id="L176"> 176    cases hs with</span>
+<span id="L177"> 177    | left hs hL h₁ hv =&gt;</span>
+<span id="L178"> 178      obtain ⟨L, L&#x27;, a, ha⟩ := x</span>
+<span id="L179"> 179      dsimp only at hs hL h₁ hv</span>
+<span id="L180"> 180      subst hs</span>
+<span id="L181"> 181      have key : w = cochainMul η ħ ε K L K&#x27; (Finsupp.single WDiag.one 1) a := by</span>
+<span id="L182"> 182        ext E</span>
+<span id="L183"> 183        rw [cochainMul_single_left, hv, Finsupp.sum_apply]</span>
+<span id="L184"> 184        exact Finset.sum_congr rfl fun D hD ↦ by</span>
+<span id="L185"> 185          simp [h.muCochain_apply hL h₁ (ha D hD)]</span>
+<span id="L186"> 186      have := h.comp_eval hL (a := Finsupp.single WDiag.one 1) (b := a)</span>
+<span id="L187"> 187        (fun D hD ↦ by</span>
+<span id="L188"> 188          rw [Finset.mem_singleton.1 (Finsupp.support_single_subset hD)]; exact h₁) ha</span>
+<span id="L189"> 189      rw [← key, Finsupp.linearCombination_single, one_smul, h.unit K L hL.pair₁₂ h₁,</span>
+<span id="L190"> 190        Category.id_comp] at this</span>
+<span id="L191"> 191      exact this</span>
+<span id="L192"> 192    | right hf hL h₁ hv =&gt;</span>
+<span id="L193"> 193      obtain ⟨L, L&#x27;, a, ha⟩ := x</span>
+<span id="L194"> 194      dsimp only at hf hL h₁ hv</span>
+<span id="L195"> 195      subst hf</span>
+<span id="L196"> 196      have key : w = cochainMul η ħ ε K L&#x27; K&#x27; a (Finsupp.single WDiag.one 1) := by</span>
+<span id="L197"> 197        ext E</span>
+<span id="L198"> 198        rw [cochainMul_single_right, hv, Finsupp.sum_apply]</span>
+<span id="L199"> 199        exact Finset.sum_congr rfl fun D hD ↦ by</span>
+<span id="L200"> 200          simp [h.muCochain_apply hL (ha D hD) h₁]</span>
+<span id="L201"> 201      have := h.comp_eval hL (a := a) (b := Finsupp.single WDiag.one 1) ha</span>
+<span id="L202"> 202        (fun D hD ↦ by</span>
+<span id="L203"> 203          rw [Finset.mem_singleton.1 (Finsupp.support_single_subset hD)]; exact h₁)</span>
+<span id="L204"> 204      rw [← key, Finsupp.linearCombination_single, one_smul, h.unit L&#x27; K&#x27; hL.pair₂₃ h₁,</span>
+<span id="L205"> 205        Category.comp_id] at this</span>
+<span id="L206"> 206      exact this</span>
+<span id="L207"> 207  </span>
+<span id="L208"> 208  /-- Cochains that are related by a chain of continuation maps and their inverses represent the same</span>
+<span id="L209"> 209  morphism. This is the converse of `IsWrappedModel.detect`. -/</span>
+<span id="L210"> 210  theorem Cochain.eval_eq_of_eqvGen (h : IsWrappedModel η ħ ε T ι) {x y : Cochain R stop c c&#x27;}</span>
+<span id="L211"> 211      (hs : Relation.EqvGen (ContStep η ħ ε) x y) : x.eval ι = y.eval ι := by</span>
+<span id="L212"> 212    induction hs with</span>
+<span id="L213"> 213    | rel _ _ h&#x27; =&gt; exact Cochain.eval_eq_of_step h h&#x27;</span>
+<span id="L214"> 214    | refl _ =&gt; rfl</span>
+<span id="L215"> 215    | symm _ _ _ ih =&gt; exact ih.symm</span>
+<span id="L216"> 216    | trans _ _ _ _ _ ih ih&#x27; =&gt; exact ih.trans ih&#x27;</span>
+<span id="L217"> 217  </span>
+<span id="L218"> 218  /-- A morphism in the span of the classes of generators is represented by a cochain. -/</span>
+<span id="L219"> 219  theorem exists_cochain_of_mem_span {L : Wrapped stop c} {L&#x27; : Wrapped stop c&#x27;} {f : T c ⟶ T c&#x27;}</span>
+<span id="L220"> 220      (hf : f ∈ Submodule.span R (ι L L&#x27; &#x27;&#x27; {D | IsGenerator L L&#x27; D})) :</span>
+<span id="L221"> 221      ∃ a : WDiag G →₀ R, (∀ D ∈ a.support, IsGenerator L L&#x27; D) ∧</span>
+<span id="L222"> 222        Finsupp.linearCombination R (ι L L&#x27;) a = f := by</span>
+<span id="L223"> 223    obtain ⟨a, ha, rfl⟩ := (Finsupp.mem_span_image_iff_linearCombination R).1 hf</span>
+<span id="L224"> 224    exact ⟨a, fun D hD ↦ (Finsupp.mem_supported R a).1 ha hD, rfl⟩</span>
+<span id="L225"> 225  </span>
+<span id="L226"> 226  /-- In a wrapped model finitely many morphisms are represented by cochains on one regular pair. -/</span>
+<span id="L227"> 227  theorem IsWrappedModel.exists_pair (h : IsWrappedModel η ħ ε T ι) (s : Finset (T c ⟶ T c&#x27;)) :</span>
+<span id="L228"> 228      ∃ (L : Wrapped stop c) (L&#x27; : Wrapped stop c&#x27;), RegularPair L L&#x27; ∧</span>
+<span id="L229"> 229        ∀ f ∈ s, ∃ a : WDiag G →₀ R, (∀ D ∈ a.support, IsGenerator L L&#x27; D) ∧</span>
+<span id="L230"> 230          Finsupp.linearCombination R (ι L L&#x27;) a = f := by</span>
+<span id="L231"> 231    obtain ⟨L₁, L₂, _, hL, hs, -⟩ := h.exists_rep c c&#x27; c&#x27; s ∅</span>
+<span id="L232"> 232    exact ⟨L₁, L₂, hL.pair₁₂, fun f hf ↦ exists_cochain_of_mem_span (hs f hf)⟩</span>
+<span id="L233"> 233  </span>
+<span id="L234"> 234  end Model</span>
+<span id="L235"> 235  </span>
+<span id="L236"> 236  section Matches</span>
+<span id="L237"> 237  </span>
+<span id="L238"> 238  variable (R) in</span>
+<span id="L239"> 239  /-- The morphisms `f` and `g` of two categories with classes of intersection points are represented</span>
+<span id="L240"> 240  by one cochain on a regular pair. -/</span>
+<span id="L241"> 241  def Matches</span>
+<span id="L242"> 242      (Φ : ∀ {c c&#x27; : Config G}, Wrapped stop c → Wrapped stop c&#x27; → WDiag G → (S c ⟶ S c&#x27;))</span>
+<span id="L243"> 243      (ι : ∀ {c c&#x27; : Config G}, Wrapped stop c → Wrapped stop c&#x27; → WDiag G → (T c ⟶ T c&#x27;))</span>
+<span id="L244"> 244      {c c&#x27; : Config G} (f : S c ⟶ S c&#x27;) (g : T c ⟶ T c&#x27;) : Prop :=</span>
+<span id="L245"> 245    ∃ x : Cochain R stop c c&#x27;, RegularPair x.fst x.snd ∧ x.eval Φ = f ∧ x.eval ι = g</span>
+<span id="L246"> 246  </span>
+<span id="L247"> 247  theorem Matches.symm {f : S c ⟶ S c&#x27;} {g : T c ⟶ T c&#x27;} (h : Matches R Φ ι f g) :</span>
+<span id="L248"> 248      Matches R ι Φ g f := by</span>
+<span id="L249"> 249    obtain ⟨x, hx, hf, hg⟩ := h</span>
+<span id="L250"> 250    exact ⟨x, hx, hg, hf⟩</span>
+<span id="L251"> 251  </span>
+<span id="L252"> 252  theorem Matches.of_inter {L : Wrapped stop c} {L&#x27; : Wrapped stop c&#x27;} (hL : RegularPair L L&#x27;)</span>
+<span id="L253"> 253      {D : WDiag G} (hD : IsGenerator L L&#x27; D) : Matches R Φ ι (Φ L L&#x27; D) (ι L L&#x27; D) := by</span>
+<span id="L254"> 254    refine ⟨⟨L, L&#x27;, Finsupp.single D 1, fun E hE ↦ ?_⟩, hL, ?_, ?_⟩</span>
+<span id="L255"> 255    · rw [Finset.mem_singleton.1 (Finsupp.support_single_subset hE)]</span>
+<span id="L256"> 256      exact hD</span>
+<span id="L257"> 257    · simp [Cochain.eval]</span>
+<span id="L258"> 258    · simp [Cochain.eval]</span>
+<span id="L259"> 259  </span>
+<span id="L260"> 260  theorem IsWrappedModel.exists_matches (hΦ : IsWrappedModel η ħ ε S Φ) (f : S c ⟶ S c&#x27;) :</span>
+<span id="L261"> 261      ∃ g : T c ⟶ T c&#x27;, Matches R Φ ι f g := by</span>
+<span id="L262"> 262    obtain ⟨L, L&#x27;, hL, h⟩ := hΦ.exists_pair {f}</span>
+<span id="L263"> 263    obtain ⟨a, ha, hf⟩ := h f (Finset.mem_singleton_self f)</span>
+<span id="L264"> 264    exact ⟨_, ⟨L, L&#x27;, a, ha⟩, hL, hf, rfl⟩</span>
+<span id="L265"> 265  </span>
+<span id="L266"> 266  /-- A morphism of one wrapped model matches at most one morphism of another, because the</span>
+<span id="L267"> 267  continuation maps are the same in both. -/</span>
+<span id="L268"> 268  theorem Matches.unique (hΦ : IsWrappedModel η ħ ε S Φ) (hι : IsWrappedModel η ħ ε T ι)</span>
+<span id="L269"> 269      {f : S c ⟶ S c&#x27;} {g g&#x27; : T c ⟶ T c&#x27;} (h : Matches R Φ ι f g) (h&#x27; : Matches R Φ ι f g&#x27;) :</span>
+<span id="L270"> 270      g = g&#x27; := by</span>
+<span id="L271"> 271    obtain ⟨x, hx, hf, rfl⟩ := h</span>
+<span id="L272"> 272    obtain ⟨y, hy, hf&#x27;, rfl⟩ := h&#x27;</span>
+<span id="L273"> 273    exact Cochain.eval_eq_of_eqvGen hι (hΦ.detect x y hx hy (hf.trans hf&#x27;.symm))</span>
+<span id="L274"> 274  </span>
+<span id="L275"> 275  theorem Matches.add (hΦ : IsWrappedModel η ħ ε S Φ) (hι : IsWrappedModel η ħ ε T ι)</span>
+<span id="L276"> 276      {f f&#x27; : S c ⟶ S c&#x27;} {g g&#x27; : T c ⟶ T c&#x27;} (h : Matches R Φ ι f g) (h&#x27; : Matches R Φ ι f&#x27; g&#x27;) :</span>
+<span id="L277"> 277      Matches R Φ ι (f + f&#x27;) (g + g&#x27;) := by</span>
+<span id="L278"> 278    classical</span>
+<span id="L279"> 279    obtain ⟨L, L&#x27;, hL, hs⟩ := hΦ.exists_pair {f, f&#x27;}</span>
+<span id="L280"> 280    obtain ⟨a, ha, hf⟩ := hs f (by simp)</span>
+<span id="L281"> 281    obtain ⟨b, hb, hf&#x27;⟩ := hs f&#x27; (by simp)</span>
+<span id="L282"> 282    have e := h.unique hΦ hι ⟨⟨L, L&#x27;, a, ha⟩, hL, hf, rfl⟩</span>
+<span id="L283"> 283    have e&#x27; := h&#x27;.unique hΦ hι ⟨⟨L, L&#x27;, b, hb⟩, hL, hf&#x27;, rfl⟩</span>
+<span id="L284"> 284    refine ⟨⟨L, L&#x27;, a + b, fun D hD ↦ ?_⟩, hL, ?_, ?_⟩</span>
+<span id="L285"> 285    · exact (Finset.mem_union.1 (Finsupp.support_add hD)).elim (ha D) (hb D)</span>
+<span id="L286"> 286    · rw [← hf, ← hf&#x27;]</span>
+<span id="L287"> 287      exact map_add _ _ _</span>
+<span id="L288"> 288    · rw [e, e&#x27;]</span>
+<span id="L289"> 289      exact map_add _ _ _</span>
+<span id="L290"> 290  </span>
+<span id="L291"> 291  theorem Matches.smul (r : R) {f : S c ⟶ S c&#x27;} {g : T c ⟶ T c&#x27;} (h : Matches R Φ ι f g) :</span>
+<span id="L292"> 292      Matches R Φ ι (r • f) (r • g) := by</span>
+<span id="L293"> 293    obtain ⟨⟨L, L&#x27;, a, ha⟩, hL, rfl, rfl⟩ := h</span>
+<span id="L294"> 294    exact ⟨⟨L, L&#x27;, r • a, fun D hD ↦ ha D (Finsupp.support_smul hD)⟩, hL, map_smul _ _ _,</span>
+<span id="L295"> 295      map_smul _ _ _⟩</span>
+<span id="L296"> 296  </span>
+<span id="L297"> 297  /-- Composites match, because the products of cochains are the same counts of triangles in both</span>
+<span id="L298"> 298  models. -/</span>
+<span id="L299"> 299  theorem Matches.comp (hΦ : IsWrappedModel η ħ ε S Φ) (hι : IsWrappedModel η ħ ε T ι)</span>
+<span id="L300"> 300      {f : S c₁ ⟶ S c₂} {f&#x27; : S c₂ ⟶ S c₃} {g : T c₁ ⟶ T c₂} {g&#x27; : T c₂ ⟶ T c₃}</span>
+<span id="L301"> 301      (h : Matches R Φ ι f g) (h&#x27; : Matches R Φ ι f&#x27; g&#x27;) :</span>
+<span id="L302"> 302      Matches R Φ ι (f ≫ f&#x27;) (g ≫ g&#x27;) := by</span>
+<span id="L303"> 303    obtain ⟨L₁, L₂, L₃, hL, hs, hs&#x27;⟩ := hΦ.exists_rep c₁ c₂ c₃ {f} {f&#x27;}</span>
+<span id="L304"> 304    obtain ⟨a, ha, hf⟩ := exists_cochain_of_mem_span (hs f (Finset.mem_singleton_self f))</span>
+<span id="L305"> 305    obtain ⟨b, hb, hf&#x27;⟩ := exists_cochain_of_mem_span (hs&#x27; f&#x27; (Finset.mem_singleton_self f&#x27;))</span>
+<span id="L306"> 306    have e := h.unique hΦ hι ⟨⟨L₁, L₂, a, ha⟩, hL.pair₁₂, hf, rfl⟩</span>
+<span id="L307"> 307    have e&#x27; := h&#x27;.unique hΦ hι ⟨⟨L₂, L₃, b, hb⟩, hL.pair₂₃, hf&#x27;, rfl⟩</span>
+<span id="L308"> 308    refine ⟨⟨L₁, L₃, cochainMul η ħ ε L₁ L₂ L₃ a b, hΦ.cochainMul_mem hL ha hb⟩, hL.pair₁₃, ?_, ?_⟩</span>
+<span id="L309"> 309    · rw [← hf, ← hf&#x27;]</span>
+<span id="L310"> 310      exact (hΦ.comp_eval hL ha hb).symm</span>
+<span id="L311"> 311    · rw [e, e&#x27;]</span>
+<span id="L312"> 312      exact (hι.comp_eval hL ha hb).symm</span>
+<span id="L313"> 313  </span>
+<span id="L314"> 314  /-- **Two wrapped models with the same signs have the same morphisms.** The bijection sends the</span>
+<span id="L315"> 315  morphism that a cochain represents in the first model to the morphism that it represents in the</span>
+<span id="L316"> 316  second. -/</span>
+<span id="L317"> 317  def IsWrappedModel.homEquiv (hΦ : IsWrappedModel η ħ ε S Φ) (hι : IsWrappedModel η ħ ε T ι)</span>
+<span id="L318"> 318      (c c&#x27; : Config G) : (S c ⟶ S c&#x27;) ≃ₗ[R] (T c ⟶ T c&#x27;) where</span>
+<span id="L319"> 319    toFun f := (hΦ.exists_matches (ι := ι) f).choose</span>
+<span id="L320"> 320    invFun g := (hι.exists_matches (ι := Φ) g).choose</span>
+<span id="L321"> 321    map_add&#x27; f f&#x27; := (hΦ.exists_matches (f + f&#x27;)).choose_spec.unique hΦ hι</span>
+<span id="L322"> 322      ((hΦ.exists_matches f).choose_spec.add hΦ hι (hΦ.exists_matches f&#x27;).choose_spec)</span>
+<span id="L323"> 323    map_smul&#x27; r f := (hΦ.exists_matches (r • f)).choose_spec.unique hΦ hι</span>
+<span id="L324"> 324      ((hΦ.exists_matches f).choose_spec.smul r)</span>
+<span id="L325"> 325    left_inv f := (hι.exists_matches _).choose_spec.unique hι hΦ</span>
+<span id="L326"> 326      (hΦ.exists_matches f).choose_spec.symm</span>
+<span id="L327"> 327    right_inv g := (hΦ.exists_matches _).choose_spec.unique hΦ hι</span>
+<span id="L328"> 328      (hι.exists_matches g).choose_spec.symm</span>
+<span id="L329"> 329  </span>
+<span id="L330"> 330  variable (hΦ : IsWrappedModel η ħ ε S Φ) (hι : IsWrappedModel η ħ ε T ι)</span>
+<span id="L331"> 331  </span>
+<span id="L332"> 332  theorem IsWrappedModel.matches_homEquiv (f : S c ⟶ S c&#x27;) :</span>
+<span id="L333"> 333      Matches R Φ ι f (hΦ.homEquiv hι c c&#x27; f) :=</span>
+<span id="L334"> 334    (hΦ.exists_matches (ι := ι) f).choose_spec</span>
+<span id="L335"> 335  </span>
+<span id="L336"> 336  /-- The bijection between the morphisms of two models sends the class of a generator of a regular</span>
+<span id="L337"> 337  pair to the class of the same generator. -/</span>
+<span id="L338"> 338  theorem IsWrappedModel.homEquiv_inter {L : Wrapped stop c} {L&#x27; : Wrapped stop c&#x27;}</span>
+<span id="L339"> 339      (hL : RegularPair L L&#x27;) {D : WDiag G} (hD : IsGenerator L L&#x27; D) :</span>
+<span id="L340"> 340      hΦ.homEquiv hι c c&#x27; (Φ L L&#x27; D) = ι L L&#x27; D :=</span>
+<span id="L341"> 341    (hΦ.matches_homEquiv hι _).unique hΦ hι (.of_inter hL hD)</span>
+<span id="L342"> 342  </span>
+<span id="L343"> 343  theorem IsWrappedModel.homEquiv_comp (f : S c₁ ⟶ S c₂) (f&#x27; : S c₂ ⟶ S c₃) :</span>
+<span id="L344"> 344      hΦ.homEquiv hι c₁ c₃ (f ≫ f&#x27;) = hΦ.homEquiv hι c₁ c₂ f ≫ hΦ.homEquiv hι c₂ c₃ f&#x27; :=</span>
+<span id="L345"> 345    (hΦ.matches_homEquiv hι _).unique hΦ hι</span>
+<span id="L346"> 346      ((hΦ.matches_homEquiv hι f).comp hΦ hι (hΦ.matches_homEquiv hι f&#x27;))</span>
+<span id="L347"> 347  </span>
+<span id="L348"> 348  theorem IsWrappedModel.homEquiv_id (c : Config G) :</span>
+<span id="L349"> 349      hΦ.homEquiv hι c c (𝟙 (S c)) = 𝟙 (T c) := by</span>
+<span id="L350"> 350    obtain ⟨f, hf⟩ := (hΦ.homEquiv hι c c).surjective (𝟙 (T c))</span>
+<span id="L351"> 351    have := hΦ.homEquiv_comp hι (𝟙 (S c)) f</span>
+<span id="L352"> 352    rwa [Category.id_comp, hf, Category.comp_id, eq_comm] at this</span>
+<span id="L353"> 353  </span>
+<span id="L354"> 354  end Matches</span>
+<span id="L355"> 355  </span>
+<span id="L356"> 356  section ZeroCategory</span>
+<span id="L357"> 357  </span>
+<span id="L358"> 358  /-- The zero cochain on the pair of Lagrangians of `x`. -/</span>
+<span id="L359"> 359  def Cochain.zeroOn (x : Cochain R stop c c&#x27;) : Cochain R stop c c&#x27; :=</span>
+<span id="L360"> 360    ⟨x.fst, x.snd, 0, by simp⟩</span>
+<span id="L361"> 361  </span>
+<span id="L362"> 362  /-- What `IsWrappedModel.detect` excludes: if a category without nonzero morphisms between the `T c`</span>
+<span id="L363"> 363  is a wrapped model, then continuation maps relate every cochain on a regular pair to the zero</span>
+<span id="L364"> 364  cochain. -/</span>
+<span id="L365"> 365  theorem IsWrappedModel.eqvGen_zero [∀ c c&#x27;, Subsingleton (T c ⟶ T c&#x27;)]</span>
+<span id="L366"> 366      (h : IsWrappedModel η ħ ε T ι) (x : Cochain R stop c c&#x27;) (hx : RegularPair x.fst x.snd) :</span>
+<span id="L367"> 367      Relation.EqvGen (ContStep η ħ ε) x x.zeroOn :=</span>
+<span id="L368"> 368    h.detect x x.zeroOn hx hx (Subsingleton.elim _ _)</span>
+<span id="L369"> 369  </span>
+<span id="L370"> 370  /-- If one wrapped model has no nonzero morphisms between its objects, then no wrapped model with</span>
+<span id="L371"> 371  the same signs has any. -/</span>
+<span id="L372"> 372  theorem IsWrappedModel.subsingleton_hom [∀ c c&#x27;, Subsingleton (T c ⟶ T c&#x27;)]</span>
+<span id="L373"> 373      (hΦ : IsWrappedModel η ħ ε S Φ) (hι : IsWrappedModel η ħ ε T ι) (c c&#x27; : Config G) :</span>
+<span id="L374"> 374      Subsingleton (S c ⟶ S c&#x27;) :=</span>
+<span id="L375"> 375    (hΦ.homEquiv hι c c&#x27;).toEquiv.subsingleton</span>
+<span id="L376"> 376  </span>
+<span id="L377"> 377  end ZeroCategory</span>
+<span id="L378"> 378  </span>
+<span id="L379"> 379  section Embedding</span>
+<span id="L380"> 380  </span>
+<span id="L381"> 381  /-- The configuration that is an object of the KLRW category. -/</span>
+<span id="L382"> 382  def klrwConfig (X : KLRW R η ħ G) : Config G := X.as</span>
+<span id="L383"> 383  </span>
+<span id="L384"> 384  theorem klrwObj_klrwConfig (X : KLRW R η ħ G) : klrwObj R η ħ (klrwConfig X) = X := rfl</span>
+<span id="L385"> 385  </span>
+<span id="L386"> 386  variable {Ψ : ∀ {c c&#x27; : Config G}, Wrapped stop c → Wrapped stop c&#x27; → WDiag G →</span>
+<span id="L387"> 387      (klrwObj R η ħ c ⟶ klrwObj R η ħ c&#x27;)}</span>
+<span id="L388"> 388    (hΨ : IsWrappedModel η ħ ε (klrwObj R η ħ) Ψ) (hι : IsWrappedModel η ħ ε T ι)</span>
+<span id="L389"> 389  </span>
+<span id="L390"> 390  /-- The functor from the KLRW category to a wrapped model `T`, if the KLRW category is a wrapped</span>
+<span id="L391"> 391  model for the same signs. It sends `c` to `T c`. -/</span>
+<span id="L392"> 392  def IsWrappedModel.embedding : KLRW R η ħ G ⥤ 𝓕 where</span>
+<span id="L393"> 393    obj X := T (klrwConfig X)</span>
+<span id="L394"> 394    map {X Y} f := hΨ.homEquiv hι (klrwConfig X) (klrwConfig Y) f</span>
+<span id="L395"> 395    map_id X := hΨ.homEquiv_id hι (klrwConfig X)</span>
+<span id="L396"> 396    map_comp f g := hΨ.homEquiv_comp hι f g</span>
+<span id="L397"> 397  </span>
+<span id="L398"> 398  theorem IsWrappedModel.embedding_obj (c : Config G) :</span>
+<span id="L399"> 399      (hΨ.embedding hι).obj (klrwObj R η ħ c) = T c := rfl</span>
+<span id="L400"> 400  </span>
+<span id="L401"> 401  /-- The embedding sends the class of a generator of a regular pair in the KLRW category to the class</span>
+<span id="L402"> 402  of the same generator in the wrapped model. -/</span>
+<span id="L403"> 403  theorem IsWrappedModel.embedding_map_inter {L : Wrapped stop c} {L&#x27; : Wrapped stop c&#x27;}</span>
+<span id="L404"> 404      (hL : RegularPair L L&#x27;) {D : WDiag G} (hD : IsGenerator L L&#x27; D) :</span>
+<span id="L405"> 405      (hΨ.embedding hι).map (Ψ L L&#x27; D) = ι L L&#x27; D :=</span>
+<span id="L406"> 406    hΨ.homEquiv_inter hι hL hD</span>
+<span id="L407"> 407  </span>
+<span id="L408"> 408  instance IsWrappedModel.embedding_additive : (hΨ.embedding hι).Additive where</span>
+<span id="L409"> 409    map_add {X Y f g} := map_add (hΨ.homEquiv hι (klrwConfig X) (klrwConfig Y)) f g</span>
+<span id="L410"> 410  </span>
+<span id="L411"> 411  instance IsWrappedModel.embedding_linear : (hΨ.embedding hι).Linear R where</span>
+<span id="L412"> 412    map_smul {X Y} f r := map_smul (hΨ.homEquiv hι (klrwConfig X) (klrwConfig Y)) r f</span>
+<span id="L413"> 413  </span>
+<span id="L414"> 414  instance IsWrappedModel.embedding_full : (hΨ.embedding hι).Full where</span>
+<span id="L415"> 415    map_surjective {X Y} := (hΨ.homEquiv hι (klrwConfig X) (klrwConfig Y)).surjective</span>
+<span id="L416"> 416  </span>
+<span id="L417"> 417  instance IsWrappedModel.embedding_faithful : (hΨ.embedding hι).Faithful where</span>
+<span id="L418"> 418    map_injective {X Y} _ _ h := (hΨ.homEquiv hι (klrwConfig X) (klrwConfig Y)).injective h</span>
+<span id="L419"> 419  </span>
+<span id="L420"> 420  include hΨ hι in</span>
+<span id="L421"> 421  /-- If the KLRW category is a wrapped model, there is a full and faithful linear functor from it to</span>
+<span id="L422"> 422  every wrapped model with the same signs, and `c` goes to `T c`. -/</span>
+<span id="L423"> 423  theorem exists_embedding :</span>
+<span id="L424"> 424      ∃ F : KLRW R η ħ G ⥤ 𝓕, F.Additive ∧ F.Linear R ∧ F.Full ∧ F.Faithful ∧</span>
+<span id="L425"> 425        ∀ c, F.obj (klrwObj R η ħ c) = T c :=</span>
+<span id="L426"> 426    ⟨hΨ.embedding hι, inferInstance, inferInstance, inferInstance, inferInstance, fun _ ↦ rfl⟩</span>
+<span id="L427"> 427  </span>
+<span id="L428"> 428  end Embedding</span>
+<span id="L429"> 429  </span>
+<span id="L430"> 430  /-- With the signs `ε` the KLRW category is a wrapped model: for some classes `Φ L L&#x27; D` of the</span>
+<span id="L431"> 431  intersection points its composition is given by the weighted counts of triangles, in which the</span>
+<span id="L432"> 432  triangles that meet the root divisor have the signs `ε`. This is clause (1) of</span>
+<span id="L433"> 433  `Coulomb.MainTheoremFor`. -/</span>
+<span id="L434"> 434  def RootSign.IsRealized (η ħ : R) (ε : RootSign G stop) : Prop :=</span>
+<span id="L435"> 435    ∃ Φ : ∀ {c c&#x27; : Config G}, Wrapped stop c → Wrapped stop c&#x27; → WDiag G →</span>
+<span id="L436"> 436        (klrwObj R η ħ c ⟶ klrwObj R η ħ c&#x27;),</span>
+<span id="L437"> 437      IsWrappedModel η ħ ε (klrwObj R η ħ) Φ</span>
+<span id="L438"> 438  </span>
+<span id="L439"> 439  /-- **The embedding, derived from the main theorem** (Theorem 1.7). There are signs `ε` with which</span>
+<span id="L440"> 440  the KLRW category is a wrapped model. For every linear category `𝓕` in which objects `T c` form a</span>
+<span id="L441"> 441  wrapped model with the same signs, there is a full and faithful linear functor from the KLRW</span>
+<span id="L442"> 442  category to `𝓕` that sends `c` to `T c`. The hypothesis `h` is the main theorem for the given data,</span>
+<span id="L443"> 443  which is not proved here. -/</span>
+<span id="L444"> 444  theorem MainTheoremFor.embeds (h : MainTheoremFor R η ħ G stop) :</span>
+<span id="L445"> 445      ∃ ε : RootSign G stop, ε.IsRealized η ħ ∧</span>
+<span id="L446"> 446        ∀ (𝓕 : Type u) [Category.{v} 𝓕] [Preadditive 𝓕] [Linear R 𝓕] (T : Config G → 𝓕)</span>
+<span id="L447"> 447          (ι : ∀ {c c&#x27; : Config G}, Wrapped stop c → Wrapped stop c&#x27; → WDiag G → (T c ⟶ T c&#x27;)),</span>
+<span id="L448"> 448          IsWrappedModel η ħ ε T ι →</span>
+<span id="L449"> 449            ∃ F : KLRW R η ħ G ⥤ 𝓕, F.Additive ∧ F.Linear R ∧ F.Full ∧ F.Faithful ∧</span>
+<span id="L450"> 450              ∀ c, F.obj (klrwObj R η ħ c) = T c := by</span>
+<span id="L451"> 451    obtain ⟨ε, Φ, hΦ, -, -⟩ := h</span>
+<span id="L452"> 452    exact ⟨ε, ⟨Φ, hΦ⟩, fun 𝓕 _ _ _ T ι hι ↦ exists_embedding hΦ hι⟩</span>
+<span id="L453"> 453  </span>
+<span id="L454"> 454  /-- **The embedding of Theorem 1.7** over `ℂ[η, ħ]`, derived from `MainTheorem`, which is a</span>
+<span id="L455"> 455  hypothesis and is not proved here. The signs `ε` are signs with which the KLRW category is a wrapped</span>
+<span id="L456"> 456  model. If the partially wrapped Fukaya category of `(M^×(Γ, d), W)` stands in the place of `𝓕`, this</span>
+<span id="L457"> 457  is the sentence of the paper. That this category satisfies `IsWrappedModel` for these signs is not a</span>
+<span id="L458"> 458  statement of this development. -/</span>
+<span id="L459"> 459  theorem mainTheorem_embeds (h : MainTheorem) (G : FramedQuiver)</span>
+<span id="L460"> 460      (hG : Algebra.Smooth ℂ (coulombRing G)) (stop : ℝ) (hs : stop ∈ Ioo 0 (2 * π)) :</span>
+<span id="L461"> 461      ∃ ε : RootSign G stop,</span>
+<span id="L462"> 462        ε.IsRealized (R := Coef ℂ) (MvPolynomial.X 0) (MvPolynomial.X 1) ∧</span>
+<span id="L463"> 463        ∀ (𝓕 : Type u) [Category.{v} 𝓕] [Preadditive 𝓕] [Linear (Coef ℂ) 𝓕] (T : Config G → 𝓕)</span>
+<span id="L464"> 464          (ι : ∀ {c c&#x27; : Config G}, Wrapped stop c → Wrapped stop c&#x27; → WDiag G → (T c ⟶ T c&#x27;)),</span>
+<span id="L465"> 465          IsWrappedModel (R := Coef ℂ) (MvPolynomial.X 0) (MvPolynomial.X 1) ε T ι →</span>
+<span id="L466"> 466            ∃ F : KLRW (Coef ℂ) (MvPolynomial.X 0) (MvPolynomial.X 1) G ⥤ 𝓕,</span>
+<span id="L467"> 467              F.Additive ∧ F.Linear (Coef ℂ) ∧ F.Full ∧ F.Faithful ∧</span>
+<span id="L468"> 468              ∀ c, F.obj (klrwObj (Coef ℂ) (MvPolynomial.X 0) (MvPolynomial.X 1) c) = T c :=</span>
+<span id="L469"> 469    (h G hG stop hs).embeds</span>
+<span id="L470"> 470  </span>
+<span id="L471"> 471  end Coulomb</span>
+<span id="L472"> 472  </span>
+<span id="L473"> 473  end</span></pre>

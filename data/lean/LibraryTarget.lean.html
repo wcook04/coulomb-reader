@@ -1,0 +1,122 @@
+<!doctype html><meta charset="utf-8"><title>LibraryTarget.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import CoulombFloer.Embedding</span>
+<span id="L9">   9  public import TauCeti.CategoryTheory.AInfinity.HomotopyCategory</span>
+<span id="L10">  10  </span>
+<span id="L11">  11  /-!</span>
+<span id="L12">  12  # The embedding into the homotopy category of an `A∞` category</span>
+<span id="L13">  13  </span>
+<span id="L14">  14  Theorem 1.7 of the paper embeds the cylindrical KLRW category in a Fukaya category. A Fukaya</span>
+<span id="L15">  15  category is an `A∞` category, and the embedding is a functor to its cohomology in degree `0`, where</span>
+<span id="L16">  16  all Floer cochains of the `T_c` lie. This file states the embedding with the `A∞` categories of Tau</span>
+<span id="L17">  17  Ceti, on which the library FormalCommons/symplectic-geometry rests: the target is the homotopy</span>
+<span id="L18">  18  category `TauCeti.AInfinityHomotopyCategory 𝒜 h𝒜` of a cohomologically unital `A∞` category `𝒜` over</span>
+<span id="L19">  19  `R`.</span>
+<span id="L20">  20  </span>
+<span id="L21">  21  The hypothesis on `𝒜` is `Coulomb.IsWrappedModel`: in the homotopy category the classes of the</span>
+<span id="L22">  22  intersection points compose by the weighted counts of triangles. That the partially wrapped Fukaya</span>
+<span id="L23">  23  category of `(M^×(Γ, d), W)` is such an `𝒜` is not a statement of this development.</span>
+<span id="L24">  24  </span>
+<span id="L25">  25  ## Main statements</span>
+<span id="L26">  26  </span>
+<span id="L27">  27  * `Coulomb.exists_embedding_homotopyCategory`: if the KLRW category is a wrapped model, it embeds in</span>
+<span id="L28">  28    the homotopy category of every `𝒜` as above.</span>
+<span id="L29">  29  * `Coulomb.MainTheoremFor.embeds_homotopyCategory`,</span>
+<span id="L30">  30    `Coulomb.mainTheorem_embeds_homotopyCategory`: the embedding of Theorem 1.7, derived from the main</span>
+<span id="L31">  31    theorem, with closed morphisms of `𝒜` in the place of the intersection points.</span>
+<span id="L32">  32  -/</span>
+<span id="L33">  33  </span>
+<span id="L34">  34  @[expose] public noncomputable section</span>
+<span id="L35">  35  </span>
+<span id="L36">  36  open CategoryTheory Set TauCeti</span>
+<span id="L37">  37  open scoped Real</span>
+<span id="L38">  38  </span>
+<span id="L39">  39  namespace Coulomb</span>
+<span id="L40">  40  </span>
+<span id="L41">  41  universe u v</span>
+<span id="L42">  42  </span>
+<span id="L43">  43  variable {G : FramedQuiver} {stop : ℝ} {R : Type} [CommRing R] {η ħ : R} {ε : RootSign G stop}</span>
+<span id="L44">  44  </span>
+<span id="L45">  45  section Model</span>
+<span id="L46">  46  </span>
+<span id="L47">  47  variable {C : Type u} [GradedLinearQuiver.{u, v, 0} R C] {𝒜 : AInfinityCategory R C}</span>
+<span id="L48">  48    {h𝒜 : 𝒜.CohomologicallyUnital}</span>
+<span id="L49">  49  </span>
+<span id="L50">  50  /-- Let the objects `T c` of a cohomologically unital `A∞` category `𝒜` form a wrapped model in its</span>
+<span id="L51">  51  homotopy category, with the classes `ι L L&#x27; D` of the intersection points. If the KLRW category is a</span>
+<span id="L52">  52  wrapped model with the classes `Ψ` for the same signs, there is a full and faithful linear functor</span>
+<span id="L53">  53  from it to the homotopy category of `𝒜`. It sends `c` to `T c`, and the class of an intersection</span>
+<span id="L54">  54  point of a regular pair to the class of the same point. -/</span>
+<span id="L55">  55  theorem exists_embedding_homotopyCategory</span>
+<span id="L56">  56      {Ψ : ∀ {c c&#x27; : Config G}, Wrapped stop c → Wrapped stop c&#x27; → WDiag G →</span>
+<span id="L57">  57        (klrwObj R η ħ c ⟶ klrwObj R η ħ c&#x27;)}</span>
+<span id="L58">  58      (hΨ : IsWrappedModel η ħ ε (klrwObj R η ħ) Ψ) {T : Config G → C}</span>
+<span id="L59">  59      {ι : ∀ {c c&#x27; : Config G}, Wrapped stop c → Wrapped stop c&#x27; → WDiag G →</span>
+<span id="L60">  60        (AInfinityHomotopyCategory.of (𝒞 := 𝒜) (h𝒞 := h𝒜) (T c) ⟶ .of (T c&#x27;))}</span>
+<span id="L61">  61      (hι : IsWrappedModel η ħ ε (fun c ↦ AInfinityHomotopyCategory.of (T c)) ι) :</span>
+<span id="L62">  62      ∃ F : KLRW R η ħ G ⥤ AInfinityHomotopyCategory 𝒜 h𝒜,</span>
+<span id="L63">  63        F.Additive ∧ F.Linear R ∧ F.Full ∧ F.Faithful ∧</span>
+<span id="L64">  64        ∃ h : ∀ c, F.obj (klrwObj R η ħ c) = .of (T c),</span>
+<span id="L65">  65          ∀ {c c&#x27; : Config G} (L : Wrapped stop c) (L&#x27; : Wrapped stop c&#x27;) (D : WDiag G),</span>
+<span id="L66">  66            RegularPair L L&#x27; → IsGenerator L L&#x27; D →</span>
+<span id="L67">  67              F.map (Ψ L L&#x27; D) = eqToHom (h c) ≫ ι L L&#x27; D ≫ eqToHom (h c&#x27;).symm :=</span>
+<span id="L68">  68    ⟨hΨ.embedding hι, inferInstance, inferInstance, inferInstance, inferInstance, fun _ ↦ rfl,</span>
+<span id="L69">  69      fun _ _ _ hL hD ↦</span>
+<span id="L70">  70        (hΨ.embedding_map_inter hι hL hD).trans &lt;| (Category.id_comp _).symm.trans &lt;|</span>
+<span id="L71">  71          congrArg (𝟙 _ ≫ ·) (Category.comp_id _).symm⟩</span>
+<span id="L72">  72  </span>
+<span id="L73">  73  end Model</span>
+<span id="L74">  74  </span>
+<span id="L75">  75  /-- **The embedding of Theorem 1.7 into an `A∞` category**, for one quiver, one stop and one choice</span>
+<span id="L76">  76  of coefficients. The hypothesis `h` is the main theorem for these data, which is not proved here. It</span>
+<span id="L77">  77  gives signs with which the KLRW category is a wrapped model, and all models below have these signs.</span>
+<span id="L78">  78  Let `𝒜` be a cohomologically unital `A∞` category over `R` with objects `T c` and closed morphisms</span>
+<span id="L79">  79  `x L L&#x27; D` of degree `0`, the intersection points of `L` and `L&#x27;`, whose classes form a wrapped</span>
+<span id="L80">  80  model in the homotopy category. Then the KLRW category has a full and faithful linear functor to</span>
+<span id="L81">  81  this homotopy category that sends `c` to `T c`. -/</span>
+<span id="L82">  82  theorem MainTheoremFor.embeds_homotopyCategory (h : MainTheoremFor R η ħ G stop) :</span>
+<span id="L83">  83      ∃ ε : RootSign G stop, ε.IsRealized η ħ ∧ ∀ (C : Type u) [GradedLinearQuiver.{u, v, 0} R C]</span>
+<span id="L84">  84        (𝒜 : AInfinityCategory R C) (h𝒜 : 𝒜.CohomologicallyUnital) (T : Config G → C)</span>
+<span id="L85">  85        (x : ∀ {c c&#x27; : Config G}, Wrapped stop c → Wrapped stop c&#x27; → WDiag G →</span>
+<span id="L86">  86          GradedLinearQuiver.homModule (R := R) (T c) (T c&#x27;))</span>
+<span id="L87">  87        (hx : ∀ {c c&#x27; : Config G} (L : Wrapped stop c) (L&#x27; : Wrapped stop c&#x27;) (D : WDiag G),</span>
+<span id="L88">  88          x L L&#x27; D ∈ 𝒜.homCyclesZero (T c) (T c&#x27;)),</span>
+<span id="L89">  89        IsWrappedModel η ħ ε (fun c ↦ AInfinityHomotopyCategory.of (𝒞 := 𝒜) (h𝒞 := h𝒜) (T c))</span>
+<span id="L90">  90          (fun L L&#x27; D ↦ AInfinityHomotopyCategory.homOf (x L L&#x27; D) (hx L L&#x27; D)) →</span>
+<span id="L91">  91          ∃ F : KLRW R η ħ G ⥤ AInfinityHomotopyCategory 𝒜 h𝒜,</span>
+<span id="L92">  92            F.Additive ∧ F.Linear R ∧ F.Full ∧ F.Faithful ∧</span>
+<span id="L93">  93            ∀ c, F.obj (klrwObj R η ħ c) = .of (T c) := by</span>
+<span id="L94">  94    obtain ⟨ε, hε, H⟩ := h.embeds</span>
+<span id="L95">  95    exact ⟨ε, hε, fun C _ 𝒜 h𝒜 T x hx hT ↦ H (AInfinityHomotopyCategory 𝒜 h𝒜) (fun c ↦ .of (T c))</span>
+<span id="L96">  96      (fun L L&#x27; D ↦ AInfinityHomotopyCategory.homOf (x L L&#x27; D) (hx L L&#x27; D)) hT⟩</span>
+<span id="L97">  97  </span>
+<span id="L98">  98  /-- **The embedding of Theorem 1.7 into an `A∞` category** over `ℂ[η, ħ]`, derived from</span>
+<span id="L99">  99  `MainTheorem`, which is a hypothesis and is not proved here. In the theorem of the paper `𝒜` is the</span>
+<span id="L100"> 100  partially wrapped Fukaya category of `(M^×(Γ, d), W)`. -/</span>
+<span id="L101"> 101  theorem mainTheorem_embeds_homotopyCategory (h : MainTheorem) (G : FramedQuiver)</span>
+<span id="L102"> 102      (hG : Algebra.Smooth ℂ (coulombRing G)) (stop : ℝ) (hs : stop ∈ Ioo 0 (2 * π)) :</span>
+<span id="L103"> 103      ∃ ε : RootSign G stop,</span>
+<span id="L104"> 104        ε.IsRealized (R := Coef ℂ) (MvPolynomial.X 0) (MvPolynomial.X 1) ∧</span>
+<span id="L105"> 105        ∀ (C : Type u) [GradedLinearQuiver.{u, v, 0} (Coef ℂ) C]</span>
+<span id="L106"> 106        (𝒜 : AInfinityCategory (Coef ℂ) C) (h𝒜 : 𝒜.CohomologicallyUnital) (T : Config G → C)</span>
+<span id="L107"> 107        (x : ∀ {c c&#x27; : Config G}, Wrapped stop c → Wrapped stop c&#x27; → WDiag G →</span>
+<span id="L108"> 108          GradedLinearQuiver.homModule (R := Coef ℂ) (T c) (T c&#x27;))</span>
+<span id="L109"> 109        (hx : ∀ {c c&#x27; : Config G} (L : Wrapped stop c) (L&#x27; : Wrapped stop c&#x27;) (D : WDiag G),</span>
+<span id="L110"> 110          x L L&#x27; D ∈ 𝒜.homCyclesZero (T c) (T c&#x27;)),</span>
+<span id="L111"> 111        IsWrappedModel (R := Coef ℂ) (MvPolynomial.X 0) (MvPolynomial.X 1) ε</span>
+<span id="L112"> 112          (fun c ↦ AInfinityHomotopyCategory.of (𝒞 := 𝒜) (h𝒞 := h𝒜) (T c))</span>
+<span id="L113"> 113          (fun L L&#x27; D ↦ AInfinityHomotopyCategory.homOf (x L L&#x27; D) (hx L L&#x27; D)) →</span>
+<span id="L114"> 114          ∃ F : KLRW (Coef ℂ) (MvPolynomial.X 0) (MvPolynomial.X 1) G ⥤</span>
+<span id="L115"> 115              AInfinityHomotopyCategory 𝒜 h𝒜,</span>
+<span id="L116"> 116            F.Additive ∧ F.Linear (Coef ℂ) ∧ F.Full ∧ F.Faithful ∧</span>
+<span id="L117"> 117            ∀ c, F.obj (klrwObj (Coef ℂ) (MvPolynomial.X 0) (MvPolynomial.X 1) c) = .of (T c) :=</span>
+<span id="L118"> 118    (h G hG stop hs).embeds_homotopyCategory</span>
+<span id="L119"> 119  </span>
+<span id="L120"> 120  end Coulomb</span>
+<span id="L121"> 121  </span>
+<span id="L122"> 122  end</span></pre>

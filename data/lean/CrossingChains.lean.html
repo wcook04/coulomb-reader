@@ -1,0 +1,455 @@
+<!doctype html><meta charset="utf-8"><title>CrossingChains.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import Mathlib.Data.List.Perm.Basic</span>
+<span id="L9">   9  public import Mathlib.Tactic</span>
+<span id="L10">  10  </span>
+<span id="L11">  11  /-!</span>
+<span id="L12">  12  # Chains of crossings</span>
+<span id="L13">  13  </span>
+<span id="L14">  14  Combinatorics for the triple-point moves in Figure 1 of the paper. The crossings of a taut strand</span>
+<span id="L15">  15  diagram on the cylinder are recorded as a list. The levels of the differences of the arguments at</span>
+<span id="L16">  16  the two ends determine the members of this list. If two such lists have at most three members and</span>
+<span id="L17">  17  the same ends, then they differ by exchanges of crossings without a common strand, or they are the</span>
+<span id="L18">  18  two orders in which three strands can cross each other.</span>
+<span id="L19">  19  </span>
+<span id="L20">  20  ## Main definitions</span>
+<span id="L21">  21  </span>
+<span id="L22">  22  * `Coulomb.Crossing`: a crossing of a strand with a lift of another strand.</span>
+<span id="L23">  23  * `Coulomb.IsLevel`, `Coulomb.IsStep`, `Coulomb.Chain`: levels, one crossing, and a list of</span>
+<span id="L24">  24    crossings without bigons.</span>
+<span id="L25">  25  * `Coulomb.triangle`: the three crossings of three strands.</span>
+<span id="L26">  26  </span>
+<span id="L27">  27  ## Main statements</span>
+<span id="L28">  28  </span>
+<span id="L29">  29  * `Coulomb.Chain.mem_iff`: which crossings occur in a chain.</span>
+<span id="L30">  30  * `Coulomb.Chain.exists_triangle`: two crossings with a common strand that occur in both orders.</span>
+<span id="L31">  31  * `Coulomb.Chain.eq_triangle_of_head`: the two orders in Figure 1(d), (e).</span>
+<span id="L32">  32  * `Coulomb.Chain.foldl_eq`: operators along two chains with the same ends agree.</span>
+<span id="L33">  33  -/</span>
+<span id="L34">  34  </span>
+<span id="L35">  35  @[expose] public noncomputable section</span>
+<span id="L36">  36  </span>
+<span id="L37">  37  open List</span>
+<span id="L38">  38  </span>
+<span id="L39">  39  namespace Coulomb</span>
+<span id="L40">  40  </span>
+<span id="L41">  41  /-- A crossing of two strands on the universal cover of the cylinder: `fst` goes from left</span>
+<span id="L42">  42  to right across the lift `snd + 2π lift`. -/</span>
+<span id="L43">  43  @[ext] structure Crossing (ι : Type) where</span>
+<span id="L44">  44    /-- The strand that goes from left to right. -/</span>
+<span id="L45">  45    fst : ι</span>
+<span id="L46">  46    /-- The strand that goes from right to left. -/</span>
+<span id="L47">  47    snd : ι</span>
+<span id="L48">  48    /-- The number of the lift of `snd` that is crossed. -/</span>
+<span id="L49">  49    lift : ℤ</span>
+<span id="L50">  50  </span>
+<span id="L51">  51  section Chains</span>
+<span id="L52">  52  variable {ι : Type}</span>
+<span id="L53">  53  </span>
+<span id="L54">  54  /-- The properties of the levels of the differences `x u - x v` of real numbers, if these are not</span>
+<span id="L55">  55  multiples of `2π` for `u ≠ v`. -/</span>
+<span id="L56">  56  structure IsLevel (L : ι → ι → ℤ) : Prop where</span>
+<span id="L57">  57    swap : ∀ u v, u ≠ v → L v u = -L u v - 1</span>
+<span id="L58">  58    add_le : ∀ u v w, L u v + L v w ≤ L u w</span>
+<span id="L59">  59    le_add : ∀ u v w, L u w ≤ L u v + L v w + 1</span>
+<span id="L60">  60  </span>
+<span id="L61">  61  /-- The levels `L&#x27;` arise from the levels `L` by the crossing `e`. -/</span>
+<span id="L62">  62  structure IsStep (L L&#x27; : ι → ι → ℤ) (e : Crossing ι) : Prop where</span>
+<span id="L63">  63    ne : e.fst ≠ e.snd</span>
+<span id="L64">  64    before : L e.fst e.snd = e.lift</span>
+<span id="L65">  65    after : L&#x27; e.fst e.snd = e.lift - 1</span>
+<span id="L66">  66    other : ∀ u v, u ≠ v → ¬ (u = e.fst ∧ v = e.snd) → ¬ (u = e.snd ∧ v = e.fst) →</span>
+<span id="L67">  67      L&#x27; u v = L u v</span>
+<span id="L68">  68  </span>
+<span id="L69">  69  /-- The list `l` of crossings leads from the levels `L₀` to other levels, and every two strands</span>
+<span id="L70">  70  cross in one direction only. This is the list of crossings of a taut diagram, from the bottom to</span>
+<span id="L71">  71  the top. -/</span>
+<span id="L72">  72  inductive Chain (L₀ : ι → ι → ℤ) : List (Crossing ι) → (ι → ι → ℤ) → Prop</span>
+<span id="L73">  73    | nil : Chain L₀ [] L₀</span>
+<span id="L74">  74    | snoc {l : List (Crossing ι)} {L L&#x27; : ι → ι → ℤ} (e : Crossing ι) : Chain L₀ l L →</span>
+<span id="L75">  75        IsLevel L&#x27; → IsStep L L&#x27; e → e.lift ≤ L₀ e.fst e.snd → Chain L₀ (l ++ [e]) L&#x27;</span>
+<span id="L76">  76  </span>
+<span id="L77">  77  variable {L₀ L₁ : ι → ι → ℤ} {l l&#x27; : List (Crossing ι)}</span>
+<span id="L78">  78  </span>
+<span id="L79">  79  theorem Chain.isLevel (h₀ : IsLevel L₀) (h : Chain L₀ l L₁) : IsLevel L₁ := by</span>
+<span id="L80">  80    cases h with</span>
+<span id="L81">  81    | nil =&gt; exact h₀</span>
+<span id="L82">  82    | snoc e _ h _ _ =&gt; exact h</span>
+<span id="L83">  83  </span>
+<span id="L84">  84  /-- The crossings of a chain are determined by the levels at its two ends. -/</span>
+<span id="L85">  85  theorem Chain.mem_iff (h₀ : IsLevel L₀) (h : Chain L₀ l L₁) (e : Crossing ι)</span>
+<span id="L86">  86      (he : e.fst ≠ e.snd) :</span>
+<span id="L87">  87      e ∈ l ↔ L₁ e.fst e.snd &lt; e.lift ∧ e.lift ≤ L₀ e.fst e.snd := by</span>
+<span id="L88">  88    induction h with</span>
+<span id="L89">  89    | nil =&gt; simp</span>
+<span id="L90">  90    | @snoc l L L&#x27; f h hL&#x27; hs hf ih =&gt;</span>
+<span id="L91">  91      have hL := h.isLevel h₀</span>
+<span id="L92">  92      obtain ⟨u, v, k⟩ := e</span>
+<span id="L93">  93      obtain ⟨a, b, n⟩ := f</span>
+<span id="L94">  94      obtain ⟨h₁, h₂, h₃, h₄⟩ := hs</span>
+<span id="L95">  95      simp only at *</span>
+<span id="L96">  96      rw [List.mem_append, ih, List.mem_singleton, Crossing.mk.injEq]</span>
+<span id="L97">  97      by_cases hab : u = a ∧ v = b</span>
+<span id="L98">  98      · obtain ⟨rfl, rfl⟩ := hab</span>
+<span id="L99">  99        simp only [true_and]</span>
+<span id="L100"> 100        omega</span>
+<span id="L101"> 101      · by_cases hba : u = b ∧ v = a</span>
+<span id="L102"> 102        · obtain ⟨rfl, rfl⟩ := hba</span>
+<span id="L103"> 103          have h₅ := hL.swap v u h₁</span>
+<span id="L104"> 104          have h₆ := hL&#x27;.swap v u h₁</span>
+<span id="L105"> 105          have h₇ := h₀.swap v u h₁</span>
+<span id="L106"> 106          constructor</span>
+<span id="L107"> 107          · rintro (h | ⟨h, -, -⟩)</span>
+<span id="L108"> 108            · omega</span>
+<span id="L109"> 109            · exact absurd h.symm h₁</span>
+<span id="L110"> 110          · omega</span>
+<span id="L111"> 111        · rw [h₄ u v he hab hba]</span>
+<span id="L112"> 112          constructor</span>
+<span id="L113"> 113          · rintro (h | ⟨rfl, rfl, -⟩)</span>
+<span id="L114"> 114            · exact h</span>
+<span id="L115"> 115            · exact absurd ⟨rfl, rfl⟩ hab</span>
+<span id="L116"> 116          · exact Or.inl</span>
+<span id="L117"> 117  </span>
+<span id="L118"> 118  theorem Chain.ne (h : Chain L₀ l L₁) : ∀ e ∈ l, e.fst ≠ e.snd := by</span>
+<span id="L119"> 119    induction h with</span>
+<span id="L120"> 120    | nil =&gt; simp</span>
+<span id="L121"> 121    | snoc e _ _ hs _ ih =&gt;</span>
+<span id="L122"> 122      intro f hf</span>
+<span id="L123"> 123      rcases List.mem_append.1 hf with hf | hf</span>
+<span id="L124"> 124      · exact ih f hf</span>
+<span id="L125"> 125      · rw [List.mem_singleton.1 hf]</span>
+<span id="L126"> 126        exact hs.ne</span>
+<span id="L127"> 127  </span>
+<span id="L128"> 128  theorem Chain.nodup (h₀ : IsLevel L₀) (h : Chain L₀ l L₁) : l.Nodup := by</span>
+<span id="L129"> 129    induction h with</span>
+<span id="L130"> 130    | nil =&gt; simp</span>
+<span id="L131"> 131    | snoc e h _ hs _ ih =&gt;</span>
+<span id="L132"> 132      refine List.nodup_append.2 ⟨ih, by simp, ?_⟩</span>
+<span id="L133"> 133      rintro f hf g hg rfl</span>
+<span id="L134"> 134      rw [List.mem_singleton.1 hg] at hf</span>
+<span id="L135"> 135      have := (h.mem_iff h₀ e hs.ne).1 hf</span>
+<span id="L136"> 136      have := hs.before</span>
+<span id="L137"> 137      omega</span>
+<span id="L138"> 138  </span>
+<span id="L139"> 139  theorem Chain.split (h : Chain L₀ l L₁) : ∀ l₁ l₂, l = l₁ ++ l₂ →</span>
+<span id="L140"> 140      ∃ L, Chain L₀ l₁ L := by</span>
+<span id="L141"> 141    induction h with</span>
+<span id="L142"> 142    | nil =&gt;</span>
+<span id="L143"> 143      intro l₁ l₂ h</span>
+<span id="L144"> 144      obtain ⟨rfl, rfl⟩ := List.append_eq_nil_iff.1 h.symm</span>
+<span id="L145"> 145      exact ⟨_, .nil⟩</span>
+<span id="L146"> 146    | snoc e h hL&#x27; hs he ih =&gt;</span>
+<span id="L147"> 147      intro l₁ l₂ hl</span>
+<span id="L148"> 148      rcases List.eq_nil_or_concat l₂ with rfl | ⟨t, f, rfl⟩</span>
+<span id="L149"> 149      · rw [List.append_nil] at hl</span>
+<span id="L150"> 150        subst hl</span>
+<span id="L151"> 151        exact ⟨_, .snoc e h hL&#x27; hs he⟩</span>
+<span id="L152"> 152      · rw [List.concat_eq_append, ← List.append_assoc] at hl</span>
+<span id="L153"> 153        exact ih l₁ t (List.append_inj_left&#x27; hl rfl)</span>
+<span id="L154"> 154  </span>
+<span id="L155"> 155  /-- The levels after the first part of a chain: the crossings of this part have been passed, and the</span>
+<span id="L156"> 156  others have not. -/</span>
+<span id="L157"> 157  theorem Chain.exists_between (h₀ : IsLevel L₀) (h : Chain L₀ l L₁) {l₁ l₂ : List (Crossing ι)}</span>
+<span id="L158"> 158      (hl : l = l₁ ++ l₂) : ∃ L, Chain L₀ l₁ L ∧ (∀ e ∈ l₁, L e.fst e.snd &lt; e.lift) ∧</span>
+<span id="L159"> 159        ∀ e ∈ l₂, e.lift ≤ L e.fst e.snd := by</span>
+<span id="L160"> 160    obtain ⟨L, hL⟩ := h.split l₁ l₂ hl</span>
+<span id="L161"> 161    refine ⟨L, hL, fun e he ↦ ((hL.mem_iff h₀ e (hL.ne e he)).1 he).1, fun e he ↦ ?_⟩</span>
+<span id="L162"> 162    have hn := h.ne e (hl ▸ List.mem_append_right _ he)</span>
+<span id="L163"> 163    have h₁ := (h.mem_iff h₀ e hn).1 (hl ▸ List.mem_append_right _ he)</span>
+<span id="L164"> 164    by_contra hc</span>
+<span id="L165"> 165    have h₂ := (hL.mem_iff h₀ e hn).2 ⟨not_le.1 hc, h₁.2⟩</span>
+<span id="L166"> 166    have hd := h.nodup h₀</span>
+<span id="L167"> 167    rw [hl] at hd</span>
+<span id="L168"> 168    exact (List.nodup_append.1 hd).2.2 e h₂ e he rfl</span>
+<span id="L169"> 169  </span>
+<span id="L170"> 170  theorem Chain.exists_between&#x27; (h₀ : IsLevel L₀) (h : Chain L₀ l L₁) {e f : Crossing ι}</span>
+<span id="L171"> 171      (hl : [e, f] &lt;+ l) : ∃ l₁ L, l₁ ⊆ l ∧ Chain L₀ l₁ L ∧ L e.fst e.snd &lt; e.lift ∧</span>
+<span id="L172"> 172        f.lift ≤ L f.fst f.snd := by</span>
+<span id="L173"> 173    obtain ⟨l₁, l₂, hl, he, hf⟩ := List.cons_sublist_iff.1 hl</span>
+<span id="L174"> 174    obtain ⟨L, hL, h₁, h₂⟩ := h.exists_between h₀ hl</span>
+<span id="L175"> 175    exact ⟨l₁, L, hl ▸ List.subset_append_left _ _, hL, h₁ e he, h₂ f (List.singleton_sublist.1 hf)⟩</span>
+<span id="L176"> 176  </span>
+<span id="L177"> 177  /-- The crossings of three strands, each two of which cross once. -/</span>
+<span id="L178"> 178  def triangle (a b c : ι) (m n : ℤ) : List (Crossing ι) := [⟨a, b, m⟩, ⟨a, c, m + n⟩, ⟨b, c, n⟩]</span>
+<span id="L179"> 179  </span>
+<span id="L180"> 180  /-- If `a` crosses `b` and `b` crosses `c`, then `a` crosses `c` between these two crossings. -/</span>
+<span id="L181"> 181  theorem Chain.eq_triangle (h₀ : IsLevel L₀) (h : Chain L₀ l L₁) (hl : l.length ≤ 3)</span>
+<span id="L182"> 182      {a b c : ι} {m n : ℤ} (hab : a ≠ b) (hbc : b ≠ c) (hac : a ≠ c)</span>
+<span id="L183"> 183      (h₁ : ⟨a, b, m⟩ ∈ l) (h₂ : ⟨b, c, n⟩ ∈ l) :</span>
+<span id="L184"> 184      l = triangle a b c m n ∨ l = (triangle a b c m n).reverse := by</span>
+<span id="L185"> 185    have h₃ : (⟨a, c, m + n⟩ : Crossing ι) ∈ l := by</span>
+<span id="L186"> 186      rw [h.mem_iff h₀ _ hac]</span>
+<span id="L187"> 187      rw [h.mem_iff h₀ _ hab] at h₁</span>
+<span id="L188"> 188      rw [h.mem_iff h₀ _ hbc] at h₂</span>
+<span id="L189"> 189      have := h₀.add_le a b c</span>
+<span id="L190"> 190      have := (h.isLevel h₀).le_add a b c</span>
+<span id="L191"> 191      simp only at *</span>
+<span id="L192"> 192      omega</span>
+<span id="L193"> 193    have h₁₂ : (⟨a, b, m⟩ : Crossing ι) ≠ ⟨b, c, n⟩ := fun h ↦ hab (congrArg Crossing.fst h)</span>
+<span id="L194"> 194    have h₁₃ : (⟨a, b, m⟩ : Crossing ι) ≠ ⟨a, c, m + n⟩ := fun h ↦ hbc (congrArg Crossing.snd h)</span>
+<span id="L195"> 195    have h₂₃ : (⟨b, c, n⟩ : Crossing ι) ≠ ⟨a, c, m + n⟩ :=</span>
+<span id="L196"> 196      fun h ↦ hab (congrArg Crossing.fst h).symm</span>
+<span id="L197"> 197    have hs : ∀ l₁ l₂, l = l₁ ++ l₂ → (⟨a, c, m + n⟩ ∈ l₁ → ⟨a, b, m⟩ ∈ l₂ → ⟨b, c, n⟩ ∉ l₂) ∧</span>
+<span id="L198"> 198        (⟨a, c, m + n⟩ ∈ l₂ → ⟨a, b, m⟩ ∈ l₁ → ⟨b, c, n⟩ ∉ l₁) := by</span>
+<span id="L199"> 199      intro l₁ l₂ hl</span>
+<span id="L200"> 200      obtain ⟨L, hL&#x27;, h₅, h₆⟩ := h.exists_between h₀ hl</span>
+<span id="L201"> 201      have hL := hL&#x27;.isLevel h₀</span>
+<span id="L202"> 202      have := hL.add_le a b c</span>
+<span id="L203"> 203      have := hL.le_add a b c</span>
+<span id="L204"> 204      constructor</span>
+<span id="L205"> 205      · intro x y z</span>
+<span id="L206"> 206        have := h₅ _ x</span>
+<span id="L207"> 207        have := h₆ _ y</span>
+<span id="L208"> 208        have := h₆ _ z</span>
+<span id="L209"> 209        simp only at *</span>
+<span id="L210"> 210        omega</span>
+<span id="L211"> 211      · intro x y z</span>
+<span id="L212"> 212        have := h₆ _ x</span>
+<span id="L213"> 213        have := h₅ _ y</span>
+<span id="L214"> 214        have := h₅ _ z</span>
+<span id="L215"> 215        simp only at *</span>
+<span id="L216"> 216        omega</span>
+<span id="L217"> 217    unfold triangle</span>
+<span id="L218"> 218    generalize (⟨a, b, m⟩ : Crossing ι) = x at *</span>
+<span id="L219"> 219    generalize (⟨b, c, n⟩ : Crossing ι) = y at *</span>
+<span id="L220"> 220    generalize (⟨a, c, m + n⟩ : Crossing ι) = z at *</span>
+<span id="L221"> 221    clear h</span>
+<span id="L222"> 222    match l, hl with</span>
+<span id="L223"> 223    | [], _ =&gt; simp at h₁</span>
+<span id="L224"> 224    | [p], _ =&gt; simp_all</span>
+<span id="L225"> 225    | [p, q], _ =&gt; grind</span>
+<span id="L226"> 226    | [p, q, r], _ =&gt;</span>
+<span id="L227"> 227      have h₄ := hs [p] [q, r] rfl</span>
+<span id="L228"> 228      have h₅ := hs [p, q] [r] rfl</span>
+<span id="L229"> 229      clear hs</span>
+<span id="L230"> 230      simp only [List.mem_cons, List.not_mem_nil, or_false] at h₁ h₂ h₃ h₄ h₅</span>
+<span id="L231"> 231      rcases h₁ with rfl | rfl | rfl &lt;;&gt; rcases h₂ with rfl | rfl | rfl &lt;;&gt;</span>
+<span id="L232"> 232        first</span>
+<span id="L233"> 233        | exact absurd rfl h₁₂</span>
+<span id="L234"> 234        | (rcases h₃ with rfl | rfl | rfl &lt;;&gt; simp_all)</span>
+<span id="L235"> 235  </span>
+<span id="L236"> 236  /-- The crossings `e` and `f` have no strand in common. -/</span>
+<span id="L237"> 237  def Crossing.Disjoint (e f : Crossing ι) : Prop :=</span>
+<span id="L238"> 238    e.fst ≠ f.fst ∧ e.fst ≠ f.snd ∧ e.snd ≠ f.fst ∧ e.snd ≠ f.snd</span>
+<span id="L239"> 239  </span>
+<span id="L240"> 240  /-- If two crossings with a common strand occur in different orders in two chains of at most three</span>
+<span id="L241"> 241  crossings with the same ends, then both chains are the crossings of three strands. -/</span>
+<span id="L242"> 242  theorem Chain.exists_triangle (h₀ : IsLevel L₀) (h : Chain L₀ l L₁) (h&#x27; : Chain L₀ l&#x27; L₁)</span>
+<span id="L243"> 243      (hl : l.length ≤ 3) (hl&#x27; : l&#x27;.length ≤ 3) {e f : Crossing ι} (he : [e, f] &lt;+ l)</span>
+<span id="L244"> 244      (hf : [f, e] &lt;+ l&#x27;) (hd : ¬ e.Disjoint f) :</span>
+<span id="L245"> 245      ∃ a b c m n, a ≠ b ∧ b ≠ c ∧ a ≠ c ∧</span>
+<span id="L246"> 246        (l = triangle a b c m n ∨ l = (triangle a b c m n).reverse) ∧</span>
+<span id="L247"> 247        (l&#x27; = triangle a b c m n ∨ l&#x27; = (triangle a b c m n).reverse) := by</span>
+<span id="L248"> 248    have key : ∀ a b c m n, a ≠ b → b ≠ c → a ≠ c → ⟨a, b, m⟩ ∈ l → ⟨b, c, n⟩ ∈ l →</span>
+<span id="L249"> 249        ∃ a b c m n, a ≠ b ∧ b ≠ c ∧ a ≠ c ∧</span>
+<span id="L250"> 250        (l = triangle a b c m n ∨ l = (triangle a b c m n).reverse) ∧</span>
+<span id="L251"> 251        (l&#x27; = triangle a b c m n ∨ l&#x27; = (triangle a b c m n).reverse) := by</span>
+<span id="L252"> 252      intro a b c m n hab hbc hac h₁ h₂</span>
+<span id="L253"> 253      refine ⟨a, b, c, m, n, hab, hbc, hac, h.eq_triangle h₀ hl hab hbc hac h₁ h₂,</span>
+<span id="L254"> 254        h&#x27;.eq_triangle h₀ hl&#x27; hab hbc hac ?_ ?_⟩</span>
+<span id="L255"> 255      · rw [h&#x27;.mem_iff h₀ _ hab]</span>
+<span id="L256"> 256        exact (h.mem_iff h₀ _ hab).1 h₁</span>
+<span id="L257"> 257      · rw [h&#x27;.mem_iff h₀ _ hbc]</span>
+<span id="L258"> 258        exact (h.mem_iff h₀ _ hbc).1 h₂</span>
+<span id="L259"> 259    have hL₁ := h.isLevel h₀</span>
+<span id="L260"> 260    have he₀ : e ∈ l := he.subset (by simp)</span>
+<span id="L261"> 261    have hf₀ : f ∈ l := he.subset (by simp)</span>
+<span id="L262"> 262    have hne := h.ne e he₀</span>
+<span id="L263"> 263    have hnf := h.ne f hf₀</span>
+<span id="L264"> 264    have he₁ := (h.mem_iff h₀ e hne).1 he₀</span>
+<span id="L265"> 265    have hf₁ := (h.mem_iff h₀ f hnf).1 hf₀</span>
+<span id="L266"> 266    obtain ⟨l₁, L, hs, hL, h₁, h₂⟩ := h.exists_between&#x27; h₀ he</span>
+<span id="L267"> 267    obtain ⟨l₁&#x27;, L&#x27;, hs&#x27;, hL&#x27;, h₁&#x27;, h₂&#x27;⟩ := h&#x27;.exists_between&#x27; h₀ hf</span>
+<span id="L268"> 268    have mid : ∀ a b m, a ≠ b → (L a b &lt; m ∧ m ≤ L&#x27; a b ∨ L&#x27; a b &lt; m ∧ m ≤ L a b) →</span>
+<span id="L269"> 269        (⟨a, b, m⟩ : Crossing ι) ∈ l ∨ (⟨b, a, -m⟩ : Crossing ι) ∈ l := by</span>
+<span id="L270"> 270      intro a b m hab hm</span>
+<span id="L271"> 271      have h₃ : ∀ e ∈ l&#x27;, e ∈ l := fun e he ↦</span>
+<span id="L272"> 272        (h.mem_iff h₀ e (h&#x27;.ne e he)).2 ((h&#x27;.mem_iff h₀ e (h&#x27;.ne e he)).1 he)</span>
+<span id="L273"> 273      have h₄ := h₀.swap a b hab</span>
+<span id="L274"> 274      have h₅ := (hL.isLevel h₀).swap a b hab</span>
+<span id="L275"> 275      have h₆ := (hL&#x27;.isLevel h₀).swap a b hab</span>
+<span id="L276"> 276      by_cases hc : m ≤ L₀ a b</span>
+<span id="L277"> 277      · left</span>
+<span id="L278"> 278        rcases hm with hm | hm</span>
+<span id="L279"> 279        · exact hs ((hL.mem_iff h₀ _ hab).2 ⟨hm.1, hc⟩)</span>
+<span id="L280"> 280        · exact h₃ _ (hs&#x27; ((hL&#x27;.mem_iff h₀ _ hab).2 ⟨hm.1, hc⟩))</span>
+<span id="L281"> 281      · right</span>
+<span id="L282"> 282        rcases hm with hm | hm</span>
+<span id="L283"> 283        · refine h₃ _ (hs&#x27; ((hL&#x27;.mem_iff h₀ _ hab.symm).2 ?_))</span>
+<span id="L284"> 284          simp only</span>
+<span id="L285"> 285          omega</span>
+<span id="L286"> 286        · refine hs ((hL.mem_iff h₀ _ hab.symm).2 ?_)</span>
+<span id="L287"> 287          simp only</span>
+<span id="L288"> 288          omega</span>
+<span id="L289"> 289    replace hL := hL.isLevel h₀</span>
+<span id="L290"> 290    replace hL&#x27; := hL&#x27;.isLevel h₀</span>
+<span id="L291"> 291    obtain ⟨u, v, k⟩ := e</span>
+<span id="L292"> 292    obtain ⟨u&#x27;, v&#x27;, k&#x27;⟩ := f</span>
+<span id="L293"> 293    simp only [Crossing.Disjoint] at *</span>
+<span id="L294"> 294    by_cases h₃ : u = u&#x27;</span>
+<span id="L295"> 295    · subst h₃</span>
+<span id="L296"> 296      by_cases h₄ : v = v&#x27;</span>
+<span id="L297"> 297      · subst h₄</span>
+<span id="L298"> 298        omega</span>
+<span id="L299"> 299      have := hL.le_add u v v&#x27;</span>
+<span id="L300"> 300      have := hL&#x27;.add_le u v v&#x27;</span>
+<span id="L301"> 301      rcases mid v v&#x27; (k&#x27; - k) h₄ (by omega) with h₅ | h₅</span>
+<span id="L302"> 302      · exact key u v v&#x27; k (k&#x27; - k) hne h₄ hnf he₀ h₅</span>
+<span id="L303"> 303      · exact key u v&#x27; v k&#x27; (-(k&#x27; - k)) hnf (Ne.symm h₄) hne hf₀ h₅</span>
+<span id="L304"> 304    by_cases h₄ : v = v&#x27;</span>
+<span id="L305"> 305    · subst h₄</span>
+<span id="L306"> 306      have := hL.add_le u u&#x27; v</span>
+<span id="L307"> 307      have := hL&#x27;.le_add u u&#x27; v</span>
+<span id="L308"> 308      rcases mid u u&#x27; (k - k&#x27;) h₃ (by omega) with h₅ | h₅</span>
+<span id="L309"> 309      · exact key u u&#x27; v (k - k&#x27;) k&#x27; h₃ hnf hne h₅ hf₀</span>
+<span id="L310"> 310      · exact key u&#x27; u v (-(k - k&#x27;)) k (Ne.symm h₃) hne hnf h₅ he₀</span>
+<span id="L311"> 311    by_cases h₅ : v = u&#x27;</span>
+<span id="L312"> 312    · subst h₅</span>
+<span id="L313"> 313      by_cases h₆ : u = v&#x27;</span>
+<span id="L314"> 314      · subst h₆</span>
+<span id="L315"> 315        have := h₀.swap u v hne</span>
+<span id="L316"> 316        have := hL₁.swap u v hne</span>
+<span id="L317"> 317        omega</span>
+<span id="L318"> 318      exact key u v v&#x27; k k&#x27; hne hnf h₆ he₀ hf₀</span>
+<span id="L319"> 319    · have h₆ : u = v&#x27; := by tauto</span>
+<span id="L320"> 320      subst h₆</span>
+<span id="L321"> 321      exact key u&#x27; u v k&#x27; k hnf hne (Ne.symm h₅) hf₀ he₀</span>
+<span id="L322"> 322  </span>
+<span id="L323"> 323  theorem Chain.lev_eq (h₀ : IsLevel L₀) (h : Chain L₀ l L₁) {a b : ι} {m : ℤ} (hab : a ≠ b)</span>
+<span id="L324"> 324      (hm : ⟨a, b, m⟩ ∈ l) (hu : ∀ m&#x27;, ⟨a, b, m&#x27;⟩ ∈ l → m&#x27; = m) :</span>
+<span id="L325"> 325      L₀ a b = m ∧ L₁ a b = m - 1 := by</span>
+<span id="L326"> 326    have h₁ := (h.mem_iff h₀ _ hab).1 hm</span>
+<span id="L327"> 327    simp only at h₁</span>
+<span id="L328"> 328    have h₂ := hu (L₀ a b) ((h.mem_iff h₀ _ hab).2 ⟨by simp only; omega, le_rfl⟩)</span>
+<span id="L329"> 329    have h₃ := hu (L₁ a b + 1) ((h.mem_iff h₀ _ hab).2 (by simp only; omega))</span>
+<span id="L330"> 330    omega</span>
+<span id="L331"> 331  </span>
+<span id="L332"> 332  /-- The action of a list of operators, the first member first. If two lists have the same members,</span>
+<span id="L333"> 333  and any two members that stand in different orders commute, then the lists act in the same way. -/</span>
+<span id="L334"> 334  theorem foldl_eq_of_comm {V E : Type*} (f : V → E → V) : ∀ {l l&#x27; : List E}, l.Nodup → l ~ l&#x27; →</span>
+<span id="L335"> 335      (∀ e e&#x27;, [e, e&#x27;] &lt;+ l → [e&#x27;, e] &lt;+ l&#x27; → ∀ v, f (f v e) e&#x27; = f (f v e&#x27;) e) →</span>
+<span id="L336"> 336      ∀ v, l.foldl f v = l&#x27;.foldl f v := by</span>
+<span id="L337"> 337    intro l l&#x27;</span>
+<span id="L338"> 338    induction l&#x27; generalizing l with</span>
+<span id="L339"> 339    | nil =&gt;</span>
+<span id="L340"> 340      intro _ hp _ v</span>
+<span id="L341"> 341      rw [hp.eq_nil]</span>
+<span id="L342"> 342    | cons x t ih =&gt;</span>
+<span id="L343"> 343      intro hn hp hc v</span>
+<span id="L344"> 344      obtain ⟨a, b, rfl⟩ := List.append_of_mem (hp.mem_iff.2 List.mem_cons_self)</span>
+<span id="L345"> 345      have hp&#x27; : a ++ b ~ t := (List.perm_middle.symm.trans hp).cons_inv</span>
+<span id="L346"> 346      have hn&#x27; : (x :: (a ++ b)).Nodup := List.perm_middle.nodup_iff.1 hn</span>
+<span id="L347"> 347      have hx : ∀ a&#x27; : List E, (∀ y ∈ a&#x27;, ∀ v, f (f v y) x = f (f v x) y) →</span>
+<span id="L348"> 348          ∀ v, f (a&#x27;.foldl f v) x = a&#x27;.foldl f (f v x) := by</span>
+<span id="L349"> 349        intro a&#x27;</span>
+<span id="L350"> 350        induction a&#x27; with</span>
+<span id="L351"> 351        | nil =&gt; exact fun _ _ ↦ rfl</span>
+<span id="L352"> 352        | cons z s ih =&gt;</span>
+<span id="L353"> 353          intro h v</span>
+<span id="L354"> 354          rw [List.foldl_cons, List.foldl_cons, ih fun y hy ↦ h y (List.mem_cons_of_mem _ hy),</span>
+<span id="L355"> 355            h z List.mem_cons_self]</span>
+<span id="L356"> 356      have h₁ : ∀ y ∈ a, ∀ v, f (f v y) x = f (f v x) y := by</span>
+<span id="L357"> 357        intro y hy</span>
+<span id="L358"> 358        refine hc y x ?_ ?_</span>
+<span id="L359"> 359        · exact (List.singleton_sublist.2 hy).append (List.singleton_sublist.2 List.mem_cons_self)</span>
+<span id="L360"> 360        · exact (List.singleton_sublist.2 (hp&#x27;.mem_iff.1 (List.mem_append_left _ hy))).cons_cons x</span>
+<span id="L361"> 361      rw [List.foldl_append, List.foldl_cons, hx a h₁, ← List.foldl_append, List.foldl_cons]</span>
+<span id="L362"> 362      refine ih (List.nodup_cons.1 hn&#x27;).2 hp&#x27; (fun e e&#x27; h h&#x27; ↦ ?_) _</span>
+<span id="L363"> 363      exact hc e e&#x27; (h.trans ((List.Sublist.refl a).append (List.sublist_cons_self x b)))</span>
+<span id="L364"> 364        (h&#x27;.trans (List.sublist_cons_self x t))</span>
+<span id="L365"> 365  </span>
+<span id="L366"> 366  /-- Operators for the crossings, applied along two chains of at most three crossings with the same</span>
+<span id="L367"> 367  ends, give the same result if operators of disjoint crossings commute and if the braid relation</span>
+<span id="L368"> 368  holds for every three strands that occur. -/</span>
+<span id="L369"> 369  theorem Chain.foldl_eq {V : Type*} (f : V → Crossing ι → V) (h₀ : IsLevel L₀)</span>
+<span id="L370"> 370      (h : Chain L₀ l L₁) (h&#x27; : Chain L₀ l&#x27; L₁) (hl : l.length ≤ 3) (hl&#x27; : l&#x27;.length ≤ 3)</span>
+<span id="L371"> 371      (hf : ∀ e e&#x27;, e.Disjoint e&#x27; → ∀ v, f (f v e) e&#x27; = f (f v e&#x27;) e)</span>
+<span id="L372"> 372      (ht : ∀ a b c m n, a ≠ b → b ≠ c → a ≠ c → L₀ a b = m ∧ L₁ a b = m - 1 →</span>
+<span id="L373"> 373        L₀ a c = m + n ∧ L₁ a c = m + n - 1 → L₀ b c = n ∧ L₁ b c = n - 1 →</span>
+<span id="L374"> 374        ∀ v, (triangle a b c m n).foldl f v =</span>
+<span id="L375"> 375          (triangle a b c m n).reverse.foldl f v) (v : V) :</span>
+<span id="L376"> 376      l.foldl f v = l&#x27;.foldl f v := by</span>
+<span id="L377"> 377    by_cases hd : ∀ e e&#x27;, [e, e&#x27;] &lt;+ l → [e&#x27;, e] &lt;+ l&#x27; → e.Disjoint e&#x27;</span>
+<span id="L378"> 378    · refine foldl_eq_of_comm f (h.nodup h₀) ?_ (fun e e&#x27; h₁ h₂ ↦ hf e e&#x27; (hd e e&#x27; h₁ h₂)) v</span>
+<span id="L379"> 379      rw [List.perm_ext_iff_of_nodup (h.nodup h₀) (h&#x27;.nodup h₀)]</span>
+<span id="L380"> 380      exact fun e ↦ ⟨fun he ↦ (h&#x27;.mem_iff h₀ e (h.ne e he)).2 ((h.mem_iff h₀ e (h.ne e he)).1 he),</span>
+<span id="L381"> 381        fun he ↦ (h.mem_iff h₀ e (h&#x27;.ne e he)).2 ((h&#x27;.mem_iff h₀ e (h&#x27;.ne e he)).1 he)⟩</span>
+<span id="L382"> 382    · push Not at hd</span>
+<span id="L383"> 383      obtain ⟨e, e&#x27;, h₁, h₂, h₃⟩ := hd</span>
+<span id="L384"> 384      obtain ⟨a, b, c, m, n, hab, hbc, hac, h₄, h₅⟩ := h.exists_triangle h₀ h&#x27; hl hl&#x27; h₁ h₂ h₃</span>
+<span id="L385"> 385      have h₆ := ht a b c m n hab hbc hac</span>
+<span id="L386"> 386        (h.lev_eq h₀ hab (by rcases h₄ with rfl | rfl &lt;;&gt; simp [triangle])</span>
+<span id="L387"> 387          (by rcases h₄ with rfl | rfl &lt;;&gt; simp [triangle, hbc]))</span>
+<span id="L388"> 388        (h.lev_eq h₀ hac (by rcases h₄ with rfl | rfl &lt;;&gt; simp [triangle])</span>
+<span id="L389"> 389          (by rcases h₄ with rfl | rfl &lt;;&gt; simp [triangle, hab, hbc.symm]))</span>
+<span id="L390"> 390        (h.lev_eq h₀ hbc (by rcases h₄ with rfl | rfl &lt;;&gt; simp [triangle])</span>
+<span id="L391"> 391          (by rcases h₄ with rfl | rfl &lt;;&gt; simp [triangle, hab.symm])) v</span>
+<span id="L392"> 392      rcases h₄ with rfl | rfl &lt;;&gt; rcases h₅ with rfl | rfl</span>
+<span id="L393"> 393      · rfl</span>
+<span id="L394"> 394      · exact h₆</span>
+<span id="L395"> 395      · exact h₆.symm</span>
+<span id="L396"> 396      · rfl</span>
+<span id="L397"> 397  </span>
+<span id="L398"> 398  /-- Figure 1(d), (e): in a chain of three crossings `a` crosses `c`. If the first crossing is that</span>
+<span id="L399"> 399  of `a` and `b`, and in another chain with the same ends the first crossing is that of `c` and `b`,</span>
+<span id="L400"> 400  then `b` lies between `a` and `c`, and the two chains are the two orders of the crossings. -/</span>
+<span id="L401"> 401  theorem Chain.eq_triangle_of_head (h₀ : IsLevel L₀) {e e&#x27; : Crossing ι} (h : Chain L₀ (e :: l) L₁)</span>
+<span id="L402"> 402      (h&#x27; : Chain L₀ (e&#x27; :: l&#x27;) L₁) (hl : (e :: l).length ≤ 3) (hl&#x27; : (e&#x27; :: l&#x27;).length ≤ 3)</span>
+<span id="L403"> 403      {a b c : ι} (hab : a ≠ b) (hbc : b ≠ c) (hac : a ≠ c) (hk : L₁ a c = L₀ a c - 1)</span>
+<span id="L404"> 404      (he : e.fst = a ∧ e.snd = b ∨ e.fst = b ∧ e.snd = a)</span>
+<span id="L405"> 405      (he&#x27; : e&#x27;.fst = c ∧ e&#x27;.snd = b ∨ e&#x27;.fst = b ∧ e&#x27;.snd = c) :</span>
+<span id="L406"> 406      ∃ m n, m + n = L₀ a c ∧ e :: l = triangle a b c m n ∧</span>
+<span id="L407"> 407        e&#x27; :: l&#x27; = (triangle a b c m n).reverse := by</span>
+<span id="L408"> 408    have tr : ∀ f, f ∈ e :: l ↔ f ∈ e&#x27; :: l&#x27; := fun f ↦</span>
+<span id="L409"> 409      ⟨fun hf ↦ (h&#x27;.mem_iff h₀ f (h.ne f hf)).2 ((h.mem_iff h₀ f (h.ne f hf)).1 hf),</span>
+<span id="L410"> 410        fun hf ↦ (h.mem_iff h₀ f (h&#x27;.ne f hf)).2 ((h&#x27;.mem_iff h₀ f (h&#x27;.ne f hf)).1 hf)⟩</span>
+<span id="L411"> 411    have hm : (⟨a, c, L₀ a c⟩ : Crossing ι) ∈ e :: l :=</span>
+<span id="L412"> 412      (h.mem_iff h₀ _ hac).2 (by simp only; omega)</span>
+<span id="L413"> 413    have hm&#x27; := (tr _).1 hm</span>
+<span id="L414"> 414    have m₁ : e ∈ e :: l := List.mem_cons_self</span>
+<span id="L415"> 415    have m₂ : e&#x27; ∈ e&#x27; :: l&#x27; := List.mem_cons_self</span>
+<span id="L416"> 416    have m₃ := (tr _).2 m₂</span>
+<span id="L417"> 417    have m₄ := (tr _).1 m₁</span>
+<span id="L418"> 418    obtain ⟨u, v, m⟩ := e</span>
+<span id="L419"> 419    obtain ⟨u&#x27;, v&#x27;, n⟩ := e&#x27;</span>
+<span id="L420"> 420    simp only at he he&#x27;</span>
+<span id="L421"> 421    rcases he with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ &lt;;&gt; rcases he&#x27; with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩</span>
+<span id="L422"> 422    · -- `a` crosses `b` and `c` crosses `b`</span>
+<span id="L423"> 423      rcases h.eq_triangle h₀ hl hac hbc.symm hab hm m₃ with h₁ | h₁ &lt;;&gt;</span>
+<span id="L424"> 424        simp [triangle, hbc, hac] at h₁</span>
+<span id="L425"> 425    · -- `a` crosses `b` and `b` crosses `c`</span>
+<span id="L426"> 426      have key := h.eq_triangle h₀ hl hab hbc hac m₁ m₃</span>
+<span id="L427"> 427      have key&#x27; := h&#x27;.eq_triangle h₀ hl&#x27; hab hbc hac m₄ m₂</span>
+<span id="L428"> 428      have h₂ : (⟨u, v&#x27;, m + n⟩ : Crossing ι) ∈ (⟨u, u&#x27;, m⟩ :: l) := by</span>
+<span id="L429"> 429        rcases key with h₁ | h₁ &lt;;&gt; rw [h₁] &lt;;&gt; simp [triangle]</span>
+<span id="L430"> 430      have h₃ := (h.mem_iff h₀ _ hac).1 h₂</span>
+<span id="L431"> 431      simp only at h₃</span>
+<span id="L432"> 432      refine ⟨m, n, by omega, ?_, ?_⟩</span>
+<span id="L433"> 433      · rcases key with h₁ | h₁</span>
+<span id="L434"> 434        · exact h₁</span>
+<span id="L435"> 435        · simp [triangle, hab] at h₁</span>
+<span id="L436"> 436      · rcases key&#x27; with h₁ | h₁</span>
+<span id="L437"> 437        · simp [triangle, hab.symm] at h₁</span>
+<span id="L438"> 438        · exact h₁</span>
+<span id="L439"> 439    · -- `b` crosses `a` and `c` crosses `b`</span>
+<span id="L440"> 440      have h₂ := h.eq_triangle h₀ hl hbc.symm hab.symm hac.symm m₃ m₁</span>
+<span id="L441"> 441      have h₃ : (⟨u&#x27;, v, n + m⟩ : Crossing ι) ∈ (⟨v&#x27;, v, m⟩ :: l) := by</span>
+<span id="L442"> 442        rcases h₂ with h₁ | h₁ &lt;;&gt; rw [h₁] &lt;;&gt; simp [triangle]</span>
+<span id="L443"> 443      have h₄ := (h.mem_iff h₀ _ hac.symm).1 h₃</span>
+<span id="L444"> 444      have h₅ := h₀.swap _ _ hac</span>
+<span id="L445"> 445      have h₆ := (h.isLevel h₀).swap _ _ hac</span>
+<span id="L446"> 446      simp only at h₄</span>
+<span id="L447"> 447      omega</span>
+<span id="L448"> 448    · -- `b` crosses `a` and `b` crosses `c`</span>
+<span id="L449"> 449      rcases h&#x27;.eq_triangle h₀ hl&#x27; hab.symm hac hbc m₄ hm&#x27; with h₁ | h₁ &lt;;&gt;</span>
+<span id="L450"> 450        simp [triangle, hab.symm, hac.symm] at h₁</span>
+<span id="L451"> 451  </span>
+<span id="L452"> 452  end Chains</span>
+<span id="L453"> 453  end Coulomb</span>
+<span id="L454"> 454  </span>
+<span id="L455"> 455  end</span></pre>

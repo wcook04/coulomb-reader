@@ -1,0 +1,354 @@
+<!doctype html><meta charset="utf-8"><title>DiagramLaws.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import CoulombFloer.DiagramCrossings</span>
+<span id="L9">   9  public import Mathlib.Tactic</span>
+<span id="L10">  10  </span>
+<span id="L11">  11  /-!</span>
+<span id="L12">  12  # Laws for taut strand diagrams</span>
+<span id="L13">  13  </span>
+<span id="L14">  14  What happens to the number of crossings when a crossing of two strands of equal label is resolved,</span>
+<span id="L15">  15  as in the relations of Figure 1(d)-(g). The laws of concatenation and the crossing numbers are in</span>
+<span id="L16">  16  `CoulombFloer.DiagramCrossings`, which this file exports.</span>
+<span id="L17">  17  </span>
+<span id="L18">  18  ## Main statements</span>
+<span id="L19">  19  </span>
+<span id="L20">  20  * `Coulomb.Diag.resolve_totalCross_add_one_le`, `Coulomb.Diag.resolve_sameCross_add_one_le`: a</span>
+<span id="L21">  21    resolved diagram has fewer crossings.</span>
+<span id="L22">  22  * `Coulomb.Diag.resolve_totalCross`: the resolved diagrams in Figure 1(f) and (g) have no crossings.</span>
+<span id="L23">  23  * `Coulomb.Diag.resolve_totalCross_triple`, `Coulomb.Diag.resolve_totalCross_triple_red`: the</span>
+<span id="L24">  24    resolved diagrams in Figure 1(d) and (e) have no crossings.</span>
+<span id="L25">  25  -/</span>
+<span id="L26">  26  </span>
+<span id="L27">  27  @[expose] public noncomputable section</span>
+<span id="L28">  28  </span>
+<span id="L29">  29  open Set</span>
+<span id="L30">  30  open scoped Real</span>
+<span id="L31">  31  </span>
+<span id="L32">  32  namespace Coulomb</span>
+<span id="L33">  33  </span>
+<span id="L34">  34  variable {G : FramedQuiver}</span>
+<span id="L35">  35  </span>
+<span id="L36">  36  namespace Diag</span>
+<span id="L37">  37  </span>
+<span id="L38">  38  /-! ### Resolving a crossing -/</span>
+<span id="L39">  39  </span>
+<span id="L40">  40  theorem uncross_top_left (D : Diag G) (c&#x27; : Config G) (i : Fin G.n) {α β : Fin (G.d i)}</span>
+<span id="L41">  41      (h : α ≠ β) (k : ℤ) :</span>
+<span id="L42">  42      (D.uncross i α β k).top c&#x27; ⟨i, α⟩ = D.top c&#x27; ⟨i, β⟩ + 2 * π * k := by</span>
+<span id="L43">  43    have h&#x27; : (⟨i, α⟩ : Strand G) ≠ ⟨i, β⟩ := fun e ↦ h (eq_of_heq (Sigma.mk.inj e).2)</span>
+<span id="L44">  44    simp only [top, act, uncross, Function.update_self, Function.update_of_ne h&#x27;,</span>
+<span id="L45">  45      Equiv.Perm.mul_apply, Equiv.swap_apply_left]</span>
+<span id="L46">  46    push_cast</span>
+<span id="L47">  47    ring</span>
+<span id="L48">  48  </span>
+<span id="L49">  49  theorem uncross_top_right (D : Diag G) (c&#x27; : Config G) (i : Fin G.n) (α β : Fin (G.d i)) (k : ℤ) :</span>
+<span id="L50">  50      (D.uncross i α β k).top c&#x27; ⟨i, β⟩ = D.top c&#x27; ⟨i, α⟩ - 2 * π * k := by</span>
+<span id="L51">  51    simp only [top, act, uncross, Function.update_self, Equiv.Perm.mul_apply, Equiv.swap_apply_right]</span>
+<span id="L52">  52    push_cast</span>
+<span id="L53">  53    ring</span>
+<span id="L54">  54  </span>
+<span id="L55">  55  theorem uncross_top_of_ne (D : Diag G) (c&#x27; : Config G) (i : Fin G.n) (α β : Fin (G.d i)) (k : ℤ)</span>
+<span id="L56">  56      {s : Strand G} (hα : s ≠ ⟨i, α⟩) (hβ : s ≠ ⟨i, β⟩) :</span>
+<span id="L57">  57      (D.uncross i α β k).top c&#x27; s = D.top c&#x27; s := by</span>
+<span id="L58">  58    obtain ⟨j, γ⟩ := s</span>
+<span id="L59">  59    have hp : (D.uncross i α β k).perm j γ = D.perm j γ := by</span>
+<span id="L60">  60      by_cases hj : j = i</span>
+<span id="L61">  61      · subst hj</span>
+<span id="L62">  62        have h₁ : γ ≠ α := fun e ↦ hα (by rw [e])</span>
+<span id="L63">  63        have h₂ : γ ≠ β := fun e ↦ hβ (by rw [e])</span>
+<span id="L64">  64        simp only [uncross, Function.update_self, Equiv.Perm.mul_apply,</span>
+<span id="L65">  65          Equiv.swap_apply_of_ne_of_ne h₁ h₂]</span>
+<span id="L66">  66      · simp only [uncross, Function.update_of_ne hj]</span>
+<span id="L67">  67    have hw : (D.uncross i α β k).wind ⟨j, γ⟩ = D.wind ⟨j, γ⟩ := by</span>
+<span id="L68">  68      simp only [uncross, Function.update_of_ne hα, Function.update_of_ne hβ]</span>
+<span id="L69">  69    simp only [top, act, hp, hw]</span>
+<span id="L70">  70  </span>
+<span id="L71">  71  section Resolve</span>
+<span id="L72">  72  </span>
+<span id="L73">  73  variable {D : Diag G} {c c&#x27; : Config G} {i : Fin G.n} {α β : Fin (G.d i)}</span>
+<span id="L74">  74  </span>
+<span id="L75">  75  /-- The resolved strands do not cross each other. -/</span>
+<span id="L76">  76  theorem resolve_cross_self (h : α ≠ β) (hc : D.CrossesRight c c&#x27; ⟨i, α⟩ ⟨i, β⟩) :</span>
+<span id="L77">  77      (D.resolve c i α β).cross c c&#x27; ⟨i, α⟩ ⟨i, β⟩ = 0 := by</span>
+<span id="L78">  78    have h&#x27; : (⟨i, α⟩ : Strand G) ≠ ⟨i, β⟩ := fun e ↦ h (eq_of_heq (Sigma.mk.inj e).2)</span>
+<span id="L79">  79    unfold CrossesRight at hc</span>
+<span id="L80">  80    unfold cross resolve</span>
+<span id="L81">  81    rw [uncross_top_left D c&#x27; i h, uncross_top_right]</span>
+<span id="L82">  82    generalize level (c.ang ⟨i, α⟩ - c.ang ⟨i, β⟩) = k at *</span>
+<span id="L83">  83    have e : D.top c&#x27; ⟨i, β⟩ + 2 * π * k - (D.top c&#x27; ⟨i, α⟩ - 2 * π * k) =</span>
+<span id="L84">  84        -(D.top c&#x27; ⟨i, α⟩ - D.top c&#x27; ⟨i, β⟩) + 2 * π * (2 * k : ℤ) := by</span>
+<span id="L85">  85      push_cast</span>
+<span id="L86">  86      ring</span>
+<span id="L87">  87    rw [e, level_add_int, level_neg (D.top_sub_ne c&#x27; h&#x27;), hc]</span>
+<span id="L88">  88    omega</span>
+<span id="L89">  89  </span>
+<span id="L90">  90  /-- The levels of two strands that cross, relative to a third strand, which is at `x` at the bottom</span>
+<span id="L91">  91  and at `x&#x27;` at the top. -/</span>
+<span id="L92">  92  private theorem levels (hc : D.CrossesRight c c&#x27; ⟨i, α⟩ ⟨i, β⟩) (x x&#x27; : ℝ) :</span>
+<span id="L93">  93      let k := level (c.ang ⟨i, α⟩ - c.ang ⟨i, β⟩)</span>
+<span id="L94">  94      (k + level (c.ang ⟨i, β⟩ - x) ≤ level (c.ang ⟨i, α⟩ - x) ∧</span>
+<span id="L95">  95        level (c.ang ⟨i, α⟩ - x) ≤ k + level (c.ang ⟨i, β⟩ - x) + 1) ∧</span>
+<span id="L96">  96      k - 1 + level (D.top c&#x27; ⟨i, β⟩ - x&#x27;) ≤ level (D.top c&#x27; ⟨i, α⟩ - x&#x27;) ∧</span>
+<span id="L97">  97        level (D.top c&#x27; ⟨i, α⟩ - x&#x27;) ≤ k + level (D.top c&#x27; ⟨i, β⟩ - x&#x27;) := by</span>
+<span id="L98">  98    unfold CrossesRight at hc</span>
+<span id="L99">  99    have h₁ := level_add_le (c.ang ⟨i, α⟩ - c.ang ⟨i, β⟩) (c.ang ⟨i, β⟩ - x)</span>
+<span id="L100"> 100    have h₂ := level_add_le_add_one (c.ang ⟨i, α⟩ - c.ang ⟨i, β⟩) (c.ang ⟨i, β⟩ - x)</span>
+<span id="L101"> 101    have h₃ := level_add_le (D.top c&#x27; ⟨i, α⟩ - D.top c&#x27; ⟨i, β⟩) (D.top c&#x27; ⟨i, β⟩ - x&#x27;)</span>
+<span id="L102"> 102    have h₄ := level_add_le_add_one (D.top c&#x27; ⟨i, α⟩ - D.top c&#x27; ⟨i, β⟩) (D.top c&#x27; ⟨i, β⟩ - x&#x27;)</span>
+<span id="L103"> 103    rw [sub_add_sub_cancel] at h₁ h₂ h₃ h₄</span>
+<span id="L104"> 104    refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ &lt;;&gt; omega</span>
+<span id="L105"> 105  </span>
+<span id="L106"> 106  /-- The two resolved strands cross a third strand at most as often as the two strands before. If</span>
+<span id="L107"> 107  these cross the third strand in opposite directions, two crossings are lost. -/</span>
+<span id="L108"> 108  theorem resolve_cross_add_le (h : α ≠ β) (hc : D.CrossesRight c c&#x27; ⟨i, α⟩ ⟨i, β⟩) {s : Strand G}</span>
+<span id="L109"> 109      (hα : s ≠ ⟨i, α⟩) (hβ : s ≠ ⟨i, β⟩) :</span>
+<span id="L110"> 110      (D.resolve c i α β).cross c c&#x27; ⟨i, α⟩ s + (D.resolve c i α β).cross c c&#x27; ⟨i, β⟩ s +</span>
+<span id="L111"> 111          (if D.signed c c&#x27; ⟨i, α⟩ s &lt; 0 ∧ 0 &lt; D.signed c c&#x27; ⟨i, β⟩ s then 2 else 0) ≤</span>
+<span id="L112"> 112        D.cross c c&#x27; ⟨i, α⟩ s + D.cross c c&#x27; ⟨i, β⟩ s := by</span>
+<span id="L113"> 113    have hl := levels hc (c.ang s) (D.top c&#x27; s)</span>
+<span id="L114"> 114    unfold cross signed resolve</span>
+<span id="L115"> 115    rw [uncross_top_left D c&#x27; i h, uncross_top_right, uncross_top_of_ne D c&#x27; i α β _ hα hβ,</span>
+<span id="L116"> 116      add_sub_right_comm, sub_right_comm, level_add_int]</span>
+<span id="L117"> 117    have e : ∀ k : ℤ, level (D.top c&#x27; ⟨i, α⟩ - D.top c&#x27; s - 2 * π * k) =</span>
+<span id="L118"> 118        level (D.top c&#x27; ⟨i, α⟩ - D.top c&#x27; s) - k := fun k ↦ by</span>
+<span id="L119"> 119      have := level_add_int (D.top c&#x27; ⟨i, α⟩ - D.top c&#x27; s) (-k)</span>
+<span id="L120"> 120      push_cast at this</span>
+<span id="L121"> 121      rw [sub_eq_add_neg _ (2 * π * (k : ℝ)), ← mul_neg, this, ← sub_eq_add_neg]</span>
+<span id="L122"> 122    rw [e]</span>
+<span id="L123"> 123    simp only at hl</span>
+<span id="L124"> 124    split_ifs &lt;;&gt; omega</span>
+<span id="L125"> 125  </span>
+<span id="L126"> 126  /-- The analogue of `Coulomb.Diag.resolve_cross_add_le` for a red strand. -/</span>
+<span id="L127"> 127  theorem resolve_crossRed_add_le (h : α ≠ β) (hc : D.CrossesRight c c&#x27; ⟨i, α⟩ ⟨i, β⟩) (r : G.Red) :</span>
+<span id="L128"> 128      (D.resolve c i α β).crossRed c c&#x27; ⟨i, α⟩ r + (D.resolve c i α β).crossRed c c&#x27; ⟨i, β⟩ r +</span>
+<span id="L129"> 129          (if D.signedRed c c&#x27; ⟨i, α⟩ r &lt; 0 ∧ 0 &lt; D.signedRed c c&#x27; ⟨i, β⟩ r then 2 else 0) ≤</span>
+<span id="L130"> 130        D.crossRed c c&#x27; ⟨i, α⟩ r + D.crossRed c c&#x27; ⟨i, β⟩ r := by</span>
+<span id="L131"> 131    have hl := levels hc (G.redAng r) (G.redAng r)</span>
+<span id="L132"> 132    unfold crossRed signedRed resolve</span>
+<span id="L133"> 133    rw [uncross_top_left D c&#x27; i h, uncross_top_right, add_sub_right_comm, sub_right_comm,</span>
+<span id="L134"> 134      level_add_int]</span>
+<span id="L135"> 135    have e : ∀ k : ℤ, level (D.top c&#x27; ⟨i, α⟩ - G.redAng r - 2 * π * k) =</span>
+<span id="L136"> 136        level (D.top c&#x27; ⟨i, α⟩ - G.redAng r) - k := fun k ↦ by</span>
+<span id="L137"> 137      have := level_add_int (D.top c&#x27; ⟨i, α⟩ - G.redAng r) (-k)</span>
+<span id="L138"> 138      push_cast at this</span>
+<span id="L139"> 139      rw [sub_eq_add_neg _ (2 * π * (k : ℝ)), ← mul_neg, this, ← sub_eq_add_neg]</span>
+<span id="L140"> 140    rw [e]</span>
+<span id="L141"> 141    simp only at hl</span>
+<span id="L142"> 142    split_ifs &lt;;&gt; omega</span>
+<span id="L143"> 143  </span>
+<span id="L144"> 144  theorem resolve_cross_of_ne {a b : Strand G} (haα : a ≠ ⟨i, α⟩) (haβ : a ≠ ⟨i, β⟩)</span>
+<span id="L145"> 145      (hbα : b ≠ ⟨i, α⟩) (hbβ : b ≠ ⟨i, β⟩) :</span>
+<span id="L146"> 146      (D.resolve c i α β).cross c c&#x27; a b = D.cross c c&#x27; a b := by</span>
+<span id="L147"> 147    unfold cross resolve</span>
+<span id="L148"> 148    rw [uncross_top_of_ne D c&#x27; i α β _ haα haβ, uncross_top_of_ne D c&#x27; i α β _ hbα hbβ]</span>
+<span id="L149"> 149  </span>
+<span id="L150"> 150  theorem resolve_crossRed_of_ne {a : Strand G} (haα : a ≠ ⟨i, α⟩) (haβ : a ≠ ⟨i, β⟩) (r : G.Red) :</span>
+<span id="L151"> 151      (D.resolve c i α β).crossRed c c&#x27; a r = D.crossRed c c&#x27; a r := by</span>
+<span id="L152"> 152    unfold crossRed resolve</span>
+<span id="L153"> 153    rw [uncross_top_of_ne D c&#x27; i α β _ haα haβ]</span>
+<span id="L154"> 154  </span>
+<span id="L155"> 155  /-- The number of crossings that are lost when a crossing is resolved is at least 1, and 2 more for</span>
+<span id="L156"> 156  every strand that the two resolved strands cross in opposite directions. -/</span>
+<span id="L157"> 157  theorem resolve_totalCross_add_le (h : α ≠ β) (hc : D.CrossesRight c c&#x27; ⟨i, α⟩ ⟨i, β⟩) :</span>
+<span id="L158"> 158      (D.resolve c i α β).totalCross c c&#x27; + 1 +</span>
+<span id="L159"> 159          (∑ s ∈ others (⟨i, α⟩ : Strand G) ⟨i, β⟩,</span>
+<span id="L160"> 160            if D.signed c c&#x27; ⟨i, α⟩ s &lt; 0 ∧ 0 &lt; D.signed c c&#x27; ⟨i, β⟩ s then 2 else 0) +</span>
+<span id="L161"> 161          (∑ r : G.Red,</span>
+<span id="L162"> 162            if D.signedRed c c&#x27; ⟨i, α⟩ r &lt; 0 ∧ 0 &lt; D.signedRed c c&#x27; ⟨i, β⟩ r then 2 else 0) ≤</span>
+<span id="L163"> 163        D.totalCross c c&#x27; := by</span>
+<span id="L164"> 164    have h&#x27; : (⟨i, α⟩ : Strand G) ≠ ⟨i, β⟩ := fun e ↦ h (eq_of_heq (Sigma.mk.inj e).2)</span>
+<span id="L165"> 165    have key := sum_eq_add_others h&#x27;</span>
+<span id="L166"> 166    have h₁ := sum_strandPairs_split (D.cross c c&#x27;) (D.cross_comm&#x27; c c&#x27;) (D.cross_self c c&#x27;) h&#x27;</span>
+<span id="L167"> 167    have h₂ := sum_strandPairs_split ((D.resolve c i α β).cross c c&#x27;)</span>
+<span id="L168"> 168      ((D.resolve c i α β).cross_comm&#x27; c c&#x27;) ((D.resolve c i α β).cross_self c c&#x27;) h&#x27;</span>
+<span id="L169"> 169    rw [resolve_cross_self h hc] at h₂</span>
+<span id="L170"> 170    rw [hc.cross_eq_one] at h₁</span>
+<span id="L171"> 171    have h₃ := Finset.sum_le_sum fun s (hs : s ∈ others (⟨i, α⟩ : Strand G) ⟨i, β⟩) ↦</span>
+<span id="L172"> 172      resolve_cross_add_le h hc (mem_others.1 hs).1 (mem_others.1 hs).2</span>
+<span id="L173"> 173    rw [Finset.sum_add_distrib] at h₃</span>
+<span id="L174"> 174    have h₄ : ∑ a ∈ others (⟨i, α⟩ : Strand G) ⟨i, β⟩,</span>
+<span id="L175"> 175        ∑ b ∈ others (⟨i, α⟩ : Strand G) ⟨i, β⟩,</span>
+<span id="L176"> 176          (D.resolve c i α β).cross c c&#x27; a b =</span>
+<span id="L177"> 177        ∑ a ∈ others (⟨i, α⟩ : Strand G) ⟨i, β⟩,</span>
+<span id="L178"> 178        ∑ b ∈ others (⟨i, α⟩ : Strand G) ⟨i, β⟩, D.cross c c&#x27; a b :=</span>
+<span id="L179"> 179      Finset.sum_congr rfl fun a ha ↦ Finset.sum_congr rfl fun b hb ↦</span>
+<span id="L180"> 180        resolve_cross_of_ne (mem_others.1 ha).1 (mem_others.1 ha).2 (mem_others.1 hb).1</span>
+<span id="L181"> 181          (mem_others.1 hb).2</span>
+<span id="L182"> 182    have h₅ := key fun a ↦ ∑ r, D.crossRed c c&#x27; a r</span>
+<span id="L183"> 183    have h₆ := key fun a ↦ ∑ r, (D.resolve c i α β).crossRed c c&#x27; a r</span>
+<span id="L184"> 184    have h₇ : ∑ a ∈ others (⟨i, α⟩ : Strand G) ⟨i, β⟩,</span>
+<span id="L185"> 185        ∑ r, (D.resolve c i α β).crossRed c c&#x27; a r =</span>
+<span id="L186"> 186        ∑ a ∈ others (⟨i, α⟩ : Strand G) ⟨i, β⟩, ∑ r, D.crossRed c c&#x27; a r :=</span>
+<span id="L187"> 187      Finset.sum_congr rfl fun a ha ↦ Finset.sum_congr rfl fun r _ ↦</span>
+<span id="L188"> 188        resolve_crossRed_of_ne (mem_others.1 ha).1 (mem_others.1 ha).2 r</span>
+<span id="L189"> 189    have h₈ := Finset.sum_le_sum fun r (_ : r ∈ (Finset.univ : Finset G.Red)) ↦</span>
+<span id="L190"> 190      resolve_crossRed_add_le h hc r</span>
+<span id="L191"> 191    simp only [Finset.sum_add_distrib] at h₈</span>
+<span id="L192"> 192    unfold totalCross</span>
+<span id="L193"> 193    omega</span>
+<span id="L194"> 194  </span>
+<span id="L195"> 195  /-- Resolving a crossing lowers the number of all crossings. -/</span>
+<span id="L196"> 196  theorem resolve_totalCross_add_one_le (h : α ≠ β) (hc : D.CrossesRight c c&#x27; ⟨i, α⟩ ⟨i, β⟩) :</span>
+<span id="L197"> 197      (D.resolve c i α β).totalCross c c&#x27; + 1 ≤ D.totalCross c c&#x27; := by</span>
+<span id="L198"> 198    have := resolve_totalCross_add_le h hc</span>
+<span id="L199"> 199    omega</span>
+<span id="L200"> 200  </span>
+<span id="L201"> 201  /-- If a diagram has one crossing, and it is between two strands of equal label, then the resolved</span>
+<span id="L202"> 202  diagram has no crossing. So the last terms of Figure 1(f) and (g) are elementary diagrams. -/</span>
+<span id="L203"> 203  theorem resolve_totalCross (hD : D.totalCross c c&#x27; = 1) (h : α ≠ β)</span>
+<span id="L204"> 204      (hc : D.CrossesRight c c&#x27; ⟨i, α⟩ ⟨i, β⟩) : (D.resolve c i α β).totalCross c c&#x27; = 0 := by</span>
+<span id="L205"> 205    have := resolve_totalCross_add_one_le h hc</span>
+<span id="L206"> 206    omega</span>
+<span id="L207"> 207  </span>
+<span id="L208"> 208  /-- Resolving a crossing lowers the number of crossings of equal label. -/</span>
+<span id="L209"> 209  theorem resolve_sameCross_add_one_le (h : α ≠ β) (hc : D.CrossesRight c c&#x27; ⟨i, α⟩ ⟨i, β⟩) :</span>
+<span id="L210"> 210      (D.resolve c i α β).sameCross c c&#x27; + 1 ≤ D.sameCross c c&#x27; := by</span>
+<span id="L211"> 211    have h&#x27; : (⟨i, α⟩ : Strand G) ≠ ⟨i, β⟩ := fun e ↦ h (eq_of_heq (Sigma.mk.inj e).2)</span>
+<span id="L212"> 212    have split := fun F : Diag G ↦</span>
+<span id="L213"> 213      sum_strandPairs_split (fun p q ↦ if p.1 = q.1 then F.cross c c&#x27; p q else 0)</span>
+<span id="L214"> 214        (fun p q ↦ by simp only [eq_comm (a := p.1), F.cross_comm&#x27; c c&#x27; p q]) (fun p ↦ by simp) h&#x27;</span>
+<span id="L215"> 215    have h₁ := split D</span>
+<span id="L216"> 216    have h₂ := split (D.resolve c i α β)</span>
+<span id="L217"> 217    simp only [ite_true, resolve_cross_self h hc] at h₂</span>
+<span id="L218"> 218    simp only [ite_true, hc.cross_eq_one] at h₁</span>
+<span id="L219"> 219    have h₃ : ∑ s ∈ others (⟨i, α⟩ : Strand G) ⟨i, β⟩,</span>
+<span id="L220"> 220        ((if i = s.1 then (D.resolve c i α β).cross c c&#x27; ⟨i, α⟩ s else 0) +</span>
+<span id="L221"> 221          if i = s.1 then (D.resolve c i α β).cross c c&#x27; ⟨i, β⟩ s else 0) ≤</span>
+<span id="L222"> 222        ∑ s ∈ others (⟨i, α⟩ : Strand G) ⟨i, β⟩,</span>
+<span id="L223"> 223        ((if i = s.1 then D.cross c c&#x27; ⟨i, α⟩ s else 0) +</span>
+<span id="L224"> 224          if i = s.1 then D.cross c c&#x27; ⟨i, β⟩ s else 0) := by</span>
+<span id="L225"> 225      refine Finset.sum_le_sum fun s hs ↦ ?_</span>
+<span id="L226"> 226      have := resolve_cross_add_le h hc (mem_others.1 hs).1 (mem_others.1 hs).2</span>
+<span id="L227"> 227      by_cases his : i = s.1</span>
+<span id="L228"> 228      · simp only [ite_eq_left his]</span>
+<span id="L229"> 229        omega</span>
+<span id="L230"> 230      · simp only [ite_eq_right his, le_refl]</span>
+<span id="L231"> 231    have h₄ : ∑ a ∈ others (⟨i, α⟩ : Strand G) ⟨i, β⟩,</span>
+<span id="L232"> 232        ∑ b ∈ others (⟨i, α⟩ : Strand G) ⟨i, β⟩,</span>
+<span id="L233"> 233          (if a.1 = b.1 then (D.resolve c i α β).cross c c&#x27; a b else 0) =</span>
+<span id="L234"> 234        ∑ a ∈ others (⟨i, α⟩ : Strand G) ⟨i, β⟩,</span>
+<span id="L235"> 235        ∑ b ∈ others (⟨i, α⟩ : Strand G) ⟨i, β⟩,</span>
+<span id="L236"> 236          (if a.1 = b.1 then D.cross c c&#x27; a b else 0) :=</span>
+<span id="L237"> 237      Finset.sum_congr rfl fun a ha ↦ Finset.sum_congr rfl fun b hb ↦ by</span>
+<span id="L238"> 238        rw [resolve_cross_of_ne (mem_others.1 ha).1 (mem_others.1 ha).2 (mem_others.1 hb).1</span>
+<span id="L239"> 239          (mem_others.1 hb).2]</span>
+<span id="L240"> 240    rw [sameCross_eq, sameCross_eq]</span>
+<span id="L241"> 241    omega</span>
+<span id="L242"> 242  </span>
+<span id="L243"> 243  end Resolve</span>
+<span id="L244"> 244  </span>
+<span id="L245"> 245  /-! ### The triple crossings of Figure 1(d) and (e) -/</span>
+<span id="L246"> 246  </span>
+<span id="L247"> 247  theorem cross_comp_of_totalCross {D E : Diag G} {c₁ c₂ c₃ : Config G}</span>
+<span id="L248"> 248      (h : (D.comp E).totalCross c₁ c₃ = D.totalCross c₁ c₂ + E.totalCross c₂ c₃)</span>
+<span id="L249"> 249      (p q : Strand G) : (D.comp E).cross c₁ c₃ p q =</span>
+<span id="L250"> 250        D.cross c₁ c₂ p q + E.cross c₂ c₃ (D.act p) (D.act q) := by</span>
+<span id="L251"> 251    by_cases hpq : p = q</span>
+<span id="L252"> 252    · simp [hpq]</span>
+<span id="L253"> 253    · have h₁ := two_mul_bigon D E c₁ c₂ c₃ p q</span>
+<span id="L254"> 254      rw [((totalCross_comp_eq_iff D E c₁ c₂ c₃).1 h).1 p q hpq] at h₁</span>
+<span id="L255"> 255      omega</span>
+<span id="L256"> 256  </span>
+<span id="L257"> 257  theorem crossRed_comp_of_totalCross {D E : Diag G} {c₁ c₂ c₃ : Config G}</span>
+<span id="L258"> 258      (h : (D.comp E).totalCross c₁ c₃ = D.totalCross c₁ c₂ + E.totalCross c₂ c₃)</span>
+<span id="L259"> 259      (p : Strand G) (r : G.Red) : (D.comp E).crossRed c₁ c₃ p r =</span>
+<span id="L260"> 260        D.crossRed c₁ c₂ p r + E.crossRed c₂ c₃ (D.act p) r := by</span>
+<span id="L261"> 261    have h₁ := two_mul_bigonRed D E c₁ c₂ c₃ p r</span>
+<span id="L262"> 262    rw [((totalCross_comp_eq_iff D E c₁ c₂ c₃).1 h).2 p r] at h₁</span>
+<span id="L263"> 263    omega</span>
+<span id="L264"> 264  </span>
+<span id="L265"> 265  /-- The case of Figure 1(d). A taut diagram `F` with three crossings begins with the crossing of</span>
+<span id="L266"> 266  `(i, α)` and `s` in one word, and with the crossing of `(i, β)` and `s` in another. If `(i, α)`</span>
+<span id="L267"> 267  crosses `(i, β)` from left to right, then the diagram in which this crossing is resolved has no</span>
+<span id="L268"> 268  crossings. -/</span>
+<span id="L269"> 269  theorem resolve_totalCross_triple {D D&#x27; E E&#x27; F : Diag G} {c c₁ c₂ c&#x27; : Config G}</span>
+<span id="L270"> 270      (hF : D.comp D&#x27; = F) (hF&#x27; : E.comp E&#x27; = F)</span>
+<span id="L271"> 271      (hT : F.totalCross c c&#x27; = D.totalCross c c₁ + D&#x27;.totalCross c₁ c&#x27;)</span>
+<span id="L272"> 272      (hT&#x27; : F.totalCross c c&#x27; = E.totalCross c c₂ + E&#x27;.totalCross c₂ c&#x27;)</span>
+<span id="L273"> 273      (h3 : F.totalCross c c&#x27; = 3) (h : D.totalCross c c₁ ≤ 1) (h&#x27; : E.totalCross c c₂ ≤ 1)</span>
+<span id="L274"> 274      {i : Fin G.n} {α β : Fin (G.d i)} (hαβ : α ≠ β) {s : Strand G} (hs : s.1 ≠ i)</span>
+<span id="L275"> 275      (hc : F.CrossesRight c c&#x27; ⟨i, α⟩ ⟨i, β⟩) (hD : D.cross c c₁ ⟨i, α⟩ s = 1)</span>
+<span id="L276"> 276      (hE : E.cross c c₂ ⟨i, β⟩ s = 1) : (F.resolve c i α β).totalCross c c&#x27; = 0 := by</span>
+<span id="L277"> 277    have hne : (⟨i, α⟩ : Strand G) ≠ ⟨i, β⟩ := fun e ↦ hαβ (eq_of_heq (Sigma.mk.inj e).2)</span>
+<span id="L278"> 278    have hsα : s ≠ ⟨i, α⟩ := fun e ↦ hs (by rw [e])</span>
+<span id="L279"> 279    have hsβ : s ≠ ⟨i, β⟩ := fun e ↦ hs (by rw [e])</span>
+<span id="L280"> 280    have a₁ := D.cross_add_cross_le_totalCross c c₁ hne hsα hsβ</span>
+<span id="L281"> 281    have a₂ := E.cross_add_cross_le_totalCross c c₂ hne hsα hsβ</span>
+<span id="L282"> 282    have b₁ := cross_comp_of_totalCross (hF.symm ▸ hT) ⟨i, α⟩ s</span>
+<span id="L283"> 283    have b₂ := cross_comp_of_totalCross (hF&#x27;.symm ▸ hT&#x27;) ⟨i, β⟩ s</span>
+<span id="L284"> 284    have s₁ := signed_comp D D&#x27; c c₁ c&#x27; ⟨i, α⟩ s</span>
+<span id="L285"> 285    have s₂ := signed_comp E E&#x27; c c₂ c&#x27; ⟨i, β⟩ s</span>
+<span id="L286"> 286    rw [hF] at b₁ s₁</span>
+<span id="L287"> 287    rw [hF&#x27;] at b₂ s₂</span>
+<span id="L288"> 288    have hopp : F.signed c c&#x27; ⟨i, α⟩ s &lt; 0 ∧ 0 &lt; F.signed c c&#x27; ⟨i, β⟩ s := by</span>
+<span id="L289"> 289      have l₁ := level_add_le (c.ang ⟨i, α⟩ - c.ang ⟨i, β⟩) (c.ang ⟨i, β⟩ - c.ang s)</span>
+<span id="L290"> 290      have l₂ := level_add_le_add_one (c.ang ⟨i, α⟩ - c.ang ⟨i, β⟩) (c.ang ⟨i, β⟩ - c.ang s)</span>
+<span id="L291"> 291      have l₃ := (levels hc (c.ang s) (F.top c&#x27; s)).2</span>
+<span id="L292"> 292      have l₄ := level_add_le (D.top c₁ ⟨i, α⟩ - D.top c₁ ⟨i, β⟩) (D.top c₁ ⟨i, β⟩ - D.top c₁ s)</span>
+<span id="L293"> 293      have l₅ := level_add_le_add_one (D.top c₁ ⟨i, α⟩ - D.top c₁ ⟨i, β⟩)</span>
+<span id="L294"> 294        (D.top c₁ ⟨i, β⟩ - D.top c₁ s)</span>
+<span id="L295"> 295      have l₆ := level_add_le (E.top c₂ ⟨i, α⟩ - E.top c₂ ⟨i, β⟩) (E.top c₂ ⟨i, β⟩ - E.top c₂ s)</span>
+<span id="L296"> 296      have l₇ := level_add_le_add_one (E.top c₂ ⟨i, α⟩ - E.top c₂ ⟨i, β⟩)</span>
+<span id="L297"> 297        (E.top c₂ ⟨i, β⟩ - E.top c₂ s)</span>
+<span id="L298"> 298      rw [sub_add_sub_cancel] at l₁ l₂ l₄ l₅ l₆ l₇</span>
+<span id="L299"> 299      simp only [← natAbs_signed] at *</span>
+<span id="L300"> 300      unfold signed at *</span>
+<span id="L301"> 301      omega</span>
+<span id="L302"> 302    have := Finset.single_le_sum (f := fun s ↦</span>
+<span id="L303"> 303      if F.signed c c&#x27; ⟨i, α⟩ s &lt; 0 ∧ 0 &lt; F.signed c c&#x27; ⟨i, β⟩ s then 2 else 0)</span>
+<span id="L304"> 304      (fun _ _ ↦ Nat.zero_le _)</span>
+<span id="L305"> 305      (mem_others.2 ⟨hsα, hsβ⟩)</span>
+<span id="L306"> 306    simp only [hopp, and_self, ite_true] at this</span>
+<span id="L307"> 307    have t := resolve_totalCross_add_le hαβ hc</span>
+<span id="L308"> 308    omega</span>
+<span id="L309"> 309  </span>
+<span id="L310"> 310  /-- The case of Figure 1(e): the analogue of `Coulomb.Diag.resolve_totalCross_triple` for a red</span>
+<span id="L311"> 311  strand. -/</span>
+<span id="L312"> 312  theorem resolve_totalCross_triple_red {D D&#x27; E E&#x27; F : Diag G} {c c₁ c₂ c&#x27; : Config G}</span>
+<span id="L313"> 313      (hF : D.comp D&#x27; = F) (hF&#x27; : E.comp E&#x27; = F)</span>
+<span id="L314"> 314      (hT : F.totalCross c c&#x27; = D.totalCross c c₁ + D&#x27;.totalCross c₁ c&#x27;)</span>
+<span id="L315"> 315      (hT&#x27; : F.totalCross c c&#x27; = E.totalCross c c₂ + E&#x27;.totalCross c₂ c&#x27;)</span>
+<span id="L316"> 316      (h3 : F.totalCross c c&#x27; = 3) (h : D.totalCross c c₁ ≤ 1) (h&#x27; : E.totalCross c c₂ ≤ 1)</span>
+<span id="L317"> 317      {i : Fin G.n} {α β : Fin (G.d i)} (hαβ : α ≠ β) {r : G.Red}</span>
+<span id="L318"> 318      (hc : F.CrossesRight c c&#x27; ⟨i, α⟩ ⟨i, β⟩) (hD : D.crossRed c c₁ ⟨i, α⟩ r = 1)</span>
+<span id="L319"> 319      (hE : E.crossRed c c₂ ⟨i, β⟩ r = 1) : (F.resolve c i α β).totalCross c c&#x27; = 0 := by</span>
+<span id="L320"> 320    have hne : (⟨i, α⟩ : Strand G) ≠ ⟨i, β⟩ := fun e ↦ hαβ (eq_of_heq (Sigma.mk.inj e).2)</span>
+<span id="L321"> 321    have a₁ := D.cross_add_crossRed_le_totalCross c c₁ r hne</span>
+<span id="L322"> 322    have a₂ := E.cross_add_crossRed_le_totalCross c c₂ r hne</span>
+<span id="L323"> 323    have b₁ := crossRed_comp_of_totalCross (hF.symm ▸ hT) ⟨i, α⟩ r</span>
+<span id="L324"> 324    have b₂ := crossRed_comp_of_totalCross (hF&#x27;.symm ▸ hT&#x27;) ⟨i, β⟩ r</span>
+<span id="L325"> 325    have s₁ := signedRed_comp D D&#x27; c c₁ c&#x27; ⟨i, α⟩ r</span>
+<span id="L326"> 326    have s₂ := signedRed_comp E E&#x27; c c₂ c&#x27; ⟨i, β⟩ r</span>
+<span id="L327"> 327    rw [hF] at b₁ s₁</span>
+<span id="L328"> 328    rw [hF&#x27;] at b₂ s₂</span>
+<span id="L329"> 329    have hopp : F.signedRed c c&#x27; ⟨i, α⟩ r &lt; 0 ∧ 0 &lt; F.signedRed c c&#x27; ⟨i, β⟩ r := by</span>
+<span id="L330"> 330      have l₁ := level_add_le (c.ang ⟨i, α⟩ - c.ang ⟨i, β⟩) (c.ang ⟨i, β⟩ - G.redAng r)</span>
+<span id="L331"> 331      have l₂ := level_add_le_add_one (c.ang ⟨i, α⟩ - c.ang ⟨i, β⟩) (c.ang ⟨i, β⟩ - G.redAng r)</span>
+<span id="L332"> 332      have l₃ := (levels hc (G.redAng r) (G.redAng r)).2</span>
+<span id="L333"> 333      have l₄ := level_add_le (D.top c₁ ⟨i, α⟩ - D.top c₁ ⟨i, β⟩) (D.top c₁ ⟨i, β⟩ - G.redAng r)</span>
+<span id="L334"> 334      have l₅ := level_add_le_add_one (D.top c₁ ⟨i, α⟩ - D.top c₁ ⟨i, β⟩)</span>
+<span id="L335"> 335        (D.top c₁ ⟨i, β⟩ - G.redAng r)</span>
+<span id="L336"> 336      have l₆ := level_add_le (E.top c₂ ⟨i, α⟩ - E.top c₂ ⟨i, β⟩) (E.top c₂ ⟨i, β⟩ - G.redAng r)</span>
+<span id="L337"> 337      have l₇ := level_add_le_add_one (E.top c₂ ⟨i, α⟩ - E.top c₂ ⟨i, β⟩)</span>
+<span id="L338"> 338        (E.top c₂ ⟨i, β⟩ - G.redAng r)</span>
+<span id="L339"> 339      rw [sub_add_sub_cancel] at l₁ l₂ l₄ l₅ l₆ l₇</span>
+<span id="L340"> 340      simp only [← natAbs_signed, ← natAbs_signedRed] at *</span>
+<span id="L341"> 341      unfold signedRed signed at *</span>
+<span id="L342"> 342      omega</span>
+<span id="L343"> 343    have := Finset.single_le_sum (f := fun r ↦</span>
+<span id="L344"> 344      if F.signedRed c c&#x27; ⟨i, α⟩ r &lt; 0 ∧ 0 &lt; F.signedRed c c&#x27; ⟨i, β⟩ r then 2 else 0)</span>
+<span id="L345"> 345      (fun _ _ ↦ Nat.zero_le _) (Finset.mem_univ r)</span>
+<span id="L346"> 346    simp only [hopp, and_self, ite_true] at this</span>
+<span id="L347"> 347    have t := resolve_totalCross_add_le hαβ hc</span>
+<span id="L348"> 348    omega</span>
+<span id="L349"> 349  </span>
+<span id="L350"> 350  end Diag</span>
+<span id="L351"> 351  </span>
+<span id="L352"> 352  end Coulomb</span>
+<span id="L353"> 353  </span>
+<span id="L354"> 354  end</span></pre>

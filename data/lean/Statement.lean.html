@@ -1,0 +1,194 @@
+<!doctype html><meta charset="utf-8"><title>Statement.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import CoulombFloer.Concat</span>
+<span id="L9">   9  public import CoulombFloer.KLRW</span>
+<span id="L10">  10  public import CoulombFloer.Model</span>
+<span id="L11">  11  public import Mathlib.Data.ZMod.Basic</span>
+<span id="L12">  12  public import Mathlib.RingTheory.Smooth.Basic</span>
+<span id="L13">  13  </span>
+<span id="L14">  14  /-!</span>
+<span id="L15">  15  # The main theorem</span>
+<span id="L16">  16  </span>
+<span id="L17">  17  Theorem 1.7 of M. Aganagic, I. Danilenko, Y. Li, V. Shende and P. Zhou, *Quiver Hecke algebras from</span>
+<span id="L18">  18  Floer homology in Coulomb branches* (arXiv:2406.04258): if the multiplicative Coulomb branch</span>
+<span id="L19">  19  `M^×(Γ, d)` is smooth, the cylindrical KLRW category embeds in its Fukaya category with the</span>
+<span id="L20">  20  potential `W`, and a configuration `c` goes to the Lagrangian `T_c`. The two counts of triangles</span>
+<span id="L21">  21  that the paper proves first, in the complement of all divisors (Section 5) and in the complement of</span>
+<span id="L22">  22  the root divisor (Section 7), are stated separately.</span>
+<span id="L23">  23  </span>
+<span id="L24">  24  ## Main definitions</span>
+<span id="L25">  25  </span>
+<span id="L26">  26  * `Coulomb.Stage1`: the triangles that miss all divisors.</span>
+<span id="L27">  27  * `Coulomb.Stage2`: the triangles that miss the root divisor.</span>
+<span id="L28">  28  * `Coulomb.MainTheoremFor`: the main theorem for one quiver, one stop and one choice of</span>
+<span id="L29">  29    coefficients.</span>
+<span id="L30">  30  * `Coulomb.MainTheorem`: Theorem 1.7 over `ℂ[η, ħ]`.</span>
+<span id="L31">  31  * `Coulomb.MainTheoremAtOne`, `Coulomb.MainTheoremADE`, `Coulomb.MainTheoremMod2`: the theorem at</span>
+<span id="L32">  32    `η = ħ = 1`, for quivers of type A, D, E, and modulo 2.</span>
+<span id="L33">  33  </span>
+<span id="L34">  34  ## What is stated, what is proved, and what is not</span>
+<span id="L35">  35  </span>
+<span id="L36">  36  *Stated.* The statement is about explicit Lagrangians, their intersection points, explicit</span>
+<span id="L37">  37  holomorphic triangles in the cylindrical model of `M^×(Γ, d)`, and the intersection numbers of these</span>
+<span id="L38">  38  triangles with the matter and the root divisors. It says that these data, in the limit of wrapping,</span>
+<span id="L39">  39  define the KLRW category of Figure 1. Each definition is a formula that can be compared with the</span>
+<span id="L40">  40  paper. The definitions use Mathlib only.</span>
+<span id="L41">  41  </span>
+<span id="L42">  42  *Proved.* The statements of this file are definitions of type `Prop`, and none of them is proved</span>
+<span id="L43">  43  here. What is proved about them and about the definitions stands in other files of this folder.</span>
+<span id="L44">  44  * `CoulombFloer.Embedding` derives the embedding from the main theorem: a full and faithful linear</span>
+<span id="L45">  45    functor from the KLRW category to every linear category whose morphisms and products are computed</span>
+<span id="L46">  46    by the same counts, that is, which satisfies `Coulomb.IsWrappedModel` with the same signs.</span>
+<span id="L47">  47    `CoulombFloer.LibraryTarget` does this for the homotopy category of an `A∞` category.</span>
+<span id="L48">  48  * `CoulombFloer.Tests` proves the conclusion of the main theorem if all `d i` are `0`, where the</span>
+<span id="L49">  49    only triangle is constant.</span>
+<span id="L50">  50  * `CoulombFloer.Basis` proves that every weighted taut diagram is represented by a chain of</span>
+<span id="L51">  51    elementary diagrams, and that the taut diagrams are linearly independent over a domain with `η`</span>
+<span id="L52">  52    and `ħ` different from `0`. Over such a domain clause (3) of `Coulomb.MainTheoremFor` follows from</span>
+<span id="L53">  53    clause (2).</span>
+<span id="L54">  54  * `CoulombFloer.ConcatAssoc` proves that the product with the coefficients of `Coulomb.Stage2` is</span>
+<span id="L55">  55    associative.</span>
+<span id="L56">  56  * `CoulombFloer.OneVertex` proves that `W` is a regular function on `M^×(Γ, d)`, and that</span>
+<span id="L57">  57    `M^×(Γ, d)` is smooth for one vertex with `d = 1`, so that the hypothesis of the main theorem can</span>
+<span id="L58">  58    be satisfied.</span>
+<span id="L59">  59  * `CoulombFloer.Intersections` proves Proposition 5.10. `CoulombFloer.Generators` proves that every</span>
+<span id="L60">  60    weighted diagram is a generator for some wrapping.</span>
+<span id="L61">  61  * `CoulombFloer.Uniqueness` proves the uniqueness in Lemma 5.3. `CoulombFloer.Winding` computes the</span>
+<span id="L62">  62    weight of the output of a triangle for one vertex with `d = 1`.</span>
+<span id="L63">  63  * `CoulombFloer.LibraryLagrangians` proves that the wrapped versions of the `T_c` are Lagrangian,</span>
+<span id="L64">  64    and `CoulombFloer.LibraryDisks` proves that the disks are pseudoholomorphic away from the</span>
+<span id="L65">  65    divisors, both in logarithmic coordinates.</span>
+<span id="L66">  66  </span>
+<span id="L67">  67  *Not proved.* The main theorem, the two counts and Theorem 3.11 (`Coulomb.DiskTheorem`) are stated</span>
+<span id="L68">  68  and not proved. In particular the existence of the triangles, compactness, and the existence of</span>
+<span id="L69">  69  enough regular triples of Lagrangians are not proved; the last is a part of the conclusion of the</span>
+<span id="L70">  70  main theorem.</span>
+<span id="L71">  71  </span>
+<span id="L72">  72  *Identified in prose only.*</span>
+<span id="L73">  73  * The signs of the triangles that meet the root divisor. The paper takes them from a choice of</span>
+<span id="L74">  74    orientations, which it does not write down. The main theorem says that suitable signs exist, and</span>
+<span id="L75">  75    the embedding applies to a category whose products are counted with the same signs. Modulo 2 there</span>
+<span id="L76">  76    are no signs (`Coulomb.MainTheoremMod2`).</span>
+<span id="L77">  77  * No Fukaya category, no Liouville structure and no almost complex structure at infinity is</span>
+<span id="L78">  78    constructed. That the full subcategory of the partially wrapped Fukaya category of</span>
+<span id="L79">  79    `(M^×(Γ, d), W)` on the `T_c` satisfies `Coulomb.IsWrappedModel` is not a statement of this</span>
+<span id="L80">  80    development.</span>
+<span id="L81">  81  * The ring `Coulomb.coulombRing` is defined by abelianization. That it is the ring of</span>
+<span id="L82">  82    Definition 2.1, which is defined by equivariant K-theory, is not proved.</span>
+<span id="L83">  83    `Coulomb.MainTheoremADE` does not use this ring.</span>
+<span id="L84">  84  * Triangles are given by pairs of families of polynomials. That these are the holomorphic maps to</span>
+<span id="L85">  85    `M^×(Γ, d)` is the content of Theorem 3.11.</span>
+<span id="L86">  86  * The complex structure is fixed, and only the Lagrangians are moved into general position. That</span>
+<span id="L87">  87    this gives enough regular triples is a part of what is stated.</span>
+<span id="L88">  88  </span>
+<span id="L89">  89  *Left out.* Higher products are not mentioned; on these objects they vanish for reasons of degree.</span>
+<span id="L90">  90  The gradings of Section 6 and Conjecture 1.8 on generation are not included.</span>
+<span id="L91">  91  -/</span>
+<span id="L92">  92  </span>
+<span id="L93">  93  @[expose] public noncomputable section</span>
+<span id="L94">  94  </span>
+<span id="L95">  95  open Set</span>
+<span id="L96">  96  open scoped Real</span>
+<span id="L97">  97  </span>
+<span id="L98">  98  namespace Coulomb</span>
+<span id="L99">  99  </span>
+<span id="L100"> 100  open Classical in</span>
+<span id="L101"> 101  /-- **The triangles that miss all divisors**, the count of Proposition 5.11, which is used for</span>
+<span id="L102"> 102  Theorem 5.12. There is exactly one such triangle if `D₁₃` is the concatenation of `D₁₂` and `D₂₃`</span>
+<span id="L103"> 103  with the weights added, and no bigon is removed between strands of equal or adjacent labels or</span>
+<span id="L104"> 104  between a strand and a red strand of its label. Otherwise there is none. No general position is</span>
+<span id="L105"> 105  assumed: these triangles are unique for every positive triple. It is a `Prop`; it is not proved</span>
+<span id="L106"> 106  here. -/</span>
+<span id="L107"> 107  def Stage1 (G : FramedQuiver) (stop : ℝ) : Prop :=</span>
+<span id="L108"> 108    ∀ (c₁ c₂ c₃ : Config G) (L₁ : Wrapped stop c₁) (L₂ : Wrapped stop c₂) (L₃ : Wrapped stop c₃),</span>
+<span id="L109"> 109      Positive L₁ L₂ → Positive L₂ L₃ → Positive L₁ L₃ →</span>
+<span id="L110"> 110      ∀ D₁₂ D₂₃ D₁₃, IsInter L₁ L₂ D₁₂ → IsInter L₂ L₃ D₂₃ →</span>
+<span id="L111"> 111        {T ∈ Triangles L₁ L₂ L₃ D₁₂ D₂₃ D₁₃ | matterNo T = 0 ∧ rootNo T = 0}.encard =</span>
+<span id="L112"> 112          if D₁₃.toDiag = D₁₂.toDiag.comp D₂₃.toDiag ∧</span>
+<span id="L113"> 113              (∀ p, D₁₃.wt p = D₁₂.wt p + D₂₃.wt (D₁₂.toDiag.act p)) ∧</span>
+<span id="L114"> 114              NoRootBigon D₁₂.toDiag D₂₃.toDiag c₁ c₂ c₃ ∧</span>
+<span id="L115"> 115              (∀ p q, G.arr q.1 p.1 → bigon D₁₂.toDiag D₂₃.toDiag c₁ c₂ c₃ p q = 0) ∧</span>
+<span id="L116"> 116              (∀ p r, G.redLab r = p.1 → bigonRed D₁₂.toDiag D₂₃.toDiag c₁ c₂ c₃ p r = 0)</span>
+<span id="L117"> 117          then 1 else 0</span>
+<span id="L118"> 118  </span>
+<span id="L119"> 119  /-- **The triangles that miss the root divisor**, the counts of Section 7.2, which are used for</span>
+<span id="L120"> 120  Theorem 7.1. If these triangles are transverse to the matter divisors, there are finitely many with</span>
+<span id="L121"> 121  given corners. If `D₁₃` is an intersection point of `L₁` and `L₃`, their number with signs is the</span>
+<span id="L122"> 122  coefficient of the product in the KLRW category at `ħ = 0`. Both sides are taken at `η = 1`; the</span>
+<span id="L123"> 123  power of `η` is the number of bigons that are removed between strands of adjacent labels and between</span>
+<span id="L124"> 124  a strand and a red strand of its label. The hypothesis on `D₁₃` is needed, because each of these</span>
+<span id="L125"> 125  bigons adds a dot, and a diagram with more dots than its inputs is an intersection point only after</span>
+<span id="L126"> 126  sufficient wrapping (Proposition 5.10). It is a `Prop`; it is not proved here. -/</span>
+<span id="L127"> 127  def Stage2 (G : FramedQuiver) (stop : ℝ) : Prop :=</span>
+<span id="L128"> 128    ∀ (c₁ c₂ c₃ : Config G) (L₁ : Wrapped stop c₁) (L₂ : Wrapped stop c₂) (L₃ : Wrapped stop c₃),</span>
+<span id="L129"> 129      Positive L₁ L₂ → Positive L₂ L₃ → Positive L₁ L₃ →</span>
+<span id="L130"> 130      (∀ T, IsWeakTriangle L₁ L₂ L₃ T → rootNo T = 0 → IsTransverse T) →</span>
+<span id="L131"> 131      ∀ D₁₂ D₂₃ D₁₃, IsInter L₁ L₂ D₁₂ → IsInter L₂ L₃ D₂₃ → IsInter L₁ L₃ D₁₃ →</span>
+<span id="L132"> 132        {T ∈ Triangles L₁ L₂ L₃ D₁₂ D₂₃ D₁₃ | rootNo T = 0}.Finite ∧</span>
+<span id="L133"> 133        ∑ᶠ T ∈ {T ∈ Triangles L₁ L₂ L₃ D₁₂ D₂₃ D₁₃ | rootNo T = 0}, (-1 : ℤ) ^ tailNo T =</span>
+<span id="L134"> 134          stage2Coeff c₁ c₂ c₃ D₁₂ D₂₃ D₁₃</span>
+<span id="L135"> 135  </span>
+<span id="L136"> 136  variable (R : Type) [CommRing R] (η ħ : R)</span>
+<span id="L137"> 137  </span>
+<span id="L138"> 138  /-- **The main theorem for one quiver, one stop and one choice of coefficients** (Theorem 1.7; its</span>
+<span id="L139"> 139  proof is in Section 8.4). There are signs `ε` for the disks that meet the root divisor, and classes</span>
+<span id="L140"> 140  `Φ L L&#x27; D` in the KLRW category for all weighted taut strand diagrams `D`, such that</span>
+<span id="L141"> 141  1. the KLRW category with these classes is the wrapped Floer category of the `T_c`, with composition</span>
+<span id="L142"> 142     given by the weighted counts of holomorphic triangles;</span>
+<span id="L143"> 143  2. `Φ L L&#x27; D` is the diagram `D` modulo diagrams with fewer crossings of equal label;</span>
+<span id="L144"> 144  3. the classes `Φ L L&#x27; D` for different `D` are linearly independent.</span>
+<span id="L145"> 145  </span>
+<span id="L146"> 146  For `ħ ≠ 0` the correction in (2) cannot be left out, since continuation maps do not preserve the</span>
+<span id="L147"> 147  basis of intersection points (Section 8.2). The signs `ε` are not derived from orientations of the</span>
+<span id="L148"> 148  moduli spaces: the statement says that signs with these properties exist. The functor of Section 8.4</span>
+<span id="L149"> 149  sends a diagram to its class times a sign for each crossing of equal labels. Here these signs are</span>
+<span id="L150"> 150  part of `Φ` and `ε`, so the sign in (2) is `+`. It is a `Prop`; it is not proved here. -/</span>
+<span id="L151"> 151  def MainTheoremFor (G : FramedQuiver) (stop : ℝ) : Prop :=</span>
+<span id="L152"> 152    ∃ (ε : RootSign G stop)</span>
+<span id="L153"> 153      (Φ : ∀ {c c&#x27; : Config G}, Wrapped stop c → Wrapped stop c&#x27; → WDiag G →</span>
+<span id="L154"> 154        (klrwObj R η ħ c ⟶ klrwObj R η ħ c&#x27;)),</span>
+<span id="L155"> 155      IsWrappedModel η ħ ε (klrwObj R η ħ) Φ ∧</span>
+<span id="L156"> 156      (∀ {c c&#x27; : Config G} (L : Wrapped stop c) (L&#x27; : Wrapped stop c&#x27;) (D : WDiag G)</span>
+<span id="L157"> 157        (w : Word c c&#x27;), w.Represents D →</span>
+<span id="L158"> 158          Φ L L&#x27; D - cls R η ħ w ∈ crossLT R η ħ c c&#x27; (D.toDiag.sameCross c c&#x27;)) ∧</span>
+<span id="L159"> 159      ∀ {c c&#x27; : Config G} (L : Wrapped stop c) (L&#x27; : Wrapped stop c&#x27;),</span>
+<span id="L160"> 160        LinearIndependent R (Φ L L&#x27;)</span>
+<span id="L161"> 161  </span>
+<span id="L162"> 162  /-- **Theorem 1.7** over `ℂ[η, ħ]`, as treated in Section 8. For a smooth multiplicative</span>
+<span id="L163"> 163  Coulomb branch, the diagram category should realize the wrapped model defined by disk counts.</span>
+<span id="L164"> 164  The root-divisor counts require the regularity and gluing in Remark 1.7a(1). Comparison with</span>
+<span id="L165"> 165  the partially wrapped category is a separate question, Remark 1.7a(2).</span>
+<span id="L166"> 166  The variable `X 0` is `η` and `X 1` is `ħ`. The stop may be anywhere strictly between `0` and</span>
+<span id="L167"> 167  `2π`. The paper takes a small positive angle. This proposition is unproved in Lean. -/</span>
+<span id="L168"> 168  def MainTheorem : Prop :=</span>
+<span id="L169"> 169    ∀ G : FramedQuiver, Algebra.Smooth ℂ (coulombRing G) → ∀ stop ∈ Ioo 0 (2 * π),</span>
+<span id="L170"> 170      MainTheoremFor (Coef ℂ) (MvPolynomial.X 0) (MvPolynomial.X 1) G stop</span>
+<span id="L171"> 171  </span>
+<span id="L172"> 172  /-- Theorem 1.7 without parameters, as it is worded in the introduction of the paper: `η = ħ = 1`,</span>
+<span id="L173"> 173  which is the count of disks without weights. It is a `Prop`; it is not proved here. -/</span>
+<span id="L174"> 174  def MainTheoremAtOne : Prop :=</span>
+<span id="L175"> 175    ∀ G : FramedQuiver, Algebra.Smooth ℂ (coulombRing G) → ∀ stop ∈ Ioo 0 (2 * π),</span>
+<span id="L176"> 176      MainTheoremFor ℂ 1 1 G stop</span>
+<span id="L177"> 177  </span>
+<span id="L178"> 178  /-- Theorem 1.7 for quivers of type A, D, E. Here `M^×(Γ, d)` is known to be smooth, as the paper</span>
+<span id="L179"> 179  records in Theorem 1.7, and the statement does not use `coulombRing`. It is a `Prop`; it is not</span>
+<span id="L180"> 180  proved here. -/</span>
+<span id="L181"> 181  def MainTheoremADE : Prop :=</span>
+<span id="L182"> 182    ∀ G : FramedQuiver, G.IsADE → ∀ stop ∈ Ioo 0 (2 * π),</span>
+<span id="L183"> 183      MainTheoremFor (Coef ℂ) (MvPolynomial.X 0) (MvPolynomial.X 1) G stop</span>
+<span id="L184"> 184  </span>
+<span id="L185"> 185  /-- The statement for type A, D, E with coefficients modulo 2, where all signs are `1` and no choice</span>
+<span id="L186"> 186  of signs is left. It is an addition of this development and does not occur in the paper. It is a</span>
+<span id="L187"> 187  `Prop`; it is not proved here. -/</span>
+<span id="L188"> 188  def MainTheoremMod2 : Prop :=</span>
+<span id="L189"> 189    ∀ G : FramedQuiver, G.IsADE → ∀ stop ∈ Ioo 0 (2 * π),</span>
+<span id="L190"> 190      MainTheoremFor (Coef (ZMod 2)) (MvPolynomial.X 0) (MvPolynomial.X 1) G stop</span>
+<span id="L191"> 191  </span>
+<span id="L192"> 192  end Coulomb</span>
+<span id="L193"> 193  </span>
+<span id="L194"> 194  end</span></pre>

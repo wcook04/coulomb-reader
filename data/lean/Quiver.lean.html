@@ -1,0 +1,93 @@
+<!doctype html><meta charset="utf-8"><title>Quiver.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic</span>
+<span id="L9">   9  public import Mathlib.Analysis.SpecialFunctions.Complex.Circle</span>
+<span id="L10">  10  public import Mathlib.LinearAlgebra.Matrix.PosDef</span>
+<span id="L11">  11  </span>
+<span id="L12">  12  /-!</span>
+<span id="L13">  13  # Framed quivers and configurations of points</span>
+<span id="L14">  14  </span>
+<span id="L15">  15  The data of the main theorem of M. Aganagic, I. Danilenko, Y. Li, V. Shende and P. Zhou, *Quiver</span>
+<span id="L16">  16  Hecke algebras from Floer homology in Coulomb branches* (arXiv:2406.04258): a quiver `Γ`, a</span>
+<span id="L17">  17  dimension vector `d`, the red points on the circle with their labels, and the point `a` of the</span>
+<span id="L18">  18  flavor torus.</span>
+<span id="L19">  19  </span>
+<span id="L20">  20  ## Main definitions</span>
+<span id="L21">  21  </span>
+<span id="L22">  22  * `Coulomb.FramedQuiver`: the quiver, the dimension vector and the red points.</span>
+<span id="L23">  23  * `Coulomb.Strand`: the pairs `(i, α)` that index the coordinates `y_{i,α}`.</span>
+<span id="L24">  24  * `Coulomb.Config`: a configuration of labeled black points on the circle.</span>
+<span id="L25">  25  * `Coulomb.FramedQuiver.IsADE`: the quiver is a disjoint union of Dynkin diagrams of type A, D, E.</span>
+<span id="L26">  26  -/</span>
+<span id="L27">  27  </span>
+<span id="L28">  28  @[expose] public noncomputable section</span>
+<span id="L29">  29  </span>
+<span id="L30">  30  open Set</span>
+<span id="L31">  31  open scoped Real</span>
+<span id="L32">  32  </span>
+<span id="L33">  33  namespace Coulomb</span>
+<span id="L34">  34  </span>
+<span id="L35">  35  /-- The data `(Γ, d, F, a)` of Section 1 and Section 4 of the paper. `arr i j` is an arrow</span>
+<span id="L36">  36  `(i) → (j)`. The paper asks for no loops and no multiple edges; here a pair of opposite arrows is</span>
+<span id="L37">  37  excluded too, since the sign in Figure 1(b) needs one direction. A red point `r` has the label</span>
+<span id="L38">  38  `redLab r` and the position `a_r = exp (redRad r + i redAng r)`; the arguments are distinct. -/</span>
+<span id="L39">  39  structure FramedQuiver where</span>
+<span id="L40">  40    /-- The number of vertices. -/</span>
+<span id="L41">  41    n : ℕ</span>
+<span id="L42">  42    /-- The arrows. -/</span>
+<span id="L43">  43    arr : Fin n → Fin n → Prop</span>
+<span id="L44">  44    [decArr : DecidableRel arr]</span>
+<span id="L45">  45    irrefl : ∀ i, ¬ arr i i</span>
+<span id="L46">  46    asymm : ∀ i j, arr i j → ¬ arr j i</span>
+<span id="L47">  47    /-- The dimension vector. -/</span>
+<span id="L48">  48    d : Fin n → ℕ</span>
+<span id="L49">  49    /-- The red points. -/</span>
+<span id="L50">  50    Red : Type</span>
+<span id="L51">  51    [fintypeRed : Fintype Red]</span>
+<span id="L52">  52    /-- The vertex that labels a red point. -/</span>
+<span id="L53">  53    redLab : Red → Fin n</span>
+<span id="L54">  54    /-- The argument of `a_r`, which is the place of the red point on the circle. -/</span>
+<span id="L55">  55    redAng : Red → ℝ</span>
+<span id="L56">  56    /-- The logarithm of the absolute value of `a_r`. -/</span>
+<span id="L57">  57    redRad : Red → ℝ</span>
+<span id="L58">  58    redAng_mem : ∀ r, redAng r ∈ Ico 0 (2 * π)</span>
+<span id="L59">  59    redAng_inj : Function.Injective redAng</span>
+<span id="L60">  60  </span>
+<span id="L61">  61  attribute [instance] FramedQuiver.decArr FramedQuiver.fintypeRed</span>
+<span id="L62">  62  </span>
+<span id="L63">  63  variable (G : FramedQuiver)</span>
+<span id="L64">  64  </span>
+<span id="L65">  65  /-- The index set of the coordinates `y_{i,α}`: a vertex `i` and a number below `d i`. -/</span>
+<span id="L66">  66  abbrev Strand := Σ i : Fin G.n, Fin (G.d i)</span>
+<span id="L67">  67  </span>
+<span id="L68">  68  /-- The point `a_r` of `ℂ*`. -/</span>
+<span id="L69">  69  def FramedQuiver.a (r : G.Red) : ℂ := Complex.exp (G.redRad r + G.redAng r * Complex.I)</span>
+<span id="L70">  70  </span>
+<span id="L71">  71  /-- Twice the identity minus the adjacency matrix of the underlying graph. -/</span>
+<span id="L72">  72  def FramedQuiver.cartan : Matrix (Fin G.n) (Fin G.n) ℝ :=</span>
+<span id="L73">  73    fun i j ↦ if i = j then 2 else if G.arr i j ∨ G.arr j i then -1 else 0</span>
+<span id="L74">  74  </span>
+<span id="L75">  75  /-- `Γ` is a disjoint union of Dynkin diagrams of type A, D, E. In this case the multiplicative</span>
+<span id="L76">  76  Coulomb branch is known to be smooth, as the paper records in Theorem 1.7. -/</span>
+<span id="L77">  77  def FramedQuiver.IsADE : Prop := G.cartan.PosDef</span>
+<span id="L78">  78  </span>
+<span id="L79">  79  /-- A configuration of black points (Section 4), with a numbering of the points of each label. All</span>
+<span id="L80">  80  points are distinct, and none lies at a red point. Another numbering gives an isomorphic object of</span>
+<span id="L81">  81  the category. -/</span>
+<span id="L82">  82  @[ext] structure Config where</span>
+<span id="L83">  83    /-- The argument of the point. -/</span>
+<span id="L84">  84    ang : Strand G → ℝ</span>
+<span id="L85">  85    ang_mem : ∀ p, ang p ∈ Ico 0 (2 * π)</span>
+<span id="L86">  86    ang_inj : Function.Injective ang</span>
+<span id="L87">  87    ang_ne_red : ∀ p r, ang p ≠ G.redAng r</span>
+<span id="L88">  88  </span>
+<span id="L89">  89  theorem FramedQuiver.a_ne_zero (r : G.Red) : G.a r ≠ 0 := Complex.exp_ne_zero _</span>
+<span id="L90">  90  </span>
+<span id="L91">  91  end Coulomb</span>
+<span id="L92">  92  </span>
+<span id="L93">  93  end</span></pre>

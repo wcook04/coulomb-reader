@@ -1,0 +1,169 @@
+<!doctype html><meta charset="utf-8"><title>Disk.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import CoulombFloer.CoulombRing</span>
+<span id="L9">   9  public import CoulombFloer.Wrapped</span>
+<span id="L10">  10  public import Mathlib.RingTheory.Polynomial.Resultant.Basic</span>
+<span id="L11">  11  public import Mathlib.Analysis.Calculus.DiffContOnCl</span>
+<span id="L12">  12  </span>
+<span id="L13">  13  /-!</span>
+<span id="L14">  14  # Holomorphic triangles as families of polynomials</span>
+<span id="L15">  15  </span>
+<span id="L16">  16  Theorem 3.11 of the paper (Theorem 1.5 in the introduction) describes a holomorphic map from a disk</span>
+<span id="L17">  17  to the Coulomb branch by its projection to `T/W = ∏ Sym^{d_i} ℂ*` and a function `u` on the</span>
+<span id="L18">  18  associated branched cover of the disk. Here the projection is a family of monic polynomials `P i`</span>
+<span id="L19">  19  whose roots are the `y_{i,α}`, and `u` is recorded by a second family `Q i` of smaller degree, with</span>
+<span id="L20">  20  `u = Q i / (P i)&#x27;` at a root of `P i`. The conditions of the theorem become conditions on the zeros</span>
+<span id="L21">  21  of holomorphic functions of one variable.</span>
+<span id="L22">  22  </span>
+<span id="L23">  23  For `d i = 0` the only values are `P i = 1` and `Q i = 0`, and all functions below have the value</span>
+<span id="L24">  24  `1` there. For `d i = 1` one has `P i = t - y` and `Q i = u`.</span>
+<span id="L25">  25  </span>
+<span id="L26">  26  ## Main definitions</span>
+<span id="L27">  27  </span>
+<span id="L28">  28  * `Coulomb.DiskData`, `Coulomb.DiskData.AtPoint`: the pairs of families, and their coordinates.</span>
+<span id="L29">  29  * `Coulomb.matterFn`, `Coulomb.rootFn`: the equations of the matter and the root divisors on a disk.</span>
+<span id="L30">  30  * `Coulomb.IsWeakDisk`, `Coulomb.IsTransverse`, `Coulomb.Lifts`: the conditions of Theorem 3.11.</span>
+<span id="L31">  31  * `Coulomb.Triangles`: the holomorphic triangles with given corners.</span>
+<span id="L32">  32  * `Coulomb.DiskTheorem`: Theorem 3.11 for these pairs, as a statement.</span>
+<span id="L33">  33  -/</span>
+<span id="L34">  34  </span>
+<span id="L35">  35  @[expose] public noncomputable section</span>
+<span id="L36">  36  </span>
+<span id="L37">  37  open Polynomial Set</span>
+<span id="L38">  38  open scoped Real</span>
+<span id="L39">  39  </span>
+<span id="L40">  40  namespace Coulomb</span>
+<span id="L41">  41  </span>
+<span id="L42">  42  variable {G : FramedQuiver} {stop : ℝ} {c c₁ c₂ c₃ : Config G}</span>
+<span id="L43">  43  </span>
+<span id="L44">  44  /-- A family of pairs of polynomials over the disk, for each vertex `i`. The polynomial</span>
+<span id="L45">  45  `P i z = ∏ (t - y_{i,α}(z))` describes the map to `Sym^{d_i} ℂ*`, and `u = Q i z (y) / (P i z)&#x27;(y)`</span>
+<span id="L46">  46  at a root `y` of `P i z` is the function `Φ_u` of Theorem 3.11. -/</span>
+<span id="L47">  47  @[ext] structure DiskData (G : FramedQuiver) where</span>
+<span id="L48">  48    /-- The monic polynomial with the roots `y_{i,α}`. -/</span>
+<span id="L49">  49    P : Fin G.n → ℂ → ℂ[X]</span>
+<span id="L50">  50    /-- The polynomial that interpolates the values `u_{i,α} (P i)&#x27;(y_{i,α})`. -/</span>
+<span id="L51">  51    Q : Fin G.n → ℂ → ℂ[X]</span>
+<span id="L52">  52  </span>
+<span id="L53">  53  /-- The open unit disk, the interior of the source of the holomorphic maps. -/</span>
+<span id="L54">  54  def 𝔻 : Set ℂ := Metric.ball 0 1</span>
+<span id="L55">  55  </span>
+<span id="L56">  56  /-- The closed unit disk, the source of the holomorphic maps. -/</span>
+<span id="L57">  57  def 𝔻c : Set ℂ := Metric.closedBall 0 1</span>
+<span id="L58">  58  </span>
+<span id="L59">  59  /-- At `z` the family is the point with the coordinates `(u, y)` of Theorem 1.2: the roots of</span>
+<span id="L60">  60  `P i z` are the `y_{i,α}`, and `Q i z` takes the value `u_{i,α} (P i z)&#x27;(y_{i,α})` at `y_{i,α}`. It</span>
+<span id="L61">  61  is used where the `y_{i,α}` with the same `i` are distinct; then `(P i z)&#x27;(y_{i,α}) ≠ 0`, and by</span>
+<span id="L62">  62  Lagrange interpolation `u` and the polynomial `Q i z` of degree less than `d i` determine each</span>
+<span id="L63">  63  other. -/</span>
+<span id="L64">  64  structure DiskData.AtPoint (T : DiskData G) (z : ℂ) (u y : Strand G → ℂ) : Prop where</span>
+<span id="L65">  65    base : ∀ i, T.P i z = ∏ α, (X - C (y ⟨i, α⟩))</span>
+<span id="L66">  66    fibre : ∀ p, (T.Q p.1 z).eval (y p) = u p * (T.P p.1 z).derivative.eval (y p)</span>
+<span id="L67">  67  </span>
+<span id="L68">  68  /-- At `z` the family is the point of `L` with `log|y_p| = ρ p` and `log|u_p| = r p`. -/</span>
+<span id="L69">  69  abbrev DiskData.On (T : DiskData G) (z : ℂ) (L : Wrapped stop c) (ρ r : Strand G → ℝ) : Prop :=</span>
+<span id="L70">  70    T.AtPoint z (L.u r) (L.y ρ)</span>
+<span id="L71">  71  </span>
+<span id="L72">  72  /-- The product of the pull-backs of `Δ_F` and `Δ_I` of Section 3.4 (up to sign), for a family with</span>
+<span id="L73">  73  `P i z` monic of degree `d i`. It is zero exactly where the disk meets a framing or an internal</span>
+<span id="L74">  74  matter divisor: `P i` has the root `a_r` for a red point `r` with label `i`, or `P i` and `P j` have</span>
+<span id="L75">  75  a common root for an arrow `(i) → (j)`. The resultant is taken at the degrees of `P i z` and</span>
+<span id="L76">  76  `P j z`. -/</span>
+<span id="L77">  77  def matterFn (T : DiskData G) (z : ℂ) : ℂ :=</span>
+<span id="L78">  78    (∏ r : G.Red, (T.P (G.redLab r) z).eval (G.a r)) *</span>
+<span id="L79">  79      ∏ x : Fin G.n × Fin G.n, if G.arr x.1 x.2 then (T.P x.1 z).resultant (T.P x.2 z) else 1</span>
+<span id="L80">  80  </span>
+<span id="L81">  81  /-- The pull-back of the equation of the root divisor in `T/W` (Section 3.4), for a family with</span>
+<span id="L82">  82  `P i z` monic of degree `d i`. The discriminant of `P i z` is the product of the</span>
+<span id="L83">  83  `(y_{i,α} - y_{i,β})²` over `α &lt; β`. It is a reduced equation of the image of the root hyperplanes</span>
+<span id="L84">  84  in `Sym^{d_i} ℂ*`, and it is `1` for `d i ≤ 1`. -/</span>
+<span id="L85">  85  def rootFn (T : DiskData G) (z : ℂ) : ℂ := ∏ i, (T.P i z).discr</span>
+<span id="L86">  86  </span>
+<span id="L87">  87  /-- A family of pairs that is holomorphic in the open disk and continuous on the closed disk, for</span>
+<span id="L88">  88  which `u` has no pole except from `P&#x27;` and, in the open disk, no zero away from the matter divisors</span>
+<span id="L89">  89  (condition (0) of Theorem 3.11). The coefficients of `Q i` are the functions</span>
+<span id="L90">  90  `∑ u_{i,α} e_k(y_{i,β} : β ≠ α)` up to sign. They are regular on `M^×(Γ, d)`, as dressed forms of</span>
+<span id="L91">  91  the monopole operator of Proposition 3.7, so that a holomorphic disk in `M^×(Γ, d)` gives such a</span>
+<span id="L92">  92  family; this is not proved here. The field `off` fixes the values outside the closed disk, so that</span>
+<span id="L93">  93  equal disks are equal data. -/</span>
+<span id="L94">  94  structure IsWeakDisk (T : DiskData G) : Prop where</span>
+<span id="L95">  95    off : ∀ i, ∀ z ∉ 𝔻c, T.P i z = 0 ∧ T.Q i z = 0</span>
+<span id="L96">  96    monic : ∀ i, ∀ z ∈ 𝔻c, (T.P i z).Monic ∧ (T.P i z).natDegree = G.d i</span>
+<span id="L97">  97    eval_zero : ∀ i, ∀ z ∈ 𝔻c, (T.P i z).eval 0 ≠ 0</span>
+<span id="L98">  98    degree_lt : ∀ i z, (T.Q i z).degree &lt; G.d i</span>
+<span id="L99">  99    holo : ∀ i k, DiffContOnCl ℂ (fun z ↦ (T.P i z).coeff k) 𝔻 ∧</span>
+<span id="L100"> 100      DiffContOnCl ℂ (fun z ↦ (T.Q i z).coeff k) 𝔻</span>
+<span id="L101"> 101    zeros : ∀ i, ∀ z ∈ 𝔻, ∀ y, (T.P i z).IsRoot y → (T.Q i z).IsRoot y →</span>
+<span id="L102"> 102      (∃ r, G.redLab r = i ∧ y = G.a r) ∨ ∃ j, (G.arr i j ∨ G.arr j i) ∧ (T.P j z).IsRoot y</span>
+<span id="L103"> 103  </span>
+<span id="L104"> 104  /-- The disk meets the image of `T \ T_O` in `T/W` transversely, the hypothesis of Theorem 3.11: it</span>
+<span id="L105"> 105  meets the divisors with multiplicity one and at different points of the disk. In terms of</span>
+<span id="L106"> 106  equations, the product of all of them has only simple zeros in the open disk. For a weak disk this</span>
+<span id="L107"> 107  product is holomorphic there, so that `deriv` is its derivative. -/</span>
+<span id="L108"> 108  def IsTransverse (T : DiskData G) : Prop :=</span>
+<span id="L109"> 109    ∀ z ∈ 𝔻, matterFn T z * rootFn T z = 0 → deriv (fun w ↦ matterFn T w * rootFn T w) z ≠ 0</span>
+<span id="L110"> 110  </span>
+<span id="L111"> 111  /-- Conditions (2) and (3) of Theorem 3.11, for a transverse weak disk. `red`: `u` is zero over a</span>
+<span id="L112"> 112  framing divisor. `internal`: over the divisor of an arrow `(i) → (j)`, exactly one of the values of</span>
+<span id="L113"> 113  `u` at the two points of the cover is zero. `simple`: these zeros are simple. The function in</span>
+<span id="L114"> 114  `simple` is, up to sign, the product of the values of `Q i z` at the roots of `P i z`; the second</span>
+<span id="L115"> 115  degree is `d i - 1`, the bound for `Q i z`, and for `d i = 0` the function is `1`. Condition (1), a</span>
+<span id="L116"> 116  simple pole of `u` over a root point, follows from `IsWeakDisk.zeros` and `IsTransverse`: `Q i z` is</span>
+<span id="L117"> 117  not zero at the double root, and `(P i z)&#x27;` has a simple zero there on the cover. -/</span>
+<span id="L118"> 118  structure Lifts (T : DiskData G) : Prop where</span>
+<span id="L119"> 119    red : ∀ r, ∀ z ∈ 𝔻, (T.P (G.redLab r) z).IsRoot (G.a r) → (T.Q (G.redLab r) z).IsRoot (G.a r)</span>
+<span id="L120"> 120    internal : ∀ i j, G.arr i j → ∀ z ∈ 𝔻, ∀ y, (T.P i z).IsRoot y → (T.P j z).IsRoot y →</span>
+<span id="L121"> 121      ((T.Q i z).IsRoot y ↔ ¬ (T.Q j z).IsRoot y)</span>
+<span id="L122"> 122    simple : ∀ i, ∀ z ∈ 𝔻, (T.P i z).resultant (T.Q i z) (G.d i) (G.d i - 1) = 0 →</span>
+<span id="L123"> 123      deriv (fun w ↦ (T.P i w).resultant (T.Q i w) (G.d i) (G.d i - 1)) z ≠ 0</span>
+<span id="L124"> 124  </span>
+<span id="L125"> 125  /-- The closed arc `{exp (i t) : a ≤ t ≤ b}` of the unit circle, with its end points. -/</span>
+<span id="L126"> 126  def arc (a b : ℝ) : Set ℂ := (fun t : ℝ ↦ Complex.exp (t * Complex.I)) &#x27;&#x27; Icc a b</span>
+<span id="L127"> 127  </span>
+<span id="L128"> 128  /-- A weak disk with boundary on `L₁`, `L₂`, `L₃`, in this order counterclockwise. The corners</span>
+<span id="L129"> 129  `p₁₃`, `p₁₂`, `p₂₃` are at `1`, `e^{2πi/3}`, `e^{4πi/3}`. A disk with three marked points on the</span>
+<span id="L130"> 130  boundary has no automorphisms and no moduli, so different families are different disks. -/</span>
+<span id="L131"> 131  structure IsWeakTriangle (L₁ : Wrapped stop c₁) (L₂ : Wrapped stop c₂) (L₃ : Wrapped stop c₃)</span>
+<span id="L132"> 132      (T : DiskData G) : Prop extends IsWeakDisk T where</span>
+<span id="L133"> 133    arc₁ : ∀ z ∈ arc 0 (2 * π / 3), ∃ ρ r, T.On z L₁ ρ r</span>
+<span id="L134"> 134    arc₂ : ∀ z ∈ arc (2 * π / 3) (4 * π / 3), ∃ ρ r, T.On z L₂ ρ r</span>
+<span id="L135"> 135    arc₃ : ∀ z ∈ arc (4 * π / 3) (2 * π), ∃ ρ r, T.On z L₃ ρ r</span>
+<span id="L136"> 136  </span>
+<span id="L137"> 137  /-- A holomorphic triangle in `M^×(Γ, d)`, transverse to the divisors, that contributes to the</span>
+<span id="L138"> 138  composition of Section 5.4 with the inputs `D₁₂`, `D₂₃` and the output `D₁₃`. -/</span>
+<span id="L139"> 139  structure IsTriangle (L₁ : Wrapped stop c₁) (L₂ : Wrapped stop c₂) (L₃ : Wrapped stop c₃)</span>
+<span id="L140"> 140      (D₁₂ D₂₃ D₁₃ : WDiag G) (T : DiskData G) : Prop</span>
+<span id="L141"> 141      extends IsWeakTriangle L₁ L₂ L₃ T, Lifts T where</span>
+<span id="L142"> 142    transverse : IsTransverse T</span>
+<span id="L143"> 143    corner₁₃ : ∃ ρ r, T.On 1 L₁ ρ r ∧ MeetsAt L₁ L₃ D₁₃ ρ r</span>
+<span id="L144"> 144    corner₁₂ : ∃ ρ r, T.On (Complex.exp (2 * π / 3 * Complex.I)) L₁ ρ r ∧ MeetsAt L₁ L₂ D₁₂ ρ r</span>
+<span id="L145"> 145    corner₂₃ : ∃ ρ r, T.On (Complex.exp (4 * π / 3 * Complex.I)) L₂ ρ r ∧ MeetsAt L₂ L₃ D₂₃ ρ r</span>
+<span id="L146"> 146  </span>
+<span id="L147"> 147  /-- The set of holomorphic triangles with the inputs `D₁₂`, `D₂₃` and the output `D₁₃`</span>
+<span id="L148"> 148  (Section 5.4). -/</span>
+<span id="L149"> 149  def Triangles (L₁ : Wrapped stop c₁) (L₂ : Wrapped stop c₂) (L₃ : Wrapped stop c₃)</span>
+<span id="L150"> 150      (D₁₂ D₂₃ D₁₃ : WDiag G) : Set (DiskData G) :=</span>
+<span id="L151"> 151    {T | IsTriangle L₁ L₂ L₃ D₁₂ D₂₃ D₁₃ T}</span>
+<span id="L152"> 152  </span>
+<span id="L153"> 153  /-- **Theorem 3.11** (Theorem 1.5) for the pairs `(P, Q)`: a transverse weak disk whose boundary</span>
+<span id="L154"> 154  lies over `T_O`, with `u` finite and not zero there, satisfies the lifting conditions exactly when</span>
+<span id="L155"> 155  it comes from a map to `M^×(Γ, d)` that is holomorphic in the open disk and continuous on the closed</span>
+<span id="L156"> 156  disk. A map to an affine variety is holomorphic when its composite with every regular function is.</span>
+<span id="L157"> 157  The remaining part of the bijection of Theorem 3.11, that every map to `M^×(Γ, d)` with a transverse</span>
+<span id="L158"> 158  projection comes from a weak disk, is not included in this statement. It is a `Prop`; it is not</span>
+<span id="L159"> 159  proved here. -/</span>
+<span id="L160"> 160  def DiskTheorem (G : FramedQuiver) : Prop :=</span>
+<span id="L161"> 161    ∀ T : DiskData G, IsWeakDisk T → IsTransverse T →</span>
+<span id="L162"> 162      (∀ z ∈ Metric.sphere (0 : ℂ) 1, matterFn T z * rootFn T z ≠ 0 ∧</span>
+<span id="L163"> 163        ∀ i, (T.P i z).resultant (T.Q i z) (G.d i) (G.d i - 1) ≠ 0) →</span>
+<span id="L164"> 164      (Lifts T ↔ ∃ φ : ℂ → Point G, (∀ f, DiffContOnCl ℂ (fun z ↦ φ z f) 𝔻) ∧</span>
+<span id="L165"> 165        ∀ z ∈ 𝔻c, matterFn T z * rootFn T z ≠ 0 → ∃ u y, IsAt G (φ z) u y ∧ T.AtPoint z u y)</span>
+<span id="L166"> 166  </span>
+<span id="L167"> 167  end Coulomb</span>
+<span id="L168"> 168  </span>
+<span id="L169"> 169  end</span></pre>

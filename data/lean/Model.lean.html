@@ -1,0 +1,195 @@
+<!doctype html><meta charset="utf-8"><title>Model.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import CoulombFloer.Regular</span>
+<span id="L9">   9  public import Mathlib.Algebra.BigOperators.Finprod</span>
+<span id="L10">  10  public import Mathlib.Algebra.Ring.Int.Units</span>
+<span id="L11">  11  public import Mathlib.CategoryTheory.Linear.Basic</span>
+<span id="L12">  12  public import Mathlib.Data.Set.Card</span>
+<span id="L13">  13  public import Mathlib.LinearAlgebra.Finsupp.LinearCombination</span>
+<span id="L14">  14  public import Mathlib.Logic.Relation</span>
+<span id="L15">  15  </span>
+<span id="L16">  16  /-!</span>
+<span id="L17">  17  # The wrapped Floer category as a structure</span>
+<span id="L18">  18  </span>
+<span id="L19">  19  The composition of the paper counts holomorphic triangles with the weight</span>
+<span id="L20">  20  `η^{D · H_matter} ħ^{D · H_root}` (Section 7 and Section 8), and the morphisms of the partially</span>
+<span id="L21">  21  wrapped Fukaya category are the colimit of Floer cochains over the wrappings of the Lagrangians</span>
+<span id="L22">  22  (Section 5.3 and the proof of Theorem 5.12). This file defines the weighted counts, and it says what</span>
+<span id="L23">  23  it means for a linear category with objects `T c` to be computed in this way.</span>
+<span id="L24">  24  </span>
+<span id="L25">  25  All intersection points of `T_c^w &gt; T_{c&#x27;}^w` have degree `0`. So the Floer cochains have no</span>
+<span id="L26">  26  differential, and the counts of triangles are the only structure that is needed here.</span>
+<span id="L27">  27  </span>
+<span id="L28">  28  ## Main definitions</span>
+<span id="L29">  29  </span>
+<span id="L30">  30  * `Coulomb.matterNo`, `Coulomb.rootNo`: the intersection numbers of a disk with the divisors.</span>
+<span id="L31">  31  * `Coulomb.tailNo`, `Coulomb.RootSign`: the signs of the triangles.</span>
+<span id="L32">  32  * `Coulomb.muCoeff`: the weighted count of triangles.</span>
+<span id="L33">  33  * `Coulomb.WDiag.size`, `Coulomb.IsGenerator`: the intersection points that generate the Floer</span>
+<span id="L34">  34    cochains, and how far the Lagrangians have to be wrapped for them.</span>
+<span id="L35">  35  * `Coulomb.Cochain`, `Coulomb.ContStep`: Floer cochains and continuation maps.</span>
+<span id="L36">  36  * `Coulomb.IsWrappedModel`: a linear category is the wrapped Floer category of the `T_c`.</span>
+<span id="L37">  37  -/</span>
+<span id="L38">  38  </span>
+<span id="L39">  39  @[expose] public noncomputable section</span>
+<span id="L40">  40  </span>
+<span id="L41">  41  open CategoryTheory Set</span>
+<span id="L42">  42  </span>
+<span id="L43">  43  namespace Coulomb</span>
+<span id="L44">  44  </span>
+<span id="L45">  45  variable {G : FramedQuiver} {stop : ℝ}</span>
+<span id="L46">  46  </span>
+<span id="L47">  47  /-- The intersection number `D · H_matter` of Section 7, for a transverse weak disk: the number of</span>
+<span id="L48">  48  points of the open disk that lie on a framing or an internal matter divisor. For a weak disk with</span>
+<span id="L49">  49  boundary on wrapped Lagrangians there are finitely many such points, since the function `matterFn`</span>
+<span id="L50">  50  has no zero on the unit circle. (For an infinite set `ncard` would be `0`.) -/</span>
+<span id="L51">  51  def matterNo (T : DiskData G) : ℕ := {z ∈ 𝔻 | matterFn T z = 0}.ncard</span>
+<span id="L52">  52  </span>
+<span id="L53">  53  /-- The intersection number `D · H_root` of Section 8, for a transverse weak disk: the number of</span>
+<span id="L54">  54  points of the open disk that lie on the root divisor. -/</span>
+<span id="L55">  55  def rootNo (T : DiskData G) : ℕ := {z ∈ 𝔻 | rootFn T z = 0}.ncard</span>
+<span id="L56">  56  </span>
+<span id="L57">  57  /-- The number of points of the open disk that lie on the divisor of an arrow `(i) → (j)` and where</span>
+<span id="L58">  58  `u` is zero on the strand at the tail `(i)`. The sign `(-1)^tailNo` is that of the second term of</span>
+<span id="L59">  59  Figure 1(b), the dot on the strand at the tail. -/</span>
+<span id="L60">  60  def tailNo (T : DiskData G) : ℕ :=</span>
+<span id="L61">  61    {z ∈ 𝔻 | ∃ i j y, G.arr i j ∧ (T.P i z).IsRoot y ∧ (T.P j z).IsRoot y ∧</span>
+<span id="L62">  62      (T.Q i z).IsRoot y}.ncard</span>
+<span id="L63">  63  </span>
+<span id="L64">  64  /-- A choice of signs for the disks that meet the root divisor. In Section 8.3 these signs depend on</span>
+<span id="L65">  65  a choice of orientations, which the paper does not fix. Here every such disk has a sign of its own,</span>
+<span id="L66">  66  and no relation between the signs of different disks is required. A disk that misses the root</span>
+<span id="L67">  67  divisor gets no free sign. -/</span>
+<span id="L68">  68  structure RootSign (G : FramedQuiver) (stop : ℝ) where</span>
+<span id="L69">  69    /-- The sign of a disk with boundary on three given Lagrangians. -/</span>
+<span id="L70">  70    val : ∀ {c₁ c₂ c₃ : Config G}, Wrapped stop c₁ → Wrapped stop c₂ → Wrapped stop c₃ →</span>
+<span id="L71">  71      DiskData G → ℤˣ</span>
+<span id="L72">  72    val_eq_one : ∀ {c₁ c₂ c₃ : Config G} (L₁ : Wrapped stop c₁) (L₂ : Wrapped stop c₂)</span>
+<span id="L73">  73      (L₃ : Wrapped stop c₃) (T : DiskData G), rootNo T = 0 → val L₁ L₂ L₃ T = 1</span>
+<span id="L74">  74  </span>
+<span id="L75">  75  variable {R : Type} [CommRing R] (η ħ : R)</span>
+<span id="L76">  76  </span>
+<span id="L77">  77  /-- The coefficient of `D₁₃` in the composition `μ₂(D₂₃, D₁₂)`: every triangle `T` counts with</span>
+<span id="L78">  78  the weight `± η^{T · H_matter} ħ^{T · H_root}` of Section 8. It is used for regular triples. There</span>
+<span id="L79">  79  `IsWrappedModel.mul` asserts that the set of triangles is finite. (For an infinite support the sum</span>
+<span id="L80">  80  would be `0`.) -/</span>
+<span id="L81">  81  def muCoeff (ε : RootSign G stop) {c₁ c₂ c₃ : Config G} (L₁ : Wrapped stop c₁)</span>
+<span id="L82">  82      (L₂ : Wrapped stop c₂) (L₃ : Wrapped stop c₃) (D₁₂ D₂₃ D₁₃ : WDiag G) : R :=</span>
+<span id="L83">  83    ∑ᶠ T ∈ Triangles L₁ L₂ L₃ D₁₂ D₂₃ D₁₃,</span>
+<span id="L84">  84      (((ε.val L₁ L₂ L₃ T : ℤ) * (-1) ^ tailNo T : ℤ) : R) * η ^ matterNo T * ħ ^ rootNo T</span>
+<span id="L85">  85  </span>
+<span id="L86">  86  /-- The identity diagram with all weights `0`. The intersection point with this diagram, of two</span>
+<span id="L87">  87  wrapped versions of the same `T_c`, is the continuation element of Corollary 7.3. -/</span>
+<span id="L88">  88  def WDiag.one : WDiag G := ⟨Diag.one, 0⟩</span>
+<span id="L89">  89  </span>
+<span id="L90">  90  /-- The number of dots of a weighted diagram plus the number of its crossings. No triangle has an</span>
+<span id="L91">  91  output of larger size than its two inputs together. On the branched cover of the disk `u` has one</span>
+<span id="L92">  92  zero over every matter point and one pole over every root point (Theorem 3.11). So a matter point</span>
+<span id="L93">  93  adds one dot and removes two crossings, and a root point removes one dot and one crossing. -/</span>
+<span id="L94">  94  def WDiag.size (D : WDiag G) (c c&#x27; : Config G) : ℕ :=</span>
+<span id="L95">  95    (∑ p, D.wt p) + D.toDiag.totalCross c c&#x27;</span>
+<span id="L96">  96  </span>
+<span id="L97">  97  /-- The intersection point `D` of `L` and `L&#x27;` is used as a generator of the Floer cochains: near</span>
+<span id="L98">  98  `u = 0` the Lagrangian `L` is wrapped so far relative to `L&#x27;` that for any two strands of equal</span>
+<span id="L99">  99  label all weights up to `D.size` occur in `ℂ*_u`. After sufficient wrapping this holds for every</span>
+<span id="L100"> 100  diagram, so the condition does not change the limit. It is needed for two reasons.</span>
+<span id="L101"> 101  * A triangle that meets a matter divisor has an output with more dots than its inputs. If this</span>
+<span id="L102"> 102    output is not an intersection point of the two Lagrangians, the count misses a term of the</span>
+<span id="L103"> 103    product.</span>
+<span id="L104"> 104  * Near a branch point of the cover two strands of equal label can exchange dots. If one of them then</span>
+<span id="L105"> 105    has more dots than the wrapping allows, a sequence of triangles can leave every compact set</span>
+<span id="L106"> 106    towards `u = 0`, and the count can depend on the position of the Lagrangians. -/</span>
+<span id="L107"> 107  structure IsGenerator {c c&#x27; : Config G} (L : Wrapped stop c) (L&#x27; : Wrapped stop c&#x27;) (D : WDiag G) :</span>
+<span id="L108"> 108      Prop where</span>
+<span id="L109"> 109    inter : IsInter L L&#x27; D</span>
+<span id="L110"> 110    room : ∀ p q, p.1 = q.1 → ∀ᶠ r in Filter.atBot,</span>
+<span id="L111"> 111      L.h p r - L&#x27;.h q r &lt; -(2 * Real.pi * D.size c c&#x27;)</span>
+<span id="L112"> 112  </span>
+<span id="L113"> 113  /-- A Floer cochain of degree `0` between a wrapped version of `T_c` and one of `T_{c&#x27;}`: a linear</span>
+<span id="L114"> 114  combination of the intersection points that are generators, which are named by their diagrams</span>
+<span id="L115"> 115  (Proposition 5.10). -/</span>
+<span id="L116"> 116  structure Cochain (R : Type) [CommRing R] (stop : ℝ) (c c&#x27; : Config G) where</span>
+<span id="L117"> 117    /-- The wrapped version of `T_c`. -/</span>
+<span id="L118"> 118    fst : Wrapped stop c</span>
+<span id="L119"> 119    /-- The wrapped version of `T_{c&#x27;}`. -/</span>
+<span id="L120"> 120    snd : Wrapped stop c&#x27;</span>
+<span id="L121"> 121    /-- The coefficients. -/</span>
+<span id="L122"> 122    val : WDiag G →₀ R</span>
+<span id="L123"> 123    supp : ∀ D ∈ val.support, IsGenerator fst snd D</span>
+<span id="L124"> 124  </span>
+<span id="L125"> 125  /-- The cochain `y` is the image of `x` under one continuation map: the product with the</span>
+<span id="L126"> 126  intersection point `WDiag.one`, on the left or on the right, computed by a regular triple (Corollary</span>
+<span id="L127"> 127  7.3 and the proof of Corollary 8.3). In `left` the first Lagrangian is wrapped further, and in</span>
+<span id="L128"> 128  `right` the second Lagrangian is wrapped back. -/</span>
+<span id="L129"> 129  inductive ContStep (ε : RootSign G stop) {c c&#x27; : Config G} :</span>
+<span id="L130"> 130      Cochain R stop c c&#x27; → Cochain R stop c c&#x27; → Prop</span>
+<span id="L131"> 131    /-- The first Lagrangian is replaced by a larger one. -/</span>
+<span id="L132"> 132    | left (x y : Cochain R stop c c&#x27;) (hs : y.snd = x.snd) (h : RegularTriple y.fst x.fst x.snd)</span>
+<span id="L133"> 133        (h₁ : IsGenerator y.fst x.fst WDiag.one)</span>
+<span id="L134"> 134        (hv : ∀ E, y.val E =</span>
+<span id="L135"> 135          x.val.sum fun D a ↦ a * muCoeff η ħ ε y.fst x.fst x.snd WDiag.one D E) :</span>
+<span id="L136"> 136        ContStep ε x y</span>
+<span id="L137"> 137    /-- The second Lagrangian is replaced by a smaller one. -/</span>
+<span id="L138"> 138    | right (x y : Cochain R stop c c&#x27;) (hf : y.fst = x.fst) (h : RegularTriple x.fst x.snd y.snd)</span>
+<span id="L139"> 139        (h₁ : IsGenerator x.snd y.snd WDiag.one)</span>
+<span id="L140"> 140        (hv : ∀ E, y.val E =</span>
+<span id="L141"> 141          x.val.sum fun D a ↦ a * muCoeff η ħ ε x.fst x.snd y.snd D WDiag.one E) :</span>
+<span id="L142"> 142        ContStep ε x y</span>
+<span id="L143"> 143  </span>
+<span id="L144"> 144  universe v u</span>
+<span id="L145"> 145  </span>
+<span id="L146"> 146  variable {𝓕 : Type u} [Category.{v} 𝓕] [Preadditive 𝓕] [Linear R 𝓕]</span>
+<span id="L147"> 147  </span>
+<span id="L148"> 148  /-- The morphism that a cochain represents, when `ι L L&#x27; D` is the class of the intersection point</span>
+<span id="L149"> 149  `D` of `L` and `L&#x27;`. -/</span>
+<span id="L150"> 150  def Cochain.eval {T : Config G → 𝓕}</span>
+<span id="L151"> 151      (ι : ∀ {c c&#x27; : Config G}, Wrapped stop c → Wrapped stop c&#x27; → WDiag G → (T c ⟶ T c&#x27;))</span>
+<span id="L152"> 152      {c c&#x27; : Config G} (x : Cochain R stop c c&#x27;) : T c ⟶ T c&#x27; :=</span>
+<span id="L153"> 153    Finsupp.linearCombination R (ι x.fst x.snd) x.val</span>
+<span id="L154"> 154  </span>
+<span id="L155"> 155  /-- The full subcategory of `𝓕` on the objects `T c` is the wrapped Floer category of the `T_c` in</span>
+<span id="L156"> 156  degree `0`, with the composition computed by weighted counts of holomorphic triangles. Here</span>
+<span id="L157"> 157  `ι L L&#x27; D` is the class of the generator `D` of the cochains of `L` and `L&#x27;`; its values at other</span>
+<span id="L158"> 158  diagrams and at pairs that are not regular are not restricted. A composite `f ≫ g` is the paper&#x27;s</span>
+<span id="L159"> 159  `g ∘ f`.</span>
+<span id="L160"> 160  </span>
+<span id="L161"> 161  * `mul`: for a regular triple there are finitely many triangles with two given generators as inputs,</span>
+<span id="L162"> 162    their outputs are generators, and composition is their count (Section 5.4 and Section 8).</span>
+<span id="L163"> 163  * `unit`: the continuation element is the identity.</span>
+<span id="L164"> 164  * `exists_rep`: finitely many morphisms are represented by cochains on one regular triple. In</span>
+<span id="L165"> 165    particular regular triples exist.</span>
+<span id="L166"> 166  * `detect`: two cochains on regular pairs that represent the same morphism are related by</span>
+<span id="L167"> 167    continuation maps.</span>
+<span id="L168"> 168  </span>
+<span id="L169"> 169  The last two fields say that `Hom (T c, T c&#x27;)` is the colimit of the Floer cochains over the</span>
+<span id="L170"> 170  wrappings, as in the proof of Theorem 5.12. No field asserts a product that is not a count, and</span>
+<span id="L171"> 171  diagrams occur only as the names of intersection points. -/</span>
+<span id="L172"> 172  structure IsWrappedModel (ε : RootSign G stop) (T : Config G → 𝓕)</span>
+<span id="L173"> 173      (ι : ∀ {c c&#x27; : Config G}, Wrapped stop c → Wrapped stop c&#x27; → WDiag G → (T c ⟶ T c&#x27;)) :</span>
+<span id="L174"> 174      Prop where</span>
+<span id="L175"> 175    mul : ∀ {c₁ c₂ c₃ : Config G} (L₁ : Wrapped stop c₁) (L₂ : Wrapped stop c₂)</span>
+<span id="L176"> 176      (L₃ : Wrapped stop c₃), RegularTriple L₁ L₂ L₃ →</span>
+<span id="L177"> 177      ∀ D₁₂ D₂₃, IsGenerator L₁ L₂ D₁₂ → IsGenerator L₂ L₃ D₂₃ →</span>
+<span id="L178"> 178        {x : WDiag G × DiskData G | x.2 ∈ Triangles L₁ L₂ L₃ D₁₂ D₂₃ x.1}.Finite ∧</span>
+<span id="L179"> 179        (∀ D₁₃, (Triangles L₁ L₂ L₃ D₁₂ D₂₃ D₁₃).Nonempty → IsGenerator L₁ L₃ D₁₃) ∧</span>
+<span id="L180"> 180        ι L₁ L₂ D₁₂ ≫ ι L₂ L₃ D₂₃ =</span>
+<span id="L181"> 181          ∑ᶠ D₁₃, muCoeff η ħ ε L₁ L₂ L₃ D₁₂ D₂₃ D₁₃ • ι L₁ L₃ D₁₃</span>
+<span id="L182"> 182    unit : ∀ {c : Config G} (L L&#x27; : Wrapped stop c), RegularPair L L&#x27; →</span>
+<span id="L183"> 183      IsGenerator L L&#x27; WDiag.one → ι L L&#x27; WDiag.one = 𝟙 (T c)</span>
+<span id="L184"> 184    exists_rep : ∀ (c₁ c₂ c₃ : Config G) (s : Finset (T c₁ ⟶ T c₂)) (s&#x27; : Finset (T c₂ ⟶ T c₃)),</span>
+<span id="L185"> 185      ∃ (L₁ : Wrapped stop c₁) (L₂ : Wrapped stop c₂) (L₃ : Wrapped stop c₃),</span>
+<span id="L186"> 186        RegularTriple L₁ L₂ L₃ ∧</span>
+<span id="L187"> 187        (∀ f ∈ s, f ∈ Submodule.span R (ι L₁ L₂ &#x27;&#x27; {D | IsGenerator L₁ L₂ D})) ∧</span>
+<span id="L188"> 188        ∀ f ∈ s&#x27;, f ∈ Submodule.span R (ι L₂ L₃ &#x27;&#x27; {D | IsGenerator L₂ L₃ D})</span>
+<span id="L189"> 189    detect : ∀ {c c&#x27; : Config G} (x y : Cochain R stop c c&#x27;),</span>
+<span id="L190"> 190      RegularPair x.fst x.snd → RegularPair y.fst y.snd →</span>
+<span id="L191"> 191      x.eval ι = y.eval ι → Relation.EqvGen (ContStep η ħ ε) x y</span>
+<span id="L192"> 192  </span>
+<span id="L193"> 193  end Coulomb</span>
+<span id="L194"> 194  </span>
+<span id="L195"> 195  end</span></pre>

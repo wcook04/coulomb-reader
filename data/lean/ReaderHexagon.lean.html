@@ -1,0 +1,197 @@
+<!doctype html><meta charset="utf-8"><title>ReaderHexagon.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import Mathlib.Analysis.Calculus.Deriv.Pow</span>
+<span id="L9">   9  public import Mathlib.Algebra.Module.Torsion.Free</span>
+<span id="L10">  10  public import Mathlib.Tactic</span>
+<span id="L11">  11  </span>
+<span id="L12">  12  /-!</span>
+<span id="L13">  13  # Local calculations for the branched triangles of Section 8.3</span>
+<span id="L14">  14  </span>
+<span id="L15">  15  The arc lengths are fractions of a full turn. The numerical constraints on a limiting</span>
+<span id="L16">  16  configuration are separate from the existence and the count of holomorphic maps.</span>
+<span id="L17">  17  -/</span>
+<span id="L18">  18  </span>
+<span id="L19">  19  @[expose] public noncomputable section</span>
+<span id="L20">  20  </span>
+<span id="L21">  21  open scoped Real</span>
+<span id="L22">  22  </span>
+<span id="L23">  23  namespace Coulomb</span>
+<span id="L24">  24  </span>
+<span id="L25">  25  /-- The double cover of the unit disk in the coordinates of Section 8.3. -/</span>
+<span id="L26">  26  def branchedDisk (z₀ : ℂ) : Set (ℂ × ℂ) :=</span>
+<span id="L27">  27    {x | ‖x.1‖ ≤ 1 ∧ x.2 ^ 2 = (x.1 - z₀) / (1 - star z₀ * x.1)}</span>
+<span id="L28">  28  </span>
+<span id="L29">  29  /-- The involution on the fibre over the base point `z`. -/</span>
+<span id="L30">  30  theorem sheet_exchange (z₀ z w : ℂ) :</span>
+<span id="L31">  31      (z, -w) ∈ branchedDisk z₀ ↔ (z, w) ∈ branchedDisk z₀ := by</span>
+<span id="L32">  32    simp [branchedDisk]</span>
+<span id="L33">  33  </span>
+<span id="L34">  34  /-- The only point over the branch value has second coordinate zero. -/</span>
+<span id="L35">  35  theorem branch_fibre {z₀ : ℂ} (hz : ‖z₀‖ ≤ 1) (w : ℂ) :</span>
+<span id="L36">  36      (z₀, w) ∈ branchedDisk z₀ ↔ w = 0 := by</span>
+<span id="L37">  37    simp [branchedDisk, hz]</span>
+<span id="L38">  38  </span>
+<span id="L39">  39  /-- Three consecutive arcs make a semicircle starting at every mark exactly when</span>
+<span id="L40">  40  opposite arcs have the same lengths. -/</span>
+<span id="L41">  41  theorem halfArcs_iff {a b c d e f : ℝ} (h : a + b + c + d + e + f = 1) :</span>
+<span id="L42">  42      (a + b + c = 1 / 2 ∧ b + c + d = 1 / 2 ∧ c + d + e = 1 / 2 ∧</span>
+<span id="L43">  43        d + e + f = 1 / 2 ∧ e + f + a = 1 / 2 ∧ f + a + b = 1 / 2) ↔</span>
+<span id="L44">  44        a = d ∧ b = e ∧ c = f := by</span>
+<span id="L45">  45    constructor</span>
+<span id="L46">  46    · rintro ⟨_, _, _, _, _, _⟩</span>
+<span id="L47">  47      exact ⟨by linarith, by linarith, by linarith⟩</span>
+<span id="L48">  48    · rintro ⟨_, _, _⟩</span>
+<span id="L49">  49      exact ⟨by linarith, by linarith, by linarith, by linarith, by linarith, by linarith⟩</span>
+<span id="L50">  50  </span>
+<span id="L51">  51  /-- In a disk with six cyclically ordered marks, a stable split cuts off two consecutive</span>
+<span id="L52">  52  marks or three. For three, take just one of the complementary triples. -/</span>
+<span id="L53">  53  def hexagonSplits : Finset (Fin 6 × Fin 6) :=</span>
+<span id="L54">  54    Finset.univ.filter fun ij ↦ ij.2 = ij.1 + 2 ∨ (ij.1.val &lt; 3 ∧ ij.2 = ij.1 + 3)</span>
+<span id="L55">  55  </span>
+<span id="L56">  56  theorem hexagonSplits_card : hexagonSplits.card = 9 := by decide</span>
+<span id="L57">  57  </span>
+<span id="L58">  58  /-- Matching two maps to a common moduli space of marked domains. -/</span>
+<span id="L59">  59  def matchingDomains {Y U M : Type*} (y : Y → M) (u : U → M) : Set (Y × U) :=</span>
+<span id="L60">  60    {x | y x.1 = u x.2}</span>
+<span id="L61">  61  </span>
+<span id="L62">  62  /-- Oriented area from two adjacent edges, in the coordinates `(φ,ρ)`. -/</span>
+<span id="L63">  63  def edgeArea (a b : ℝ × ℝ) : ℝ := a.1 * b.2 - a.2 * b.1</span>
+<span id="L64">  64  </span>
+<span id="L65">  65  /-- For (36), take edges from 3 to a and b. For (14) and (25) use the vertical</span>
+<span id="L66">  66  edge and a transverse edge of horizontal displacement `±e`. Swapping which line carries</span>
+<span id="L67">  67  the first corner reverses the last two signs. -/</span>
+<span id="L68">  68  theorem parallelogram_signs {e M N : ℝ} (he : 0 &lt; e) (hM : 0 &lt; M) (hN : 0 &lt; N) :</span>
+<span id="L69">  69      0 &lt; edgeArea (-M * (e / (M + N)), e / (M + N)) (-N * (e / (M + N)), -(e / (M + N))) ∧</span>
+<span id="L70">  70      0 &lt; edgeArea (0, e / M) (-e, 0) ∧ edgeArea (0, e / M) (e, 0) &lt; 0 ∧</span>
+<span id="L71">  71      edgeArea (0, -(e / N)) (-e, 0) &lt; 0 ∧ 0 &lt; edgeArea (0, -(e / N)) (e, 0) := by</span>
+<span id="L72">  72    simp only [edgeArea, zero_mul, zero_sub, neg_mul, mul_neg, neg_neg, sub_neg_eq_add]</span>
+<span id="L73">  73    constructor</span>
+<span id="L74">  74    · positivity</span>
+<span id="L75">  75    · exact ⟨by positivity, neg_neg_of_pos (by positivity), neg_neg_of_pos (by positivity),</span>
+<span id="L76">  76        by positivity⟩</span>
+<span id="L77">  77  </span>
+<span id="L78">  78  /-- The slope jump at the pole and the error in the sum of the two slopes. -/</span>
+<span id="L79">  79  theorem pole_slope {p q ε : ℝ} (h : p - q = 2 * π) (hs : |p + q| ≤ ε) :</span>
+<span id="L80">  80      |p - π| ≤ ε / 2 := by</span>
+<span id="L81">  81    rw [abs_le] at hs ⊢</span>
+<span id="L82">  82    constructor &lt;;&gt; linarith</span>
+<span id="L83">  83  </span>
+<span id="L84">  84  /-- An outer triangle cannot have output weight zero and input weight one at 5</span>
+<span id="L85">  85  on (14), or at 4 on (25). -/</span>
+<span id="L86">  86  theorem excluded_nodes {wa wb w₃ w₄ w₅ w₆ : ℕ} (h₃ : w₃ = 0) (h₆ : w₆ = 0) :</span>
+<span id="L87">  87      (w₅ = 1 → w₆ ≠ wb + w₅) ∧ (w₄ = 1 → w₃ ≠ w₄ + wa) := by omega</span>
+<span id="L88">  88  </span>
+<span id="L89">  89  /-- The four measures in the order 3a, a6, 6b, b3. -/</span>
+<span id="L90">  90  def harmonicBalance (a b c d : ℝ) : ℝ × ℝ := (a - c, d - b)</span>
+<span id="L91">  91  </span>
+<span id="L92">  92  /-- The zero condition and the parameter on side (36). -/</span>
+<span id="L93">  93  theorem harmonicBalance_iff {a b c d : ℝ} (hs : a + b + c + d = 1) :</span>
+<span id="L94">  94      harmonicBalance a b c d = 0 ↔ a = c ∧ b = d ∧ 2 * a = 1 - 2 * b := by</span>
+<span id="L95">  95    change (a - c, d - b) = ((0 : ℝ), (0 : ℝ)) ↔ _</span>
+<span id="L96">  96    rw [Prod.mk.injEq]</span>
+<span id="L97">  97    constructor</span>
+<span id="L98">  98    · rintro ⟨_, _⟩</span>
+<span id="L99">  99      exact ⟨by linarith, by linarith, by linarith⟩</span>
+<span id="L100"> 100    · rintro ⟨_, _, _⟩</span>
+<span id="L101"> 101      exact ⟨by linarith, by linarith⟩</span>
+<span id="L102"> 102  </span>
+<span id="L103"> 103  /-- The two possible relative positions of the ends give the same absolute difference. -/</span>
+<span id="L104"> 104  theorem sign_difference {A B : ℤ}</span>
+<span id="L105"> 105      (h : (A = 0 ∧ (B = 1 ∨ B = -1)) ∨ (B = 0 ∧ (A = 1 ∨ A = -1))) :</span>
+<span id="L106"> 106      A - B = 1 ∨ A - B = -1 := by omega</span>
+<span id="L107"> 107  </span>
+<span id="L108"> 108  /-- Multiply the first dot relation on the right and the second on the left by the</span>
+<span id="L109"> 109  crossing. The square vanishes, leaving the two signs times the same crossing. -/</span>
+<span id="L110"> 110  theorem nilpotent_signs {R : Type*} [Ring R] {s t₁ t₂ β ε : R}</span>
+<span id="L111"> 111      (hs : s * s = 0) (hβ : s * t₁ - t₂ * s = β) (hε : t₁ * s - s * t₂ = ε)</span>
+<span id="L112"> 112      (hc : Commute s ε) : β * s = ε * s := by</span>
+<span id="L113"> 113    rw [← hc.eq, ← hβ, ← hε, sub_mul, mul_sub, mul_assoc t₂, ← mul_assoc s s, hs,</span>
+<span id="L114"> 114      zero_mul, mul_zero, mul_assoc]</span>
+<span id="L115"> 115  </span>
+<span id="L116"> 116  /-- The two turning points in the real cubic model of a folded boundary. -/</span>
+<span id="L117"> 117  theorem cubic_derivative (c x : ℝ) :</span>
+<span id="L118"> 118      deriv (fun t : ℝ ↦ t ^ 3 - 3 * c * t) x = 3 * (x ^ 2 - c) := by</span>
+<span id="L119"> 119    rw [deriv_fun_sub (by fun_prop) (by fun_prop), deriv_pow_field, deriv_const_mul_id]</span>
+<span id="L120"> 120    norm_num</span>
+<span id="L121"> 121    ring</span>
+<span id="L122"> 122  </span>
+<span id="L123"> 123  theorem cubic_critical {c : ℝ} (hc : 0 &lt; c) (x : ℝ) :</span>
+<span id="L124"> 124      deriv (fun t : ℝ ↦ t ^ 3 - 3 * c * t) x = 0 ↔</span>
+<span id="L125"> 125        x = Real.sqrt c ∨ x = -Real.sqrt c := by</span>
+<span id="L126"> 126    rw [cubic_derivative, mul_eq_zero, or_iff_right (by norm_num : (3 : ℝ) ≠ 0), sub_eq_zero,</span>
+<span id="L127"> 127      ← sq_eq_sq_iff_eq_or_eq_neg, Real.sq_sqrt hc.le]</span>
+<span id="L128"> 128  </span>
+<span id="L129"> 129  /-- The four successive changes of argument, in the order of the boundary table.</span>
+<span id="L130"> 130  The orientation of that traversal gives a clockwise turn. -/</span>
+<span id="L131"> 131  theorem boundary_turns {a b c d : ℝ}</span>
+<span id="L132"> 132      (ha : a = -π) (hb : b = -π / 2) (hc : c = -π) (hd : d = π / 2) :</span>
+<span id="L133"> 133      (a + b + c + d) / (2 * π) = -1 := by</span>
+<span id="L134"> 134    rw [div_eq_iff Real.two_pi_pos.ne&#x27;]</span>
+<span id="L135"> 135    linarith</span>
+<span id="L136"> 136  </span>
+<span id="L137"> 137  /-- Equal measures across the first pair of opposite edges put F on the vertical axis.</span>
+<span id="L138"> 138  The sign there is determined by the other pair. The second equality tests the horizontal axis. -/</span>
+<span id="L139"> 139  theorem balance_axes (a b c d : ℝ) :</span>
+<span id="L140"> 140      (a = c → harmonicBalance a b c d = (0, d - b)) ∧</span>
+<span id="L141"> 141      (b = d → harmonicBalance a b c d = (a - c, 0)) := by</span>
+<span id="L142"> 142    constructor &lt;;&gt; rintro rfl &lt;;&gt; simp [harmonicBalance]</span>
+<span id="L143"> 143  </span>
+<span id="L144"> 144  /-- Cancellation in the commutation argument of Section 8.4. Both the nonzero crossing</span>
+<span id="L145"> 145  and the absence of scalar torsion matter. -/</span>
+<span id="L146"> 146  theorem opposite_scalar_zero {R M : Type*} [CommRing R] [IsDomain R] [CharZero R]</span>
+<span id="L147"> 147      [AddCommGroup M] [Module R M] [Module.IsTorsionFree R M] {β : R} {s : M}</span>
+<span id="L148"> 148      (hs : s ≠ 0) (h : β • s = -(β • s)) : β = 0 := by</span>
+<span id="L149"> 149    have hz : (2 * β) • s = 0 := by</span>
+<span id="L150"> 150      rw [two_mul, add_smul]</span>
+<span id="L151"> 151      exact eq_neg_iff_add_eq_zero.mp h</span>
+<span id="L152"> 152    exact (mul_eq_zero.mp ((smul_eq_zero_iff_left hs).mp hz)).resolve_left two_ne_zero</span>
+<span id="L153"> 153  </span>
+<span id="L154"> 154  /-- Section 8.3. In a triangulated disk, let `V` be the ordinary vertices and `B` the</span>
+<span id="L155"> 155  simple branch values. The two sheets give two copies of each open cell except those in `B`.</span>
+<span id="L156"> 156  For a connected orientable cover with boundary, one branch value forces disk topology. -/</span>
+<span id="L157"> 157  theorem double_cover_disk_count {V B E F : Type} [Fintype V] [Fintype B] [Fintype E] [Fintype F]</span>
+<span id="L158"> 158      {χ : ℤ} {g b : ℕ} (hb : 0 &lt; b) (hsurface : χ = 2 - 2 * (g : ℤ) - b)</span>
+<span id="L159"> 159      (hbase : (Fintype.card (V ⊕ B) : ℤ) - Fintype.card E + Fintype.card F = 1)</span>
+<span id="L160"> 160      (hcover : (Fintype.card ((V × Bool) ⊕ B) : ℤ) - Fintype.card (E × Bool) +</span>
+<span id="L161"> 161        Fintype.card (F × Bool) = χ) :</span>
+<span id="L162"> 162      χ = (2 : ℤ) - Fintype.card B ∧ (Fintype.card B = 1 → χ = 1 ∧ g = 0 ∧ b = 1) := by</span>
+<span id="L163"> 163    simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_bool] at hbase hcover</span>
+<span id="L164"> 164    omega</span>
+<span id="L165"> 165  </span>
+<span id="L166"> 166  /-- Index the pair of consecutive marks by its first mark, with `0` denoting mark six.</span>
+<span id="L167"> 167  At a corner the two disks split off disjoint pairs. -/</span>
+<span id="L168"> 168  abbrev disjointSplitPairs (i j : Fin 6) : Prop :=</span>
+<span id="L169"> 169    i ≠ j ∧ i ≠ j + 1 ∧ i + 1 ≠ j ∧ i + 1 ≠ j + 1</span>
+<span id="L170"> 170  </span>
+<span id="L171"> 171  /-- Omit the pair 34 and start at 61. Each new side differs from the previous sides</span>
+<span id="L172"> 172  and cuts off a pair disjoint from its neighbour. Closing the cycle leaves two orientations. -/</span>
+<span id="L173"> 173  theorem pentagon_split_order :</span>
+<span id="L174"> 174      ∀ a : Fin 6, a ≠ 3 → disjointSplitPairs 0 a →</span>
+<span id="L175"> 175      ∀ b : Fin 6, b ≠ 3 → b ≠ 0 → disjointSplitPairs a b →</span>
+<span id="L176"> 176      ∀ c : Fin 6, c ≠ 3 → c ≠ 0 → c ≠ a → disjointSplitPairs b c →</span>
+<span id="L177"> 177      ∀ d : Fin 6, d ≠ 3 → d ≠ a → d ≠ b → disjointSplitPairs c d → disjointSplitPairs d 0 →</span>
+<span id="L178"> 178        (a = 4 ∧ b = 1 ∧ c = 5 ∧ d = 2) ∨ (a = 2 ∧ b = 5 ∧ c = 1 ∧ d = 4) := by</span>
+<span id="L179"> 179    intro a ha h₀a b hb hb₀ hab</span>
+<span id="L180"> 180    have hstart : ∀ i j : Fin 6, i ≠ 3 → disjointSplitPairs 0 i →</span>
+<span id="L181"> 181        j ≠ 3 → j ≠ 0 → disjointSplitPairs i j →</span>
+<span id="L182"> 182        (i = 4 ∧ (j = 1 ∨ j = 2)) ∨ (i = 2 ∧ (j = 4 ∨ j = 5)) := by</span>
+<span id="L183"> 183      unfold disjointSplitPairs</span>
+<span id="L184"> 184      decide</span>
+<span id="L185"> 185    rcases hstart a b ha h₀a hb hb₀ hab with ⟨rfl, rfl | rfl⟩ | ⟨rfl, rfl | rfl⟩ &lt;;&gt;</span>
+<span id="L186"> 186      unfold disjointSplitPairs &lt;;&gt; decide</span>
+<span id="L187"> 187  </span>
+<span id="L188"> 188  /-- Among the five surviving sides, exactly two unordered pairs are exchanged by a half-turn. -/</span>
+<span id="L189"> 189  theorem opposite_pentagon_splits :</span>
+<span id="L190"> 190      ∀ i j : Fin 6, i ≠ 3 → j ≠ 3 →</span>
+<span id="L191"> 191        (j = i + 3 ↔ (i = 4 ∧ j = 1) ∨ (i = 1 ∧ j = 4) ∨</span>
+<span id="L192"> 192          (i = 5 ∧ j = 2) ∨ (i = 2 ∧ j = 5)) := by</span>
+<span id="L193"> 193    decide</span>
+<span id="L194"> 194  </span>
+<span id="L195"> 195  end Coulomb</span>
+<span id="L196"> 196  </span>
+<span id="L197"> 197  end</span></pre>

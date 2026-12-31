@@ -1,0 +1,1430 @@
+<!doctype html><meta charset="utf-8"><title>ReaderEarly.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import CoulombFloer.Concat</span>
+<span id="L9">   9  public import CoulombFloer.KLRWLift</span>
+<span id="L10">  10  public import Mathlib.Algebra.MonoidAlgebra.Basic</span>
+<span id="L11">  11  public import Mathlib.LinearAlgebra.TensorProduct.Basis</span>
+<span id="L12">  12  public import Mathlib.Analysis.Calculus.Deriv.Mul</span>
+<span id="L13">  13  public import Mathlib.Analysis.Analytic.Order</span>
+<span id="L14">  14  public import Mathlib.RingTheory.PowerSeries.Basic</span>
+<span id="L15">  15  public import Mathlib.RingTheory.Polynomial.Resultant.Basic</span>
+<span id="L16">  16  public import CoulombFloer.OneVertex</span>
+<span id="L17">  17  </span>
+<span id="L18">  18  /-!</span>
+<span id="L19">  19  # Calculations and statements for Sections 1 to 4</span>
+<span id="L20">  20  </span>
+<span id="L21">  21  Example 1.7b of the funnel edition. The potential depends on the red point. The set of</span>
+<span id="L22">  22  weighted taut diagrams has the same description for any number of red points.</span>
+<span id="L23">  23  -/</span>
+<span id="L24">  24  </span>
+<span id="L25">  25  @[expose] public noncomputable section</span>
+<span id="L26">  26  </span>
+<span id="L27">  27  namespace Coulomb</span>
+<span id="L28">  28  </span>
+<span id="L29">  29  variable {G : FramedQuiver}</span>
+<span id="L30">  30  </span>
+<span id="L31">  31  /-- With one black point and one red point, the only factor multiplying the inverse of</span>
+<span id="L32">  32  the fibre coordinate is the factor from the red point. -/</span>
+<span id="L33">  33  theorem superW_oneRed (hn : G.n = 1) (hd : ∀ i, G.d i = 1) [Subsingleton G.Red]</span>
+<span id="L34">  34      (p : Strand G) (r : G.Red) :</span>
+<span id="L35">  35      superW G = (xVar G p)⁻¹ * (1 - algebraMap ℂ (RatFun G) (G.a r) / yVar G p) := by</span>
+<span id="L36">  36    classical</span>
+<span id="L37">  37    have hs : (Finset.univ : Finset (Strand G)) = {p} :=</span>
+<span id="L38">  38      Finset.ext fun q ↦ by rw [Finset.mem_singleton, strand_eq_of_one hn hd q p]; simp</span>
+<span id="L39">  39    have hr : (Finset.univ : Finset G.Red) = {r} :=</span>
+<span id="L40">  40      Finset.ext fun s ↦ by rw [Finset.mem_singleton, Subsingleton.elim s r]; simp</span>
+<span id="L41">  41    have hl : G.redLab r = p.1 := Fin.ext (by omega)</span>
+<span id="L42">  42    rw [superW, hs, Finset.sum_singleton, uRat]</span>
+<span id="L43">  43    simp [hs, hr, hl, G.irrefl]</span>
+<span id="L44">  44  </span>
+<span id="L45">  45  /-- In dimension one at a single vertex the winding and dot count classify weighted</span>
+<span id="L46">  46  taut diagrams. This concerns diagrams, independently of which ones occur at a fixed wrapping. -/</span>
+<span id="L47">  47  def oneStrandEquiv (hn : G.n = 1) (hd : ∀ i, G.d i = 1) (p : Strand G) :</span>
+<span id="L48">  48      WDiag G ≃ ℤ × ℕ where</span>
+<span id="L49">  49    toFun D := (D.wind p, D.wt p)</span>
+<span id="L50">  50    invFun kn := ⟨⟨fun _ ↦ 1, fun _ ↦ kn.1⟩, fun _ ↦ kn.2⟩</span>
+<span id="L51">  51    left_inv D := by</span>
+<span id="L52">  52      have (i : Fin G.n) : Subsingleton (Fin (G.d i)) := by rw [hd i]; infer_instance</span>
+<span id="L53">  53      exact WDiag.ext (funext fun _ ↦ Equiv.ext fun _ ↦ Subsingleton.elim _ _)</span>
+<span id="L54">  54        (funext fun q ↦ congrArg D.wind (strand_eq_of_one hn hd p q))</span>
+<span id="L55">  55        (funext fun q ↦ congrArg D.wt (strand_eq_of_one hn hd p q))</span>
+<span id="L56">  56    right_inv _ := rfl</span>
+<span id="L57">  57  </span>
+<span id="L58">  58  /-! ### Characters, lattices and convolution -/</span>
+<span id="L59">  59  </span>
+<span id="L60">  60  variable {I J K : Type} {R : Type} [Field R]</span>
+<span id="L61">  61  </span>
+<span id="L62">  62  /-- In dual bases for a split torus, a character evaluated on a cocharacter</span>
+<span id="L63">  63  gives a power of the parameter with this exponent. -/</span>
+<span id="L64">  64  def pairing [Fintype I] (ξ c : I → ℤ) : ℤ := ∑ i, ξ i * c i</span>
+<span id="L65">  65  </span>
+<span id="L66">  66  /-- The minuscule condition for a specified set of roots. -/</span>
+<span id="L67">  67  def IsMinuscule [Fintype I] (roots : Set (I → ℤ)) (c : I → ℤ) : Prop :=</span>
+<span id="L68">  68    ∀ α ∈ roots, pairing α c ∈ ({-1, 0, 1} : Set ℤ)</span>
+<span id="L69">  69  </span>
+<span id="L70">  70  theorem torus_minuscule [Fintype I] (c : I → ℤ) : IsMinuscule ∅ c :=</span>
+<span id="L71">  71    fun _ h ↦ h.elim</span>
+<span id="L72">  72  </span>
+<span id="L73">  73  /-- On two formal disks, sections in fixed trivializations are related by a</span>
+<span id="L74">  74  transition element on the punctured disk. Here the regular sections form the set S. -/</span>
+<span id="L75">  75  def bubbleSections {H V : Type} [Group H] [MulAction H V] (S : Set V) (g : H) :</span>
+<span id="L76">  76      Set (V × V) := {s | s.1 ∈ S ∧ s.2 ∈ S ∧ s.1 = g • s.2}</span>
+<span id="L77">  77  </span>
+<span id="L78">  78  theorem bubble_image {H V : Type} [Group H] [MulAction H V] (S : Set V) (g : H) :</span>
+<span id="L79">  79      Prod.fst &#x27;&#x27; bubbleSections S g = S ∩ (fun s ↦ g • s) &#x27;&#x27; S := by</span>
+<span id="L80">  80    ext v</span>
+<span id="L81">  81    constructor</span>
+<span id="L82">  82    · rintro ⟨⟨a, b⟩, ⟨ha, hb, he⟩, rfl⟩</span>
+<span id="L83">  83      exact ⟨ha, b, hb, he.symm⟩</span>
+<span id="L84">  84    · rintro ⟨ha, b, hb, rfl⟩</span>
+<span id="L85">  85      exact ⟨⟨g • b, b⟩, ⟨ha, hb, rfl⟩, rfl⟩</span>
+<span id="L86">  86  </span>
+<span id="L87">  87  theorem gauge_change {H V : Type} [Group H] [MulAction H V] (g h : H) (s : V) :</span>
+<span id="L88">  88      (g * h⁻¹) • (h • s) = g • s := by rw [mul_smul, inv_smul_smul]</span>
+<span id="L89">  89  </span>
+<span id="L90">  90  /-- For finite discrete spaces with scalar kernels, push-forward sums over the</span>
+<span id="L91">  91  middle point. This is the finite analogue of the three-disk correspondence. -/</span>
+<span id="L92">  92  def kernelConvolution [Fintype J] (A : I → J → R) (B : J → K → R) (i : I) (k : K) : R :=</span>
+<span id="L93">  93    ∑ j, A i j * B j k</span>
+<span id="L94">  94  </span>
+<span id="L95">  95  theorem kernelConvolution_assoc {L : Type} [Fintype J] [Fintype K]</span>
+<span id="L96">  96      (A : I → J → R) (B : J → K → R) (C : K → L → R) (i : I) (l : L) :</span>
+<span id="L97">  97      kernelConvolution (kernelConvolution A B) C i l =</span>
+<span id="L98">  98        kernelConvolution A (kernelConvolution B C) i l := by</span>
+<span id="L99">  99    simp only [kernelConvolution, Finset.sum_mul, Finset.mul_sum, mul_assoc]</span>
+<span id="L100"> 100    exact Finset.sum_comm</span>
+<span id="L101"> 101  </span>
+<span id="L102"> 102  /-- The exponent of the intersection of two rank-one lattices. -/</span>
+<span id="L103"> 103  def latticeMeet (a b : ℤ) : ℤ := max a b</span>
+<span id="L104"> 104  </span>
+<span id="L105"> 105  theorem latticeMeet_spec (a b n : ℤ) :</span>
+<span id="L106"> 106      latticeMeet a b ≤ n ↔ a ≤ n ∧ b ≤ n := max_le_iff</span>
+<span id="L107"> 107  </span>
+<span id="L108"> 108  /-- Opposite shifts cancel in exactly this many modes. -/</span>
+<span id="L109"> 109  def opposition (a b : ℤ) : ℕ :=</span>
+<span id="L110"> 110    if a &lt; 0 ∧ 0 &lt; b ∨ b &lt; 0 ∧ 0 &lt; a then min a.natAbs b.natAbs else 0</span>
+<span id="L111"> 111  </span>
+<span id="L112"> 112  /-- The first summand is the excess at the middle lattice. The second counts</span>
+<span id="L113"> 113  the missing modes in the push-forward to the two outer lattices. -/</span>
+<span id="L114"> 114  theorem latticeExcess_eq (a b : ℤ) :</span>
+<span id="L115"> 115      (min (latticeMeet 0 a) (latticeMeet a (a + b)) - a).toNat +</span>
+<span id="L116"> 116        (latticeMeet (latticeMeet 0 a) (a + b) - latticeMeet 0 (a + b)).toNat =</span>
+<span id="L117"> 117        opposition a b := by</span>
+<span id="L118"> 118    unfold latticeMeet opposition</span>
+<span id="L119"> 119    split &lt;;&gt; omega</span>
+<span id="L120"> 120  </span>
+<span id="L121"> 121  theorem negativePart_add (a b : ℤ) :</span>
+<span id="L122"> 122      (-a).toNat + (-b).toNat = (-(a + b)).toNat + opposition a b := by</span>
+<span id="L123"> 123    unfold opposition</span>
+<span id="L124"> 124    split &lt;;&gt; omega</span>
+<span id="L125"> 125  </span>
+<span id="L126"> 126  /-- The character of the alternating exterior powers of the dual weight line. -/</span>
+<span id="L127"> 127  def eulerFactor (z : R) : R := 1 - z⁻¹</span>
+<span id="L128"> 128  </span>
+<span id="L129"> 129  theorem eulerFactor_ne_zero {z : R} (h : z ≠ 1) : eulerFactor z ≠ 0 := by</span>
+<span id="L130"> 130    exact sub_ne_zero.mpr fun e ↦ h (inv_eq_one.mp e.symm)</span>
+<span id="L131"> 131  </span>
+<span id="L132"> 132  /-- Torus monopole in abelianized coordinates. The arguments are the dual</span>
+<span id="L133"> 133  monomial, weight characters with multiplicity, and their pairings with the coweight. -/</span>
+<span id="L134"> 134  def monopole [Fintype I] (x : R) (z : I → R) (a : I → ℤ) : R :=</span>
+<span id="L135"> 135    x * ∏ i, eulerFactor (z i) ^ (-(a i)).toNat</span>
+<span id="L136"> 136  </span>
+<span id="L137"> 137  /-- The multiplication rule of Proposition 2.4 in the image of abelianization. -/</span>
+<span id="L138"> 138  theorem monopole_mul [Fintype I] (x y : R) (z : I → R) (a b : I → ℤ) :</span>
+<span id="L139"> 139      monopole x z a * monopole y z b =</span>
+<span id="L140"> 140        monopole (x * y) z (a + b) * ∏ i, eulerFactor (z i) ^ opposition (a i) (b i) := by</span>
+<span id="L141"> 141    unfold monopole</span>
+<span id="L142"> 142    rw [mul_mul_mul_comm, mul_assoc (x * y), ← Finset.prod_mul_distrib,</span>
+<span id="L143"> 143      ← Finset.prod_mul_distrib]</span>
+<span id="L144"> 144    simp only [Pi.add_apply, ← pow_add, negativePart_add]</span>
+<span id="L145"> 145  </span>
+<span id="L146"> 146  theorem monopole_zero [Fintype I] (z : I → R) : monopole 1 z 0 = 1 := by</span>
+<span id="L147"> 147    simp [monopole]</span>
+<span id="L148"> 148  </span>
+<span id="L149"> 149  theorem monopole_empty (x : R) (z : Empty → R) (a : Empty → ℤ) : monopole x z a = x := by</span>
+<span id="L150"> 150    simp [monopole]</span>
+<span id="L151"> 151  </span>
+<span id="L152"> 152  /-- Separating the weights of a subrepresentation from those of its quotient. -/</span>
+<span id="L153"> 153  theorem remove_matter [Fintype I] [Fintype J] (x : R) (z : I → R) (w : J → R)</span>
+<span id="L154"> 154      (a : I → ℤ) (b : J → ℤ) :</span>
+<span id="L155"> 155      monopole x (Sum.elim z w) (Sum.elim a b) =</span>
+<span id="L156"> 156        monopole x z a * ∏ j, eulerFactor (w j) ^ (-(b j)).toNat := by</span>
+<span id="L157"> 157    simp [monopole, Fintype.prod_sum_type, mul_assoc]</span>
+<span id="L158"> 158  </span>
+<span id="L159"> 159  /-- The tangent weights at a minuscule fixed point have pairing one. -/</span>
+<span id="L160"> 160  def tangentEuler [Fintype J] (roots : J → R) (pairings : J → ℤ) : R :=</span>
+<span id="L161"> 161    ∏ j, if pairings j = 1 then eulerFactor (roots j) else 1</span>
+<span id="L162"> 162  </span>
+<span id="L163"> 163  /-- The fixed-point expression of Proposition 2.8. K indexes distinct orbit</span>
+<span id="L164"> 164  points, I the weights of the representation and J the roots. V is the character</span>
+<span id="L165"> 165  of the bundle on each fibre. The formula is used away from the root walls. -/</span>
+<span id="L166"> 166  def abelianizedMonopole [Fintype I] [Fintype J] [Fintype K]</span>
+<span id="L167"> 167      (x V : K → R) (z : I → R) (roots : J → R)</span>
+<span id="L168"> 168      (a : K → I → ℤ) (b : K → J → ℤ) : R :=</span>
+<span id="L169"> 169    ∑ k, monopole (x k) z (a k) * V k / tangentEuler roots (b k)</span>
+<span id="L170"> 170  </span>
+<span id="L171"> 171  /-- The Euler factors for the tangent space to the Grassmannian. The Boolean</span>
+<span id="L172"> 172  selects the quotient (true) or subspace (false) convention. -/</span>
+<span id="L173"> 173  def glTangent [Fintype I] [DecidableEq I] (y : I → R) (s : Finset I) (quotient : Bool) : R :=</span>
+<span id="L174"> 174    ∏ j ∈ s, ∏ k ∈ sᶜ, if quotient then 1 - y k / y j else 1 - y j / y k</span>
+<span id="L175"> 175  </span>
+<span id="L176"> 176  /-- A positive power clearing the denominator suffices to write b in the</span>
+<span id="L177"> 177  localization at the central monopole. Here b is in an ambient field. -/</span>
+<span id="L178"> 178  theorem invert_central (A : Subring R) {r b : R} (hr : r ≠ 0)</span>
+<span id="L179"> 179      (h : ∃ m : ℕ, r ^ m * b ∈ A) :</span>
+<span id="L180"> 180      ∃ (a : A) (m : ℕ), b = (a : R) / r ^ m := by</span>
+<span id="L181"> 181    obtain ⟨m, hm⟩ := h</span>
+<span id="L182"> 182    exact ⟨⟨_, hm⟩, m, (eq_div_iff (pow_ne_zero m hr)).2 (mul_comm _ _)⟩</span>
+<span id="L183"> 183  </span>
+<span id="L184"> 184  /-- If the divided difference exists, its value and the constant coefficient</span>
+<span id="L185"> 185  are unchanged under simultaneous exchange of the two sheets. -/</span>
+<span id="L186"> 186  theorem exchange_coefficients (b c u v d e : R) (hne : u ≠ v)</span>
+<span id="L187"> 187      (h : b - c = d * (u - v)) (h&#x27; : c - b = e * (v - u)) :</span>
+<span id="L188"> 188      d = e ∧ b - d * u = c - e * v := by</span>
+<span id="L189"> 189    have hd : d = e := by</span>
+<span id="L190"> 190      apply mul_right_cancel₀ (sub_ne_zero.mpr hne)</span>
+<span id="L191"> 191      linear_combination -h - h&#x27;</span>
+<span id="L192"> 192    subst e</span>
+<span id="L193"> 193    exact ⟨rfl, by linear_combination h⟩</span>
+<span id="L194"> 194  </span>
+<span id="L195"> 195  /-- The locus of a character wall. -/</span>
+<span id="L196"> 196  def characterWall (χ : I → R) : Set I := {y | χ y = 1}</span>
+<span id="L197"> 197  </span>
+<span id="L198"> 198  /-- The smooth part of one divisor with the other divisors removed. -/</span>
+<span id="L199"> 199  def punctured (D singular : J → Set I) (j : J) : Set I :=</span>
+<span id="L200"> 200    {x | x ∈ D j ∧ x ∉ singular j ∧ ∀ k, k ≠ j → x ∉ D k}</span>
+<span id="L201"> 201  </span>
+<span id="L202"> 202  theorem framed_euler (y a : R) : eulerFactor (y / a) = 1 - a / y := by</span>
+<span id="L203"> 203    rw [eulerFactor, inv_div]</span>
+<span id="L204"> 204  </span>
+<span id="L205"> 205  theorem central_product [Fintype I] (x : R) (hx : x ≠ 0) (a y : I → R) :</span>
+<span id="L206"> 206      x * monopole x⁻¹ (fun i ↦ y i / a i) (fun _ ↦ -1) = ∏ i, (1 - a i / y i) := by</span>
+<span id="L207"> 207    simp [monopole, hx, framed_euler]</span>
+<span id="L208"> 208  </span>
+<span id="L209"> 209  /-- Substitution of u₁ = qz and u₂ = pz in the two-vertex chart. -/</span>
+<span id="L210"> 210  theorem arrow_chart (p q z f : R) (h : p * q * z = f) : q * z * (p * z) = z * f := by</span>
+<span id="L211"> 211    rw [← h]</span>
+<span id="L212"> 212    ring</span>
+<span id="L213"> 213  </span>
+<span id="L214"> 214  /-- At a ramification point this formula exhibits the factor 1/s.</span>
+<span id="L215"> 215  The equality is on the punctured disk, with X and both sheets nonzero. -/</span>
+<span id="L216"> 216  theorem root_chart {x y₁ y₂ s : ℂ} (hx : x ≠ 0) (hy : y₂ ≠ 0)</span>
+<span id="L217"> 217      (hs : s ≠ 0) (h : y₁ - y₂ = 2 * s) :</span>
+<span id="L218"> 218      x⁻¹ * (1 - y₁ / y₂)⁻¹ = -y₂ / (2 * s * x) := by</span>
+<span id="L219"> 219    have h&#x27; : 1 - y₁ / y₂ = -(2 * s) / y₂ := by</span>
+<span id="L220"> 220      rw [← h]</span>
+<span id="L221"> 221      field_simp</span>
+<span id="L222"> 222      ring</span>
+<span id="L223"> 223    rw [h&#x27;, inv_div]</span>
+<span id="L224"> 224    field_simp</span>
+<span id="L225"> 225  </span>
+<span id="L226"> 226  /-! ### Rank-one examples -/</span>
+<span id="L227"> 227  </span>
+<span id="L228"> 228  /-- In additive rank one with two identical weights, pq = t² is</span>
+<span id="L229"> 229  the determinant equation for a traceless matrix with entries p and -q off the diagonal. -/</span>
+<span id="L230"> 230  theorem additive_cone (p q t : ℂ) :</span>
+<span id="L231"> 231      p * q = t ^ 2 ↔ Matrix.det !![t, p; -q, -t] = 0 := by</span>
+<span id="L232"> 232    rw [Matrix.det_fin_two]</span>
+<span id="L233"> 233    change _ ↔ t * -t - p * -q = 0</span>
+<span id="L234"> 234    constructor &lt;;&gt; intro h &lt;;&gt; linear_combination h</span>
+<span id="L235"> 235  </span>
+<span id="L236"> 236  open scoped Real in</span>
+<span id="L237"> 237  theorem deck_translation (z : ℂ) (n : ℤ) :</span>
+<span id="L238"> 238      Complex.exp (z + n * (2 * π * Complex.I)) = Complex.exp z :=</span>
+<span id="L239"> 239    Complex.exp_eq_exp_iff_exists_int.2 ⟨n, rfl⟩</span>
+<span id="L240"> 240  </span>
+<span id="L241"> 241  /-- The possible nonnegative vanishing orders in the arrow chart at a simple zero. -/</span>
+<span id="L242"> 242  theorem simple_arrow_orders (i j : ℕ) (h : i + j = 1) :</span>
+<span id="L243"> 243      i = 1 ∧ j = 0 ∨ i = 0 ∧ j = 1 := by omega</span>
+<span id="L244"> 244  </span>
+<span id="L245"> 245  /-! ### Base change and two-sheet calculations -/</span>
+<span id="L246"> 246  </span>
+<span id="L247"> 247  open scoped TensorProduct in</span>
+<span id="L248"> 248  /-- On specializing the coefficient ring, the old basis gives a basis over the new</span>
+<span id="L249"> 249  ring. The coefficient of the specialized vector is the specialized coefficient. -/</span>
+<span id="L250"> 250  theorem scalar_extension_basis {A B M : Type} [CommRing A] [CommRing B] [Algebra A B]</span>
+<span id="L251"> 251      [AddCommGroup M] [Module A M] (e : Module.Basis I A M) :</span>
+<span id="L252"> 252      ∃ f : Module.Basis I B (B ⊗[A] M), (∀ i, f i = 1 ⊗ₜ[A] e i) ∧</span>
+<span id="L253"> 253        ∀ v i, f.repr (1 ⊗ₜ[A] v) i = algebraMap A B (e.repr v i) := by</span>
+<span id="L254"> 254    refine ⟨e.baseChange B, e.baseChange_apply B, fun v i ↦ ?_⟩</span>
+<span id="L255"> 255    rw [Module.Basis.baseChange_repr_tmul, Algebra.smul_def, mul_one]</span>
+<span id="L256"> 256  </span>
+<span id="L257"> 257  /-- Clearing the simple denominators in the two terms of (8) for r = 1 and p = 0. -/</span>
+<span id="L258"> 258  theorem two_sheet_numerator (x₁ x₂ y₁ y₂ : R) (hy₁ : y₁ ≠ 0) (hy₂ : y₂ ≠ 0)</span>
+<span id="L259"> 259      (hne : y₁ ≠ y₂) :</span>
+<span id="L260"> 260      (x₁ / (1 - y₂ / y₁) + x₂ / (1 - y₁ / y₂)) * (y₁ - y₂) = y₁ * x₁ - y₂ * x₂ := by</span>
+<span id="L261"> 261    have hd := sub_ne_zero.mpr hne</span>
+<span id="L262"> 262    rw [one_sub_div hy₁, one_sub_div hy₂, ← neg_sub y₁ y₂]</span>
+<span id="L263"> 263    field_simp</span>
+<span id="L264"> 264    ring</span>
+<span id="L265"> 265  </span>
+<span id="L266"> 266  /-- On y ≠ 0 the surface equation may be multiplied by y². The three partial</span>
+<span id="L267"> 267  derivatives of this polynomial vanish on the surface exactly at a repeated root,</span>
+<span id="L268"> 268  with both monopole coordinates zero. -/</span>
+<span id="L269"> 269  theorem two_flavor_singular (p q y a b : R) (hy : y ≠ 0) :</span>
+<span id="L270"> 270      (p * q * y ^ 2 = (y - a) * (y - b) ∧ q * y ^ 2 = 0 ∧ p * y ^ 2 = 0 ∧</span>
+<span id="L271"> 271        2 * y * p * q - ((y - a) + (y - b)) = 0) ↔ p = 0 ∧ q = 0 ∧ y = a ∧ y = b := by</span>
+<span id="L272"> 272    constructor</span>
+<span id="L273"> 273    · rintro ⟨h, hq, hp, hd⟩</span>
+<span id="L274"> 274      have hp&#x27; := (mul_eq_zero.mp hp).resolve_right (pow_ne_zero 2 hy)</span>
+<span id="L275"> 275      have hq&#x27; := (mul_eq_zero.mp hq).resolve_right (pow_ne_zero 2 hy)</span>
+<span id="L276"> 276      subst p q</span>
+<span id="L277"> 277      simp only [mul_zero, zero_mul, zero_sub, neg_eq_zero] at h hd</span>
+<span id="L278"> 278      refine ⟨rfl, rfl, ?_⟩</span>
+<span id="L279"> 279      rcases mul_eq_zero.mp h.symm with ha | hb</span>
+<span id="L280"> 280      · exact ⟨sub_eq_zero.mp ha, sub_eq_zero.mp (by simpa [ha] using hd)⟩</span>
+<span id="L281"> 281      · exact ⟨sub_eq_zero.mp (by simpa [hb] using hd), sub_eq_zero.mp hb⟩</span>
+<span id="L282"> 282    · rintro ⟨rfl, rfl, rfl, rfl⟩</span>
+<span id="L283"> 283      simp</span>
+<span id="L284"> 284  </span>
+<span id="L285"> 285  /-- Solving the equation for the fibre W = t in Example 1.7b. For t ≠ 0 this</span>
+<span id="L286"> 286  excludes one value of x in the torus, whereas t = 0 excludes none. -/</span>
+<span id="L287"> 287  theorem one_red_fiber (x y a t : R) (hx : x ≠ 0) (hy : y ≠ 0) (ha : a ≠ 0) :</span>
+<span id="L288"> 288      x⁻¹ * (1 - a / y) = t ↔ 1 - x * t ≠ 0 ∧ y = a / (1 - x * t) := by</span>
+<span id="L289"> 289    have e : 1 - a / y = x * t ↔ 1 - x * t = a / y := by</span>
+<span id="L290"> 290      constructor &lt;;&gt; intro h &lt;;&gt; linear_combination h</span>
+<span id="L291"> 291    rw [mul_comm, ← div_eq_mul_inv, div_eq_iff hx, mul_comm t x, e, eq_div_iff hy]</span>
+<span id="L292"> 292    constructor</span>
+<span id="L293"> 293    · intro h</span>
+<span id="L294"> 294      have hn : 1 - x * t ≠ 0 := fun e ↦ ha (by rw [← h, e, zero_mul])</span>
+<span id="L295"> 295      exact ⟨hn, (eq_div_iff hn).2 ((mul_comm _ _).trans h)⟩</span>
+<span id="L296"> 296    · rintro ⟨hn, h⟩</span>
+<span id="L297"> 297      exact (mul_comm _ _).trans ((eq_div_iff hn).1 h)</span>
+<span id="L298"> 298  </span>
+<span id="L299"> 299  open scoped Real in</span>
+<span id="L300"> 300  /-- The equivariant potential changes by a constant on changing logarithms. -/</span>
+<span id="L301"> 301  theorem deck_shift_potential [Fintype I] (W : ℂ) (Λ z : I → ℂ) (n : I → ℤ) :</span>
+<span id="L302"> 302      W + ∑ i, Λ i * (z i + n i * (2 * π * Complex.I)) =</span>
+<span id="L303"> 303        (W + ∑ i, Λ i * z i) + (2 * π * Complex.I) * ∑ i, Λ i * n i := by</span>
+<span id="L304"> 304    simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum, add_assoc]</span>
+<span id="L305"> 305    congr 1</span>
+<span id="L306"> 306    congr 1</span>
+<span id="L307"> 307    exact Finset.sum_congr rfl fun i _ ↦ by ring</span>
+<span id="L308"> 308  </span>
+<span id="L309"> 309  /-- For (w − a)² − f(z) the discriminant has a simple zero at z = 0 if f</span>
+<span id="L310"> 310  does. With f(z) = z² its derivative at zero vanishes. -/</span>
+<span id="L311"> 311  theorem discriminant_derivative (a : ℂ) {f : ℂ → ℂ} {d : ℂ} (hf : HasDerivAt f d 0) :</span>
+<span id="L312"> 312      HasDerivAt (fun z ↦ (-2 * a) ^ 2 - 4 * (a ^ 2 - f z)) (4 * d) 0 := by</span>
+<span id="L313"> 313    have h : (fun z ↦ (-2 * a) ^ 2 - 4 * (a ^ 2 - f z)) = fun z ↦ 4 * f z :=</span>
+<span id="L314"> 314      funext fun z ↦ by ring</span>
+<span id="L315"> 315    rw [h]</span>
+<span id="L316"> 316    exact hf.const_mul 4</span>
+<span id="L317"> 317  </span>
+<span id="L318"> 318  /-- A central coweight with no negative pairings contributes just its monomial. -/</span>
+<span id="L319"> 319  theorem positive_monopole [Fintype I] (x : R) (z : I → R) (a : I → ℤ) (ha : ∀ i, 0 ≤ a i) :</span>
+<span id="L320"> 320      monopole x z a = x := by</span>
+<span id="L321"> 321    have h (i : I) : (-a i).toNat = 0 := by have := ha i; omega</span>
+<span id="L322"> 322    simp [monopole, h]</span>
+<span id="L323"> 323  </span>
+<span id="L324"> 324  /-- In a square-zero congruence layer, products of first-order corrections vanish. -/</span>
+<span id="L325"> 325  theorem square_zero_layer {A : Type} [Ring A] (a b : A) (hab : a * b = 0) :</span>
+<span id="L326"> 326      (1 + a) * (1 + b) = 1 + (a + b) := by</span>
+<span id="L327"> 327    rw [mul_add, mul_one, add_mul, one_mul, hab, add_zero, add_assoc]</span>
+<span id="L328"> 328  </span>
+<span id="L329"> 329  /-- Each numerator and denominator factor is a unit away from the indicated walls. -/</span>
+<span id="L330"> 330  theorem uFactor_ne_zero {y : Strand G → ℂ} (hy : y ∈ TO G) (p : Strand G) :</span>
+<span id="L331"> 331      uFactor G y p ≠ 0 := by</span>
+<span id="L332"> 332    have h (a b : ℂ) (hb : b ≠ 0) (hne : b ≠ a) : 1 - a / b ≠ 0 := by</span>
+<span id="L333"> 333      rw [one_sub_div hb]</span>
+<span id="L334"> 334      exact div_ne_zero (sub_ne_zero.mpr hne) hb</span>
+<span id="L335"> 335    unfold uFactor</span>
+<span id="L336"> 336    refine div_ne_zero (mul_ne_zero (Finset.prod_ne_zero_iff.mpr fun q _ ↦ ?_)</span>
+<span id="L337"> 337      (Finset.prod_ne_zero_iff.mpr fun r _ ↦ ?_)) (Finset.prod_ne_zero_iff.mpr fun q _ ↦ ?_)</span>
+<span id="L338"> 338    · split_ifs with he</span>
+<span id="L339"> 339      · exact h _ _ (hy.1 p) (hy.2.2.1 q p he).symm</span>
+<span id="L340"> 340      · exact one_ne_zero</span>
+<span id="L341"> 341    · split_ifs with he</span>
+<span id="L342"> 342      · exact h _ _ (hy.1 p) (hy.2.2.2 p r he)</span>
+<span id="L343"> 343      · exact one_ne_zero</span>
+<span id="L344"> 344    · split_ifs with he</span>
+<span id="L345"> 345      · exact h _ _ (hy.1 q) (hy.2.1 q p he.2 he.1)</span>
+<span id="L346"> 346      · exact one_ne_zero</span>
+<span id="L347"> 347  </span>
+<span id="L348"> 348  /-- The change of torus coordinates x ↦ u on the fibre over y is an involution. -/</span>
+<span id="L349"> 349  def uCoordinateEquiv {y : Strand G → ℂ} (hy : y ∈ TO G) :</span>
+<span id="L350"> 350      (Strand G → ℂˣ) ≃ (Strand G → ℂˣ) where</span>
+<span id="L351"> 351    toFun x p := Units.mk0 (uFactor G y p) (uFactor_ne_zero hy p) / x p</span>
+<span id="L352"> 352    invFun u p := Units.mk0 (uFactor G y p) (uFactor_ne_zero hy p) / u p</span>
+<span id="L353"> 353    left_inv _ := funext fun _ ↦ div_div_cancel _ _</span>
+<span id="L354"> 354    right_inv _ := funext fun _ ↦ div_div_cancel _ _</span>
+<span id="L355"> 355  </span>
+<span id="L356"> 356  /-- The sum over a single vertex is already regular. At a root wall the two</span>
+<span id="L357"> 357  possibly singular terms both occur in the sum, or neither does. -/</span>
+<span id="L358"> 358  theorem vertexSum_mem (i : Fin G.n) :</span>
+<span id="L359"> 359      (∑ p : Strand G, if p.1 = i then uRat G p else 0) ∈ coulombRing G := by</span>
+<span id="L360"> 360    classical</span>
+<span id="L361"> 361    refine ⟨⟨?_, ?_⟩, ?_⟩</span>
+<span id="L362"> 362    · refine Algebra.mem_iInf.2 fun σ ↦ ?_</span>
+<span id="L363"> 363      change weylAct G σ (∑ p : Strand G, if p.1 = i then uRat G p else 0) = _</span>
+<span id="L364"> 364      rw [map_sum]</span>
+<span id="L365"> 365      refine Fintype.sum_equiv (Weyl.act σ) _ _ fun p ↦ ?_</span>
+<span id="L366"> 366      have hl : (Weyl.act σ p).1 = p.1 := rfl</span>
+<span id="L367"> 367      rw [hl, apply_ite (weylAct G σ), weylAct_uRat, map_zero]</span>
+<span id="L368"> 368    · refine sum_mem fun p _ ↦ ?_</span>
+<span id="L369"> 369      split_ifs</span>
+<span id="L370"> 370      · refine uRat_mem (fun q ↦ ?_) (fun q ↦ ?_) p ?_ fun q hq hpq ↦ ?_</span>
+<span id="L371"> 371        · exact Algebra.subset_adjoin (Or.inl ⟨q, Or.inr (Or.inr (Or.inl rfl))⟩)</span>
+<span id="L372"> 372        · exact Algebra.subset_adjoin (Or.inl ⟨q, Or.inr (Or.inr (Or.inr rfl))⟩)</span>
+<span id="L373"> 373        · exact Algebra.subset_adjoin (Or.inl ⟨p, Or.inr (Or.inl rfl)⟩)</span>
+<span id="L374"> 374        · exact Algebra.subset_adjoin (Or.inr ⟨.root p q hpq hq.symm, rfl⟩)</span>
+<span id="L375"> 375      · exact zero_mem _</span>
+<span id="L376"> 376    · refine Algebra.mem_iInf.2 fun H ↦ ?_</span>
+<span id="L377"> 377      rcases H with ⟨a, b, hab, hl⟩ | ⟨t, h, e⟩</span>
+<span id="L378"> 378      · have hb : b ∈ Finset.univ.erase a := Finset.mem_erase.2 ⟨hab.symm, Finset.mem_univ b⟩</span>
+<span id="L379"> 379        rw [← Finset.add_sum_erase _ _ (Finset.mem_univ a), ← Finset.add_sum_erase _ _ hb,</span>
+<span id="L380"> 380          ← add_assoc]</span>
+<span id="L381"> 381        refine add_mem ?_ (sum_mem fun s hs ↦ ?_)</span>
+<span id="L382"> 382        · rw [hl]</span>
+<span id="L383"> 383          split_ifs</span>
+<span id="L384"> 384          · exact uRat_add_mem_root a b hab hl</span>
+<span id="L385"> 385          · simp</span>
+<span id="L386"> 386        · split_ifs</span>
+<span id="L387"> 387          · obtain ⟨hsb, hsa, -⟩ : s ≠ b ∧ s ≠ a ∧ True := by simpa using hs</span>
+<span id="L388"> 388            refine uRat_mem (Wall.yVar_mem _) (Wall.yVar_inv_mem _) s</span>
+<span id="L389"> 389              (Wall.gens_mem _ (Or.inl ⟨s, Or.inr rfl⟩)) fun q hq hsq ↦ ?_</span>
+<span id="L390"> 390            refine Wall.inv_mem _ hq hsq (fun h1 ↦ ?_) (fun h1 ↦ ?_)</span>
+<span id="L391"> 391            · exact hsa (yVar_sub_eq hsq h1).1.symm</span>
+<span id="L392"> 392            · rw [Wall.eqn, neg_sub] at h1</span>
+<span id="L393"> 393              exact hsb (yVar_sub_eq hsq h1).1.symm</span>
+<span id="L394"> 394          · exact zero_mem _</span>
+<span id="L395"> 395      · refine sum_mem fun p _ ↦ ?_</span>
+<span id="L396"> 396        split_ifs</span>
+<span id="L397"> 397        · exact uRat_mem_matter t h e p</span>
+<span id="L398"> 398        · exact zero_mem _</span>
+<span id="L399"> 399  </span>
+<span id="L400"> 400  /-! ### Taut bases and recognition -/</span>
+<span id="L401"> 401  </span>
+<span id="L402"> 402  open CategoryTheory</span>
+<span id="L403"> 403  </span>
+<span id="L404"> 404  /-- At both parameters zero, with the normalization of every representative specified. -/</span>
+<span id="L405"> 405  def ZeroBasis (G : FramedQuiver) : Prop :=</span>
+<span id="L406"> 406    ∀ c d : Config G, ∃ e :</span>
+<span id="L407"> 407        (klrwObj ℂ 0 0 c ⟶ klrwObj ℂ 0 0 d) ≃ₗ[ℂ] (WDiag G →₀ ℂ),</span>
+<span id="L408"> 408      ∀ (D : WDiag G) (w : Word c d), w.Represents D →</span>
+<span id="L409"> 409        e (cls ℂ 0 0 w) = Finsupp.single D 1</span>
+<span id="L410"> 410  </span>
+<span id="L411"> 411  /-- The same basis at ħ = 0, keeping η as the polynomial variable. -/</span>
+<span id="L412"> 412  def HbarZeroBasis (G : FramedQuiver) : Prop :=</span>
+<span id="L413"> 413    ∀ c d : Config G, ∃ e :</span>
+<span id="L414"> 414        (klrwObj (Polynomial ℂ) Polynomial.X 0 c ⟶ klrwObj (Polynomial ℂ) Polynomial.X 0 d)</span>
+<span id="L415"> 415          ≃ₗ[Polynomial ℂ] (WDiag G →₀ Polynomial ℂ),</span>
+<span id="L416"> 416      ∀ (D : WDiag G) (w : Word c d), w.Represents D →</span>
+<span id="L417"> 417        e (cls (Polynomial ℂ) Polynomial.X 0 w) = Finsupp.single D 1</span>
+<span id="L418"> 418  </span>
+<span id="L419"> 419  /-- A vertical diagram with a single dot, or a move with at most one crossing. -/</span>
+<span id="L420"> 420  def IsElementary (c d : Config G) (D : WDiag G) : Prop :=</span>
+<span id="L421"> 421    (c = d ∧ D.toDiag = Diag.one ∧ ∃ p, ∀ q, D.wt q = if q = p then 1 else 0) ∨</span>
+<span id="L422"> 422      D.toDiag.totalCross c d ≤ 1 ∧ D.wt = 0</span>
+<span id="L423"> 423  </span>
+<span id="L424"> 424  /-- Each bigon of adjacent labels or matching red label contributes one η. -/</span>
+<span id="L425"> 425  def matterBigons (c d e : Config G) (D E : WDiag G) : ℕ :=</span>
+<span id="L426"> 426    (∑ p : Strand G, ∑ r : G.Red, if G.redLab r = p.1 then</span>
+<span id="L427"> 427      bigonRed D.toDiag E.toDiag c d e p r else 0) +</span>
+<span id="L428"> 428    ∑ p : Strand G, ∑ q : Strand G, if G.arr q.1 p.1 then</span>
+<span id="L429"> 429      bigon D.toDiag E.toDiag c d e p q else 0</span>
+<span id="L430"> 430  </span>
+<span id="L431"> 431  /-- The coefficient of F in E after D at ħ = 0 with formal η. -/</span>
+<span id="L432"> 432  def hbarZeroCoeff (c d e : Config G) (D E F : WDiag G) : Polynomial ℂ :=</span>
+<span id="L433"> 433    (stage2Coeff c d e D E F : Polynomial ℂ) * Polynomial.X ^ matterBigons c d e D E</span>
+<span id="L434"> 434  </span>
+<span id="L435"> 435  /-- The two tests of Section 4.3 on an associative bilinear product. -/</span>
+<span id="L436"> 436  def RecognizeHbarZero (G : FramedQuiver) : Prop :=</span>
+<span id="L437"> 437    ∀ μ : Config G → Config G → Config G →</span>
+<span id="L438"> 438        (WDiag G →₀ Polynomial ℂ) →ₗ[Polynomial ℂ]</span>
+<span id="L439"> 439        (WDiag G →₀ Polynomial ℂ) →ₗ[Polynomial ℂ] (WDiag G →₀ Polynomial ℂ),</span>
+<span id="L440"> 440      (∀ c d e f u v w, μ c e f (μ c d e u v) w = μ c d f u (μ d e f v w)) →</span>
+<span id="L441"> 441      (∀ c d e D E, (IsElementary c d D ∧ IsElementary d e E ∨</span>
+<span id="L442"> 442          (D.toDiag.comp E.toDiag).totalCross c e =</span>
+<span id="L443"> 443            D.toDiag.totalCross c d + E.toDiag.totalCross d e) →</span>
+<span id="L444"> 444        ∀ F, μ c d e (Finsupp.single D 1) (Finsupp.single E 1) F = hbarZeroCoeff c d e D E F) →</span>
+<span id="L445"> 445      ∀ c d e D E F,</span>
+<span id="L446"> 446        μ c d e (Finsupp.single D 1) (Finsupp.single E 1) F = hbarZeroCoeff c d e D E F</span>
+<span id="L447"> 447  </span>
+<span id="L448"> 448  /-- The spanning assertion for the filtration over both parameters.</span>
+<span id="L449"> 449  Representatives carry dots at the bottom as in Word.Represents. -/</span>
+<span id="L450"> 450  def FilteredSpanning (G : FramedQuiver) : Prop :=</span>
+<span id="L451"> 451    ∀ (c d : Config G) (k : ℕ) (w : WDiag G → Word c d), (∀ D, (w D).Represents D) →</span>
+<span id="L452"> 452      crossLT (Coef ℂ) (MvPolynomial.X 0) (MvPolynomial.X 1) c d (k + 1) =</span>
+<span id="L453"> 453        Submodule.span (Coef ℂ) {f | ∃ D : WDiag G, D.toDiag.sameCross c d ≤ k ∧</span>
+<span id="L454"> 454          f = cls (Coef ℂ) (MvPolynomial.X 0) (MvPolynomial.X 1) (w D)}</span>
+<span id="L455"> 455  </span>
+<span id="L456"> 456  /-- The piece of degree k is the quotient of the span up through k by the</span>
+<span id="L457"> 457  span strictly below k. Every representative must give the specified basis vector. -/</span>
+<span id="L458"> 458  def GradedPieceBasis (G : FramedQuiver) : Prop :=</span>
+<span id="L459"> 459    ∀ (c d : Config G) (k : ℕ),</span>
+<span id="L460"> 460      let L := crossLT (Coef ℂ) (MvPolynomial.X 0) (MvPolynomial.X 1) c d k</span>
+<span id="L461"> 461      let U := crossLT (Coef ℂ) (MvPolynomial.X 0) (MvPolynomial.X 1) c d (k + 1)</span>
+<span id="L462"> 462      let P := {D : WDiag G // D.toDiag.sameCross c d = k}</span>
+<span id="L463"> 463      ∃ e : (↥U ⧸ L.comap U.subtype) ≃ₗ[Coef ℂ] (P →₀ Coef ℂ),</span>
+<span id="L464"> 464        ∀ (D : P) (w : Word c d), w.Represents D.val →</span>
+<span id="L465"> 465          ∃ h : cls (Coef ℂ) (MvPolynomial.X 0) (MvPolynomial.X 1) w ∈ U,</span>
+<span id="L466"> 466            e ((L.comap U.subtype).mkQ ⟨_, h⟩) = Finsupp.single D 1</span>
+<span id="L467"> 467  </span>
+<span id="L468"> 468  theorem Word.CrossLE.add {c d : Config G} {v : Word c d} {k : ℕ}</span>
+<span id="L469"> 469      (hv : v.CrossLE k) (n : ℕ) : v.CrossLE (k + n) := by</span>
+<span id="L470"> 470    induction hv with</span>
+<span id="L471"> 471    | nil =&gt; exact .nil _ _</span>
+<span id="L472"> 472    | dot _ _ _ _ ih =&gt; exact .dot _ _ _ ih</span>
+<span id="L473"> 473    | move _ _ h _ _ ih =&gt;</span>
+<span id="L474"> 474      rw [Nat.add_right_comm]</span>
+<span id="L475"> 475      exact .move _ _ h _ ih</span>
+<span id="L476"> 476  </span>
+<span id="L477"> 477  /-- Stacking two chains adds their upper bounds on crossings of equal labels. -/</span>
+<span id="L478"> 478  theorem Word.CrossLE.comp {c d e : Config G} {v : Word c d} {w : Word d e} {k l : ℕ}</span>
+<span id="L479"> 479      (hv : v.CrossLE k) (hw : w.CrossLE l) : Word.CrossLE (v ≫ w) (k + l) := by</span>
+<span id="L480"> 480    induction hw generalizing c k with</span>
+<span id="L481"> 481    | nil n =&gt;</span>
+<span id="L482"> 482      rw [Category.comp_id]</span>
+<span id="L483"> 483      exact hv.add n</span>
+<span id="L484"> 484    | dot w p _ _ ih =&gt;</span>
+<span id="L485"> 485      rw [← Category.assoc]</span>
+<span id="L486"> 486      exact .dot _ p _ (ih hv)</span>
+<span id="L487"> 487    | move w E h _ _ ih =&gt;</span>
+<span id="L488"> 488      rw [← Category.assoc, ← Nat.add_assoc]</span>
+<span id="L489"> 489      exact .move _ E h _ (ih hv)</span>
+<span id="L490"> 490  </span>
+<span id="L491"> 491  /-- The filtration of Section 4.4 is compatible with composition, over any</span>
+<span id="L492"> 492  commutative coefficient ring. Step k of the paper is crossLT (k + 1). -/</span>
+<span id="L493"> 493  theorem crossLT_comp {A : Type} [CommRing A] {η ħ : A} {c d e : Config G} {k l : ℕ}</span>
+<span id="L494"> 494      {f : klrwObj A η ħ c ⟶ klrwObj A η ħ d} {g : klrwObj A η ħ d ⟶ klrwObj A η ħ e}</span>
+<span id="L495"> 495      (hf : f ∈ crossLT A η ħ c d (k + 1)) (hg : g ∈ crossLT A η ħ d e (l + 1)) :</span>
+<span id="L496"> 496      f ≫ g ∈ crossLT A η ħ c e (k + l + 1) := by</span>
+<span id="L497"> 497    induction hf using Submodule.span_induction with</span>
+<span id="L498"> 498    | mem f hf =&gt;</span>
+<span id="L499"> 499      obtain ⟨v, i, hi, hv, rfl⟩ := hf</span>
+<span id="L500"> 500      induction hg using Submodule.span_induction with</span>
+<span id="L501"> 501      | mem g hg =&gt;</span>
+<span id="L502"> 502        obtain ⟨w, j, hj, hw, rfl⟩ := hg</span>
+<span id="L503"> 503        exact Submodule.subset_span ⟨v ≫ w, i + j, by omega, hv.comp hw, (cls_comp _ _ _ _ _).symm⟩</span>
+<span id="L504"> 504      | zero =&gt; rw [Limits.comp_zero]; exact Submodule.zero_mem _</span>
+<span id="L505"> 505      | add _ _ _ _ hx hy =&gt; rw [Preadditive.comp_add]; exact Submodule.add_mem _ hx hy</span>
+<span id="L506"> 506      | smul r _ _ hx =&gt; rw [Linear.comp_smul]; exact Submodule.smul_mem _ r hx</span>
+<span id="L507"> 507    | zero =&gt; rw [Limits.zero_comp]; exact Submodule.zero_mem _</span>
+<span id="L508"> 508    | add _ _ _ _ hx hy =&gt; rw [Preadditive.add_comp]; exact Submodule.add_mem _ hx hy</span>
+<span id="L509"> 509    | smul r _ _ hx =&gt; rw [Linear.smul_comp]; exact Submodule.smul_mem _ r hx</span>
+<span id="L510"> 510  </span>
+<span id="L511"> 511  /-- Cancellation in a filtered module follows from cancellation on its leading</span>
+<span id="L512"> 512  classes. The target filtration may be shifted by the degree of the multiplier. -/</span>
+<span id="L513"> 513  theorem filtered_cancellation {A M N : Type} [CommRing A] [AddCommGroup M] [AddCommGroup N]</span>
+<span id="L514"> 514      [Module A M] [Module A N] (f : M →ₗ[A] N) (U : ℕ → Submodule A M) (V : ℕ → Submodule A N)</span>
+<span id="L515"> 515      (u₀ : U 0 = ⊥) (u : ∀ x, ∃ k, x ∈ U k)</span>
+<span id="L516"> 516      (inj : ∀ k x, x ∈ U (k + 1) → f x ∈ V k → x ∈ U k) :</span>
+<span id="L517"> 517      Function.Injective f := by</span>
+<span id="L518"> 518    have zero : ∀ k x, x ∈ U k → f x = 0 → x = 0 := by</span>
+<span id="L519"> 519      intro k</span>
+<span id="L520"> 520      induction k with</span>
+<span id="L521"> 521      | zero =&gt; simp [u₀]</span>
+<span id="L522"> 522      | succ k ih =&gt;</span>
+<span id="L523"> 523        intro x hx hfx</span>
+<span id="L524"> 524        exact ih x (inj k x hx (hfx.symm ▸ (V k).zero_mem)) hfx</span>
+<span id="L525"> 525    intro a b hab</span>
+<span id="L526"> 526    obtain ⟨k, h⟩ := u (a - b)</span>
+<span id="L527"> 527    exact sub_eq_zero.mp (zero k _ h (by rw [map_sub, hab, sub_self]))</span>
+<span id="L528"> 528  </span>
+<span id="L529"> 529  /-- The last step of Lemma 4.12 after the bigons and the free braid have been</span>
+<span id="L530"> 530  evaluated. Here X is the crossing put below the two words L, R. The auxiliary</span>
+<span id="L531"> 531  dots u, u&#x27; are both zero for a red strand. Negating η reverses the arrow. -/</span>
+<span id="L532"> 532  theorem forced_braid {A : Type} [CommRing A] {C : Type} [Category C] [Preadditive C]</span>
+<span id="L533"> 533      [Linear A C] {P Q : C} (η ħ : A) (X : P ⟶ Q) (L R : Q ⟶ Q)</span>
+<span id="L534"> 534      (τ y₂ y₃ u : P ⟶ P) (u&#x27; : Q ⟶ Q)</span>
+<span id="L535"> 535      (cancel : ∀ f : Q ⟶ Q, X ≫ f = 0 → f = 0)</span>
+<span id="L536"> 536      (left : X ≫ L = η • ((y₂ - u) ≫ τ ≫ X))</span>
+<span id="L537"> 537      (right : X ≫ R = η • ((τ ≫ y₃ ≫ X) - (τ ≫ X ≫ u&#x27;)))</span>
+<span id="L538"> 538      (slide : u ≫ τ ≫ X = τ ≫ X ≫ u&#x27;)</span>
+<span id="L539"> 539      (dot : y₂ ≫ τ - τ ≫ y₃ = ħ • 𝟙 P) :</span>
+<span id="L540"> 540      L - R = (η * ħ) • 𝟙 Q := by</span>
+<span id="L541"> 541    apply sub_eq_zero.mp</span>
+<span id="L542"> 542    apply cancel</span>
+<span id="L543"> 543    rw [Preadditive.comp_sub, Preadditive.comp_sub, left, right, Preadditive.sub_comp,</span>
+<span id="L544"> 544      slide, ← smul_sub, sub_sub_sub_cancel_right, ← Category.assoc, ← Category.assoc,</span>
+<span id="L545"> 545      ← Preadditive.sub_comp, dot, Linear.smul_comp, Category.id_comp, Linear.comp_smul,</span>
+<span id="L546"> 546      Category.comp_id, mul_smul, sub_self]</span>
+<span id="L547"> 547  </span>
+<span id="L548"> 548  /-- For a map on morphism modules, injectivity and surjectivity modulo the</span>
+<span id="L549"> 549  previous step suffice. The indexing starts at the zero submodule. -/</span>
+<span id="L550"> 550  theorem filtered_comparison {A M N : Type} [CommRing A] [AddCommGroup M] [AddCommGroup N]</span>
+<span id="L551"> 551      [Module A M] [Module A N] (f : M →ₗ[A] N) (U : ℕ → Submodule A M) (V : ℕ → Submodule A N)</span>
+<span id="L552"> 552      (u₀ : U 0 = ⊥) (v₀ : V 0 = ⊥) (u : ∀ x, ∃ k, x ∈ U k) (v : ∀ y, ∃ k, y ∈ V k)</span>
+<span id="L553"> 553      (inj : ∀ k x, x ∈ U (k + 1) → f x ∈ V k → x ∈ U k)</span>
+<span id="L554"> 554      (surj : ∀ k y, y ∈ V (k + 1) → ∃ x ∈ U (k + 1), y - f x ∈ V k) :</span>
+<span id="L555"> 555      Function.Bijective f := by</span>
+<span id="L556"> 556    refine ⟨filtered_cancellation f U V u₀ u inj, ?_⟩</span>
+<span id="L557"> 557    · have lift : ∀ k y, y ∈ V k → ∃ x, f x = y := by</span>
+<span id="L558"> 558        intro k</span>
+<span id="L559"> 559        induction k with</span>
+<span id="L560"> 560        | zero =&gt;</span>
+<span id="L561"> 561          intro y hy</span>
+<span id="L562"> 562          rw [v₀, Submodule.mem_bot] at hy</span>
+<span id="L563"> 563          exact ⟨0, by rw [map_zero, hy]⟩</span>
+<span id="L564"> 564        | succ k ih =&gt;</span>
+<span id="L565"> 565          intro y hy</span>
+<span id="L566"> 566          obtain ⟨x, _, hx⟩ := surj k y hy</span>
+<span id="L567"> 567          obtain ⟨z, hz⟩ := ih _ hx</span>
+<span id="L568"> 568          exact ⟨z + x, by rw [map_add, hz, sub_add_cancel]⟩</span>
+<span id="L569"> 569      intro y</span>
+<span id="L570"> 570      obtain ⟨k, h⟩ := v y</span>
+<span id="L571"> 571      exact lift k y h</span>
+<span id="L572"> 572  </span>
+<span id="L573"> 573  /-- The comparison on associated graded morphisms yields an equivalence.</span>
+<span id="L574"> 574  The two hypotheses on classes express injectivity and surjectivity modulo</span>
+<span id="L575"> 575  the previous filtration step. Surjectivity on objects suffices. -/</span>
+<span id="L576"> 576  theorem filtered_equivalence {A : Type} [CommRing A] {C D : Type} [Category.{0} C]</span>
+<span id="L577"> 577      [Category.{0} D] [Preadditive C] [Preadditive D] [Linear A C] [Linear A D]</span>
+<span id="L578"> 578      (F : C ⥤ D) [F.Additive] [F.Linear A] (obj : Function.Surjective F.obj)</span>
+<span id="L579"> 579      (U : ∀ X Y : C, ℕ → Submodule A (X ⟶ Y))</span>
+<span id="L580"> 580      (V : ∀ X Y : C, ℕ → Submodule A (F.obj X ⟶ F.obj Y))</span>
+<span id="L581"> 581      (u₀ : ∀ X Y, U X Y 0 = ⊥) (v₀ : ∀ X Y, V X Y 0 = ⊥)</span>
+<span id="L582"> 582      (u : ∀ X Y x, ∃ k, x ∈ U X Y k) (v : ∀ X Y y, ∃ k, y ∈ V X Y k)</span>
+<span id="L583"> 583      (inj : ∀ X Y k x, x ∈ U X Y (k + 1) → F.map x ∈ V X Y k → x ∈ U X Y k)</span>
+<span id="L584"> 584      (surj : ∀ X Y k y, y ∈ V X Y (k + 1) → ∃ x ∈ U X Y (k + 1), y - F.map x ∈ V X Y k) :</span>
+<span id="L585"> 585      F.IsEquivalence := by</span>
+<span id="L586"> 586    have bij (X Y : C) : Function.Bijective (F.map : (X ⟶ Y) → _) :=</span>
+<span id="L587"> 587      filtered_comparison (F.mapLinearMap A) (U X Y) (V X Y) (u₀ X Y) (v₀ X Y)</span>
+<span id="L588"> 588        (u X Y) (v X Y) (inj X Y) (surj X Y)</span>
+<span id="L589"> 589    refine ⟨⟨fun {X Y} ↦ (bij X Y).injective⟩, ⟨fun {X Y} ↦ (bij X Y).surjective⟩, ⟨?_⟩⟩</span>
+<span id="L590"> 590    intro Y</span>
+<span id="L591"> 591    obtain ⟨X, rfl⟩ := obj Y</span>
+<span id="L592"> 592    exact ⟨X, ⟨Iso.refl _⟩⟩</span>
+<span id="L593"> 593  </span>
+<span id="L594"> 594  /-- At each degree the symbol map kills exactly the preceding step. Its</span>
+<span id="L595"> 595  images give a direct sum decomposition of the category with the corrections</span>
+<span id="L596"> 596  set to zero, still over both parameters. Multiplication of symbols is induced</span>
+<span id="L597"> 597  by stacking and the symbol of a chain in its own degree is its class at ħ = 0.</span>
+<span id="L598"> 598  This is the assertion of Proposition 4.10a(1). -/</span>
+<span id="L599"> 599  def GradedPresentation (G : FramedQuiver) : Prop :=</span>
+<span id="L600"> 600    let η : Coef ℂ := MvPolynomial.X 0</span>
+<span id="L601"> 601    let ħ : Coef ℂ := MvPolynomial.X 1</span>
+<span id="L602"> 602    let F := crossLT (Coef ℂ) η ħ (G := G)</span>
+<span id="L603"> 603    let Y := klrwObj (Coef ℂ) η 0 (G := G)</span>
+<span id="L604"> 604    ∃ σ : ∀ (c d : Config G) (k : ℕ), ↥(F c d (k + 1)) →ₗ[Coef ℂ] (Y c ⟶ Y d),</span>
+<span id="L605"> 605      (∀ c d k f, σ c d k f = 0 ↔ f.val ∈ F c d k) ∧</span>
+<span id="L606"> 606      (∀ (c d : Config G) (f : Y c ⟶ Y d), ∃! g : ℕ → (Y c ⟶ Y d),</span>
+<span id="L607"> 607        (Function.support g).Finite ∧ (∀ k, g k ∈ LinearMap.range (σ c d k)) ∧</span>
+<span id="L608"> 608        ∑ᶠ k, g k = f) ∧</span>
+<span id="L609"> 609      (∀ c d e k l (f : F c d (k + 1)) (g : F d e (l + 1)),</span>
+<span id="L610"> 610        σ c e (k + l) ⟨f.val ≫ g.val, crossLT_comp f.prop g.prop⟩ =</span>
+<span id="L611"> 611          σ c d k f ≫ σ d e l g) ∧</span>
+<span id="L612"> 612      ∀ c d k (w : Word c d), w.CrossLE k → (∀ j &lt; k, ¬w.CrossLE j) →</span>
+<span id="L613"> 613        ∃ h : cls (Coef ℂ) η ħ w ∈ F c d (k + 1),</span>
+<span id="L614"> 614          σ c d k ⟨_, h⟩ = cls (Coef ℂ) η 0 w</span>
+<span id="L615"> 615  </span>
+<span id="L616"> 616  /-- Proposition 4.10a(2) in the original category and in its specialization</span>
+<span id="L617"> 617  at ħ = 0 over the same coefficient ring. The latter is the associated graded</span>
+<span id="L618"> 618  under the identification asserted by GradedPresentation. -/</span>
+<span id="L619"> 619  def NonzeroDivisorCrossings (G : FramedQuiver) : Prop :=</span>
+<span id="L620"> 620    ∀ (b : Coef ℂ), b = 0 ∨ b = MvPolynomial.X 1 →</span>
+<span id="L621"> 621      let η : Coef ℂ := MvPolynomial.X 0</span>
+<span id="L622"> 622      let Y := klrwObj (Coef ℂ) η b (G := G)</span>
+<span id="L623"> 623      ∀ (c d : Config G) (D : Diag G) (h : D.totalCross c d ≤ 1),</span>
+<span id="L624"> 624        ((∃ p q, G.arr q.1 p.1 ∧ D.cross c d p q = 1) ∨</span>
+<span id="L625"> 625          (∃ p r, G.redLab r = p.1 ∧ D.crossRed c d p r = 1)) →</span>
+<span id="L626"> 626        let X := cls (Coef ℂ) η b (moveW D h)</span>
+<span id="L627"> 627        ∀ e : Config G, (∀ f : Y d ⟶ Y e, X ≫ f = 0 → f = 0) ∧</span>
+<span id="L628"> 628          (∀ f : Y e ⟶ Y c, f ≫ X = 0 → f = 0)</span>
+<span id="L629"> 629  </span>
+<span id="L630"> 630  /-- In the expansion by undotted diagrams, multiplying each coefficient</span>
+<span id="L631"> 631  by its own nonzero polynomial cannot kill a nonzero sum. -/</span>
+<span id="L632"> 632  theorem coefficientwise_cancellation {A : Type} [CommRing A] [IsDomain A]</span>
+<span id="L633"> 633      (g : I →₀ A) (q : I → A) (hq : ∀ i, q i ≠ 0) (h : ∀ i, g i * q i = 0) :</span>
+<span id="L634"> 634      g = 0 := by</span>
+<span id="L635"> 635    ext i</span>
+<span id="L636"> 636    exact (mul_eq_zero.mp (h i)).resolve_right (hq i)</span>
+<span id="L637"> 637  </span>
+<span id="L638"> 638  /-- The two commuting actions in the proof of multiplicativity of ab.</span>
+<span id="L639"> 639  The vector e is the class of the fibre over the zero coweight. -/</span>
+<span id="L640"> 640  theorem intertwiner_mul {A B M : Type} [Mul A] [Mul B] (L : B → M → M) (ρ : A → M → M)</span>
+<span id="L641"> 641      (e : M) (f : A → B) (left : ∀ a b m, L (a * b) m = L a (L b m))</span>
+<span id="L642"> 642      (right : ∀ a b m, ρ (a * b) m = ρ b (ρ a m))</span>
+<span id="L643"> 643      (commute : ∀ a b m, L b (ρ a m) = ρ a (L b m))</span>
+<span id="L644"> 644      (inj : Function.Injective fun b ↦ L b e) (h : ∀ a, L (f a) e = ρ a e) (a b : A) :</span>
+<span id="L645"> 645      f (a * b) = f a * f b := by</span>
+<span id="L646"> 646    apply inj</span>
+<span id="L647"> 647    change L _ e = L _ e</span>
+<span id="L648"> 648    rw [h, left, h, commute, h, right]</span>
+<span id="L649"> 649  </span>
+<span id="L650"> 650  /-! ### Holomorphic germs in the local charts -/</span>
+<span id="L651"> 651  </span>
+<span id="L652"> 652  open Filter Topology</span>
+<span id="L653"> 653  </span>
+<span id="L654"> 654  /-- Holomorphic germs of equal finite order differ by multiplication by a</span>
+<span id="L655"> 655  holomorphic unit. The equality is local, including at the common zero. -/</span>
+<span id="L656"> 656  theorem unit_multiple_order {f g : ℂ → ℂ} {a : ℂ} (hf : AnalyticAt ℂ f a)</span>
+<span id="L657"> 657      (hg : AnalyticAt ℂ g a) (hfin : analyticOrderAt g a ≠ ⊤) :</span>
+<span id="L658"> 658      analyticOrderAt f a = analyticOrderAt g a ↔</span>
+<span id="L659"> 659        ∃ u : ℂ → ℂ, AnalyticAt ℂ u a ∧ u a ≠ 0 ∧ f =ᶠ[𝓝 a] u * g := by</span>
+<span id="L660"> 660    constructor</span>
+<span id="L661"> 661    · intro h</span>
+<span id="L662"> 662      obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.1 hfin</span>
+<span id="L663"> 663      obtain ⟨v, hv, hv₀, he⟩ := hf.analyticOrderAt_eq_natCast.1 (h.trans hn.symm)</span>
+<span id="L664"> 664      obtain ⟨w, hw, hw₀, he&#x27;⟩ := hg.analyticOrderAt_eq_natCast.1 hn.symm</span>
+<span id="L665"> 665      refine ⟨fun z ↦ v z / w z, hv.div hw hw₀, div_ne_zero hv₀ hw₀, ?_⟩</span>
+<span id="L666"> 666      filter_upwards [he, he&#x27;, hw.continuousAt.eventually_ne hw₀] with z h₁ h₂ h₃</span>
+<span id="L667"> 667      rw [Pi.mul_apply, h₁, h₂, smul_eq_mul, smul_eq_mul]</span>
+<span id="L668"> 668      field_simp</span>
+<span id="L669"> 669    · rintro ⟨u, hu, h₀, h⟩</span>
+<span id="L670"> 670      rw [analyticOrderAt_congr h, analyticOrderAt_mul hu hg,</span>
+<span id="L671"> 671        hu.analyticOrderAt_eq_zero.2 h₀, zero_add]</span>
+<span id="L672"> 672  </span>
+<span id="L673"> 673  /-- The internal matter chart with a transverse base curve. Exactly one of the</span>
+<span id="L674"> 674  two functions has a simple zero and the other is a unit. The converse produces</span>
+<span id="L675"> 675  the required nonzero holomorphic factor z in the chart equation. -/</span>
+<span id="L676"> 676  theorem arrow_lift_order {u v f : ℂ → ℂ} {a : ℂ} (hu : AnalyticAt ℂ u a)</span>
+<span id="L677"> 677      (hv : AnalyticAt ℂ v a) (hf : AnalyticAt ℂ f a) (h : analyticOrderAt f a = 1) :</span>
+<span id="L678"> 678      (∃ z : ℂ → ℂ, AnalyticAt ℂ z a ∧ z a ≠ 0 ∧ u * v =ᶠ[𝓝 a] z * f) ↔</span>
+<span id="L679"> 679        (analyticOrderAt u a = 1 ∧ v a ≠ 0) ∨ (u a ≠ 0 ∧ analyticOrderAt v a = 1) := by</span>
+<span id="L680"> 680    rw [← unit_multiple_order (hu.mul hv) hf (by simp [h]), analyticOrderAt_mul hu hv, h,</span>
+<span id="L681"> 681      ← hu.analyticOrderAt_eq_zero, ← hv.analyticOrderAt_eq_zero]</span>
+<span id="L682"> 682    generalize analyticOrderAt u a = i</span>
+<span id="L683"> 683    generalize analyticOrderAt v a = j</span>
+<span id="L684"> 684    induction i using ENat.recTopCoe with</span>
+<span id="L685"> 685    | top =&gt; simp</span>
+<span id="L686"> 686    | coe i =&gt;</span>
+<span id="L687"> 687      induction j using ENat.recTopCoe with</span>
+<span id="L688"> 688      | top =&gt; simp</span>
+<span id="L689"> 689      | coe j =&gt;</span>
+<span id="L690"> 690        norm_cast</span>
+<span id="L691"> 691        constructor</span>
+<span id="L692"> 692        · exact simple_arrow_orders i j</span>
+<span id="L693"> 693        · omega</span>
+<span id="L694"> 694  </span>
+<span id="L695"> 695  /-! ### The ring descriptions of Sections 2 and 3</span>
+<span id="L696"> 696  </span>
+<span id="L697"> 697  The equivariant K-groups and their abelianization maps are inputs to the following</span>
+<span id="L698"> 698  statements. Equalities of images are taken inside a common field of rational functions,</span>
+<span id="L699"> 699  so the coordinates in the different presentations are identified. The K-theoretic</span>
+<span id="L700"> 700  identifications themselves are not proved here. -/</span>
+<span id="L701"> 701  </span>
+<span id="L702"> 702  /-- Proposition 2.5. The inputs x and y enumerate all characters of the dual and</span>
+<span id="L703"> 703  original tori. The last two maps index a root and its coroot by the same index.</span>
+<span id="L704"> 704  The intended group has torsion-free fundamental group. -/</span>
+<span id="L705"> 705  def PureGaugePresentation {A W L : Type} [CommRing A] [Algebra ℂ A] [Algebra ℂ R]</span>
+<span id="L706"> 706      (ab : A →ₐ[ℂ] R) (act : W → R ≃ₐ[ℂ] R) (x : I → R) (y : J → R)</span>
+<span id="L707"> 707      (root : L → J) (coroot : L → I) : Prop :=</span>
+<span id="L708"> 708    let B := Algebra.adjoin ℂ (Set.range x ∪ Set.range y ∪</span>
+<span id="L709"> 709      Set.range fun α ↦ (x (coroot α) - 1) / (y (root α) - 1))</span>
+<span id="L710"> 710    Function.Injective ab ∧ ∀ f : R, f ∈ ab.range ↔ f ∈ B ∧ ∀ w, act w f = f</span>
+<span id="L711"> 711  </span>
+<span id="L712"> 712  /-- Restriction of a subalgebra of rational functions to the open where all</span>
+<span id="L713"> 713  the given nonzero equations are invertible. -/</span>
+<span id="L714"> 714  def invertEquations [Algebra ℂ R] (A : Subalgebra ℂ R) (eqns : Set R) : Subalgebra ℂ R :=</span>
+<span id="L715"> 715    A ⊔ Algebra.adjoin ℂ ((fun r ↦ r⁻¹) &#x27;&#x27; eqns)</span>
+<span id="L716"> 716  </span>
+<span id="L717"> 717  /-- Proposition 2.15 as an equality of abelianized coordinate rings. The index</span>
+<span id="L718"> 718  sets I and J enumerate distinct, noncoincident root and matter hyperplanes.</span>
+<span id="L719"> 719  The input rings are the unfolded branch, the pure torus, the pure rank-one</span>
+<span id="L720"> 720  centralizers and the torus with just the weights defining a given matter wall. -/</span>
+<span id="L721"> 721  def OneWallModels [Algebra ℂ R] (eqn : I ⊕ J → R) (A T : Subalgebra ℂ R)</span>
+<span id="L722"> 722      (root : I → Subalgebra ℂ R) (matter : J → Subalgebra ℂ R) : Prop :=</span>
+<span id="L723"> 723    let away := fun h ↦ eqn &#x27;&#x27; {k | k ≠ h}</span>
+<span id="L724"> 724    invertEquations A (Set.range eqn) = invertEquations T (Set.range eqn) ∧</span>
+<span id="L725"> 725    (∀ i, invertEquations A (away (.inl i)) = invertEquations (root i) (away (.inl i))) ∧</span>
+<span id="L726"> 726    ∀ j, invertEquations A (away (.inr j)) = invertEquations (matter j) (away (.inr j))</span>
+<span id="L727"> 727  </span>
+<span id="L728"> 728  /-- Proposition 2.11 in abelianized coordinates. The two inputs are the original</span>
+<span id="L729"> 729  ring and the ring for the fixed subspace, embedded by abelianization. The</span>
+<span id="L730"> 730  cocharacter is central with nonnegative weights, and r is its monopole. -/</span>
+<span id="L731"> 731  def CentralLocalization [Algebra ℂ R] (A B : Subalgebra ℂ R) (r : R) : Prop :=</span>
+<span id="L732"> 732    r ∈ A ∧ r ≠ 0 ∧ invertEquations A {r} = B</span>
+<span id="L733"> 733  </span>
+<span id="L734"> 734  /-- Proposition 3.6. The map ab is for the deformed, framed branch with</span>
+<span id="L735"> 735  parameter a. Localization at the central monomial gives the unframed ring,</span>
+<span id="L736"> 736  with the same abelianized coordinates. -/</span>
+<span id="L737"> 737  def RemovingFraming (G : FramedQuiver) {A : Type} [CommRing A] [Algebra ℂ A]</span>
+<span id="L738"> 738      (ab : A →ₐ[ℂ] RatFun G) : Prop :=</span>
+<span id="L739"> 739    Function.Injective ab ∧ CentralLocalization ab.range (coulombRing G) (∏ p, xVar G p)</span>
+<span id="L740"> 740  </span>
+<span id="L741"> 741  /-- Proposition 3.7. The input r i is the framed monopole of coweight</span>
+<span id="L742"> 742  −e at vertex i. Only the vertices of positive dimension need such a class. -/</span>
+<span id="L743"> 743  def VertexMonopoles (G : FramedQuiver) {A : Type} [CommRing A] [Algebra ℂ A]</span>
+<span id="L744"> 744      (ab : A →ₐ[ℂ] RatFun G) (r : ∀ i, 0 &lt; G.d i → A) : Prop :=</span>
+<span id="L745"> 745    ∀ i hi, ab (r i hi) = ∑ p : Strand G, if p.1 = i then uRat G p else 0</span>
+<span id="L746"> 746  </span>
+<span id="L747"> 747  /-- Proposition 3.9. The input r is the monopole at the all-ones coweight. -/</span>
+<span id="L748"> 748  def CentralMonopole (G : FramedQuiver) {A : Type} [CommRing A] [Algebra ℂ A]</span>
+<span id="L749"> 749      (ab : A →ₐ[ℂ] RatFun G) (r : A) : Prop :=</span>
+<span id="L750"> 750    ab r = ∏ p, xVar G p</span>
+<span id="L751"> 751  </span>
+<span id="L752"> 752  /-- Equations of the root, internal matter and framing walls. -/</span>
+<span id="L753"> 753  def allWallEquations (G : FramedQuiver) : Set (RatFun G) :=</span>
+<span id="L754"> 754    Set.range (Wall.eqn (G := G)) ∪</span>
+<span id="L755"> 755      {f | ∃ (p : Strand G) (r : G.Red), G.redLab r = p.1 ∧</span>
+<span id="L756"> 756        f = yVar G p - algebraMap ℂ (RatFun G) (G.a r)}</span>
+<span id="L757"> 757  </span>
+<span id="L758"> 758  /-- Functions of y on T_O. Inverting every factor gives the same localization</span>
+<span id="L759"> 759  as inverting the three products of equations in (15) to (17). -/</span>
+<span id="L760"> 760  def baseOnTO (G : FramedQuiver) : Subalgebra ℂ (RatFun G) :=</span>
+<span id="L761"> 761    invertEquations (Algebra.adjoin ℂ {f | ∃ p, f = yVar G p ∨ f = (yVar G p)⁻¹})</span>
+<span id="L762"> 762      (allWallEquations G)</span>
+<span id="L763"> 763  </span>
+<span id="L764"> 764  /-- The algebra over T_O generated by fibre coordinates and their inverses. -/</span>
+<span id="L765"> 765  def openChart (z : Strand G → RatFun G) : Subalgebra ℂ (RatFun G) :=</span>
+<span id="L766"> 766    baseOnTO G ⊔ Algebra.adjoin ℂ {f | ∃ p, f = z p ∨ f = (z p)⁻¹}</span>
+<span id="L767"> 767  </span>
+<span id="L768"> 768  /-- Proposition 3.10 in abelianized coordinates. The input A is the image of</span>
+<span id="L769"> 769  the unfolded framed ring before restricting to T_O. The central monomial</span>
+<span id="L770"> 770  is invertible on this open. -/</span>
+<span id="L771"> 771  def OpenChartPresentation (G : FramedQuiver) (A : Subalgebra ℂ (RatFun G)) : Prop :=</span>
+<span id="L772"> 772    let B := invertEquations A (allWallEquations G)</span>
+<span id="L773"> 773    (∏ p, xVar G p)⁻¹ ∈ B ∧ B = openChart (xVar G) ∧ B = openChart (uRat G)</span>
+<span id="L774"> 774  </span>
+<span id="L775"> 775  theorem yVar_sub_frame_ne_zero (p : Strand G) (r : G.Red) :</span>
+<span id="L776"> 776      yVar G p - algebraMap ℂ (RatFun G) (G.a r) ≠ 0 := by</span>
+<span id="L777"> 777    intro h</span>
+<span id="L778"> 778    have he : (MvPolynomial.X (Sum.inr p) : MvPolynomial (Strand G ⊕ Strand G) ℂ) =</span>
+<span id="L779"> 779        MvPolynomial.C (G.a r) := by</span>
+<span id="L780"> 780      apply IsFractionRing.injective _ (RatFun G)</span>
+<span id="L781"> 781      rw [← MvPolynomial.algebraMap_eq, ← IsScalarTower.algebraMap_apply]</span>
+<span id="L782"> 782      exact sub_eq_zero.mp h</span>
+<span id="L783"> 783    have ev := congrArg (MvPolynomial.eval fun _ ↦ (0 : ℂ)) he</span>
+<span id="L784"> 784    exact G.a_ne_zero r (by simpa using ev.symm)</span>
+<span id="L785"> 785  </span>
+<span id="L786"> 786  theorem baseOnTO_inv {f : RatFun G} (h : f ∈ allWallEquations G) : f⁻¹ ∈ baseOnTO G := by</span>
+<span id="L787"> 787    exact Algebra.mem_sup_right (Algebra.subset_adjoin ⟨f, h, rfl⟩)</span>
+<span id="L788"> 788  </span>
+<span id="L789"> 789  /-- Both a factor and its inverse lie in the base algebra when it is the</span>
+<span id="L790"> 790  ratio of the equation of a removed wall to an invertible coordinate. -/</span>
+<span id="L791"> 791  theorem open_euler_unit (v : RatFun G) (p : Strand G) (hv : v ∈ baseOnTO G)</span>
+<span id="L792"> 792      (h : yVar G p - v ≠ 0) (hi : (yVar G p - v)⁻¹ ∈ baseOnTO G) :</span>
+<span id="L793"> 793      1 - v / yVar G p ≠ 0 ∧ 1 - v / yVar G p ∈ baseOnTO G ∧</span>
+<span id="L794"> 794        (1 - v / yVar G p)⁻¹ ∈ baseOnTO G := by</span>
+<span id="L795"> 795    have hy : yVar G p ∈ baseOnTO G :=</span>
+<span id="L796"> 796      Algebra.mem_sup_left (Algebra.subset_adjoin ⟨p, Or.inl rfl⟩)</span>
+<span id="L797"> 797    have hy&#x27; : (yVar G p)⁻¹ ∈ baseOnTO G :=</span>
+<span id="L798"> 798      Algebra.mem_sup_left (Algebra.subset_adjoin ⟨p, Or.inr rfl⟩)</span>
+<span id="L799"> 799    rw [one_sub_div (yVar_ne_zero G p), inv_div, div_eq_mul_inv, div_eq_mul_inv]</span>
+<span id="L800"> 800    exact ⟨mul_ne_zero h (inv_ne_zero (yVar_ne_zero G p)), mul_mem (sub_mem hy hv) hy&#x27;,</span>
+<span id="L801"> 801      mul_mem hy hi⟩</span>
+<span id="L802"> 802  </span>
+<span id="L803"> 803  /-- Each of the three products in x_p u_p is a unit on the open torus. -/</span>
+<span id="L804"> 804  theorem coordinate_factor_unit (p : Strand G) :</span>
+<span id="L805"> 805      let z := matterProd G p * redProd G p / rootProd G p</span>
+<span id="L806"> 806      z ≠ 0 ∧ z ∈ baseOnTO G ∧ z⁻¹ ∈ baseOnTO G := by</span>
+<span id="L807"> 807    let U : RatFun G → Prop := fun z ↦ z ≠ 0 ∧ z ∈ baseOnTO G ∧ z⁻¹ ∈ baseOnTO G</span>
+<span id="L808"> 808    have one : U 1 := ⟨one_ne_zero, one_mem _, by rw [inv_one]; exact one_mem _⟩</span>
+<span id="L809"> 809    have prod {ι : Type} [Fintype ι] (f : ι → RatFun G) (h : ∀ i, U (f i)) : U (∏ i, f i) := by</span>
+<span id="L810"> 810      refine ⟨Finset.prod_ne_zero_iff.mpr (fun i _ ↦ (h i).1),</span>
+<span id="L811"> 811        prod_mem fun i _ ↦ (h i).2.1, ?_⟩</span>
+<span id="L812"> 812      rw [← Finset.prod_inv_distrib]</span>
+<span id="L813"> 813      exact prod_mem fun i _ ↦ (h i).2.2</span>
+<span id="L814"> 814    have hy (q : Strand G) : yVar G q ∈ baseOnTO G :=</span>
+<span id="L815"> 815      Algebra.mem_sup_left (Algebra.subset_adjoin ⟨q, Or.inl rfl⟩)</span>
+<span id="L816"> 816    have m : U (matterProd G p) := by</span>
+<span id="L817"> 817      refine prod _ fun q ↦ ?_</span>
+<span id="L818"> 818      split_ifs with e</span>
+<span id="L819"> 819      · have hne : p ≠ q := by rintro rfl; exact G.irrefl _ e</span>
+<span id="L820"> 820        refine open_euler_unit _ _ (hy q) (yVar_sub_ne_zero hne) ?_</span>
+<span id="L821"> 821        have flip : (yVar G p - yVar G q)⁻¹ = -(yVar G q - yVar G p)⁻¹ := by</span>
+<span id="L822"> 822          apply inv_eq_of_mul_eq_one_right</span>
+<span id="L823"> 823          rw [mul_neg, ← neg_mul, neg_sub, mul_inv_cancel₀ (yVar_sub_ne_zero hne.symm)]</span>
+<span id="L824"> 824        rw [flip]</span>
+<span id="L825"> 825        exact neg_mem (baseOnTO_inv (Or.inl ⟨.matter q p e, rfl⟩))</span>
+<span id="L826"> 826      · exact one</span>
+<span id="L827"> 827    have r : U (redProd G p) := by</span>
+<span id="L828"> 828      refine prod _ fun b ↦ ?_</span>
+<span id="L829"> 829      split_ifs with e</span>
+<span id="L830"> 830      · exact open_euler_unit _ _ ((baseOnTO G).algebraMap_mem _) (yVar_sub_frame_ne_zero p b)</span>
+<span id="L831"> 831          (baseOnTO_inv (Or.inr ⟨p, b, e, rfl⟩))</span>
+<span id="L832"> 832      · exact one</span>
+<span id="L833"> 833    have t : U (rootProd G p) := by</span>
+<span id="L834"> 834      refine prod _ fun q ↦ ?_</span>
+<span id="L835"> 835      split_ifs with e</span>
+<span id="L836"> 836      · exact open_euler_unit _ _ (hy p) (yVar_sub_ne_zero e.2)</span>
+<span id="L837"> 837          (baseOnTO_inv (Or.inl ⟨.root q p e.2 e.1, rfl⟩))</span>
+<span id="L838"> 838      · exact one</span>
+<span id="L839"> 839    refine ⟨div_ne_zero (mul_ne_zero m.1 r.1) t.1, ?_, ?_⟩</span>
+<span id="L840"> 840    · rw [div_eq_mul_inv]</span>
+<span id="L841"> 841      exact mul_mem (mul_mem m.2.1 r.2.1) t.2.2</span>
+<span id="L842"> 842    · rw [inv_div, div_eq_mul_inv, mul_inv]</span>
+<span id="L843"> 843      exact mul_mem t.2.1 (mul_mem m.2.2 r.2.2)</span>
+<span id="L844"> 844  </span>
+<span id="L845"> 845  /-- Adjoining the Laurent coordinates z or their reciprocals times units</span>
+<span id="L846"> 846  from the base gives the same subalgebra. -/</span>
+<span id="L847"> 847  theorem openChart_le {z w : Strand G → RatFun G}</span>
+<span id="L848"> 848      (h : ∀ p, ∃ b ∈ baseOnTO G, b⁻¹ ∈ baseOnTO G ∧ w p = (z p)⁻¹ * b) :</span>
+<span id="L849"> 849      openChart w ≤ openChart z := by</span>
+<span id="L850"> 850    refine sup_le le_sup_left (Algebra.adjoin_le ?_)</span>
+<span id="L851"> 851    rintro _ ⟨p, rfl | rfl⟩</span>
+<span id="L852"> 852    · obtain ⟨b, hb, _, he⟩ := h p</span>
+<span id="L853"> 853      rw [he]</span>
+<span id="L854"> 854      exact mul_mem (Algebra.mem_sup_right (Algebra.subset_adjoin ⟨p, Or.inr rfl⟩))</span>
+<span id="L855"> 855        (Algebra.mem_sup_left hb)</span>
+<span id="L856"> 856    · obtain ⟨b, _, hb, he⟩ := h p</span>
+<span id="L857"> 857      rw [he, mul_inv, inv_inv]</span>
+<span id="L858"> 858      exact mul_mem (Algebra.mem_sup_right (Algebra.subset_adjoin ⟨p, Or.inl rfl⟩))</span>
+<span id="L859"> 859        (Algebra.mem_sup_left hb)</span>
+<span id="L860"> 860  </span>
+<span id="L861"> 861  /-- The equality of the two explicit rings of Proposition 3.10. -/</span>
+<span id="L862"> 862  theorem openChart_eq (G : FramedQuiver) : openChart (xVar G) = openChart (uRat G) := by</span>
+<span id="L863"> 863    apply le_antisymm &lt;;&gt; apply openChart_le &lt;;&gt; intro p</span>
+<span id="L864"> 864    · obtain ⟨hn, hb, hi⟩ := coordinate_factor_unit p</span>
+<span id="L865"> 865      refine ⟨_, hb, hi, ?_⟩</span>
+<span id="L866"> 866      rw [uRat_eq, mul_inv, inv_inv, mul_assoc, inv_mul_cancel₀ hn, mul_one]</span>
+<span id="L867"> 867    · obtain ⟨_, hb, hi⟩ := coordinate_factor_unit p</span>
+<span id="L868"> 868      exact ⟨_, hb, hi, uRat_eq G p⟩</span>
+<span id="L869"> 869  </span>
+<span id="L870"> 870  /-- The kernel of reduction at the origin on units of the formal disk. -/</span>
+<span id="L871"> 871  theorem constant_one_kernel (g : (PowerSeries ℂ)ˣ) :</span>
+<span id="L872"> 872      PowerSeries.constantCoeff (g : PowerSeries ℂ) = 1 ↔</span>
+<span id="L873"> 873        ∃ f : PowerSeries ℂ, (g : PowerSeries ℂ) = 1 + PowerSeries.X * f := by</span>
+<span id="L874"> 874    rw [← sub_eq_zero, ← map_one (PowerSeries.constantCoeff (R := ℂ)), ← map_sub,</span>
+<span id="L875"> 875      ← PowerSeries.X_dvd_iff]</span>
+<span id="L876"> 876    exact exists_congr fun f ↦ sub_eq_iff_eq_add&#x27;.trans Iff.rfl</span>
+<span id="L877"> 877  </span>
+<span id="L878"> 878  /-! ### Monopoles and scalar extension -/</span>
+<span id="L879"> 879  </span>
+<span id="L880"> 880  /-- Propositions 2.4 and 2.17. The basis condition rules out additional</span>
+<span id="L881"> 881  relations. The coefficient ring B contains the torus characters and, for the</span>
+<span id="L882"> 882  family, the flavour characters. Each z i is the full character of one weight. -/</span>
+<span id="L883"> 883  def TorusPresentation {B A : Type} [CommRing B] [CommRing A] [Algebra B A]</span>
+<span id="L884"> 884      [Fintype I] [Fintype J] (r : (I → ℤ) → A) (z : J → Bˣ) (ξ : J → I → ℤ) : Prop :=</span>
+<span id="L885"> 885    (∃ e : Module.Basis (I → ℤ) B A, ∀ c, e c = r c) ∧ r 0 = 1 ∧</span>
+<span id="L886"> 886      ∀ c d, r c * r d = r (c + d) * algebraMap B A</span>
+<span id="L887"> 887        (∏ i, (1 - (↑((z i)⁻¹) : B)) ^ opposition (pairing (ξ i) c) (pairing (ξ i) d))</span>
+<span id="L888"> 888  </span>
+<span id="L889"> 889  /-- Proposition 2.6a of the longer version. The input S is the coefficient ring with the root</span>
+<span id="L890"> 890  equations inverted. A and M are the torus and the group K-modules. -/</span>
+<span id="L891"> 891  def AbelianizationMaps (S : Type) {B A M : Type} [CommRing B] [CommRing A] [Algebra B A]</span>
+<span id="L892"> 892      [AddCommGroup M] [Module B M] [CommRing S] [Algebra B S] [Algebra B R]</span>
+<span id="L893"> 893      [Fintype I] [Fintype J] (push : A →ₗ[B] M) (restrict : A →ₐ[B] R)</span>
+<span id="L894"> 894      (r : (I → ℤ) → A) (x : (I → ℤ) → R) (z : J → R) (ξ : J → I → ℤ) : Prop :=</span>
+<span id="L895"> 895    Function.Injective restrict ∧</span>
+<span id="L896"> 896      (∀ c, restrict (r c) = monopole (x c) z (fun j ↦ pairing (ξ j) c)) ∧</span>
+<span id="L897"> 897      Module.Free B M ∧ Function.Bijective (push.baseChange S)</span>
+<span id="L898"> 898  </span>
+<span id="L899"> 899  /-- Proposition 2.8 for one minuscule orbit indexed without repetition by K.</span>
+<span id="L900"> 900  The input r is the dressed class, and V gives the character on each fibre.</span>
+<span id="L901"> 901  The undressed formula takes V constantly one. -/</span>
+<span id="L902"> 902  def MinusculeFormula {A : Type} [CommRing A] [Algebra ℂ A] [Algebra ℂ R]</span>
+<span id="L903"> 903      [Fintype I] [Fintype J] [Fintype K] (ab : A →ₐ[ℂ] R) (r : A)</span>
+<span id="L904"> 904      (x V : K → R) (z : I → R) (roots : J → R)</span>
+<span id="L905"> 905      (a : K → I → ℤ) (b : K → J → ℤ) : Prop :=</span>
+<span id="L906"> 906    ab r = abelianizedMonopole x V z roots a b</span>
+<span id="L907"> 907  </span>
+<span id="L908"> 908  /-- Proposition 2.9. The character of the pth exterior power is the sum of</span>
+<span id="L909"> 909  all squarefree degree-p monomials in the subset of r weights. Q and S are</span>
+<span id="L910"> 910  the two given K-classes, indexed by r and p. -/</span>
+<span id="L911"> 911  def GrassmannianFormula {A : Type} [CommRing A] [Algebra ℂ A] [Algebra ℂ R]</span>
+<span id="L912"> 912      [Fintype I] [DecidableEq I] (ab : A →ₐ[ℂ] R) (Q S : ℕ → ℕ → A) (x y : I → R) : Prop :=</span>
+<span id="L913"> 913    ∀ r p : ℕ, 0 &lt; r → r &lt; Fintype.card I → p ≤ r →</span>
+<span id="L914"> 914      let e := fun J : Finset I ↦ ∑ U ∈ J.powersetCard p, ∏ i ∈ U, y i</span>
+<span id="L915"> 915      let orbit := (Finset.univ : Finset I).powersetCard r</span>
+<span id="L916"> 916      ab (Q r p) = (∑ J ∈ orbit, e J / glTangent y J true * ∏ j ∈ J, x j) ∧</span>
+<span id="L917"> 917      ab (S r p) = (∑ J ∈ orbit, e J / glTangent y J false * ∏ j ∈ J, (x j)⁻¹)</span>
+<span id="L918"> 918  </span>
+<span id="L919"> 919  /-- Proposition 2.10. B is the base ring of characters. The algebra map</span>
+<span id="L920"> 920  goes from the ring with all matter to the one with the subrepresentation.</span>
+<span id="L921"> 921  The characters z and pairings ξ are those of the quotient. -/</span>
+<span id="L922"> 922  def MatterRestriction {B A A&#x27; : Type} [CommRing B] [CommRing A] [CommRing A&#x27;]</span>
+<span id="L923"> 923      [Algebra B A] [Algebra B A&#x27;] [Fintype I] [Fintype J]</span>
+<span id="L924"> 924      (r : (I → ℤ) → A) (r&#x27; : (I → ℤ) → A&#x27;) (z : J → Bˣ) (ξ : J → I → ℤ) : Prop :=</span>
+<span id="L925"> 925    ∃ q : A →ₐ[B] A&#x27;, ∀ c, q (r c) = r&#x27; c * algebraMap B A&#x27;</span>
+<span id="L926"> 926      (∏ j, (1 - (↑((z j)⁻¹) : B)) ^ (-(pairing (ξ j) c)).toNat)</span>
+<span id="L927"> 927  </span>
+<span id="L928"> 928  open scoped TensorProduct in</span>
+<span id="L929"> 929  /-- Lemma 2.12 in coordinate rings. B and S are the invariant and full torus</span>
+<span id="L930"> 930  rings. The map i from the original to the unfolded algebra realizes both the</span>
+<span id="L931"> 931  base change and the inclusion of the invariant subalgebra. -/</span>
+<span id="L932"> 932  def Unfolding (S : Type) {B A M W : Type} [CommRing B] [CommRing S] [CommRing A] [CommRing M]</span>
+<span id="L933"> 933      [Algebra B S] [Algebra B A] [Algebra B M] [Algebra S M] [IsScalarTower B S M]</span>
+<span id="L934"> 934      (i : A →ₐ[B] M) (act : W → M ≃ₐ[B] M) : Prop :=</span>
+<span id="L935"> 935    (∃ e : (S ⊗[B] A) ≃ₐ[S] M, ∀ a, e (1 ⊗ₜ[B] a) = i a) ∧</span>
+<span id="L936"> 936      Function.Injective i ∧ ∀ m : M, m ∈ i.range ↔ ∀ w, act w m = m</span>
+<span id="L937"> 937  </span>
+<span id="L938"> 938  /-! ### Generation and the spectral cover -/</span>
+<span id="L939"> 939  </span>
+<span id="L940"> 940  /-- Ordinary generation in Conjecture 1.8. An ambient triangulated category</span>
+<span id="L941"> 941  is supplied with the objects T, a zero object, shifts and the relation saying</span>
+<span id="L942"> 942  that the three objects occur in a distinguished triangle in this order.</span>
+<span id="L943"> 943  Split generation would allow taking retracts as well. -/</span>
+<span id="L944"> 944  def GeneratingFamily {C : Type} [Category C] (T : Config G → C) (zero : C)</span>
+<span id="L945"> 945      (shift : ℤ → C → C) (triangle : C → C → C → Prop) : Prop :=</span>
+<span id="L946"> 946    ∀ S : Set C, zero ∈ S → (∀ c, T c ∈ S) →</span>
+<span id="L947"> 947      (∀ X Y : C, X ∈ S → Nonempty (X ≅ Y) → Y ∈ S) →</span>
+<span id="L948"> 948      (∀ n X, X ∈ S → shift n X ∈ S) →</span>
+<span id="L949"> 949      (∀ X Y Z, X ∈ S → Y ∈ S → triangle X Y Z → Z ∈ S) → S = Set.univ</span>
+<span id="L950"> 950  </span>
+<span id="L951"> 951  /-- The local polynomial form of the transversality criterion of Lemma 1.3.</span>
+<span id="L952"> 952  A multiple root must be double and unique in its fibre. The base derivative</span>
+<span id="L953"> 953  is then the remaining component of the gradient of the curve equation. -/</span>
+<span id="L954"> 954  def SpectralCurveCriterion : Prop :=</span>
+<span id="L955"> 955    ∀ (U : Set ℂ) (d : ℕ) (P : ℂ → Polynomial ℂ), IsOpen U →</span>
+<span id="L956"> 956      (∀ z ∈ U, (P z).Monic ∧ (P z).natDegree = d) →</span>
+<span id="L957"> 957      (∀ i, DifferentiableOn ℂ (fun z ↦ (P z).coeff i) U) →</span>
+<span id="L958"> 958      ((∀ z ∈ U, (P z).discr = 0 → deriv (fun t ↦ (P t).discr) z ≠ 0) ↔</span>
+<span id="L959"> 959        ∀ z ∈ U, ∀ x : ℂ, 2 ≤ (P z).rootMultiplicity x →</span>
+<span id="L960"> 960          (P z).rootMultiplicity x = 2 ∧ deriv (fun t ↦ (P t).eval x) z ≠ 0 ∧</span>
+<span id="L961"> 961          ∀ w : ℂ, 2 ≤ (P z).rootMultiplicity w → w = x)</span>
+<span id="L962"> 962  </span>
+<span id="L963"> 963  /-- A sheet is identified by its vertex and y-coordinate, even when</span>
+<span id="L964"> 964  coordinates of different vertices coincide. -/</span>
+<span id="L965"> 965  theorem sheet_injective {y : Strand G → ℂ} (hy : y ∈ TO G) :</span>
+<span id="L966"> 966      Function.Injective fun p : Strand G ↦ (p.1, y p) := by</span>
+<span id="L967"> 967    intro p q h</span>
+<span id="L968"> 968    obtain ⟨hl, he⟩ := Prod.mk.inj h</span>
+<span id="L969"> 969    by_contra hne</span>
+<span id="L970"> 970    exact hy.2.1 p q hne hl he</span>
+<span id="L971"> 971  </span>
+<span id="L972"> 972  /-- The Weyl action is free away from the root walls. -/</span>
+<span id="L973"> 973  theorem weyl_free {y : Strand G → ℂ} (hy : y ∈ TO G) (σ : Weyl G)</span>
+<span id="L974"> 974      (h : ∀ p, y (Weyl.act σ p) = y p) : σ = 1 := by</span>
+<span id="L975"> 975    funext i</span>
+<span id="L976"> 976    apply Equiv.ext</span>
+<span id="L977"> 977    intro j</span>
+<span id="L978"> 978    have e : Weyl.act σ ⟨i, j⟩ = ⟨i, j⟩ :=</span>
+<span id="L979"> 979      sheet_injective hy (Prod.ext rfl (h _))</span>
+<span id="L980"> 980    exact eq_of_heq (Sigma.mk.inj e).2</span>
+<span id="L981"> 981  </span>
+<span id="L982"> 982  /-- Lemma 1.4 over a single base point. Values on the labelled sheets are</span>
+<span id="L983"> 983  precisely the indexed nonzero fibre coordinates. -/</span>
+<span id="L984"> 984  def sheetCoordinates {y : Strand G → ℂ} (hy : y ∈ TO G) :</span>
+<span id="L985"> 985      (Strand G → ℂˣ) ≃ (Set.range (fun p : Strand G ↦ (p.1, y p)) → ℂˣ) :=</span>
+<span id="L986"> 986    Equiv.arrowCongr (Equiv.ofInjective _ (sheet_injective hy)) (Equiv.refl _)</span>
+<span id="L987"> 987  </span>
+<span id="L988"> 988  /-! ### Composition and descent -/</span>
+<span id="L989"> 989  </span>
+<span id="L990"> 990  open Classical in</span>
+<span id="L991"> 991  /-- Lemma 4.4 in the category itself. The straightened diagram carries</span>
+<span id="L992"> 992  the transported sum of the weights. Its class is nonzero. -/</span>
+<span id="L993"> 993  def ZeroProduct (G : FramedQuiver) : Prop :=</span>
+<span id="L994"> 994    ∀ (c d e : Config G) (D E F : WDiag G) (u : Word c d) (v : Word d e) (w : Word c e),</span>
+<span id="L995"> 995      u.Represents D → v.Represents E → w.Represents F →</span>
+<span id="L996"> 996      F.toDiag = D.toDiag.comp E.toDiag →</span>
+<span id="L997"> 997      (∀ p, F.wt p = D.wt p + E.wt (D.toDiag.act p)) →</span>
+<span id="L998"> 998      cls ℂ 0 0 w ≠ 0 ∧ cls ℂ 0 0 u ≫ cls ℂ 0 0 v =</span>
+<span id="L999"> 999        if NoRootBigon D.toDiag E.toDiag c d e ∧ matterBigons c d e D E = 0</span>
+<span id="L1000">1000        then cls ℂ 0 0 w else 0</span>
+<span id="L1001">1001  </span>
+<span id="L1002">1002  /-- Lemma 4.12. Among the defining relations the exceptional braid words</span>
+<span id="L1003">1003  are taut with three crossings on a special triple. Require the relations</span>
+<span id="L1004">1004  supported on all other words, together with cancellation on both sides for</span>
+<span id="L1005">1005  each elementary matter crossing. The conclusion is descent to the quotient. -/</span>
+<span id="L1006">1006  def BraidDescent (G : FramedQuiver) {C : Type} [Category C] [Preadditive C]</span>
+<span id="L1007">1007      [Linear (Coef ℂ) C] (F : Paths (Config G) ⥤ C) : Prop :=</span>
+<span id="L1008">1008    let η : Coef ℂ := MvPolynomial.X 0</span>
+<span id="L1009">1009    let ħ : Coef ℂ := MvPolynomial.X 1</span>
+<span id="L1010">1010    (∀ c d (ρ : fobj (Coef ℂ) c ⟶ fobj (Coef ℂ) d), Rel (Coef ℂ) η ħ ρ →</span>
+<span id="L1011">1011      ρ ∈ Submodule.span (Coef ℂ) {v | ∃ w : Word c d, v = word (Coef ℂ) w ∧</span>
+<span id="L1012">1012        ¬ ∃ D, w.IsTaut D 3 ∧ D.Special c d} → (linExt (Coef ℂ) F).map ρ = 0) →</span>
+<span id="L1013">1013    (∀ (c d : Config G) (D : Diag G) (h : D.totalCross c d ≤ 1),</span>
+<span id="L1014">1014      ((∃ p q, G.arr q.1 p.1 ∧ D.cross c d p q = 1) ∨</span>
+<span id="L1015">1015        (∃ p r, G.redLab r = p.1 ∧ D.crossRed c d p r = 1)) →</span>
+<span id="L1016">1016      let Y := fun e ↦ F.obj ((Paths.of (Config G)).obj e)</span>
+<span id="L1017">1017      let X := F.map (moveW D h)</span>
+<span id="L1018">1018      ∀ e : Config G, (∀ f : Y d ⟶ Y e, X ≫ f = 0 → f = 0) ∧</span>
+<span id="L1019">1019        (∀ f : Y e ⟶ Y c, f ≫ X = 0 → f = 0)) →</span>
+<span id="L1020">1020    ∃! Φ : KLRW (Coef ℂ) η ħ G ⥤ C, (Φ.Additive ∧ Φ.Linear (Coef ℂ)) ∧</span>
+<span id="L1021">1021      clsFunctor (Coef ℂ) η ħ G ⋙ Φ = F</span>
+<span id="L1022">1022  </span>
+<span id="L1023">1023  /-- For one fixed lift, n indexes its crossings with the finitely many</span>
+<span id="L1024">1024  relevant translates of a second strand. The parity records whether the</span>
+<span id="L1025">1025  relative order changes. Every excess pair contributes two. -/</span>
+<span id="L1026">1026  theorem lift_crossing_count [Fintype I] (n : I → ℕ) :</span>
+<span id="L1027">1027      (∑ i, n i) = (∑ i, n i % 2) + 2 * ∑ i, n i / 2 ∧</span>
+<span id="L1028">1028      ((∑ i, n i) = (∑ i, n i % 2) ↔ ∀ i, n i ≤ 1) := by</span>
+<span id="L1029">1029    have h : (∑ i, n i) = (∑ i, n i % 2) + 2 * ∑ i, n i / 2 := by</span>
+<span id="L1030">1030      rw [Finset.mul_sum, ← Finset.sum_add_distrib]</span>
+<span id="L1031">1031      exact Finset.sum_congr rfl fun i _ ↦ by omega</span>
+<span id="L1032">1032    refine ⟨h, ?_⟩</span>
+<span id="L1033">1033    rw [h, add_eq_left, mul_eq_zero, Finset.sum_eq_zero_iff_of_nonneg (fun _ _ ↦ Nat.zero_le _)]</span>
+<span id="L1034">1034    simp only [Finset.mem_univ, forall_const, OfNat.ofNat_ne_zero, false_or]</span>
+<span id="L1035">1035    exact forall_congr&#x27; fun i ↦ by omega</span>
+<span id="L1036">1036  </span>
+<span id="L1037">1037  /-- A dotless chain, recording its class and its actual crossing count</span>
+<span id="L1038">1038  before straightening. In contrast to Word.IsTaut this allows bigons. -/</span>
+<span id="L1039">1039  inductive Word.Draws : ∀ {c d : Config G}, Word c d → Diag G → ℕ → Prop</span>
+<span id="L1040">1040    | nil (c : Config G) : Word.Draws (𝟙 ((Paths.of (Config G)).obj c)) Diag.one 0</span>
+<span id="L1041">1041    | cons {c d e : Config G} (w : Word c d) (D E : Diag G) (k : ℕ)</span>
+<span id="L1042">1042        (h : E.totalCross d e ≤ 1) : Word.Draws w D k →</span>
+<span id="L1043">1043        Word.Draws (w ≫ moveW E h) (D.comp E) (k + E.totalCross d e)</span>
+<span id="L1044">1044  </span>
+<span id="L1045">1045  /-- Replace a taut block of at most three crossings by another of the same</span>
+<span id="L1046">1046  class. If bigons are allowed, a two-crossing return can be erased as well. -/</span>
+<span id="L1047">1047  def LocalMove {c d : Config G} (bigons : Bool) (w w&#x27; : Word c d) : Prop :=</span>
+<span id="L1048">1048    ∃ (a b : Config G) (x : Word c a) (y : Word b d) (v v&#x27; : Word a b) (D : Diag G),</span>
+<span id="L1049">1049      w = x ≫ v ≫ y ∧ w&#x27; = x ≫ v&#x27; ≫ y ∧</span>
+<span id="L1050">1050        ((∃ k ≤ 3, v.IsTaut D k ∧ v&#x27;.IsTaut D k) ∨</span>
+<span id="L1051">1051          (bigons = true ∧ v.Draws D 2 ∧ v&#x27;.IsTaut D 0))</span>
+<span id="L1052">1052  </span>
+<span id="L1053">1053  /-- Parts (1) and (3) of Lemma 4.2b of the longer version, for chains. With no bigon removals,</span>
+<span id="L1054">1054  two taut chains are connected precisely when their classes agree. -/</span>
+<span id="L1055">1055  def TautReduction (G : FramedQuiver) : Prop :=</span>
+<span id="L1056">1056    ∀ (c d : Config G) (w : Word c d) (D : Diag G) (k : ℕ),</span>
+<span id="L1057">1057      (w.Draws D k → ∃ w&#x27; : Word c d, w&#x27;.IsTaut D (D.totalCross c d) ∧</span>
+<span id="L1058">1058        Relation.ReflTransGen (LocalMove true) w w&#x27;) ∧</span>
+<span id="L1059">1059      (w.IsTaut D k → ∀ (w&#x27; : Word c d) (E : Diag G) (l : ℕ), w&#x27;.IsTaut E l →</span>
+<span id="L1060">1060        (Relation.ReflTransGen (LocalMove false) w w&#x27; ↔ D = E))</span>
+<span id="L1061">1061  </span>
+<span id="L1062">1062  /-- Definition 2.7. For the character lattice this is y^ξ, and for the</span>
+<span id="L1063">1063  cocharacter lattice it is x^λ. Both are basis elements in the group algebra. -/</span>
+<span id="L1064">1064  def latticeCharacter {Λ : Type} (ξ : Λ) : AddMonoidAlgebra ℂ Λ :=</span>
+<span id="L1065">1065    AddMonoidAlgebra.single ξ 1</span>
+<span id="L1066">1066  </span>
+<span id="L1067">1067  theorem latticeCharacter_add {Λ : Type} [AddCommGroup Λ] (ξ η : Λ) :</span>
+<span id="L1068">1068      latticeCharacter (ξ + η) = latticeCharacter ξ * latticeCharacter η := by</span>
+<span id="L1069">1069    rw [latticeCharacter, latticeCharacter, latticeCharacter,</span>
+<span id="L1070">1070      AddMonoidAlgebra.single_mul_single, one_mul]</span>
+<span id="L1071">1071  </span>
+<span id="L1072">1072  open scoped TensorProduct in</span>
+<span id="L1073">1073  /-- Definition 2.16 in coordinate rings. The family has coordinate ring A</span>
+<span id="L1074">1074  over the flavour torus with coordinate ring B, and a is evaluation at a point.</span>
+<span id="L1075">1075  This gives the scheme-theoretic fibre, without passing to the reduction. -/</span>
+<span id="L1076">1076  abbrev flavorFiber {B : Type} [CommRing B] [Algebra ℂ B] (A : Type) [CommRing A]</span>
+<span id="L1077">1077      [Algebra B A] (a : B →ₐ[ℂ] ℂ) : Type :=</span>
+<span id="L1078">1078    letI := a.toRingHom.toAlgebra</span>
+<span id="L1079">1079    ℂ ⊗[B] A</span>
+<span id="L1080">1080  </span>
+<span id="L1081">1081  open scoped TensorProduct in</span>
+<span id="L1082">1082  /-- Restricting a parameter to the fibre gives its value at the chosen point. -/</span>
+<span id="L1083">1083  theorem flavorFiber_eval {B : Type} [CommRing B] [Algebra ℂ B] (A : Type) [CommRing A]</span>
+<span id="L1084">1084      [Algebra B A] (a : B →ₐ[ℂ] ℂ) (b : B) :</span>
+<span id="L1085">1085      letI := a.toRingHom.toAlgebra</span>
+<span id="L1086">1086      (1 ⊗ₜ[B] algebraMap B A b : flavorFiber A a) = a b ⊗ₜ[B] (1 : A) := by</span>
+<span id="L1087">1087    let _ := a.toRingHom.toAlgebra</span>
+<span id="L1088">1088    have h := TensorProduct.smul_tmul (R := B) b (1 : ℂ) (1 : A)</span>
+<span id="L1089">1089    rw [Algebra.smul_def, mul_one, Algebra.smul_def, mul_one] at h</span>
+<span id="L1090">1090    exact h.symm</span>
+<span id="L1091">1091  </span>
+<span id="L1092">1092  /-- On a sheet disjoint from the local collision, the coordinate change</span>
+<span id="L1093">1093  x ↦ x⁻¹ identifies the allowable functions on either side of condition (0).</span>
+<span id="L1094">1094  The algebraic inversion is pointwise, and the nonvanishing is imposed only on U. -/</span>
+<span id="L1095">1095  def sheetReciprocalEquiv (U : Set ℂ) :</span>
+<span id="L1096">1096      Equiv.Perm {f : ℂ → ℂ // DifferentiableOn ℂ f U ∧ ∀ z ∈ U, f z ≠ 0} where</span>
+<span id="L1097">1097    toFun f := ⟨f.val⁻¹, f.property.1.inv f.property.2, fun z hz ↦ inv_ne_zero (f.property.2 z hz)⟩</span>
+<span id="L1098">1098    invFun f := ⟨f.val⁻¹, f.property.1.inv f.property.2, fun z hz ↦ inv_ne_zero (f.property.2 z hz)⟩</span>
+<span id="L1099">1099    left_inv f := Subtype.ext (inv_inv f.val)</span>
+<span id="L1100">1100    right_inv f := Subtype.ext (inv_inv f.val)</span>
+<span id="L1101">1101  </span>
+<span id="L1102">1102  /-- Example 3.5. The two Hom weights pair by target minus source.</span>
+<span id="L1103">1103  The only roots exchange the two target coordinates. A noncentral orbit</span>
+<span id="L1104">1104  has two terms, a central one has just one. -/</span>
+<span id="L1105">1105  def twoOneOrbit (x₁ x₂ x y₁ y₂ y : R) (a b n : ℤ) : R :=</span>
+<span id="L1106">1106    let term := fun {K : Type} [Fintype K] (p q : K → ℤ) ↦</span>
+<span id="L1107">1107      abelianizedMonopole (fun k ↦ x₁ ^ p k * x₂ ^ q k * x ^ n) (fun _ ↦ 1)</span>
+<span id="L1108">1108        (fun j : Bool ↦ if j then y₁ / y else y₂ / y)</span>
+<span id="L1109">1109        (fun j : Bool ↦ if j then y₁ / y₂ else y₂ / y₁)</span>
+<span id="L1110">1110        (fun k j ↦ if j then p k - n else q k - n)</span>
+<span id="L1111">1111        (fun k j ↦ if j then p k - q k else q k - p k)</span>
+<span id="L1112">1112    if a = b then term (fun _ : Unit ↦ a) (fun _ ↦ b)</span>
+<span id="L1113">1113    else term (fun k : Bool ↦ if k then a else b) (fun k ↦ if k then b else a)</span>
+<span id="L1114">1114  </span>
+<span id="L1115">1115  /-- All six images in Example 3.5 by evaluation of the fixed-point sum.</span>
+<span id="L1116">1116  The formula is intended on the torus away from y₁ = y₂. The identities</span>
+<span id="L1117">1117  of field expressions hold even with the convention 0⁻¹ = 0. -/</span>
+<span id="L1118">1118  theorem two_one_images (x₁ x₂ x y₁ y₂ y : R) :</span>
+<span id="L1119">1119      let r := twoOneOrbit x₁ x₂ x y₁ y₂ y</span>
+<span id="L1120">1120      r 1 0 0 = x₁ / (1 - y₂ / y₁) + x₂ / (1 - y₁ / y₂) ∧</span>
+<span id="L1121">1121      r (-1) 0 0 = x₁⁻¹ * (1 - y / y₁) / (1 - y₁ / y₂) +</span>
+<span id="L1122">1122        x₂⁻¹ * (1 - y / y₂) / (1 - y₂ / y₁) ∧</span>
+<span id="L1123">1123      r 1 1 0 = x₁ * x₂ ∧</span>
+<span id="L1124">1124      r (-1) (-1) 0 = (x₁ * x₂)⁻¹ * (1 - y / y₁) * (1 - y / y₂) ∧</span>
+<span id="L1125">1125      r 0 0 1 = x * (1 - y / y₁) * (1 - y / y₂) ∧</span>
+<span id="L1126">1126      r 0 0 (-1) = x⁻¹ := by</span>
+<span id="L1127">1127    simp [twoOneOrbit, abelianizedMonopole, monopole, tangentEuler,</span>
+<span id="L1128">1128      framed_euler, mul_assoc, mul_left_comm]</span>
+<span id="L1129">1129  </span>
+<span id="L1130">1130  /-! ### Reading a coefficient at a fixed point and ordering the sheets -/</span>
+<span id="L1131">1131  </span>
+<span id="L1132">1132  /-- In the restriction of a linear combination of point classes at p, all terms</span>
+<span id="L1133">1133  except the one at p vanish. The self-intersection factor there is a unit after</span>
+<span id="L1134">1134  localization. Dividing by it recovers the coefficient, as in Section 2.3. -/</span>
+<span id="L1135">1135  theorem fixed_point_coefficient {S V : Type*} [CommRing S] [AddCommMonoid V] [Module S V]</span>
+<span id="L1136">1136      [Fintype I] (point : I → V) (c : I → S) (p : I) (res : V →ₗ[S] S)</span>
+<span id="L1137">1137      (off : ∀ i, i ≠ p → res (point i) = 0) (e : Sˣ) (diag : res (point p) = ↑e) :</span>
+<span id="L1138">1138      res (∑ i, c i • point i) * ↑(e⁻¹) = c p := by</span>
+<span id="L1139">1139    classical</span>
+<span id="L1140">1140    rw [map_sum, Finset.sum_eq_single p]</span>
+<span id="L1141">1141    · rw [map_smul, smul_eq_mul, diag, mul_assoc, Units.mul_inv, mul_one]</span>
+<span id="L1142">1142    · intro i _ hi</span>
+<span id="L1143">1143      rw [map_smul, off i hi, smul_zero]</span>
+<span id="L1144">1144    · simp</span>
+<span id="L1145">1145  </span>
+<span id="L1146">1146  /-- The two tangent characters of the projective line are reciprocal. For</span>
+<span id="L1147">1147  the trivial line bundle the two fixed-point contributions add to one. -/</span>
+<span id="L1148">1148  theorem projective_line_euler_sum (w : R) (hw : w ≠ 0) (hne : w ≠ 1) :</span>
+<span id="L1149">1149      (eulerFactor w)⁻¹ + (eulerFactor w⁻¹)⁻¹ = 1 := by</span>
+<span id="L1150">1150    unfold eulerFactor</span>
+<span id="L1151">1151    rw [inv_inv, show 1 - w⁻¹ = (w - 1) / w by rw [sub_div, div_self hw, one_div],</span>
+<span id="L1152">1152      inv_div, ← neg_sub w 1, inv_neg, ← one_div (w - 1), ← sub_eq_add_neg, ← sub_div,</span>
+<span id="L1153">1153      div_self (sub_ne_zero.mpr hne)]</span>
+<span id="L1154">1154  </span>
+<span id="L1155">1155  /-- A permutation preserving the base coordinates is trivial if the coordinates</span>
+<span id="L1156">1156  within each vertex are distinct. Unlike membership in TO, this allows an arrow</span>
+<span id="L1157">1157  or framing collision, as required away from the root divisor in Section 3.5. -/</span>
+<span id="L1158">1158  theorem weyl_free_off_roots {y : Strand G → ℂ}</span>
+<span id="L1159">1159      (sep : ∀ p q : Strand G, p ≠ q → p.1 = q.1 → y p ≠ y q)</span>
+<span id="L1160">1160      (σ : Weyl G) (h : ∀ p, y (Weyl.act σ p) = y p) : σ = 1 := by</span>
+<span id="L1161">1161    funext i</span>
+<span id="L1162">1162    apply Equiv.ext</span>
+<span id="L1163">1163    intro j</span>
+<span id="L1164">1164    have e : Weyl.act σ ⟨i, j⟩ = ⟨i, j⟩ := by</span>
+<span id="L1165">1165      by_contra hne</span>
+<span id="L1166">1166      exact sep _ _ hne rfl (h _)</span>
+<span id="L1167">1167    exact eq_of_heq (Sigma.mk.inj e).2</span>
+<span id="L1168">1168  </span>
+<span id="L1169">1169  /-! ### Two one-strand calculations from Section 1 -/</span>
+<span id="L1170">1170  </span>
+<span id="L1171">1171  /-- One-strand illustration of Remark 1.9 using equation (3). Solve the</span>
+<span id="L1172">1172  logarithmic critical equations for (1 - a/y)/x + A log x + B log y.</span>
+<span id="L1173">1173  The equations include x ≠ 0 and y ≠ 0 and are independent of the log branches. -/</span>
+<span id="L1174">1174  theorem one_red_critical_equations (x y a A B : R) (ha : a ≠ 0)</span>
+<span id="L1175">1175      (hb : B ≠ 0) (hd : A ≠ B) :</span>
+<span id="L1176">1176      (x ≠ 0 ∧ y ≠ 0 ∧ (1 - a / y) / x = A ∧ a / (x * y) = -B) ↔</span>
+<span id="L1177">1177        x = 1 / (A - B) ∧ y = -(a * (A - B)) / B := by</span>
+<span id="L1178">1178    have hn := sub_ne_zero.mpr hd</span>
+<span id="L1179">1179    constructor</span>
+<span id="L1180">1180    · rintro ⟨hx, hy, h₁, h₂⟩</span>
+<span id="L1181">1181      have h : (1 - a / y) / x + a / (x * y) = 1 / x := by</span>
+<span id="L1182">1182        field_simp</span>
+<span id="L1183">1183        ring</span>
+<span id="L1184">1184      rw [h₁, h₂, ← sub_eq_add_neg] at h</span>
+<span id="L1185">1185      have ex : x = 1 / (A - B) :=</span>
+<span id="L1186">1186        (eq_div_iff hn).2 ((mul_comm _ _).trans ((div_eq_iff hx).1 h.symm).symm)</span>
+<span id="L1187">1187      refine ⟨ex, (eq_div_iff hb).2 ?_⟩</span>
+<span id="L1188">1188      have e := (div_eq_iff (mul_ne_zero hx hy)).1 h₂</span>
+<span id="L1189">1189      rw [ex] at e</span>
+<span id="L1190">1190      field_simp at e</span>
+<span id="L1191">1191      linear_combination e</span>
+<span id="L1192">1192    · rintro ⟨rfl, rfl⟩</span>
+<span id="L1193">1193      refine ⟨div_ne_zero one_ne_zero hn, div_ne_zero (neg_ne_zero.mpr (mul_ne_zero ha hn)) hb,</span>
+<span id="L1194">1194        ?_, ?_⟩ &lt;;&gt; field_simp</span>
+<span id="L1195">1195      ring</span>
+<span id="L1196">1196  </span>
+<span id="L1197">1197  /-- The reader’s one-strand example for Remark 1.11. At level 1 both axes occur.</span>
+<span id="L1198">1198  At every other level the first coordinate is nonzero and determines the second.</span>
+<span id="L1199">1199  The polynomial calculation includes level zero, which the mirror map excludes. -/</span>
+<span id="L1200">1200  theorem one_strand_mirror_level (p q t : R) :</span>
+<span id="L1201">1201      1 + p * q = t ↔</span>
+<span id="L1202">1202        (t = 1 ∧ (p = 0 ∨ q = 0)) ∨ (t ≠ 1 ∧ p ≠ 0 ∧ q = (t - 1) / p) := by</span>
+<span id="L1203">1203    by_cases ht : t = 1</span>
+<span id="L1204">1204    · subst t</span>
+<span id="L1205">1205      simp [mul_eq_zero]</span>
+<span id="L1206">1206    · have sub : t - 1 ≠ 0 := sub_ne_zero.mpr ht</span>
+<span id="L1207">1207      have h : 1 + p * q = t ↔ q * p = t - 1 := by</span>
+<span id="L1208">1208        rw [mul_comm q p, eq_sub_iff_add_eq, add_comm]</span>
+<span id="L1209">1209      rw [h]</span>
+<span id="L1210">1210      constructor</span>
+<span id="L1211">1211      · intro e</span>
+<span id="L1212">1212        have hp : p ≠ 0 := fun hp ↦ sub (e.symm.trans (by rw [hp, mul_zero]))</span>
+<span id="L1213">1213        exact Or.inr ⟨ht, hp, (eq_div_iff hp).2 e⟩</span>
+<span id="L1214">1214      · rintro (⟨rfl, _⟩ | ⟨_, hp, e⟩)</span>
+<span id="L1215">1215        · exact (ht rfl).elim</span>
+<span id="L1216">1216        · exact (eq_div_iff hp).1 e</span>
+<span id="L1217">1217  </span>
+<span id="L1218">1218  /-- In the abelian case of Remark 1.10, no label admits a permutation</span>
+<span id="L1219">1219  other than the identity. No condition on collisions across an arrow is needed. -/</span>
+<span id="L1220">1220  theorem abelian_weyl (hd : ∀ i, G.d i = 1) (σ : Weyl G) : σ = 1 := by</span>
+<span id="L1221">1221    funext i</span>
+<span id="L1222">1222    apply Equiv.ext</span>
+<span id="L1223">1223    intro p</span>
+<span id="L1224">1224    have he : ∀ a b : Fin (G.d i), a = b := by</span>
+<span id="L1225">1225      rw [hd]</span>
+<span id="L1226">1226      exact fun _ _ ↦ Subsingleton.elim _ _</span>
+<span id="L1227">1227    exact he _ _</span>
+<span id="L1228">1228  </span>
+<span id="L1229">1229  /-- The intermediate line in the reader’s type A₁ example for Remark 1.13.</span>
+<span id="L1230">1230  A nonzero square-zero map in dimension two has the same image and kernel.</span>
+<span id="L1231">1231  Hence exactly one subspace lies between them, and it is a line. -/</span>
+<span id="L1232">1232  theorem intermediate_line {V : Type*} [AddCommGroup V] [Module R V] [Module.Finite R V]</span>
+<span id="L1233">1233      (two : Module.finrank R V = 2) (f : V →ₗ[R] V) (hf : f ≠ 0)</span>
+<span id="L1234">1234      (sq : ∀ v, f (f v) = 0) :</span>
+<span id="L1235">1235      Module.finrank R (LinearMap.range f) = 1 ∧ LinearMap.range f = LinearMap.ker f := by</span>
+<span id="L1236">1236    have incl : LinearMap.range f ≤ LinearMap.ker f := by</span>
+<span id="L1237">1237      rintro _ ⟨v, rfl⟩</span>
+<span id="L1238">1238      exact sq v</span>
+<span id="L1239">1239    have pos : Module.finrank R (LinearMap.range f) ≠ 0 := by</span>
+<span id="L1240">1240      intro h</span>
+<span id="L1241">1241      exact hf (LinearMap.range_eq_bot.mp (Submodule.finrank_eq_zero.mp h))</span>
+<span id="L1242">1242    have sum := f.finrank_range_add_finrank_ker</span>
+<span id="L1243">1243    have le := Submodule.finrank_mono incl</span>
+<span id="L1244">1244    exact ⟨by omega, Submodule.eq_of_le_of_finrank_le incl (by omega)⟩</span>
+<span id="L1245">1245  </span>
+<span id="L1246">1246  /-! ### Localization, fixed loci and the descent of the ordered coordinates -/</span>
+<span id="L1247">1247  </span>
+<span id="L1248">1248  /-- Section 2.3. Order a finite set of cells with boundary cells first. If every</span>
+<span id="L1249">1249  factor of every diagonal Euler class is a unit, the triangular matrix is invertible. -/</span>
+<span id="L1250">1250  theorem cell_matrix_unit {S : Type} [CommRing S] [Fintype I] [LinearOrder I]</span>
+<span id="L1251">1251      (M : Matrix I I S) (h : M.IsUpperTriangular) (weights : I → Finset J)</span>
+<span id="L1252">1252      (factor : I → J → S) (diag : ∀ i, M i i = ∏ j ∈ weights i, factor i j)</span>
+<span id="L1253">1253      (hu : ∀ i, ∀ j ∈ weights i, IsUnit (factor i j)) : IsUnit M := by</span>
+<span id="L1254">1254    rw [Matrix.isUnit_iff_isUnit_det, Matrix.det_of_isUpperTriangular h]</span>
+<span id="L1255">1255    apply IsUnit.prod_univ_iff.mpr</span>
+<span id="L1256">1256    intro i</span>
+<span id="L1257">1257    rw [diag]</span>
+<span id="L1258">1258    exact IsUnit.prod_iff.mpr (hu i)</span>
+<span id="L1259">1259  </span>
+<span id="L1260">1260  /-- A subspace fixed by the diagonal torus is determined by a subset of the</span>
+<span id="L1261">1261  coordinate axes. Doubling one coordinate and subtracting isolates its component. -/</span>
+<span id="L1262">1262  theorem torus_fixed_subspace [Finite I] (V : Submodule ℂ (I → ℂ))</span>
+<span id="L1263">1263      (stable : ∀ t : I → ℂ, (∀ i, t i ≠ 0) → ∀ x ∈ V, (fun i ↦ t i * x i) ∈ V) :</span>
+<span id="L1264">1264      ∃ J : Set I, ∀ x : I → ℂ, x ∈ V ↔ ∀ i ∉ J, x i = 0 := by</span>
+<span id="L1265">1265    classical</span>
+<span id="L1266">1266    let := Fintype.ofFinite I</span>
+<span id="L1267">1267    refine ⟨{i | ∃ v ∈ V, v i ≠ 0}, fun x ↦ ⟨?_, ?_⟩⟩</span>
+<span id="L1268">1268    · intro hx i hi</span>
+<span id="L1269">1269      exact Classical.byContradiction fun hn ↦ hi ⟨x, hx, hn⟩</span>
+<span id="L1270">1270    · intro hx</span>
+<span id="L1271">1271      rw [← Finset.univ_sum_single x]</span>
+<span id="L1272">1272      apply V.sum_mem</span>
+<span id="L1273">1273      intro i _</span>
+<span id="L1274">1274      by_cases h : ∃ v ∈ V, v i ≠ 0</span>
+<span id="L1275">1275      · obtain ⟨v, hv, hi⟩ := h</span>
+<span id="L1276">1276        let t : I → ℂ := fun j ↦ if j = i then 2 else 1</span>
+<span id="L1277">1277        have ht : ∀ j, t j ≠ 0 := by intro j; unfold t; split &lt;;&gt; norm_num</span>
+<span id="L1278">1278        have he : Pi.single i (x i) = (x i / v i) • ((fun j ↦ t j * v j) - v) := by</span>
+<span id="L1279">1279          funext j</span>
+<span id="L1280">1280          by_cases hj : j = i</span>
+<span id="L1281">1281          · subst j</span>
+<span id="L1282">1282            simp [t, two_mul, hi]</span>
+<span id="L1283">1283          · simp [t, hj]</span>
+<span id="L1284">1284        rw [he]</span>
+<span id="L1285">1285        exact V.smul_mem _ (V.sub_mem (stable t ht v hv) hv)</span>
+<span id="L1286">1286      · rw [hx i h]</span>
+<span id="L1287">1287        simp</span>
+<span id="L1288">1288  </span>
+<span id="L1289">1289  /-- On the fixed representation the central cocharacter and its negative pair</span>
+<span id="L1290">1290  to zero with every weight. Injective abelianization detects their inverse relation. -/</span>
+<span id="L1291">1291  theorem fixed_monopole_inverse {A : Type} [CommRing A] [Fintype I] (ab : A →+* R)</span>
+<span id="L1292">1292      (inj : Function.Injective ab) (r s : A) (x : R) (hx : x ≠ 0) (z : I → R)</span>
+<span id="L1293">1293      (hr : ab r = monopole x z 0) (hs : ab s = monopole x⁻¹ z 0) : r * s = 1 := by</span>
+<span id="L1294">1294    apply inj</span>
+<span id="L1295">1295    rw [map_mul, hr, hs, map_one]</span>
+<span id="L1296">1296    simp [monopole, hx]</span>
+<span id="L1297">1297  </span>
+<span id="L1298">1298  /-- The averaging argument for the invariants in Lemma 2.12. It suffices</span>
+<span id="L1299">1299  to check that orbit sums of a spanning family lie in the proposed image. -/</span>
+<span id="L1300">1300  theorem invariant_in_image {M : Type} [AddCommGroup M] [Module ℂ M] [Fintype I] [Nonempty I]</span>
+<span id="L1301">1301      (ρ : I → M →ₗ[ℂ] M) (V : Submodule ℂ M) (s : Set M)</span>
+<span id="L1302">1302      (orbit : ∀ x ∈ s, (∑ i, ρ i x) ∈ V)</span>
+<span id="L1303">1303      (x : M) (hx : x ∈ Submodule.span ℂ s) (fixed : ∀ i, ρ i x = x) : x ∈ V := by</span>
+<span id="L1304">1304    have h : ∀ y ∈ Submodule.span ℂ s, (∑ i, ρ i y) ∈ V := by</span>
+<span id="L1305">1305      intro y hy</span>
+<span id="L1306">1306      induction hy using Submodule.span_induction with</span>
+<span id="L1307">1307      | mem z hz =&gt; exact orbit z hz</span>
+<span id="L1308">1308      | zero =&gt; simp</span>
+<span id="L1309">1309      | add a b _ _ ha hb =&gt;</span>
+<span id="L1310">1310        simp only [map_add, Finset.sum_add_distrib]</span>
+<span id="L1311">1311        exact V.add_mem ha hb</span>
+<span id="L1312">1312      | smul c z _ hz =&gt;</span>
+<span id="L1313">1313        simp only [map_smul, ← Finset.smul_sum]</span>
+<span id="L1314">1314        exact V.smul_mem c hz</span>
+<span id="L1315">1315    have hsum := h x hx</span>
+<span id="L1316">1316    simp only [fixed, Finset.sum_const, Finset.card_univ, ← Nat.cast_smul_eq_nsmul ℂ] at hsum</span>
+<span id="L1317">1317    have hn : (Fintype.card I : ℂ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero (α := I)</span>
+<span id="L1318">1318    exact (V.smul_mem_iff hn).mp hsum</span>
+<span id="L1319">1319  </span>
+<span id="L1320">1320  /-- Away from all the removed weight hyperplanes, division recovers each</span>
+<span id="L1321">1321  monopole of the smaller representation from the restriction formula. -/</span>
+<span id="L1322">1322  theorem recover_monopole [Fintype I] [Fintype J] (x : R) (z : I → R) (w : J → R)</span>
+<span id="L1323">1323      (a : I → ℤ) (b : J → ℤ) (hw : ∀ j, w j ≠ 1) :</span>
+<span id="L1324">1324      monopole x (Sum.elim z w) (Sum.elim a b) /</span>
+<span id="L1325">1325        (∏ j, eulerFactor (w j) ^ (-(b j)).toNat) = monopole x z a := by</span>
+<span id="L1326">1326    rw [remove_matter]</span>
+<span id="L1327">1327    exact mul_div_cancel_right₀ _ (Finset.prod_ne_zero_iff.mpr fun j _ ↦</span>
+<span id="L1328">1328      pow_ne_zero _ (eulerFactor_ne_zero (hw j)))</span>
+<span id="L1329">1329  </span>
+<span id="L1330">1330  /-- A module killed by one character difference has zero image under any</span>
+<span id="L1331">1331  semilinear map to a module over a ring where that difference is invertible. -/</span>
+<span id="L1332">1332  theorem vanishes_after_localization {A B M N : Type} [CommRing A] [CommRing B]</span>
+<span id="L1333">1333      [AddCommGroup M] [AddCommGroup N] [Module A M] [Module B N] {φ : A →+* B}</span>
+<span id="L1334">1334      (f : M →ₛₗ[φ] N) (χ : A) (kills : ∀ v : M, (1 - χ) • v = 0)</span>
+<span id="L1335">1335      (unit : IsUnit (φ (1 - χ))) : ∀ v, f v = 0 := by</span>
+<span id="L1336">1336    intro v</span>
+<span id="L1337">1337    apply unit.smul_eq_zero.mp</span>
+<span id="L1338">1338    rw [← map_smulₛₗ, kills, map_zero]</span>
+<span id="L1339">1339  </span>
+<span id="L1340">1340  /-- Off the matter walls a root operator commuting with the chosen torus</span>
+<span id="L1341">1341  element kills its fixed vectors. In this application Z indexes the zero weights.</span>
+<span id="L1342">1342  The operator sends a vector supported in Z into the other weight spaces. -/</span>
+<span id="L1343">1343  theorem root_operator_on_fixed (Z : Set I) (w : I → R) (off : ∀ i ∉ Z, w i ≠ 1)</span>
+<span id="L1344">1344      (E : (I → R) →ₗ[R] (I → R))</span>
+<span id="L1345">1345      (comm : ∀ x i, E (fun j ↦ w j * x j) i = w i * E x i)</span>
+<span id="L1346">1346      (shift : ∀ x : I → R, (∀ i ∉ Z, x i = 0) → ∀ i ∈ Z, E x i = 0)</span>
+<span id="L1347">1347      (v : I → R) (fixed : ∀ i, w i * v i = v i) : E v = 0 := by</span>
+<span id="L1348">1348    have support : ∀ x : I → R, (∀ i, w i * x i = x i) → ∀ i ∉ Z, x i = 0 := by</span>
+<span id="L1349">1349      intro x hx i hi</span>
+<span id="L1350">1350      exact (mul_eq_zero.mp (show (w i - 1) * x i = 0 by</span>
+<span id="L1351">1351        rw [sub_mul, hx, one_mul, sub_self])).resolve_left (sub_ne_zero.mpr (off i hi))</span>
+<span id="L1352">1352    have hf : ∀ i, w i * E v i = E v i := by</span>
+<span id="L1353">1353      intro i</span>
+<span id="L1354">1354      rw [← comm, show (fun j ↦ w j * v j) = v from funext fixed]</span>
+<span id="L1355">1355    funext i</span>
+<span id="L1356">1356    by_cases h : i ∈ Z</span>
+<span id="L1357">1357    · exact shift v (support v fixed) i h</span>
+<span id="L1358">1358    · exact support (E v) hf i h</span>
+<span id="L1359">1359  </span>
+<span id="L1360">1360  /-- The central cocharacter rescales all black coordinates by t. It fixes the</span>
+<span id="L1361">1361  arrow characters and multiplies every framing character by t. -/</span>
+<span id="L1362">1362  theorem central_character_weights (t : R) (ht : t ≠ 0) (y : Strand G → R) (a : G.Red → R) :</span>
+<span id="L1363">1363      (∀ p q, t * y p / (t * y q) = y p / y q) ∧</span>
+<span id="L1364">1364      (∀ p r, t * y p / a r = t * (y p / a r)) :=</span>
+<span id="L1365">1365    ⟨fun _ _ ↦ mul_div_mul_left _ _ ht, fun _ _ ↦ mul_div_assoc _ _ _⟩</span>
+<span id="L1366">1366  </span>
+<span id="L1367">1367  open scoped TensorProduct in</span>
+<span id="L1368">1368  /-- Specializing the parameters commutes with inverting r. Here A is the</span>
+<span id="L1369">1369  family over the parameter ring B, L its localization, and S the new base.</span>
+<span id="L1370">1370  The comparison preserves the image of every pure tensor from the family. -/</span>
+<span id="L1371">1371  theorem specialize_and_invert {B A L : Type} [CommRing B] [CommRing A] [CommRing L]</span>
+<span id="L1372">1372      [Algebra B A] [Algebra B L] [Algebra A L] [IsScalarTower B A L]</span>
+<span id="L1373">1373      (S : Type) [CommRing S] [Algebra B S] (r : A) [IsLocalization.Away r L] :</span>
+<span id="L1374">1374      ∃ e : S ⊗[B] L ≃ₐ[S] Localization.Away ((1 : S) ⊗ₜ[B] r),</span>
+<span id="L1375">1375        ∀ (s : S) (a : A), e (s ⊗ₜ[B] algebraMap A L a) =</span>
+<span id="L1376">1376          algebraMap (S ⊗[B] A) _ (s ⊗ₜ[B] a) :=</span>
+<span id="L1377">1377    ⟨IsLocalization.Away.tensorProductEquivTMulRight B S r L, fun _ _ ↦</span>
+<span id="L1378">1378      IsLocalization.Away.tensorProductEquivTMulRight_tmul ..⟩</span>
+<span id="L1379">1379  </span>
+<span id="L1380">1380  /-- At the negative coordinate cocharacter, group incoming and framing</span>
+<span id="L1381">1381  weights together. Their pairings are -1, and outgoing weights have pairing 1.</span>
+<span id="L1382">1382  Only the former contribute to the numerator of the vertex formula. -/</span>
+<span id="L1383">1383  theorem vertex_numerator [Fintype I] [Fintype J] (x y : R) (source : I → R) (target : J → R) :</span>
+<span id="L1384">1384      monopole x⁻¹ (Sum.elim (fun i ↦ y / source i) (fun j ↦ target j / y))</span>
+<span id="L1385">1385        (Sum.elim (fun _ ↦ -1) (fun _ ↦ 1)) =</span>
+<span id="L1386">1386        x⁻¹ * ∏ i, (1 - source i / y) := by</span>
+<span id="L1387">1387    simp [monopole, Fintype.prod_sum_type, framed_euler]</span>
+<span id="L1388">1388  </span>
+<span id="L1389">1389  /-- Two continuous extensions into a Hausdorff space agree at a puncture</span>
+<span id="L1390">1390  if they agree on a punctured neighborhood in a complex coordinate. -/</span>
+<span id="L1391">1391  theorem unique_across_puncture {X : Type} [TopologicalSpace X] [T2Space X]</span>
+<span id="L1392">1392      {f g : ℂ → X} {p : ℂ} (hf : ContinuousAt f p) (hg : ContinuousAt g p)</span>
+<span id="L1393">1393      (agree : f =ᶠ[𝓝[≠] p] g) : f p = g p :=</span>
+<span id="L1394">1394    tendsto_nhds_unique_of_eventuallyEq (l := 𝓝[≠] p)</span>
+<span id="L1395">1395      hf.continuousWithinAt hg.continuousWithinAt agree</span>
+<span id="L1396">1396  </span>
+<span id="L1397">1397  /-- Continuous descent in Section 3.5. Any two orderings above the same point</span>
+<span id="L1398">1398  differ by a permutation. Once we forget the ordering in the target, an</span>
+<span id="L1399">1399  equivariant map on the cover gives a unique continuous map downstairs. -/</span>
+<span id="L1400">1400  theorem descend_orderings {W X Y S T : Type} [SMul W X] [SMul W Y]</span>
+<span id="L1401">1401      [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace S] [TopologicalSpace T]</span>
+<span id="L1402">1402      {p : X → S} {q : Y → T} {f : X → Y} (hp : Topology.IsQuotientMap p)</span>
+<span id="L1403">1403      (orbit : ∀ x x&#x27;, p x = p x&#x27; → ∃ w : W, w • x = x&#x27;)</span>
+<span id="L1404">1404      (hq : Continuous q) (forget : ∀ (w : W) y, q (w • y) = q y)</span>
+<span id="L1405">1405      (hf : Continuous f) (equiv : ∀ (w : W) x, f (w • x) = w • f x) :</span>
+<span id="L1406">1406      ∃! g : S → T, Continuous g ∧ g ∘ p = q ∘ f := by</span>
+<span id="L1407">1407    choose lift hl using hp.surjective</span>
+<span id="L1408">1408    let g := fun s ↦ q (f (lift s))</span>
+<span id="L1409">1409    have hg : g ∘ p = q ∘ f := by</span>
+<span id="L1410">1410      funext x</span>
+<span id="L1411">1411      obtain ⟨w, hw⟩ := orbit x (lift (p x)) (hl (p x)).symm</span>
+<span id="L1412">1412      change q (f (lift (p x))) = q (f x)</span>
+<span id="L1413">1413      rw [← hw, equiv, forget]</span>
+<span id="L1414">1414    refine ⟨g, ⟨hp.continuous_iff.mpr (by rw [hg]; exact hq.comp hf), hg⟩, ?_⟩</span>
+<span id="L1415">1415    rintro j ⟨_, hj⟩</span>
+<span id="L1416">1416    funext s</span>
+<span id="L1417">1417    obtain ⟨x, rfl⟩ := hp.surjective s</span>
+<span id="L1418">1418    exact congrFun (hj.trans hg.symm) x</span>
+<span id="L1419">1419  </span>
+<span id="L1420">1420  /-- In Hausdorff charts, commutation with a sheet exchange extends from</span>
+<span id="L1421">1421  the dense open locus to the points where sheets meet. -/</span>
+<span id="L1422">1422  theorem exchange_on_dense_chart {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]</span>
+<span id="L1423">1423      [T2Space Y] {U : Set X} (dense : Dense U) {f : X → Y} {σ : X → X} {τ : Y → Y}</span>
+<span id="L1424">1424      (hf : Continuous f) (hs : Continuous σ) (ht : Continuous τ)</span>
+<span id="L1425">1425      (agree : ∀ x ∈ U, f (σ x) = τ (f x)) : ∀ x, f (σ x) = τ (f x) :=</span>
+<span id="L1426">1426    congrFun (Continuous.ext_on dense (hf.comp hs) (ht.comp hf) agree)</span>
+<span id="L1427">1427  </span>
+<span id="L1428">1428  end Coulomb</span>
+<span id="L1429">1429  </span>
+<span id="L1430">1430  end</span></pre>

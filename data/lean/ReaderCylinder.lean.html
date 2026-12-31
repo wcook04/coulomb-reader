@@ -1,0 +1,1322 @@
+<!doctype html><meta charset="utf-8"><title>ReaderCylinder.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import CoulombFloer.Basis</span>
+<span id="L9">   9  public import CoulombFloer.Embedding</span>
+<span id="L10">  10  public import CoulombFloer.Generators</span>
+<span id="L11">  11  public import CoulombFloer.ReaderCalculus</span>
+<span id="L12">  12  public import CoulombFloer.ReaderEarly</span>
+<span id="L13">  13  public import CoulombFloer.Tests</span>
+<span id="L14">  14  public import Mathlib.Analysis.Real.Pi.Bounds</span>
+<span id="L15">  15  public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan</span>
+<span id="L16">  16  </span>
+<span id="L17">  17  /-!</span>
+<span id="L18">  18  # Cylinder triangles and the categories in Sections 5 and 7</span>
+<span id="L19">  19  </span>
+<span id="L20">  20  The target categories and the classes of intersections in them are inputs. The comparison</span>
+<span id="L21">  21  theorem assumes a wrapped model on both sides. It does not construct a Fukaya category.</span>
+<span id="L22">  22  -/</span>
+<span id="L23">  23  </span>
+<span id="L24">  24  @[expose] public noncomputable section</span>
+<span id="L25">  25  </span>
+<span id="L26">  26  open CategoryTheory Set</span>
+<span id="L27">  27  open scoped Real Topology ContDiff</span>
+<span id="L28">  28  </span>
+<span id="L29">  29  namespace Coulomb</span>
+<span id="L30">  30  </span>
+<span id="L31">  31  universe v u</span>
+<span id="L32">  32  </span>
+<span id="L33">  33  section Comparison</span>
+<span id="L34">  34  </span>
+<span id="L35">  35  variable {G : FramedQuiver} {stop : ℝ} {R : Type} [CommRing R] {η ħ : R}</span>
+<span id="L36">  36    {𝓕 : Type u} [Category.{v} 𝓕] [Preadditive 𝓕]</span>
+<span id="L37">  37  </span>
+<span id="L38">  38  variable (R η ħ) in</span>
+<span id="L39">  39  /-- A full and faithful linear functor sends configurations to the specified objects and a</span>
+<span id="L40">  40  word representing the diagram of a generator to its intersection class. The equalities of</span>
+<span id="L41">  41  objects transport the source and target of the morphism. -/</span>
+<span id="L42">  42  def DiagramEmbedding [Linear R 𝓕] (T : Config G → 𝓕)</span>
+<span id="L43">  43      (ι : ∀ {c c&#x27; : Config G}, Wrapped stop c → Wrapped stop c&#x27; → WDiag G → (T c ⟶ T c&#x27;)) :</span>
+<span id="L44">  44      Prop :=</span>
+<span id="L45">  45    ∃ F : KLRW R η ħ G ⥤ 𝓕, F.Additive ∧ F.Linear R ∧ F.Full ∧ F.Faithful ∧</span>
+<span id="L46">  46      ∃ e : ∀ c, F.obj (klrwObj R η ħ c) = T c,</span>
+<span id="L47">  47        ∀ {c c&#x27; : Config G} (L : Wrapped stop c) (L&#x27; : Wrapped stop c&#x27;), RegularPair L L&#x27; →</span>
+<span id="L48">  48          ∀ D, IsGenerator L L&#x27; D → ∀ w : Word c c&#x27;, w.Represents D →</span>
+<span id="L49">  49            F.map (cls R η ħ w) = eqToHom (e c) ≫ ι L L&#x27; D ≫ eqToHom (e c&#x27;).symm</span>
+<span id="L50">  50  </span>
+<span id="L51">  51  /-- If both sides compute the same wrapped model and the source sends each generator to</span>
+<span id="L52">  52  its uncorrected diagram, the comparison functor respects the diagram classes. -/</span>
+<span id="L53">  53  theorem diagramEmbedding_of_model [Linear R 𝓕] {ε : RootSign G stop} {T : Config G → 𝓕}</span>
+<span id="L54">  54      {ι : ∀ {c c&#x27; : Config G}, Wrapped stop c → Wrapped stop c&#x27; → WDiag G → (T c ⟶ T c&#x27;)}</span>
+<span id="L55">  55      {Ψ : ∀ {c c&#x27; : Config G}, Wrapped stop c → Wrapped stop c&#x27; → WDiag G →</span>
+<span id="L56">  56        (klrwObj R η ħ c ⟶ klrwObj R η ħ c&#x27;)}</span>
+<span id="L57">  57      (hΨ : IsWrappedModel η ħ ε (klrwObj R η ħ) Ψ) (hι : IsWrappedModel η ħ ε T ι)</span>
+<span id="L58">  58      (hcls : ∀ {c c&#x27; : Config G} (L : Wrapped stop c) (L&#x27; : Wrapped stop c&#x27;), RegularPair L L&#x27; →</span>
+<span id="L59">  59        ∀ D, IsGenerator L L&#x27; D → ∀ w : Word c c&#x27;, w.Represents D → Ψ L L&#x27; D = cls R η ħ w) :</span>
+<span id="L60">  60      DiagramEmbedding R η ħ T ι := by</span>
+<span id="L61">  61    refine ⟨hΨ.embedding hι, inferInstance, inferInstance, inferInstance, inferInstance,</span>
+<span id="L62">  62      fun _ ↦ rfl, ?_⟩</span>
+<span id="L63">  63    intro c c&#x27; L L&#x27; hL D hD w hw</span>
+<span id="L64">  64    rw [← hcls L L&#x27; hL D hD w hw]</span>
+<span id="L65">  65    change _ = 𝟙 (T c) ≫ ι L L&#x27; D ≫ 𝟙 (T c&#x27;)</span>
+<span id="L66">  66    rw [Category.id_comp, Category.comp_id]</span>
+<span id="L67">  67    exact hΨ.embedding_map_inter hι hL hD</span>
+<span id="L68">  68  </span>
+<span id="L69">  69  /-- Theorem 5.12 for supplied objects and classes on the complement of all divisors.</span>
+<span id="L70">  70  The identification of the geometric category with this model is unproved. -/</span>
+<span id="L71">  71  def OpenTorusEmbedding [Linear ℂ 𝓕] (T : Config G → 𝓕)</span>
+<span id="L72">  72      (ι : ∀ {c c&#x27; : Config G}, Wrapped stop c → Wrapped stop c&#x27; → WDiag G → (T c ⟶ T c&#x27;)) :</span>
+<span id="L73">  73      Prop := DiagramEmbedding ℂ 0 0 T ι</span>
+<span id="L74">  74  </span>
+<span id="L75">  75  /-- Theorem 7.1 for supplied objects and classes on the complement of the root divisor.</span>
+<span id="L76">  76  The coefficient variable records intersections with matter. -/</span>
+<span id="L77">  77  def RootComplementEmbedding [Linear (Polynomial ℂ) 𝓕] (T : Config G → 𝓕)</span>
+<span id="L78">  78      (ι : ∀ {c c&#x27; : Config G}, Wrapped stop c → Wrapped stop c&#x27; → WDiag G → (T c ⟶ T c&#x27;)) :</span>
+<span id="L79">  79      Prop := DiagramEmbedding (Polynomial ℂ) Polynomial.X 0 T ι</span>
+<span id="L80">  80  </span>
+<span id="L81">  81  /-- On degree-zero inputs the degree of the kth operation is 2 − k. In a space</span>
+<span id="L82">  82  concentrated in degree zero only the binary operation can have nonzero output. -/</span>
+<span id="L83">  83  theorem operation_zero_of_degree {E : Type*} [AddCommGroup E] [Module ℂ E]</span>
+<span id="L84">  84      (graded : ℤ → Submodule ℂ E) (h : ∀ i, i ≠ 0 → graded i = ⊥)</span>
+<span id="L85">  85      {k : ℕ} (hk : k ≠ 2) {x : E} (hx : x ∈ graded (2 - k)) : x = 0 := by</span>
+<span id="L86">  86    rw [h _ (by omega)] at hx</span>
+<span id="L87">  87    simpa using hx</span>
+<span id="L88">  88  </span>
+<span id="L89">  89  end Comparison</span>
+<span id="L90">  90  </span>
+<span id="L91">  91  section Contact</span>
+<span id="L92">  92  </span>
+<span id="L93">  93  variable {X : Type*} {A B : Set X} {P Q : Set (X → ℝ)}</span>
+<span id="L94">  94    {L : ℝ → Set X} {a b : ℝ → X → ℝ}</span>
+<span id="L95">  95  </span>
+<span id="L96">  96  /-- The allowed functions are boundary multipliers, represented by arbitrary extensions</span>
+<span id="L97">  97  off the boundary. On A a multiplier must stay positive. -/</span>
+<span id="L98">  98  def BoundaryCofinality (A : Set X) (P : Set (X → ℝ)) (L : ℝ → Set X)</span>
+<span id="L99">  99      (a : ℝ → X → ℝ) : Prop :=</span>
+<span id="L100"> 100    ∃ φ ∈ P, (∀ x ∈ A, 0 &lt; φ x) ∧ ∃ v : ℝ → ℝ,</span>
+<span id="L101"> 101      (∀ t ≥ 0, IsLeast ((fun x ↦ φ x * a t x) &#x27;&#x27; L t) (v t)) ∧ CofinalSpeed v</span>
+<span id="L102"> 102  </span>
+<span id="L103"> 103  /-- Restrict a positive extension from A to B. This hypothesis records the extension</span>
+<span id="L104"> 104  step for the chosen class of multipliers, for instance smooth functions. -/</span>
+<span id="L105"> 105  def ExtendsMultiplier (A B : Set X) (P Q : Set (X → ℝ)) : Prop :=</span>
+<span id="L106"> 106    ∀ φ ∈ P, (∀ x ∈ A, 0 &lt; φ x) → ∃ ψ ∈ Q, (∀ x ∈ B, 0 &lt; ψ x) ∧ EqOn φ ψ A</span>
+<span id="L107"> 107  </span>
+<span id="L108"> 108  /-- Extension preserves the entire function of minimum speeds when the boundary family</span>
+<span id="L109"> 109  lies on A and the two contact forms agree along it. -/</span>
+<span id="L110"> 110  theorem transfer_minimum_speed (he : ExtendsMultiplier A B P Q)</span>
+<span id="L111"> 111      (hA : ∀ t ≥ 0, L t ⊆ A) (hab : ∀ t ≥ 0, EqOn (a t) (b t) (L t))</span>
+<span id="L112"> 112      {φ : X → ℝ} (hφ : φ ∈ P) (hp : ∀ x ∈ A, 0 &lt; φ x) {v : ℝ → ℝ}</span>
+<span id="L113"> 113      (hm : ∀ t ≥ 0, IsLeast ((fun x ↦ φ x * a t x) &#x27;&#x27; L t) (v t)) :</span>
+<span id="L114"> 114      ∃ ψ ∈ Q, (∀ x ∈ B, 0 &lt; ψ x) ∧</span>
+<span id="L115"> 115        ∀ t ≥ 0, IsLeast ((fun x ↦ ψ x * b t x) &#x27;&#x27; L t) (v t) := by</span>
+<span id="L116"> 116    obtain ⟨ψ, hψ, hq, h⟩ := he φ hφ hp</span>
+<span id="L117"> 117    refine ⟨ψ, hψ, hq, fun t ht ↦ ?_⟩</span>
+<span id="L118"> 118    have h&#x27; : EqOn (fun x ↦ φ x * a t x) (fun x ↦ ψ x * b t x) (L t) :=</span>
+<span id="L119"> 119      fun _ hx ↦ congrArg₂ (· * ·) (h (hA t ht hx)) (hab t ht hx)</span>
+<span id="L120"> 120    rw [← h&#x27;.image_eq]</span>
+<span id="L121"> 121    exact hm t ht</span>
+<span id="L122"> 122  </span>
+<span id="L123"> 123  /-- The criterion of Section 5.5 transfers in both directions under the common-boundary</span>
+<span id="L124"> 124  and extension hypotheses. No assertion about the existence of an isotopy is needed. -/</span>
+<span id="L125"> 125  theorem boundaryCofinality_iff (he : ExtendsMultiplier A B P Q)</span>
+<span id="L126"> 126      (he&#x27; : ExtendsMultiplier B A Q P) (hA : ∀ t ≥ 0, L t ⊆ A) (hB : ∀ t ≥ 0, L t ⊆ B)</span>
+<span id="L127"> 127      (hab : ∀ t ≥ 0, EqOn (a t) (b t) (L t)) :</span>
+<span id="L128"> 128      BoundaryCofinality A P L a ↔ BoundaryCofinality B Q L b := by</span>
+<span id="L129"> 129    constructor</span>
+<span id="L130"> 130    · rintro ⟨φ, hφ, hp, v, hm, hv⟩</span>
+<span id="L131"> 131      obtain ⟨ψ, hψ, hq, h⟩ := transfer_minimum_speed he hA hab hφ hp hm</span>
+<span id="L132"> 132      exact ⟨ψ, hψ, hq, v, h, hv⟩</span>
+<span id="L133"> 133    · rintro ⟨ψ, hψ, hq, v, hm, hv⟩</span>
+<span id="L134"> 134      obtain ⟨φ, hφ, hp, h⟩ :=</span>
+<span id="L135"> 135        transfer_minimum_speed he&#x27; hB (fun t ht ↦ (hab t ht).symm) hψ hq hm</span>
+<span id="L136"> 136      exact ⟨φ, hφ, hp, v, h, hv⟩</span>
+<span id="L137"> 137  </span>
+<span id="L138"> 138  end Contact</span>
+<span id="L139"> 139  </span>
+<span id="L140"> 140  section Cylinder</span>
+<span id="L141"> 141  </span>
+<span id="L142"> 142  /-- The initial angle specifies the lift during the wrapping. The linear isotopy of</span>
+<span id="L143"> 143  graphs from this constant angle to g fixes the same lift. -/</span>
+<span id="L144"> 144  structure CylinderSection where</span>
+<span id="L145"> 145    angle : ℝ</span>
+<span id="L146"> 146    angle_mem : angle ∈ Ico 0 (2 * π)</span>
+<span id="L147"> 147    g : ℝ → ℝ</span>
+<span id="L148"> 148    smooth : ContDiff ℝ ∞ g</span>
+<span id="L149"> 149    conical : ∃ a b R, (∀ r ≤ -R, g r = a) ∧ ∀ r ≥ R, g r = b</span>
+<span id="L150"> 150  </span>
+<span id="L151"> 151  /-- The integer is the winding of the path between the two initial rays. -/</span>
+<span id="L152"> 152  def CylinderCorner (A B : CylinderSection) (n : ℤ) (r : ℝ) : Prop :=</span>
+<span id="L153"> 153    A.g r - B.g r = 2 * π * n</span>
+<span id="L154"> 154  </span>
+<span id="L155"> 155  /-- The diagram of a positive intersection determines the logarithm of its modulus. -/</span>
+<span id="L156"> 156  theorem cylinderCorner_unique {A B : CylinderSection} (h : PositiveCurve A.g B.g)</span>
+<span id="L157"> 157      {n : ℤ} {r s : ℝ} (hr : CylinderCorner A B n r) (hs : CylinderCorner A B n s) :</span>
+<span id="L158"> 158      r = s := by</span>
+<span id="L159"> 159    have ha := A.smooth.differentiable (by simp)</span>
+<span id="L160"> 160    have hb := B.smooth.differentiable (by simp)</span>
+<span id="L161"> 161    refine eq_of_zero_of_deriv_pos (f := fun x ↦ A.g x - B.g x - 2 * π * n)</span>
+<span id="L162"> 162      ((ha.sub hb).sub_const _) (fun x hx ↦ ?_) (sub_eq_zero.mpr hr) (sub_eq_zero.mpr hs)</span>
+<span id="L163"> 163    rw [deriv_sub_const, deriv_fun_sub (ha x) (hb x)]</span>
+<span id="L164"> 164    exact sub_pos.mpr (h x n (sub_eq_zero.mp hx))</span>
+<span id="L165"> 165  </span>
+<span id="L166"> 166  /-- A triangle has prescribed inputs at the two listed logarithmic radii.</span>
+<span id="L167"> 167  The output is the value at 1. -/</span>
+<span id="L168"> 168  def CylinderTriangle (A B C : CylinderSection) (r s : ℝ) (f : ℂ → ℂ) : Prop :=</span>
+<span id="L169"> 169    BaseTriangle A.g B.g C.g (Complex.exp (r + A.g r * Complex.I))</span>
+<span id="L170"> 170      (Complex.exp (s + B.g s * Complex.I)) f</span>
+<span id="L171"> 171  </span>
+<span id="L172"> 172  /-- Exactly one closed disk satisfies P, and its output satisfies Q.</span>
+<span id="L173"> 173  Values of an extension outside the closed disk are irrelevant. -/</span>
+<span id="L174"> 174  def SingleDisk {E : Type*} (P Q : (ℂ → E) → Prop) : Prop :=</span>
+<span id="L175"> 175    ∃ f, P f ∧ Q f ∧ ∀ f&#x27;, P f&#x27; → EqOn f f&#x27; 𝔻c</span>
+<span id="L176"> 176  </span>
+<span id="L177"> 177  /-- The two possible counts in (20). Surviving disks have the positive sign of</span>
+<span id="L178"> 178  Remark 5.3a. The statement is about the unsigned geometric count. -/</span>
+<span id="L179"> 179  def DiskCount {E : Type*} (P Q : (ℂ → E) → Prop) (lost : Prop) : Prop :=</span>
+<span id="L180"> 180    (lost → ¬ ∃ f, P f) ∧ (¬ lost → SingleDisk P Q)</span>
+<span id="L181"> 181  </span>
+<span id="L182"> 182  /-- Lemma 5.4, in addition to injectivity proved in cylinderCorner_unique.</span>
+<span id="L183"> 183  The output winding is the sum of the input windings. -/</span>
+<span id="L184"> 184  def CylinderComposition : Prop :=</span>
+<span id="L185"> 185    ∀ A B C : CylinderSection, PositiveCurve A.g B.g → PositiveCurve B.g C.g →</span>
+<span id="L186"> 186      PositiveCurve A.g C.g → ∀ n m r s, CylinderCorner A B n r → CylinderCorner B C m s →</span>
+<span id="L187"> 187        SingleDisk (CylinderTriangle A B C r s)</span>
+<span id="L188"> 188          (fun f ↦ CylinderCorner A C (n + m) (Real.log ‖f 1‖))</span>
+<span id="L189"> 189  </span>
+<span id="L190"> 190  /-- Relative to one translate of the other strand, compare the two lifted angles</span>
+<span id="L191"> 191  at the start, the common endpoint and the end of the concatenation. -/</span>
+<span id="L192"> 192  def DoubleCross (a b c : ℝ) : Prop :=</span>
+<span id="L193"> 193    ∃ n : ℤ, BigonSigns (decide (2 * π * n &lt; a)) (decide (2 * π * n &lt; b))</span>
+<span id="L194"> 194      (decide (2 * π * n &lt; c))</span>
+<span id="L195"> 195  </span>
+<span id="L196"> 196  /-- The straight isotopy at the radius of the red point stays in one component</span>
+<span id="L197"> 197  of the complement of its angular translates. -/</span>
+<span id="L198"> 198  def AvoidsPuncture (A : CylinderSection) (ρ θ : ℝ) : Prop :=</span>
+<span id="L199"> 199    (∀ n : ℤ, A.angle - θ ≠ 2 * π * n) ∧ SameSide (A.g ρ - θ) (A.angle - θ)</span>
+<span id="L200"> 200  </span>
+<span id="L201"> 201  /-- Lemma 5.8. The puncture is exp(ρ + iθ), and all its possible lifts enter</span>
+<span id="L202"> 202  the crossing test. This statement is unproved. -/</span>
+<span id="L203"> 203  def RedComposition : Prop :=</span>
+<span id="L204"> 204    ∀ (A B C : CylinderSection) (ρ θ : ℝ),</span>
+<span id="L205"> 205      AvoidsPuncture A ρ θ → AvoidsPuncture B ρ θ → AvoidsPuncture C ρ θ →</span>
+<span id="L206"> 206      PositiveCurve A.g B.g → PositiveCurve B.g C.g → PositiveCurve A.g C.g →</span>
+<span id="L207"> 207      ∀ n m r s, CylinderCorner A B n r → CylinderCorner B C m s →</span>
+<span id="L208"> 208        ∀ f, CylinderTriangle A B C r s f →</span>
+<span id="L209"> 209          ((∃ z ∈ 𝔻c, f z = Complex.exp (ρ + θ * Complex.I)) ↔</span>
+<span id="L210"> 210            DoubleCross (A.angle - θ) (B.angle + 2 * π * n - θ)</span>
+<span id="L211"> 211              (C.angle + 2 * π * (n + m : ℤ) - θ))</span>
+<span id="L212"> 212  </span>
+<span id="L213"> 213  /-- Removing a divisor keeps the unique disk exactly when the intersection test</span>
+<span id="L214"> 214  is negative. -/</span>
+<span id="L215"> 215  theorem SingleDisk.remove {E : Type*} {P Q : (ℂ → E) → Prop} {lost : Prop}</span>
+<span id="L216"> 216      (h : SingleDisk P Q) (hits : (ℂ → E) → Prop) (test : ∀ f, P f → (hits f ↔ lost)) :</span>
+<span id="L217"> 217      DiskCount (fun f ↦ P f ∧ ¬ hits f) Q lost := by</span>
+<span id="L218"> 218    obtain ⟨f, hf, hq, hu⟩ := h</span>
+<span id="L219"> 219    exact ⟨fun hl ⟨g, hg, hg&#x27;⟩ ↦ hg&#x27; ((test g hg).2 hl), fun hl ↦</span>
+<span id="L220"> 220      ⟨f, ⟨hf, mt (test f hf).1 hl⟩, hq, fun g hg ↦ hu g hg.1⟩⟩</span>
+<span id="L221"> 221  </span>
+<span id="L222"> 222  /-- The punctured-cylinder product from the one-cylinder and red-point statements. -/</span>
+<span id="L223"> 223  theorem red_disk_count (hc : CylinderComposition) (hr : RedComposition)</span>
+<span id="L224"> 224      {A B C : CylinderSection} {ρ θ : ℝ}</span>
+<span id="L225"> 225      (ha : AvoidsPuncture A ρ θ) (hb : AvoidsPuncture B ρ θ) (hd : AvoidsPuncture C ρ θ)</span>
+<span id="L226"> 226      (h : PositiveCurve A.g B.g) (k : PositiveCurve B.g C.g) (l : PositiveCurve A.g C.g)</span>
+<span id="L227"> 227      {n m : ℤ} {r s : ℝ} (hx : CylinderCorner A B n r) (hy : CylinderCorner B C m s) :</span>
+<span id="L228"> 228      DiskCount (fun f ↦ CylinderTriangle A B C r s f ∧</span>
+<span id="L229"> 229        ¬ ∃ z ∈ 𝔻c, f z = Complex.exp (ρ + θ * Complex.I))</span>
+<span id="L230"> 230        (fun f ↦ CylinderCorner A C (n + m) (Real.log ‖f 1‖))</span>
+<span id="L231"> 231        (DoubleCross (A.angle - θ) (B.angle + 2 * π * n - θ)</span>
+<span id="L232"> 232          (C.angle + 2 * π * (n + m : ℤ) - θ)) :=</span>
+<span id="L233"> 233    (hc A B C h k l n m r s hx hy).remove _ (hr A B C ρ θ ha hb hd h k l n m r s hx hy)</span>
+<span id="L234"> 234  </span>
+<span id="L235"> 235  end Cylinder</span>
+<span id="L236"> 236  </span>
+<span id="L237"> 237  section TwoStrands</span>
+<span id="L238"> 238  </span>
+<span id="L239"> 239  /-- A choice of numbering for the two factors. -/</span>
+<span id="L240"> 240  abbrev CylinderPair := Fin 2 → CylinderSection</span>
+<span id="L241"> 241  </span>
+<span id="L242"> 242  /-- The angles are distinct and the two factors remain disjoint throughout the</span>
+<span id="L243"> 243  straight isotopy. Quantifying over both orderings allows renumbering. -/</span>
+<span id="L244"> 244  def DisjointPair (A : CylinderPair) : Prop :=</span>
+<span id="L245"> 245    ∀ i j, i ≠ j → (A i).angle ≠ (A j).angle ∧</span>
+<span id="L246"> 246      ∀ r, SameSide ((A i).g r - (A j).g r) ((A i).angle - (A j).angle)</span>
+<span id="L247"> 247  </span>
+<span id="L248"> 248  /-- Positivity for ordered factors. -/</span>
+<span id="L249"> 249  def PositivePair (A B : CylinderPair) : Prop := ∀ i, PositiveCurve (A i).g (B i).g</span>
+<span id="L250"> 250  </span>
+<span id="L251"> 251  /-- The two lifted intersections that give one ordered intersection. -/</span>
+<span id="L252"> 252  def PairCorner (A B : CylinderPair) (n : Fin 2 → ℤ) (r : Fin 2 → ℝ) : Prop :=</span>
+<span id="L253"> 253    ∀ i, CylinderCorner (A i) (B i) (n i) (r i)</span>
+<span id="L254"> 254  </span>
+<span id="L255"> 255  /-- The two winds together determine the intersection. -/</span>
+<span id="L256"> 256  theorem pairCorner_unique {A B : CylinderPair} (h : PositivePair A B)</span>
+<span id="L257"> 257      {n : Fin 2 → ℤ} {r s : Fin 2 → ℝ} (hr : PairCorner A B n r) (hs : PairCorner A B n s) :</span>
+<span id="L258"> 258      r = s :=</span>
+<span id="L259"> 259    funext fun i ↦ cylinderCorner_unique (h i) (hr i) (hs i)</span>
+<span id="L260"> 260  </span>
+<span id="L261"> 261  /-- The two coordinates have the same domain with the same three marked points. -/</span>
+<span id="L262"> 262  def PairTriangle (A B C : CylinderPair) (r s : Fin 2 → ℝ) (f : ℂ → Fin 2 → ℂ) : Prop :=</span>
+<span id="L263"> 263    ∀ i, CylinderTriangle (A i) (B i) (C i) (r i) (s i) (fun z ↦ f z i)</span>
+<span id="L264"> 264  </span>
+<span id="L265"> 265  /-- Lemma 5.5 for the unrestricted product. -/</span>
+<span id="L266"> 266  def ProductComposition : Prop :=</span>
+<span id="L267"> 267    ∀ A B : CylinderPair, PositivePair A B →</span>
+<span id="L268"> 268      (∀ n r s, PairCorner A B n r → PairCorner A B n s → r = s) ∧</span>
+<span id="L269"> 269      ∀ C, PositivePair B C → PositivePair A C →</span>
+<span id="L270"> 270        ∀ n m r s, PairCorner A B n r → PairCorner B C m s →</span>
+<span id="L271"> 271          SingleDisk (PairTriangle A B C r s)</span>
+<span id="L272"> 272            (fun f ↦ PairCorner A C (n + m) (fun i ↦ Real.log ‖f 1 i‖))</span>
+<span id="L273"> 273  </span>
+<span id="L274"> 274  /-- Taking products needs no extra choice of a parametrization of the triangle. -/</span>
+<span id="L275"> 275  theorem productComposition_of_cylinder (hc : CylinderComposition) : ProductComposition := by</span>
+<span id="L276"> 276    intro A B h</span>
+<span id="L277"> 277    refine ⟨fun _ _ _ ↦ pairCorner_unique h, ?_⟩</span>
+<span id="L278"> 278    intro C k l n m r s hx hy</span>
+<span id="L279"> 279    have H := fun i ↦ hc (A i) (B i) (C i) (h i) (k i) (l i) (n i) (m i) (r i) (s i)</span>
+<span id="L280"> 280      (hx i) (hy i)</span>
+<span id="L281"> 281    unfold SingleDisk at H</span>
+<span id="L282"> 282    choose f hf hq hu using H</span>
+<span id="L283"> 283    exact ⟨fun z i ↦ f i z, hf, hq, fun g hg z hz ↦</span>
+<span id="L284"> 284      funext fun i ↦ hu i (fun t ↦ g t i) (hg i) hz⟩</span>
+<span id="L285"> 285  </span>
+<span id="L286"> 286  /-- Difference of the two angles at one end, after translating by the winding</span>
+<span id="L287"> 287  of each incoming strand. -/</span>
+<span id="L288"> 288  def liftedSeparation (A : CylinderPair) (n : Fin 2 → ℤ) : ℝ :=</span>
+<span id="L289"> 289    ((A 0).angle + 2 * π * n 0) - ((A 1).angle + 2 * π * n 1)</span>
+<span id="L290"> 290  </span>
+<span id="L291"> 291  /-- A pair of lifted strands crosses in each input. The same relative translate</span>
+<span id="L292"> 292  must be used at all three ends. -/</span>
+<span id="L293"> 293  def PairBigon (A B C : CylinderPair) (n m : Fin 2 → ℤ) : Prop :=</span>
+<span id="L294"> 294    DoubleCross (liftedSeparation A 0) (liftedSeparation B n) (liftedSeparation C (n + m))</span>
+<span id="L295"> 295  </span>
+<span id="L296"> 296  /-- The intersection test in Lemma 5.7. -/</span>
+<span id="L297"> 297  def DiagonalCriterion : Prop :=</span>
+<span id="L298"> 298    ∀ A B C : CylinderPair, DisjointPair A → DisjointPair B → DisjointPair C →</span>
+<span id="L299"> 299      PositivePair A B → PositivePair B C → PositivePair A C →</span>
+<span id="L300"> 300      ∀ n m r s, PairCorner A B n r → PairCorner B C m s →</span>
+<span id="L301"> 301        ∀ f, PairTriangle A B C r s f →</span>
+<span id="L302"> 302          ((∃ z ∈ 𝔻c, f z 0 = f z 1) ↔ PairBigon A B C n m)</span>
+<span id="L303"> 303  </span>
+<span id="L304"> 304  /-- Count only maps that avoid the diagonal. A surviving map has the taut output</span>
+<span id="L305"> 305  with the prescribed winding numbers. -/</span>
+<span id="L306"> 306  def PairProduct (A B C : CylinderPair) (n m : Fin 2 → ℤ) (r s : Fin 2 → ℝ) : Prop :=</span>
+<span id="L307"> 307    DiskCount (fun f ↦ PairTriangle A B C r s f ∧ ¬ ∃ z ∈ 𝔻c, f z 0 = f z 1)</span>
+<span id="L308"> 308      (fun f ↦ PairCorner A C (n + m) (fun i ↦ Real.log ‖f 1 i‖)) (PairBigon A B C n m)</span>
+<span id="L309"> 309  </span>
+<span id="L310"> 310  /-- Lemma 5.6. Injectivity and the count in the ordered complement of the diagonal. -/</span>
+<span id="L311"> 311  def PairComposition : Prop :=</span>
+<span id="L312"> 312    ∀ A B : CylinderPair, DisjointPair A → DisjointPair B → PositivePair A B →</span>
+<span id="L313"> 313      (∀ n r s, PairCorner A B n r → PairCorner A B n s → r = s) ∧</span>
+<span id="L314"> 314      ∀ C, DisjointPair C → PositivePair B C → PositivePair A C →</span>
+<span id="L315"> 315        ∀ n m r s, PairCorner A B n r → PairCorner B C m s → PairProduct A B C n m r s</span>
+<span id="L316"> 316  </span>
+<span id="L317"> 317  /-- The product rule (20) follows from the one-cylinder count and the diagonal test. -/</span>
+<span id="L318"> 318  theorem pairComposition_of_diagonal (hc : CylinderComposition) (hd : DiagonalCriterion) :</span>
+<span id="L319"> 319      PairComposition := by</span>
+<span id="L320"> 320    intro A B ha hb h</span>
+<span id="L321"> 321    obtain ⟨hi, hp⟩ := productComposition_of_cylinder hc A B h</span>
+<span id="L322"> 322    refine ⟨hi, ?_⟩</span>
+<span id="L323"> 323    intro C ht k l n m r s hx hy</span>
+<span id="L324"> 324    exact (hp C k l n m r s hx hy).remove _ (hd A B C ha hb ht h k l n m r s hx hy)</span>
+<span id="L325"> 325  </span>
+<span id="L326"> 326  end TwoStrands</span>
+<span id="L327"> 327  </span>
+<span id="L328"> 328  section Unordered</span>
+<span id="L329"> 329  </span>
+<span id="L330"> 330  /-- In the quotient either matching of the two strands can occur. -/</span>
+<span id="L331"> 331  def PositiveUnordered (A B : CylinderPair) : Prop :=</span>
+<span id="L332"> 332    ∀ i j, PositiveCurve (A i).g (B j).g</span>
+<span id="L333"> 333  </span>
+<span id="L334"> 334  /-- Lemma 5.9 after fixing a numbering at the source. Each intersection records</span>
+<span id="L335"> 335  the matching σ and two windings. For a second matching τ the output matching is</span>
+<span id="L336"> 336  τ ∘ σ and the winding of strand i is n i + m (σ i). The identification of quotient</span>
+<span id="L337"> 337  triangles with these lifted maps is a separate covering-space argument. -/</span>
+<span id="L338"> 338  def UnorderedComposition : Prop :=</span>
+<span id="L339"> 339    ∀ A B : CylinderPair, DisjointPair A → DisjointPair B → PositiveUnordered A B →</span>
+<span id="L340"> 340      ∀ σ : Equiv.Perm (Fin 2),</span>
+<span id="L341"> 341        (∀ n r s, PairCorner A (B ∘ σ) n r → PairCorner A (B ∘ σ) n s → r = s) ∧</span>
+<span id="L342"> 342        ∀ C, DisjointPair C → PositiveUnordered B C → PositiveUnordered A C →</span>
+<span id="L343"> 343          ∀ (τ : Equiv.Perm (Fin 2)) n m r s, PairCorner A (B ∘ σ) n r →</span>
+<span id="L344"> 344            PairCorner B (C ∘ τ) m s →</span>
+<span id="L345"> 345            PairProduct A (B ∘ σ) (C ∘ σ.trans τ) n (m ∘ σ) r (s ∘ σ)</span>
+<span id="L346"> 346  </span>
+<span id="L347"> 347  /-- Every choice of numbering preserves separation during the isotopy. -/</span>
+<span id="L348"> 348  theorem DisjointPair.permute {A : CylinderPair} (h : DisjointPair A)</span>
+<span id="L349"> 349      (σ : Equiv.Perm (Fin 2)) : DisjointPair (A ∘ σ) :=</span>
+<span id="L350"> 350    fun i j hij ↦ h (σ i) (σ j) (σ.injective.ne hij)</span>
+<span id="L351"> 351  </span>
+<span id="L352"> 352  /-- The two choices of matching reduce to ordered products. -/</span>
+<span id="L353"> 353  theorem unorderedComposition_of_pair (hp : PairComposition) : UnorderedComposition := by</span>
+<span id="L354"> 354    intro A B ha hb h σ</span>
+<span id="L355"> 355    obtain ⟨hi, hx⟩ := hp A (B ∘ σ) ha (hb.permute σ) (fun i ↦ h i (σ i))</span>
+<span id="L356"> 356    refine ⟨hi, ?_⟩</span>
+<span id="L357"> 357    intro C hc k l τ n m r s hr hs</span>
+<span id="L358"> 358    exact hx (C ∘ σ.trans τ) (hc.permute (σ.trans τ))</span>
+<span id="L359"> 359      (fun i ↦ k (σ i) (τ (σ i))) (fun i ↦ l i (τ (σ i))) n (m ∘ σ) r (s ∘ σ)</span>
+<span id="L360"> 360      hr (fun i ↦ hs (σ i))</span>
+<span id="L361"> 361  </span>
+<span id="L362"> 362  end Unordered</span>
+<span id="L363"> 363  </span>
+<span id="L364"> 364  section Endpoints</span>
+<span id="L365"> 365  </span>
+<span id="L366"> 366  open Filter</span>
+<span id="L367"> 367  </span>
+<span id="L368"> 368  /-- In a product intersection, disjoint y-curves with the same label force the</span>
+<span id="L369"> 369  matching of the factors, even before consulting the u-coordinates. -/</span>
+<span id="L370"> 370  theorem unique_matching {G : FramedQuiver} {B : Strand G → Set ℂ}</span>
+<span id="L371"> 371      (hB : ∀ i j : Strand G, i.1 = j.1 → i ≠ j → Disjoint (B i) (B j))</span>
+<span id="L372"> 372      {y : Strand G → ℂ} {σ τ : Weyl G}</span>
+<span id="L373"> 373      (hσ : ∀ p, y p ∈ B (Weyl.act σ p)) (hτ : ∀ p, y p ∈ B (Weyl.act τ p)) :</span>
+<span id="L374"> 374      σ = τ := by</span>
+<span id="L375"> 375    funext i</span>
+<span id="L376"> 376    apply Equiv.ext</span>
+<span id="L377"> 377    intro j</span>
+<span id="L378"> 378    have e : Weyl.act σ ⟨i, j⟩ = Weyl.act τ ⟨i, j⟩ := by</span>
+<span id="L379"> 379      by_contra he</span>
+<span id="L380"> 380      exact Set.disjoint_left.mp (hB (Weyl.act σ ⟨i, j⟩) (Weyl.act τ ⟨i, j⟩) rfl he)</span>
+<span id="L381"> 381        (hσ ⟨i, j⟩) (hτ ⟨i, j⟩)</span>
+<span id="L382"> 382    exact eq_of_heq (Sigma.mk.inj e).2</span>
+<span id="L383"> 383  </span>
+<span id="L384"> 384  /-- The phase difference divided by π lies strictly between −1 and 1. -/</span>
+<span id="L385"> 385  theorem slope_degree {a b : ℝ} (h : a ≠ b) :</span>
+<span id="L386"> 386      ⌊(Real.arctan b - Real.arctan a) / π⌋ + 1 = if b &lt; a then (0 : ℤ) else 1 := by</span>
+<span id="L387"> 387    have ha := Real.arctan_lt_pi_div_two a</span>
+<span id="L388"> 388    have hb := Real.neg_pi_div_two_lt_arctan b</span>
+<span id="L389"> 389    have hc := Real.arctan_lt_pi_div_two b</span>
+<span id="L390"> 390    have hd := Real.neg_pi_div_two_lt_arctan a</span>
+<span id="L391"> 391    split</span>
+<span id="L392"> 392    · rename_i hba</span>
+<span id="L393"> 393      have _he := Real.arctan_strictMono hba</span>
+<span id="L394"> 394      rw [← eq_sub_iff_add_eq, Int.floor_eq_iff, le_div_iff₀ Real.pi_pos,</span>
+<span id="L395"> 395        div_lt_iff₀ Real.pi_pos]</span>
+<span id="L396"> 396      norm_num</span>
+<span id="L397"> 397      constructor &lt;;&gt; linarith</span>
+<span id="L398"> 398    · rename_i hab</span>
+<span id="L399"> 399      have _he := Real.arctan_strictMono (lt_of_le_of_ne (le_of_not_gt hab) h)</span>
+<span id="L400"> 400      rw [← eq_sub_iff_add_eq, Int.floor_eq_iff, le_div_iff₀ Real.pi_pos,</span>
+<span id="L401"> 401        div_lt_iff₀ Real.pi_pos]</span>
+<span id="L402"> 402      norm_num</span>
+<span id="L403"> 403      constructor &lt;;&gt; linarith</span>
+<span id="L404"> 404  </span>
+<span id="L405"> 405  /-- The deformation argument gives one nonzero scalar for two short steps and</span>
+<span id="L406"> 406  their composite. The constant triangle makes this scalar idempotent. -/</span>
+<span id="L407"> 407  theorem continuation_scalar {x : ℂ} (hx : x ≠ 0) (h : x = x ^ 2) : x = 1 := by</span>
+<span id="L408"> 408    apply mul_left_cancel₀ hx</span>
+<span id="L409"> 409    rw [mul_one, ← sq, ← h]</span>
+<span id="L410"> 410  </span>
+<span id="L411"> 411  /-- The exact open interval in the range test of Proposition 5.10.</span>
+<span id="L412"> 412  An endpoint cannot be attained at a crossing, since the ends are constant. -/</span>
+<span id="L413"> 413  theorem curveRange_iff {f : ℝ → ℝ} (hf : Differentiable ℝ f) {a b t : ℝ}</span>
+<span id="L414"> 414      (ha : ∀ᶠ x in atBot, f x = a) (hb : ∀ᶠ x in atTop, f x = b)</span>
+<span id="L415"> 415      (h : ∀ x, f x = t → 0 &lt; deriv f x) : (∃ x, f x = t) ↔ a &lt; t ∧ t &lt; b := by</span>
+<span id="L416"> 416    constructor</span>
+<span id="L417"> 417    · rintro ⟨x, hx⟩</span>
+<span id="L418"> 418      obtain ⟨u, hu, hux⟩ := (ha.and (eventually_lt_atBot x)).exists</span>
+<span id="L419"> 419      obtain ⟨v, hv, hxv⟩ := (hb.and (eventually_gt_atTop x)).exists</span>
+<span id="L420"> 420      constructor</span>
+<span id="L421"> 421      · have hl := neg_of_zero_of_deriv_pos (f := fun y ↦ f y - t) (hf.sub_const _)</span>
+<span id="L422"> 422          (fun y hy ↦ by rw [deriv_sub_const]; exact h y (sub_eq_zero.mp hy))</span>
+<span id="L423"> 423          (sub_eq_zero.mpr hx) hux</span>
+<span id="L424"> 424        linarith</span>
+<span id="L425"> 425      · have hr := neg_of_zero_of_deriv_pos (f := fun y ↦ t - f (-y))</span>
+<span id="L426"> 426          (differentiable_const _ |&gt;.sub (hf.comp differentiable_neg))</span>
+<span id="L427"> 427          (fun y hy ↦ by</span>
+<span id="L428"> 428            rw [deriv_const_sub, deriv_comp_neg, neg_neg]</span>
+<span id="L429"> 429            exact h _ (sub_eq_zero.mp hy).symm)</span>
+<span id="L430"> 430          (a := -x) (by simp [hx]) (neg_lt_neg hxv)</span>
+<span id="L431"> 431        rw [neg_neg, hv] at hr</span>
+<span id="L432"> 432        linarith</span>
+<span id="L433"> 433    · rintro ⟨hl, hr⟩</span>
+<span id="L434"> 434      obtain ⟨u, hu⟩ := ha.exists</span>
+<span id="L435"> 435      obtain ⟨v, hv, huv⟩ := (hb.and (eventually_ge_atTop u)).exists</span>
+<span id="L436"> 436      obtain ⟨x, -, hx⟩ := intermediate_value_Icc huv hf.continuous.continuousOn</span>
+<span id="L437"> 437        (show t ∈ Icc (f u) (f v) from ⟨hu.symm ▸ hl.le, hv.symm ▸ hr.le⟩)</span>
+<span id="L438"> 438      exact ⟨x, hx⟩</span>
+<span id="L439"> 439  </span>
+<span id="L440"> 440  end Endpoints</span>
+<span id="L441"> 441  </span>
+<span id="L442"> 442  section Cofinality</span>
+<span id="L443"> 443  </span>
+<span id="L444"> 444  open Filter</span>
+<span id="L445"> 445  </span>
+<span id="L446"> 446  variable {G : FramedQuiver} {stop : ℝ} {c c&#x27; : Config G}</span>
+<span id="L447"> 447  </span>
+<span id="L448"> 448  /-- A sequence of positive wrappings as in Section 5.3. The monotonicities</span>
+<span id="L449"> 449  record the directions of motion of the two ends under the positive isotopy. -/</span>
+<span id="L450"> 450  structure CofinalWrapping (stop : ℝ) (c : Config G) where</span>
+<span id="L451"> 451    /-- The wrapped copy at stage `n`. -/</span>
+<span id="L452"> 452    L : ℕ → Wrapped stop c</span>
+<span id="L453"> 453    /-- A later copy is wrapped further than an earlier one. -/</span>
+<span id="L454"> 454    positive : ∀ m n, m &lt; n → Positive (L n) (L m)</span>
+<span id="L455"> 455    /-- The angle of the curve in the base at its end `y = 0`. -/</span>
+<span id="L456"> 456    g₀ : Strand G → ℕ → ℝ</span>
+<span id="L457"> 457    /-- The angle of the curve in the base at its end `y = ∞`. -/</span>
+<span id="L458"> 458    g₁ : Strand G → ℕ → ℝ</span>
+<span id="L459"> 459    /-- The angle of the curve in the fibre at its end `u = 0`. -/</span>
+<span id="L460"> 460    h₀ : Strand G → ℕ → ℝ</span>
+<span id="L461"> 461    /-- The angle of the curve in the fibre at its end `u = ∞`. -/</span>
+<span id="L462"> 462    h₁ : Strand G → ℕ → ℝ</span>
+<span id="L463"> 463    /-- Near the ends at `0` the angles are constant. -/</span>
+<span id="L464"> 464    left : ∀ p n, ∀ᶠ r in atBot, (L n).g p r = g₀ p n ∧ (L n).h p r = h₀ p n</span>
+<span id="L465"> 465    /-- Near the ends at `∞` the angles are constant. -/</span>
+<span id="L466"> 466    right : ∀ p n, ∀ᶠ r in atTop, (L n).g p r = g₁ p n ∧ (L n).h p r = h₁ p n</span>
+<span id="L467"> 467    /-- In the base both ends turn without bound, in opposite directions. -/</span>
+<span id="L468"> 468    base : ∀ p, Antitone (g₀ p) ∧ Monotone (g₁ p) ∧</span>
+<span id="L469"> 469      Tendsto (g₀ p) atTop atBot ∧ Tendsto (g₁ p) atTop atTop</span>
+<span id="L470"> 470    /-- In the fibre the end at `0` turns without bound, and the end at `∞` tends to the stop. -/</span>
+<span id="L471"> 471    fibre : ∀ p, Antitone (h₀ p) ∧ Monotone (h₁ p) ∧</span>
+<span id="L472"> 472      Tendsto (h₀ p) atTop atBot ∧ Tendsto (h₁ p) atTop (𝓝 stop)</span>
+<span id="L473"> 473  </span>
+<span id="L474"> 474  variable (S : CofinalWrapping stop c) (hs : stop ∈ Ioo 0 (2 * π))</span>
+<span id="L475"> 475  </span>
+<span id="L476"> 476  /-- A diagram occurs exactly when its base and fibre levels are strictly</span>
+<span id="L477"> 477  between the respective end angles on every strand. -/</span>
+<span id="L478"> 478  theorem CofinalWrapping.range_iff (n : ℕ) (hp : Positive (S.L n) (Wrapped.straight hs c&#x27;))</span>
+<span id="L479"> 479      (D : WDiag G) :</span>
+<span id="L480"> 480      IsInter (S.L n) (Wrapped.straight hs c&#x27;) D ↔</span>
+<span id="L481"> 481        ∀ p, c&#x27;.ang (D.act p) + 2 * π * D.wind p ∈ Ioo (S.g₀ p n) (S.g₁ p n) ∧</span>
+<span id="L482"> 482          -(2 * π * D.wt p) ∈ Ioo (S.h₀ p n) (S.h₁ p n) := by</span>
+<span id="L483"> 483    have hg (p : Strand G) := curveRange_iff ((S.L n).differentiable_g p)</span>
+<span id="L484"> 484      ((S.left p n).mono fun _ h ↦ h.1) ((S.right p n).mono fun _ h ↦ h.1)</span>
+<span id="L485"> 485      (t := c&#x27;.ang (D.act p) + 2 * π * D.wind p) (fun r hr ↦ by</span>
+<span id="L486"> 486        have h := hp.base p (D.act p) rfl r (D.wind p) (by</span>
+<span id="L487"> 487          change (S.L n).g p r - c&#x27;.ang (D.act p) = _</span>
+<span id="L488"> 488          linarith)</span>
+<span id="L489"> 489        simpa [Wrapped.straight] using h)</span>
+<span id="L490"> 490    have hh (p : Strand G) := curveRange_iff ((S.L n).differentiable_h p)</span>
+<span id="L491"> 491      ((S.left p n).mono fun _ h ↦ h.2) ((S.right p n).mono fun _ h ↦ h.2)</span>
+<span id="L492"> 492      (t := -(2 * π * D.wt p)) (fun r hr ↦ by</span>
+<span id="L493"> 493        have h := hp.fibre p (D.act p) rfl r (-(D.wt p : ℤ)) (by</span>
+<span id="L494"> 494          change (S.L n).h p r - 0 = _</span>
+<span id="L495"> 495          push_cast</span>
+<span id="L496"> 496          linarith)</span>
+<span id="L497"> 497        simpa [Wrapped.straight] using h)</span>
+<span id="L498"> 498    constructor</span>
+<span id="L499"> 499    · rintro ⟨ρ, r, h⟩ p</span>
+<span id="L500"> 500      exact ⟨(hg p).mp ⟨ρ p, h.base p⟩, (hh p).mp ⟨r p, by</span>
+<span id="L501"> 501        simpa [Wrapped.straight] using h.fibre p⟩⟩</span>
+<span id="L502"> 502    · intro h</span>
+<span id="L503"> 503      choose ρ hρ using fun p ↦ (hg p).mpr (h p).1</span>
+<span id="L504"> 504      choose r hr using fun p ↦ (hh p).mpr (h p).2</span>
+<span id="L505"> 505      exact ⟨ρ, r, hρ, fun p ↦ by simpa [Wrapped.straight] using hr p⟩</span>
+<span id="L506"> 506  </span>
+<span id="L507"> 507  /-- The images increase and exhaust all diagrams along this very sequence.</span>
+<span id="L508"> 508  A single stage works for all strands because their set is finite. -/</span>
+<span id="L509"> 509  theorem CofinalWrapping.exhausts (hp : ∀ n, Positive (S.L n) (Wrapped.straight hs c&#x27;))</span>
+<span id="L510"> 510      (D : WDiag G) :</span>
+<span id="L511"> 511      (∀ m n, m ≤ n → IsInter (S.L m) (Wrapped.straight hs c&#x27;) D →</span>
+<span id="L512"> 512        IsInter (S.L n) (Wrapped.straight hs c&#x27;) D) ∧</span>
+<span id="L513"> 513      ∀ᶠ n in atTop, IsInter (S.L n) (Wrapped.straight hs c&#x27;) D := by</span>
+<span id="L514"> 514    constructor</span>
+<span id="L515"> 515    · intro m n hmn h</span>
+<span id="L516"> 516      rw [S.range_iff hs m (hp m)] at h</span>
+<span id="L517"> 517      rw [S.range_iff hs n (hp n)]</span>
+<span id="L518"> 518      intro p</span>
+<span id="L519"> 519      obtain ⟨⟨a, b⟩, d, e⟩ := h p</span>
+<span id="L520"> 520      exact ⟨⟨lt_of_le_of_lt ((S.base p).1 hmn) a, lt_of_lt_of_le b ((S.base p).2.1 hmn)⟩,</span>
+<span id="L521"> 521        lt_of_le_of_lt ((S.fibre p).1 hmn) d, lt_of_lt_of_le e ((S.fibre p).2.1 hmn)⟩</span>
+<span id="L522"> 522    · simp_rw [fun n ↦ S.range_iff hs n (hp n)]</span>
+<span id="L523"> 523      refine eventually_all.2 fun p ↦ ?_</span>
+<span id="L524"> 524      have h : -(2 * π * D.wt p) &lt; stop :=</span>
+<span id="L525"> 525        lt_of_le_of_lt (neg_nonpos.mpr (by positivity)) hs.1</span>
+<span id="L526"> 526      exact ((S.base p).2.2.1.eventually (eventually_lt_atBot _)</span>
+<span id="L527"> 527        |&gt;.and ((S.base p).2.2.2.eventually (eventually_gt_atTop _))).and</span>
+<span id="L528"> 528        ((S.fibre p).2.2.1.eventually (eventually_lt_atBot _)</span>
+<span id="L529"> 529          |&gt;.and ((S.fibre p).2.2.2.eventually (Ioi_mem_nhds h)))</span>
+<span id="L530"> 530  </span>
+<span id="L531"> 531  end Cofinality</span>
+<span id="L532"> 532  </span>
+<span id="L533"> 533  section ThreeCurves</span>
+<span id="L534"> 534  </span>
+<span id="L535"> 535  /-- If the two lifts differ by at most five radians, their coincidence downstairs</span>
+<span id="L536"> 536  is already a coincidence of these lifts. -/</span>
+<span id="L537"> 537  theorem noTurn_of_le_five {x : ℝ} {n : ℤ} (hx : |x| ≤ 5) (h : x = 2 * π * n) :</span>
+<span id="L538"> 538      n = 0 := by</span>
+<span id="L539"> 539    have hπ := Real.pi_gt_three</span>
+<span id="L540"> 540    obtain ⟨hl, hr⟩ := abs_le.mp hx</span>
+<span id="L541"> 541    rcases lt_trichotomy n 0 with hn | hn | hn</span>
+<span id="L542"> 542    · have hn&#x27; : (n : ℝ) ≤ -1 := by exact_mod_cast (show n ≤ -1 by omega)</span>
+<span id="L543"> 543      nlinarith</span>
+<span id="L544"> 544    · exact hn</span>
+<span id="L545"> 545    · have hn&#x27; : (1 : ℝ) ≤ n := by exact_mod_cast (show 1 ≤ n by omega)</span>
+<span id="L546"> 546      nlinarith</span>
+<span id="L547"> 547  </span>
+<span id="L548"> 548  /-- In the middle range the value of the cutoff determines both the radius and</span>
+<span id="L549"> 549  the slope of the graph. -/</span>
+<span id="L550"> 550  theorem cutoff_middle {χ : ℝ → ℝ} (hm : Monotone χ)</span>
+<span id="L551"> 551      (hi : ∀ r, |r| ≤ 2 → χ r = r) {r : ℝ} (h : |χ r| &lt; 2) :</span>
+<span id="L552"> 552      χ r = r ∧ deriv χ r = 1 := by</span>
+<span id="L553"> 553    obtain ⟨hl, hr⟩ := abs_lt.mp h</span>
+<span id="L554"> 554    have hl&#x27; : -2 &lt; r := by</span>
+<span id="L555"> 555      by_contra! e</span>
+<span id="L556"> 556      linarith [hm e, hi (-2) (by norm_num)]</span>
+<span id="L557"> 557    have hr&#x27; : r &lt; 2 := by</span>
+<span id="L558"> 558      by_contra! e</span>
+<span id="L559"> 559      linarith [hm e, hi 2 (by norm_num)]</span>
+<span id="L560"> 560    have he : χ =ᶠ[𝓝 r] id := by</span>
+<span id="L561"> 561      filter_upwards [Ioo_mem_nhds hl&#x27; hr&#x27;] with x hx</span>
+<span id="L562"> 562      exact hi _ (abs_lt.mpr hx).le</span>
+<span id="L563"> 563    exact ⟨he.eq_of_nhds, by rw [he.deriv_eq, deriv_id]⟩</span>
+<span id="L564"> 564  </span>
+<span id="L565"> 565  /-- The three intersections of the cutoff example, including positivity for</span>
+<span id="L566"> 566  every translate and exclusion of any other intersection. -/</span>
+<span id="L567"> 567  theorem three_curve_crossings {χ : ℝ → ℝ} (hm : Monotone χ)</span>
+<span id="L568"> 568      (hi : ∀ r, |r| ≤ 2 → χ r = r) (hb : ∀ r, |χ r| ≤ 5 / 2) :</span>
+<span id="L569"> 569      PositiveCurve χ (fun _ ↦ 1) ∧ PositiveCurve (fun _ ↦ 1) (fun r ↦ -χ r) ∧</span>
+<span id="L570"> 570      PositiveCurve χ (fun r ↦ -χ r) ∧</span>
+<span id="L571"> 571      ∀ (r : ℝ) (n : ℤ), (χ r - 1 = 2 * π * n ↔ r = 1 ∧ n = 0) ∧</span>
+<span id="L572"> 572        (1 - -χ r = 2 * π * n ↔ r = -1 ∧ n = 0) ∧</span>
+<span id="L573"> 573        (χ r - -χ r = 2 * π * n ↔ r = 0 ∧ n = 0) := by</span>
+<span id="L574"> 574    have key (r : ℝ) (n : ℤ) (e : χ r - 1 = 2 * π * n ∨</span>
+<span id="L575"> 575        1 - -χ r = 2 * π * n ∨ χ r - -χ r = 2 * π * n) :</span>
+<span id="L576"> 576        n = 0 ∧ χ r = r ∧ deriv χ r = 1 := by</span>
+<span id="L577"> 577      obtain ⟨hl, hr⟩ := abs_le.mp (hb r)</span>
+<span id="L578"> 578      have hn : n = 0 := by</span>
+<span id="L579"> 579        rcases e with e | e | e &lt;;&gt; exact noTurn_of_le_five (abs_le.mpr (by constructor &lt;;&gt;</span>
+<span id="L580"> 580          linarith)) e</span>
+<span id="L581"> 581      subst n</span>
+<span id="L582"> 582      simp only [Int.cast_zero, mul_zero] at e</span>
+<span id="L583"> 583      exact ⟨rfl, cutoff_middle hm hi (abs_lt.mpr (by</span>
+<span id="L584"> 584        rcases e with e | e | e &lt;;&gt; constructor &lt;;&gt; linarith))⟩</span>
+<span id="L585"> 585    refine ⟨fun r n e ↦ ?_, fun r n e ↦ ?_, fun r n e ↦ ?_, fun r n ↦ ?_⟩</span>
+<span id="L586"> 586    · simp [(key r n (.inl e)).2.2]</span>
+<span id="L587"> 587    · simp [(key r n (.inr (.inl e))).2.2]</span>
+<span id="L588"> 588    · simp [(key r n (.inr (.inr e))).2.2]</span>
+<span id="L589"> 589    · refine ⟨⟨fun e ↦ ?_, ?_⟩, ⟨fun e ↦ ?_, ?_⟩, ⟨fun e ↦ ?_, ?_⟩⟩</span>
+<span id="L590"> 590      · obtain ⟨rfl, hr, -⟩ := key r n (.inl e)</span>
+<span id="L591"> 591        simp [hr] at e</span>
+<span id="L592"> 592        exact ⟨by linarith, rfl⟩</span>
+<span id="L593"> 593      · rintro ⟨rfl, rfl⟩</span>
+<span id="L594"> 594        simp [hi 1 (by norm_num)]</span>
+<span id="L595"> 595      · obtain ⟨rfl, hr, -⟩ := key r n (.inr (.inl e))</span>
+<span id="L596"> 596        simp [hr] at e</span>
+<span id="L597"> 597        exact ⟨by linarith, rfl⟩</span>
+<span id="L598"> 598      · rintro ⟨rfl, rfl⟩</span>
+<span id="L599"> 599        simp [hi (-1) (by norm_num)]</span>
+<span id="L600"> 600      · obtain ⟨rfl, hr, -⟩ := key r n (.inr (.inr e))</span>
+<span id="L601"> 601        simp [hr] at e</span>
+<span id="L602"> 602        exact ⟨by linarith, rfl⟩</span>
+<span id="L603"> 603      · rintro ⟨rfl, rfl⟩</span>
+<span id="L604"> 604        simp [hi 0 (by norm_num)]</span>
+<span id="L605"> 605  </span>
+<span id="L606"> 606  /-- The precise open region bounded by the three chosen graph segments. -/</span>
+<span id="L607"> 607  theorem three_curve_region {χ : ℝ → ℝ} (hi : ∀ r, |r| ≤ 2 → χ r = r) :</span>
+<span id="L608"> 608      liftedRegion χ (fun _ ↦ 1) (fun r ↦ -χ r) 1 (-1) =</span>
+<span id="L609"> 609        {x : ℝ × ℝ | |x.1| &lt; x.2 ∧ x.2 &lt; 1} := by</span>
+<span id="L610"> 610    ext x</span>
+<span id="L611"> 611    simp only [liftedRegion, mem_ofPred_eq, mem_Ioo]</span>
+<span id="L612"> 612    constructor</span>
+<span id="L613"> 613    · rintro (⟨⟨hl, hr⟩, hx, hy⟩ | ⟨⟨hl, hr⟩, -⟩)</span>
+<span id="L614"> 614      · rw [hi _ (by rw [abs_le]; constructor &lt;;&gt; linarith), ← abs_eq_max_neg] at hx</span>
+<span id="L615"> 615        exact ⟨hx, hy⟩</span>
+<span id="L616"> 616      · linarith</span>
+<span id="L617"> 617    · rintro ⟨hx, hy⟩</span>
+<span id="L618"> 618      have h := hx.trans hy</span>
+<span id="L619"> 619      left</span>
+<span id="L620"> 620      rw [hi _ (h.le.trans (by norm_num)), ← abs_eq_max_neg]</span>
+<span id="L621"> 621      exact ⟨abs_lt.mp h, hx, hy⟩</span>
+<span id="L622"> 622  </span>
+<span id="L623"> 623  end ThreeCurves</span>
+<span id="L624"> 624  </span>
+<span id="L625"> 625  section Isotopies</span>
+<span id="L626"> 626  </span>
+<span id="L627"> 627  open Filter</span>
+<span id="L628"> 628  </span>
+<span id="L629"> 629  /-- A wrapped version with its isotopy, in ordered logarithmic coordinates. The</span>
+<span id="L630"> 630  graphs at each time have constant ends, avoid every excluded locus and respect the</span>
+<span id="L631"> 631  stop by the definition of Wrapped. The two joint smoothness conditions refer to</span>
+<span id="L632"> 632  extensions of the angle functions on the closed strip of times and radii. -/</span>
+<span id="L633"> 633  structure WrappingIsotopy {G : FramedQuiver} {stop : ℝ} {c : Config G}</span>
+<span id="L634"> 634      (L : Wrapped stop c) where</span>
+<span id="L635"> 635    path : Icc (0 : ℝ) 1 → Wrapped stop c</span>
+<span id="L636"> 636    starts : ∀ p r, (path ⟨0, left_mem_Icc.mpr zero_le_one⟩).g p r = c.ang p ∧</span>
+<span id="L637"> 637      (path ⟨0, left_mem_Icc.mpr zero_le_one⟩).h p r = 0</span>
+<span id="L638"> 638    ends : path ⟨1, right_mem_Icc.mpr zero_le_one⟩ = L</span>
+<span id="L639"> 639    smooth : ∀ p, ∃ g h : ℝ × ℝ → ℝ,</span>
+<span id="L640"> 640      ContDiffOn ℝ ∞ g (Icc 0 1 ×ˢ univ) ∧ ContDiffOn ℝ ∞ h (Icc 0 1 ×ˢ univ) ∧</span>
+<span id="L641"> 641        ∀ (t : Icc (0 : ℝ) 1) r, g (t, r) = (path t).g p r ∧ h (t, r) = (path t).h p r</span>
+<span id="L642"> 642    left : ∀ s t : Icc (0 : ℝ) 1, s ≤ t → ∀ p, ∀ᶠ r in atBot,</span>
+<span id="L643"> 643      (path t).g p r ≤ (path s).g p r ∧ (path t).h p r ≤ (path s).h p r</span>
+<span id="L644"> 644    right : ∀ s t : Icc (0 : ℝ) 1, s ≤ t → ∀ p, ∀ᶠ r in atTop,</span>
+<span id="L645"> 645      (path s).g p r ≤ (path t).g p r ∧ (path s).h p r ≤ (path t).h p r</span>
+<span id="L646"> 646  </span>
+<span id="L647"> 647  /-- Linear interpolation of two differences in the same open strip cannot hit</span>
+<span id="L648"> 648  a translate of the forbidden angle. This works at a red radius or at a common</span>
+<span id="L649"> 649  radius of two black points. -/</span>
+<span id="L650"> 650  theorem SameSide.interpolate {x y x₀ t : ℝ} (hx : SameSide x x₀) (hy : SameSide y x₀)</span>
+<span id="L651"> 651      (ht : t ∈ Icc (0 : ℝ) 1) : SameSide ((1 - t) * x + t * y) x₀ := by</span>
+<span id="L652"> 652    rw [sameSide_iff] at hx hy ⊢</span>
+<span id="L653"> 653    exact convex_Ioo _ _ hx hy (sub_nonneg.mpr ht.2) ht.1 (sub_add_cancel _ _)</span>
+<span id="L654"> 654  </span>
+<span id="L655"> 655  end Isotopies</span>
+<span id="L656"> 656  </span>
+<span id="L657"> 657  section IntegerLevels</span>
+<span id="L658"> 658  </span>
+<span id="L659"> 659  open Filter</span>
+<span id="L660"> 660  </span>
+<span id="L661"> 661  /-- The positive end offset is less than one full turn. -/</span>
+<span id="L662"> 662  theorem level_below_end {b : ℝ} (hb : b ∈ Ioo 0 (2 * π)) (k n : ℤ) :</span>
+<span id="L663"> 663      2 * π * k &lt; 2 * π * n + b ↔ k ≤ n := by</span>
+<span id="L664"> 664    have hp : 0 &lt; 2 * π := by positivity</span>
+<span id="L665"> 665    constructor</span>
+<span id="L666"> 666    · intro h</span>
+<span id="L667"> 667      by_contra! hnk</span>
+<span id="L668"> 668      have hk : (n : ℝ) + 1 ≤ k := by exact_mod_cast (show n + 1 ≤ k by omega)</span>
+<span id="L669"> 669      linarith [mul_le_mul_of_nonneg_left hk hp.le, hb.2]</span>
+<span id="L670"> 670    · intro h</span>
+<span id="L671"> 671      exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left (by exact_mod_cast h) hp.le)</span>
+<span id="L672"> 672        (lt_add_of_pos_right _ hb.1)</span>
+<span id="L673"> 673  </span>
+<span id="L674"> 674  /-- The one-strand example. Subtract the initial angles first. The input</span>
+<span id="L675"> 675  functions are the two rotations with the indicated values at the four ends.</span>
+<span id="L676"> 676  The strict derivative hypotheses are positivity at every possible crossing. -/</span>
+<span id="L677"> 677  theorem one_strand_range {g h : ℝ → ℝ} {N : ℕ} {b d : ℝ}</span>
+<span id="L678"> 678      (hb : b ∈ Ioo 0 (2 * π)) (hd : d ∈ Ioo 0 (2 * π))</span>
+<span id="L679"> 679      (hg : Differentiable ℝ g) (hh : Differentiable ℝ h)</span>
+<span id="L680"> 680      (pg : ∀ r, ∀ k : ℤ, g r = 2 * π * k → 0 &lt; deriv g r)</span>
+<span id="L681"> 681      (ph : ∀ r, ∀ n : ℤ, h r = -(2 * π * n) → 0 &lt; deriv h r)</span>
+<span id="L682"> 682      (gl : ∀ᶠ r in atBot, g r = -(2 * π * N + b))</span>
+<span id="L683"> 683      (gr : ∀ᶠ r in atTop, g r = 2 * π * N + b)</span>
+<span id="L684"> 684      (hl : ∀ᶠ r in atBot, h r = -(2 * π * N + d))</span>
+<span id="L685"> 685      (hr : ∀ᶠ r in atTop, h r = d) (k n : ℤ) :</span>
+<span id="L686"> 686      (∃! p : ℝ × ℝ, g p.1 = 2 * π * k ∧ h p.2 = -(2 * π * n)) ↔</span>
+<span id="L687"> 687        |k| ≤ N ∧ 0 ≤ n ∧ n ≤ N := by</span>
+<span id="L688"> 688    have eg := curveRange_iff hg gl gr (fun r ↦ pg r k)</span>
+<span id="L689"> 689    have eh := curveRange_iff hh hl hr (fun r ↦ ph r n)</span>
+<span id="L690"> 690    have kg : -(2 * π * N + b) &lt; 2 * π * k ↔ -k ≤ (N : ℤ) := by</span>
+<span id="L691"> 691      rw [← level_below_end hb]</span>
+<span id="L692"> 692      push_cast</span>
+<span id="L693"> 693      constructor &lt;;&gt; intro e &lt;;&gt; linarith</span>
+<span id="L694"> 694    have kg&#x27; := level_below_end hb k N</span>
+<span id="L695"> 695    have nh : -(2 * π * N + d) &lt; -(2 * π * n) ↔ n ≤ (N : ℤ) := by</span>
+<span id="L696"> 696      rw [neg_lt_neg_iff, ← level_below_end hd]</span>
+<span id="L697"> 697      simp</span>
+<span id="L698"> 698    have nh&#x27; : -(2 * π * n) &lt; d ↔ 0 ≤ n := by</span>
+<span id="L699"> 699      simpa using level_below_end hd (-n) 0</span>
+<span id="L700"> 700    push_cast at kg&#x27;</span>
+<span id="L701"> 701    rw [kg, kg&#x27;] at eg</span>
+<span id="L702"> 702    rw [nh, nh&#x27;] at eh</span>
+<span id="L703"> 703    constructor</span>
+<span id="L704"> 704    · rintro ⟨⟨r, s⟩, ⟨hg&#x27;, hh&#x27;⟩, -⟩</span>
+<span id="L705"> 705      have a := eg.mp ⟨r, hg&#x27;⟩</span>
+<span id="L706"> 706      have b&#x27; := eh.mp ⟨s, hh&#x27;⟩</span>
+<span id="L707"> 707      exact ⟨abs_le.mpr ⟨by omega, a.2⟩, b&#x27;.2, b&#x27;.1⟩</span>
+<span id="L708"> 708    · rintro ⟨hk, hn, hn&#x27;⟩</span>
+<span id="L709"> 709      obtain ⟨hl&#x27;, hr&#x27;⟩ := abs_le.mp hk</span>
+<span id="L710"> 710      obtain ⟨r, her⟩ := eg.mpr ⟨by omega, hr&#x27;⟩</span>
+<span id="L711"> 711      obtain ⟨s, hes⟩ := eh.mpr ⟨hn&#x27;, hn⟩</span>
+<span id="L712"> 712      refine ⟨(r, s), ⟨her, hes⟩, ?_⟩</span>
+<span id="L713"> 713      rintro ⟨r&#x27;, s&#x27;⟩ ⟨her&#x27;, hes&#x27;⟩</span>
+<span id="L714"> 714      exact Prod.ext</span>
+<span id="L715"> 715        (eq_of_zero_of_deriv_pos (hg.sub_const _) (fun t ht ↦ by</span>
+<span id="L716"> 716          rw [deriv_sub_const]; exact pg _ k (sub_eq_zero.mp ht))</span>
+<span id="L717"> 717          (sub_eq_zero.mpr her&#x27;) (sub_eq_zero.mpr her))</span>
+<span id="L718"> 718        (eq_of_zero_of_deriv_pos (hh.sub_const _) (fun t ht ↦ by</span>
+<span id="L719"> 719          rw [deriv_sub_const]; exact ph _ n (sub_eq_zero.mp ht))</span>
+<span id="L720"> 720          (sub_eq_zero.mpr hes&#x27;) (sub_eq_zero.mpr hes))</span>
+<span id="L721"> 721  </span>
+<span id="L722"> 722  end IntegerLevels</span>
+<span id="L723"> 723  </span>
+<span id="L724"> 724  section Divisor</span>
+<span id="L725"> 725  </span>
+<span id="L726"> 726  /-- Actual boundary inclusion for the two sublevel sets in Lemma 5.13. The</span>
+<span id="L727"> 727  nonnegative cutoff makes the new domain a subset of the old one, while its</span>
+<span id="L728"> 728  vanishing keeps all old boundary points away from the indicated tube. -/</span>
+<span id="L729"> 729  theorem divisor_boundary {X : Type*} [TopologicalSpace X] {φ : X → ℝ}</span>
+<span id="L730"> 730      (hφ : Continuous φ) {χ : ℝ → ℝ} (hn : ∀ t, 0 ≤ χ t) {ε : ℝ}</span>
+<span id="L731"> 731      (hε : 0 &lt; ε) (hχ : ∀ t ≤ Real.log (1 / ε), χ t = 0)</span>
+<span id="L732"> 732      (f : X → ℂ) (C : ℝ) :</span>
+<span id="L733"> 733      frontier {x | φ x ≤ C} ∩ {x | ε ≤ ‖f x‖} ⊆</span>
+<span id="L734"> 734        frontier {x | f x ≠ 0 ∧ divisorPotential φ χ f x ≤ C} := by</span>
+<span id="L735"> 735    have hsub : {x | f x ≠ 0 ∧ divisorPotential φ χ f x ≤ C} ⊆ {x | φ x ≤ C} := by</span>
+<span id="L736"> 736      rintro x ⟨-, hx⟩</span>
+<span id="L737"> 737      exact le_trans (le_add_of_nonneg_right (hn _)) hx</span>
+<span id="L738"> 738    rintro x ⟨hx, he⟩</span>
+<span id="L739"> 739    have hm : φ x ≤ C := frontier_subset_iff_isClosed.mpr</span>
+<span id="L740"> 740      (isClosed_le hφ continuous_const) hx</span>
+<span id="L741"> 741    have he&#x27; : ε ≤ ‖f x‖ := he</span>
+<span id="L742"> 742    have hf : f x ≠ 0 := norm_pos_iff.mp (hε.trans_le he&#x27;)</span>
+<span id="L743"> 743    have hh : x ∈ {x | f x ≠ 0 ∧ divisorPotential φ χ f x ≤ C} :=</span>
+<span id="L744"> 744      ⟨hf, (divisorPotential_levels φ hε hχ he&#x27; C).1.mpr hm⟩</span>
+<span id="L745"> 745    exact ⟨subset_closure hh, fun h ↦ hx.2 (interior_mono hsub h)⟩</span>
+<span id="L746"> 746  </span>
+<span id="L747"> 747  /-- The potential interpolating from the chosen one on the complement to the</span>
+<span id="L748"> 748  modified potential coming from the whole space. -/</span>
+<span id="L749"> 749  def divisorPath {X : Type*} (ψ φ : X → ℝ) (χ : ℝ → ℝ) (f : X → ℂ) (t : ℝ) (x : X) :</span>
+<span id="L750"> 750      ℝ := (1 - t) * ψ x + t * divisorPotential φ χ f x</span>
+<span id="L751"> 751  </span>
+<span id="L752"> 752  /-- In local coordinates the forms interpolate linearly. At the final time</span>
+<span id="L753"> 753  they agree with the original form outside the tube. This does not assert</span>
+<span id="L754"> 754  completeness of the structures or a uniform critical value bound. -/</span>
+<span id="L755"> 755  theorem divisorPath_forms {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]</span>
+<span id="L756"> 756      {ψ φ : E → ℝ} {χ : ℝ → ℝ} {f : E → ℂ} (J : E → E → E) {x : E} (v : E)</span>
+<span id="L757"> 757      {ε : ℝ} (hε : 0 &lt; ε) (hχ : ∀ r ≤ Real.log (1 / ε), χ r = 0)</span>
+<span id="L758"> 758      (hx : ε ≤ ‖f x‖) (hd : DifferentiableAt ℝ χ (-Real.log ‖f x‖))</span>
+<span id="L759"> 759      (hf : DifferentiableAt ℝ (fun y ↦ -Real.log ‖f y‖) x)</span>
+<span id="L760"> 760      (hψ : DifferentiableAt ℝ ψ x) (hφ : DifferentiableAt ℝ φ x) :</span>
+<span id="L761"> 761      (∀ t, liouvilleForm (divisorPath ψ φ χ f t) J x v =</span>
+<span id="L762"> 762        (1 - t) * liouvilleForm ψ J x v + t * liouvilleForm φ J x v) ∧</span>
+<span id="L763"> 763      liouvilleForm (divisorPath ψ φ χ f 0) J x v = liouvilleForm ψ J x v ∧</span>
+<span id="L764"> 764      liouvilleForm (divisorPath ψ φ χ f 1) J x v = liouvilleForm φ J x v := by</span>
+<span id="L765"> 765    have H : DifferentiableAt ℝ (divisorPotential φ χ f) x :=</span>
+<span id="L766"> 766      hφ.add (hd.comp x hf)</span>
+<span id="L767"> 767    have eq (t : ℝ) : liouvilleForm (divisorPath ψ φ χ f t) J x v =</span>
+<span id="L768"> 768        (1 - t) * liouvilleForm ψ J x v + t * liouvilleForm φ J x v := by</span>
+<span id="L769"> 769      rw [← divisorPotential_form J v hε hχ hx hd hf hφ]</span>
+<span id="L770"> 770      unfold liouvilleForm divisorPath</span>
+<span id="L771"> 771      rw [fderiv_fun_add (hψ.const_mul _) (H.const_mul _), fderiv_const_mul hψ,</span>
+<span id="L772"> 772        fderiv_const_mul H]</span>
+<span id="L773"> 773      simp [add_comm]</span>
+<span id="L774"> 774    exact ⟨eq, by simpa using eq 0, by simpa using eq 1⟩</span>
+<span id="L775"> 775  </span>
+<span id="L776"> 776  end Divisor</span>
+<span id="L777"> 777  </span>
+<span id="L778"> 778  section Signs</span>
+<span id="L779"> 779  </span>
+<span id="L780"> 780  /-- Continuous slopes on the three arcs, with the earlier slope larger than the</span>
+<span id="L781"> 781  later slope at each common endpoint. -/</span>
+<span id="L782"> 782  def triangleSlopes : Set (Fin 3 → ℂ → ℝ) :=</span>
+<span id="L783"> 783    {g | ContinuousOn (g 0) (arc 0 (2 * π / 3)) ∧</span>
+<span id="L784"> 784      ContinuousOn (g 1) (arc (2 * π / 3) (4 * π / 3)) ∧</span>
+<span id="L785"> 785      ContinuousOn (g 2) (arc (4 * π / 3) (2 * π)) ∧</span>
+<span id="L786"> 786      g 1 (circ (2 * π / 3)) &lt; g 0 (circ (2 * π / 3)) ∧</span>
+<span id="L787"> 787      g 2 (circ (4 * π / 3)) &lt; g 1 (circ (4 * π / 3)) ∧ g 2 1 &lt; g 0 1}</span>
+<span id="L788"> 788  </span>
+<span id="L789"> 789  /-- The boundary conditions of the linearized triangle problem vary in a convex set. -/</span>
+<span id="L790"> 790  theorem triangleSlopes_convex : Convex ℝ triangleSlopes := by</span>
+<span id="L791"> 791    intro g hg h hh a b ha hb hab</span>
+<span id="L792"> 792    have key {x y u v : ℝ} (hx : x &lt; y) (hu : u &lt; v) :</span>
+<span id="L793"> 793        a * x + b * u &lt; a * y + b * v := by</span>
+<span id="L794"> 794      rcases ha.eq_or_lt with h₀ | ha&#x27;</span>
+<span id="L795"> 795      · subst a</span>
+<span id="L796"> 796        have hb&#x27; : 0 &lt; b := by linarith</span>
+<span id="L797"> 797        simpa using mul_lt_mul_of_pos_left hu hb&#x27;</span>
+<span id="L798"> 798      · exact add_lt_add_of_lt_of_le (mul_lt_mul_of_pos_left hx ha&#x27;)</span>
+<span id="L799"> 799          (mul_le_mul_of_nonneg_left hu.le hb)</span>
+<span id="L800"> 800    obtain ⟨g₀, g₁, g₂, g₀₁, g₁₂, g₀₂⟩ := hg</span>
+<span id="L801"> 801    obtain ⟨h₀, h₁, h₂, h₀₁, h₁₂, h₀₂⟩ := hh</span>
+<span id="L802"> 802    exact ⟨(g₀.const_mul a).add (h₀.const_mul b), (g₁.const_mul a).add (h₁.const_mul b),</span>
+<span id="L803"> 803      (g₂.const_mul a).add (h₂.const_mul b), key g₀₁ h₀₁, key g₁₂ h₁₂, key g₀₂ h₀₂⟩</span>
+<span id="L804"> 804  </span>
+<span id="L805"> 805  /-- Continuity of the sign is an assumption. Constructing a coherent orientation</span>
+<span id="L806"> 806  and proving this continuity are analytic inputs, independent of convexity. -/</span>
+<span id="L807"> 807  theorem triangleSign_constant {ε : (Fin 3 → ℂ → ℝ) → ℝ}</span>
+<span id="L808"> 808      (hc : ∀ g ∈ triangleSlopes, ∀ h ∈ triangleSlopes,</span>
+<span id="L809"> 809        ContinuousOn (fun t : ℝ ↦ ε ((1 - t) • g + t • h)) (Icc 0 1))</span>
+<span id="L810"> 810      (hs : ∀ g ∈ triangleSlopes, ε g ∈ ({-1, 1} : Set ℝ))</span>
+<span id="L811"> 811      {g h : Fin 3 → ℂ → ℝ} (hg : g ∈ triangleSlopes) (hh : h ∈ triangleSlopes) :</span>
+<span id="L812"> 812      ε g = ε h := by</span>
+<span id="L813"> 813    have key {p q : Fin 3 → ℂ → ℝ} (hp : p ∈ triangleSlopes) (hq : q ∈ triangleSlopes)</span>
+<span id="L814"> 814        (h₁ : ε p = -1) (h₂ : ε q = 1) : False := by</span>
+<span id="L815"> 815      have h₀ : (0 : ℝ) ∈ Icc (ε p) (ε q) := by rw [h₁, h₂]; constructor &lt;;&gt; norm_num</span>
+<span id="L816"> 816      obtain ⟨t, ht, he⟩ := intermediate_value_Icc zero_le_one (hc p hp q hq)</span>
+<span id="L817"> 817        (show (0 : ℝ) ∈ Icc (ε ((1 - (0 : ℝ)) • p + (0 : ℝ) • q))</span>
+<span id="L818"> 818          (ε ((1 - (1 : ℝ)) • p + (1 : ℝ) • q)) by simpa using h₀)</span>
+<span id="L819"> 819      have := hs _ (triangleSlopes_convex hp hq (sub_nonneg.mpr ht.2) ht.1 (sub_add_cancel _ _))</span>
+<span id="L820"> 820      norm_num [he] at this</span>
+<span id="L821"> 821    rcases hs g hg with hg&#x27; | hg&#x27; &lt;;&gt; rcases hs h hh with hh&#x27; | hh&#x27;</span>
+<span id="L822"> 822    · exact hg&#x27;.trans hh&#x27;.symm</span>
+<span id="L823"> 823    · exact (key hg hh hg&#x27; hh&#x27;).elim</span>
+<span id="L824"> 824    · exact (key hh hg hh&#x27; hg&#x27;).elim</span>
+<span id="L825"> 825    · exact Eq.trans (show ε g = 1 from hg&#x27;) (show ε h = 1 from hh&#x27;).symm</span>
+<span id="L826"> 826  </span>
+<span id="L827"> 827  end Signs</span>
+<span id="L828"> 828  </span>
+<span id="L829"> 829  /-- Example 1.7b, extended to opposite windings. At ħ = 0 each cancelled</span>
+<span id="L830"> 830  pair of red crossings adds one dot and one factor of the variable η.</span>
+<span id="L831"> 831  The formula concerns diagram coefficients, independently of disk counts. -/</span>
+<span id="L832"> 832  theorem hbarZeroCoeff_oppositeTurns (c d e : Config oneRed) (D E F : WDiag oneRed)</span>
+<span id="L833"> 833      (p : Strand oneRed) (k l : ℕ) (hk : D.wind p = k) (hl : E.wind p = -(l : ℤ)) :</span>
+<span id="L834"> 834      hbarZeroCoeff c d e D E F =</span>
+<span id="L835"> 835        if F.wind p = (k : ℤ) - l ∧ F.wt p = D.wt p + E.wt p + min k l</span>
+<span id="L836"> 836        then Polynomial.X ^ min k l else 0 := by</span>
+<span id="L837"> 837    classical</span>
+<span id="L838"> 838    have hs (q : Strand oneRed) : q = p := strand_eq_of_one (G := oneRed) rfl (fun _ ↦ rfl) q p</span>
+<span id="L839"> 839    have ha : D.toDiag.act p = p := hs _</span>
+<span id="L840"> 840    have pairs :</span>
+<span id="L841"> 841        ((D.wind p).natAbs + (E.wind p).natAbs - (D.wind p + E.wind p).natAbs) / 2 =</span>
+<span id="L842"> 842          min k l := by</span>
+<span id="L843"> 843      rw [hk, hl]</span>
+<span id="L844"> 844      omega</span>
+<span id="L845"> 845    have hm : matterBigons c d e D E = min k l := by</span>
+<span id="L846"> 846      have hu : (Finset.univ : Finset (Strand oneRed)) = {p} :=</span>
+<span id="L847"> 847        Finset.ext fun q ↦ by rw [Finset.mem_singleton, hs q]; simp</span>
+<span id="L848"> 848      have hr : (Finset.univ : Finset oneRed.Red) = {()} :=</span>
+<span id="L849"> 849        Finset.ext fun r ↦ by cases r; simp</span>
+<span id="L850"> 850      have hlabel : oneRed.redLab () = p.1 := Subsingleton.elim (α := Fin 1) _ _</span>
+<span id="L851"> 851      simp only [matterBigons, hu, hr, Finset.sum_singleton, ite_eq_left hlabel,</span>
+<span id="L852"> 852        ite_eq_right (oneRed.irrefl p.1), add_zero, bigonRed, oneRed_crossRed]</span>
+<span id="L853"> 853      change ((D.wind p).natAbs + (E.wind (D.toDiag.act p)).natAbs -</span>
+<span id="L854"> 854        (D.wind p + E.wind (D.toDiag.act p)).natAbs) / 2 = min k l</span>
+<span id="L855"> 855      rw [ha, pairs]</span>
+<span id="L856"> 856    have hw : F.toDiag = D.toDiag.comp E.toDiag ↔ F.wind p = (k : ℤ) - l := by</span>
+<span id="L857"> 857      have hc : (D.toDiag.comp E.toDiag).wind p = (k : ℤ) - l := by</span>
+<span id="L858"> 858        change D.wind p + E.wind (D.toDiag.act p) = _</span>
+<span id="L859"> 859        rw [ha, hk, hl, sub_eq_add_neg]</span>
+<span id="L860"> 860      constructor</span>
+<span id="L861"> 861      · intro h</span>
+<span id="L862"> 862        rw [h, hc]</span>
+<span id="L863"> 863      · intro h</span>
+<span id="L864"> 864        apply Diag.ext</span>
+<span id="L865"> 865        · funext i</span>
+<span id="L866"> 866          apply Equiv.ext</span>
+<span id="L867"> 867          intro j</span>
+<span id="L868"> 868          exact Subsingleton.elim (α := Fin 1) _ _</span>
+<span id="L869"> 869        · funext q</span>
+<span id="L870"> 870          rw [hs q, h, hc]</span>
+<span id="L871"> 871    have hall (P : Strand oneRed → Prop) : (∀ q, P q) ↔ P p :=</span>
+<span id="L872"> 872      ⟨fun h ↦ h p, fun h q ↦ by rw [hs q]; exact h⟩</span>
+<span id="L873"> 873    rw [hbarZeroCoeff, hm, stage2Coeff_oneRed]</span>
+<span id="L874"> 874    simp only [hw, hall, ha, pairs]</span>
+<span id="L875"> 875    by_cases h : F.wind p = (k : ℤ) - l ∧ F.wt p = D.wt p + E.wt p + min k l &lt;;&gt; simp [h]</span>
+<span id="L876"> 876  </span>
+<span id="L877"> 877  section OneStrandStages</span>
+<span id="L878"> 878  </span>
+<span id="L879"> 879  open Filter</span>
+<span id="L880"> 880  </span>
+<span id="L881"> 881  variable {G : FramedQuiver} {stop : ℝ} {c : Config G} {S : CofinalWrapping stop c}</span>
+<span id="L882"> 882    {hs : stop ∈ Ioo 0 (2 * π)} {N : ℕ}</span>
+<span id="L883"> 883  </span>
+<span id="L884"> 884  /-- The end angles from the two cutoff functions of Section 5.3 at a positive</span>
+<span id="L885"> 885  integer stage. Only the end values and positive order against the original rays</span>
+<span id="L886"> 886  are needed. The functions between the ends need not have a prescribed form. -/</span>
+<span id="L887"> 887  def CofinalWrapping.StandardStage (S : CofinalWrapping stop c) (hs : stop ∈ Ioo 0 (2 * π))</span>
+<span id="L888"> 888      (p : Strand G) (N : ℕ) : Prop :=</span>
+<span id="L889"> 889    Positive (S.L N) (Wrapped.straight hs c) ∧</span>
+<span id="L890"> 890      ∃ b e : ℝ, b ∈ Ioo 0 (2 * π) ∧ e ∈ Ioo 0 stop ∧</span>
+<span id="L891"> 891        S.g₀ p N = c.ang p - (2 * π * N + b) ∧ S.g₁ p N = c.ang p + (2 * π * N + b) ∧</span>
+<span id="L892"> 892        S.h₀ p N = -(2 * π * N + e) ∧ S.h₁ p N = e</span>
+<span id="L893"> 893  </span>
+<span id="L894"> 894  private theorem stage_level {b : ℝ} (hb : b ∈ Ioo 0 (2 * π)) (k : ℤ) (N : ℕ) :</span>
+<span id="L895"> 895      2 * π * k &lt; 2 * π * N + b ↔ k ≤ (N : ℤ) := by</span>
+<span id="L896"> 896    constructor</span>
+<span id="L897"> 897    · intro h</span>
+<span id="L898"> 898      by_contra! h&#x27;</span>
+<span id="L899"> 899      have h₁ : (N : ℝ) + 1 ≤ k := by exact_mod_cast (show (N : ℤ) + 1 ≤ k by omega)</span>
+<span id="L900"> 900      linarith only [h, hb.2, mul_le_mul_of_nonneg_left h₁ Real.two_pi_pos.le]</span>
+<span id="L901"> 901    · intro h</span>
+<span id="L902"> 902      have h₁ : (k : ℝ) ≤ N := by exact_mod_cast h</span>
+<span id="L903"> 903      linarith only [hb.1, mul_le_mul_of_nonneg_left h₁ Real.two_pi_pos.le]</span>
+<span id="L904"> 904  </span>
+<span id="L905"> 905  private theorem stage_dots {e : ℝ} (he : e ∈ Ioo 0 (2 * π)) (n N : ℕ) :</span>
+<span id="L906"> 906      -(2 * π * N + e) &lt; -(2 * π * n) ↔ n ≤ N := by</span>
+<span id="L907"> 907    simpa only [neg_lt_neg_iff, Int.cast_natCast, Int.ofNat_le] using stage_level he n N</span>
+<span id="L908"> 908  </span>
+<span id="L909"> 909  /-- Against the straight rays, the base admits both signs of winding and the</span>
+<span id="L910"> 910  fibre admits just the clockwise turns. Each admissible diagram has unique</span>
+<span id="L911"> 911  log radii by `isInter_unique`. -/</span>
+<span id="L912"> 912  theorem CofinalWrapping.inter_oneStrand (hn : G.n = 1) (hd : ∀ i, G.d i = 1) (p : Strand G)</span>
+<span id="L913"> 913      (h : S.StandardStage hs p N) (D : WDiag G) :</span>
+<span id="L914"> 914      IsInter (S.L N) (Wrapped.straight hs c) D ↔</span>
+<span id="L915"> 915        (D.wind p).natAbs ≤ N ∧ D.wt p ≤ N := by</span>
+<span id="L916"> 916    obtain ⟨hp, b, e, hb, he, h₀, h₁, h₂, h₃⟩ := h</span>
+<span id="L917"> 917    rw [S.range_iff hs N hp]</span>
+<span id="L918"> 918    have ha := stage_level hb (-D.wind p) N</span>
+<span id="L919"> 919    rw [Int.cast_neg] at ha</span>
+<span id="L920"> 920    have hbase : c.ang (D.act p) + 2 * π * D.wind p ∈ Ioo (S.g₀ p N) (S.g₁ p N) ↔</span>
+<span id="L921"> 921        (D.wind p).natAbs ≤ N := by</span>
+<span id="L922"> 922      rw [h₀, h₁, strand_eq_of_one hn hd (D.act p) p, mem_Ioo, add_lt_add_iff_left,</span>
+<span id="L923"> 923        stage_level hb, show (D.wind p).natAbs ≤ N ↔</span>
+<span id="L924"> 924          -D.wind p ≤ (N : ℤ) ∧ D.wind p ≤ (N : ℤ) by omega, ← ha]</span>
+<span id="L925"> 925      exact and_congr_left&#x27; (by constructor &lt;;&gt; intro h &lt;;&gt; linarith)</span>
+<span id="L926"> 926    have hf : -(2 * π * D.wt p) ∈ Ioo (S.h₀ p N) (S.h₁ p N) ↔ D.wt p ≤ N := by</span>
+<span id="L927"> 927      rw [h₂, h₃, mem_Ioo, stage_dots ⟨he.1, he.2.trans hs.2⟩]</span>
+<span id="L928"> 928      exact and_iff_left (lt_of_le_of_lt (neg_nonpos.mpr (by positivity)) he.1)</span>
+<span id="L929"> 929    rw [← hbase, ← hf]</span>
+<span id="L930"> 930    exact ⟨fun h ↦ h p, fun h q ↦ (strand_eq_of_one hn hd p q) ▸ h⟩</span>
+<span id="L931"> 931  </span>
+<span id="L932"> 932  /-- At the same black configuration a complete turn crosses the unique red</span>
+<span id="L933"> 933  strand once, wherever the red point lies. No pair of black strands occurs. -/</span>
+<span id="L934"> 934  theorem WDiag.size_oneStrand (hn : G.n = 1) (hd : ∀ i, G.d i = 1) (p : Strand G)</span>
+<span id="L935"> 935      [Subsingleton G.Red] (r : G.Red) (D : WDiag G) (c : Config G) :</span>
+<span id="L936"> 936      D.size c c = D.wt p + (D.wind p).natAbs := by</span>
+<span id="L937"> 937    classical</span>
+<span id="L938"> 938    have hp : (Finset.univ : Finset (Strand G)) = {p} :=</span>
+<span id="L939"> 939      Finset.ext fun q ↦ by rw [Finset.mem_singleton, strand_eq_of_one hn hd q p]; simp</span>
+<span id="L940"> 940    have hr : (Finset.univ : Finset G.Red) = {r} :=</span>
+<span id="L941"> 941      Finset.ext fun s ↦ by rw [Finset.mem_singleton, Subsingleton.elim s r]; simp</span>
+<span id="L942"> 942    have hpair : strandPairs G = ∅ := by</span>
+<span id="L943"> 943      ext ⟨q, s⟩</span>
+<span id="L944"> 944      rw [strand_eq_of_one hn hd q s]</span>
+<span id="L945"> 945      simp [strandPairs]</span>
+<span id="L946"> 946    rw [WDiag.size, Diag.totalCross, hpair, Finset.sum_empty, zero_add, hp,</span>
+<span id="L947"> 947      Finset.sum_singleton, Finset.sum_singleton, hr, Finset.sum_singleton,</span>
+<span id="L948"> 948      Diag.crossRed, Diag.top, strand_eq_of_one hn hd (D.act p) p,</span>
+<span id="L949"> 949      add_sub_right_comm, level_add_int, add_sub_cancel_left]</span>
+<span id="L950"> 950  </span>
+<span id="L951"> 951  /-- The cochain model imposes a further condition near the lower end of the</span>
+<span id="L952"> 952  fibre. It must have room for as many dots as the full size of the diagram. -/</span>
+<span id="L953"> 953  theorem CofinalWrapping.generator_oneStrand (hn : G.n = 1) (hd : ∀ i, G.d i = 1)</span>
+<span id="L954"> 954      (p : Strand G) [Subsingleton G.Red] (r : G.Red) (h : S.StandardStage hs p N)</span>
+<span id="L955"> 955      (D : WDiag G) :</span>
+<span id="L956"> 956      IsGenerator (S.L N) (Wrapped.straight hs c) D ↔ D.wt p + (D.wind p).natAbs ≤ N := by</span>
+<span id="L957"> 957    have hi := CofinalWrapping.inter_oneStrand hn hd p h D</span>
+<span id="L958"> 958    obtain ⟨-, _, e, -, he, -, -, h₂, -⟩ := h</span>
+<span id="L959"> 959    have hroom : S.h₀ p N &lt; -(2 * π * D.size c c) ↔ D.wt p + (D.wind p).natAbs ≤ N := by</span>
+<span id="L960"> 960      rw [h₂, stage_dots ⟨he.1, he.2.trans hs.2⟩, WDiag.size_oneStrand hn hd p r]</span>
+<span id="L961"> 961    constructor</span>
+<span id="L962"> 962    · intro hdg</span>
+<span id="L963"> 963      obtain ⟨x, hx, hxr⟩ := ((S.left p N).and (hdg.room p p rfl)).exists</span>
+<span id="L964"> 964      change (S.L N).h p x - 0 &lt; _ at hxr</span>
+<span id="L965"> 965      rwa [sub_zero, hx.2, hroom] at hxr</span>
+<span id="L966"> 966    · intro h</span>
+<span id="L967"> 967      refine ⟨hi.mpr (by omega), fun q s _ ↦ ?_⟩</span>
+<span id="L968"> 968      rw [strand_eq_of_one hn hd q p]</span>
+<span id="L969"> 969      filter_upwards [S.left p N] with x hx</span>
+<span id="L970"> 970      change (S.L N).h p x - 0 &lt; _</span>
+<span id="L971"> 971      rwa [sub_zero, hx.2, hroom]</span>
+<span id="L972"> 972  </span>
+<span id="L973"> 973  private def stageRectangle (N : ℕ) :</span>
+<span id="L974"> 974      {a : ℤ × ℕ // a.1.natAbs ≤ N ∧ a.2 ≤ N} ≃ Fin (2 * N + 1) × Fin (N + 1) where</span>
+<span id="L975"> 975    toFun a := (⟨(a.val.1 + N).toNat, by have := a.property; omega⟩,</span>
+<span id="L976"> 976      ⟨a.val.2, by have := a.property; omega⟩)</span>
+<span id="L977"> 977    invFun a := ⟨((a.1.val : ℤ) - N, a.2.val), by dsimp; omega⟩</span>
+<span id="L978"> 978    left_inv a := by</span>
+<span id="L979"> 979      have := a.property</span>
+<span id="L980"> 980      apply Subtype.ext</span>
+<span id="L981"> 981      apply Prod.ext &lt;;&gt; dsimp</span>
+<span id="L982"> 982      omega</span>
+<span id="L983"> 983    right_inv a := by</span>
+<span id="L984"> 984      apply Prod.ext &lt;;&gt; apply Fin.ext &lt;;&gt; dsimp</span>
+<span id="L985"> 985      omega</span>
+<span id="L986"> 986  </span>
+<span id="L987"> 987  /-- A pair of nonnegative integers encodes signed winding by their difference</span>
+<span id="L988"> 988  and dots by their minimum. Their maximum is the size. -/</span>
+<span id="L989"> 989  private def stageSquare (N : ℕ) :</span>
+<span id="L990"> 990      {a : ℤ × ℕ // a.2 + a.1.natAbs ≤ N} ≃ Fin (N + 1) × Fin (N + 1) where</span>
+<span id="L991"> 991    toFun a := (⟨a.val.2 + a.val.1.toNat, by have := a.property; omega⟩,</span>
+<span id="L992"> 992      ⟨a.val.2 + (-a.val.1).toNat, by have := a.property; omega⟩)</span>
+<span id="L993"> 993    invFun a := ⟨((a.1.val : ℤ) - a.2.val, min a.1.val a.2.val), by dsimp; omega⟩</span>
+<span id="L994"> 994    left_inv a := by</span>
+<span id="L995"> 995      apply Subtype.ext</span>
+<span id="L996"> 996      apply Prod.ext &lt;;&gt; dsimp &lt;;&gt; omega</span>
+<span id="L997"> 997    right_inv a := by</span>
+<span id="L998"> 998      apply Prod.ext &lt;;&gt; apply Fin.ext &lt;;&gt; dsimp &lt;;&gt; omega</span>
+<span id="L999"> 999  </span>
+<span id="L1000">1000  /-- For one black and one red point the standard ends yield a rectangle of</span>
+<span id="L1001">1001  intersection labels. The labels admitted by the cochain model form a smaller set. -/</span>
+<span id="L1002">1002  theorem CofinalWrapping.stage_counts (hn : G.n = 1) (hd : ∀ i, G.d i = 1)</span>
+<span id="L1003">1003      (p : Strand G) [Subsingleton G.Red] (r : G.Red) (h : S.StandardStage hs p N) :</span>
+<span id="L1004">1004      Nat.card {D // IsInter (S.L N) (Wrapped.straight hs c) D} = (2 * N + 1) * (N + 1) ∧</span>
+<span id="L1005">1005      Nat.card {D // IsGenerator (S.L N) (Wrapped.straight hs c) D} = (N + 1) * (N + 1) := by</span>
+<span id="L1006">1006    constructor</span>
+<span id="L1007">1007    · have e : {D // IsInter (S.L N) (Wrapped.straight hs c) D} ≃</span>
+<span id="L1008">1008          {a : ℤ × ℕ // a.1.natAbs ≤ N ∧ a.2 ≤ N} :=</span>
+<span id="L1009">1009        (oneStrandEquiv hn hd p).subtypeEquiv (CofinalWrapping.inter_oneStrand hn hd p h)</span>
+<span id="L1010">1010      rw [Nat.card_congr (e.trans (stageRectangle N)), Nat.card_eq_fintype_card,</span>
+<span id="L1011">1011        Fintype.card_prod, Fintype.card_fin, Fintype.card_fin]</span>
+<span id="L1012">1012    · have e : {D // IsGenerator (S.L N) (Wrapped.straight hs c) D} ≃</span>
+<span id="L1013">1013          {a : ℤ × ℕ // a.2 + a.1.natAbs ≤ N} :=</span>
+<span id="L1014">1014        (oneStrandEquiv hn hd p).subtypeEquiv (CofinalWrapping.generator_oneStrand hn hd p r h)</span>
+<span id="L1015">1015      rw [Nat.card_congr (e.trans (stageSquare N)), Nat.card_eq_fintype_card,</span>
+<span id="L1016">1016        Fintype.card_prod, Fintype.card_fin]</span>
+<span id="L1017">1017  </span>
+<span id="L1018">1018  /-- All six labels from stage one persist at stage two and now satisfy the</span>
+<span id="L1019">1019  extra room condition. The inclusion preserves diagrams, without identifying</span>
+<span id="L1020">1020  the log radii or computing an analytic continuation map. -/</span>
+<span id="L1021">1021  theorem CofinalWrapping.six_to_fifteen (hn : G.n = 1) (hd : ∀ i, G.d i = 1)</span>
+<span id="L1022">1022      (p : Strand G) [Subsingleton G.Red] (r : G.Red)</span>
+<span id="L1023">1023      (h₁ : S.StandardStage hs p 1) (h₂ : S.StandardStage hs p 2) :</span>
+<span id="L1024">1024      Nat.card {D // IsInter (S.L 1) (Wrapped.straight hs c) D} = 6 ∧</span>
+<span id="L1025">1025      Nat.card {D // IsInter (S.L 2) (Wrapped.straight hs c) D} = 15 ∧</span>
+<span id="L1026">1026      Nat.card {D // IsGenerator (S.L 1) (Wrapped.straight hs c) D} = 4 ∧</span>
+<span id="L1027">1027      Nat.card {D // IsGenerator (S.L 2) (Wrapped.straight hs c) D} = 9 ∧</span>
+<span id="L1028">1028      ∃ f : {D // IsInter (S.L 1) (Wrapped.straight hs c) D} ↪</span>
+<span id="L1029">1029        {D // IsInter (S.L 2) (Wrapped.straight hs c) D},</span>
+<span id="L1030">1030        ∀ D, (f D).val = D.val ∧ IsGenerator (S.L 2) (Wrapped.straight hs c) D.val := by</span>
+<span id="L1031">1031    obtain ⟨hi, hg⟩ := CofinalWrapping.stage_counts hn hd p r h₁</span>
+<span id="L1032">1032    obtain ⟨hi&#x27;, hg&#x27;⟩ := CofinalWrapping.stage_counts hn hd p r h₂</span>
+<span id="L1033">1033    have grow (D : {D // IsInter (S.L 1) (Wrapped.straight hs c) D}) :</span>
+<span id="L1034">1034        IsGenerator (S.L 2) (Wrapped.straight hs c) D.val := by</span>
+<span id="L1035">1035      have := (CofinalWrapping.inter_oneStrand hn hd p h₁ _).mp D.property</span>
+<span id="L1036">1036      exact (CofinalWrapping.generator_oneStrand hn hd p r h₂ _).mpr (by omega)</span>
+<span id="L1037">1037    exact ⟨hi, hi&#x27;, hg, hg&#x27;, ⟨fun D ↦ ⟨D.val, (grow D).inter⟩,</span>
+<span id="L1038">1038      fun _ _ h ↦ Subtype.ext (congrArg</span>
+<span id="L1039">1039        (fun x : {D // IsInter (S.L 2) (Wrapped.straight hs c) D} ↦ x.val) h)⟩,</span>
+<span id="L1040">1040      fun D ↦ ⟨rfl, grow D⟩⟩</span>
+<span id="L1041">1041  </span>
+<span id="L1042">1042  end OneStrandStages</span>
+<span id="L1043">1043  </span>
+<span id="L1044">1044  </span>
+<span id="L1045">1045  /-- With at most one black point per vertex, no two distinct black strands</span>
+<span id="L1046">1046  have the same label. Red crossings do not enter this filtration. -/</span>
+<span id="L1047">1047  theorem Diag.sameCross_eq_zero_of_le_one {G : FramedQuiver} (hd : ∀ i, G.d i ≤ 1)</span>
+<span id="L1048">1048      (D : Diag G) (c c&#x27; : Config G) : D.sameCross c c&#x27; = 0 := by</span>
+<span id="L1049">1049    unfold Diag.sameCross</span>
+<span id="L1050">1050    apply Finset.sum_eq_zero</span>
+<span id="L1051">1051    intro x hx</span>
+<span id="L1052">1052    obtain ⟨hp, he⟩ := Finset.mem_filter.mp hx</span>
+<span id="L1053">1053    rcases (Finset.mem_filter.mp hp).2 with h | ⟨_, h⟩</span>
+<span id="L1054">1054    · exact (h.ne he).elim</span>
+<span id="L1055">1055    · have := lt_of_lt_of_le x.2.2.isLt (hd x.2.1)</span>
+<span id="L1056">1056      omega</span>
+<span id="L1057">1057  </span>
+<span id="L1058">1058  /-- Continuation in Example 1.7b, also for several vertices with at most one</span>
+<span id="L1059">1059  black point each. Assume the main theorem for these data. There are signs with</span>
+<span id="L1060">1060  which the KLRW category is a wrapped model, and for them two cochains on regular</span>
+<span id="L1061">1061  pairs represent the same class under continuation exactly when their coefficients</span>
+<span id="L1062">1062  agree on every diagram. A chain may traverse a continuation step in either direction. -/</span>
+<span id="L1063">1063  theorem MainTheoremFor.continuation_iff_of_le_one {G : FramedQuiver}</span>
+<span id="L1064">1064      {R : Type} [CommRing R] {η ħ : R} {stop : ℝ}</span>
+<span id="L1065">1065      (h : MainTheoremFor R η ħ G stop) (hd : ∀ i, G.d i ≤ 1) :</span>
+<span id="L1066">1066      ∃ ε : RootSign G stop, ε.IsRealized η ħ ∧ ∀ {c c&#x27; : Config G} (x y : Cochain R stop c c&#x27;),</span>
+<span id="L1067">1067        RegularPair x.fst x.snd → RegularPair y.fst y.snd →</span>
+<span id="L1068">1068          (Relation.EqvGen (ContStep η ħ ε) x y ↔ x.val = y.val) := by</span>
+<span id="L1069">1069    obtain ⟨ε, Φ, hm, hlead, hi⟩ := h</span>
+<span id="L1070">1070    refine ⟨ε, ⟨Φ, hm⟩, ?_⟩</span>
+<span id="L1071">1071    intro c c&#x27; x y hx hy</span>
+<span id="L1072">1072    have hxy : Φ y.fst y.snd = Φ x.fst x.snd := by</span>
+<span id="L1073">1073      funext D</span>
+<span id="L1074">1074      obtain ⟨w, hw⟩ := exists_represents c c&#x27; D</span>
+<span id="L1075">1075      have same (L : Wrapped stop c) (L&#x27; : Wrapped stop c&#x27;) :</span>
+<span id="L1076">1076          Φ L L&#x27; D = cls R η ħ w := by</span>
+<span id="L1077">1077        have hc := hlead L L&#x27; D w hw</span>
+<span id="L1078">1078        rw [Diag.sameCross_eq_zero_of_le_one hd, crossLT_zero, Submodule.mem_bot,</span>
+<span id="L1079">1079          sub_eq_zero] at hc</span>
+<span id="L1080">1080        exact hc</span>
+<span id="L1081">1081      exact (same y.fst y.snd).trans (same x.fst x.snd).symm</span>
+<span id="L1082">1082    constructor</span>
+<span id="L1083">1083    · intro hrel</span>
+<span id="L1084">1084      have he := Cochain.eval_eq_of_eqvGen hm hrel</span>
+<span id="L1085">1085      change Finsupp.linearCombination R (Φ x.fst x.snd) x.val =</span>
+<span id="L1086">1086        Finsupp.linearCombination R (Φ y.fst y.snd) y.val at he</span>
+<span id="L1087">1087      rw [hxy] at he</span>
+<span id="L1088">1088      have hinj : Function.Injective (Finsupp.linearCombination R (Φ x.fst x.snd)) :=</span>
+<span id="L1089">1089        hi x.fst x.snd</span>
+<span id="L1090">1090      exact hinj he</span>
+<span id="L1091">1091    · intro he</span>
+<span id="L1092">1092      apply hm.detect x y hx hy</span>
+<span id="L1093">1093      change Finsupp.linearCombination R (Φ x.fst x.snd) x.val =</span>
+<span id="L1094">1094        Finsupp.linearCombination R (Φ y.fst y.snd) y.val</span>
+<span id="L1095">1095      rw [hxy, he]</span>
+<span id="L1096">1096  </span>
+<span id="L1097">1097  /-! ### Two ways to exchange two black points on the cylinder -/</span>
+<span id="L1098">1098  </span>
+<span id="L1099">1099  section CylinderMoves</span>
+<span id="L1100">1100  </span>
+<span id="L1101">1101  variable {G : FramedQuiver} {c : Config G}</span>
+<span id="L1102">1102  variable {R : Type} [CommRing R] (η ħ : R)</span>
+<span id="L1103">1103  </span>
+<span id="L1104">1104  private theorem taut_single_move {D : Diag G} (h : D.totalCross c c ≤ 1) :</span>
+<span id="L1105">1105      Word.IsTaut (moveW D h) D (D.totalCross c c) := by</span>
+<span id="L1106">1106    have ht := Word.IsTaut.cons _ Diag.one D 0 h (.nil c) (by simp)</span>
+<span id="L1107">1107    simpa only [Category.id_comp, Diag.one_comp, zero_add] using ht</span>
+<span id="L1108">1108  </span>
+<span id="L1109">1109  private theorem taut_identity {w : Word c c} (h : w.IsTaut Diag.one 0) :</span>
+<span id="L1110">1110      cls R η ħ w = 𝟙 (klrwObj R η ħ c) := by</span>
+<span id="L1111">1111    have hn : ¬ Diag.one.Special c c := by</span>
+<span id="L1112">1112      rintro ⟨p, q, _, _, hq, _⟩</span>
+<span id="L1113">1113      simpa using hq.cross_eq_one</span>
+<span id="L1114">1114    have he := functor_map_rel R η ħ (Rel.isotopy w _ Diag.one 0 (by decide) h (.nil c) hn)</span>
+<span id="L1115">1115    rw [Functor.map_sub, sub_eq_zero] at he</span>
+<span id="L1116">1116    exact he.trans (cls_nil R η ħ c)</span>
+<span id="L1117">1117  </span>
+<span id="L1118">1118  private theorem vertical_move {D : Diag G} {h : D.totalCross c c ≤ 1} (he : D = Diag.one) :</span>
+<span id="L1119">1119      cls R η ħ (moveW D h) = 𝟙 (klrwObj R η ħ c) := by</span>
+<span id="L1120">1120    subst D</span>
+<span id="L1121">1121    apply taut_identity</span>
+<span id="L1122">1122    simpa only [Diag.totalCross_one] using taut_single_move h</span>
+<span id="L1123">1123  </span>
+<span id="L1124">1124  /-- A pair of crossing-free moves with opposite paths composes to the identity</span>
+<span id="L1125">1125  in the diagram category over any coefficient ring. -/</span>
+<span id="L1126">1126  theorem cls_cancel_moves {D E : Diag G} (h : D.totalCross c c = 0)</span>
+<span id="L1127">1127      (k : E.totalCross c c = 0) (he : D.comp E = Diag.one) :</span>
+<span id="L1128">1128      cls R η ħ (moveW D (h.trans_le (Nat.zero_le 1))) ≫</span>
+<span id="L1129">1129        cls R η ħ (moveW E (k.trans_le (Nat.zero_le 1))) = 𝟙 (klrwObj R η ħ c) := by</span>
+<span id="L1130">1130    rw [← cls_comp]</span>
+<span id="L1131">1131    apply taut_identity</span>
+<span id="L1132">1132    have hh := taut_single_move (h.trans_le (Nat.zero_le 1))</span>
+<span id="L1133">1133    have ht := Word.IsTaut.cons _ D E _ (k.trans_le (Nat.zero_le 1)) hh (by simp [he, h, k])</span>
+<span id="L1134">1134    simpa only [he, h, k, add_zero] using ht</span>
+<span id="L1135">1135  </span>
+<span id="L1136">1136  /-- On any crossing-free move the dot follows the strand, even across the cut. -/</span>
+<span id="L1137">1137  theorem cls_slide_of_zero_cross {D : Diag G} (h : D.totalCross c c = 0) (p : Strand G) :</span>
+<span id="L1138">1138      let f := cls R η ħ (moveW D (h.trans_le (Nat.zero_le 1)))</span>
+<span id="L1139">1139      cls R η ħ (dotW c p) ≫ f = f ≫ cls R η ħ (dotW c (D.act p)) := by</span>
+<span id="L1140">1140    have he := functor_map_rel R η ħ (Rel.dot_slide D (h.trans_le (Nat.zero_le 1)) p</span>
+<span id="L1141">1141      fun q _ _ ↦ Nat.eq_zero_of_le_zero ((D.cross_le_totalCross c c p q).trans_eq h))</span>
+<span id="L1142">1142    rw [Functor.map_sub, sub_eq_zero] at he</span>
+<span id="L1143">1143    dsimp only</span>
+<span id="L1144">1144    rw [← cls_comp, ← cls_comp]</span>
+<span id="L1145">1145    exact he</span>
+<span id="L1146">1146  </span>
+<span id="L1147">1147  /-- The two points have the same label. The larger angle is on the left. -/</span>
+<span id="L1148">1148  def exchangeLeft : Strand (oneVertex 2) := ⟨(0 : Fin 1), (0 : Fin 2)⟩</span>
+<span id="L1149">1149  </span>
+<span id="L1150">1150  /-- The second point of the two-strand configuration. -/</span>
+<span id="L1151">1151  def exchangeRight : Strand (oneVertex 2) := ⟨(0 : Fin 1), (1 : Fin 2)⟩</span>
+<span id="L1152">1152  </span>
+<span id="L1153">1153  /-- Exchange the two endpoints, lifting their new angles by m and n full turns.</span>
+<span id="L1154">1154  The swap within the cut interval has (m,n) = (0,0). For antipodal points a</span>
+<span id="L1155">1155  positive half turn has (m,n) = (1,0) and the reverse has (m,n) = (0,−1). -/</span>
+<span id="L1156">1156  def cylinderExchange (m n : ℤ) : Diag (oneVertex 2) :=</span>
+<span id="L1157">1157    ⟨fun _ ↦ Equiv.swap (0 : Fin 2) (1 : Fin 2),</span>
+<span id="L1158">1158      fun p ↦ if p.2.val = 0 then m else n⟩</span>
+<span id="L1159">1159  </span>
+<span id="L1160">1160  private theorem two_black_cross (D : Diag (oneVertex 2)) (a : Config (oneVertex 2)) :</span>
+<span id="L1161">1161      D.totalCross a a = D.cross a a exchangeLeft exchangeRight := by</span>
+<span id="L1162">1162    have hp : strandPairs (oneVertex 2) = {(exchangeLeft, exchangeRight)} := by decide</span>
+<span id="L1163">1163    have he : IsEmpty (oneVertex 2).Red := inferInstanceAs (IsEmpty Empty)</span>
+<span id="L1164">1164    simp [Diag.totalCross, hp]</span>
+<span id="L1165">1165  </span>
+<span id="L1166">1166  variable {a : Config (oneVertex 2)} (ha : a.ang exchangeRight &lt; a.ang exchangeLeft)</span>
+<span id="L1167">1167  </span>
+<span id="L1168">1168  private theorem exchange_level (h : a.ang exchangeRight &lt; a.ang exchangeLeft) :</span>
+<span id="L1169">1169      level (a.ang exchangeLeft - a.ang exchangeRight) = 0 := by</span>
+<span id="L1170">1170    rw [level, Int.floor_eq_zero_iff]</span>
+<span id="L1171">1171    exact ⟨div_nonneg (sub_nonneg.mpr h.le) Real.two_pi_pos.le,</span>
+<span id="L1172">1172      (div_lt_one Real.two_pi_pos).2</span>
+<span id="L1173">1173        ((sub_le_self _ (a.ang_mem exchangeRight).1).trans_lt (a.ang_mem exchangeLeft).2)⟩</span>
+<span id="L1174">1174  </span>
+<span id="L1175">1175  include ha in</span>
+<span id="L1176">1176  theorem cylinderExchange_signed (m n : ℤ) :</span>
+<span id="L1177">1177      (cylinderExchange m n).signed a a exchangeLeft exchangeRight = m - n - 1 := by</span>
+<span id="L1178">1178    have ht : (cylinderExchange m n).top a exchangeLeft -</span>
+<span id="L1179">1179        (cylinderExchange m n).top a exchangeRight =</span>
+<span id="L1180">1180        -(a.ang exchangeLeft - a.ang exchangeRight) + 2 * π * (m - n : ℤ) := by</span>
+<span id="L1181">1181      change a.ang exchangeRight + 2 * π * m - (a.ang exchangeLeft + 2 * π * n) = _</span>
+<span id="L1182">1182      push_cast</span>
+<span id="L1183">1183      ring</span>
+<span id="L1184">1184    have hne : exchangeLeft ≠ exchangeRight := by decide</span>
+<span id="L1185">1185    rw [Diag.signed, ht, level_add_int, level_neg (a.ang_sub_ne hne), exchange_level ha]</span>
+<span id="L1186">1186    omega</span>
+<span id="L1187">1187  </span>
+<span id="L1188">1188  include ha in</span>
+<span id="L1189">1189  /-- The winding difference is one for each of the two crossing-free exchanges.</span>
+<span id="L1190">1190  Without the extra turn the difference of the lifted angles drops by one level. -/</span>
+<span id="L1191">1191  theorem cylinderExchange_cross (m n : ℤ) :</span>
+<span id="L1192">1192      (cylinderExchange m n).totalCross a a = (m - n - 1).natAbs := by</span>
+<span id="L1193">1193    rw [two_black_cross, ← Diag.natAbs_signed, cylinderExchange_signed ha]</span>
+<span id="L1194">1194  </span>
+<span id="L1195">1195  private theorem exchange_reverse (m n : ℤ) :</span>
+<span id="L1196">1196      (cylinderExchange m n).comp (cylinderExchange (-n) (-m)) = Diag.one := by</span>
+<span id="L1197">1197    apply Diag.ext</span>
+<span id="L1198">1198    · funext i</span>
+<span id="L1199">1199      apply Equiv.ext</span>
+<span id="L1200">1200      change ∀ j : Fin 2, Equiv.swap 0 1 (Equiv.swap 0 1 j) = j</span>
+<span id="L1201">1201      decide</span>
+<span id="L1202">1202    · funext p</span>
+<span id="L1203">1203      rcases (show ∀ q : Strand (oneVertex 2), q = exchangeLeft ∨ q = exchangeRight by decide) p</span>
+<span id="L1204">1204          with rfl | rfl</span>
+<span id="L1205">1205      · exact add_neg_cancel m</span>
+<span id="L1206">1206      · exact add_neg_cancel n</span>
+<span id="L1207">1207  </span>
+<span id="L1208">1208  private theorem exchange_resolved (h : a.ang exchangeRight &lt; a.ang exchangeLeft) :</span>
+<span id="L1209">1209      (cylinderExchange 0 0).resolve a (0 : Fin 1) (0 : Fin 2) (1 : Fin 2) = Diag.one := by</span>
+<span id="L1210">1210    unfold Diag.resolve</span>
+<span id="L1211">1211    rw [show level (a.ang ⟨(0 : Fin 1), (0 : Fin 2)⟩ -</span>
+<span id="L1212">1212      a.ang ⟨(0 : Fin 1), (1 : Fin 2)⟩) = 0 from exchange_level h]</span>
+<span id="L1213">1213    apply Diag.ext</span>
+<span id="L1214">1214    · funext i</span>
+<span id="L1215">1215      obtain rfl : i = (0 : Fin 1) := Subsingleton.elim (α := Fin 1) i _</span>
+<span id="L1216">1216      apply Equiv.ext</span>
+<span id="L1217">1217      change ∀ j : Fin 2, Equiv.swap 0 1 (Equiv.swap 0 1 j) = j</span>
+<span id="L1218">1218      decide</span>
+<span id="L1219">1219    · apply funext</span>
+<span id="L1220">1220      decide</span>
+<span id="L1221">1221  </span>
+<span id="L1222">1222  private theorem exchange_correction (h : a.ang exchangeRight &lt; a.ang exchangeLeft)</span>
+<span id="L1223">1223      (hs : (cylinderExchange 0 0).totalCross a a ≤ 1) :</span>
+<span id="L1224">1224      let s := cls R η ħ (moveW (cylinderExchange 0 0) hs)</span>
+<span id="L1225">1225      (cls R η ħ (dotW a exchangeLeft) ≫ s) - (s ≫ cls R η ħ (dotW a exchangeRight)) =</span>
+<span id="L1226">1226        ħ • 𝟙 (klrwObj R η ħ a) := by</span>
+<span id="L1227">1227    have hc : (cylinderExchange 0 0).CrossesRight a a exchangeLeft exchangeRight :=</span>
+<span id="L1228">1228      Diag.crossesRight_iff.2 (by rw [cylinderExchange_signed h]; rfl)</span>
+<span id="L1229">1229    have he := exchange_resolved h</span>
+<span id="L1230">1230    have hr := functor_map_rel R η ħ (Rel.dot_right (cylinderExchange 0 0) hs (0 : Fin 1)</span>
+<span id="L1231">1231      (0 : Fin 2) (1 : Fin 2) (show (0 : Fin 2) ≠ 1 by decide) hc (by simp [he]))</span>
+<span id="L1232">1232    rw [Functor.map_sub, Functor.map_sub, Functor.map_smul, sub_eq_zero] at hr</span>
+<span id="L1233">1233    dsimp only</span>
+<span id="L1234">1234    rw [← cls_comp, ← cls_comp, ← vertical_move η ħ (c := a) (h := by simp [he]) he]</span>
+<span id="L1235">1235    exact hr</span>
+<span id="L1236">1236  </span>
+<span id="L1237">1237  /-- Two exchanges of the same black points in the KLRW category. A positive</span>
+<span id="L1238">1238  half turn of antipodal points is reversed by the negative half turn and</span>
+<span id="L1239">1239  transports both dots. Exchanging them inside the cut interval instead gives</span>
+<span id="L1240">1240  a square-zero morphism and a correction of ħ times the identity when the</span>
+<span id="L1241">1241  left dot crosses from bottom to top. The same formulas hold for arbitrary</span>
+<span id="L1242">1242  positions with the indicated order and the same choices of lifts. -/</span>
+<span id="L1243">1243  theorem two_black_exchanges (h : a.ang exchangeRight &lt; a.ang exchangeLeft) :</span>
+<span id="L1244">1244      let ρ := cls R η ħ (moveW (cylinderExchange 1 0)</span>
+<span id="L1245">1245        ((cylinderExchange_cross h 1 0).trans_le (by decide)))</span>
+<span id="L1246">1246      let ρ&#x27; := cls R η ħ (moveW (cylinderExchange 0 (-1))</span>
+<span id="L1247">1247        ((cylinderExchange_cross h 0 (-1)).trans_le (by decide)))</span>
+<span id="L1248">1248      let s := cls R η ħ (moveW (cylinderExchange 0 0)</span>
+<span id="L1249">1249        ((cylinderExchange_cross h 0 0).trans_le (by decide)))</span>
+<span id="L1250">1250      let x := cls R η ħ (dotW a exchangeLeft)</span>
+<span id="L1251">1251      let y := cls R η ħ (dotW a exchangeRight)</span>
+<span id="L1252">1252      ρ ≫ ρ&#x27; = 𝟙 _ ∧ ρ&#x27; ≫ ρ = 𝟙 _ ∧ x ≫ ρ = ρ ≫ y ∧ y ≫ ρ = ρ ≫ x ∧</span>
+<span id="L1253">1253        s ≫ s = 0 ∧ (x ≫ s) - (s ≫ y) = ħ • 𝟙 (klrwObj R η ħ a) := by</span>
+<span id="L1254">1254    have hρ : (cylinderExchange 1 0).totalCross a a = 0 := cylinderExchange_cross h 1 0</span>
+<span id="L1255">1255    have hi : (cylinderExchange 0 (-1)).totalCross a a = 0 := cylinderExchange_cross h 0 (-1)</span>
+<span id="L1256">1256    have hs : (cylinderExchange 0 0).totalCross a a ≤ 1 :=</span>
+<span id="L1257">1257      (cylinderExchange_cross h 0 0).trans_le (by decide)</span>
+<span id="L1258">1258    have ht : (cylinderExchange 0 0).cross a a exchangeLeft exchangeRight = 1 := by</span>
+<span id="L1259">1259      rw [← two_black_cross, cylinderExchange_cross h]</span>
+<span id="L1260">1260      rfl</span>
+<span id="L1261">1261    refine ⟨cls_cancel_moves η ħ hρ hi (by simpa using exchange_reverse 1 0),</span>
+<span id="L1262">1262      cls_cancel_moves η ħ hi hρ (by simpa using exchange_reverse 0 (-1)),</span>
+<span id="L1263">1263      cls_slide_of_zero_cross η ħ hρ exchangeLeft, cls_slide_of_zero_cross η ħ hρ exchangeRight,</span>
+<span id="L1264">1264      ?_, exchange_correction η ħ h hs⟩</span>
+<span id="L1265">1265    have hd : (cylinderExchange 0 0).comp (cylinderExchange 0 0) = Diag.one := by</span>
+<span id="L1266">1266      simpa using exchange_reverse 0 0</span>
+<span id="L1267">1267    have hr := functor_map_rel R η ħ (Rel.bigon_same _ _ hs hs exchangeLeft exchangeRight</span>
+<span id="L1268">1268      (by decide) rfl ht (by simp [hd]))</span>
+<span id="L1269">1269    rw [← cls_comp]</span>
+<span id="L1270">1270    exact hr</span>
+<span id="L1271">1271  </span>
+<span id="L1272">1272  end CylinderMoves</span>
+<span id="L1273">1273  </span>
+<span id="L1274">1274  /-! ### One turn and its reverse with a matching red point -/</span>
+<span id="L1275">1275  </span>
+<span id="L1276">1276  section RedTurns</span>
+<span id="L1277">1277  </span>
+<span id="L1278">1278  /-- The black point goes around the cylinder k times. The red point stays at angle zero. -/</span>
+<span id="L1279">1279  def redWinding (k : ℤ) : Diag oneRed := (windDiag (G := oneRed) (fun _ ↦ k) 0).toDiag</span>
+<span id="L1280">1280  </span>
+<span id="L1281">1281  theorem redWinding_cross (a : Config oneRed) (k : ℤ) :</span>
+<span id="L1282">1282      (redWinding k).totalCross a a = k.natAbs := by</span>
+<span id="L1283">1283    have hp : strandPairs oneRed = ∅ := by decide</span>
+<span id="L1284">1284    have hu : (Finset.univ : Finset (Strand oneRed)) =</span>
+<span id="L1285">1285        {⟨(0 : Fin 1), (0 : Fin 1)⟩} := by decide</span>
+<span id="L1286">1286    have ht : ∀ f : oneRed.Red → ℕ, ∑ r, f r = f () := fun f ↦ Fintype.sum_unique (ι := Unit) f</span>
+<span id="L1287">1287    simp only [Diag.totalCross, hp, Finset.sum_empty, hu, Finset.sum_singleton, ht,</span>
+<span id="L1288">1288      oneRed_crossRed, zero_add]</span>
+<span id="L1289">1289    rfl</span>
+<span id="L1290">1290  </span>
+<span id="L1291">1291  /-- Example 1.7b in the diagram category, over any coefficient ring. The</span>
+<span id="L1292">1292  two undotted turns of opposite signs, in either order, compose to η times</span>
+<span id="L1293">1293  one dot on the vertical strand. This uses the red bigon relation. -/</span>
+<span id="L1294">1294  theorem cls_oppositeRedTurns {R : Type} [CommRing R] (η ħ : R)</span>
+<span id="L1295">1295      (a : Config oneRed) (p : Strand oneRed) (k : ℤ) (hk : k.natAbs = 1) :</span>
+<span id="L1296">1296      cls R η ħ (moveW (redWinding k) ((redWinding_cross a k).trans hk).le) ≫</span>
+<span id="L1297">1297        cls R η ħ (moveW (redWinding (-k))</span>
+<span id="L1298">1298          ((redWinding_cross a (-k)).trans ((Int.natAbs_neg k).trans hk)).le) =</span>
+<span id="L1299">1299        η • cls R η ħ (dotW a p) := by</span>
+<span id="L1300">1300    have hv : (redWinding k).comp (redWinding (-k)) = Diag.one := by</span>
+<span id="L1301">1301      apply Diag.ext</span>
+<span id="L1302">1302      · funext i</span>
+<span id="L1303">1303        exact one_mul (1 : Equiv.Perm (Fin (oneRed.d i)))</span>
+<span id="L1304">1304      · funext _q</span>
+<span id="L1305">1305        exact add_neg_cancel k</span>
+<span id="L1306">1306    have hd := ((redWinding_cross a k).trans hk).le</span>
+<span id="L1307">1307    have he := ((redWinding_cross a (-k)).trans ((Int.natAbs_neg k).trans hk)).le</span>
+<span id="L1308">1308    have h0 : ((redWinding k).comp (redWinding (-k))).totalCross a a = 0 := by simp [hv]</span>
+<span id="L1309">1309    have hred : (redWinding k).crossRed a a p () = 1 := by rw [oneRed_crossRed]; exact hk</span>
+<span id="L1310">1310    have hr := functor_map_rel R η ħ (Rel.bigon_red _ _ hd he p ()</span>
+<span id="L1311">1311      (Subsingleton.elim (α := Fin 1) _ _) hred h0 (h0.trans_le (Nat.zero_le 1)))</span>
+<span id="L1312">1312    rw [Functor.map_sub, Functor.map_smul, sub_eq_zero] at hr</span>
+<span id="L1313">1313    rw [← cls_comp]</span>
+<span id="L1314">1314    refine Eq.trans hr ?_</span>
+<span id="L1315">1315    change η • cls R η ħ (dotW a p ≫ moveW _ (h0.trans_le (Nat.zero_le 1))) = _</span>
+<span id="L1316">1316    rw [cls_comp, vertical_move η ħ hv, Category.comp_id]</span>
+<span id="L1317">1317  </span>
+<span id="L1318">1318  end RedTurns</span>
+<span id="L1319">1319  </span>
+<span id="L1320">1320  end Coulomb</span>
+<span id="L1321">1321  </span>
+<span id="L1322">1322  end</span></pre>

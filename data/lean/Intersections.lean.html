@@ -1,0 +1,657 @@
+<!doctype html><meta charset="utf-8"><title>Intersections.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import CoulombFloer.Wrapped</span>
+<span id="L9">   9  public import Mathlib.Analysis.Calculus.MeanValue</span>
+<span id="L10">  10  public import Mathlib.Analysis.SpecialFunctions.SmoothTransition</span>
+<span id="L11">  11  public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds</span>
+<span id="L12">  12  public import Mathlib.Topology.Algebra.Module.Cardinality</span>
+<span id="L13">  13  public import Mathlib.Tactic</span>
+<span id="L14">  14  </span>
+<span id="L15">  15  /-!</span>
+<span id="L16">  16  # Intersection points of wrapped Lagrangians</span>
+<span id="L17">  17  </span>
+<span id="L18">  18  Proposition 5.10 of the paper: if `T_c^w &gt; T_{c&#x27;}^w`, the map from intersection points to weighted</span>
+<span id="L19">  19  taut strand diagrams is injective, and every diagram is realized for some wrapping. The proof of</span>
+<span id="L20">  20  injectivity uses one fact on real functions. In `ℂ*_y` and in `ℂ*_u` the difference of the two</span>
+<span id="L21">  21  arguments crosses each multiple of `2π` only upwards, so it does so at most once.</span>
+<span id="L22">  22  </span>
+<span id="L23">  23  For the existence of wrappings a single function is added to all the arguments in `ℂ*_y`. The</span>
+<span id="L24">  24  differences between the strands do not change then, so the curves stay in the complement of the root</span>
+<span id="L25">  25  divisors and of the divisors of the arrows for every quiver and every dimension vector. The function</span>
+<span id="L26">  26  is small at the red points and winds many times near the two ends of `ℂ*_y`. In `ℂ*_u` one steep</span>
+<span id="L27">  27  curve is used for all strands.</span>
+<span id="L28">  28  </span>
+<span id="L29">  29  ## Main results</span>
+<span id="L30">  30  </span>
+<span id="L31">  31  * `Coulomb.Wrapped.straight`: the Lagrangian `T_c` itself is a wrapped version of `T_c`.</span>
+<span id="L32">  32  * `Coulomb.isInter_unique`: for `L &gt; L&#x27;` a diagram belongs to at most one intersection point.</span>
+<span id="L33">  33  * `Coulomb.isInter_finite`, `Coulomb.finite_meetsAt`: there are finitely many intersection points.</span>
+<span id="L34">  34  * `Coulomb.exists_positive`: every wrapped version of `T_c` has a further wrapping that is ahead of</span>
+<span id="L35">  35    it and meets it in all diagrams with bounded winding numbers and weights.</span>
+<span id="L36">  36  * `Coulomb.exists_isInter`: every weighted taut strand diagram is realized.</span>
+<span id="L37">  37  * `Coulomb.not_positive_self`: no wrapped version is ahead of itself if there is a strand.</span>
+<span id="L38">  38  -/</span>
+<span id="L39">  39  </span>
+<span id="L40">  40  @[expose] public noncomputable section</span>
+<span id="L41">  41  </span>
+<span id="L42">  42  open Set Filter</span>
+<span id="L43">  43  open scoped ContDiff Real Topology</span>
+<span id="L44">  44  </span>
+<span id="L45">  45  namespace Coulomb</span>
+<span id="L46">  46  </span>
+<span id="L47">  47  /-! ### Lemmas on functions of one real variable -/</span>
+<span id="L48">  48  </span>
+<span id="L49">  49  /-- A differentiable function that has a positive derivative at each of its zeros has at most one</span>
+<span id="L50">  50  zero. -/</span>
+<span id="L51">  51  theorem eq_of_zero_of_deriv_pos {f : ℝ → ℝ} (hf : Differentiable ℝ f)</span>
+<span id="L52">  52      (h : ∀ x, f x = 0 → 0 &lt; deriv f x) {a b : ℝ} (ha : f a = 0) (hb : f b = 0) : a = b := by</span>
+<span id="L53">  53    have key : ∀ a b : ℝ, f a = 0 → f b = 0 → ¬ a &lt; b := by</span>
+<span id="L54">  54      intro a b ha hb hab</span>
+<span id="L55">  55      have hpos : ∀ x ∈ Icc a (b + 1), 0 ≤ f x := by</span>
+<span id="L56">  56        intro x hx</span>
+<span id="L57">  57        have := image_le_of_deriv_right_lt_deriv_boundary (f := fun x ↦ - f x)</span>
+<span id="L58">  58          (f&#x27; := fun x ↦ - deriv f x) (a := a) (b := b + 1) (B := fun _ ↦ 0) (B&#x27; := fun _ ↦ 0)</span>
+<span id="L59">  59          hf.continuous.neg.continuousOn (fun x _ ↦ (hf x).hasDerivAt.neg.hasDerivWithinAt)</span>
+<span id="L60">  60          (by simp [ha]) (fun x ↦ hasDerivAt_const x 0)</span>
+<span id="L61">  61          (fun x _ hx ↦ by simpa using h x (by simpa using hx)) hx</span>
+<span id="L62">  62        simpa using this</span>
+<span id="L63">  63      have hmin : IsLocalMin f b := by</span>
+<span id="L64">  64        filter_upwards [Icc_mem_nhds hab (lt_add_one b)] with x hx</span>
+<span id="L65">  65        rw [hb]</span>
+<span id="L66">  66        exact hpos x hx</span>
+<span id="L67">  67      exact (h b hb).ne&#x27; hmin.deriv_eq_zero</span>
+<span id="L68">  68    exact le_antisymm (not_lt.1 (key b a hb ha)) (not_lt.1 (key a b ha hb))</span>
+<span id="L69">  69  </span>
+<span id="L70">  70  /-- A continuous function that is constant near both ends is bounded. -/</span>
+<span id="L71">  71  theorem exists_abs_le_of_ends {f : ℝ → ℝ} (hf : Continuous f) {R a b : ℝ}</span>
+<span id="L72">  72      (ha : ∀ x ≤ -R, f x = a) (hb : ∀ x ≥ R, f x = b) : ∃ B, ∀ x, |f x| ≤ B := by</span>
+<span id="L73">  73    obtain ⟨B, hB⟩ := (isCompact_Icc (a := -R) (b := R)).exists_bound_of_continuousOn hf.continuousOn</span>
+<span id="L74">  74    refine ⟨max B (max |a| |b|), fun x ↦ ?_⟩</span>
+<span id="L75">  75    rcases le_total x (-R) with h | h</span>
+<span id="L76">  76    · rw [ha x h]; exact (le_max_left _ _).trans (le_max_right _ _)</span>
+<span id="L77">  77    rcases le_total R x with h&#x27; | h&#x27;</span>
+<span id="L78">  78    · rw [hb x h&#x27;]; exact (le_max_right _ _).trans (le_max_right _ _)</span>
+<span id="L79">  79    · exact (hB x ⟨h, h&#x27;⟩).trans (le_max_left _ _)</span>
+<span id="L80">  80  </span>
+<span id="L81">  81  theorem deriv_smoothTransition_pos {x : ℝ} (h₀ : 0 &lt; x) (h₁ : x &lt; 1) :</span>
+<span id="L82">  82      0 &lt; deriv Real.smoothTransition x := by</span>
+<span id="L83">  83    have key : ∀ y : ℝ, 0 &lt; y → ∃ e &gt; 0, HasDerivAt expNegInvGlue e y := by</span>
+<span id="L84">  84      intro y hy</span>
+<span id="L85">  85      refine ⟨Real.exp (-y⁻¹) * (y ^ 2)⁻¹, by positivity, ?_⟩</span>
+<span id="L86">  86      have h := ((hasDerivAt_inv hy.ne&#x27;).neg).exp</span>
+<span id="L87">  87      refine (h.congr_of_eventuallyEq ?_).congr_deriv (by simp)</span>
+<span id="L88">  88      filter_upwards [Ioi_mem_nhds hy] with z hz</span>
+<span id="L89">  89      simp [expNegInvGlue, not_le.2 (mem_Ioi.1 hz)]</span>
+<span id="L90">  90    obtain ⟨e, he, hd⟩ := key x h₀</span>
+<span id="L91">  91    obtain ⟨e&#x27;, he&#x27;, hd&#x27;⟩ := key (1 - x) (by linarith)</span>
+<span id="L92">  92    have hd&#x27;&#x27; : HasDerivAt (fun y ↦ expNegInvGlue (1 - y)) (-e&#x27;) x := by</span>
+<span id="L93">  93      simpa using hd&#x27;.comp_const_sub 1 x</span>
+<span id="L94">  94    have h := hd.div (hd.add hd&#x27;&#x27;) (Real.smoothTransition.pos_denom x).ne&#x27;</span>
+<span id="L95">  95    have h2 : HasDerivAt Real.smoothTransition _ x := h</span>
+<span id="L96">  96    rw [h2.deriv]</span>
+<span id="L97">  97    have p := expNegInvGlue.pos_of_pos h₀</span>
+<span id="L98">  98    have p&#x27; := expNegInvGlue.pos_of_pos (sub_pos.2 h₁)</span>
+<span id="L99">  99    refine div_pos ?_ (pow_pos (Real.smoothTransition.pos_denom x) 2)</span>
+<span id="L100"> 100    have : 0 &lt; e * expNegInvGlue (1 - x) + expNegInvGlue x * e&#x27; := by positivity</span>
+<span id="L101"> 101    simp only [Pi.add_apply]</span>
+<span id="L102"> 102    linarith</span>
+<span id="L103"> 103  </span>
+<span id="L104"> 104  /-- The smooth step from `0` to `1` on the interval `[u, v]`. -/</span>
+<span id="L105"> 105  def step (u v x : ℝ) : ℝ := Real.smoothTransition ((x - u) / (v - u))</span>
+<span id="L106"> 106  </span>
+<span id="L107"> 107  section step</span>
+<span id="L108"> 108  variable {u v x : ℝ}</span>
+<span id="L109"> 109  </span>
+<span id="L110"> 110  theorem contDiff_step (u v : ℝ) : ContDiff ℝ ∞ (step u v) :=</span>
+<span id="L111"> 111    Real.smoothTransition.contDiff.comp ((contDiff_id.sub contDiff_const).div_const _)</span>
+<span id="L112"> 112  </span>
+<span id="L113"> 113  theorem differentiable_step (u v : ℝ) : Differentiable ℝ (step u v) :=</span>
+<span id="L114"> 114    (contDiff_step u v).differentiable (by simp)</span>
+<span id="L115"> 115  </span>
+<span id="L116"> 116  theorem step_eq_zero (h : u &lt; v) (hx : x ≤ u) : step u v x = 0 :=</span>
+<span id="L117"> 117    Real.smoothTransition.zero_of_nonpos</span>
+<span id="L118"> 118      (div_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith))</span>
+<span id="L119"> 119  </span>
+<span id="L120"> 120  theorem step_eq_one (h : u &lt; v) (hx : v ≤ x) : step u v x = 1 :=</span>
+<span id="L121"> 121    Real.smoothTransition.one_of_one_le ((one_le_div (by linarith)).2 (by linarith))</span>
+<span id="L122"> 122  </span>
+<span id="L123"> 123  theorem step_nonneg (u v x : ℝ) : 0 ≤ step u v x := Real.smoothTransition.nonneg _</span>
+<span id="L124"> 124  </span>
+<span id="L125"> 125  theorem step_le_one (u v x : ℝ) : step u v x ≤ 1 := Real.smoothTransition.le_one _</span>
+<span id="L126"> 126  </span>
+<span id="L127"> 127  theorem monotone_step (h : u &lt; v) : Monotone (step u v) := fun x y hxy ↦</span>
+<span id="L128"> 128    Real.smoothTransition.monotone (div_le_div_of_nonneg_right (by linarith) (by linarith))</span>
+<span id="L129"> 129  </span>
+<span id="L130"> 130  theorem deriv_step_nonneg (h : u &lt; v) (x : ℝ) : 0 ≤ deriv (step u v) x :=</span>
+<span id="L131"> 131    (monotone_step h).deriv_nonneg</span>
+<span id="L132"> 132  </span>
+<span id="L133"> 133  theorem deriv_step_pos (h : u &lt; v) (hx : x ∈ Ioo u v) : 0 &lt; deriv (step u v) x := by</span>
+<span id="L134"> 134    have h&#x27; : 0 &lt; v - u := by linarith</span>
+<span id="L135"> 135    have hp : 0 &lt; deriv Real.smoothTransition ((x - u) / (v - u)) :=</span>
+<span id="L136"> 136      deriv_smoothTransition_pos (div_pos (by linarith [hx.1]) h&#x27;)</span>
+<span id="L137"> 137        ((div_lt_one h&#x27;).2 (by linarith [hx.2]))</span>
+<span id="L138"> 138    have hs : HasDerivAt Real.smoothTransition _ ((x - u) / (v - u)) :=</span>
+<span id="L139"> 139      ((Real.smoothTransition.contDiff (n := 1)).differentiable (by simp) _).hasDerivAt</span>
+<span id="L140"> 140    have hc := hs.comp x (((hasDerivAt_id x).sub_const u).div_const (v - u))</span>
+<span id="L141"> 141    have hc&#x27; : HasDerivAt (step u v) _ x := hc</span>
+<span id="L142"> 142    rw [hc&#x27;.deriv]</span>
+<span id="L143"> 143    positivity</span>
+<span id="L144"> 144  </span>
+<span id="L145"> 145  end step</span>
+<span id="L146"> 146  </span>
+<span id="L147"> 147  variable {G : FramedQuiver} {stop : ℝ} {c c&#x27; : Config G}</span>
+<span id="L148"> 148  </span>
+<span id="L149"> 149  /-! ### The Lagrangian of a configuration -/</span>
+<span id="L150"> 150  </span>
+<span id="L151"> 151  theorem sameSide_iff {x x₀ : ℝ} :</span>
+<span id="L152"> 152      SameSide x x₀ ↔ 2 * π * level x₀ &lt; x ∧ x &lt; 2 * π * (level x₀ + 1) := by</span>
+<span id="L153"> 153    have hπ : 0 &lt; 2 * π := by positivity</span>
+<span id="L154"> 154    constructor</span>
+<span id="L155"> 155    · rintro ⟨h, h&#x27;⟩</span>
+<span id="L156"> 156      obtain ⟨h1, h2⟩ := Int.floor_eq_iff.1 h&#x27;</span>
+<span id="L157"> 157      rw [le_div_iff₀ hπ] at h1</span>
+<span id="L158"> 158      rw [div_lt_iff₀ hπ] at h2</span>
+<span id="L159"> 159      exact ⟨lt_of_le_of_ne (by linarith) (h _).symm, by linarith⟩</span>
+<span id="L160"> 160    · rintro ⟨h1, h2⟩</span>
+<span id="L161"> 161      refine ⟨fun m hm ↦ ?_, Int.floor_eq_iff.2 ⟨?_, ?_⟩⟩</span>
+<span id="L162"> 162      · rw [hm] at h1 h2</span>
+<span id="L163"> 163        have h1&#x27; : level x₀ &lt; m := by exact_mod_cast lt_of_mul_lt_mul_left h1 hπ.le</span>
+<span id="L164"> 164        have h2&#x27; : m &lt; level x₀ + 1 := by exact_mod_cast lt_of_mul_lt_mul_left h2 hπ.le</span>
+<span id="L165"> 165        omega</span>
+<span id="L166"> 166      · rw [le_div_iff₀ hπ]; linarith</span>
+<span id="L167"> 167      · rw [div_lt_iff₀ hπ]; linarith</span>
+<span id="L168"> 168  </span>
+<span id="L169"> 169  /-- The relation `SameSide` holds on an open set, so small changes preserve it. -/</span>
+<span id="L170"> 170  theorem SameSide.eventually_add {x x₀ : ℝ} (h : SameSide x x₀) :</span>
+<span id="L171"> 171      ∀ᶠ e in 𝓝[&gt;] (0 : ℝ), ∀ t, |t| ≤ e → SameSide (x + t) x₀ := by</span>
+<span id="L172"> 172    obtain ⟨h1, h2⟩ := sameSide_iff.1 h</span>
+<span id="L173"> 173    have hm : 0 &lt; min (x - 2 * π * level x₀) (2 * π * (level x₀ + 1) - x) :=</span>
+<span id="L174"> 174      lt_min (by linarith) (by linarith)</span>
+<span id="L175"> 175    filter_upwards [Ioo_mem_nhdsGT hm] with e he t ht</span>
+<span id="L176"> 176    obtain ⟨h3, h4⟩ := lt_min_iff.1 he.2</span>
+<span id="L177"> 177    obtain ⟨h5, h6⟩ := abs_le.1 ht</span>
+<span id="L178"> 178    exact sameSide_iff.2 ⟨by linarith, by linarith⟩</span>
+<span id="L179"> 179  </span>
+<span id="L180"> 180  /-- Two different points of `[0, 2π)` do not differ by a multiple of `2π`. -/</span>
+<span id="L181"> 181  theorem sameSide_sub_self {x y : ℝ} (hx : x ∈ Ico 0 (2 * π)) (hy : y ∈ Ico 0 (2 * π))</span>
+<span id="L182"> 182      (hxy : x ≠ y) : SameSide (x - y) (x - y) := by</span>
+<span id="L183"> 183    have hπ : 0 &lt; 2 * π := by positivity</span>
+<span id="L184"> 184    refine ⟨fun m hm ↦ hxy ?_, rfl⟩</span>
+<span id="L185"> 185    have h1 : 2 * π * (m : ℝ) &lt; 2 * π * (1 : ℤ) := by push_cast; linarith [hx.2, hy.1]</span>
+<span id="L186"> 186    have h2 : 2 * π * ((-1 : ℤ) : ℝ) &lt; 2 * π * m := by push_cast; linarith [hx.1, hy.2]</span>
+<span id="L187"> 187    have h1&#x27; : m &lt; 1 := by exact_mod_cast lt_of_mul_lt_mul_left h1 hπ.le</span>
+<span id="L188"> 188    have h2&#x27; : -1 &lt; m := by exact_mod_cast lt_of_mul_lt_mul_left h2 hπ.le</span>
+<span id="L189"> 189    obtain rfl : m = 0 := by omega</span>
+<span id="L190"> 190    simp only [Int.cast_zero, mul_zero] at hm</span>
+<span id="L191"> 191    linarith</span>
+<span id="L192"> 192  </span>
+<span id="L193"> 193  /-- The Lagrangian `T_c` of Definition 5.1 itself, as a wrapped version of `T_c` without any</span>
+<span id="L194"> 194  wrapping. The arguments of `y_p` and `u_p` are the constants `c.ang p` and `0`. -/</span>
+<span id="L195"> 195  def Wrapped.straight (h : stop ∈ Ioo 0 (2 * π)) (c : Config G) : Wrapped stop c where</span>
+<span id="L196"> 196    g p _ := c.ang p</span>
+<span id="L197"> 197    h _ _ := 0</span>
+<span id="L198"> 198    contDiff_g _ := contDiff_const</span>
+<span id="L199"> 199    contDiff_h _ := contDiff_const</span>
+<span id="L200"> 200    conical p := ⟨0, c.ang p, c.ang p, 0, 0, ⟨by linarith [h.2], h.1⟩, fun _ _ ↦ ⟨rfl, rfl⟩,</span>
+<span id="L201"> 201      fun _ _ ↦ ⟨rfl, rfl⟩⟩</span>
+<span id="L202"> 202    avoids_strand p q hpq _ _ :=</span>
+<span id="L203"> 203      sameSide_sub_self (c.ang_mem p) (c.ang_mem q) (c.ang_inj.ne hpq)</span>
+<span id="L204"> 204    avoids_red p r _ := sameSide_sub_self (c.ang_mem p) (G.redAng_mem r) (c.ang_ne_red p r)</span>
+<span id="L205"> 205  </span>
+<span id="L206"> 206  /-! ### Intersection points and their diagrams -/</span>
+<span id="L207"> 207  </span>
+<span id="L208"> 208  theorem Wrapped.differentiable_g (L : Wrapped stop c) (p : Strand G) : Differentiable ℝ (L.g p) :=</span>
+<span id="L209"> 209    (L.contDiff_g p).differentiable (by simp)</span>
+<span id="L210"> 210  </span>
+<span id="L211"> 211  theorem Wrapped.differentiable_h (L : Wrapped stop c) (p : Strand G) : Differentiable ℝ (L.h p) :=</span>
+<span id="L212"> 212    (L.contDiff_h p).differentiable (by simp)</span>
+<span id="L213"> 213  </span>
+<span id="L214"> 214  /-- **Proposition 5.10**, injectivity: if `T_c^w &gt; T_{c&#x27;}^w`, then an intersection point is</span>
+<span id="L215"> 215  determined by its weighted taut strand diagram. -/</span>
+<span id="L216"> 216  theorem isInter_unique {L : Wrapped stop c} {L&#x27; : Wrapped stop c&#x27;} (hL : Positive L L&#x27;)</span>
+<span id="L217"> 217      {D : WDiag G} {ρ r ρ&#x27; r&#x27; : Strand G → ℝ} (h : MeetsAt L L&#x27; D ρ r)</span>
+<span id="L218"> 218      (h&#x27; : MeetsAt L L&#x27; D ρ&#x27; r&#x27;) : ρ = ρ&#x27; ∧ r = r&#x27; := by</span>
+<span id="L219"> 219    constructor &lt;;&gt; funext p</span>
+<span id="L220"> 220    · refine eq_of_zero_of_deriv_pos</span>
+<span id="L221"> 221        (f := fun x ↦ L.g p x - L&#x27;.g (D.act p) x - 2 * π * D.wind p)</span>
+<span id="L222"> 222        (((L.differentiable_g p).sub (L&#x27;.differentiable_g _)).sub_const _) (fun x hx ↦ ?_)</span>
+<span id="L223"> 223        (by linarith [h.base p]) (by linarith [h&#x27;.base p])</span>
+<span id="L224"> 224      have := hL.base p (D.act p) rfl x (D.wind p) (by linarith)</span>
+<span id="L225"> 225      rw [deriv_sub_const, deriv_fun_sub (L.differentiable_g p x) (L&#x27;.differentiable_g _ x)]</span>
+<span id="L226"> 226      linarith</span>
+<span id="L227"> 227    · refine eq_of_zero_of_deriv_pos</span>
+<span id="L228"> 228        (f := fun x ↦ L.h p x - L&#x27;.h (D.act p) x + 2 * π * D.wt p)</span>
+<span id="L229"> 229        (((L.differentiable_h p).sub (L&#x27;.differentiable_h _)).add_const _) (fun x hx ↦ ?_)</span>
+<span id="L230"> 230        (by linarith [h.fibre p]) (by linarith [h&#x27;.fibre p])</span>
+<span id="L231"> 231      have := hL.fibre p (D.act p) rfl x (-D.wt p) (by push_cast; linarith)</span>
+<span id="L232"> 232      rw [deriv_add_const, deriv_fun_sub (L.differentiable_h p x) (L&#x27;.differentiable_h _ x)]</span>
+<span id="L233"> 233      linarith</span>
+<span id="L234"> 234  </span>
+<span id="L235"> 235  theorem Wrapped.exists_bound (L : Wrapped stop c) :</span>
+<span id="L236"> 236      ∃ B, ∀ p x, |L.g p x| ≤ B ∧ |L.h p x| ≤ B := by</span>
+<span id="L237"> 237    have key : ∀ p, ∃ B, ∀ x, |L.g p x| ≤ B ∧ |L.h p x| ≤ B := by</span>
+<span id="L238"> 238      intro p</span>
+<span id="L239"> 239      obtain ⟨R, g₀, g₁, h₀, h₁, -, h, h&#x27;⟩ := L.conical p</span>
+<span id="L240"> 240      obtain ⟨B, hB⟩ := exists_abs_le_of_ends (L.contDiff_g p).continuous</span>
+<span id="L241"> 241        (fun x hx ↦ (h x hx).1) (fun x hx ↦ (h&#x27; x hx).1)</span>
+<span id="L242"> 242      obtain ⟨B&#x27;, hB&#x27;⟩ := exists_abs_le_of_ends (L.contDiff_h p).continuous</span>
+<span id="L243"> 243        (fun x hx ↦ (h x hx).2) (fun x hx ↦ (h&#x27; x hx).2)</span>
+<span id="L244"> 244      exact ⟨max B B&#x27;, fun x ↦ ⟨(hB x).trans (le_max_left _ _), (hB&#x27; x).trans (le_max_right _ _)⟩⟩</span>
+<span id="L245"> 245    choose B hB using key</span>
+<span id="L246"> 246    obtain ⟨M, hM⟩ := (Set.finite_range B).bddAbove</span>
+<span id="L247"> 247    exact ⟨M, fun p x ↦ ⟨(hB p x).1.trans (hM ⟨p, rfl⟩), (hB p x).2.trans (hM ⟨p, rfl⟩)⟩⟩</span>
+<span id="L248"> 248  </span>
+<span id="L249"> 249  /-- There are finitely many weighted diagrams with bounded winding numbers and weights. -/</span>
+<span id="L250"> 250  theorem finite_setOf_wDiag_le (G : FramedQuiver) (N : ℕ) :</span>
+<span id="L251"> 251      {D : WDiag G | ∀ p, |D.wind p| ≤ N ∧ D.wt p ≤ N}.Finite := by</span>
+<span id="L252"> 252    have h : ((univ : Set (∀ i, Equiv.Perm (Fin (G.d i)))) ×ˢ</span>
+<span id="L253"> 253        ((Set.pi univ fun _ : Strand G ↦ Icc (-(N : ℤ)) N) ×ˢ</span>
+<span id="L254"> 254          (Set.pi univ fun _ : Strand G ↦ Iic N))).Finite :=</span>
+<span id="L255"> 255      finite_univ.prod ((Set.Finite.pi fun _ ↦ finite_Icc _ _).prod</span>
+<span id="L256"> 256        (Set.Finite.pi fun _ ↦ finite_Iic _))</span>
+<span id="L257"> 257    refine (h.preimage (f := fun D : WDiag G ↦ (D.perm, D.wind, D.wt)) ?_).subset ?_</span>
+<span id="L258"> 258    · intro D _ E _ hDE</span>
+<span id="L259"> 259      simp only [Prod.mk.injEq] at hDE</span>
+<span id="L260"> 260      exact WDiag.ext hDE.1 hDE.2.1 hDE.2.2</span>
+<span id="L261"> 261    · intro D hD</span>
+<span id="L262"> 262      exact ⟨trivial, fun p _ ↦ abs_le.1 (hD p).1, fun p _ ↦ (hD p).2⟩</span>
+<span id="L263"> 263  </span>
+<span id="L264"> 264  /-- Two wrapped Lagrangians meet in finitely many diagrams. The relation `L &gt; L&#x27;` is not needed for</span>
+<span id="L265"> 265  this. Together with `isInter_unique` it says that `T_c^w` and `T_{c&#x27;}^w` have finitely many</span>
+<span id="L266"> 266  intersection points if `T_c^w &gt; T_{c&#x27;}^w`. -/</span>
+<span id="L267"> 267  theorem isInter_finite (L : Wrapped stop c) (L&#x27; : Wrapped stop c&#x27;) :</span>
+<span id="L268"> 268      {D | IsInter L L&#x27; D}.Finite := by</span>
+<span id="L269"> 269    obtain ⟨B, hB⟩ := L.exists_bound</span>
+<span id="L270"> 270    obtain ⟨B&#x27;, hB&#x27;⟩ := L&#x27;.exists_bound</span>
+<span id="L271"> 271    obtain ⟨N, hN⟩ := exists_nat_ge (B + B&#x27;)</span>
+<span id="L272"> 272    have hπ : (1 : ℝ) ≤ 2 * π := by linarith [Real.two_le_pi]</span>
+<span id="L273"> 273    refine (finite_setOf_wDiag_le G N).subset ?_</span>
+<span id="L274"> 274    rintro D ⟨ρ, r, h⟩ p</span>
+<span id="L275"> 275    have h1 := abs_le.1 (hB p (ρ p)).1</span>
+<span id="L276"> 276    have h2 := abs_le.1 (hB&#x27; (D.act p) (ρ p)).1</span>
+<span id="L277"> 277    have h3 := abs_le.1 (hB p (r p)).2</span>
+<span id="L278"> 278    have h4 := abs_le.1 (hB&#x27; (D.act p) (r p)).2</span>
+<span id="L279"> 279    constructor</span>
+<span id="L280"> 280    · have h5 : |2 * π * (D.wind p : ℝ)| ≤ N := by</span>
+<span id="L281"> 281        have := h.base p</span>
+<span id="L282"> 282        exact abs_le.2 ⟨by linarith, by linarith⟩</span>
+<span id="L283"> 283      rw [abs_mul, abs_of_pos (by positivity : 0 &lt; 2 * π)] at h5</span>
+<span id="L284"> 284      have h6 : |(D.wind p : ℝ)| ≤ N :=</span>
+<span id="L285"> 285        (le_mul_of_one_le_left (abs_nonneg _) hπ).trans h5</span>
+<span id="L286"> 286      exact_mod_cast h6</span>
+<span id="L287"> 287    · have h5 : 2 * π * (D.wt p : ℝ) ≤ N := by</span>
+<span id="L288"> 288        have := h.fibre p</span>
+<span id="L289"> 289        linarith</span>
+<span id="L290"> 290      have h6 : (D.wt p : ℝ) ≤ N := (le_mul_of_one_le_left (Nat.cast_nonneg _) hπ).trans h5</span>
+<span id="L291"> 291      exact_mod_cast h6</span>
+<span id="L292"> 292  </span>
+<span id="L293"> 293  /-- The set of intersection points of `T_c^w &gt; T_{c&#x27;}^w`, each with its diagram, is finite. -/</span>
+<span id="L294"> 294  theorem finite_meetsAt {L : Wrapped stop c} {L&#x27; : Wrapped stop c&#x27;} (hL : Positive L L&#x27;) :</span>
+<span id="L295"> 295      {x : WDiag G × (Strand G → ℝ) × (Strand G → ℝ) | MeetsAt L L&#x27; x.1 x.2.1 x.2.2}.Finite := by</span>
+<span id="L296"> 296    refine Set.Finite.of_finite_image (f := Prod.fst) ((isInter_finite L L&#x27;).subset ?_) ?_</span>
+<span id="L297"> 297    · rintro _ ⟨x, hx, rfl⟩</span>
+<span id="L298"> 298      exact ⟨_, _, hx⟩</span>
+<span id="L299"> 299    · rintro ⟨D, ρ, r⟩ hx ⟨E, ρ&#x27;, r&#x27;⟩ hy (rfl : D = E)</span>
+<span id="L300"> 300      obtain ⟨rfl, rfl⟩ := isInter_unique hL hx hy</span>
+<span id="L301"> 301      rfl</span>
+<span id="L302"> 302  </span>
+<span id="L303"> 303  /-- If there is a strand, no wrapped version is ahead of itself. -/</span>
+<span id="L304"> 304  theorem not_positive_self [Nonempty (Strand G)] (L : Wrapped stop c) : ¬ Positive L L := by</span>
+<span id="L305"> 305    intro h</span>
+<span id="L306"> 306    obtain ⟨p⟩ := ‹Nonempty (Strand G)›</span>
+<span id="L307"> 307    exact lt_irrefl _ (h.base p p rfl 0 0 (by simp))</span>
+<span id="L308"> 308  </span>
+<span id="L309"> 309  /-! ### Existence of wrappings -/</span>
+<span id="L310"> 310  </span>
+<span id="L311"> 311  /-- A family of strands has common ends: outside `[-R, R]` all arguments are constant. -/</span>
+<span id="L312"> 312  theorem Wrapped.exists_ends (L : Wrapped stop c) :</span>
+<span id="L313"> 313      ∃ g₀ g₁ h₀ h₁ : Strand G → ℝ, (∀ p, h₁ p ∈ Ioo (stop - 2 * π) stop) ∧</span>
+<span id="L314"> 314        ∀ᶠ R in atTop, ∀ p, (∀ x ≤ -R, L.g p x = g₀ p ∧ L.h p x = h₀ p) ∧</span>
+<span id="L315"> 315          ∀ x ≥ R, L.g p x = g₁ p ∧ L.h p x = h₁ p := by</span>
+<span id="L316"> 316    choose R g₀ g₁ h₀ h₁ hs h h&#x27; using L.conical</span>
+<span id="L317"> 317    refine ⟨g₀, g₁, h₀, h₁, hs, eventually_all.2 fun p ↦ ?_⟩</span>
+<span id="L318"> 318    filter_upwards [eventually_ge_atTop (R p)] with S hS</span>
+<span id="L319"> 319    exact ⟨fun x hx ↦ h p x (by linarith), fun x hx ↦ h&#x27; p x (by linarith)⟩</span>
+<span id="L320"> 320  </span>
+<span id="L321"> 321  /-- There are arbitrarily large real numbers outside a countable set. -/</span>
+<span id="L322"> 322  theorem exists_gt_notMem_of_countable {C : Set ℝ} (hC : C.Countable) (K : ℝ) :</span>
+<span id="L323"> 323      ∃ M &gt; K, M ∉ C := by</span>
+<span id="L324"> 324    obtain ⟨M, h, h&#x27;⟩ := (hC.dense_compl ℝ).exists_gt K</span>
+<span id="L325"> 325    exact ⟨M, h&#x27;, h⟩</span>
+<span id="L326"> 326  </span>
+<span id="L327"> 327  theorem deriv_eq_zero_of_const_left {f : ℝ → ℝ} {R a x : ℝ} (h : ∀ x ≤ -R, f x = a)</span>
+<span id="L328"> 328      (hx : x &lt; -R) : deriv f x = 0 := by</span>
+<span id="L329"> 329    have : f =ᶠ[𝓝 x] fun _ ↦ a := by</span>
+<span id="L330"> 330      filter_upwards [Iio_mem_nhds hx] with y hy using h y (le_of_lt hy)</span>
+<span id="L331"> 331    rw [this.deriv_eq, deriv_const]</span>
+<span id="L332"> 332  </span>
+<span id="L333"> 333  theorem deriv_eq_zero_of_const_right {f : ℝ → ℝ} {R a x : ℝ} (h : ∀ x ≥ R, f x = a)</span>
+<span id="L334"> 334      (hx : R &lt; x) : deriv f x = 0 := by</span>
+<span id="L335"> 335    have : f =ᶠ[𝓝 x] fun _ ↦ a := by</span>
+<span id="L336"> 336      filter_upwards [Ioi_mem_nhds hx] with y hy using h y (le_of_lt hy)</span>
+<span id="L337"> 337    rw [this.deriv_eq, deriv_const]</span>
+<span id="L338"> 338  </span>
+<span id="L339"> 339  /-- The argument in `ℂ*_u` of a curve that is ahead of all the curves `L&#x27;.h q`: it increases</span>
+<span id="L340"> 340  steeply from a very negative value to a value below the stop. -/</span>
+<span id="L341"> 341  theorem Wrapped.exists_fibre (L&#x27; : Wrapped stop c&#x27;) (N : ℕ) :</span>
+<span id="L342"> 342      ∃ H : ℝ → ℝ, ContDiff ℝ ∞ H ∧</span>
+<span id="L343"> 343        (∃ S H₀ H₁, H₁ ∈ Ioo (stop - 2 * π) stop ∧ (∀ x ≤ -S, H x = H₀) ∧ ∀ x ≥ S, H x = H₁) ∧</span>
+<span id="L344"> 344        (∀ q x, ∀ m : ℤ, H x - L&#x27;.h q x = 2 * π * m → deriv (L&#x27;.h q) x &lt; deriv H x) ∧</span>
+<span id="L345"> 345        (∀ q, ∀ᶠ x in atTop, L&#x27;.h q x &lt; H x) ∧</span>
+<span id="L346"> 346        ∀ q, ∀ n ≤ N, ∃ x, H x = L&#x27;.h q x - 2 * π * n := by</span>
+<span id="L347"> 347    have hπ : 0 &lt; 2 * π := by positivity</span>
+<span id="L348"> 348    obtain ⟨_, _, h₀, h₁, hs, hR⟩ := L&#x27;.exists_ends</span>
+<span id="L349"> 349    obtain ⟨R, hR, hR0⟩ := (hR.and (eventually_gt_atTop 0)).exists</span>
+<span id="L350"> 350    -- the value near `u = ∞`</span>
+<span id="L351"> 351    obtain ⟨H₁, hH₁, hH₁&#x27;⟩ : ∃ H₁ ∈ Ioo (stop - 2 * π) stop, ∀ q, h₁ q &lt; H₁ := by</span>
+<span id="L352"> 352      have h1 : ∀ᶠ y in 𝓝[&lt;] stop, y ∈ Ioo (stop - 2 * π) stop := Ioo_mem_nhdsLT (by linarith)</span>
+<span id="L353"> 353      have h2 : ∀ᶠ y in 𝓝[&lt;] stop, ∀ q, h₁ q &lt; y := eventually_all.2 fun q ↦ by</span>
+<span id="L354"> 354        filter_upwards [Ioo_mem_nhdsLT (hs q).2] with y hy using hy.1</span>
+<span id="L355"> 355      exact (h1.and h2).exists</span>
+<span id="L356"> 356    have hS : -(R + 1) &lt; R + 1 := by linarith</span>
+<span id="L357"> 357    set σ := step (-(R + 1)) (R + 1) with hσ</span>
+<span id="L358"> 358    -- bounds for the slopes on `[-R, R]`</span>
+<span id="L359"> 359    obtain ⟨κ, hκ, hκ&#x27;⟩ : ∃ κ, 0 &lt; κ ∧ ∀ x ∈ Icc (-R) R, κ ≤ deriv σ x :=</span>
+<span id="L360"> 360      isCompact_Icc.exists_forall_le&#x27;</span>
+<span id="L361"> 361        ((contDiff_step _ _).continuous_deriv (by simp)).continuousOn</span>
+<span id="L362"> 362        fun x hx ↦ deriv_step_pos hS ⟨by linarith [hx.1], by linarith [hx.2]⟩</span>
+<span id="L363"> 363    obtain ⟨K, hK⟩ : ∃ K, ∀ q, ∀ x ∈ Icc (-R) R, deriv (L&#x27;.h q) x ≤ K := by</span>
+<span id="L364"> 364      have : ∀ q, ∃ K, ∀ x ∈ Icc (-R) R, ‖deriv (L&#x27;.h q) x‖ ≤ K := fun q ↦</span>
+<span id="L365"> 365        isCompact_Icc.exists_bound_of_continuousOn</span>
+<span id="L366"> 366          ((L&#x27;.contDiff_h q).continuous_deriv (by simp)).continuousOn</span>
+<span id="L367"> 367      choose K hK using this</span>
+<span id="L368"> 368      obtain ⟨M, hM⟩ := (Set.finite_range K).bddAbove</span>
+<span id="L369"> 369      exact ⟨M, fun q x hx ↦ (le_abs_self _).trans ((hK q x hx).trans (hM ⟨q, rfl⟩))⟩</span>
+<span id="L370"> 370    obtain ⟨B, hB⟩ := (Set.finite_range fun q ↦ H₁ - h₀ q + 2 * π * N).bddAbove</span>
+<span id="L371"> 371    -- the total increase</span>
+<span id="L372"> 372    obtain ⟨M, hM, hMC⟩ := exists_gt_notMem_of_countable</span>
+<span id="L373"> 373      (C := range fun x : Strand G × ℤ ↦ H₁ - h₀ x.1 - 2 * π * x.2) (countable_range _)</span>
+<span id="L374"> 374      (max 0 (max B (K / κ)))</span>
+<span id="L375"> 375    obtain ⟨hM0, hM&#x27;⟩ := max_lt_iff.1 hM</span>
+<span id="L376"> 376    obtain ⟨hMB, hMK⟩ := max_lt_iff.1 hM&#x27;</span>
+<span id="L377"> 377    rw [div_lt_iff₀ hκ] at hMK</span>
+<span id="L378"> 378    have hd : ∀ x, deriv (fun x ↦ H₁ - M * (1 - σ x)) x = M * deriv σ x := fun x ↦ by</span>
+<span id="L379"> 379      have := (((differentiable_step (-(R + 1)) (R + 1) x).hasDerivAt.const_sub 1).const_mul</span>
+<span id="L380"> 380        M).const_sub H₁</span>
+<span id="L381"> 381      rw [this.deriv]; ring</span>
+<span id="L382"> 382    have hl : ∀ x ≤ -(R + 1), H₁ - M * (1 - σ x) = H₁ - M := fun x hx ↦ by</span>
+<span id="L383"> 383      rw [hσ, step_eq_zero hS hx]; ring</span>
+<span id="L384"> 384    have hr : ∀ x ≥ R + 1, H₁ - M * (1 - σ x) = H₁ := fun x hx ↦ by</span>
+<span id="L385"> 385      rw [hσ, step_eq_one hS hx]; ring</span>
+<span id="L386"> 386    refine ⟨fun x ↦ H₁ - M * (1 - σ x),</span>
+<span id="L387"> 387      contDiff_const.sub (contDiff_const.mul (contDiff_const.sub (contDiff_step _ _))),</span>
+<span id="L388"> 388      ⟨R + 1, H₁ - M, H₁, hH₁, hl, hr⟩, ?_, ?_, ?_⟩</span>
+<span id="L389"> 389    · intro q x m hm</span>
+<span id="L390"> 390      beta_reduce at hm</span>
+<span id="L391"> 391      rw [hd]</span>
+<span id="L392"> 392      rcases le_or_gt x (-(R + 1)) with h | h</span>
+<span id="L393"> 393      · rw [hl x h, ((hR q).1 x (by linarith)).2] at hm</span>
+<span id="L394"> 394        exact absurd ⟨(q, m), by simp only; linarith⟩ hMC</span>
+<span id="L395"> 395      rcases le_or_gt (R + 1) x with h&#x27; | h&#x27;</span>
+<span id="L396"> 396      · rw [hr x h&#x27;, ((hR q).2 x (by linarith)).2] at hm</span>
+<span id="L397"> 397        have h1 := hH₁&#x27; q</span>
+<span id="L398"> 398        have h2 : 2 * π * (0 : ℤ) &lt; 2 * π * m := by push_cast; linarith</span>
+<span id="L399"> 399        have h3 : 2 * π * (m : ℝ) &lt; 2 * π * (1 : ℤ) := by</span>
+<span id="L400"> 400          push_cast; linarith [hH₁.2, (hs q).1]</span>
+<span id="L401"> 401        have h2&#x27; : 0 &lt; m := by exact_mod_cast lt_of_mul_lt_mul_left h2 hπ.le</span>
+<span id="L402"> 402        have h3&#x27; : m &lt; 1 := by exact_mod_cast lt_of_mul_lt_mul_left h3 hπ.le</span>
+<span id="L403"> 403        omega</span>
+<span id="L404"> 404      have hpos : 0 &lt; M * deriv σ x := mul_pos hM0 (deriv_step_pos hS ⟨h, h&#x27;⟩)</span>
+<span id="L405"> 405      rcases lt_or_ge x (-R) with h1 | h1</span>
+<span id="L406"> 406      · rwa [deriv_eq_zero_of_const_left (fun x hx ↦ ((hR q).1 x hx).2) h1]</span>
+<span id="L407"> 407      rcases lt_or_ge R x with h2 | h2</span>
+<span id="L408"> 408      · rwa [deriv_eq_zero_of_const_right (fun x hx ↦ ((hR q).2 x hx).2) h2]</span>
+<span id="L409"> 409      · exact (hK q x ⟨h1, h2⟩).trans_lt</span>
+<span id="L410"> 410          (hMK.trans_le (mul_le_mul_of_nonneg_left (hκ&#x27; x ⟨h1, h2⟩) hM0.le))</span>
+<span id="L411"> 411    · intro q</span>
+<span id="L412"> 412      filter_upwards [eventually_ge_atTop (R + 1)] with x hx</span>
+<span id="L413"> 413      rw [hr x hx, ((hR q).2 x (by linarith)).2]</span>
+<span id="L414"> 414      exact hH₁&#x27; q</span>
+<span id="L415"> 415    · intro q n hn</span>
+<span id="L416"> 416      have hc : Continuous fun x ↦ H₁ - M * (1 - σ x) - L&#x27;.h q x :=</span>
+<span id="L417"> 417        (continuous_const.sub (continuous_const.mul</span>
+<span id="L418"> 418          (continuous_const.sub (contDiff_step _ _).continuous))).sub (L&#x27;.contDiff_h q).continuous</span>
+<span id="L419"> 419      have hB&#x27; := hB ⟨q, rfl⟩</span>
+<span id="L420"> 420      have hn&#x27; : 2 * π * (n : ℝ) ≤ 2 * π * N :=</span>
+<span id="L421"> 421        mul_le_mul_of_nonneg_left (by exact_mod_cast hn) hπ.le</span>
+<span id="L422"> 422      have hn0 : 0 ≤ 2 * π * (n : ℝ) := by positivity</span>
+<span id="L423"> 423      obtain ⟨x, -, hx⟩ := intermediate_value_Icc hS.le hc.continuousOn</span>
+<span id="L424"> 424        (show -(2 * π * (n : ℝ)) ∈ Icc _ _ by</span>
+<span id="L425"> 425          simp only at hB&#x27; ⊢</span>
+<span id="L426"> 426          rw [hl _ le_rfl, hr _ le_rfl, ((hR q).1 _ (by linarith)).2,</span>
+<span id="L427"> 427            ((hR q).2 _ (by linarith)).2]</span>
+<span id="L428"> 428          exact ⟨by linarith, by linarith [hH₁&#x27; q]⟩)</span>
+<span id="L429"> 429      exact ⟨x, by simp only at hx; linarith⟩</span>
+<span id="L430"> 430  </span>
+<span id="L431"> 431  /-- A function that does not take a value in `2πℤ` keeps this property on a bounded interval when a</span>
+<span id="L432"> 432  small constant is added. -/</span>
+<span id="L433"> 433  theorem eventually_add_ne {f : ℝ → ℝ} (hf : Continuous f) (h : ∀ x, ∀ m : ℤ, f x ≠ 2 * π * m)</span>
+<span id="L434"> 434      (R : ℝ) :</span>
+<span id="L435"> 435      ∀ᶠ e in 𝓝[&gt;] (0 : ℝ), ∀ t, |t| ≤ e → ∀ x ∈ Icc (-R) R, ∀ m : ℤ, f x + t ≠ 2 * π * m := by</span>
+<span id="L436"> 436    obtain ⟨δ, hδ, hδ&#x27;⟩ : ∃ δ, 0 &lt; δ ∧ ∀ x ∈ Icc (-R) R, δ ≤ 1 - Real.cos (f x) := by</span>
+<span id="L437"> 437      refine isCompact_Icc.exists_forall_le&#x27; (by fun_prop) fun x _ ↦ ?_</span>
+<span id="L438"> 438      refine sub_pos.2 (lt_of_le_of_ne (Real.cos_le_one _) fun hc ↦ ?_)</span>
+<span id="L439"> 439      obtain ⟨m, hm⟩ := (Real.cos_eq_one_iff _).1 hc</span>
+<span id="L440"> 440      exact h x m (by linarith)</span>
+<span id="L441"> 441    filter_upwards [Ioo_mem_nhdsGT (lt_min one_pos hδ)] with e he t ht x hx m hm</span>
+<span id="L442"> 442    obtain ⟨h1, h2⟩ := lt_min_iff.1 he.2</span>
+<span id="L443"> 443    have h3 : Real.cos (f x) = Real.cos t := by</span>
+<span id="L444"> 444      rw [show f x = m * (2 * π) - t by linarith, Real.cos_int_mul_two_pi_sub]</span>
+<span id="L445"> 445    have h4 := hδ&#x27; x hx</span>
+<span id="L446"> 446    have h5 := Real.one_sub_sq_div_two_le_cos (x := t)</span>
+<span id="L447"> 447    have h6 : t ^ 2 ≤ e ^ 2 := sq_le_sq&#x27; (abs_le.1 ht).1 (abs_le.1 ht).2</span>
+<span id="L448"> 448    nlinarith [he.1]</span>
+<span id="L449"> 449  </span>
+<span id="L450"> 450  /-- A function `φ` that is added to all the arguments `L.g p` at once. It is small where these</span>
+<span id="L451"> 451  arguments vary and at the red points, and it winds around `ℂ*_y` many times near the two ends. The</span>
+<span id="L452"> 452  hypothesis `hL` says that for strands of equal label the curves of `L` and `L&#x27;` are disjoint, or</span>
+<span id="L453"> 453  else parallel. -/</span>
+<span id="L454"> 454  theorem Wrapped.exists_base (L : Wrapped stop c) (L&#x27; : Wrapped stop c&#x27;)</span>
+<span id="L455"> 455      (hL : ∀ p q, p.1 = q.1 → (∀ x, ∀ m : ℤ, L.g p x - L&#x27;.g q x ≠ 2 * π * m) ∨</span>
+<span id="L456"> 456        ∀ x, deriv (L.g p) x = deriv (L&#x27;.g q) x) (N : ℕ) :</span>
+<span id="L457"> 457      ∃ φ : ℝ → ℝ, ContDiff ℝ ∞ φ ∧</span>
+<span id="L458"> 458        (∃ S φ₀ φ₁, (∀ x ≤ -S, φ x = φ₀) ∧ ∀ x ≥ S, φ x = φ₁) ∧</span>
+<span id="L459"> 459        (∀ p r, G.redLab r = p.1 → SameSide (L.g p (G.redRad r) + φ (G.redRad r) - G.redAng r)</span>
+<span id="L460"> 460          (c.ang p - G.redAng r)) ∧</span>
+<span id="L461"> 461        (∀ p q, p.1 = q.1 → ∀ x, ∀ m : ℤ, L.g p x + φ x - L&#x27;.g q x = 2 * π * m →</span>
+<span id="L462"> 462          deriv (L&#x27;.g q) x &lt; deriv (L.g p) x + deriv φ x) ∧</span>
+<span id="L463"> 463        ∀ p q, ∀ n : ℤ, |n| ≤ N → ∃ x, L.g p x + φ x = L&#x27;.g q x + 2 * π * n := by</span>
+<span id="L464"> 464    have hπ : 0 &lt; 2 * π := by positivity</span>
+<span id="L465"> 465    obtain ⟨a₀, a₁, _, _, _, ha⟩ := L.exists_ends</span>
+<span id="L466"> 466    obtain ⟨b₀, b₁, _, _, _, hb⟩ := L&#x27;.exists_ends</span>
+<span id="L467"> 467    have hred : ∀ᶠ R in atTop, ∀ r, |G.redRad r| ≤ R :=</span>
+<span id="L468"> 468      eventually_all.2 fun r ↦ eventually_ge_atTop _</span>
+<span id="L469"> 469    obtain ⟨R, ⟨⟨ha, hb⟩, hred⟩, hR0⟩ :=</span>
+<span id="L470"> 470      (((ha.and hb).and hred).and (eventually_gt_atTop 0)).exists</span>
+<span id="L471"> 471    -- the size of `φ` on `[-R, R]`</span>
+<span id="L472"> 472    obtain ⟨e, ⟨he1, he2⟩, he0⟩ : ∃ e : ℝ, ((∀ p r, G.redLab r = p.1 → ∀ t, |t| ≤ e →</span>
+<span id="L473"> 473        SameSide (L.g p (G.redRad r) - G.redAng r + t) (c.ang p - G.redAng r)) ∧</span>
+<span id="L474"> 474        ∀ p q, (∀ x, ∀ m : ℤ, L.g p x - L&#x27;.g q x ≠ 2 * π * m) →</span>
+<span id="L475"> 475          ∀ t, |t| ≤ e → ∀ x ∈ Icc (-R) R, ∀ m : ℤ, L.g p x - L&#x27;.g q x + t ≠ 2 * π * m) ∧</span>
+<span id="L476"> 476        0 &lt; e := by</span>
+<span id="L477"> 477      refine Eventually.exists (f := 𝓝[&gt;] (0 : ℝ)) (.and (.and ?_ ?_) self_mem_nhdsWithin)</span>
+<span id="L478"> 478      · refine eventually_all.2 fun p ↦ eventually_all.2 fun r ↦ ?_</span>
+<span id="L479"> 479        by_cases h : G.redLab r = p.1</span>
+<span id="L480"> 480        · filter_upwards [(L.avoids_red p r h).eventually_add] with e he _ using he</span>
+<span id="L481"> 481        · exact .of_forall fun _ h&#x27; ↦ absurd h&#x27; h</span>
+<span id="L482"> 482      · refine eventually_all.2 fun p ↦ eventually_all.2 fun q ↦ ?_</span>
+<span id="L483"> 483        by_cases h : ∀ x, ∀ m : ℤ, L.g p x - L&#x27;.g q x ≠ 2 * π * m</span>
+<span id="L484"> 484        · filter_upwards [eventually_add_ne</span>
+<span id="L485"> 485            ((L.contDiff_g p).continuous.sub (L&#x27;.contDiff_g q).continuous) h R] with e he _ using he</span>
+<span id="L486"> 486        · exact .of_forall fun _ h&#x27; ↦ absurd h&#x27; h</span>
+<span id="L487"> 487    -- the size of `φ` near the ends</span>
+<span id="L488"> 488    obtain ⟨B, hB⟩ := (Set.finite_range fun x : Strand G × Strand G ↦</span>
+<span id="L489"> 489      max |a₀ x.1 - b₀ x.2| |a₁ x.1 - b₁ x.2| + 2 * π * N).bddAbove</span>
+<span id="L490"> 490    obtain ⟨M, hM, hMC⟩ := exists_gt_notMem_of_countable</span>
+<span id="L491"> 491      (C := (range fun x : (Strand G × Strand G) × ℤ ↦ a₀ x.1.1 - b₀ x.1.2 - e - 2 * π * x.2) ∪</span>
+<span id="L492"> 492        range fun x : (Strand G × Strand G) × ℤ ↦ 2 * π * x.2 - (a₁ x.1.1 - b₁ x.1.2 + e))</span>
+<span id="L493"> 493      ((countable_range _).union (countable_range _)) (max 0 B)</span>
+<span id="L494"> 494    obtain ⟨hM0, hMB⟩ := max_lt_iff.1 hM</span>
+<span id="L495"> 495    have h0 : -(R + 1) &lt; R + 1 := by linarith</span>
+<span id="L496"> 496    have h1 : -(R + 1) &lt; -R := by linarith</span>
+<span id="L497"> 497    have h2 : R &lt; R + 1 := by linarith</span>
+<span id="L498"> 498    set φ : ℝ → ℝ := fun x ↦ e * (2 * step (-(R + 1)) (R + 1) x - 1) +</span>
+<span id="L499"> 499      M * (step (-(R + 1)) (-R) x + step R (R + 1) x - 1) with hφ</span>
+<span id="L500"> 500    have hd : ∀ x, deriv φ x = e * (2 * deriv (step (-(R + 1)) (R + 1)) x) +</span>
+<span id="L501"> 501        M * (deriv (step (-(R + 1)) (-R)) x + deriv (step R (R + 1)) x) := fun x ↦ by</span>
+<span id="L502"> 502      have hs := fun u v ↦ (differentiable_step u v x).hasDerivAt</span>
+<span id="L503"> 503      exact ((((hs _ _).const_mul 2).sub_const 1).const_mul e |&gt;.add</span>
+<span id="L504"> 504        ((((hs _ _).add (hs _ _)).sub_const 1).const_mul M)).deriv</span>
+<span id="L505"> 505    have hl : ∀ x ≤ -(R + 1), φ x = -e - M := fun x hx ↦ by</span>
+<span id="L506"> 506      simp only [hφ]</span>
+<span id="L507"> 507      rw [step_eq_zero h0 hx, step_eq_zero h1 hx, step_eq_zero h2 (by linarith)]; ring</span>
+<span id="L508"> 508    have hr : ∀ x ≥ R + 1, φ x = e + M := fun x hx ↦ by</span>
+<span id="L509"> 509      simp only [hφ]</span>
+<span id="L510"> 510      rw [step_eq_one h0 hx, step_eq_one h1 (by linarith), step_eq_one h2 hx]; ring</span>
+<span id="L511"> 511    have hm : ∀ x ∈ Icc (-R) R, |φ x| ≤ e := fun x hx ↦ by</span>
+<span id="L512"> 512      simp only [hφ]</span>
+<span id="L513"> 513      rw [step_eq_one h1 hx.1, step_eq_zero h2 hx.2]</span>
+<span id="L514"> 514      have h3 := step_nonneg (-(R + 1)) (R + 1) x</span>
+<span id="L515"> 515      have h4 := step_le_one (-(R + 1)) (R + 1) x</span>
+<span id="L516"> 516      exact abs_le.2 ⟨by nlinarith, by nlinarith⟩</span>
+<span id="L517"> 517    have hpos : ∀ x ∈ Ioo (-(R + 1)) (R + 1), 0 &lt; deriv φ x := fun x hx ↦ by</span>
+<span id="L518"> 518      rw [hd]</span>
+<span id="L519"> 519      have h3 := deriv_step_pos h0 hx</span>
+<span id="L520"> 520      have h4 := deriv_step_nonneg h1 x</span>
+<span id="L521"> 521      have h5 := deriv_step_nonneg h2 x</span>
+<span id="L522"> 522      positivity</span>
+<span id="L523"> 523    have hφc : ContDiff ℝ ∞ φ :=</span>
+<span id="L524"> 524      (contDiff_const.mul ((contDiff_const.mul (contDiff_step _ _)).sub contDiff_const)).add</span>
+<span id="L525"> 525        (contDiff_const.mul (((contDiff_step _ _).add (contDiff_step _ _)).sub contDiff_const))</span>
+<span id="L526"> 526    refine ⟨φ, hφc, ⟨R + 1, -e - M, e + M, hl, hr⟩, ?_, ?_, ?_⟩</span>
+<span id="L527"> 527    · intro p r hpr</span>
+<span id="L528"> 528      have := he1 p r hpr (φ (G.redRad r)) (hm _ (abs_le.1 (hred r)))</span>
+<span id="L529"> 529      rwa [show L.g p (G.redRad r) + φ (G.redRad r) - G.redAng r =</span>
+<span id="L530"> 530        L.g p (G.redRad r) - G.redAng r + φ (G.redRad r) by ring]</span>
+<span id="L531"> 531    · intro p q hpq x m hx</span>
+<span id="L532"> 532      rcases le_or_gt x (-(R + 1)) with h | h</span>
+<span id="L533"> 533      · rw [hl x h, ((ha p).1 x (by linarith)).1, ((hb q).1 x (by linarith)).1] at hx</span>
+<span id="L534"> 534        exact absurd (.inl ⟨((p, q), m), by simp only; linarith⟩) hMC</span>
+<span id="L535"> 535      rcases le_or_gt (R + 1) x with h&#x27; | h&#x27;</span>
+<span id="L536"> 536      · rw [hr x h&#x27;, ((ha p).2 x (by linarith)).1, ((hb q).2 x (by linarith)).1] at hx</span>
+<span id="L537"> 537        exact absurd (.inr ⟨((p, q), m), by simp only; linarith⟩) hMC</span>
+<span id="L538"> 538      have hp := hpos x ⟨h, h&#x27;⟩</span>
+<span id="L539"> 539      rcases lt_or_ge x (-R) with h3 | h3</span>
+<span id="L540"> 540      · rw [deriv_eq_zero_of_const_left (fun x hx ↦ ((ha p).1 x hx).1) h3,</span>
+<span id="L541"> 541          deriv_eq_zero_of_const_left (fun x hx ↦ ((hb q).1 x hx).1) h3]</span>
+<span id="L542"> 542        linarith</span>
+<span id="L543"> 543      rcases lt_or_ge R x with h4 | h4</span>
+<span id="L544"> 544      · rw [deriv_eq_zero_of_const_right (fun x hx ↦ ((ha p).2 x hx).1) h4,</span>
+<span id="L545"> 545          deriv_eq_zero_of_const_right (fun x hx ↦ ((hb q).2 x hx).1) h4]</span>
+<span id="L546"> 546        linarith</span>
+<span id="L547"> 547      rcases hL p q hpq with h5 | h5</span>
+<span id="L548"> 548      · exact absurd (by linarith) (he2 p q h5 (φ x) (hm x ⟨h3, h4⟩) x ⟨h3, h4⟩ m)</span>
+<span id="L549"> 549      · rw [h5 x]</span>
+<span id="L550"> 550        linarith</span>
+<span id="L551"> 551    · intro p q n hn</span>
+<span id="L552"> 552      have hc : Continuous fun x ↦ L.g p x + φ x - L&#x27;.g q x :=</span>
+<span id="L553"> 553        ((L.contDiff_g p).continuous.add hφc.continuous).sub (L&#x27;.contDiff_g q).continuous</span>
+<span id="L554"> 554      have hB&#x27; : max |a₀ p - b₀ q| |a₁ p - b₁ q| + 2 * π * N ≤ B := hB ⟨(p, q), rfl⟩</span>
+<span id="L555"> 555      have h3 := abs_le.1 (le_max_left |a₀ p - b₀ q| |a₁ p - b₁ q|)</span>
+<span id="L556"> 556      have h4 := abs_le.1 (le_max_right |a₀ p - b₀ q| |a₁ p - b₁ q|)</span>
+<span id="L557"> 557      have h5 : |(n : ℝ)| ≤ N := by exact_mod_cast hn</span>
+<span id="L558"> 558      have h6 := mul_le_mul_of_nonneg_left (abs_le.1 h5).1 hπ.le</span>
+<span id="L559"> 559      have h7 := mul_le_mul_of_nonneg_left (abs_le.1 h5).2 hπ.le</span>
+<span id="L560"> 560      obtain ⟨x, -, hx⟩ := intermediate_value_Icc h0.le hc.continuousOn</span>
+<span id="L561"> 561        (show 2 * π * (n : ℝ) ∈ Icc _ _ by</span>
+<span id="L562"> 562          rw [hl _ le_rfl, hr _ le_rfl, ((ha p).1 _ (by linarith)).1,</span>
+<span id="L563"> 563            ((hb q).1 _ (by linarith)).1, ((ha p).2 _ (by linarith)).1,</span>
+<span id="L564"> 564            ((hb q).2 _ (by linarith)).1]</span>
+<span id="L565"> 565          exact ⟨by linarith, by linarith⟩)</span>
+<span id="L566"> 566      exact ⟨x, by beta_reduce at hx; linarith⟩</span>
+<span id="L567"> 567  </span>
+<span id="L568"> 568  /-- The common construction of the existence theorems below. Under the hypothesis `hL` of</span>
+<span id="L569"> 569  `Wrapped.exists_base` a further wrapping of `L` is ahead of `L&#x27;`, and it meets `L&#x27;` in all diagrams</span>
+<span id="L570"> 570  whose winding numbers and weights are at most `N`. -/</span>
+<span id="L571"> 571  theorem Wrapped.exists_positive_of (L : Wrapped stop c) (L&#x27; : Wrapped stop c&#x27;)</span>
+<span id="L572"> 572      (hL : ∀ p q, p.1 = q.1 → (∀ x, ∀ m : ℤ, L.g p x - L&#x27;.g q x ≠ 2 * π * m) ∨</span>
+<span id="L573"> 573        ∀ x, deriv (L.g p) x = deriv (L&#x27;.g q) x) (N : ℕ) :</span>
+<span id="L574"> 574      ∃ L₁ : Wrapped stop c, Positive L₁ L&#x27; ∧</span>
+<span id="L575"> 575        ∀ D : WDiag G, (∀ p, |D.wind p| ≤ N ∧ D.wt p ≤ N) → IsInter L₁ L&#x27; D := by</span>
+<span id="L576"> 576    obtain ⟨φ, hφ, ⟨S, φ₀, φ₁, hφ₀, hφ₁⟩, hred, hpos, hφN⟩ := L.exists_base L&#x27; hL N</span>
+<span id="L577"> 577    obtain ⟨H, hH, ⟨T, H₀, H₁, hs, hH₀, hH₁⟩, hpos&#x27;, hend, hHN⟩ := L&#x27;.exists_fibre N</span>
+<span id="L578"> 578    refine ⟨</span>
+<span id="L579"> 579      { g := fun p x ↦ L.g p x + φ x</span>
+<span id="L580"> 580        h := fun _ ↦ H</span>
+<span id="L581"> 581        contDiff_g := fun p ↦ (L.contDiff_g p).add hφ</span>
+<span id="L582"> 582        contDiff_h := fun _ ↦ hH</span>
+<span id="L583"> 583        conical := fun p ↦ ?_</span>
+<span id="L584"> 584        avoids_strand := fun p q hpq hl x ↦ by</span>
+<span id="L585"> 585          rw [add_sub_add_right_eq_sub]</span>
+<span id="L586"> 586          exact L.avoids_strand p q hpq hl x</span>
+<span id="L587"> 587        avoids_red := hred }, ⟨?_, ?_, ?_⟩, ?_⟩</span>
+<span id="L588"> 588    · obtain ⟨R, a₀, a₁, _, _, _, h, h&#x27;⟩ := L.conical p</span>
+<span id="L589"> 589      refine ⟨max R (max S T), a₀ + φ₀, a₁ + φ₁, H₀, H₁, hs, fun x hx ↦ ?_, fun x hx ↦ ?_⟩</span>
+<span id="L590"> 590      · have h1 := le_max_left R (max S T)</span>
+<span id="L591"> 591        have h2 := (le_max_left S T).trans (le_max_right R _)</span>
+<span id="L592"> 592        have h3 := (le_max_right S T).trans (le_max_right R _)</span>
+<span id="L593"> 593        exact ⟨by rw [(h x (by linarith)).1, hφ₀ x (by linarith)], hH₀ x (by linarith)⟩</span>
+<span id="L594"> 594      · obtain ⟨h1, h2⟩ := max_le_iff.1 hx</span>
+<span id="L595"> 595        obtain ⟨h3, h4⟩ := max_le_iff.1 h2</span>
+<span id="L596"> 596        exact ⟨by rw [(h&#x27; x h1).1, hφ₁ x h3], hH₁ x h4⟩</span>
+<span id="L597"> 597    · intro p q hpq x m hx</span>
+<span id="L598"> 598      have : deriv (fun x ↦ L.g p x + φ x) x = deriv (L.g p) x + deriv φ x :=</span>
+<span id="L599"> 599        deriv_fun_add (L.differentiable_g p x) (hφ.differentiable (by simp) x)</span>
+<span id="L600"> 600      exact (hpos p q hpq x m hx).trans_eq this.symm</span>
+<span id="L601"> 601    · exact fun _ q _ x m hx ↦ hpos&#x27; q x m hx</span>
+<span id="L602"> 602    · exact fun _ q _ ↦ hend q</span>
+<span id="L603"> 603    · intro D hD</span>
+<span id="L604"> 604      choose ρ hρ using fun p ↦ hφN p (D.act p) (D.wind p) (hD p).1</span>
+<span id="L605"> 605      choose r hr using fun p ↦ hHN (D.act p) (D.wt p) (hD p).2</span>
+<span id="L606"> 606      exact ⟨ρ, r, hρ, hr⟩</span>
+<span id="L607"> 607  </span>
+<span id="L608"> 608  /-- Every wrapped version `L&#x27;` of `T_c` has a further wrapping `L` with `L &gt; L&#x27;` that meets `L&#x27;` in</span>
+<span id="L609"> 609  all diagrams whose winding numbers and weights are at most `N`, for every quiver and every</span>
+<span id="L610"> 610  dimension vector. For `N = 0` the identity diagram with weights `0` is among them. -/</span>
+<span id="L611"> 611  theorem exists_positive (L&#x27; : Wrapped stop c) (N : ℕ) :</span>
+<span id="L612"> 612      ∃ L : Wrapped stop c, Positive L L&#x27; ∧</span>
+<span id="L613"> 613        ∀ D : WDiag G, (∀ p, |D.wind p| ≤ N ∧ D.wt p ≤ N) → IsInter L L&#x27; D := by</span>
+<span id="L614"> 614    refine L&#x27;.exists_positive_of L&#x27; (fun p q hpq ↦ ?_) N</span>
+<span id="L615"> 615    by_cases h : p = q</span>
+<span id="L616"> 616    · exact .inr fun x ↦ by rw [h]</span>
+<span id="L617"> 617    · exact .inl fun x ↦ (L&#x27;.avoids_strand p q h (.inl hpq) x).1</span>
+<span id="L618"> 618  </span>
+<span id="L619"> 619  /-- For one strand and no red points the curves in `ℂ*_y` are not constrained, and the wrapped</span>
+<span id="L620"> 620  version `L` of `T_c` can be chosen for a given wrapped version `L&#x27;` of another Lagrangian</span>
+<span id="L621"> 621  `T_{c&#x27;}`. -/</span>
+<span id="L622"> 622  theorem exists_positive_of_subsingleton [Subsingleton (Strand G)] [IsEmpty G.Red] (c : Config G)</span>
+<span id="L623"> 623      (L&#x27; : Wrapped stop c&#x27;) (N : ℕ) :</span>
+<span id="L624"> 624      ∃ L : Wrapped stop c, Positive L L&#x27; ∧</span>
+<span id="L625"> 625        ∀ D : WDiag G, (∀ p, |D.wind p| ≤ N ∧ D.wt p ≤ N) → IsInter L L&#x27; D :=</span>
+<span id="L626"> 626    Wrapped.exists_positive_of</span>
+<span id="L627"> 627      { g := L&#x27;.g</span>
+<span id="L628"> 628        h := L&#x27;.h</span>
+<span id="L629"> 629        contDiff_g := L&#x27;.contDiff_g</span>
+<span id="L630"> 630        contDiff_h := L&#x27;.contDiff_h</span>
+<span id="L631"> 631        conical := L&#x27;.conical</span>
+<span id="L632"> 632        avoids_strand := fun p q h ↦ absurd (Subsingleton.elim p q) h</span>
+<span id="L633"> 633        avoids_red := fun _ r ↦ isEmptyElim r } L&#x27;</span>
+<span id="L634"> 634      (fun p q _ ↦ .inr fun x ↦ by rw [Subsingleton.elim p q]) N</span>
+<span id="L635"> 635  </span>
+<span id="L636"> 636  /-- Any two configurations have wrapped versions `L &gt; L&#x27;` that meet in all diagrams whose winding</span>
+<span id="L637"> 637  numbers and weights are at most `N`. Here `L&#x27;` is `T_{c&#x27;}` itself. -/</span>
+<span id="L638"> 638  theorem exists_positive_straight (h : stop ∈ Ioo 0 (2 * π)) (c c&#x27; : Config G) (N : ℕ) :</span>
+<span id="L639"> 639      ∃ L : Wrapped stop c, Positive L (Wrapped.straight h c&#x27;) ∧</span>
+<span id="L640"> 640        ∀ D : WDiag G, (∀ p, |D.wind p| ≤ N ∧ D.wt p ≤ N) →</span>
+<span id="L641"> 641          IsInter L (Wrapped.straight h c&#x27;) D :=</span>
+<span id="L642"> 642    (Wrapped.straight h c).exists_positive_of _</span>
+<span id="L643"> 643      (fun _ _ _ ↦ .inr fun _ ↦ by simp [Wrapped.straight]) N</span>
+<span id="L644"> 644  </span>
+<span id="L645"> 645  /-- **Proposition 5.10**, second sentence: every weighted taut strand diagram is realized by an</span>
+<span id="L646"> 646  intersection point for some wrapping. -/</span>
+<span id="L647"> 647  theorem exists_isInter (h : stop ∈ Ioo 0 (2 * π)) (c c&#x27; : Config G) (D : WDiag G) :</span>
+<span id="L648"> 648      ∃ (L : Wrapped stop c) (L&#x27; : Wrapped stop c&#x27;), Positive L L&#x27; ∧ IsInter L L&#x27; D := by</span>
+<span id="L649"> 649    obtain ⟨N, hN⟩ := (Set.finite_range fun p ↦ max (D.wind p).natAbs (D.wt p)).bddAbove</span>
+<span id="L650"> 650    obtain ⟨L, hL, hD⟩ := exists_positive_straight h c c&#x27; N</span>
+<span id="L651"> 651    refine ⟨L, _, hL, hD D fun p ↦ ?_⟩</span>
+<span id="L652"> 652    obtain ⟨h1, h2⟩ := max_le_iff.1 (hN ⟨p, rfl⟩)</span>
+<span id="L653"> 653    exact ⟨by rw [Int.abs_eq_natAbs]; exact_mod_cast h1, h2⟩</span>
+<span id="L654"> 654  </span>
+<span id="L655"> 655  end Coulomb</span>
+<span id="L656"> 656  </span>
+<span id="L657"> 657  end</span></pre>

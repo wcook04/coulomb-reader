@@ -1,0 +1,316 @@
+<!doctype html><meta charset="utf-8"><title>KLRWLift.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import CoulombFloer.KLRW</span>
+<span id="L9">   9  </span>
+<span id="L10">  10  /-!</span>
+<span id="L11">  11  # The universal property of the KLRW category</span>
+<span id="L12">  12  </span>
+<span id="L13">  13  A linear functor on the KLRW category is the same as a functor on the chains of elementary diagrams</span>
+<span id="L14">  14  (Definition 4.7) whose linear extension sends each relation of Figure 1 to zero. The target may be</span>
+<span id="L15">  15  any linear category, in any universes. Mathlib&#x27;s `CategoryTheory.Free.lift` asks for a target in the</span>
+<span id="L16">  16  universes of the source, which excludes a category of modules, so the linear extension is defined</span>
+<span id="L17">  17  here again.</span>
+<span id="L18">  18  </span>
+<span id="L19">  19  ## Main definitions</span>
+<span id="L20">  20  </span>
+<span id="L21">  21  * `Coulomb.linExt`: the linear extension of a functor to the free linear category.</span>
+<span id="L22">  22  * `Coulomb.chainEval`: the same for a functor on chains, as a linear map on morphisms.</span>
+<span id="L23">  23  * `Coulomb.clsFunctor`: the functor from chains to the KLRW category; on morphisms it is `cls`.</span>
+<span id="L24">  24  * `Coulomb.chainFunctor`: a functor on chains, from its values on the elementary diagrams.</span>
+<span id="L25">  25  * `Coulomb.KLRW.lift`: the linear functor on the KLRW category that extends a functor on chains.</span>
+<span id="L26">  26  </span>
+<span id="L27">  27  ## Main statements</span>
+<span id="L28">  28  </span>
+<span id="L29">  29  * `Coulomb.cls_nil`, `Coulomb.cls_comp`: the classes of chains are compatible with composition.</span>
+<span id="L30">  30  * `Coulomb.crossLT_zero`: the crossing number filtration starts at zero.</span>
+<span id="L31">  31  * `Coulomb.functor_map_rel`: the relations hold in the KLRW category.</span>
+<span id="L32">  32  * `Coulomb.span_cls`: the classes of chains span the morphisms.</span>
+<span id="L33">  33  * `Coulomb.KLRW.lift_cls`, `Coulomb.KLRW.existsUnique_lift`: the universal property.</span>
+<span id="L34">  34  -/</span>
+<span id="L35">  35  </span>
+<span id="L36">  36  @[expose] public noncomputable section</span>
+<span id="L37">  37  </span>
+<span id="L38">  38  open CategoryTheory</span>
+<span id="L39">  39  </span>
+<span id="L40">  40  namespace Coulomb</span>
+<span id="L41">  41  </span>
+<span id="L42">  42  universe v₁ u₁ v u</span>
+<span id="L43">  43  </span>
+<span id="L44">  44  section LinExt</span>
+<span id="L45">  45  </span>
+<span id="L46">  46  variable (R : Type) [CommRing R] {C : Type u₁} [Category.{v₁} C]</span>
+<span id="L47">  47    {𝓓 : Type u} [Category.{v} 𝓓] [Preadditive 𝓓] [Linear R 𝓓]</span>
+<span id="L48">  48  </span>
+<span id="L49">  49  /-- An object of the free linear category as an object of `C`. -/</span>
+<span id="L50">  50  def unfree (X : Free R C) : C := X</span>
+<span id="L51">  51  </span>
+<span id="L52">  52  /-- A morphism of the free linear category is a linear combination of morphisms of `C`. -/</span>
+<span id="L53">  53  theorem free_mem_span {X Y : C}</span>
+<span id="L54">  54      (f : (Free.embedding R C).obj X ⟶ (Free.embedding R C).obj Y) :</span>
+<span id="L55">  55      f ∈ Submodule.span R (Set.range fun f&#x27; : X ⟶ Y ↦ (Free.embedding R C).map f&#x27;) := by</span>
+<span id="L56">  56    have h : Submodule.span R (Set.range fun f&#x27; : X ⟶ Y ↦ Finsupp.single f&#x27; (1 : R)) = ⊤ := by</span>
+<span id="L57">  57      simpa using (Finsupp.basisSingleOne (R := R) (ι := X ⟶ Y)).span_eq</span>
+<span id="L58">  58    exact h.ge Submodule.mem_top</span>
+<span id="L59">  59  </span>
+<span id="L60">  60  /-- The linear extension of the functor `F` on the morphisms from `X` to `Y`. -/</span>
+<span id="L61">  61  def linExtHom (F : C ⥤ 𝓓) (X Y : C) :</span>
+<span id="L62">  62      ((Free.embedding R C).obj X ⟶ (Free.embedding R C).obj Y) →ₗ[R] (F.obj X ⟶ F.obj Y) :=</span>
+<span id="L63">  63    Finsupp.linearCombination R fun f : X ⟶ Y ↦ F.map f</span>
+<span id="L64">  64  </span>
+<span id="L65">  65  theorem linExtHom_embedding (F : C ⥤ 𝓓) {X Y : C} (f : X ⟶ Y) :</span>
+<span id="L66">  66      linExtHom R F X Y ((Free.embedding R C).map f) = F.map f :=</span>
+<span id="L67">  67    (Finsupp.linearCombination_single R (1 : R) f).trans (one_smul R _)</span>
+<span id="L68">  68  </span>
+<span id="L69">  69  theorem linExtHom_comp (F : C ⥤ 𝓓) {X Y Z : C}</span>
+<span id="L70">  70      (f : (Free.embedding R C).obj X ⟶ (Free.embedding R C).obj Y)</span>
+<span id="L71">  71      (g : (Free.embedding R C).obj Y ⟶ (Free.embedding R C).obj Z) :</span>
+<span id="L72">  72      linExtHom R F X Z (f ≫ g) = linExtHom R F X Y f ≫ linExtHom R F Y Z g := by</span>
+<span id="L73">  73    induction free_mem_span R f using Submodule.span_induction with</span>
+<span id="L74">  74    | zero =&gt; simp</span>
+<span id="L75">  75    | add f₁ f₂ _ _ h₁ h₂ =&gt;</span>
+<span id="L76">  76      rw [Preadditive.add_comp, map_add, h₁, h₂, map_add, Preadditive.add_comp]</span>
+<span id="L77">  77    | smul r f _ h =&gt; rw [Linear.smul_comp, map_smul, h, map_smul, Linear.smul_comp]</span>
+<span id="L78">  78    | mem f hf =&gt;</span>
+<span id="L79">  79      obtain ⟨f, rfl⟩ := hf</span>
+<span id="L80">  80      induction free_mem_span R g using Submodule.span_induction with</span>
+<span id="L81">  81      | zero =&gt; rw [Limits.comp_zero, map_zero, map_zero, Limits.comp_zero]</span>
+<span id="L82">  82      | add g₁ g₂ _ _ h₁ h₂ =&gt;</span>
+<span id="L83">  83        rw [Preadditive.comp_add, map_add, h₁, h₂, map_add, Preadditive.comp_add]</span>
+<span id="L84">  84      | smul r g _ h =&gt; rw [Linear.comp_smul, map_smul, h, map_smul, Linear.comp_smul]</span>
+<span id="L85">  85      | mem g hg =&gt;</span>
+<span id="L86">  86        obtain ⟨g, rfl⟩ := hg</span>
+<span id="L87">  87        change linExtHom R F X Z ((Free.embedding R C).map f ≫ (Free.embedding R C).map g) =</span>
+<span id="L88">  88          linExtHom R F X Y ((Free.embedding R C).map f) ≫</span>
+<span id="L89">  89            linExtHom R F Y Z ((Free.embedding R C).map g)</span>
+<span id="L90">  90        rw [← Functor.map_comp, linExtHom_embedding, linExtHom_embedding, linExtHom_embedding,</span>
+<span id="L91">  91          F.map_comp]</span>
+<span id="L92">  92  </span>
+<span id="L93">  93  /-- The linear extension of the functor `F` to the free linear category on `C`. -/</span>
+<span id="L94">  94  def linExt (F : C ⥤ 𝓓) : Free R C ⥤ 𝓓 where</span>
+<span id="L95">  95    obj X := F.obj (unfree R X)</span>
+<span id="L96">  96    map {X Y} f := linExtHom R F (unfree R X) (unfree R Y) f</span>
+<span id="L97">  97    map_id X := (linExtHom_embedding R F (𝟙 (unfree R X))).trans (F.map_id _)</span>
+<span id="L98">  98    map_comp f g := linExtHom_comp R F f g</span>
+<span id="L99">  99  </span>
+<span id="L100"> 100  instance linExt_additive (F : C ⥤ 𝓓) : (linExt R F).Additive where</span>
+<span id="L101"> 101    map_add {X Y f g} := map_add (linExtHom R F (unfree R X) (unfree R Y)) f g</span>
+<span id="L102"> 102  </span>
+<span id="L103"> 103  instance linExt_linear (F : C ⥤ 𝓓) : (linExt R F).Linear R where</span>
+<span id="L104"> 104    map_smul {X Y} f r := map_smul (linExtHom R F (unfree R X) (unfree R Y)) r f</span>
+<span id="L105"> 105  </span>
+<span id="L106"> 106  theorem linExt_embedding (F : C ⥤ 𝓓) {X Y : C} (f : X ⟶ Y) :</span>
+<span id="L107"> 107      (linExt R F).map ((Free.embedding R C).map f) = F.map f :=</span>
+<span id="L108"> 108    linExtHom_embedding R F f</span>
+<span id="L109"> 109  </span>
+<span id="L110"> 110  end LinExt</span>
+<span id="L111"> 111  </span>
+<span id="L112"> 112  variable {G : FramedQuiver}</span>
+<span id="L113"> 113  </span>
+<span id="L114"> 114  section Classes</span>
+<span id="L115"> 115  </span>
+<span id="L116"> 116  variable (R : Type) [CommRing R] (η ħ : R)</span>
+<span id="L117"> 117  </span>
+<span id="L118"> 118  /-- The empty chain represents the identity. -/</span>
+<span id="L119"> 119  theorem cls_nil (c : Config G) :</span>
+<span id="L120"> 120      cls R η ħ (𝟙 ((Paths.of (Config G)).obj c)) = 𝟙 (klrwObj R η ħ c) :=</span>
+<span id="L121"> 121    (congrArg _ ((Free.embedding R (Paths (Config G))).map_id _)).trans</span>
+<span id="L122"> 122      ((CategoryTheory.Quotient.functor (klrwRel R η ħ G)).map_id _)</span>
+<span id="L123"> 123  </span>
+<span id="L124"> 124  /-- A chain `v` with a chain `w` on top of it represents the composite of the two classes. -/</span>
+<span id="L125"> 125  theorem cls_comp {c c&#x27; c&#x27;&#x27; : Config G} (v : Word c c&#x27;) (w : Word c&#x27; c&#x27;&#x27;) :</span>
+<span id="L126"> 126      cls R η ħ (v ≫ w) = cls R η ħ v ≫ cls R η ħ w :=</span>
+<span id="L127"> 127    (congrArg _ ((Free.embedding R (Paths (Config G))).map_comp v w)).trans</span>
+<span id="L128"> 128      ((CategoryTheory.Quotient.functor (klrwRel R η ħ G)).map_comp _ _)</span>
+<span id="L129"> 129  </span>
+<span id="L130"> 130  /-- No diagram has fewer than zero crossings, so the crossing number filtration starts at zero. -/</span>
+<span id="L131"> 131  theorem crossLT_zero (c c&#x27; : Config G) : crossLT R η ħ c c&#x27; 0 = ⊥ := by</span>
+<span id="L132"> 132    refine Submodule.span_eq_bot.2 ?_</span>
+<span id="L133"> 133    rintro _ ⟨_, j, hj, _⟩</span>
+<span id="L134"> 134    exact absurd hj (Nat.not_lt_zero j)</span>
+<span id="L135"> 135  </span>
+<span id="L136"> 136  /-- The functor from chains of elementary diagrams to the KLRW category. -/</span>
+<span id="L137"> 137  def clsFunctor (G : FramedQuiver) : Paths (Config G) ⥤ KLRW R η ħ G :=</span>
+<span id="L138"> 138    Free.embedding R (Paths (Config G)) ⋙ CategoryTheory.Quotient.functor (klrwRel R η ħ G)</span>
+<span id="L139"> 139  </span>
+<span id="L140"> 140  theorem clsFunctor_map {c c&#x27; : Config G} (w : Word c c&#x27;) :</span>
+<span id="L141"> 141      (clsFunctor R η ħ G).map w = cls R η ħ w := rfl</span>
+<span id="L142"> 142  </span>
+<span id="L143"> 143  /-- Each relation of Figure 1 holds in the KLRW category. -/</span>
+<span id="L144"> 144  theorem functor_map_rel {c c&#x27; : Config G} {ρ : fobj R c ⟶ fobj R c&#x27;} (h : Rel R η ħ ρ) :</span>
+<span id="L145"> 145      (CategoryTheory.Quotient.functor (klrwRel R η ħ G)).map ρ = 0 := by</span>
+<span id="L146"> 146    rw [← (CategoryTheory.Quotient.functor (klrwRel R η ħ G)).map_zero]</span>
+<span id="L147"> 147    refine CategoryTheory.Quotient.sound _ ?_</span>
+<span id="L148"> 148    change ρ - 0 ∈ relIdeal R η ħ _ _</span>
+<span id="L149"> 149    rw [sub_zero]</span>
+<span id="L150"> 150    exact Submodule.subset_span ⟨c, c&#x27;, 𝟙 _, ρ, 𝟙 _, h, by simp⟩</span>
+<span id="L151"> 151  </span>
+<span id="L152"> 152  /-- The morphisms of the KLRW category are the linear combinations of classes of chains. -/</span>
+<span id="L153"> 153  theorem span_cls (c c&#x27; : Config G) :</span>
+<span id="L154"> 154      Submodule.span R (Set.range fun w : Word c c&#x27; ↦ cls R η ħ w) = ⊤ := by</span>
+<span id="L155"> 155    refine eq_top_iff.2 fun f _ ↦ ?_</span>
+<span id="L156"> 156    obtain ⟨f, rfl⟩ := (CategoryTheory.Quotient.functor (klrwRel R η ħ G)).map_surjective f</span>
+<span id="L157"> 157    have h := Submodule.mem_map_of_mem</span>
+<span id="L158"> 158      (f := (CategoryTheory.Quotient.functor (klrwRel R η ħ G)).mapLinearMap R)</span>
+<span id="L159"> 159      (free_mem_span R (C := Paths (Config G)) (X := (Paths.of (Config G)).obj c)</span>
+<span id="L160"> 160        (Y := (Paths.of (Config G)).obj c&#x27;) f)</span>
+<span id="L161"> 161    rw [Submodule.map_span, ← Set.range_comp] at h</span>
+<span id="L162"> 162    exact h</span>
+<span id="L163"> 163  </span>
+<span id="L164"> 164  end Classes</span>
+<span id="L165"> 165  </span>
+<span id="L166"> 166  section Chains</span>
+<span id="L167"> 167  </span>
+<span id="L168"> 168  variable {𝓓 : Type u} [Category.{v} 𝓓]</span>
+<span id="L169"> 169  </span>
+<span id="L170"> 170  /-- The value on one elementary diagram, from the values on dots and on diagrams without dots. -/</span>
+<span id="L171"> 171  def genMap {obj : Config G → 𝓓} (dot : ∀ c : Config G, Strand G → (obj c ⟶ obj c))</span>
+<span id="L172"> 172      (move : ∀ {c c&#x27; : Config G} (D : Diag G), D.totalCross c c&#x27; ≤ 1 → (obj c ⟶ obj c&#x27;)) :</span>
+<span id="L173"> 173      ∀ {c c&#x27; : Config G}, Gen c c&#x27; → (obj c ⟶ obj c&#x27;)</span>
+<span id="L174"> 174    | _, _, .dot c p =&gt; dot c p</span>
+<span id="L175"> 175    | _, _, .move D h =&gt; move D h</span>
+<span id="L176"> 176  </span>
+<span id="L177"> 177  /-- The functor on chains with given values on configurations, on dots and on the elementary</span>
+<span id="L178"> 178  diagrams without dots. -/</span>
+<span id="L179"> 179  def chainFunctor (obj : Config G → 𝓓) (dot : ∀ c : Config G, Strand G → (obj c ⟶ obj c))</span>
+<span id="L180"> 180      (move : ∀ {c c&#x27; : Config G} (D : Diag G), D.totalCross c c&#x27; ≤ 1 → (obj c ⟶ obj c&#x27;)) :</span>
+<span id="L181"> 181      Paths (Config G) ⥤ 𝓓 :=</span>
+<span id="L182"> 182    Paths.lift</span>
+<span id="L183"> 183      { obj := obj</span>
+<span id="L184"> 184        map := fun g ↦ genMap dot move g }</span>
+<span id="L185"> 185  </span>
+<span id="L186"> 186  variable (obj : Config G → 𝓓) (dot : ∀ c : Config G, Strand G → (obj c ⟶ obj c))</span>
+<span id="L187"> 187    (move : ∀ {c c&#x27; : Config G} (D : Diag G), D.totalCross c c&#x27; ≤ 1 → (obj c ⟶ obj c&#x27;))</span>
+<span id="L188"> 188  </span>
+<span id="L189"> 189  theorem chainFunctor_dotW (c : Config G) (p : Strand G) :</span>
+<span id="L190"> 190      (chainFunctor obj dot move).map (dotW c p) = dot c p :=</span>
+<span id="L191"> 191    Category.id_comp (dot c p)</span>
+<span id="L192"> 192  </span>
+<span id="L193"> 193  theorem chainFunctor_moveW {c c&#x27; : Config G} (D : Diag G) (h : D.totalCross c c&#x27; ≤ 1) :</span>
+<span id="L194"> 194      (chainFunctor obj dot move).map (moveW D h) = move D h :=</span>
+<span id="L195"> 195    Category.id_comp (move D h : obj c ⟶ obj c&#x27;)</span>
+<span id="L196"> 196  </span>
+<span id="L197"> 197  end Chains</span>
+<span id="L198"> 198  </span>
+<span id="L199"> 199  section Lift</span>
+<span id="L200"> 200  </span>
+<span id="L201"> 201  variable (R : Type) [CommRing R] (η ħ : R)</span>
+<span id="L202"> 202    {𝓓 : Type u} [Category.{v} 𝓓] [Preadditive 𝓓] [Linear R 𝓓]</span>
+<span id="L203"> 203  </span>
+<span id="L204"> 204  /-- The linear extension of a functor on chains has the given value on a single chain. -/</span>
+<span id="L205"> 205  theorem linExt_word (F : Paths (Config G) ⥤ 𝓓) {c c&#x27; : Config G} (w : Word c c&#x27;) :</span>
+<span id="L206"> 206      (linExt R F).map (word R w) = F.map w :=</span>
+<span id="L207"> 207    linExt_embedding R F w</span>
+<span id="L208"> 208  </span>
+<span id="L209"> 209  /-- The linear extension of a functor on chains, as a linear map between modules of morphisms. After</span>
+<span id="L210"> 210  rewriting with `linExt_map`, the lemmas `map_sub`, `map_smul` and `chainEval_word` turn the</span>
+<span id="L211"> 211  hypothesis of `KLRW.lift` into equations between morphisms of `𝓓`. -/</span>
+<span id="L212"> 212  def chainEval (F : Paths (Config G) ⥤ 𝓓) (c c&#x27; : Config G) : (fobj R c ⟶ fobj R c&#x27;) →ₗ[R]</span>
+<span id="L213"> 213      (F.obj ((Paths.of (Config G)).obj c) ⟶ F.obj ((Paths.of (Config G)).obj c&#x27;)) :=</span>
+<span id="L214"> 214    linExtHom R F ((Paths.of (Config G)).obj c) ((Paths.of (Config G)).obj c&#x27;)</span>
+<span id="L215"> 215  </span>
+<span id="L216"> 216  theorem linExt_map (F : Paths (Config G) ⥤ 𝓓) {c c&#x27; : Config G} (ρ : fobj R c ⟶ fobj R c&#x27;) :</span>
+<span id="L217"> 217      (linExt R F).map ρ = chainEval R F c c&#x27; ρ := rfl</span>
+<span id="L218"> 218  </span>
+<span id="L219"> 219  theorem chainEval_word (F : Paths (Config G) ⥤ 𝓓) {c c&#x27; : Config G} (w : Word c c&#x27;) :</span>
+<span id="L220"> 220      chainEval R F c c&#x27; (word R w) = F.map w :=</span>
+<span id="L221"> 221    linExt_embedding R F w</span>
+<span id="L222"> 222  </span>
+<span id="L223"> 223  variable {R η ħ} in</span>
+<span id="L224"> 224  /-- If a linear extension kills the relations, it kills the ideal that they generate. -/</span>
+<span id="L225"> 225  theorem linExt_map_eq_zero {F : Paths (Config G) ⥤ 𝓓}</span>
+<span id="L226"> 226      (hF : ∀ {c c&#x27; : Config G} (ρ : fobj R c ⟶ fobj R c&#x27;), Rel R η ħ ρ → (linExt R F).map ρ = 0)</span>
+<span id="L227"> 227      {X Y : FreeElem R G} {f : X ⟶ Y} (hf : f ∈ relIdeal R η ħ X Y) :</span>
+<span id="L228"> 228      (linExt R F).map f = 0 := by</span>
+<span id="L229"> 229    induction hf using Submodule.span_induction with</span>
+<span id="L230"> 230    | zero =&gt; exact (linExt R F).map_zero _ _</span>
+<span id="L231"> 231    | add f g _ _ hf hg =&gt; rw [Functor.map_add, hf, hg, add_zero]</span>
+<span id="L232"> 232    | smul r f _ hf =&gt; rw [Functor.map_smul, hf, smul_zero]</span>
+<span id="L233"> 233    | mem f hf =&gt;</span>
+<span id="L234"> 234      obtain ⟨c, c&#x27;, a, ρ, b, hρ, rfl⟩ := hf</span>
+<span id="L235"> 235      rw [Functor.map_comp, Functor.map_comp, hF ρ hρ, Limits.zero_comp, Limits.comp_zero]</span>
+<span id="L236"> 236  </span>
+<span id="L237"> 237  /-- The universal property of the KLRW category: a functor on chains whose linear extension sends</span>
+<span id="L238"> 238  each relation of Figure 1 to zero gives a functor on the KLRW category. -/</span>
+<span id="L239"> 239  def KLRW.lift (F : Paths (Config G) ⥤ 𝓓)</span>
+<span id="L240"> 240      (hF : ∀ {c c&#x27; : Config G} (ρ : fobj R c ⟶ fobj R c&#x27;), Rel R η ħ ρ → (linExt R F).map ρ = 0) :</span>
+<span id="L241"> 241      KLRW R η ħ G ⥤ 𝓓 :=</span>
+<span id="L242"> 242    CategoryTheory.Quotient.lift (klrwRel R η ħ G) (linExt R F) fun _ _ f g h ↦ by</span>
+<span id="L243"> 243      have := linExt_map_eq_zero hF h</span>
+<span id="L244"> 244      rwa [Functor.map_sub, sub_eq_zero] at this</span>
+<span id="L245"> 245  </span>
+<span id="L246"> 246  variable (F : Paths (Config G) ⥤ 𝓓)</span>
+<span id="L247"> 247    (hF : ∀ {c c&#x27; : Config G} (ρ : fobj R c ⟶ fobj R c&#x27;), Rel R η ħ ρ → (linExt R F).map ρ = 0)</span>
+<span id="L248"> 248  </span>
+<span id="L249"> 249  theorem KLRW.lift_obj (c : Config G) :</span>
+<span id="L250"> 250      (KLRW.lift R η ħ F hF).obj (klrwObj R η ħ c) = F.obj ((Paths.of (Config G)).obj c) := rfl</span>
+<span id="L251"> 251  </span>
+<span id="L252"> 252  /-- The lift has the given value on the class of a chain. -/</span>
+<span id="L253"> 253  theorem KLRW.lift_cls {c c&#x27; : Config G} (w : Word c c&#x27;) :</span>
+<span id="L254"> 254      (KLRW.lift R η ħ F hF).map (cls R η ħ w) = F.map w :=</span>
+<span id="L255"> 255    linExt_word R F w</span>
+<span id="L256"> 256  </span>
+<span id="L257"> 257  theorem KLRW.clsFunctor_comp_lift : clsFunctor R η ħ G ⋙ KLRW.lift R η ħ F hF = F :=</span>
+<span id="L258"> 258    CategoryTheory.Functor.ext (fun _ ↦ rfl) fun _ _ w ↦</span>
+<span id="L259"> 259      (linExt_word R F w).trans ((Category.id_comp _).trans (Category.comp_id _)).symm</span>
+<span id="L260"> 260  </span>
+<span id="L261"> 261  instance KLRW.lift_additive : (KLRW.lift R η ħ F hF).Additive where</span>
+<span id="L262"> 262    map_add {X Y f g} := by</span>
+<span id="L263"> 263      obtain ⟨f, rfl⟩ := (CategoryTheory.Quotient.functor (klrwRel R η ħ G)).map_surjective f</span>
+<span id="L264"> 264      obtain ⟨g, rfl⟩ := (CategoryTheory.Quotient.functor (klrwRel R η ħ G)).map_surjective g</span>
+<span id="L265"> 265      rw [← Functor.map_add]</span>
+<span id="L266"> 266      exact (linExt R F).map_add</span>
+<span id="L267"> 267  </span>
+<span id="L268"> 268  instance KLRW.lift_linear : (KLRW.lift R η ħ F hF).Linear R where</span>
+<span id="L269"> 269    map_smul {X Y} f r := by</span>
+<span id="L270"> 270      obtain ⟨f, rfl⟩ := (CategoryTheory.Quotient.functor (klrwRel R η ħ G)).map_surjective f</span>
+<span id="L271"> 271      rw [← Functor.map_smul]</span>
+<span id="L272"> 272      exact (linExt R F).map_smul r f</span>
+<span id="L273"> 273  </span>
+<span id="L274"> 274  variable {R η ħ}</span>
+<span id="L275"> 275  </span>
+<span id="L276"> 276  /-- Two linear functors on the KLRW category are equal if they agree on the classes of chains. -/</span>
+<span id="L277"> 277  theorem KLRW.functor_ext {Φ Ψ : KLRW R η ħ G ⥤ 𝓓} [Φ.Additive] [Φ.Linear R] [Ψ.Additive]</span>
+<span id="L278"> 278      [Ψ.Linear R] (h : clsFunctor R η ħ G ⋙ Φ = clsFunctor R η ħ G ⋙ Ψ) : Φ = Ψ := by</span>
+<span id="L279"> 279    refine CategoryTheory.Functor.ext (fun X ↦ CategoryTheory.Functor.congr_obj h X.as) ?_</span>
+<span id="L280"> 280    rintro ⟨c⟩ ⟨c&#x27;⟩ f</span>
+<span id="L281"> 281    have h₀ := CategoryTheory.Functor.congr_obj h c</span>
+<span id="L282"> 282    have h₁ := (CategoryTheory.Functor.congr_obj h c&#x27;).symm</span>
+<span id="L283"> 283    have key : (Φ.mapLinearMap R : (klrwObj R η ħ c ⟶ klrwObj R η ħ c&#x27;) →ₗ[R] _) =</span>
+<span id="L284"> 284        (Linear.leftComp R _ (eqToHom h₀)).comp</span>
+<span id="L285"> 285          ((Linear.rightComp R _ (eqToHom h₁)).comp (Ψ.mapLinearMap R)) :=</span>
+<span id="L286"> 286      LinearMap.ext_on_range (span_cls R η ħ c c&#x27;) fun w ↦ CategoryTheory.Functor.congr_hom h w</span>
+<span id="L287"> 287    exact LinearMap.congr_fun key f</span>
+<span id="L288"> 288  </span>
+<span id="L289"> 289  /-- A linear functor on the KLRW category sends the relations to zero, so the hypothesis of</span>
+<span id="L290"> 290  `KLRW.lift` is necessary. -/</span>
+<span id="L291"> 291  theorem KLRW.linExt_map_rel (Φ : KLRW R η ħ G ⥤ 𝓓) [Φ.Additive] [Φ.Linear R] {c c&#x27; : Config G}</span>
+<span id="L292"> 292      {ρ : fobj R c ⟶ fobj R c&#x27;} (h : Rel R η ħ ρ) :</span>
+<span id="L293"> 293      (linExt R (clsFunctor R η ħ G ⋙ Φ)).map ρ = 0 := by</span>
+<span id="L294"> 294    have key : ((linExt R (clsFunctor R η ħ G ⋙ Φ)).mapLinearMap R :</span>
+<span id="L295"> 295        (fobj R c ⟶ fobj R c&#x27;) →ₗ[R] _) = (Φ.mapLinearMap R).comp</span>
+<span id="L296"> 296          ((CategoryTheory.Quotient.functor (klrwRel R η ħ G)).mapLinearMap R) :=</span>
+<span id="L297"> 297      LinearMap.ext_on_range (v := fun w : Word c c&#x27; ↦ word R w)</span>
+<span id="L298"> 298        (eq_top_iff.2 fun f _ ↦ free_mem_span R (C := Paths (Config G)) f)</span>
+<span id="L299"> 299        fun w ↦ linExt_word R _ w</span>
+<span id="L300"> 300    refine (LinearMap.congr_fun key ρ).trans ?_</span>
+<span id="L301"> 301    exact (congrArg Φ.map (functor_map_rel R η ħ h)).trans (Φ.map_zero _ _)</span>
+<span id="L302"> 302  </span>
+<span id="L303"> 303  include hF in</span>
+<span id="L304"> 304  /-- The universal property: exactly one linear functor on the KLRW category extends `F`. -/</span>
+<span id="L305"> 305  theorem KLRW.existsUnique_lift :</span>
+<span id="L306"> 306      ∃! Φ : KLRW R η ħ G ⥤ 𝓓, (Φ.Additive ∧ Φ.Linear R) ∧ clsFunctor R η ħ G ⋙ Φ = F := by</span>
+<span id="L307"> 307    refine ⟨KLRW.lift R η ħ F hF, ⟨⟨inferInstance, inferInstance⟩,</span>
+<span id="L308"> 308      KLRW.clsFunctor_comp_lift R η ħ F hF⟩, ?_⟩</span>
+<span id="L309"> 309    rintro Φ ⟨⟨_, _⟩, h⟩</span>
+<span id="L310"> 310    exact KLRW.functor_ext (h.trans (KLRW.clsFunctor_comp_lift R η ħ F hF).symm)</span>
+<span id="L311"> 311  </span>
+<span id="L312"> 312  end Lift</span>
+<span id="L313"> 313  </span>
+<span id="L314"> 314  end Coulomb</span>
+<span id="L315"> 315  </span>
+<span id="L316"> 316  end</span></pre>

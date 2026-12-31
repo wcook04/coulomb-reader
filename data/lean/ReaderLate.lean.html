@@ -1,0 +1,1489 @@
+<!doctype html><meta charset="utf-8"><title>ReaderLate.lean</title><style>:root{color-scheme:light dark} :target{background:Mark;color:MarkText}</style><pre><span id="L1">   1  /-</span>
+<span id="L2">   2  Copyright (c) 2026 Will Cook. All rights reserved.</span>
+<span id="L3">   3  Released under Apache 2.0 license as described in the file LICENSE.</span>
+<span id="L4">   4  Authors: Will Cook</span>
+<span id="L5">   5  -/</span>
+<span id="L6">   6  module</span>
+<span id="L7">   7  </span>
+<span id="L8">   8  public import CoulombFloer.Embedding</span>
+<span id="L9">   9  public import CoulombFloer.Generators</span>
+<span id="L10">  10  public import Mathlib.Analysis.Real.Pi.Bounds</span>
+<span id="L11">  11  public import CoulombFloer.ReaderCalculus</span>
+<span id="L12">  12  public import CoulombFloer.ReaderEarly</span>
+<span id="L13">  13  public import CoulombFloer.ReaderCylinder</span>
+<span id="L14">  14  public import CoulombFloer.Tests</span>
+<span id="L15">  15  public import CoulombFloer.LastCrossing</span>
+<span id="L16">  16  public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv</span>
+<span id="L17">  17  </span>
+<span id="L18">  18  /-!</span>
+<span id="L19">  19  # Winding numbers, triangle counts and the crossing filtration</span>
+<span id="L20">  20  </span>
+<span id="L21">  21  Example 1.7b starts from a loop, so its winding number is a signed integer. The upper ends of</span>
+<span id="L22">  22  both curves lie in the same open interval of length one turn. Together with the direction of</span>
+<span id="L23">  23  crossing this forces the sign used in the definition of a weighted diagram.</span>
+<span id="L24">  24  -/</span>
+<span id="L25">  25  </span>
+<span id="L26">  26  @[expose] public noncomputable section</span>
+<span id="L27">  27  </span>
+<span id="L28">  28  open Set Filter</span>
+<span id="L29">  29  open scoped Real ContDiff</span>
+<span id="L30">  30  </span>
+<span id="L31">  31  namespace Coulomb</span>
+<span id="L32">  32  </span>
+<span id="L33">  33  variable {G : FramedQuiver} {stop : ℝ} {c c&#x27; : Config G}</span>
+<span id="L34">  34  </span>
+<span id="L35">  35  /-- Example 1.7b, also for pairs of strands in larger quivers. If the difference of the lifted</span>
+<span id="L36">  36  arguments of the two fibre curves is `-2π n` at an intersection, then `n` is nonnegative. -/</span>
+<span id="L37">  37  theorem Positive.clockwise_nonneg {L : Wrapped stop c} {L&#x27; : Wrapped stop c&#x27;}</span>
+<span id="L38">  38      (hL : Positive L L&#x27;) {p q : Strand G} (hpq : p.1 = q.1) {r : ℝ} {n : ℤ}</span>
+<span id="L39">  39      (hr : L.h p r - L&#x27;.h q r = -(2 * π * n)) : 0 ≤ n := by</span>
+<span id="L40">  40    let f := fun x ↦ L.h p x - L&#x27;.h q x + 2 * π * n</span>
+<span id="L41">  41    have hf : Differentiable ℝ f :=</span>
+<span id="L42">  42      ((L.differentiable_h p).sub (L&#x27;.differentiable_h q)).add_const _</span>
+<span id="L43">  43    have hz : f r = 0 := by unfold f; linarith</span>
+<span id="L44">  44    have hs : ∀ x, f x = 0 → 0 &lt; deriv f x := by</span>
+<span id="L45">  45      intro x hx</span>
+<span id="L46">  46      unfold f at hx ⊢</span>
+<span id="L47">  47      have := hL.fibre p q hpq x (-n) (by push_cast; linarith)</span>
+<span id="L48">  48      rw [deriv_add_const, deriv_fun_sub (L.differentiable_h p x) (L&#x27;.differentiable_h q x)]</span>
+<span id="L49">  49      linarith</span>
+<span id="L50">  50    obtain ⟨R, _, _, _, a, ha, _, hR⟩ := L.conical p</span>
+<span id="L51">  51    obtain ⟨S, _, _, _, b, hb, _, hS⟩ := L&#x27;.conical q</span>
+<span id="L52">  52    let t := max r (max R S)</span>
+<span id="L53">  53    have ht : t ∈ Icc r t := ⟨le_max_left _ _, le_rfl⟩</span>
+<span id="L54">  54    have hpos : 0 ≤ f t := by</span>
+<span id="L55">  55      have := image_le_of_deriv_right_lt_deriv_boundary (f := fun x ↦ - f x)</span>
+<span id="L56">  56        (f&#x27; := fun x ↦ - deriv f x) (a := r) (b := t) (B := fun _ ↦ 0) (B&#x27; := fun _ ↦ 0)</span>
+<span id="L57">  57        hf.continuous.neg.continuousOn (fun x _ ↦ (hf x).hasDerivAt.neg.hasDerivWithinAt)</span>
+<span id="L58">  58        (by simp [hz]) (fun x ↦ hasDerivAt_const x 0)</span>
+<span id="L59">  59        (fun x _ hx ↦ by simpa using hs x (by simpa using hx)) ht</span>
+<span id="L60">  60      simpa using this</span>
+<span id="L61">  61    unfold f at hpos</span>
+<span id="L62">  62    rw [(hR t (le_trans (le_max_left _ _) (le_max_right _ _))).2,</span>
+<span id="L63">  63      (hS t (le_trans (le_max_right _ _) (le_max_right _ _))).2] at hpos</span>
+<span id="L64">  64    by_contra! hn</span>
+<span id="L65">  65    have hneg : (n : ℝ) ≤ -1 := by exact_mod_cast (show n ≤ -1 by omega)</span>
+<span id="L66">  66    linarith [ha.2, hb.1, mul_le_mul_of_nonneg_left hneg (by positivity : 0 ≤ 2 * π)]</span>
+<span id="L67">  67  </span>
+<span id="L68">  68  /-! ### Section 7.1. The coefficient of a taut product -/</span>
+<span id="L69">  69  </span>
+<span id="L70">  70  open Classical in</span>
+<span id="L71">  71  /-- When the concatenation is taut, straightening gives just one term. The dots of the</span>
+<span id="L72">  72  second diagram have to be read at the upper ends of the first one. -/</span>
+<span id="L73">  73  theorem stage2Coeff_taut {c₁ c₂ c₃ : Config G} {D E : WDiag G} (F : WDiag G)</span>
+<span id="L74">  74      (h : (D.toDiag.comp E.toDiag).totalCross c₁ c₃ =</span>
+<span id="L75">  75        D.toDiag.totalCross c₁ c₂ + E.toDiag.totalCross c₂ c₃) :</span>
+<span id="L76">  76      stage2Coeff c₁ c₂ c₃ D E F =</span>
+<span id="L77">  77        if F.toDiag = D.toDiag.comp E.toDiag ∧</span>
+<span id="L78">  78          ∀ p, F.wt p = D.wt p + E.wt (D.act p) then 1 else 0 := by</span>
+<span id="L79">  79    obtain ⟨hb, hr⟩ := (Diag.totalCross_comp_eq_iff _ _ _ _ _).mp h</span>
+<span id="L80">  80    have h₀ : ∀ p q, bigon D.toDiag E.toDiag c₁ c₂ c₃ p q = 0 := by</span>
+<span id="L81">  81      intro p q</span>
+<span id="L82">  82      by_cases hp : p = q</span>
+<span id="L83">  83      · simp [bigon, hp]</span>
+<span id="L84">  84      · exact hb p q hp</span>
+<span id="L85">  85    refine stage2Coeff_of_bigonPoly (b := fun _ ↦ 0) F (fun p q _ _ ↦ h₀ p q) ?_</span>
+<span id="L86">  86    have hzero : Finsupp.equivFunOnFinite.symm (fun _ : Strand G ↦ 0) = 0 := by</span>
+<span id="L87">  87      ext</span>
+<span id="L88">  88      rfl</span>
+<span id="L89">  89    rw [hzero, MvPolynomial.monomial_zero&#x27;, map_one]</span>
+<span id="L90">  90    simp [bigonPoly, h₀, hr]</span>
+<span id="L91">  91  </span>
+<span id="L92">  92  open Classical in</span>
+<span id="L93">  93  theorem stage2Coeff_one_left (c₁ c₂ : Config G) (D E : WDiag G) :</span>
+<span id="L94">  94      stage2Coeff c₁ c₁ c₂ WDiag.one D E = if E = D then 1 else 0 := by</span>
+<span id="L95">  95    rw [stage2Coeff_taut _ (by simp [WDiag.one])]</span>
+<span id="L96">  96    simp [WDiag.one, WDiag.ext_iff, Diag.ext_iff, funext_iff, and_assoc]</span>
+<span id="L97">  97  </span>
+<span id="L98">  98  open Classical in</span>
+<span id="L99">  99  theorem stage2Coeff_one_right (c₁ c₂ : Config G) (D E : WDiag G) :</span>
+<span id="L100"> 100      stage2Coeff c₁ c₂ c₂ D WDiag.one E = if E = D then 1 else 0 := by</span>
+<span id="L101"> 101    rw [stage2Coeff_taut _ (by simp [WDiag.one])]</span>
+<span id="L102"> 102    simp [WDiag.one, WDiag.ext_iff, Diag.ext_iff, funext_iff, and_assoc]</span>
+<span id="L103"> 103  </span>
+<span id="L104"> 104  /-- Each sheet over the disk carries one base and one fibre function. The two inputs</span>
+<span id="L105"> 105  fix the points of the base triangles. The polynomial identity specifies all sheets</span>
+<span id="L106"> 106  simultaneously and identifies their coordinates with those of the given disk. -/</span>
+<span id="L107"> 107  def TriangleSheets {c₁ c₂ c₃ : Config G} (L₁ : Wrapped stop c₁) (L₂ : Wrapped stop c₂)</span>
+<span id="L108"> 108      (L₃ : Wrapped stop c₃)</span>
+<span id="L109"> 109      (D E : WDiag G) (T : DiskData G) (y u : Strand G → ℂ → ℂ) : Prop :=</span>
+<span id="L110"> 110    ∃ ρ₁₂ r₁₂ ρ₂₃ r₂₃ : Strand G → ℝ,</span>
+<span id="L111"> 111      MeetsAt L₁ L₂ D ρ₁₂ r₁₂ ∧ MeetsAt L₂ L₃ E ρ₂₃ r₂₃ ∧</span>
+<span id="L112"> 112      (∀ z ∈ 𝔻c, T.AtPoint z (fun p ↦ u p z) (fun p ↦ y p z)) ∧</span>
+<span id="L113"> 113      ∀ p : Strand G, let q := D.act p</span>
+<span id="L114"> 114        BaseTriangle (L₁.g p) (L₂.g q) (L₃.g (E.act q))</span>
+<span id="L115"> 115          (L₁.y ρ₁₂ p) (L₂.y ρ₂₃ q) (y p) ∧</span>
+<span id="L116"> 116        DiffContOnCl ℂ (u p) 𝔻 ∧ u p (circ (2 * π / 3)) = L₁.u r₁₂ p ∧</span>
+<span id="L117"> 117        u p (circ (4 * π / 3)) = L₂.u r₂₃ q ∧</span>
+<span id="L118"> 118        (∀ z ∈ arc 0 (2 * π / 3), u p z ∈ argCurve (L₁.h p)) ∧</span>
+<span id="L119"> 119        (∀ z ∈ arc (2 * π / 3) (4 * π / 3), u p z ∈ argCurve (L₂.h q)) ∧</span>
+<span id="L120"> 120        (∀ z ∈ arc (4 * π / 3) (2 * π), u p z ∈ argCurve (L₃.h (E.act q)))</span>
+<span id="L121"> 121  </span>
+<span id="L122"> 122  /-- Lemma 7.1a in the polynomial model. The triangles in this model are transverse,</span>
+<span id="L123"> 123  so zeros of the matter factors are counted without multiplicity. -/</span>
+<span id="L124"> 124  def UnbranchedTriangleLaw (G : FramedQuiver) (stop : ℝ) : Prop :=</span>
+<span id="L125"> 125    ∀ {a b d : Config G} {L₁ : Wrapped stop a} {L₂ : Wrapped stop b} {L₃ : Wrapped stop d},</span>
+<span id="L126"> 126      Positive L₁ L₂ → Positive L₂ L₃ → Positive L₁ L₃ →</span>
+<span id="L127"> 127      ∀ {D E F : WDiag G} {T : DiskData G}, IsTriangle L₁ L₂ L₃ D E F T → rootNo T = 0 →</span>
+<span id="L128"> 128      F.toDiag = D.toDiag.comp E.toDiag ∧ matterNo T = matterBigons a b d D E ∧</span>
+<span id="L129"> 129      ∃ y u, TriangleSheets L₁ L₂ L₃ D E T y u ∧</span>
+<span id="L130"> 130        (matterNo T ≤ 1 → ∀ p, F.wt p =</span>
+<span id="L131"> 131          D.wt p + E.wt (D.act p) + {z ∈ 𝔻 | u p z = 0}.ncard)</span>
+<span id="L132"> 132  </span>
+<span id="L133"> 133  /-- The weighted diagram before any bigon factors are inserted. -/</span>
+<span id="L134"> 134  def WDiag.join (D E : WDiag G) : WDiag G :=</span>
+<span id="L135"> 135    ⟨D.toDiag.comp E.toDiag, fun p ↦ D.wt p + E.wt (D.act p)⟩</span>
+<span id="L136"> 136  </span>
+<span id="L137"> 137  open Classical in</span>
+<span id="L138"> 138  /-- Proposition 7.2 with the stronger geometric conclusion from its proof. The taut</span>
+<span id="L139"> 139  composite occurs as an intersection point and has exactly one triangle, which misses</span>
+<span id="L140"> 140  the matter divisor. There are no other outputs in the complement of the root divisor. -/</span>
+<span id="L141"> 141  def TautTriangleProduct (G : FramedQuiver) (stop : ℝ) : Prop :=</span>
+<span id="L142"> 142    ∀ {a b d : Config G} {L₁ : Wrapped stop a} {L₂ : Wrapped stop b} {L₃ : Wrapped stop d},</span>
+<span id="L143"> 143      Positive L₁ L₂ → Positive L₂ L₃ → Positive L₁ L₃ →</span>
+<span id="L144"> 144      ∀ {D E : WDiag G}, IsInter L₁ L₂ D → IsInter L₂ L₃ E →</span>
+<span id="L145"> 145      (D.toDiag.comp E.toDiag).totalCross a d = D.toDiag.totalCross a b + E.toDiag.totalCross b d →</span>
+<span id="L146"> 146      IsInter L₁ L₃ (D.join E) ∧</span>
+<span id="L147"> 147        (∀ F, {T ∈ Triangles L₁ L₂ L₃ D E F | rootNo T = 0}.encard =</span>
+<span id="L148"> 148          if F = D.join E then 1 else 0) ∧</span>
+<span id="L149"> 149        ∀ F T, IsTriangle L₁ L₂ L₃ D E F T → rootNo T = 0 → matterNo T = 0</span>
+<span id="L150"> 150  </span>
+<span id="L151"> 151  /-- A taut pair has no matter bigons. -/</span>
+<span id="L152"> 152  theorem matterBigons_taut {a b d : Config G} {D E : WDiag G}</span>
+<span id="L153"> 153      (h : (D.toDiag.comp E.toDiag).totalCross a d =</span>
+<span id="L154"> 154        D.toDiag.totalCross a b + E.toDiag.totalCross b d) :</span>
+<span id="L155"> 155      matterBigons a b d D E = 0 := by</span>
+<span id="L156"> 156    obtain ⟨hb, hr⟩ := (Diag.totalCross_comp_eq_iff _ _ _ _ _).mp h</span>
+<span id="L157"> 157    have h₀ : ∀ p q, bigon D.toDiag E.toDiag a b d p q = 0 := by</span>
+<span id="L158"> 158      intro p q</span>
+<span id="L159"> 159      by_cases hp : p = q</span>
+<span id="L160"> 160      · simp [bigon, hp]</span>
+<span id="L161"> 161      · exact hb p q hp</span>
+<span id="L162"> 162    simp [matterBigons, h₀, hr]</span>
+<span id="L163"> 163  </span>
+<span id="L164"> 164  /-- Under Lemma 7.1a, any triangle over a taut concatenation that misses the root</span>
+<span id="L165"> 165  divisor also misses the matter divisor. -/</span>
+<span id="L166"> 166  theorem UnbranchedTriangleLaw.avoids_matter (h : UnbranchedTriangleLaw G stop)</span>
+<span id="L167"> 167      {a b d : Config G} {L₁ : Wrapped stop a} {L₂ : Wrapped stop b} {L₃ : Wrapped stop d}</span>
+<span id="L168"> 168      (h₁₂ : Positive L₁ L₂) (h₂₃ : Positive L₂ L₃) (h₁₃ : Positive L₁ L₃)</span>
+<span id="L169"> 169      {D E F : WDiag G} {T : DiskData G} (hT : IsTriangle L₁ L₂ L₃ D E F T) (hr : rootNo T = 0)</span>
+<span id="L170"> 170      (ht : (D.toDiag.comp E.toDiag).totalCross a d =</span>
+<span id="L171"> 171        D.toDiag.totalCross a b + E.toDiag.totalCross b d) : matterNo T = 0 :=</span>
+<span id="L172"> 172    (h h₁₂ h₂₃ h₁₃ hT hr).2.1.trans (matterBigons_taut ht)</span>
+<span id="L173"> 173  </span>
+<span id="L174"> 174  /-! ### Section 7.2.2. A single prescribed zero -/</span>
+<span id="L175"> 175  </span>
+<span id="L176"> 176  /-- A weighted intersection of two lifted fibre curves. The radius coordinate is logarithmic. -/</span>
+<span id="L177"> 177  def FibreCorner (g h : ℝ → ℝ) (w : ℕ) (u : ℂ) : Prop :=</span>
+<span id="L178"> 178    ∃ r : ℝ, u = Complex.exp (r + g r * Complex.I) ∧ g r = h r - 2 * π * w</span>
+<span id="L179"> 179  </span>
+<span id="L180"> 180  /-- The boundary value problem with two given inputs and one prescribed simple zero. -/</span>
+<span id="L181"> 181  def OneZeroMap (g₁ g₂ g₃ : ℝ → ℝ) (x y s : ℂ) (u : ℂ → ℂ) : Prop :=</span>
+<span id="L182"> 182    DiffContOnCl ℂ u 𝔻 ∧ (∀ z ∈ 𝔻, u z = 0 ↔ z = s) ∧ deriv u s ≠ 0 ∧</span>
+<span id="L183"> 183    (∀ z ∈ arc 0 (2 * π / 3), u z ∈ argCurve g₁) ∧</span>
+<span id="L184"> 184    (∀ z ∈ arc (2 * π / 3) (4 * π / 3), u z ∈ argCurve g₂) ∧</span>
+<span id="L185"> 185    (∀ z ∈ arc (4 * π / 3) (2 * π), u z ∈ argCurve g₃) ∧</span>
+<span id="L186"> 186    u (circ (2 * π / 3)) = x ∧ u (circ (4 * π / 3)) = y</span>
+<span id="L187"> 187  </span>
+<span id="L188"> 188  /-- A solution exists exactly when the required output corner exists. Every solution has</span>
+<span id="L189"> 189  this weight there, and two solutions agree throughout the closed disk. -/</span>
+<span id="L190"> 190  def FibreTriangleOneZero (G : FramedQuiver) : Prop :=</span>
+<span id="L191"> 191    ∀ (stop : ℝ) (c₁ c₂ c₃ : Config G)</span>
+<span id="L192"> 192      (L₁ : Wrapped stop c₁) (L₂ : Wrapped stop c₂) (L₃ : Wrapped stop c₃),</span>
+<span id="L193"> 193      Positive L₁ L₂ → Positive L₂ L₃ → Positive L₁ L₃ →</span>
+<span id="L194"> 194      ∀ p q r : Strand G, p.1 = q.1 → q.1 = r.1 → ∀ w v : ℕ, ∀ x y : ℂ,</span>
+<span id="L195"> 195      FibreCorner (L₁.h p) (L₂.h q) w x → FibreCorner (L₂.h q) (L₃.h r) v y →</span>
+<span id="L196"> 196      ∀ s ∈ 𝔻,</span>
+<span id="L197"> 197        let maps := OneZeroMap (L₁.h p) (L₂.h q) (L₃.h r) x y s</span>
+<span id="L198"> 198        let output := FibreCorner (L₁.h p) (L₃.h r) (w + v + 1)</span>
+<span id="L199"> 199        ((∃ u, maps u) ↔ ∃ z, output z) ∧</span>
+<span id="L200"> 200        ∀ u, maps u → output (u 1) ∧ ∀ u&#x27;, maps u&#x27; → EqOn u u&#x27; 𝔻c</span>
+<span id="L201"> 201  </span>
+<span id="L202"> 202  /-- Integrating the lower bound obtained from Harnack&#x27;s inequality in the half-plane case</span>
+<span id="L203"> 203  rules out a bounded imaginary part along the imaginary axis. -/</span>
+<span id="L204"> 204  theorem powerLaw_unbounded {f : ℝ → ℝ} {C a : ℝ} (hC : 0 &lt; C) (ha : a &lt; 1)</span>
+<span id="L205"> 205      (hf : ∀ t ≥ 1, DifferentiableAt ℝ f t) (h : ∀ t ≥ 1, C * t ^ (-a) ≤ deriv f t) :</span>
+<span id="L206"> 206      ¬ ∃ M, ∀ t ≥ 1, f t ≤ M := by</span>
+<span id="L207"> 207    let k := C / (1 - a)</span>
+<span id="L208"> 208    have hk : 0 &lt; k := div_pos hC (sub_pos.mpr ha)</span>
+<span id="L209"> 209    let g := fun t : ℝ ↦ f t - k * t ^ (1 - a)</span>
+<span id="L210"> 210    have hd : ∀ t ≥ 1, HasDerivAt g (deriv f t - C * t ^ (-a)) t := by</span>
+<span id="L211"> 211      intro t ht</span>
+<span id="L212"> 212      have hp := (Real.hasDerivAt_rpow_const (x := t) (p := 1 - a)</span>
+<span id="L213"> 213        (Or.inl (by linarith))).const_mul k</span>
+<span id="L214"> 214      rw [← mul_assoc, show k * (1 - a) = C from div_mul_cancel₀ _ (by linarith),</span>
+<span id="L215"> 215        show 1 - a - 1 = -a by ring] at hp</span>
+<span id="L216"> 216      exact (hf t ht).hasDerivAt.sub hp</span>
+<span id="L217"> 217    have hm : MonotoneOn g (Ici 1) :=</span>
+<span id="L218"> 218      monotoneOn_of_hasDerivWithinAt_nonneg (f&#x27; := fun t ↦ deriv f t - C * t ^ (-a))</span>
+<span id="L219"> 219        (convex_Ici _) (fun t ht ↦ (hd t ht).continuousAt.continuousWithinAt)</span>
+<span id="L220"> 220        (fun t ht ↦ (hd t (interior_subset ht)).hasDerivWithinAt)</span>
+<span id="L221"> 221        (fun t ht ↦ sub_nonneg.mpr (h t (interior_subset ht)))</span>
+<span id="L222"> 222    rintro ⟨M, hM⟩</span>
+<span id="L223"> 223    obtain ⟨t, ht, ht&#x27;⟩ := ((eventually_ge_atTop (1 : ℝ)).and</span>
+<span id="L224"> 224      ((tendsto_rpow_atTop (sub_pos.mpr ha)).eventually</span>
+<span id="L225"> 225        (eventually_gt_atTop ((M - g 1) / k)))).exists</span>
+<span id="L226"> 226    have hn : g 1 ≤ f t - k * t ^ (1 - a) := hm le_rfl ht ht</span>
+<span id="L227"> 227    change (M - g 1) / k &lt; t ^ (1 - a) at ht&#x27;</span>
+<span id="L228"> 228    linarith [(div_lt_iff₀ hk).mp ht&#x27;, hM t ht]</span>
+<span id="L229"> 229  </span>
+<span id="L230"> 230  /-- When the first displacement is positive, one can choose the two positive slopes</span>
+<span id="L231"> 231  independently of the sign of the second displacement. -/</span>
+<span id="L232"> 232  theorem positive_slopes {x : ℝ} (hx : 0 &lt; x) (y : ℝ) :</span>
+<span id="L233"> 233      ∃ l m : ℝ, 0 &lt; l ∧ 0 &lt; m ∧ l * x + m * y = 2 * π := by</span>
+<span id="L234"> 234    by_cases hy : 0 &lt; y</span>
+<span id="L235"> 235    · refine ⟨π / x, π / y, by positivity, by positivity, ?_⟩</span>
+<span id="L236"> 236      rw [div_mul_cancel₀ _ hx.ne&#x27;, div_mul_cancel₀ _ hy.ne&#x27;]</span>
+<span id="L237"> 237      ring</span>
+<span id="L238"> 238    · refine ⟨(2 * π - y) / x, 1, div_pos (by linarith [Real.pi_pos]) hx, one_pos, ?_⟩</span>
+<span id="L239"> 239      rw [div_mul_cancel₀ _ hx.ne&#x27;]</span>
+<span id="L240"> 240      ring</span>
+<span id="L241"> 241  </span>
+<span id="L242"> 242  /-- The possible triples of corner radii for linear differences of lifted angles. -/</span>
+<span id="L243"> 243  theorem slopeTriple_iff (x y z : ℝ) :</span>
+<span id="L244"> 244      z &lt; max x y ↔ ∃ l m : ℝ, 0 &lt; l ∧ 0 &lt; m ∧ l * (x - z) + m * (y - z) = 2 * π := by</span>
+<span id="L245"> 245    constructor</span>
+<span id="L246"> 246    · intro hz</span>
+<span id="L247"> 247      rcases lt_max_iff.mp hz with hx | hy</span>
+<span id="L248"> 248      · exact positive_slopes (sub_pos.mpr hx) (y - z)</span>
+<span id="L249"> 249      · obtain ⟨m, l, hm, hl, h⟩ := positive_slopes (sub_pos.mpr hy) (x - z)</span>
+<span id="L250"> 250        exact ⟨l, m, hl, hm, by rwa [add_comm]⟩</span>
+<span id="L251"> 251    · rintro ⟨l, m, hl, hm, h⟩</span>
+<span id="L252"> 252      by_contra! hz</span>
+<span id="L253"> 253      obtain ⟨hx, hy⟩ := max_le_iff.mp hz</span>
+<span id="L254"> 254      linarith [Real.pi_pos, mul_nonpos_of_nonneg_of_nonpos hl.le (sub_nonpos.mpr hx),</span>
+<span id="L255"> 255        mul_nonpos_of_nonneg_of_nonpos hm.le (sub_nonpos.mpr hy)]</span>
+<span id="L256"> 256  </span>
+<span id="L257"> 257  /-! ### Section 8.1. Filtration by crossings of equal labels -/</span>
+<span id="L258"> 258  </span>
+<span id="L259"> 259  variable {R : Type} [CommRing R] {c₁ c₂ c₃ : Config G}</span>
+<span id="L260"> 260  </span>
+<span id="L261"> 261  /-- Crossings at the vertex i. The pairs indexing the sum are unordered. -/</span>
+<span id="L262"> 262  def Diag.vertexCross (D : Diag G) (c d : Config G) (i : Fin G.n) : ℕ :=</span>
+<span id="L263"> 263    ∑ x ∈ strandPairs G, if x.1.1 = i ∧ x.2.1 = i then D.cross c d x.1 x.2 else 0</span>
+<span id="L264"> 264  </span>
+<span id="L265"> 265  theorem Diag.sum_vertexCross (D : Diag G) (c d : Config G) :</span>
+<span id="L266"> 266      ∑ i, D.vertexCross c d i = D.sameCross c d := by</span>
+<span id="L267"> 267    unfold vertexCross</span>
+<span id="L268"> 268    rw [Finset.sum_comm, sameCross_eq]</span>
+<span id="L269"> 269    refine Finset.sum_congr rfl fun x _ ↦ ?_</span>
+<span id="L270"> 270    rw [Finset.sum_eq_single x.1.1]</span>
+<span id="L271"> 271    · simp [eq_comm]</span>
+<span id="L272"> 272    · intro i _ hi</span>
+<span id="L273"> 273      simp [Ne.symm hi]</span>
+<span id="L274"> 274    · simp</span>
+<span id="L275"> 275  </span>
+<span id="L276"> 276  /-- The filtration on finite sums of diagrams before passing to cohomology. -/</span>
+<span id="L277"> 277  def CrossFiltration (c d : Config G) (k : ℕ) (x : WDiag G →₀ R) : Prop :=</span>
+<span id="L278"> 278    ∀ D ∈ x.support, D.toDiag.sameCross c d ≤ k</span>
+<span id="L279"> 279  </span>
+<span id="L280"> 280  /-- The simultaneous bounds at all vertices. -/</span>
+<span id="L281"> 281  def VertexFiltration (c d : Config G) (k : Fin G.n → ℕ) (x : WDiag G →₀ R) : Prop :=</span>
+<span id="L282"> 282    ∀ D ∈ x.support, ∀ i, D.toDiag.vertexCross c d i ≤ k i</span>
+<span id="L283"> 283  </span>
+<span id="L284"> 284  theorem VertexFiltration.total {k : Fin G.n → ℕ} {x : WDiag G →₀ R}</span>
+<span id="L285"> 285      (h : VertexFiltration c₁ c₂ k x) : CrossFiltration c₁ c₂ (∑ i, k i) x := by</span>
+<span id="L286"> 286    intro D hD</span>
+<span id="L287"> 287    rw [← Diag.sum_vertexCross]</span>
+<span id="L288"> 288    exact Finset.sum_le_sum fun i _ ↦ h D hD i</span>
+<span id="L289"> 289  </span>
+<span id="L290"> 290  /-- The number of distinct zeros of the i-th discriminant in the open disk.</span>
+<span id="L291"> 291  Multiplicities are one under the transversality assumption in IsTriangle. -/</span>
+<span id="L292"> 292  def vertexRootNo (T : DiskData G) (i : Fin G.n) : ℕ :=</span>
+<span id="L293"> 293    {z ∈ 𝔻 | (T.P i z).discr = 0}.ncard</span>
+<span id="L294"> 294  </span>
+<span id="L295"> 295  /-- The assertion of the root-count lemma for transverse triangles, summed over labels. -/</span>
+<span id="L296"> 296  def RootCount (G : FramedQuiver) (stop : ℝ) : Prop :=</span>
+<span id="L297"> 297    ∀ {a b d : Config G} {L₁ : Wrapped stop a} {L₂ : Wrapped stop b} {L₃ : Wrapped stop d},</span>
+<span id="L298"> 298      Positive L₁ L₂ → Positive L₂ L₃ → Positive L₁ L₃ →</span>
+<span id="L299"> 299      ∀ {D E F : WDiag G} {T : DiskData G}, IsTriangle L₁ L₂ L₃ D E F T →</span>
+<span id="L300"> 300        rootNo T + F.toDiag.sameCross a d =</span>
+<span id="L301"> 301          D.toDiag.sameCross a b + E.toDiag.sameCross b d</span>
+<span id="L302"> 302  </span>
+<span id="L303"> 303  /-- The assertion for a single label, with the corresponding discriminant. -/</span>
+<span id="L304"> 304  def VertexRootCount (G : FramedQuiver) (stop : ℝ) : Prop :=</span>
+<span id="L305"> 305    ∀ {a b d : Config G} {L₁ : Wrapped stop a} {L₂ : Wrapped stop b} {L₃ : Wrapped stop d},</span>
+<span id="L306"> 306      Positive L₁ L₂ → Positive L₂ L₃ → Positive L₁ L₃ →</span>
+<span id="L307"> 307      ∀ {D E F : WDiag G} {T : DiskData G}, IsTriangle L₁ L₂ L₃ D E F T →</span>
+<span id="L308"> 308      ∀ i, vertexRootNo T i + F.toDiag.vertexCross a d i =</span>
+<span id="L309"> 309        D.toDiag.vertexCross a b i + E.toDiag.vertexCross b d i</span>
+<span id="L310"> 310  </span>
+<span id="L311"> 311  variable {η ħ : R} {ε : RootSign G stop}</span>
+<span id="L312"> 312    {L₁ : Wrapped stop c₁} {L₂ : Wrapped stop c₂} {L₃ : Wrapped stop c₃}</span>
+<span id="L313"> 313    {D E F : WDiag G}</span>
+<span id="L314"> 314  </span>
+<span id="L315"> 315  theorem RootCount.filtered (h : RootCount G stop) (h₁₂ : Positive L₁ L₂)</span>
+<span id="L316"> 316      (h₂₃ : Positive L₂ L₃) (h₁₃ : Positive L₁ L₃)</span>
+<span id="L317"> 317      (hm : muCoeff η ħ ε L₁ L₂ L₃ D E F ≠ 0) :</span>
+<span id="L318"> 318      F.toDiag.sameCross c₁ c₃ ≤ D.toDiag.sameCross c₁ c₂ + E.toDiag.sameCross c₂ c₃ := by</span>
+<span id="L319"> 319    obtain ⟨T, hT⟩ := nonempty_of_muCoeff_ne_zero hm</span>
+<span id="L320"> 320    rw [← h h₁₂ h₂₃ h₁₃ hT]</span>
+<span id="L321"> 321    exact Nat.le_add_left _ _</span>
+<span id="L322"> 322  </span>
+<span id="L323"> 323  theorem VertexRootCount.filtered (h : VertexRootCount G stop) (h₁₂ : Positive L₁ L₂)</span>
+<span id="L324"> 324      (h₂₃ : Positive L₂ L₃) (h₁₃ : Positive L₁ L₃)</span>
+<span id="L325"> 325      (hm : muCoeff η ħ ε L₁ L₂ L₃ D E F ≠ 0) (i : Fin G.n) :</span>
+<span id="L326"> 326      F.toDiag.vertexCross c₁ c₃ i ≤</span>
+<span id="L327"> 327        D.toDiag.vertexCross c₁ c₂ i + E.toDiag.vertexCross c₂ c₃ i := by</span>
+<span id="L328"> 328    obtain ⟨T, hT⟩ := nonempty_of_muCoeff_ne_zero hm</span>
+<span id="L329"> 329    rw [← h h₁₂ h₂₃ h₁₃ hT i]</span>
+<span id="L330"> 330    exact Nat.le_add_left _ _</span>
+<span id="L331"> 331  </span>
+<span id="L332"> 332  /-- Equality in the filtration bound picks out precisely the triangles counted</span>
+<span id="L333"> 333  in the complement of the root divisor. -/</span>
+<span id="L334"> 334  theorem RootCount.top_iff (h : RootCount G stop) (h₁₂ : Positive L₁ L₂)</span>
+<span id="L335"> 335      (h₂₃ : Positive L₂ L₃) (h₁₃ : Positive L₁ L₃) {T : DiskData G}</span>
+<span id="L336"> 336      (hT : IsTriangle L₁ L₂ L₃ D E F T) :</span>
+<span id="L337"> 337      F.toDiag.sameCross c₁ c₃ = D.toDiag.sameCross c₁ c₂ + E.toDiag.sameCross c₂ c₃ ↔</span>
+<span id="L338"> 338        rootNo T = 0 := by</span>
+<span id="L339"> 339    have := h h₁₂ h₂₃ h₁₃ hT</span>
+<span id="L340"> 340    omega</span>
+<span id="L341"> 341  </span>
+<span id="L342"> 342  /-! ### Section 8.2. Continuation on the two sides -/</span>
+<span id="L343"> 343  </span>
+<span id="L344"> 344  open Classical in</span>
+<span id="L345"> 345  /-- In the count model both elementary continuation maps leave this generator fixed.</span>
+<span id="L346"> 346  We quantify over the regular triples used by ContStep. -/</span>
+<span id="L347"> 347  def RobustDiagram (η ħ : R) (ε : RootSign G stop) (a b : Config G) (D : WDiag G) : Prop :=</span>
+<span id="L348"> 348    (∀ (A A&#x27; : Wrapped stop a) (B : Wrapped stop b), RegularTriple A&#x27; A B →</span>
+<span id="L349"> 349      IsGenerator A&#x27; A WDiag.one → IsGenerator A B D → IsGenerator A&#x27; B D ∧</span>
+<span id="L350"> 350      ∀ E, muCoeff η ħ ε A&#x27; A B WDiag.one D E = if E = D then 1 else 0) ∧</span>
+<span id="L351"> 351    (∀ (A : Wrapped stop a) (B B&#x27; : Wrapped stop b), RegularTriple A B B&#x27; →</span>
+<span id="L352"> 352      IsGenerator A B D → IsGenerator B B&#x27; WDiag.one → IsGenerator A B&#x27; D ∧</span>
+<span id="L353"> 353      ∀ E, muCoeff η ħ ε A B B&#x27; D WDiag.one E = if E = D then 1 else 0)</span>
+<span id="L354"> 354  </span>
+<span id="L355"> 355  /-- The robustness assertion for elementary diagrams with specified signs. -/</span>
+<span id="L356"> 356  def ElementaryRobust (η ħ : R) (ε : RootSign G stop) : Prop :=</span>
+<span id="L357"> 357    ∀ a b : Config G, ∀ D, IsElementary a b D → RobustDiagram η ħ ε a b D</span>
+<span id="L358"> 358  </span>
+<span id="L359"> 359  /-- A competitor in the same multidegree with a strictly smaller crossing vector. -/</span>
+<span id="L360"> 360  def LowerCompetitor (a b : Config G) (cut : ℝ) (D E : WDiag G) : Prop :=</span>
+<span id="L361"> 361    E.twiceQ a b = D.twiceQ a b ∧</span>
+<span id="L362"> 362    (∀ i, E.toDiag.vertexDegree a b cut i = D.toDiag.vertexDegree a b cut i) ∧</span>
+<span id="L363"> 363    (∀ i, E.toDiag.vertexCross a b i ≤ D.toDiag.vertexCross a b i) ∧</span>
+<span id="L364"> 364    ∃ i, E.toDiag.vertexCross a b i &lt; D.toDiag.vertexCross a b i</span>
+<span id="L365"> 365  </span>
+<span id="L366"> 366  theorem LowerCompetitor.strict {cut : ℝ} (h : LowerCompetitor c₁ c₂ cut D E) :</span>
+<span id="L367"> 367      E.toDiag.sameCross c₁ c₂ &lt; D.toDiag.sameCross c₁ c₂ := by</span>
+<span id="L368"> 368    rw [← Diag.sum_vertexCross, ← Diag.sum_vertexCross]</span>
+<span id="L369"> 369    obtain ⟨_, _, hle, i, hi⟩ := h</span>
+<span id="L370"> 370    exact Finset.sum_lt_sum (fun j _ ↦ hle j) ⟨i, Finset.mem_univ _, hi⟩</span>
+<span id="L371"> 371  </span>
+<span id="L372"> 372  /-- Only crossings of equal labels contribute negatively to the degree. -/</span>
+<span id="L373"> 373  theorem WDiag.twiceQ_lower (D : WDiag G) (a b : Config G) :</span>
+<span id="L374"> 374      -(2 * (D.toDiag.sameCross a b : ℤ)) ≤ D.twiceQ a b := by</span>
+<span id="L375"> 375    unfold twiceQ</span>
+<span id="L376"> 376    have h₁ := Finset.sum_nonneg (s := strandPairs G)</span>
+<span id="L377"> 377      (f := fun x ↦ if G.arr x.1.1 x.2.1 ∨ G.arr x.2.1 x.1.1 then</span>
+<span id="L378"> 378        (D.toDiag.cross a b x.1 x.2 : ℤ) else 0) (fun _ _ ↦ by split &lt;;&gt; simp)</span>
+<span id="L379"> 379    have h₂ := Finset.sum_nonneg (s := Finset.univ)</span>
+<span id="L380"> 380      (f := fun p : Strand G ↦ ∑ r : G.Red, if G.redLab r = p.1 then</span>
+<span id="L381"> 381        (D.toDiag.crossRed a b p r : ℤ) else 0)</span>
+<span id="L382"> 382      (fun _ _ ↦ Finset.sum_nonneg fun _ _ ↦ by split &lt;;&gt; simp)</span>
+<span id="L383"> 383    linarith [show 0 ≤ ∑ p : Strand G, (D.wt p : ℤ) by positivity]</span>
+<span id="L384"> 384  </span>
+<span id="L385"> 385  /-- The positive contribution from all interacting crossings of different kinds</span>
+<span id="L386"> 386  cannot exceed the number of crossings of different labels or with red strands. -/</span>
+<span id="L387"> 387  theorem WDiag.twiceQ_upper (D : WDiag G) (a b : Config G) (h : D.wt = 0) :</span>
+<span id="L388"> 388      D.twiceQ a b + 3 * D.toDiag.sameCross a b ≤ (D.toDiag.totalCross a b : ℤ) := by</span>
+<span id="L389"> 389    have h₁ : (∑ x ∈ strandPairs G, if G.arr x.1.1 x.2.1 ∨ G.arr x.2.1 x.1.1 then</span>
+<span id="L390"> 390        (D.toDiag.cross a b x.1 x.2 : ℤ) else 0) + D.toDiag.sameCross a b ≤</span>
+<span id="L391"> 391        ∑ x ∈ strandPairs G, (D.toDiag.cross a b x.1 x.2 : ℤ) := by</span>
+<span id="L392"> 392      rw [Diag.sameCross_eq, Nat.cast_sum, ← Finset.sum_add_distrib]</span>
+<span id="L393"> 393      refine Finset.sum_le_sum fun x _ ↦ ?_</span>
+<span id="L394"> 394      by_cases hx : x.1.1 = x.2.1</span>
+<span id="L395"> 395      · simp [hx, G.irrefl]</span>
+<span id="L396"> 396      · simp only [ite_eq_right hx, Nat.cast_zero, add_zero]</span>
+<span id="L397"> 397        split &lt;;&gt; simp</span>
+<span id="L398"> 398    have h₂ : (∑ p : Strand G, ∑ r : G.Red, if G.redLab r = p.1 then</span>
+<span id="L399"> 399        (D.toDiag.crossRed a b p r : ℤ) else 0) ≤</span>
+<span id="L400"> 400        ∑ p : Strand G, ∑ r : G.Red, (D.toDiag.crossRed a b p r : ℤ) := by</span>
+<span id="L401"> 401      exact Finset.sum_le_sum fun _ _ ↦ Finset.sum_le_sum fun _ _ ↦ by split &lt;;&gt; simp</span>
+<span id="L402"> 402    simp only [twiceQ, h, Pi.zero_apply, Nat.cast_zero, Finset.sum_const_zero,</span>
+<span id="L403"> 403      Diag.totalCross, Nat.cast_add, Nat.cast_sum]</span>
+<span id="L404"> 404    linarith</span>
+<span id="L405"> 405  </span>
+<span id="L406"> 406  /-- The degree argument of Proposition 8.7. -/</span>
+<span id="L407"> 407  theorem no_lower_elementary {cut : ℝ} (h : IsElementary c₁ c₂ D) :</span>
+<span id="L408"> 408      ¬ LowerCompetitor c₁ c₂ cut D E := by</span>
+<span id="L409"> 409    intro he</span>
+<span id="L410"> 410    have hl := he.strict</span>
+<span id="L411"> 411    rcases h with ⟨rfl, hd, _⟩ | ⟨h₁, h₂⟩</span>
+<span id="L412"> 412    · simp [hd] at hl</span>
+<span id="L413"> 413    · have hq := E.twiceQ_lower c₁ c₂</span>
+<span id="L414"> 414      rw [he.1] at hq</span>
+<span id="L415"> 415      have := D.twiceQ_upper c₁ c₂ h₂</span>
+<span id="L416"> 416      omega</span>
+<span id="L417"> 417  </span>
+<span id="L418"> 418  /-- The criterion for robustness, in the coefficient model for the given sign choice. -/</span>
+<span id="L419"> 419  def RobustnessCriterion (η ħ : R) (ε : RootSign G stop) (cut : ℝ) : Prop :=</span>
+<span id="L420"> 420    ∀ (a b : Config G) (D : WDiag G), (∀ E, ¬ LowerCompetitor a b cut D E) →</span>
+<span id="L421"> 421      RobustDiagram η ħ ε a b D</span>
+<span id="L422"> 422  </span>
+<span id="L423"> 423  theorem RobustnessCriterion.elementary {cut : ℝ} (h : RobustnessCriterion η ħ ε cut) :</span>
+<span id="L424"> 424      ElementaryRobust η ħ ε :=</span>
+<span id="L425"> 425    fun a b D hD ↦ h a b D fun _ ↦ no_lower_elementary hD</span>
+<span id="L426"> 426  </span>
+<span id="L427"> 427  /-- Vanishing in the diagram module below the filtration bound of Lemma 8.7a. -/</span>
+<span id="L428"> 428  theorem zero_of_low_degree {k : ℕ} {q : ℤ} {x : WDiag G →₀ R}</span>
+<span id="L429"> 429      (hf : CrossFiltration c₁ c₂ k x) (hq : ∀ D ∈ x.support, D.twiceQ c₁ c₂ = q)</span>
+<span id="L430"> 430      (hl : q &lt; -(2 * (k : ℤ))) : x = 0 := by</span>
+<span id="L431"> 431    ext D</span>
+<span id="L432"> 432    by_contra hn</span>
+<span id="L433"> 433    have hs := Finsupp.mem_support_iff.mpr hn</span>
+<span id="L434"> 434    have := hf D hs</span>
+<span id="L435"> 435    have he := hq D hs</span>
+<span id="L436"> 436    have h := D.twiceQ_lower c₁ c₂</span>
+<span id="L437"> 437    omega</span>
+<span id="L438"> 438  </span>
+<span id="L439"> 439  open CategoryTheory in</span>
+<span id="L440"> 440  /-- The two equations of the dot-crossing proposition, in a linear category.</span>
+<span id="L441"> 441  Dots at the source and the target are distinguished. The morphism e is the resolution.</span>
+<span id="L442"> 442  One sign applies to both equations. -/</span>
+<span id="L443"> 443  def DotCrossingSigns {C : Type*} [Category C] [Preadditive C] [Linear R C]</span>
+<span id="L444"> 444      {P Q : C} (ħ : R) (s e : P ⟶ Q) (t₁ t₂ : P ⟶ P) (u₁ u₂ : Q ⟶ Q) : Prop :=</span>
+<span id="L445"> 445    ∃ ε : ℤˣ, (s ≫ u₁) - (t₂ ≫ s) = (((ε : ℤ) : R) * ħ) • e ∧</span>
+<span id="L446"> 446      (t₁ ≫ s) - (s ≫ u₂) = (((ε : ℤ) : R) * ħ) • e</span>
+<span id="L447"> 447  </span>
+<span id="L448"> 448  /-! ### Grading and winding assertions for the count model -/</span>
+<span id="L449"> 449  </span>
+<span id="L450"> 450  /-- The part of Proposition 6.0c about products. We impose the two equalities on each</span>
+<span id="L451"> 451  transverse triangle. They then also hold for every term of the signed count. -/</span>
+<span id="L452"> 452  def TriangleDegrees (G : FramedQuiver) (stop : ℝ) : Prop :=</span>
+<span id="L453"> 453    ∀ {a b d : Config G} {A : Wrapped stop a} {B : Wrapped stop b} {C : Wrapped stop d},</span>
+<span id="L454"> 454      Positive A B → Positive B C → Positive A C →</span>
+<span id="L455"> 455      ∀ {D E F : WDiag G} {T : DiskData G}, IsTriangle A B C D E F T →</span>
+<span id="L456"> 456        F.twiceQ a d = D.twiceQ a b + E.twiceQ b d ∧</span>
+<span id="L457"> 457        ∀ cut i, F.toDiag.vertexDegree a d cut i =</span>
+<span id="L458"> 458          D.toDiag.vertexDegree a b cut i + E.toDiag.vertexDegree b d cut i</span>
+<span id="L459"> 459  </span>
+<span id="L460"> 460  theorem TriangleDegrees.of_muCoeff (h : TriangleDegrees G stop) (h₁₂ : Positive L₁ L₂)</span>
+<span id="L461"> 461      (h₂₃ : Positive L₂ L₃) (h₁₃ : Positive L₁ L₃)</span>
+<span id="L462"> 462      (hm : muCoeff η ħ ε L₁ L₂ L₃ D E F ≠ 0) :</span>
+<span id="L463"> 463      F.twiceQ c₁ c₃ = D.twiceQ c₁ c₂ + E.twiceQ c₂ c₃ ∧</span>
+<span id="L464"> 464        ∀ cut i, F.toDiag.vertexDegree c₁ c₃ cut i =</span>
+<span id="L465"> 465          D.toDiag.vertexDegree c₁ c₂ cut i + E.toDiag.vertexDegree c₂ c₃ cut i := by</span>
+<span id="L466"> 466    obtain ⟨_, hT⟩ := nonempty_of_muCoeff_ne_zero hm</span>
+<span id="L467"> 467    exact h h₁₂ h₂₃ h₁₃ hT</span>
+<span id="L468"> 468  </span>
+<span id="L469"> 469  /-- The ordered product h_i on the chart with labelled base coordinates. -/</span>
+<span id="L470"> 470  def rootRatio (y : Strand G → ℂ) (i : Fin G.n) : ℂ :=</span>
+<span id="L471"> 471    ∏ a : Fin (G.d i), ∏ b : Fin (G.d i), if a = b then 1 else 1 - y ⟨i, a⟩ / y ⟨i, b⟩</span>
+<span id="L472"> 472  </span>
+<span id="L473"> 473  /-- In the path through a corner the first argument runs up to the point along the first</span>
+<span id="L474"> 474  wrapped copy. The second runs from the point back to the unit torus on the second copy.</span>
+<span id="L475"> 475  The second copy is indexed by the original strands. -/</span>
+<span id="L476"> 476  def vertexPath (L : Wrapped stop c) (L&#x27; : Wrapped stop c&#x27;) (D : WDiag G)</span>
+<span id="L477"> 477      (ρ : Strand G → ℝ) (i : Fin G.n) (t : ℝ) : ℂ :=</span>
+<span id="L478"> 478    rootRatio (fun p ↦</span>
+<span id="L479"> 479      if t ≤ 1 then Complex.exp (t * ρ p + L.g p (t * ρ p) * Complex.I)</span>
+<span id="L480"> 480      else Complex.exp ((2 - t) * ρ p + L&#x27;.g (D.act p) ((2 - t) * ρ p) * Complex.I)) i</span>
+<span id="L481"> 481  </span>
+<span id="L482"> 482  /-- The winding assertion of Lemma 8.1b for the straight paths in logarithmic radii.</span>
+<span id="L483"> 483  The chosen argument starts at zero and ends at the prescribed whole number of turns. -/</span>
+<span id="L484"> 484  def VertexTurns (G : FramedQuiver) (stop : ℝ) : Prop :=</span>
+<span id="L485"> 485    ∀ {a b : Config G} {A : Wrapped stop a} {B : Wrapped stop b}, Positive A B →</span>
+<span id="L486"> 486      ∀ {D : WDiag G} {ρ r : Strand G → ℝ}, MeetsAt A B D ρ r →</span>
+<span id="L487"> 487      ∀ i, let h := vertexPath A B D ρ i</span>
+<span id="L488"> 488        ∃ θ : ℝ → ℝ, ContinuousOn θ (Icc 0 2) ∧ θ 0 = 0 ∧</span>
+<span id="L489"> 489          θ 2 = 2 * π * D.toDiag.vertexCross a b i ∧</span>
+<span id="L490"> 490          ∀ t ∈ Icc (0 : ℝ) 2, h t ≠ 0 ∧ h t = ‖h t‖ * Complex.exp (θ t * Complex.I)</span>
+<span id="L491"> 491  </span>
+<span id="L492"> 492  /-- The triangle bound extends by bilinearity to arbitrary cochains. -/</span>
+<span id="L493"> 493  theorem RootCount.cochain_filtered (h : RootCount G stop) (h₁₂ : Positive L₁ L₂)</span>
+<span id="L494"> 494      (h₂₃ : Positive L₂ L₃) (h₁₃ : Positive L₁ L₃)</span>
+<span id="L495"> 495      {k l : ℕ} {x y : WDiag G →₀ R} (hx : CrossFiltration c₁ c₂ k x)</span>
+<span id="L496"> 496      (hy : CrossFiltration c₂ c₃ l y) :</span>
+<span id="L497"> 497      CrossFiltration c₁ c₃ (k + l) (cochainMul η ħ ε L₁ L₂ L₃ x y) := by</span>
+<span id="L498"> 498    let S := {F : WDiag G | F.toDiag.sameCross c₁ c₃ ≤ k + l}</span>
+<span id="L499"> 499    have hxy : cochainMul η ħ ε L₁ L₂ L₃ x y ∈ Finsupp.supported R R S := by</span>
+<span id="L500"> 500      refine Submodule.sum_mem _ fun D hD ↦ Submodule.sum_mem _ fun E hE ↦</span>
+<span id="L501"> 501        Submodule.smul_mem _ _ ?_</span>
+<span id="L502"> 502      refine (Finsupp.mem_supported R _).2 fun F hF ↦ ?_</span>
+<span id="L503"> 503      rw [Finset.mem_coe, Finsupp.mem_support_iff, muCochain] at hF</span>
+<span id="L504"> 504      split at hF</span>
+<span id="L505"> 505      · exact (h.filtered h₁₂ h₂₃ h₁₃ hF).trans (Nat.add_le_add (hx D hD) (hy E hE))</span>
+<span id="L506"> 506      · exact (hF rfl).elim</span>
+<span id="L507"> 507    exact fun _ hF ↦ (Finsupp.mem_supported R _).1 hxy hF</span>
+<span id="L508"> 508  </span>
+<span id="L509"> 509  /-- Proposition 7.2 follows from the count away from both divisors and the matter</span>
+<span id="L510"> 510  intersection formula of Lemma 7.1a. -/</span>
+<span id="L511"> 511  theorem UnbranchedTriangleLaw.taut (h : UnbranchedTriangleLaw G stop)</span>
+<span id="L512"> 512      (hs : Stage1 G stop) : TautTriangleProduct G stop := by</span>
+<span id="L513"> 513    classical</span>
+<span id="L514"> 514    intro a b d A B C h₁₂ h₂₃ h₁₃ D E hd he ht</span>
+<span id="L515"> 515    have ha := fun F T (hT : IsTriangle A B C D E F T) (hR : rootNo T = 0) ↦</span>
+<span id="L516"> 516      h.avoids_matter h₁₂ h₂₃ h₁₃ hT hR ht</span>
+<span id="L517"> 517    obtain ⟨hb, hr⟩ := (Diag.totalCross_comp_eq_iff _ _ _ _ _).mp ht</span>
+<span id="L518"> 518    have hb&#x27; : ∀ p q, bigon D.toDiag E.toDiag a b d p q = 0 := by</span>
+<span id="L519"> 519      intro p q</span>
+<span id="L520"> 520      by_cases hp : p = q</span>
+<span id="L521"> 521      · simp [bigon, hp]</span>
+<span id="L522"> 522      · exact hb p q hp</span>
+<span id="L523"> 523    have hc : ∀ F, {T ∈ Triangles A B C D E F | rootNo T = 0}.encard =</span>
+<span id="L524"> 524        if F = D.join E then 1 else 0 := by</span>
+<span id="L525"> 525      intro F</span>
+<span id="L526"> 526      have hh : {T ∈ Triangles A B C D E F | rootNo T = 0} =</span>
+<span id="L527"> 527          {T ∈ Triangles A B C D E F | matterNo T = 0 ∧ rootNo T = 0} :=</span>
+<span id="L528"> 528        Set.ext fun T ↦ ⟨fun hT ↦ ⟨hT.1, ha F T hT.1 hT.2, hT.2⟩, fun hT ↦ ⟨hT.1, hT.2.2⟩⟩</span>
+<span id="L529"> 529      rw [hh, hs a b d A B C h₁₂ h₂₃ h₁₃ D E F hd he]</span>
+<span id="L530"> 530      simp [NoRootBigon, hb&#x27;, hr, WDiag.join, WDiag.ext_iff, Diag.ext_iff, funext_iff, and_assoc]</span>
+<span id="L531"> 531    refine ⟨?_, hc, ha⟩</span>
+<span id="L532"> 532    have hcard := hc (D.join E)</span>
+<span id="L533"> 533    rw [ite_eq_left rfl, Set.encard_eq_one] at hcard</span>
+<span id="L534"> 534    obtain ⟨T, hT⟩ := hcard</span>
+<span id="L535"> 535    have hmem : T ∈ {T ∈ Triangles A B C D E (D.join E) | rootNo T = 0} := by simp [hT]</span>
+<span id="L536"> 536    obtain ⟨ρ, r, _, hm⟩ := hmem.1.corner₁₃</span>
+<span id="L537"> 537    exact ⟨ρ, r, hm⟩</span>
+<span id="L538"> 538  </span>
+<span id="L539"> 539  /-! ### Classes of intersection points in a supplied linear category -/</span>
+<span id="L540"> 540  </span>
+<span id="L541"> 541  open CategoryTheory</span>
+<span id="L542"> 542  </span>
+<span id="L543"> 543  universe v u</span>
+<span id="L544"> 544  </span>
+<span id="L545"> 545  section Classes</span>
+<span id="L546"> 546  </span>
+<span id="L547"> 547  variable {𝓕 : Type u} [Category.{v} 𝓕] [Preadditive 𝓕]</span>
+<span id="L548"> 548    (T : Config G → 𝓕)</span>
+<span id="L549"> 549    (ι : ∀ {a b : Config G}, Wrapped stop a → Wrapped stop b → WDiag G → (T a ⟶ T b))</span>
+<span id="L550"> 550  </span>
+<span id="L551"> 551  /-- Corollary 7.4. In the root complement an intersection class is the basis vector</span>
+<span id="L552"> 552  of its uncorrected diagram, independently of the representatives. -/</span>
+<span id="L553"> 553  def RootComplementBasis [Linear (Polynomial ℂ) 𝓕] : Prop :=</span>
+<span id="L554"> 554    ∀ a b : Config G, ∃ e : (T a ⟶ T b) ≃ₗ[Polynomial ℂ] (WDiag G →₀ Polynomial ℂ),</span>
+<span id="L555"> 555      ∀ (A : Wrapped stop a) (B : Wrapped stop b), RegularPair A B →</span>
+<span id="L556"> 556      ∀ D, IsGenerator A B D → e (ι A B D) = Finsupp.single D 1</span>
+<span id="L557"> 557  </span>
+<span id="L558"> 558  variable [Linear (Coef ℂ) 𝓕]</span>
+<span id="L559"> 559  </span>
+<span id="L560"> 560  /-- The classes spanned by generators with strictly fewer than k crossings.</span>
+<span id="L561"> 561  The paper&#x27;s step of index k is therefore hwLT at k + 1. -/</span>
+<span id="L562"> 562  def hwLT (a b : Config G) (k : ℕ) : Submodule (Coef ℂ) (T a ⟶ T b) :=</span>
+<span id="L563"> 563    Submodule.span (Coef ℂ) {x | ∃ (A : Wrapped stop a) (B : Wrapped stop b),</span>
+<span id="L564"> 564      RegularPair A B ∧ ∃ D, IsGenerator A B D ∧ D.toDiag.sameCross a b &lt; k ∧ x = ι A B D}</span>
+<span id="L565"> 565  </span>
+<span id="L566"> 566  /-- Corollary 8.3. The class of a diagram has a canonical name modulo lower terms. -/</span>
+<span id="L567"> 567  def GradedWrappedBasis : Prop :=</span>
+<span id="L568"> 568    ∀ (a b : Config G) (k : ℕ),</span>
+<span id="L569"> 569      let L := hwLT T ι a b k</span>
+<span id="L570"> 570      let U := hwLT T ι a b (k + 1)</span>
+<span id="L571"> 571      let P := {D : WDiag G // D.toDiag.sameCross a b = k}</span>
+<span id="L572"> 572      ∃ e : (↥U ⧸ L.comap U.subtype) ≃ₗ[Coef ℂ] (P →₀ Coef ℂ),</span>
+<span id="L573"> 573        ∀ (A : Wrapped stop a) (B : Wrapped stop b), RegularPair A B →</span>
+<span id="L574"> 574        ∀ D : P, IsGenerator A B D.val →</span>
+<span id="L575"> 575          ∃ h : ι A B D.val ∈ U, e ((L.comap U.subtype).mkQ ⟨_, h⟩) = Finsupp.single D 1</span>
+<span id="L576"> 576  </span>
+<span id="L577"> 577  /-- Lemma 8.3a, including the filtration of the identities. -/</span>
+<span id="L578"> 578  def FilteredWrapped : Prop :=</span>
+<span id="L579"> 579    (∀ (a b d : Config G) (k l : ℕ) (x : T a ⟶ T b) (y : T b ⟶ T d),</span>
+<span id="L580"> 580      x ∈ hwLT T ι a b (k + 1) → y ∈ hwLT T ι b d (l + 1) →</span>
+<span id="L581"> 581      x ≫ y ∈ hwLT T ι a d (k + l + 1)) ∧ ∀ a, 𝟙 (T a) ∈ hwLT T ι a a 1</span>
+<span id="L582"> 582  </span>
+<span id="L583"> 583  /-- The associated graded of the supplied model, expressed by the same symbol maps</span>
+<span id="L584"> 584  as GradedPresentation in Section 4.4. Their kernels are the preceding filtration</span>
+<span id="L585"> 585  steps, and their images decompose the morphisms at ħ = 0 over both variables. -/</span>
+<span id="L586"> 586  def GradedWrappedPresentation : Prop :=</span>
+<span id="L587"> 587    let Y := klrwObj (Coef ℂ) (MvPolynomial.X 0) 0 (G := G)</span>
+<span id="L588"> 588    let V := hwLT T ι</span>
+<span id="L589"> 589    ∃ σ : ∀ (a b : Config G) (k : ℕ), ↥(V a b (k + 1)) →ₗ[Coef ℂ] (Y a ⟶ Y b),</span>
+<span id="L590"> 590      (∀ a b k f, σ a b k f = 0 ↔ f.val ∈ V a b k) ∧</span>
+<span id="L591"> 591      (∀ (a b : Config G) (f : Y a ⟶ Y b), ∃! g : ℕ → (Y a ⟶ Y b),</span>
+<span id="L592"> 592        (Function.support g).Finite ∧ (∀ k, g k ∈ LinearMap.range (σ a b k)) ∧</span>
+<span id="L593"> 593        ∑ᶠ k, g k = f) ∧</span>
+<span id="L594"> 594      (∀ a b d k l (f : V a b (k + 1)) (g : V b d (l + 1)),</span>
+<span id="L595"> 595        ∃ h : f.val ≫ g.val ∈ V a d (k + l + 1),</span>
+<span id="L596"> 596          σ a d (k + l) ⟨_, h⟩ = σ a b k f ≫ σ b d l g) ∧</span>
+<span id="L597"> 597      ∀ a b (A : Wrapped stop a) (B : Wrapped stop b), RegularPair A B →</span>
+<span id="L598"> 598      ∀ D, IsGenerator A B D → ∀ w : Word a b, w.Represents D →</span>
+<span id="L599"> 599        let k := D.toDiag.sameCross a b</span>
+<span id="L600"> 600        ∃ h : ι A B D ∈ V a b (k + 1),</span>
+<span id="L601"> 601          σ a b k ⟨_, h⟩ = cls (Coef ℂ) (MvPolynomial.X 0) 0 w</span>
+<span id="L602"> 602  </span>
+<span id="L603"> 603  end Classes</span>
+<span id="L604"> 604  </span>
+<span id="L605"> 605  /-! ### Order of the strands in the absence of equal-label crossings -/</span>
+<span id="L606"> 606  </span>
+<span id="L607"> 607  /-- Counting the passages at one vertex is independent of the cut for endomorphisms.</span>
+<span id="L608"> 608  For general source and target it differs from the winding sum by two endpoint terms. -/</span>
+<span id="L609"> 609  theorem Diag.vertexDegree_eq (D : Diag G) (a b : Config G) (cut : ℝ) (i : Fin G.n) :</span>
+<span id="L610"> 610      D.vertexDegree a b cut i = (∑ j : Fin (G.d i), D.wind ⟨i, j⟩) +</span>
+<span id="L611"> 611        (∑ j : Fin (G.d i), level (b.ang ⟨i, j⟩ - cut)) -</span>
+<span id="L612"> 612        (∑ j : Fin (G.d i), level (a.ang ⟨i, j⟩ - cut)) := by</span>
+<span id="L613"> 613    have h : ∀ p, D.cutCount a b cut p =</span>
+<span id="L614"> 614        D.wind p + level (b.ang (D.act p) - cut) - level (a.ang p - cut) := by</span>
+<span id="L615"> 615      intro p</span>
+<span id="L616"> 616      rw [cutCount, top, add_sub_right_comm, level_add_int, add_comm]</span>
+<span id="L617"> 617    simp only [vertexDegree, h, Finset.sum_sub_distrib, Finset.sum_add_distrib]</span>
+<span id="L618"> 618    rw [← Equiv.sum_comp (D.perm i) (fun j ↦ level (b.ang ⟨i, j⟩ - cut))]</span>
+<span id="L619"> 619    rfl</span>
+<span id="L620"> 620  </span>
+<span id="L621"> 621  /-- A crossing-free diagram at one label preserves every pairwise level at that label. -/</span>
+<span id="L622"> 622  theorem Diag.level_eq_of_sameCross_zero {D : Diag G} {a b : Config G}</span>
+<span id="L623"> 623      (h : D.sameCross a b = 0) (p q : Strand G) (hpq : p.1 = q.1) :</span>
+<span id="L624"> 624      level (D.top b p - D.top b q) = level (a.ang p - a.ang q) := by</span>
+<span id="L625"> 625    rw [sameCross_eq] at h</span>
+<span id="L626"> 626    have h₀ := two_mul_sum_strandPairs</span>
+<span id="L627"> 627      (fun x y ↦ if x.1 = y.1 then D.cross a b x y else 0)</span>
+<span id="L628"> 628      (fun x y ↦ by simp only [eq_comm (a := x.1), D.cross_comm&#x27; a b x y]) (fun x ↦ by simp)</span>
+<span id="L629"> 629    rw [h, mul_zero, eq_comm] at h₀</span>
+<span id="L630"> 630    simp only [Finset.sum_eq_zero_iff, Finset.mem_univ, true_implies] at h₀</span>
+<span id="L631"> 631    have hz : D.cross a b p q = 0 := by simpa [hpq] using h₀ p q</span>
+<span id="L632"> 632    unfold cross at hz</span>
+<span id="L633"> 633    omega</span>
+<span id="L634"> 634  </span>
+<span id="L635"> 635  /-- At a fixed vertex, summing the levels of a lifted endpoint relative to all target</span>
+<span id="L636"> 636  points measures the number of places by which the strands have shifted in cyclic order. -/</span>
+<span id="L637"> 637  theorem Diag.endpoint_levels {D : Diag G} {a b : Config G} (h : D.sameCross a b = 0)</span>
+<span id="L638"> 638      (i : Fin G.n) (j : Fin (G.d i)) :</span>
+<span id="L639"> 639      (∑ k : Fin (G.d i), level (D.top b ⟨i, j⟩ - b.ang ⟨i, k⟩)) =</span>
+<span id="L640"> 640        (∑ k : Fin (G.d i), level (a.ang ⟨i, j⟩ - a.ang ⟨i, k⟩)) +</span>
+<span id="L641"> 641          ∑ k : Fin (G.d i), D.wind ⟨i, k⟩ := by</span>
+<span id="L642"> 642    rw [← Equiv.sum_comp (D.perm i) (fun k ↦ level (D.top b ⟨i, j⟩ - b.ang ⟨i, k⟩)),</span>
+<span id="L643"> 643      ← Finset.sum_add_distrib]</span>
+<span id="L644"> 644    refine Finset.sum_congr rfl fun k _ ↦ ?_</span>
+<span id="L645"> 645    rw [← level_eq_of_sameCross_zero h ⟨i, j⟩ ⟨i, k⟩ rfl, ← level_add_int]</span>
+<span id="L646"> 646    congr 1</span>
+<span id="L647"> 647    change _ = D.top b ⟨i, j⟩ - (b.ang ⟨i, D.perm i k⟩ + _) + _</span>
+<span id="L648"> 648    ring</span>
+<span id="L649"> 649  </span>
+<span id="L650"> 650  /-- The endpoint level sum jumps at every possible lifted endpoint. -/</span>
+<span id="L651"> 651  theorem Diag.endpoint_levels_strict (D : Diag G) (b : Config G) (i : Fin G.n)</span>
+<span id="L652"> 652      (j : Fin (G.d i)) {x : ℝ} (h : x &lt; D.top b ⟨i, j⟩) :</span>
+<span id="L653"> 653      (∑ k : Fin (G.d i), level (x - b.ang ⟨i, k⟩)) &lt;</span>
+<span id="L654"> 654        ∑ k : Fin (G.d i), level (D.top b ⟨i, j⟩ - b.ang ⟨i, k⟩) := by</span>
+<span id="L655"> 655    refine Finset.sum_lt_sum (fun k _ ↦ Int.floor_mono</span>
+<span id="L656"> 656      (div_le_div_of_nonneg_right (sub_le_sub h.le le_rfl) Real.two_pi_pos.le))</span>
+<span id="L657"> 657      ⟨D.perm i j, Finset.mem_univ _, ?_⟩</span>
+<span id="L658"> 658    have e : D.top b ⟨i, j⟩ - b.ang ⟨i, D.perm i j⟩ = 0 + 2 * π * D.wind ⟨i, j⟩ := by</span>
+<span id="L659"> 659      unfold top act</span>
+<span id="L660"> 660      ring</span>
+<span id="L661"> 661    rw [e, level_add_int, level_zero, zero_add, level, Int.floor_lt, div_lt_iff₀ Real.two_pi_pos]</span>
+<span id="L662"> 662    unfold top act at h</span>
+<span id="L663"> 663    linarith</span>
+<span id="L664"> 664  </span>
+<span id="L665"> 665  /-- The equivariant degrees uniquely determine the underlying diagram without</span>
+<span id="L666"> 666  equal-label crossings. This is the uniqueness assertion in Lemma 8.7a(2). -/</span>
+<span id="L667"> 667  theorem Diag.eq_of_vertexDegree {D E : Diag G} {a b : Config G} {cut : ℝ}</span>
+<span id="L668"> 668      (hd : D.sameCross a b = 0) (he : E.sameCross a b = 0)</span>
+<span id="L669"> 669      (hw : ∀ i, D.vertexDegree a b cut i = E.vertexDegree a b cut i) : D = E := by</span>
+<span id="L670"> 670    have htop : ∀ p, D.top b p = E.top b p := by</span>
+<span id="L671"> 671      rintro ⟨i, j⟩</span>
+<span id="L672"> 672      have h := hw i</span>
+<span id="L673"> 673      rw [vertexDegree_eq, vertexDegree_eq, sub_left_inj, add_left_inj] at h</span>
+<span id="L674"> 674      have H := endpoint_levels hd i j</span>
+<span id="L675"> 675      rw [h, ← endpoint_levels he i j] at H</span>
+<span id="L676"> 676      exact le_antisymm (not_lt.mp fun h&#x27; ↦ (endpoint_levels_strict D b i j h&#x27;).ne H.symm)</span>
+<span id="L677"> 677        (not_lt.mp fun h&#x27; ↦ (endpoint_levels_strict E b i j h&#x27;).ne H)</span>
+<span id="L678"> 678    have hact : ∀ p, D.act p = E.act p := by</span>
+<span id="L679"> 679      intro p</span>
+<span id="L680"> 680      by_contra hne</span>
+<span id="L681"> 681      apply b.ang_sub_ne hne (E.wind p - D.wind p)</span>
+<span id="L682"> 682      push_cast</span>
+<span id="L683"> 683      have h := htop p</span>
+<span id="L684"> 684      unfold top at h</span>
+<span id="L685"> 685      linarith</span>
+<span id="L686"> 686    apply Diag.ext</span>
+<span id="L687"> 687    · funext i</span>
+<span id="L688"> 688      apply Equiv.ext</span>
+<span id="L689"> 689      intro j</span>
+<span id="L690"> 690      have h := hact ⟨i, j⟩</span>
+<span id="L691"> 691      simpa [act] using h</span>
+<span id="L692"> 692    · funext p</span>
+<span id="L693"> 693      have h := htop p</span>
+<span id="L694"> 694      rw [top, top, hact, add_right_inj, mul_right_inj&#x27; Real.two_pi_pos.ne&#x27;] at h</span>
+<span id="L695"> 695      exact_mod_cast h</span>
+<span id="L696"> 696  </span>
+<span id="L697"> 697  /-- At a fixed underlying diagram every added dot raises twice the degree by two. -/</span>
+<span id="L698"> 698  theorem WDiag.twiceQ_of_zero_weight (D E : WDiag G) (a b : Config G)</span>
+<span id="L699"> 699      (hd : D.toDiag = E.toDiag) (he : E.wt = 0) :</span>
+<span id="L700"> 700      D.twiceQ a b = E.twiceQ a b + 2 * (∑ p, (D.wt p : ℤ)) := by</span>
+<span id="L701"> 701    simp only [twiceQ, hd, he, Pi.zero_apply, Nat.cast_zero, Finset.sum_const_zero]</span>
+<span id="L702"> 702    ring</span>
+<span id="L703"> 703  </span>
+<span id="L704"> 704  /-- A degree-zero endomorphism diagram without crossings of equal labels is vertical</span>
+<span id="L705"> 705  and has no dots. This singles out the candidate for the continuation element. -/</span>
+<span id="L706"> 706  theorem WDiag.eq_one_of_degrees {cut : ℝ} (hd : D.toDiag.sameCross c c = 0)</span>
+<span id="L707"> 707      (hq : D.twiceQ c c = 0) (hv : ∀ i, D.toDiag.vertexDegree c c cut i = 0) :</span>
+<span id="L708"> 708      D = WDiag.one := by</span>
+<span id="L709"> 709    have he : D.toDiag = Diag.one :=</span>
+<span id="L710"> 710      Diag.eq_of_vertexDegree (cut := cut) hd (Diag.sameCross_one c)</span>
+<span id="L711"> 711        (fun i ↦ by rw [hv, Diag.vertexDegree_eq]; simp [Diag.one])</span>
+<span id="L712"> 712    have hw : D.wt = 0 := by</span>
+<span id="L713"> 713      have h := D.twiceQ_of_zero_weight WDiag.one c c he rfl</span>
+<span id="L714"> 714      have h₀ : (WDiag.one : WDiag G).twiceQ c c = 0 := by simp [twiceQ, WDiag.one]</span>
+<span id="L715"> 715      rw [hq, h₀, zero_add] at h</span>
+<span id="L716"> 716      have hs : ∑ p, D.wt p = 0 := by</span>
+<span id="L717"> 717        exact_mod_cast (show (∑ p, (D.wt p : ℤ)) = 0 by omega)</span>
+<span id="L718"> 718      funext p</span>
+<span id="L719"> 719      exact (Finset.sum_eq_zero_iff.mp hs) p (Finset.mem_univ _)</span>
+<span id="L720"> 720    exact WDiag.ext (congrArg Diag.perm he) (congrArg Diag.wind he) hw</span>
+<span id="L721"> 721  </span>
+<span id="L722"> 722  open Classical in</span>
+<span id="L723"> 723  /-- Corollary 7.3 from the root-free triangle assertion. The outer intersection with</span>
+<span id="L724"> 724  the original diagram exists, and the only root-free triangle has that output. -/</span>
+<span id="L725"> 725  theorem TautTriangleProduct.one_left (h : TautTriangleProduct G stop)</span>
+<span id="L726"> 726      {A A&#x27; : Wrapped stop c} {B : Wrapped stop c&#x27;}</span>
+<span id="L727"> 727      (h₁₂ : Positive A&#x27; A) (h₂₃ : Positive A B) (h₁₃ : Positive A&#x27; B)</span>
+<span id="L728"> 728      (he : IsInter A&#x27; A WDiag.one) (hd : IsInter A B D) :</span>
+<span id="L729"> 729      IsInter A&#x27; B D ∧ ∀ F, {T ∈ Triangles A&#x27; A B WDiag.one D F | rootNo T = 0}.encard =</span>
+<span id="L730"> 730        if F = D then 1 else 0 := by</span>
+<span id="L731"> 731    obtain ⟨hi, hc, _⟩ := h h₁₂ h₂₃ h₁₃ he hd (by simp [WDiag.one])</span>
+<span id="L732"> 732    have hD : WDiag.one.join D = D := by</span>
+<span id="L733"> 733      simp [WDiag.join, WDiag.one]</span>
+<span id="L734"> 734    simpa only [hD] using And.intro hi hc</span>
+<span id="L735"> 735  </span>
+<span id="L736"> 736  /-! ### One-corner disks with moving boundary -/</span>
+<span id="L737"> 737  </span>
+<span id="L738"> 738  /-- A positive isotopy of wrapped products, stationary near the ends of the time</span>
+<span id="L739"> 739  interval. The two boundary conditions at the marked point are ordered. -/</span>
+<span id="L740"> 740  structure ContinuationPath (stop : ℝ) (a : Config G) where</span>
+<span id="L741"> 741    K : ℝ → Wrapped stop a</span>
+<span id="L742"> 742    base : ∀ p, ContDiff ℝ ∞ (fun x : ℝ × ℝ ↦ (K x.1).g p x.2)</span>
+<span id="L743"> 743    fibre : ∀ p, ContDiff ℝ ∞ (fun x : ℝ × ℝ ↦ (K x.1).h p x.2)</span>
+<span id="L744"> 744    stationary : ∃ δ ∈ Ioo (0 : ℝ) π, (∀ t ≤ δ, K t = K 0) ∧</span>
+<span id="L745"> 745      ∀ t ≥ 2 * π - δ, K t = K (2 * π)</span>
+<span id="L746"> 746    increasing : ∀ p, ∀ s t : ℝ, s ≤ t → ∀ᶠ r in atTop,</span>
+<span id="L747"> 747      (K s).g p r ≤ (K t).g p r ∧ (K s).h p r ≤ (K t).h p r ∧</span>
+<span id="L748"> 748      (K t).g p (-r) ≤ (K s).g p (-r) ∧ (K t).h p (-r) ≤ (K s).h p (-r)</span>
+<span id="L749"> 749    ordered : Positive (K (2 * π)) (K 0)</span>
+<span id="L750"> 750  </span>
+<span id="L751"> 751  /-- The disk leaves its corner on the more wrapped copy and returns along the less</span>
+<span id="L752"> 752  wrapped one. Thus its counterclockwise boundary follows the isotopy in reverse.</span>
+<span id="L753"> 753  We use the same transverse polynomial model as for triangles. -/</span>
+<span id="L754"> 754  def continuationDisks (P : ContinuationPath stop c) (D : WDiag G) : Set (DiskData G) :=</span>
+<span id="L755"> 755    {T | IsWeakDisk T ∧ IsTransverse T ∧ Lifts T ∧</span>
+<span id="L756"> 756      (∀ t ∈ Icc (0 : ℝ) (2 * π), ∃ ρ r, T.On (circ t) (P.K (2 * π - t)) ρ r) ∧</span>
+<span id="L757"> 757      ∃ ρ r, T.On 1 (P.K (2 * π)) ρ r ∧ MeetsAt (P.K (2 * π)) (P.K 0) D ρ r}</span>
+<span id="L758"> 758  </span>
+<span id="L759"> 759  /-- Degree preservation on one-corner disks, the continuation part of Proposition 6.0c. -/</span>
+<span id="L760"> 760  def ContinuationDegrees (G : FramedQuiver) (stop : ℝ) : Prop :=</span>
+<span id="L761"> 761    ∀ (a : Config G) (P : ContinuationPath stop a) (D : WDiag G),</span>
+<span id="L762"> 762      (continuationDisks P D).Nonempty →</span>
+<span id="L763"> 763      D.twiceQ a a = 0 ∧ ∀ cut i, D.toDiag.vertexDegree a a cut i = 0</span>
+<span id="L764"> 764  </span>
+<span id="L765"> 765  /-- The signed weight, including the tail convention. The sign from orientations</span>
+<span id="L766"> 766  is supplied for each disk. -/</span>
+<span id="L767"> 767  def continuationWeight (η ħ : R) (sign : DiskData G → ℤˣ) (T : DiskData G) : R :=</span>
+<span id="L768"> 768    (((sign T : ℤ) * (-1) ^ tailNo T : ℤ) : R) * η ^ matterNo T * ħ ^ rootNo T</span>
+<span id="L769"> 769  </span>
+<span id="L770"> 770  open Classical in</span>
+<span id="L771"> 771  /-- Lemma 7.3a at a given isotopy and with the supplied orientation signs. The weight</span>
+<span id="L772"> 772  ring is left arbitrary so the same equality can be used after extending coefficients. -/</span>
+<span id="L773"> 773  def RootFreeContinuation (P : ContinuationPath stop c) (η : R)</span>
+<span id="L774"> 774      (sign : DiskData G → ℤˣ) : Prop :=</span>
+<span id="L775"> 775    IsInter (P.K (2 * π)) (P.K 0) WDiag.one ∧</span>
+<span id="L776"> 776    ∀ D, let S := {T ∈ continuationDisks P D | rootNo T = 0}</span>
+<span id="L777"> 777      S.Finite ∧ (∑ᶠ T ∈ S, continuationWeight η 0 sign T) = if D = WDiag.one then 1 else 0</span>
+<span id="L778"> 778  </span>
+<span id="L779"> 779  open Classical in</span>
+<span id="L780"> 780  /-- Lemma 8.2a for the same choices. All disks in the count miss the root divisor.</span>
+<span id="L781"> 781  The coefficient of the identity diagram is one and all other coefficients vanish. -/</span>
+<span id="L782"> 782  def ContinuationElement (P : ContinuationPath stop c) (η ħ : R)</span>
+<span id="L783"> 783      (sign : DiskData G → ℤˣ) : Prop :=</span>
+<span id="L784"> 784    IsInter (P.K (2 * π)) (P.K 0) WDiag.one ∧</span>
+<span id="L785"> 785    ∀ D, let S := continuationDisks P D</span>
+<span id="L786"> 786      S.Finite ∧ (∀ T ∈ S, rootNo T = 0) ∧</span>
+<span id="L787"> 787      (∑ᶠ T ∈ S, continuationWeight η ħ sign T) = if D = WDiag.one then 1 else 0</span>
+<span id="L788"> 788  </span>
+<span id="L789"> 789  /-- The boundary winding formula summed over the vertices. The minus sign comes from</span>
+<span id="L790"> 790  traversing the output path in reverse. -/</span>
+<span id="L791"> 791  def OneCornerWinding (P : ContinuationPath stop c) : Prop :=</span>
+<span id="L792"> 792    ∀ D, ∀ T ∈ continuationDisks P D, (rootNo T : ℤ) = -(D.toDiag.sameCross c c : ℤ)</span>
+<span id="L793"> 793  </span>
+<span id="L794"> 794  theorem OneCornerWinding.vanish {P : ContinuationPath stop c} (h : OneCornerWinding P)</span>
+<span id="L795"> 795      {T : DiskData G} (hT : T ∈ continuationDisks P D) :</span>
+<span id="L796"> 796      rootNo T = 0 ∧ D.toDiag.sameCross c c = 0 := by</span>
+<span id="L797"> 797    have := h D T hT</span>
+<span id="L798"> 798    omega</span>
+<span id="L799"> 799  </span>
+<span id="L800"> 800  theorem OneCornerWinding.identity {P : ContinuationPath stop c} (h : OneCornerWinding P)</span>
+<span id="L801"> 801      (hd : ContinuationDegrees G stop) {T : DiskData G} (hT : T ∈ continuationDisks P D) :</span>
+<span id="L802"> 802      D = WDiag.one := by</span>
+<span id="L803"> 803    obtain ⟨hq, hv⟩ := hd c P D ⟨T, hT⟩</span>
+<span id="L804"> 804    exact WDiag.eq_one_of_degrees (h.vanish hT).2 hq (hv 0)</span>
+<span id="L805"> 805  </span>
+<span id="L806"> 806  /-- Removing the root divisor does not change the continuation element once the</span>
+<span id="L807"> 807  winding formula is known and both counts use the same signs. -/</span>
+<span id="L808"> 808  theorem OneCornerWinding.continuation {P : ContinuationPath stop c} (h : OneCornerWinding P)</span>
+<span id="L809"> 809      {sign : DiskData G → ℤˣ} (h₀ : RootFreeContinuation P η sign) :</span>
+<span id="L810"> 810      ContinuationElement P η ħ sign := by</span>
+<span id="L811"> 811    classical</span>
+<span id="L812"> 812    refine ⟨h₀.1, fun D ↦ ?_⟩</span>
+<span id="L813"> 813    have hs : {T ∈ continuationDisks P D | rootNo T = 0} = continuationDisks P D :=</span>
+<span id="L814"> 814      Set.ext fun _ ↦ ⟨fun ht ↦ ht.1, fun ht ↦ ⟨ht, (h.vanish ht).1⟩⟩</span>
+<span id="L815"> 815    have hD := h₀.2 D</span>
+<span id="L816"> 816    dsimp only at hD ⊢</span>
+<span id="L817"> 817    rw [hs] at hD</span>
+<span id="L818"> 818    refine ⟨hD.1, fun _ hT ↦ (h.vanish hT).1, ?_⟩</span>
+<span id="L819"> 819    rw [← hD.2]</span>
+<span id="L820"> 820    exact finsum_congr fun T ↦ finsum_congr fun hT ↦ by</span>
+<span id="L821"> 821      simp [continuationWeight, (h.vanish hT).1]</span>
+<span id="L822"> 822  </span>
+<span id="L823"> 823  /-! ### An individual factor on the path of Section 6 -/</span>
+<span id="L824"> 824  </span>
+<span id="L825"> 825  /-- One lifted logarithm along a straight isotopy at radius exp s, then along the</span>
+<span id="L826"> 826  wrapped curve to radius exp ρ. The lift at a corner is fixed by MeetsAt.base. -/</span>
+<span id="L827"> 827  def logLeg (θ : ℝ) (g : ℝ → ℝ) (s ρ t : ℝ) : ℂ :=</span>
+<span id="L828"> 828    if t ≤ 1 then (s : ℂ) + ((1 - t) * θ + t * g s : ℝ) * Complex.I</span>
+<span id="L829"> 829    else</span>
+<span id="L830"> 830      let x := (2 - t) * s + (t - 1) * ρ</span>
+<span id="L831"> 831      (x : ℂ) + g x * Complex.I</span>
+<span id="L832"> 832  </span>
+<span id="L833"> 833  /-- Lemma 6.0b on the straight isotopies. Both endpoints can have arbitrary radii.</span>
+<span id="L834"> 834  The returning logarithm uses the full winding, even for a path with identical endpoints.</span>
+<span id="L835"> 835  The two conclusions concern a pair of black strands and a black and a red strand. -/</span>
+<span id="L836"> 836  def FactorTurns (G : FramedQuiver) (stop : ℝ) : Prop :=</span>
+<span id="L837"> 837    ∀ {a b : Config G} {A : Wrapped stop a} {B : Wrapped stop b}, Positive A B →</span>
+<span id="L838"> 838      ∀ {D : WDiag G} {ρ r : Strand G → ℝ}, MeetsAt A B D ρ r →</span>
+<span id="L839"> 839      ∀ s s&#x27; : Strand G → ℝ,</span>
+<span id="L840"> 840        let Y := fun (t : ℝ) (p : Strand G) ↦</span>
+<span id="L841"> 841          if t ≤ 2 then logLeg (a.ang p) (A.g p) (s p) (ρ p) t</span>
+<span id="L842"> 842          else logLeg (b.ang (D.act p)) (B.g (D.act p)) (s&#x27; (D.act p)) (ρ p) (4 - t) +</span>
+<span id="L843"> 843            (2 * π * D.wind p : ℝ) * Complex.I</span>
+<span id="L844"> 844        let change := fun (Z : ℝ → ℂ) (m : ℕ) ↦</span>
+<span id="L845"> 845          ∃ δ : ℝ, ArgumentChange (fun t ↦ 2 * Complex.sinh (Z t / 2)) δ ∧</span>
+<span id="L846"> 846            δ - endpointAngle (Z 4) + endpointAngle (Z 0) = π * m</span>
+<span id="L847"> 847        (∀ p q : Strand G, p ≠ q → Linked p.1 q.1 →</span>
+<span id="L848"> 848          change (fun t ↦ Y t p - Y t q) (D.toDiag.cross a b p q)) ∧</span>
+<span id="L849"> 849        ∀ (p : Strand G) (j : G.Red), G.redLab j = p.1 →</span>
+<span id="L850"> 850          change (fun t ↦ Y t p - (G.redRad j + G.redAng j * Complex.I))</span>
+<span id="L851"> 851            (D.toDiag.crossRed a b p j)</span>
+<span id="L852"> 852  </span>
+<span id="L853"> 853  /-! ### The one-red example in Section 7.2.2 -/</span>
+<span id="L854"> 854  </span>
+<span id="L855"> 855  /-- Smooth conical extensions of the six graphs in the table, with the indicated</span>
+<span id="L856"> 856  strict order. The first angle has been increased by a full turn on all three lifts</span>
+<span id="L857"> 857  to put it in the interval used by Config. The red point of oneRed is 1. -/</span>
+<span id="L858"> 858  def OneRedWrappings : Prop :=</span>
+<span id="L859"> 859    ∀ stop ∈ Ioo (0 : ℝ) (2 * π), ∀ r ∈ Ioo (0 : ℝ) stop,</span>
+<span id="L860"> 860      ∃ (a : Config oneRed) (A B C : Wrapped stop a), Positive A B ∧ Positive B C ∧</span>
+<span id="L861"> 861        Positive A C ∧ ∀ p : Strand oneRed, a.ang p = 2 * π - 1 ∧</span>
+<span id="L862"> 862          (∀ ρ ∈ Icc (-1 : ℝ) 1, A.g p ρ = a.ang p + 6 * π * ρ ∧</span>
+<span id="L863"> 863            B.g p ρ = a.ang p + 2 * π * ρ ∧ C.g p ρ = a.ang p) ∧</span>
+<span id="L864"> 864          (∀ σ ∈ Icc (-4 : ℝ) r, A.h p σ = 2 * σ - r ∧ B.h p σ = σ ∧ C.h p σ = 0)</span>
+<span id="L865"> 865  </span>
+<span id="L866"> 866  /-- The shifted middle lift intersects the two outer lifts at radii exp(1/2)</span>
+<span id="L867"> 867  and exp(−1). The interval on ρ = 0 straddles the chosen lift of the red point. -/</span>
+<span id="L868"> 868  theorem oneRed_corners :</span>
+<span id="L869"> 869      (-1 : ℝ) + 6 * π * (1 / 2) = -1 + 2 * π + 2 * π * (1 / 2) ∧</span>
+<span id="L870"> 870      (-1 : ℝ) + 2 * π + 2 * π * (-1) = -1 ∧</span>
+<span id="L871"> 871      (∀ n : ℤ, 2 * π * n ∈ Icc (-1 : ℝ) (2 * π - 1) ↔ n = 0) := by</span>
+<span id="L872"> 872    refine ⟨by ring, by ring, fun n ↦ ?_⟩</span>
+<span id="L873"> 873    constructor</span>
+<span id="L874"> 874    · rintro ⟨ha, hb⟩</span>
+<span id="L875"> 875      rcases lt_trichotomy n 0 with h | h | h</span>
+<span id="L876"> 876      · have hn : (n : ℝ) ≤ -1 := by exact_mod_cast (show n ≤ -1 by omega)</span>
+<span id="L877"> 877        nlinarith [Real.pi_gt_three]</span>
+<span id="L878"> 878      · exact h</span>
+<span id="L879"> 879      · have hn : 1 ≤ (n : ℝ) := by exact_mod_cast (show 1 ≤ n by omega)</span>
+<span id="L880"> 880        nlinarith [Real.pi_gt_three]</span>
+<span id="L881"> 881    · rintro rfl</span>
+<span id="L882"> 882      simp only [Int.cast_zero, mul_zero, mem_Icc]</span>
+<span id="L883"> 883      constructor &lt;;&gt; linarith [Real.pi_gt_three]</span>
+<span id="L884"> 884  </span>
+<span id="L885"> 885  /-! ### One crossing in the two-strand example -/</span>
+<span id="L886"> 886  </span>
+<span id="L887"> 887  /-- The vertical strand diagram with a dot at p. -/</span>
+<span id="L888"> 888  def WDiag.dot (p : Strand G) : WDiag G :=</span>
+<span id="L889"> 889    ⟨Diag.one, fun q ↦ if q = p then 1 else 0⟩</span>
+<span id="L890"> 890  </span>
+<span id="L891"> 891  /-- The transposition inside an arc that avoids the cut. Number its left end 0</span>
+<span id="L892"> 892  and its right end 1, so the strand named a in the paper starts at 1. -/</span>
+<span id="L893"> 893  def twoSwap : WDiag (oneVertex 2) :=</span>
+<span id="L894"> 894    WDiag.swap (G := oneVertex 2) (0 : Fin 1) (0 : Fin 2) (1 : Fin 2) 0</span>
+<span id="L895"> 895  </span>
+<span id="L896"> 896  /-- A point of the double cover where projection has the form t ↦ z + t².</span>
+<span id="L897"> 897  The inverse fibre coordinate P&#x27;/Q has a simple zero in this parameter. -/</span>
+<span id="L898"> 898  def BranchPole (T : DiskData (oneVertex 2)) (z : ℂ) : Prop :=</span>
+<span id="L899"> 899    let i : Fin (oneVertex 2).n := (0 : Fin 1)</span>
+<span id="L900"> 900    ∃ y : ℂ → ℂ, AnalyticAt ℂ y 0 ∧ deriv y 0 ≠ 0 ∧</span>
+<span id="L901"> 901      (∀ᶠ t in nhds (0 : ℂ), (T.P i (z + t ^ 2)).IsRoot (y t)) ∧</span>
+<span id="L902"> 902      (T.Q i z).eval (y 0) ≠ 0 ∧</span>
+<span id="L903"> 903      let v := fun t : ℂ ↦</span>
+<span id="L904"> 904        (T.P i (z + t ^ 2)).derivative.eval (y t) / (T.Q i (z + t ^ 2)).eval (y t)</span>
+<span id="L905"> 905      v 0 = 0 ∧ deriv v 0 ≠ 0</span>
+<span id="L906"> 906  </span>
+<span id="L907"> 907  /-- Example 8.1a, for a transverse polynomial triangle with the specified corners.</span>
+<span id="L908"> 908  The lifted logarithms are exchanged, and the normalized discriminant turns once.</span>
+<span id="L909"> 909  The resulting weight before the orientation sign is ħ. No existence is claimed. -/</span>
+<span id="L910"> 910  def TwoStrandTriangle (stop : ℝ) : Prop :=</span>
+<span id="L911"> 911    ∀ (a : Config (oneVertex 2)) (A B C : Wrapped stop a),</span>
+<span id="L912"> 912      Positive A B → Positive B C → Positive A C →</span>
+<span id="L913"> 913      let i : Fin (oneVertex 2).n := (0 : Fin 1)</span>
+<span id="L914"> 914      let left : Strand (oneVertex 2) := ⟨i, (0 : Fin 2)⟩</span>
+<span id="L915"> 915      let right : Strand (oneVertex 2) := ⟨i, (1 : Fin 2)⟩</span>
+<span id="L916"> 916      a.ang right &lt; a.ang left →</span>
+<span id="L917"> 917      ∀ T, IsTriangle A B C twoSwap (WDiag.dot left) WDiag.one T →</span>
+<span id="L918"> 918        (∃ x y : ℝ → ℂ, ContinuousOn x (Icc 0 (2 * π)) ∧ ContinuousOn y (Icc 0 (2 * π)) ∧</span>
+<span id="L919"> 919          x (2 * π) = y 0 ∧ y (2 * π) = x 0 ∧</span>
+<span id="L920"> 920          ∀ t ∈ Icc (0 : ℝ) (2 * π), x t ≠ y t ∧ Complex.exp (x t) ≠ Complex.exp (y t) ∧</span>
+<span id="L921"> 921            (T.P i (circ t)).IsRoot (Complex.exp (x t)) ∧</span>
+<span id="L922"> 922            (T.P i (circ t)).IsRoot (Complex.exp (y t))) ∧</span>
+<span id="L923"> 923        Turns (fun z ↦ -(T.P i z).discr / (T.P i z).eval 0) 1 ∧</span>
+<span id="L924"> 924        matterNo T = 0 ∧ rootNo T = 1 ∧</span>
+<span id="L925"> 925        ∀ z ∈ 𝔻, rootFn T z = 0 → BranchPole T z</span>
+<span id="L926"> 926  </span>
+<span id="L927"> 927  open Classical in</span>
+<span id="L928"> 928  /-- Both products at a single choice of the three wrapped copies. They have the</span>
+<span id="L929"> 929  same dotted leading term. The coefficients a,b refer to the resolution. -/</span>
+<span id="L930"> 930  def DotPairAt {c : Config (oneVertex 2)} (ε : RootSign (oneVertex 2) stop)</span>
+<span id="L931"> 931      (A B C : Wrapped stop c) (a b : ℤ) : Prop :=</span>
+<span id="L932"> 932    let left := WDiag.dot (G := oneVertex 2) ⟨(0 : Fin 1), (0 : Fin 2)⟩</span>
+<span id="L933"> 933    let right := WDiag.dot (G := oneVertex 2) ⟨(0 : Fin 1), (1 : Fin 2)⟩</span>
+<span id="L934"> 934    let X := right.join twoSwap</span>
+<span id="L935"> 935    let η : Coef ℂ := MvPolynomial.X 0</span>
+<span id="L936"> 936    let ħ : Coef ℂ := MvPolynomial.X 1</span>
+<span id="L937"> 937    let output := fun (k : ℤ) (D : WDiag (oneVertex 2)) ↦</span>
+<span id="L938"> 938      (if D = X then 1 else 0) + (if D = WDiag.one then (k : Coef ℂ) * ħ else 0)</span>
+<span id="L939"> 939    RegularTriple A B C ∧ IsGenerator A B twoSwap ∧ IsGenerator B C left ∧</span>
+<span id="L940"> 940      IsGenerator A B right ∧ IsGenerator B C twoSwap ∧ IsGenerator A C X ∧</span>
+<span id="L941"> 941      IsGenerator A C WDiag.one ∧</span>
+<span id="L942"> 942      ∀ D, (Triangles A B C twoSwap left D).Finite ∧ (Triangles A B C right twoSwap D).Finite ∧</span>
+<span id="L943"> 943        muCoeff η ħ ε A B C twoSwap left D = output a D ∧</span>
+<span id="L944"> 944        muCoeff η ħ ε A B C right twoSwap D = output b D</span>
+<span id="L945"> 945  </span>
+<span id="L946"> 946  /-- Example 8.5a of the longer version, for a given choice of orientation signs. Two</span>
+<span id="L947"> 947  positions realize the two correction pairs with a common sign, and the dotted crossing</span>
+<span id="L948"> 948  fails the two-sided continuation test. The geometric assertion is not proved here. -/</span>
+<span id="L949"> 949  def DotPositions (ε : RootSign (oneVertex 2) stop) (c : Config (oneVertex 2)) : Prop :=</span>
+<span id="L950"> 950    let left : Strand (oneVertex 2) := ⟨(0 : Fin 1), (0 : Fin 2)⟩</span>
+<span id="L951"> 951    let right : Strand (oneVertex 2) := ⟨(0 : Fin 1), (1 : Fin 2)⟩</span>
+<span id="L952"> 952    c.ang right &lt; c.ang left →</span>
+<span id="L953"> 953      (∃ e : ℤˣ, (∃ A B C : Wrapped stop c, DotPairAt ε A B C 0 (-(e : ℤ))) ∧</span>
+<span id="L954"> 954        (∃ A B C : Wrapped stop c, DotPairAt ε A B C (e : ℤ) 0)) ∧</span>
+<span id="L955"> 955      ¬ RobustDiagram (MvPolynomial.X 0 : Coef ℂ) (MvPolynomial.X 1) ε c c</span>
+<span id="L956"> 956        ((WDiag.dot right).join twoSwap)</span>
+<span id="L957"> 957  </span>
+<span id="L958"> 958  /-- With fixed products the two choices of the correction coefficient give different</span>
+<span id="L959"> 959  classes of the dotted crossing as soon as the correction is nonzero. -/</span>
+<span id="L960"> 960  theorem dottedCrossing_ne {M : Type*} [AddGroup M] {p x x&#x27; d : M}</span>
+<span id="L961"> 961      (hp : p = x) (hp&#x27; : p = x&#x27; + d) (hd : d ≠ 0) : x ≠ x&#x27; := by</span>
+<span id="L962"> 962    rintro rfl</span>
+<span id="L963"> 963    exact hd (add_left_cancel (show x + d = x + 0 by rw [← hp&#x27;, hp, add_zero]))</span>
+<span id="L964"> 964  </span>
+<span id="L965"> 965  /-! ### Homogeneous classes and the error in a relation -/</span>
+<span id="L966"> 966  </span>
+<span id="L967"> 967  section Degree</span>
+<span id="L968"> 968  </span>
+<span id="L969"> 969  variable {𝓕 : Type u} [Category.{v} 𝓕] [Preadditive 𝓕] [Linear (Coef ℂ) 𝓕]</span>
+<span id="L970"> 970    (T : Config G → 𝓕)</span>
+<span id="L971"> 971    (ι : ∀ {a b : Config G}, Wrapped stop a → Wrapped stop b → WDiag G → (T a ⟶ T b))</span>
+<span id="L972"> 972  </span>
+<span id="L973"> 973  /-- The homogeneous piece with twice the q-degree equal to q and vertex degrees v.</span>
+<span id="L974"> 974  It is formed using all regular representatives, independently of the filtration. -/</span>
+<span id="L975"> 975  def hwDegree (a b : Config G) (cut : ℝ) (q : ℤ) (v : Fin G.n → ℤ) :</span>
+<span id="L976"> 976      Submodule (Coef ℂ) (T a ⟶ T b) :=</span>
+<span id="L977"> 977    Submodule.span (Coef ℂ) {x | ∃ (A : Wrapped stop a) (B : Wrapped stop b),</span>
+<span id="L978"> 978      RegularPair A B ∧ ∃ D, IsGenerator A B D ∧ D.twiceQ a b = q ∧</span>
+<span id="L979"> 979        D.toDiag.vertexDegree a b cut = v ∧ x = ι A B D}</span>
+<span id="L980"> 980  </span>
+<span id="L981"> 981  /-- Lemma 8.7a(1) and (2) in the supplied category. At filtration zero the</span>
+<span id="L982"> 982  scalar conclusion uses the class of the unweighted diagram at every representative. -/</span>
+<span id="L983"> 983  def FilteredDegreeBounds : Prop :=</span>
+<span id="L984"> 984    ∀ (a b : Config G) (cut : ℝ) (q : ℤ) (v : Fin G.n → ℤ) (x : T a ⟶ T b),</span>
+<span id="L985"> 985      x ∈ hwDegree T ι a b cut q v →</span>
+<span id="L986"> 986        let candidates := {D : WDiag G | D.wt = 0 ∧ D.toDiag.sameCross a b = 0 ∧</span>
+<span id="L987"> 987          D.toDiag.vertexDegree a b cut = v}</span>
+<span id="L988"> 988        (∀ k : ℕ, x ∈ hwLT T ι a b (k + 1) → q &lt; -(2 * (k : ℤ)) → x = 0) ∧</span>
+<span id="L989"> 989        candidates.Subsingleton ∧</span>
+<span id="L990"> 990        (x ∈ hwLT T ι a b 1 →</span>
+<span id="L991"> 991          (candidates = ∅ → x = 0) ∧</span>
+<span id="L992"> 992          ∀ D ∈ candidates, (q &lt; D.twiceQ a b → x = 0) ∧</span>
+<span id="L993"> 993            (q = D.twiceQ a b → ∃ β : Coef ℂ,</span>
+<span id="L994"> 994              (∃ (A : Wrapped stop a) (B : Wrapped stop b), RegularPair A B ∧ IsGenerator A B D) ∧</span>
+<span id="L995"> 995              ∀ (A : Wrapped stop a) (B : Wrapped stop b), RegularPair A B →</span>
+<span id="L996"> 996                IsGenerator A B D → x = β • ι A B D))</span>
+<span id="L997"> 997  </span>
+<span id="L998"> 998  /-- Lemma 8.7a(3). The chain functor must agree with the intersection classes</span>
+<span id="L999"> 999  of the elementary generators. Move all terms of the relation to the same side.</span>
+<span id="L1000">1000  Its evaluation in KLRW at ħ = 0 is zero, so the signed sum of the corresponding</span>
+<span id="L1001">1001  products in the wrapped category has filtration strictly below m. -/</span>
+<span id="L1002">1002  def RelationDrops : Prop :=</span>
+<span id="L1003">1003    ∀ (dot : ∀ a : Config G, Strand G → (T a ⟶ T a))</span>
+<span id="L1004">1004      (move : ∀ {a b : Config G} (D : Diag G), D.totalCross a b ≤ 1 → (T a ⟶ T b)),</span>
+<span id="L1005">1005      (∀ (a : Config G) (A B : Wrapped stop a) (p : Strand G), RegularPair A B →</span>
+<span id="L1006">1006        IsGenerator A B (WDiag.dot p) → dot a p = ι A B (WDiag.dot p)) →</span>
+<span id="L1007">1007      (∀ (a b : Config G) (A : Wrapped stop a) (B : Wrapped stop b) (D : Diag G)</span>
+<span id="L1008">1008        (h : D.totalCross a b ≤ 1), RegularPair A B → IsGenerator A B ⟨D, 0⟩ →</span>
+<span id="L1009">1009          move D h = ι A B ⟨D, 0⟩) →</span>
+<span id="L1010">1010      ∀ (a b : Config G) (m n : ℕ) (w : Fin n → Word a b) (r : Fin n → Coef ℂ),</span>
+<span id="L1011">1011        (∀ i, (w i).CrossLE m ∧ ∀ j &lt; m, ¬ (w i).CrossLE j) →</span>
+<span id="L1012">1012        (∑ i, r i • cls (Coef ℂ) (MvPolynomial.X 0) 0 (w i)) = 0 →</span>
+<span id="L1013">1013        (∑ i, r i • ((chainFunctor T dot move).map (w i) : T a ⟶ T b)) ∈ hwLT T ι a b m</span>
+<span id="L1014">1014  </span>
+<span id="L1015">1015  end Degree</span>
+<span id="L1016">1016  </span>
+<span id="L1017">1017  /-! ### Recognition by the two tests of Sections 4.3 and 7.3 -/</span>
+<span id="L1018">1018  </span>
+<span id="L1019">1019  /-- Reverse the paths of an unweighted diagram. This reverses the underlying</span>
+<span id="L1020">1020  matching and the winding numbers. It need not invert a morphism in KLRW. -/</span>
+<span id="L1021">1021  def Diag.turnOver (D : Diag G) : Diag G :=</span>
+<span id="L1022">1022    ⟨fun i ↦ (D.perm i).symm, fun p ↦ -D.wind ⟨p.1, (D.perm p.1).symm p.2⟩⟩</span>
+<span id="L1023">1023  </span>
+<span id="L1024">1024  theorem Diag.comp_turnOver (D : Diag G) : D.comp D.turnOver = Diag.one := by</span>
+<span id="L1025">1025    apply Diag.ext</span>
+<span id="L1026">1026    · funext i</span>
+<span id="L1027">1027      apply Equiv.ext</span>
+<span id="L1028">1028      intro j</span>
+<span id="L1029">1029      exact (D.perm i).symm_apply_apply j</span>
+<span id="L1030">1030    · funext p</span>
+<span id="L1031">1031      simp [Diag.comp, turnOver, Diag.one, Diag.act]</span>
+<span id="L1032">1032  </span>
+<span id="L1033">1033  theorem Diag.turnOver_comp (D : Diag G) : D.turnOver.comp D = Diag.one := by</span>
+<span id="L1034">1034    apply Diag.ext</span>
+<span id="L1035">1035    · funext i</span>
+<span id="L1036">1036      apply Equiv.ext</span>
+<span id="L1037">1037      intro j</span>
+<span id="L1038">1038      exact (D.perm i).apply_symm_apply j</span>
+<span id="L1039">1039    · funext p</span>
+<span id="L1040">1040      simp [Diag.comp, turnOver, Diag.one, Diag.act]</span>
+<span id="L1041">1041  </span>
+<span id="L1042">1042  theorem Diag.turnOver_turnOver (D : Diag G) : D.turnOver.turnOver = D := by</span>
+<span id="L1043">1043    calc</span>
+<span id="L1044">1044      _ = (D.comp D.turnOver).comp D.turnOver.turnOver := by rw [comp_turnOver, one_comp]</span>
+<span id="L1045">1045      _ = D := by rw [comp_assoc, comp_turnOver, comp_one]</span>
+<span id="L1046">1046  </span>
+<span id="L1047">1047  /-- Reversing both strands negates the change of level. Its absolute value,</span>
+<span id="L1048">1048  the number of crossings, is unchanged. This includes the red strands. -/</span>
+<span id="L1049">1049  theorem Diag.totalCross_turnOver (D : Diag G) (a b : Config G) :</span>
+<span id="L1050">1050      D.turnOver.totalCross b a = D.totalCross a b := by</span>
+<span id="L1051">1051    have h : 2 * D.totalCross a b = 2 * D.turnOver.totalCross b a := by</span>
+<span id="L1052">1052      rw [two_mul_totalCross, two_mul_totalCross]</span>
+<span id="L1053">1053      refine Fintype.sum_bijective (Prod.map D.actPt D.actPt)</span>
+<span id="L1054">1054        (D.actPt_bijective.prodMap D.actPt_bijective) _ _ ?_</span>
+<span id="L1055">1055      rintro ⟨p,q⟩</span>
+<span id="L1056">1056      change D.crossPt a b p q = D.turnOver.crossPt b a (D.actPt p) (D.actPt q)</span>
+<span id="L1057">1057      have ht := D.lev_comp D.turnOver a p q</span>
+<span id="L1058">1058      rw [comp_turnOver, lev_one] at ht</span>
+<span id="L1059">1059      have hb : D.lev b p q = b.lev (D.actPt p) (D.actPt q) + D.windPt p - D.windPt q := rfl</span>
+<span id="L1060">1060      unfold crossPt</span>
+<span id="L1061">1061      omega</span>
+<span id="L1062">1062    omega</span>
+<span id="L1063">1063  </span>
+<span id="L1064">1064  /-- Stacking a diagram with a crossing-free upper piece is always taut. -/</span>
+<span id="L1065">1065  theorem Diag.taut_of_top_zero (D E : Diag G) (a b d : Config G) (h : E.totalCross b d = 0) :</span>
+<span id="L1066">1066      (D.comp E).totalCross a d = D.totalCross a b + E.totalCross b d := by</span>
+<span id="L1067">1067    have h₁ := D.totalCross_comp_le E a b d</span>
+<span id="L1068">1068    have h₂ := (D.comp E).totalCross_comp_le E.turnOver a d b</span>
+<span id="L1069">1069    rw [comp_assoc, comp_turnOver, comp_one, totalCross_turnOver] at h₂</span>
+<span id="L1070">1070    omega</span>
+<span id="L1071">1071  </span>
+<span id="L1072">1072  /-- If a single upper crossing spoils tautness, straightening loses exactly</span>
+<span id="L1073">1073  two crossings. The old lower diagram is the new one followed tautly by the</span>
+<span id="L1074">1074  reverse crossing. This is the exchange step for the diagram classes. -/</span>
+<span id="L1075">1075  theorem Diag.exchange_top {D E : Diag G} {a b d : Config G} (he : E.totalCross b d ≤ 1)</span>
+<span id="L1076">1076      (hn : (D.comp E).totalCross a d ≠ D.totalCross a b + E.totalCross b d) :</span>
+<span id="L1077">1077      E.totalCross b d = 1 ∧ (D.comp E).comp E.turnOver = D ∧</span>
+<span id="L1078">1078        D.totalCross a b = (D.comp E).totalCross a d + 1 := by</span>
+<span id="L1079">1079    have h₁ := D.totalCross_comp E a b d</span>
+<span id="L1080">1080    have h₂ := (D.comp E).totalCross_comp_le E.turnOver a d b</span>
+<span id="L1081">1081    rw [comp_assoc, comp_turnOver, comp_one, totalCross_turnOver] at h₂</span>
+<span id="L1082">1082    exact ⟨by omega, by rw [comp_assoc, comp_turnOver, comp_one], by omega⟩</span>
+<span id="L1083">1083  </span>
+<span id="L1084">1084  /-- Cut off the bottom crossing in a weighted diagram. The single-crossing</span>
+<span id="L1085">1085  piece is undotted. Relabel the dots of the remainder at the cut. -/</span>
+<span id="L1086">1086  theorem WDiag.exists_first_crossing {D : WDiag G} {a b : Config G}</span>
+<span id="L1087">1087      (h : D.toDiag.totalCross a b ≠ 0) :</span>
+<span id="L1088">1088      ∃ (d : Config G) (E F : WDiag G), E.join F = D ∧ E.wt = 0 ∧</span>
+<span id="L1089">1089        E.toDiag.totalCross a d = 1 ∧ D.toDiag.totalCross a b = F.toDiag.totalCross d b + 1 := by</span>
+<span id="L1090">1090    have hr : D.toDiag.turnOver.totalCross b a ≠ 0 := by rw [Diag.totalCross_turnOver]; exact h</span>
+<span id="L1091">1091    obtain ⟨d, X, Y, hXY, hY, hlen⟩ := Diag.exists_last_crossing hr</span>
+<span id="L1092">1092    have hinv : Y.turnOver.comp X.turnOver = D.toDiag := by</span>
+<span id="L1093">1093      calc</span>
+<span id="L1094">1094        _ = D.toDiag.comp (D.toDiag.turnOver.comp (Y.turnOver.comp X.turnOver)) := by</span>
+<span id="L1095">1095          rw [← Diag.comp_assoc D.toDiag D.toDiag.turnOver, Diag.comp_turnOver, Diag.one_comp]</span>
+<span id="L1096">1096        _ = D.toDiag := by</span>
+<span id="L1097">1097          rw [← hXY, Diag.comp_assoc X, ← Diag.comp_assoc Y, Diag.comp_turnOver,</span>
+<span id="L1098">1098            Diag.one_comp, Diag.comp_turnOver, Diag.comp_one]</span>
+<span id="L1099">1099    refine ⟨d, ⟨Y.turnOver, 0⟩, ⟨X.turnOver, fun p ↦ D.wt (Y.act p)⟩, ?_, rfl, ?_, ?_⟩</span>
+<span id="L1100">1100    · apply WDiag.ext (congrArg Diag.perm hinv) (congrArg Diag.wind hinv)</span>
+<span id="L1101">1101      funext p</span>
+<span id="L1102">1102      change 0 + D.wt ((Y.turnOver.comp Y).act p) = D.wt p</span>
+<span id="L1103">1103      rw [Diag.turnOver_comp, Diag.act_one, zero_add]</span>
+<span id="L1104">1104    · exact (Y.totalCross_turnOver d a).trans hY</span>
+<span id="L1105">1105    · rw [Diag.totalCross_turnOver, hY] at hlen</span>
+<span id="L1106">1106      exact hlen.trans (by rw [X.totalCross_turnOver])</span>
+<span id="L1107">1107  </span>
+<span id="L1108">1108  /-- At ħ = 0, a bigon between two distinct black strands of the same label</span>
+<span id="L1109">1109  forces every output coefficient to vanish, regardless of the matter factors. -/</span>
+<span id="L1110">1110  theorem hbarZeroCoeff_root_bigon {a b d : Config G} {D E : WDiag G} (F : WDiag G)</span>
+<span id="L1111">1111      {p q : Strand G} (hpq : p ≠ q) (hl : p.1 = q.1)</span>
+<span id="L1112">1112      (h : 0 &lt; bigon D.toDiag E.toDiag a b d p q) :</span>
+<span id="L1113">1113      hbarZeroCoeff a b d D E F = 0 := by</span>
+<span id="L1114">1114    have hn : ¬ NoRootBigon D.toDiag E.toDiag a b d :=</span>
+<span id="L1115">1115      fun ht ↦ h.ne&#x27; (ht p q hpq hl)</span>
+<span id="L1116">1116    simp [hbarZeroCoeff, stage2Coeff, hn]</span>
+<span id="L1117">1117  </span>
+<span id="L1118">1118  /-- A bilinear composition on the free diagram modules. The two tests of</span>
+<span id="L1119">1119  Proposition 4.8 prescribe coefficients only for elementary pairs and taut stacks. -/</span>
+<span id="L1120">1120  structure TestedComposition (G : FramedQuiver) where</span>
+<span id="L1121">1121    mul : Config G → Config G → Config G →</span>
+<span id="L1122">1122      (WDiag G →₀ Polynomial ℂ) →ₗ[Polynomial ℂ]</span>
+<span id="L1123">1123      (WDiag G →₀ Polynomial ℂ) →ₗ[Polynomial ℂ] (WDiag G →₀ Polynomial ℂ)</span>
+<span id="L1124">1124    assoc : ∀ a b d e x y z, mul a d e (mul a b d x y) z = mul a b e x (mul b d e y z)</span>
+<span id="L1125">1125    test : ∀ a b d D E, (IsElementary a b D ∧ IsElementary b d E ∨</span>
+<span id="L1126">1126        (D.toDiag.comp E.toDiag).totalCross a d =</span>
+<span id="L1127">1127          D.toDiag.totalCross a b + E.toDiag.totalCross b d) →</span>
+<span id="L1128">1128      ∀ F, mul a b d (Finsupp.single D 1) (Finsupp.single E 1) F = hbarZeroCoeff a b d D E F</span>
+<span id="L1129">1129  </span>
+<span id="L1130">1130  namespace TestedComposition</span>
+<span id="L1131">1131  </span>
+<span id="L1132">1132  local notation &quot;δ&quot; =&gt; (fun D : WDiag G ↦ Finsupp.single D (1 : Polynomial ℂ))</span>
+<span id="L1133">1133  </span>
+<span id="L1134">1134  /-- When no crossings disappear, neither a root nor a matter factor occurs.</span>
+<span id="L1135">1135  The two lists of weights add along the joined strands. -/</span>
+<span id="L1136">1136  theorem taut (μ : TestedComposition G) {a b d : Config G} {D E : WDiag G}</span>
+<span id="L1137">1137      (h : (D.toDiag.comp E.toDiag).totalCross a d =</span>
+<span id="L1138">1138        D.toDiag.totalCross a b + E.toDiag.totalCross b d) :</span>
+<span id="L1139">1139      μ.mul a b d (δ D) (δ E) = δ (D.join E) := by</span>
+<span id="L1140">1140    classical</span>
+<span id="L1141">1141    apply Finsupp.ext</span>
+<span id="L1142">1142    intro F</span>
+<span id="L1143">1143    rw [μ.test a b d D E (.inr h), hbarZeroCoeff, stage2Coeff_taut F h, matterBigons_taut h,</span>
+<span id="L1144">1144      pow_zero, mul_one]</span>
+<span id="L1145">1145    by_cases he : F = D.join E</span>
+<span id="L1146">1146    · subst F</span>
+<span id="L1147">1147      simp [WDiag.join]</span>
+<span id="L1148">1148    · have hn : ¬ (F.toDiag = D.toDiag.comp E.toDiag ∧</span>
+<span id="L1149">1149          ∀ p, F.wt p = D.wt p + E.wt (D.act p)) :=</span>
+<span id="L1150">1150        fun hx ↦ he (WDiag.ext (congrArg Diag.perm hx.1)</span>
+<span id="L1151">1151          (congrArg Diag.wind hx.1) (funext hx.2))</span>
+<span id="L1152">1152      simp [hn, Ne.symm he]</span>
+<span id="L1153">1153  </span>
+<span id="L1154">1154  /-- After a crossing and its reverse, every surviving term is vertical</span>
+<span id="L1155">1155  apart from its weights. The coefficient can itself be a polynomial in η. -/</span>
+<span id="L1156">1156  theorem bigon_support (μ : TestedComposition G) {a b : Config G} {D E F : WDiag G}</span>
+<span id="L1157">1157      (hd : IsElementary a b D) (he : IsElementary b a E)</span>
+<span id="L1158">1158      (hi : D.toDiag.comp E.toDiag = Diag.one)</span>
+<span id="L1159">1159      (hf : F ∈ (μ.mul a b a (δ D) (δ E)).support) : F.toDiag = Diag.one := by</span>
+<span id="L1160">1160    classical</span>
+<span id="L1161">1161    by_contra hn</span>
+<span id="L1162">1162    apply (Finsupp.mem_support_iff.mp hf)</span>
+<span id="L1163">1163    rw [μ.test a b a D E (.inl ⟨hd, he⟩)]</span>
+<span id="L1164">1164    simp [hbarZeroCoeff, stage2Coeff, hi, hn]</span>
+<span id="L1165">1165  </span>
+<span id="L1166">1166  /-- A linear map on diagram sums is determined on any particular sum</span>
+<span id="L1167">1167  by its values at the diagrams with nonzero coefficients there. -/</span>
+<span id="L1168">1168  theorem on_support (f g : (WDiag G →₀ Polynomial ℂ) →ₗ[Polynomial ℂ] (WDiag G →₀ Polynomial ℂ))</span>
+<span id="L1169">1169      (x : WDiag G →₀ Polynomial ℂ) (h : ∀ D ∈ x.support, f (δ D) = g (δ D)) :</span>
+<span id="L1170">1170      f x = g x := by</span>
+<span id="L1171">1171    rw [← Finsupp.sum_single x, Finsupp.sum, map_sum, map_sum]</span>
+<span id="L1172">1172    refine Finset.sum_congr rfl fun D hD ↦ ?_</span>
+<span id="L1173">1173    rw [← Finsupp.smul_single_one, map_smul, map_smul, h D hD]</span>
+<span id="L1174">1174  </span>
+<span id="L1175">1175  /-- First part of the recognition proof. Even if the lower diagram is</span>
+<span id="L1176">1176  arbitrarily long, an elementary upper piece gives the same product. -/</span>
+<span id="L1177">1177  theorem elementary_top (μ ν : TestedComposition G) {a b d : Config G} (D E : WDiag G)</span>
+<span id="L1178">1178      (he : IsElementary b d E) :</span>
+<span id="L1179">1179      μ.mul a b d (δ D) (δ E) = ν.mul a b d (δ D) (δ E) := by</span>
+<span id="L1180">1180    by_cases ht : (D.toDiag.comp E.toDiag).totalCross a d =</span>
+<span id="L1181">1181        D.toDiag.totalCross a b + E.toDiag.totalCross b d</span>
+<span id="L1182">1182    · rw [μ.taut ht, ν.taut ht]</span>
+<span id="L1183">1183    have hE : E.toDiag.totalCross b d ≤ 1 := by</span>
+<span id="L1184">1184      rcases he with ⟨rfl, h, _⟩ | h</span>
+<span id="L1185">1185      · simp [h]</span>
+<span id="L1186">1186      · exact h.1</span>
+<span id="L1187">1187    obtain ⟨hone, hmatch, hlen⟩ := Diag.exchange_top hE ht</span>
+<span id="L1188">1188    let X : WDiag G := ⟨D.toDiag.comp E.toDiag, D.wt⟩</span>
+<span id="L1189">1189    let Y : WDiag G := ⟨E.toDiag.turnOver, 0⟩</span>
+<span id="L1190">1190    have hy : Y.toDiag.totalCross d b = 1 := (E.toDiag.totalCross_turnOver b d).trans hone</span>
+<span id="L1191">1191    have hY : IsElementary d b Y := .inr ⟨hy.le, rfl⟩</span>
+<span id="L1192">1192    have hj : X.join Y = D := by</span>
+<span id="L1193">1193      apply WDiag.ext (congrArg Diag.perm hmatch) (congrArg Diag.wind hmatch)</span>
+<span id="L1194">1194      exact funext fun p ↦ add_zero (D.wt p)</span>
+<span id="L1195">1195    have hxy : (X.toDiag.comp Y.toDiag).totalCross a b =</span>
+<span id="L1196">1196        X.toDiag.totalCross a d + Y.toDiag.totalCross d b := by</span>
+<span id="L1197">1197      rw [hy, show X.toDiag.comp Y.toDiag = D.toDiag from hmatch]</span>
+<span id="L1198">1198      exact hlen</span>
+<span id="L1199">1199    have heq : μ.mul d b d (δ Y) (δ E) = ν.mul d b d (δ Y) (δ E) := by</span>
+<span id="L1200">1200      apply Finsupp.ext</span>
+<span id="L1201">1201      intro F</span>
+<span id="L1202">1202      rw [μ.test d b d Y E (.inl ⟨hY, he⟩), ν.test d b d Y E (.inl ⟨hY, he⟩)]</span>
+<span id="L1203">1203    have hμ := μ.taut hxy</span>
+<span id="L1204">1204    have hν := ν.taut hxy</span>
+<span id="L1205">1205    rw [hj] at hμ hν</span>
+<span id="L1206">1206    conv_lhs =&gt; rw [← hμ, μ.assoc]</span>
+<span id="L1207">1207    conv_rhs =&gt; rw [← hν, ν.assoc, ← heq]</span>
+<span id="L1208">1208    apply on_support</span>
+<span id="L1209">1209    intro F hf</span>
+<span id="L1210">1210    have hv := μ.bigon_support hY he E.toDiag.turnOver_comp hf</span>
+<span id="L1211">1211    have htop := Diag.taut_of_top_zero X.toDiag F.toDiag a d d (by rw [hv, Diag.totalCross_one])</span>
+<span id="L1212">1212    rw [μ.taut htop, ν.taut htop]</span>
+<span id="L1213">1213  </span>
+<span id="L1214">1214  /-- The two local tests determine all products. Cut off the first crossing</span>
+<span id="L1215">1215  of the upper diagram and use associativity. Each term in the intermediate</span>
+<span id="L1216">1216  sum then has the same shorter upper diagram. -/</span>
+<span id="L1217">1217  theorem unique (μ ν : TestedComposition G) (a b d : Config G) (D E : WDiag G) :</span>
+<span id="L1218">1218      μ.mul a b d (δ D) (δ E) = ν.mul a b d (δ D) (δ E) := by</span>
+<span id="L1219">1219    suffices ∀ n : ℕ, ∀ b : Config G, ∀ D E : WDiag G, E.toDiag.totalCross b d ≤ n →</span>
+<span id="L1220">1220        μ.mul a b d (δ D) (δ E) = ν.mul a b d (δ D) (δ E) by</span>
+<span id="L1221">1221      exact this _ b D E le_rfl</span>
+<span id="L1222">1222    intro n</span>
+<span id="L1223">1223    induction n with</span>
+<span id="L1224">1224    | zero =&gt;</span>
+<span id="L1225">1225      intro b D E h</span>
+<span id="L1226">1226      have ht := Diag.taut_of_top_zero D.toDiag E.toDiag a b d (by omega)</span>
+<span id="L1227">1227      rw [μ.taut ht, ν.taut ht]</span>
+<span id="L1228">1228    | succ n ih =&gt;</span>
+<span id="L1229">1229      intro b D E h</span>
+<span id="L1230">1230      by_cases hz : E.toDiag.totalCross b d = 0</span>
+<span id="L1231">1231      · exact ih b D E (by omega)</span>
+<span id="L1232">1232      obtain ⟨c, X, Y, hj, hx, h₁, hlen⟩ := WDiag.exists_first_crossing hz</span>
+<span id="L1233">1233      have ht : (X.toDiag.comp Y.toDiag).totalCross b d =</span>
+<span id="L1234">1234          X.toDiag.totalCross b c + Y.toDiag.totalCross c d := by</span>
+<span id="L1235">1235        change (X.join Y).toDiag.totalCross b d = _</span>
+<span id="L1236">1236        rw [hj, hlen, h₁, add_comm]</span>
+<span id="L1237">1237      have hμ := μ.taut ht</span>
+<span id="L1238">1238      have hν := ν.taut ht</span>
+<span id="L1239">1239      rw [hj] at hμ hν</span>
+<span id="L1240">1240      have hstep := μ.elementary_top ν (a := a) D X (.inr ⟨h₁.le, hx⟩)</span>
+<span id="L1241">1241      conv_lhs =&gt; rw [← hμ, ← μ.assoc, hstep]</span>
+<span id="L1242">1242      conv_rhs =&gt; rw [← hν, ← ν.assoc]</span>
+<span id="L1243">1243      exact on_support ((μ.mul a c d).flip (δ Y)) ((ν.mul a c d).flip (δ Y)) _</span>
+<span id="L1244">1244        (fun F _ ↦ ih c F Y (by omega))</span>
+<span id="L1245">1245  </span>
+<span id="L1246">1246  end TestedComposition</span>
+<span id="L1247">1247  </span>
+<span id="L1248">1248  /-! ### Arguments of lifted strands and interpolation of wrappings -/</span>
+<span id="L1249">1249  </span>
+<span id="L1250">1250  /-- The difference of two lifted angles stays in its starting interval on a</span>
+<span id="L1251">1251  connected parameter set, as long as the two angles never coincide modulo 2π. -/</span>
+<span id="L1252">1252  theorem sameSide_on_connected {X : Type*} [TopologicalSpace X] {S : Set X}</span>
+<span id="L1253">1253      (hs : IsPreconnected S) {f : X → ℝ} (hf : ContinuousOn f S)</span>
+<span id="L1254">1254      (h : ∀ x ∈ S, ∀ n : ℤ, f x ≠ 2 * π * n) {a b : X} (ha : a ∈ S) (hb : b ∈ S) :</span>
+<span id="L1255">1255      SameSide (f b) (f a) := by</span>
+<span id="L1256">1256    obtain ⟨lo, hi⟩ := sameSide_iff.mp (show SameSide (f a) (f a) from ⟨h a ha, rfl⟩)</span>
+<span id="L1257">1257    apply sameSide_iff.mpr</span>
+<span id="L1258">1258    constructor</span>
+<span id="L1259">1259    · by_contra! hle</span>
+<span id="L1260">1260      obtain ⟨x, hx, he⟩ := hs.intermediate_value hb ha hf ⟨hle, lo.le⟩</span>
+<span id="L1261">1261      exact h x hx _ he</span>
+<span id="L1262">1262    · by_contra! hle</span>
+<span id="L1263">1263      obtain ⟨x, hx, he⟩ := hs.intermediate_value ha hb hf ⟨hi.le, hle⟩</span>
+<span id="L1264">1264      apply h x hx (level (f a) + 1)</span>
+<span id="L1265">1265      push_cast</span>
+<span id="L1266">1266      exact he</span>
+<span id="L1267">1267  </span>
+<span id="L1268">1268  /-- If a differentiable real function has positive derivative at every zero,</span>
+<span id="L1269">1269  all negative values occur before a given zero and all positive values after it. -/</span>
+<span id="L1270">1270  theorem radius_order {f : ℝ → ℝ} (hf : Differentiable ℝ f)</span>
+<span id="L1271">1271      (h : ∀ x, f x = 0 → 0 &lt; deriv f x) {a b : ℝ} (hb : f b = 0) :</span>
+<span id="L1272">1272      (f a &lt; 0 → a &lt; b) ∧ (0 &lt; f a → b &lt; a) := by</span>
+<span id="L1273">1273    constructor</span>
+<span id="L1274">1274    · intro hneg</span>
+<span id="L1275">1275      by_contra! hle</span>
+<span id="L1276">1276      have hpos := image_le_of_deriv_right_lt_deriv_boundary (f := fun x ↦ - f x)</span>
+<span id="L1277">1277        (f&#x27; := fun x ↦ - deriv f x) (a := b) (b := a) (B := fun _ ↦ 0) (B&#x27; := fun _ ↦ 0)</span>
+<span id="L1278">1278        hf.continuous.neg.continuousOn (fun x _ ↦ (hf x).hasDerivAt.neg.hasDerivWithinAt)</span>
+<span id="L1279">1279        (by simp [hb]) (fun x ↦ hasDerivAt_const x 0)</span>
+<span id="L1280">1280        (fun x _ hx ↦ by simpa using h x (by simpa using hx)) (show a ∈ Icc b a from ⟨hle, le_rfl⟩)</span>
+<span id="L1281">1281      linarith</span>
+<span id="L1282">1282    · intro hpos</span>
+<span id="L1283">1283      rcases lt_trichotomy a b with ha | ha | ha</span>
+<span id="L1284">1284      · exact (hpos.not_ge (neg_of_zero_of_deriv_pos hf h hb ha).le).elim</span>
+<span id="L1285">1285      · exact (hpos.ne&#x27; (ha.symm ▸ hb)).elim</span>
+<span id="L1286">1286      · exact ha</span>
+<span id="L1287">1287  </span>
+<span id="L1288">1288  /-- Compare the two lifts of strand b at the radius of strand a. Their</span>
+<span id="L1289">1289  difference at the chosen translate determines the sign of ρb − ρa. -/</span>
+<span id="L1290">1290  theorem lifted_radius_sign {g g&#x27; : ℝ → ℝ} (hg : Differentiable ℝ g)</span>
+<span id="L1291">1291      (hg&#x27; : Differentiable ℝ g&#x27;) (hp : PositiveCurve g g&#x27;) {n : ℤ} {a b : ℝ}</span>
+<span id="L1292">1292      (hb : g b = g&#x27; b + 2 * π * n) :</span>
+<span id="L1293">1293      (g a &lt; g&#x27; a + 2 * π * n → 0 &lt; b - a) ∧ (g&#x27; a + 2 * π * n &lt; g a → b - a &lt; 0) := by</span>
+<span id="L1294">1294    let f := fun x ↦ g x - g&#x27; x - 2 * π * n</span>
+<span id="L1295">1295    have hf : Differentiable ℝ f := (hg.sub hg&#x27;).sub_const _</span>
+<span id="L1296">1296    have ht : ∀ x, f x = 0 → 0 &lt; deriv f x := by</span>
+<span id="L1297">1297      intro x hx</span>
+<span id="L1298">1298      unfold f at hx ⊢</span>
+<span id="L1299">1299      rw [deriv_sub_const, deriv_fun_sub (hg x) (hg&#x27; x)]</span>
+<span id="L1300">1300      exact sub_pos.mpr (hp x n (sub_eq_zero.mp hx))</span>
+<span id="L1301">1301    have hb&#x27; : f b = 0 := by unfold f; linarith</span>
+<span id="L1302">1302    have hr := radius_order (a := a) hf ht hb&#x27;</span>
+<span id="L1303">1303    exact ⟨fun h ↦ sub_pos.mpr (hr.1 (by unfold f; linarith)),</span>
+<span id="L1304">1304      fun h ↦ sub_neg.mpr (hr.2 (by unfold f; linarith))⟩</span>
+<span id="L1305">1305  </span>
+<span id="L1306">1306  /-- Linear interpolation preserves smoothness, the conical ends, the stop</span>
+<span id="L1307">1307  and avoidance of forbidden coincidences. This does not impose positive order</span>
+<span id="L1308">1308  at every intermediate intersection. -/</span>
+<span id="L1309">1309  def Wrapped.interpolate (L K : Wrapped stop c) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :</span>
+<span id="L1310">1310      Wrapped stop c where</span>
+<span id="L1311">1311    g p r := (1 - t) * L.g p r + t * K.g p r</span>
+<span id="L1312">1312    h p r := (1 - t) * L.h p r + t * K.h p r</span>
+<span id="L1313">1313    contDiff_g p := (contDiff_const.mul (L.contDiff_g p)).add (contDiff_const.mul (K.contDiff_g p))</span>
+<span id="L1314">1314    contDiff_h p := (contDiff_const.mul (L.contDiff_h p)).add (contDiff_const.mul (K.contDiff_h p))</span>
+<span id="L1315">1315    conical p := by</span>
+<span id="L1316">1316      obtain ⟨A, g₀, g₁, h₀, h₁, ha, hA, hA&#x27;⟩ := L.conical p</span>
+<span id="L1317">1317      obtain ⟨B, u₀, u₁, v₀, v₁, hb, hB, hB&#x27;⟩ := K.conical p</span>
+<span id="L1318">1318      refine ⟨max A B, (1 - t) * g₀ + t * u₀, (1 - t) * g₁ + t * u₁,</span>
+<span id="L1319">1319        (1 - t) * h₀ + t * v₀, (1 - t) * h₁ + t * v₁, ?_, ?_, ?_⟩</span>
+<span id="L1320">1320      · have hv := convex_Ioo (stop - 2 * π) stop ha hb (sub_nonneg.mpr ht.2) ht.1</span>
+<span id="L1321">1321          (sub_add_cancel 1 t)</span>
+<span id="L1322">1322        simpa only [smul_eq_mul] using hv</span>
+<span id="L1323">1323      · intro x hx</span>
+<span id="L1324">1324        obtain ⟨e, f⟩ := hA x (hx.trans (neg_le_neg (le_max_left A B)))</span>
+<span id="L1325">1325        obtain ⟨e&#x27;, f&#x27;⟩ := hB x (hx.trans (neg_le_neg (le_max_right A B)))</span>
+<span id="L1326">1326        simp only [e, f, e&#x27;, f&#x27;, and_self]</span>
+<span id="L1327">1327      · intro x hx</span>
+<span id="L1328">1328        obtain ⟨e, f⟩ := hA&#x27; x ((le_max_left A B).trans hx)</span>
+<span id="L1329">1329        obtain ⟨e&#x27;, f&#x27;⟩ := hB&#x27; x ((le_max_right A B).trans hx)</span>
+<span id="L1330">1330        simp only [e, f, e&#x27;, f&#x27;, and_self]</span>
+<span id="L1331">1331    avoids_strand p q h hl x := by</span>
+<span id="L1332">1332      convert (L.avoids_strand p q h hl x).interpolate (K.avoids_strand p q h hl x) ht using 1</span>
+<span id="L1333">1333      ring</span>
+<span id="L1334">1334    avoids_red p r h := by</span>
+<span id="L1335">1335      convert (L.avoids_red p r h).interpolate (K.avoids_red p r h) ht using 1</span>
+<span id="L1336">1336      ring</span>
+<span id="L1337">1337  </span>
+<span id="L1338">1338  /-- A vertical undotted intersection of the original pair is common to</span>
+<span id="L1339">1339  every two interpolated copies, at the very same radii. -/</span>
+<span id="L1340">1340  theorem MeetsAt.interpolate {L K : Wrapped stop c} {ρ r : Strand G → ℝ}</span>
+<span id="L1341">1341      (h : MeetsAt L K WDiag.one ρ r) {s t : ℝ} (hs : s ∈ Icc (0 : ℝ) 1)</span>
+<span id="L1342">1342      (ht : t ∈ Icc (0 : ℝ) 1) :</span>
+<span id="L1343">1343      MeetsAt (L.interpolate K hs) (L.interpolate K ht) WDiag.one ρ r := by</span>
+<span id="L1344">1344    constructor</span>
+<span id="L1345">1345    · intro p</span>
+<span id="L1346">1346      have he : L.g p (ρ p) = K.g p (ρ p) := by simpa [WDiag.one, Diag.one, Diag.act] using h.base p</span>
+<span id="L1347">1347      simp [Wrapped.interpolate, WDiag.one, Diag.one, Diag.act, he]</span>
+<span id="L1348">1348      ring</span>
+<span id="L1349">1349    · intro p</span>
+<span id="L1350">1350      have he : L.h p (r p) = K.h p (r p) := by simpa [WDiag.one, Diag.one, Diag.act] using h.fibre p</span>
+<span id="L1351">1351      simp [Wrapped.interpolate, WDiag.one, Diag.one, Diag.act, he]</span>
+<span id="L1352">1352      ring</span>
+<span id="L1353">1353  </span>
+<span id="L1354">1354  /-- A bound at the output propagates back along a strip. At any level above</span>
+<span id="L1355">1355  the threshold the derivative must point towards larger values. Below the</span>
+<span id="L1356">1356  negative threshold the derivative must point towards smaller ones. -/</span>
+<span id="L1357">1357  theorem strip_mean_bound {m : ℝ → ℝ} {x b C : ℝ} (hm : Differentiable ℝ m)</span>
+<span id="L1358">1358      (hx : x ≤ b) (hb : |m b| ≤ C)</span>
+<span id="L1359">1359      (hpos : ∀ t ∈ Ico x b, C &lt; m t → 0 &lt; deriv m t)</span>
+<span id="L1360">1360      (hneg : ∀ t ∈ Ico x b, m t &lt; -C → deriv m t &lt; 0) : |m x| ≤ C := by</span>
+<span id="L1361">1361    rw [abs_le] at hb ⊢</span>
+<span id="L1362">1362    constructor</span>
+<span id="L1363">1363    · by_contra! h</span>
+<span id="L1364">1364      have hle := image_le_of_deriv_right_lt_deriv_boundary (f := m) (a := x) (b := b)</span>
+<span id="L1365">1365        (f&#x27; := deriv m) (B := fun _ ↦ m x) (B&#x27; := fun _ ↦ 0) hm.continuous.continuousOn</span>
+<span id="L1366">1366        (fun t _ ↦ (hm t).hasDerivAt.hasDerivWithinAt) le_rfl (fun t ↦ hasDerivAt_const t _)</span>
+<span id="L1367">1367        (fun t ht he ↦ hneg t ht (he.trans_lt h))</span>
+<span id="L1368">1368        (show b ∈ Icc x b from ⟨hx, le_rfl⟩)</span>
+<span id="L1369">1369      exact h.not_ge (hb.1.trans hle)</span>
+<span id="L1370">1370    · by_contra! h</span>
+<span id="L1371">1371      have hle := image_le_of_deriv_right_lt_deriv_boundary (f := fun t ↦ -m t) (a := x) (b := b)</span>
+<span id="L1372">1372        (f&#x27; := fun t ↦ -deriv m t) (B := fun _ ↦ -m x) (B&#x27; := fun _ ↦ 0)</span>
+<span id="L1373">1373        hm.continuous.neg.continuousOn</span>
+<span id="L1374">1374        (fun t _ ↦ (hm t).hasDerivAt.neg.hasDerivWithinAt) le_rfl (fun t ↦ hasDerivAt_const t _)</span>
+<span id="L1375">1375        (fun t ht he ↦ neg_neg_of_pos (hpos t ht (by linarith)))</span>
+<span id="L1376">1376        (show b ∈ Icc x b from ⟨hx, le_rfl⟩)</span>
+<span id="L1377">1377      linarith [hb.2]</span>
+<span id="L1378">1378  </span>
+<span id="L1379">1379  /-! ### Four local calculations for the two-strand relation, Section 8.3 -/</span>
+<span id="L1380">1380  </span>
+<span id="L1381">1381  /-- At the chosen root of a monic quadratic the derivative is 2w, where w is</span>
+<span id="L1382">1382  half the difference of the roots. If Q is differentiable at zero and Q(0) ≠ 0,</span>
+<span id="L1383">1383  the reciprocal 2w/Q(w) has a simple zero at w = 0. -/</span>
+<span id="L1384">1384  theorem simple_branch_reciprocal {Q : ℂ → ℂ} (hq : DifferentiableAt ℂ Q 0) (hn : Q 0 ≠ 0) :</span>
+<span id="L1385">1385      let v := fun w : ℂ ↦ 2 * w / Q w</span>
+<span id="L1386">1386      v 0 = 0 ∧ deriv v 0 = 2 / Q 0 ∧ deriv v 0 ≠ 0 := by</span>
+<span id="L1387">1387    have hd : deriv (fun w : ℂ ↦ 2 * w / Q w) 0 = 2 / Q 0 := by</span>
+<span id="L1388">1388      rw [(((hasDerivAt_id&#x27; (0 : ℂ)).const_mul 2).fun_div hq.hasDerivAt hn).deriv]</span>
+<span id="L1389">1389      field_simp</span>
+<span id="L1390">1390      ring</span>
+<span id="L1391">1391    exact ⟨by simp, hd, by rw [hd]; exact div_ne_zero (by norm_num) hn⟩</span>
+<span id="L1392">1392  </span>
+<span id="L1393">1393  /-- At the level of weighted diagrams, a dot placed after D at the upper</span>
+<span id="L1394">1394  end of p gives the same weights as a dot placed at p before D. -/</span>
+<span id="L1395">1395  theorem WDiag.join_dot (D : WDiag G) (p : Strand G) :</span>
+<span id="L1396">1396      D.join (WDiag.dot (D.act p)) = (WDiag.dot p).join D := by</span>
+<span id="L1397">1397    have h : D.toDiag.comp Diag.one = Diag.one.comp D.toDiag := by simp</span>
+<span id="L1398">1398    apply WDiag.ext (congrArg Diag.perm h) (congrArg Diag.wind h)</span>
+<span id="L1399">1399    funext q</span>
+<span id="L1400">1400    simp [WDiag.join, WDiag.dot, D.toDiag.act_injective.eq_iff, add_comm]</span>
+<span id="L1401">1401  </span>
+<span id="L1402">1402  /-- Both positions of the dot give the same weighted crossing. This</span>
+<span id="L1403">1403  concerns the common leading diagram, before any correction term. -/</span>
+<span id="L1404">1404  theorem twoSwap_dot :</span>
+<span id="L1405">1405      let left : Strand (oneVertex 2) := ⟨(0 : Fin 1), (0 : Fin 2)⟩</span>
+<span id="L1406">1406      let right : Strand (oneVertex 2) := ⟨(0 : Fin 1), (1 : Fin 2)⟩</span>
+<span id="L1407">1407      twoSwap.join (WDiag.dot left) = (WDiag.dot right).join twoSwap := by</span>
+<span id="L1408">1408    intro left right</span>
+<span id="L1409">1409    have he {H : FramedQuiver} (i : Fin H.n) (α β : Fin (H.d i)) :</span>
+<span id="L1410">1410        (WDiag.swap (G := H) i α β 0).act ⟨i, β⟩ = ⟨i, α⟩ := by simp [WDiag.swap, Diag.act]</span>
+<span id="L1411">1411    have h : twoSwap.act right = left := he (H := oneVertex 2) left.1 left.2 right.2</span>
+<span id="L1412">1412    rw [← h, WDiag.join_dot]</span>
+<span id="L1413">1413  </span>
+<span id="L1414">1414  /-- On (3a6b), take positively ordered wrappings. On each, the argument</span>
+<span id="L1415">1415  through 6 exceeds that through 3 by less than one turn at every radius.</span>
+<span id="L1416">1416  The crosswise intersections of weights one and zero have smaller log</span>
+<span id="L1417">1417  radius than either of the original weight-zero outputs. -/</span>
+<span id="L1418">1418  theorem Positive.nodes_below {L K : Wrapped stop c} (hp : Positive L K)</span>
+<span id="L1419">1419      {p q : Strand G} (hl : p.1 = q.1) {a b r₃ r₆ : ℝ}</span>
+<span id="L1420">1420      (hoL : ∀ r, L.h p r &lt; L.h q r ∧ L.h q r &lt; L.h p r + 2 * π)</span>
+<span id="L1421">1421      (hoK : ∀ r, K.h p r &lt; K.h q r ∧ K.h q r &lt; K.h p r + 2 * π)</span>
+<span id="L1422">1422      (h₃ : L.h p r₃ = K.h p r₃) (h₆ : L.h q r₆ = K.h q r₆)</span>
+<span id="L1423">1423      (ha : L.h p a = K.h q a - 2 * π) (hb : L.h q b = K.h p b) :</span>
+<span id="L1424">1424      a &lt; min r₃ r₆ ∧ b &lt; min r₃ r₆ := by</span>
+<span id="L1425">1425    have A (r : ℝ) (h : K.h q r - 2 * π &lt; L.h p r) : a &lt; r := by</span>
+<span id="L1426">1426      apply sub_neg.mp</span>
+<span id="L1427">1427      exact (lifted_radius_sign (a := r) (b := a) (n := -1)</span>
+<span id="L1428">1428        (L.differentiable_h p) (K.differentiable_h q) (hp.fibre p q hl)</span>
+<span id="L1429">1429        (by push_cast; linarith)).2 (by push_cast; linarith)</span>
+<span id="L1430">1430    have B (r : ℝ) (h : K.h p r &lt; L.h q r) : b &lt; r := by</span>
+<span id="L1431">1431      apply sub_neg.mp</span>
+<span id="L1432">1432      exact (lifted_radius_sign (a := r) (b := b) (n := 0)</span>
+<span id="L1433">1433        (L.differentiable_h q) (K.differentiable_h p) (hp.fibre q p hl.symm)</span>
+<span id="L1434">1434        (by simpa using hb)).2 (by simpa using h)</span>
+<span id="L1435">1435    exact ⟨lt_min (A _ (by linarith [(hoK r₃).2])) (A _ (by linarith [(hoL r₆).2])),</span>
+<span id="L1436">1436      lt_min (B _ (by linarith [(hoL r₃).1])) (B _ (by linarith [(hoK r₆).1]))⟩</span>
+<span id="L1437">1437  </span>
+<span id="L1438">1438  open Complex in</span>
+<span id="L1439">1439  /-- Take a holomorphic logarithm on a rectangle of height one. If the upper</span>
+<span id="L1440">1440  argument minus the lower one is constantly θ, the vertical mean of log modulus</span>
+<span id="L1441">1441  changes by (b − a)θ on going from a to b. -/</span>
+<span id="L1442">1442  theorem strip_mean_slope {F : ℂ → ℂ} {a b θ : ℝ}</span>
+<span id="L1443">1443      (hf : DifferentiableOn ℂ F (uIcc a b ×ℂ uIcc 0 1))</span>
+<span id="L1444">1444      (hθ : ∀ x ∈ uIcc a b, (F (x + I)).im - (F x).im = θ) :</span>
+<span id="L1445">1445      (∫ t : ℝ in (0 : ℝ)..1, (F (b + t * I)).re) -</span>
+<span id="L1446">1446        (∫ t : ℝ in (0 : ℝ)..1, (F (a + t * I)).re) = (b - a) * θ := by</span>
+<span id="L1447">1447    have hc := integral_boundary_rect_eq_zero_of_differentiableOn F a (b + I)</span>
+<span id="L1448">1448      (by simpa using hf)</span>
+<span id="L1449">1449    have hv (x : ℝ) (hx : x ∈ uIcc a b) :</span>
+<span id="L1450">1450        ContinuousOn (fun t : ℝ ↦ F (x + t * I)) (uIcc 0 1) := by</span>
+<span id="L1451">1451      apply hf.continuousOn.comp (f := fun t : ℝ ↦ (x : ℂ) + t * I)</span>
+<span id="L1452">1452        (by fun_prop : Continuous (fun t : ℝ ↦ (x : ℂ) + t * I)).continuousOn</span>
+<span id="L1453">1453      intro t ht</span>
+<span id="L1454">1454      simpa [mem_reProdIm] using And.intro hx ht</span>
+<span id="L1455">1455    have hu : ContinuousOn (fun x : ℝ ↦ F (x + I)) (uIcc a b) := by</span>
+<span id="L1456">1456      apply hf.continuousOn.comp (f := fun x : ℝ ↦ (x : ℂ) + I)</span>
+<span id="L1457">1457        (by fun_prop : Continuous (fun x : ℝ ↦ (x : ℂ) + I)).continuousOn</span>
+<span id="L1458">1458      intro x hx</span>
+<span id="L1459">1459      simpa [mem_reProdIm] using hx</span>
+<span id="L1460">1460    have hl : ContinuousOn (fun x : ℝ ↦ F x) (uIcc a b) := by</span>
+<span id="L1461">1461      apply hf.continuousOn.comp continuous_ofReal.continuousOn</span>
+<span id="L1462">1462      intro x hx</span>
+<span id="L1463">1463      simpa [mem_reProdIm] using hx</span>
+<span id="L1464">1464    have hi : (∫ x : ℝ in a..b, F (x + I)).im - (∫ x : ℝ in a..b, F x).im =</span>
+<span id="L1465">1465        (b - a) * θ := by</span>
+<span id="L1466">1466      rw [← imCLM_apply, ← imCLM_apply, ← imCLM.intervalIntegral_comp_comm hu.intervalIntegrable,</span>
+<span id="L1467">1467        ← imCLM.intervalIntegral_comp_comm hl.intervalIntegrable]</span>
+<span id="L1468">1468      simp only [imCLM_apply]</span>
+<span id="L1469">1469      have h₁ : ContinuousOn (fun x : ℝ ↦ (F (x + I)).im) (uIcc a b) :=</span>
+<span id="L1470">1470        continuous_im.comp_continuousOn hu</span>
+<span id="L1471">1471      have h₀ : ContinuousOn (fun x : ℝ ↦ (F x).im) (uIcc a b) :=</span>
+<span id="L1472">1472        continuous_im.comp_continuousOn hl</span>
+<span id="L1473">1473      rw [← intervalIntegral.integral_sub h₁.intervalIntegrable h₀.intervalIntegrable,</span>
+<span id="L1474">1474        intervalIntegral.integral_congr (f := fun x : ℝ ↦ (F (x + I)).im - (F x).im)</span>
+<span id="L1475">1475          (g := fun _ ↦ θ) hθ, intervalIntegral.integral_const, smul_eq_mul]</span>
+<span id="L1476">1476    have hz := congrArg Complex.im hc</span>
+<span id="L1477">1477    simp [smul_eq_mul, mul_im] at hz</span>
+<span id="L1478">1478    rw [← hi]</span>
+<span id="L1479">1479    have ha := reCLM.intervalIntegral_comp_comm (μ := MeasureTheory.volume)</span>
+<span id="L1480">1480      (hv a left_mem_uIcc).intervalIntegrable</span>
+<span id="L1481">1481    have hb := reCLM.intervalIntegral_comp_comm (μ := MeasureTheory.volume)</span>
+<span id="L1482">1482      (hv b right_mem_uIcc).intervalIntegrable</span>
+<span id="L1483">1483    simp only [reCLM_apply] at ha hb</span>
+<span id="L1484">1484    rw [ha, hb]</span>
+<span id="L1485">1485    linarith</span>
+<span id="L1486">1486  </span>
+<span id="L1487">1487  end Coulomb</span>
+<span id="L1488">1488  </span>
+<span id="L1489">1489  end</span></pre>
