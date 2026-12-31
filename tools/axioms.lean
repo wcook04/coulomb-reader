@@ -37,4 +37,4 @@ run_cmd do
         unless usual.contains a do bad := bad.push (name, a)
   if theorems == 0 then throwError "no theorem of CoulombFloer was found"
   unless bad.isEmpty do throwError m!"{bad.size} other axioms, each with the first declaration that uses it: {bad.toList.take 20}"
-  logInfo m!"{theorems} theorems and {others} other declarations use no axiom but propext, Classical.choice and Quot.sound"
+  logInfo m!"{theorems} theorems, with those that Lean generates, and {others} other declarations use no axiom but propext, Classical.choice and Quot.sound"
