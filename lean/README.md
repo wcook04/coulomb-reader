@@ -11,11 +11,11 @@ algebraic or arithmetic step of the paper.
 [`Coulomb.MainTheorem`](CoulombFloer/Statement.lean): if the unframed multiplicative Coulomb branch of the quiver is smooth, the cylindrical KLRW
 category over ℂ[η, ħ] is the category in which
 
-- the objects are the Lagrangians 𝒯_c, one for each configuration *c* of black points on the circle,
+- the objects are the Lagrangians 𝒯<sub>*c*</sub>, one for each configuration *c* of black points on the circle,
 - the morphisms are the combinations of intersection points of wrapped copies of two of them, up to further wrapping,
 - the composition counts holomorphic triangles, each with a sign and with the weight η^*m* ħ^*r*, where *m* and *r* are its intersection
   numbers with the matter divisors and with the root divisor. The statement says that suitable signs exist for the triangles that meet the
-  root divisor. A triangle that misses the root divisor has the sign (−1)^*t*, where *t* is the number of its meetings with the matter divisors
+  root divisor. A triangle that misses the root divisor has the sign (−1)<sup>*t*</sup>, where *t* is the number of its meetings with the matter divisors
   of arrows at which the coordinate *u* of the strand at the tail is zero.
 
 The class of an intersection point is its strand diagram, up to diagrams with fewer crossings of equal labels, and for each fixed pair of wrapped
@@ -30,7 +30,7 @@ compared with the paper.
 | [Diagram](CoulombFloer/Diagram.lean), [Concat](CoulombFloer/Concat.lean) | taut strand diagrams, their crossings and their product for ħ = 0 | Sections 4.1 and 4.2 |
 | [KLRW](CoulombFloer/KLRW.lean) | the KLRW category, by elementary diagrams and relations | Figure 1, Definitions 4.6 and 4.7 |
 | [CoulombRing](CoulombFloer/CoulombRing.lean) | the functions on the Coulomb branch, the coordinates *u* and the superpotential | Sections 2 and 3 |
-| [Wrapped](CoulombFloer/Wrapped.lean) | 𝒯_c, its wrapped copies and their intersection points | Definition 5.1, Section 5.3 |
+| [Wrapped](CoulombFloer/Wrapped.lean) | 𝒯<sub>*c*</sub>, its wrapped copies and their intersection points | Definition 5.1, Section 5.3 |
 | [Disk](CoulombFloer/Disk.lean), [Regular](CoulombFloer/Regular.lean) | holomorphic triangles, their intersection numbers with the divisors, and general position | Theorem 3.11, Section 8.3 |
 | [Model](CoulombFloer/Model.lean) | the category that the counts define | Sections 5.3, 7 and 8 |
 | [Statement](CoulombFloer/Statement.lean) | the main theorem with its variants, and the counts `Stage1` (ħ = η = 0) and `Stage2` (ħ = 0, η = 1), which the paper uses for Theorems 5.12 and 7.1. None of them is proved | Theorem 1.7, Proposition 5.11, Section 7.2 |
@@ -93,7 +93,7 @@ Sections 4.1 to 4.5, Proposition 4.9a and Example 5.9c are those of the funnel e
 | With one black point and one red point at angle zero, k forward turns followed by ℓ backward turns add min(k, ℓ) dots and multiply the diagram by η raised to that power, at ħ = 0 | Section 1.2 | [`hbarZeroCoeff_oppositeTurns`](CoulombFloer/ReaderCylinder.lean) |
 | For three fixed boundary graphs with the first and third positively ordered at their intersections, the two input corners and the interior zeros with multiplicities determine a holomorphic triangle in ℂ | Lemma 5.3 | [`unique_of_zeros`](CoulombFloer/Uniqueness.lean) |
 | For one vertex and one black point a triangle adds one dot for each point where it meets the matter divisor | Figure 1 (c) | [`wt_eq_add_matterNo`](CoulombFloer/Winding.lean) |
-| The logarithmic lift of each wrapped copy of 𝒯_c is a Lagrangian embedding for the product form | Section 1.2 | [`Wrapped.isLagrangianEmbedding_lift`](CoulombFloer/LibraryLagrangians.lean) |
+| The logarithmic lift of each wrapped copy of 𝒯<sub>*c*</sub> is a Lagrangian embedding for the product form | Section 1.2 | [`Wrapped.isLagrangianEmbedding_lift`](CoulombFloer/LibraryLagrangians.lean) |
 | Near every interior point away from the matter and root divisors, a weak disk admits a logarithmic lift | Theorem 3.11 | [`IsWeakDisk.exists_isLogLift`](CoulombFloer/LibraryCoordinates.lean) |
 | On each such lift the map is pseudoholomorphic and the pullback of the product Kähler form is nonnegative on pairs (*v*, *iv*) | Theorem 3.11 | [`IsLogLift.isPseudoholomorphicOn`](CoulombFloer/LibraryDisks.lean), [`IsLogLift.eval₂_mpullback_logForm_nonneg`](CoulombFloer/LibraryDisks.lean) |
 | The superpotential is a regular function on the Coulomb branch | Theorem 1.2 | [`superW_mem`](CoulombFloer/OneVertex.lean) |

@@ -42,7 +42,7 @@ for a hypothesis. Select the heading of a point to find the words it explains. T
 declaration and tells you which assumptions or conclusions differ. **Graph** shows what the passage relies on, where it is used
 and why. You can do this in either text.
 
-An example from the notes: Example 5.9c lists the intersection points of 𝒯_c with its own *N*-th wrapped copy for one black and one red
+An example from the notes: Example 5.9c lists the intersection points of 𝒯<sub>*c*</sub> with its own *N*-th wrapped copy for one black and one red
 point. The *y* curves meet where the wrapped one has been turned by 2π*k*, with |*k*| ≤ *N*. The *u* curves meet where it has been turned
 by −2π*n*, with 0 ≤ *n* ≤ *N*, because the stop allows no positive turn. The note counts (2*N* + 1)(*N* + 1) points, six for *N* = 1 and fifteen for *N* = 2, and reads each of them as a strand
 with *k* turns and *n* dots.
@@ -51,7 +51,7 @@ with *k* turns and *n* dots.
 
 [`Coulomb.MainTheorem`](lean/CoulombFloer/Statement.lean) states Theorem 1.7 in Lean 4. The theorem is stated and not proved there. The
 libraries have no partially wrapped Fukaya category, so the statement says that the KLRW category is computed by intersection points and by
-weighted counts of holomorphic triangles, for suitable signs. The files define the KLRW category by generators and relations, the Lagrangians 𝒯_c
+weighted counts of holomorphic triangles, for suitable signs. The files define the KLRW category by generators and relations, the Lagrangians 𝒯<sub>*c*</sub>
 with their wrapped copies, the triangles, and their intersection numbers with the two divisors.
 
 About 800 theorems are proved. Most concern these definitions, and some check one algebraic or arithmetic step of the paper. Two examples: if the
