@@ -1,0 +1,557 @@
+\section{Floer homologies in the multiplicative Coulomb branch}
+
+\psg{8-1}
+In this section we put back the root divisor and prove Theorem~\ref{main theorem}. As in that theorem, $\MCB(\Gamma,\vec d)$ is assumed to be smooth. We consider its Fukaya category with no divisor removed, over
+the ring $\C[\eta,\hbar]$. Section 7 treated the case $\hbar=0$. The present section compares the general case with that one by a filtration.
+
+\psg{8-2}
+\textbf{Weighted taut diagrams.} We recall the terms of Sections 4 and 5 that are used throughout. A strand diagram is \emph{taut} if no two of its strands bound a bigon. Equivalently, any two lifts of its strands to the universal cover of the cylinder cross
+at most once (Lemma~\ref{l:crossing-numbers}). The \emph{weight} of a black strand is its number of dots. We write $\pcal(c_1,c_2)$ for the set of weighted taut diagrams from $c_1$ to $c_2$, up to the equivalence of Section 4.1.
+
+\psg{8-3}
+\textbf{The diagram of an intersection point.} A wrapped version $\tcal^w_c$ of $\tcal_c$ is the image of a product of curves, one in each $\C^*_{y_{i,\alpha}}$ and one in each $\C^*_{u_{i,\alpha}}$ (Definition~\ref{def:wrapped}). We write $\tcal^w_{c_1}>\tcal^w_{c_2}$ if the following holds for any two
+$y$-curves with the same label and any two $u$-curves with the same label: at each intersection point, the argument on the first curve minus the argument on the second has positive derivative in $\log|y|$ or $\log|u|$. A point $p\in\tcal^w_{c_1}\cap\tcal^w_{c_2}$ then has a diagram $D(p)\in\pcal(c_1,c_2)$
+(Proposition~\ref{p:intersection as diagram}). Follow the isotopy from $\tcal_{c_1}$ to $\tcal^w_{c_1}$, the curves of $\tcal^w_{c_1}$ to $p$, the curves of $\tcal^w_{c_2}$ back, and the isotopy to $\tcal_{c_2}$. The arguments of the $y$ give the strands, and the number of clockwise turns of $u$ around $0$ is the weight.
+
+\psg{8-4}
+\textbf{Two difficulties.} For $\hbar=\eta=0$ Section 5 has the canonical isomorphisms \eqref{punctured functoriality via taut strands},
+\begin{equation*}
+\Hom_{\mathrm{KLRW}}(c_1,c_2)_{\hbar=\eta=0}\cong\C\pcal(c_1,c_2)\cong\Hom_{\Fuk}(\tcal_{c_1},\tcal_{c_2}).
+\end{equation*}
+For $\hbar\neq0$ neither of them has a canonical analogue.
+\begin{enumerate}
+\item The module $\Hom_{\mathrm{KLRW}}(c_1,c_2)$ is still free over $\C[\eta,\hbar]$ with a basis indexed by $\pcal(c_1,c_2)$, by Lemma~\ref{lm:GrKLRW}, but in general there is no canonical basis. For example, take a crossing of two strands with the same label and one dot on one of them. The dot can be placed
+above or below the crossing. By relations (f) and (g) of Figure~\ref{fig:KLRW} the two morphisms differ by $\hbar$ times a diagram without the crossing, up to sign.
+\item The continuation maps that define wrapped Floer cohomology need not send the basis of Proposition~\ref{p:intersection as diagram} to itself.
+\end{enumerate}
+
+\psg{8-5}
+Instead we apply the recognition principle of Proposition~\ref{p: KLRW recog}. It has four hypotheses, which are verified in the following places:
+\begin{enumerate}
+\item the morphism spaces of the Floer category are filtered, compatibly with composition (Proposition~\ref{p:resolve-crossing} and Lemma~\ref{l:filtered-category});
+\item the associated graded spaces have the weighted taut diagrams as a canonical basis (Corollary~\ref{c:GrHW});
+\item the associated graded categories agree (Corollary~\ref{stage 2: graded level});
+\item there is a functor from $\mathrm{KLRW}$ to the Floer category that induces this agreement. Section 8.2 defines it on elementary diagrams, and Sections 8.3 and 8.4 check the relations.
+\end{enumerate}
+
+\psg{8-6}
+\textbf{The two divisors.} Let $\Delta_i\subset\Sym^{d_i}\C^*_y$ be the set of unordered $d_i$-tuples in which two points coincide. It is the zero set of the function
+\begin{equation*}
+h_i:=\prod_{\alpha\neq\beta}\Bigl(1-\frac{y_{i,\alpha}}{y_{i,\beta}}\Bigr)=\pm\prod_{\alpha<\beta}(y_{i,\alpha}-y_{i,\beta})^2\cdot\prod_\alpha y_{i,\alpha}^{\,1-d_i}.
+\end{equation*}
+The product over $\alpha<\beta$ is the discriminant, which is a reduced equation of $\Delta_i$. So $h_i$ vanishes to order one along $\Delta_i$ and has no other zeros or poles. We also write $h_i$ for its pull-back along
+$\MCB(\Gamma,\vec d)\to T/W\to\Sym^{d_i}\C^*_y$. The \emph{root divisor} $H_{root}\subset\MCB(\Gamma,\vec d)$ is the zero divisor of $\prod_ih_i$. The \emph{matter divisor} $H_{matter}$ is the preimage of the matter hyperplanes of
+Definition~\ref{def:1.1}, each with multiplicity one. The complement of $H_{root}$ is the space $\ycal_o$ of Section 7.
+
+\psg{8-7}
+\textbf{The category $\acal$.} A holomorphic disk $\D\to\MCB(\Gamma,\vec d)$ counts with weight $\eta^{\D\cdot H_{matter}}\hbar^{\D\cdot H_{root}}$. Here $\D\cdot H_{root}$ is the sum over $i$ of the number of zeros of $h_i$ on $\D$, counted with
+multiplicity. A simple branch point of the covering $S\to\D$ of Theorem~\ref{cylindrical model} contributes $1$. The orientation data are those of Section~\ref{s:bigon-adjacent}, with the closures of the divisors $H_1,\dots,H_n$ in $\MCB(\Gamma,\vec d)$. The intersection numbers with these closures are
+again additive and depend only on the homotopy class of $\D$. Let $\acal$ be the category with the objects $\{\tcal_c\mid c\in\ccal\}$ and with morphisms and composition as in Definition~\ref{def:colimit}, for these disk counts. By definition it is $\Fuk(\MCB(\Gamma,\vec d),\mathcal W)$ on these objects (Section~\ref{s:intro-Fuk}). All intersection points of
+the wrapped Lagrangians have degree $0$, so there is no differential, and $\mu_k=0$ for $k\neq2$. Hence $\acal$ is an ordinary $\C[\eta,\hbar]$-linear category with morphism spaces $HW(\tcal_{c_1},\tcal_{c_2})$. We show that
+$\mathrm{KLRW}\cong\acal$ over $\C[\eta,\hbar]$.
+
+\psg{8-8}
+\textbf{The definition of wrapping.} As in Sections 5.3 and 7, we define wrapped Floer cohomology as the colimit over the wrappings of Section 5.3:
+\begin{equation*}
+HW(\tcal_{c_1},\tcal_{c_2})=\colim_{\tcal^w_{c_1}>\tcal_{c_2}}CF(\tcal^w_{c_1},\tcal_{c_2}).
+\end{equation*}
+Here $\tcal^w_{c_1}$ runs over a standard sequence $\tcal^{(N)}_{c_1}$, as in Definition~\ref{def:colimit}. The complex of another wrapping $\tcal^w_{c_1}>\tcal_{c_2}$ also maps to $HW$ if, for all large $N$, $\tcal^{(N)}_{c_1}$ is obtained from $\tcal^w_{c_1}$ by a positive isotopy and $\tcal^{(N)}_{c_1}>\tcal^w_{c_1}$. Statements below about the
+class in $HW$ of a point in \emph{any} wrapping refer to wrappings with this property. The members of the sequence have it, and so do their small changes over compact sets. Some wrapped versions do not have it, for example one with a $y$-curve that passes its original argument at the height $|a_{i,\beta}|$ of a red point and turns faster there than all $\tcal^{(N)}_{c_1}$.
+The proof of Theorem~\ref{main theorem} below uses this definition. To pass to the partially wrapped category of \cite{GPS1, GPS2}, one also needs that these wrappings are cofinal among all wrappings of $\tcal_{c_1}$ in $\MCB(\Gamma,\vec d)$ with the stop given by $\mathcal W$. The result on products \cite[Proposition 7.5]{GPS2}, quoted in Section 5.3, does not apply, because $\MCB(\Gamma,\vec d)$ is not a product of the cylinders. No reference for this case was found (Remark~\ref{rem:scope}(2)).
+Corollary~\ref{cofinality-comparison} does not give it. That corollary assumes that the whole family of wrappings keeps a distance from the hyperplanes, and by Section~\ref{s:liouville} the standard sequence does not if some $d_i\geq2$.
+
+\psg{8-9}
+\textbf{How far to wrap.} As in Section~\ref{s:compactness}, products are computed with a first Lagrangian that is wrapped so far that assumption (1) of Lemma~\ref{l:compactness-root} below holds and every possible output is an intersection point. There are only finitely many possible outputs. The degrees of an output are the sums of the degrees of the inputs (Proposition~\ref{p:degrees}), and for each vertex $i$ it has at most as many crossings of two strands $(i)$ as the inputs together (Lemma~\ref{l:root-count}).
+So the sum of its weights is at most the sum of the weights of the inputs plus half the number of their crossings. The $q_i$-degree determines the total winding of the strands $(i)$, and the number of their crossings bounds the differences of their windings. Continuation maps preserve the degrees and do not increase these numbers of crossings, so the bounds stay valid when the first factor is represented in a further wrapping. The condition on the wrapping also concerns the maps of the colimit. For $\hbar=0$ they are inclusions. For $\hbar\ne0$ they can have further outputs, so we take the colimit over a subsequence $N_1<N_2<\dots$ in which $N_{j+1}$ is large enough for all points of $\tcal^{(N_j)}_{c_1}\cap\tcal_{c_2}$ that are used as inputs. The complex of any other wrapping considered above is mapped to a member of the subsequence that is wrapped far enough for its points. By Lemma~\ref{l:compactness-root} below, disks
+with given inputs then stay in a compact part of $\MCB(\Gamma,\vec d)$.
+
+\psg{8-10}
+\textbf{Which points are used as inputs.} For an intersection point $p$ let $M(p)$ be the sum of the weights of $D(p)$ plus half the number of its crossings of $q$-degree $\frac12$, that is, of black strands whose labels are joined by an arrow and of black strands $(i)$ with red strands $[i]$. A point $p\in\tcal^{(N')}_{c_1}\cap\tcal^{(N)}_{c_2}$ is used as an input only if
+\begin{equation*}
+D(p)\text{ has no crossing of two strands with the same label},\quad\text{or}\quad M(p)\le N'-N+1 .
+\end{equation*}
+For other wrapped versions we require instead assumption (2) of Lemma~\ref{l:compactness-root}, for all pairs of $u$-curves with the same label. The reason is that near a branch point of $S$ two sheets can exchange weight, so that one strand gets more weight than the pair of Lagrangians allows. All elementary diagrams satisfy the condition, because $M(p)=0$ for an elementary crossing of two strands with the same label.
+
+\psg{8-11}
+In the rest of this section $CF$ is spanned by the points that satisfy the condition, and we say that a diagram \emph{occurs} for two Lagrangians if it is the diagram of such a point. A product, in particular a continuation map, is formed only for Lagrangians and inputs that satisfy the assumptions of Lemma~\ref{l:compactness-root}. This is also meant where a statement below speaks of all wrapped versions, as in Proposition~\ref{p:resolve-crossing} and Definition~\ref{def:robust}. Then every output satisfies the condition. Indeed, $M(p)$ is the $q$-degree of $D(p)$ plus the number $cross(D(p))$ of crossings of strands with the same label. So by Proposition~\ref{p:degrees} and Lemma~\ref{l:root-count} an output has the number $M(p)+M(p')-\D\cdot H_{root}$ for inputs $p$, $p'$, and $M=0$ for a continuation element. This is at most $M(p)+M(p')$, and by assumption (1) the arguments at $u=0$ of the two outer Lagrangians differ by more than $2\pi(M(p)+M(p'))$. For members of standard sequences and a point $p$ with a crossing of two strands with the same label, assumption (1) holds for every continuation map, since $M(p)\le N'-N+1$ and the difference $N'-N$ grows by at least $1$ if the first Lagrangian is wrapped further or the second one is wrapped back. Every diagram satisfies the condition for large $N'-N$. If the continuation maps are defined on all intersection points, they send each point to the span of points that satisfy the condition at a later stage. So the colimit is the same as for all points.
+
+\psg{8-12}
+\textbf{Complex structure and regularity.} All disks are holomorphic for the complex structure of the variety $\MCB(\Gamma,\vec d)$. So $h_i$ and $\delta_{matter}$ are holomorphic on them, and by Theorem~\ref{cylindrical model} a disk that is transverse to the hyperplanes is a holomorphic map from the covering $S$ to the product $\D\times\C^*_y\times\P^1_u$. The only choice is that of the curves in the cylinders. In this section it is assumed that for generic curves the triangles and the
+one-parameter families of disks with four marked points are cut out transversely, and that every isolated broken disk is the end of exactly one branch of such a family. For $\ycal_o$ this is discussed at the end of Section~\ref{s:compactness}. For disks that meet the root divisor it is Remark~\ref{rem:scope}(1), and no reference was found. The assumption gives the associativity of the products, which is used in the definition of $\acal$ and in the recognition principle.
+
+\psg{8-13}
+We now show that the disks stay in a compact part. Let $\tcal_1>\dots>\tcal_n$ with $n\ge3$, the inputs $p_k\in\tcal_k\cap\tcal_{k+1}$ and the marked points $\zeta_0,\dots,\zeta_{n-1}$ of $\D$ be as in Section~\ref{s:compactness}, with $\tcal$ in place of $\T$. For $k<l$ let $M_{kl}=M(p_k)+\dots+M(p_{l-1})$. We consider holomorphic disks $\Phi:\D\to\MCB(\Gamma,\vec d)$ with these inputs and with a point of $\tcal_1\cap\tcal_n$ as output. Arguments of $u$-curves at $u=0$ and $u=\infty$ are followed along the isotopies from $\arg u=0$.
+
+\psg{8-14}
+\begin{xlemma}[Disks that meet the root divisor stay in a compact part]\label{l:compactness-root}
+For all $k<l$ and any two $u$-curves of $\tcal_k$ and $\tcal_l$ with the same label, suppose that the argument of the curve of $\tcal_k$ is larger at $u=\infty$ and smaller at $u=0$. Suppose also that at $u=0$ it is smaller
+\begin{enumerate}
+\item by more than $2\pi M_{kl}$ if $l\ge k+2$;
+\item by more than $2\pi(M_{kl}-1)$ if $l=k+1$ and $D(p_k)$ has a crossing of two strands with the same label.
+\end{enumerate}
+Then one compact subset of $\MCB(\Gamma,\vec d)$ contains all these disks $\Phi$.
+\end{xlemma}
+
+\psg{8-15}
+For members $\tcal^{(N_k)}_{c_k}$ of standard sequences the arguments at $u=0$ differ by more than $2\pi(N_k-N_l)$. So (1) holds if $N_k-N_l\ge M_{kl}$, and (2) is the condition on inputs stated above. Condition (2) has no counterpart in Lemma~\ref{l:compactness}, where $S$ is unbranched. It excludes the following behavior near an input. Let $S$ be a double covering of a strip between $\tcal_k$ and $\tcal_{k+1}$ with one branch point, and let $u$ have three zeros on it. Then two strips of $S$ with the weights $2$, $2$ can continue as strips with the weights $3$, $3$. If the arguments at $u=0$ differ by $5\pi$, then $\log|u|$ decreases along the first two strips and increases along the other two. So $u$ could come close to $0$ in between.
+
+\psg{8-16}
+\begin{proof}
+\step{It is enough to bound $\log|u|$ on the boundary}
+The variety $\MCB(\Gamma,\vec d)$ is affine, so by the maximum principle for regular functions it is enough that $\Phi$ maps $\partial\D$ to a fixed compact subset of $\tcal_1\cup\dots\cup\tcal_n$. The count of preimages in the introduction to Section 7 bounds $|\log|y||$ on the covering $S\to\D$, since $y$ has no zeros and no poles. So we need bounds for $|\log|u||$ on $\partial S$. On $\partial\D$ the functions $h_i$ and $\delta_{matter}$ are bounded away from $0$, because
+the $\tcal_k$ lie over $T_O/W$ and the $|\log|y||$ are bounded there. Let $Z\subset\D$ be the set of zeros of these functions. All branch points of $S$ and all zeros and poles of $u$ lie over $Z$. If $\Phi$ is not transverse to the hyperplanes, $S$ is the normalization of the pulled-back covering. The ring of $T^\vee\times T_O$ arises from that of $\MCB(\Gamma,\vec d)\times_{T/W}T$ by inverting $\delta_{matter}\prod_ih_i$. So there is a number $N$ such that $u$ and $u^{-1}$ become regular after multiplication by $(\delta_{matter}\prod_ih_i)^N$. Hence $u$ is always meromorphic on $S$, and at each point over $Z$ the order of its zero or pole is at most $N$ times the order of the zero of $\delta_{matter}\prod_ih_i$.
+
+\psg{8-17}
+\step{The numbers of preimages are bounded}
+The maps $y$ and $u$ send $\partial S$ to finitely many contractible curves, and the corners to the coordinates of the inputs and of the output. There are finitely many possible outputs. So the total winding number of $y|_{\partial S}$ or $u|_{\partial S}$ around a point off these curves is bounded by a constant that does not depend on $\Phi$ or on the point. The numbers of zeros of $h_i$ and $\delta_{matter}$ on $\D$ are winding numbers that depend only on the corners, so by Step 1 the number of poles of $u$ is bounded as well. By the argument principle there is a constant $C$ such that $y$ and $u$ take every value at most $C$ times on the components of $S$ on which they are not constant.
+
+\psg{8-18}
+\step{Bounds for derivatives}
+We use the coordinates on $\D$ from Step 2 of the proof of Lemma~\ref{l:compactness}. Let $Y:\D\to T/W$ be the map given by $\Phi$. We claim that the derivatives of $Y$ are bounded by a constant that does not depend on $\Phi$. The single values of $y$ have no such bound near a branch point. Suppose the claim is false. Rescaling as in Step 5 of the proof of Lemma~\ref{l:fiber} gives a map $Y$ that is not constant, with bounded values and derivatives. Its domain is $\C$ or a closed half-plane whose boundary goes to the projection of one $\tcal_k$. This projection is a closed totally real submanifold of $T/W$, so the convergence with derivatives holds up to the boundary. By Liouville's theorem it is not $\C$.
+
+\psg{8-19}
+The boundary goes to $T_O/W$, so no $h_i$ vanishes identically on the half-plane, and $Y$ defines a covering as in Step 1. On the components of this covering on which $y$ is not constant, it still takes every value at most $C$ times. So $Y$ has finite area, and there are half circles with radii tending to $\infty$ whose images have lengths tending to $0$. The $y$-curves of $\tcal_k$ with one label are disjoint. So over a large half-disk, $y$ maps each boundary component of the covering into a small neighborhood of one contractible curve. Its winding number around a point off the curves is $0$ if the half-disk is large. Hence $y$ has all its values on the curves, and it is constant. This contradiction proves the claim.
+
+\psg{8-20}
+So the points of $Z$ keep a positive distance from $\partial\D$ that does not depend on $\Phi$. For every $r>0$ there is also a constant $C_0$ with $|(\log u)'|\le C_0$ on $S$ over all points of distance at least $r$ from $Z$. To see this, let $d$ be the minimum of $1$ and the distance from $Z$. We show that $d\,|(\log u)'|$ is bounded. Otherwise rescaling at points where it is at least half its supremum gives a holomorphic function $g$ on $\C$ or on the upper half-plane that is not constant and has bounded derivative, such that $e^g$ takes every value at most $C$ times. On $\C$ it would be linear, which is impossible. On the half-plane, $\operatorname{Im}g$ is bounded on the real axis. So $\operatorname{Im}g-c\operatorname{Im}z$ is bounded for some $c\in\R$, and $g'\to c$ as $\operatorname{Im}z\to\infty$. If $c\ne0$, then $e^g$ takes some values arbitrarily often. If $c=0$, then $g$ is constant by Step 5 of the proof of Lemma~\ref{l:fiber}. Both are impossible.
+
+\psg{8-21}
+\step{The upper bound}
+For a vertex $i$ let $W_i=\sum_\alpha u_{i,\alpha}$. By Proposition~\ref{p:Pn-class} this is the restriction of a monopole operator, also if there are red points and other vertices. So it is a regular function on $\MCB(\Gamma,\vec d)$ and has no poles on $\D$. On $\partial\D$ the arguments of all $u_{i,\alpha}$ of large absolute value lie in $[0,\epsilon)$, so no cancellation occurs in the sum. Hence there is a number $\rho$ such that all values of $W_i|_{\partial\D}$ of absolute value at least $\rho$ lie in the sector $\Sigma=\{|w|\ge\rho,\ |\arg w|\le\frac\pi4\}$. The set of all $w\notin\Sigma$ with $|w|>\rho$ is connected. So the number of preimages in $\D$ is constant on it, and it is $0$ for large $|w|$. Hence $W_i(\D)\subset\{|w|\le\rho\}\cup\Sigma$.
+
+\psg{8-22}
+So $F=\log(W_i+3\rho)$ is a holomorphic function on $\D$ with $\operatorname{Re}F\ge\log2\rho>0$ and $|\operatorname{Im}F|\le\frac\pi4$. Therefore $\operatorname{Re}F$ and $\operatorname{Re}e^{-F}\ge\frac1{\sqrt2}|e^{-F}|$ are positive harmonic functions, and $|F'|$ is at most a constant divided by the distance from $\partial\D$. Let $x\in\partial\D$. By Step 3 the $\log|u_{i,\alpha}|$ change by a bounded amount on the part of $\partial\D$ near $x$. If some $|u_{i,\alpha}(x)|$ is large, then $\operatorname{Re}F$ is large on this part, and so it is large at the points of $\D$ at distance $\frac12$ from $x$. If all $|u_{i,\alpha}(x)|$ are at most $K$, then $|e^{-F}|$ is bounded from below on this part. So $\operatorname{Re}F$ is bounded at the points at distance $\frac12$ from $x$, by a constant that depends on $K$.
+
+\psg{8-23}
+Consider a strip or half-strip between the arcs $k<l$, with the coordinate $\xi$ increasing toward $\zeta_0$, and let $m(\xi)=\int_0^1\operatorname{Re}F\,d\tau$. By the bound for $|F'|$ this differs by a bounded amount from the value at the midpoint of the segment. The strip formula gives
+\begin{equation*}
+m'(\xi)=\operatorname{Im}F\big|_{\tcal_k}-\operatorname{Im}F\big|_{\tcal_l}.
+\end{equation*}
+If $m(\xi)$ is large, then some $|u_{i,\alpha}|$ is large at each of the two ends of the segment, by the previous paragraph. There $\operatorname{Im}F$ is close to $\arg W_i$. It lies, up to a small error, between the arguments at $\infty$ of the $u$-curves of $\tcal_k$ with label $(i)$ at the first end, and between those of $\tcal_l$ at the second. By assumption all of the former are larger than all of the latter. So there are constants $K$ and $c>0$ with $m'\ge c$ wherever $m\ge K$.
+
+\psg{8-24}
+Suppose that some $|u_{i,\alpha}|$ is very large at a point $x\in\partial\D$. Go from $x$ to $\zeta_0$ through pieces, strips and half-strips. On the bounded number of pieces $\operatorname{Re}F$ changes by a bounded amount at points away from $\partial\D$, and in the strips and half-strips $m$ increases. So $m$ would increase forever in the half-strip at $\zeta_0$. But $W_i$ is finite at the output. Hence the $|u_{i,\alpha}|$ are bounded from above on $\partial\D$, by a constant that does not depend on $\Phi$.
+
+\psg{8-25}
+\step{Long strips}
+Suppose that $\log|u|$ is not bounded from below on $\partial S$. Then there are disks $\Phi_\nu$ and points $x_\nu\in\partial\D$ such that $\log|u|\to-\infty$ at a point over $x_\nu$. The points of $Z$ need not stay at bounded distance from the pieces used so far. For example, two parallel $y$-curves of $\tcal_1$ and two of $\tcal_2$ in Example~\ref{ex:root-two-points} bound a parallelogram. It is a double covering of a strip with one branch point, and this gives a map of a strip to $T/W$ that is not constant. So we add pieces. After passing to a subsequence, $\D$ is the union of a fixed number of pieces, of strips whose lengths tend to $\infty$, and of a half-strip at each marked point. The new pieces are parts $[\xi_\nu-r,\xi_\nu+r]\times[0,1]$ of the old strips and half-strips. All pieces have bounded size, and they contain $x_\nu$ and, at a distance of at least $1$ from the strips, the set $Z$.
+
+\psg{8-26}
+Over a strip or half-strip $S$ is unbranched, and $\log u$ is holomorphic. Far from the ends of a long strip between the arcs $k<l$, the map $Y$ is close to a point $q$ in the intersection of the projections of $\tcal_k$ and $\tcal_l$. Otherwise translations in $\xi$ would give a map $\R\times[0,1]\to T/W$ that is not constant and does not meet the hyperplanes. It lifts to bounded functions $y_{i,\alpha}$, each with one boundary line on a curve of $\tcal_k$ and the other on a curve of $\tcal_l$. Lifts of these two curves to the universal cover meet at most once. So each $y_{i,\alpha}$ is constant by Step 7 of the proof of Lemma~\ref{l:fiber}, a contradiction.
+
+\psg{8-27}
+\step{Weights along a strip}
+Let $\ell$ be one of the strips of $S$ over a strip or half-strip between the arcs $k<l$. Let $g_k$ and $g_l$ be the arguments, as functions of $\log|u|$, on the $u$-curves that belong to its sides. For a branch of $\arg u$ on $\ell$ we have $\arg u=g_k+2\pi w_\ell$ on the side of $\tcal_k$ and $\arg u=g_l$ on the side of $\tcal_l$, with $w_\ell\in\Z$. At an intersection point $w_\ell$ is the weight. Let $m(\xi)$ be the mean of $\log|u|$ over the segment of $\ell$ at $\xi$, where $\xi$ increases toward $\zeta_0$. The strip formula gives
+\begin{equation*}
+m'(\xi)=g_k(\log|u(\xi,1)|)-g_l(\log|u(\xi,0)|)+2\pi w_\ell .
+\end{equation*}
+The two values of $\log|u|$ can differ, but each is within $C_0$ of $m(\xi)$ by Step 3, where $C_0$ is the constant for $r=1$. Let $R$ be so large that all $u$-curves have constant argument for $|\log|u||\ge R$. If $|m(\xi)|\ge R+C_0$, then $m'(\xi)$ is the constant value of $G_\ell=g_k-g_l+2\pi w_\ell$ near $u=0$ or near $u=\infty$.
+
+\psg{8-28}
+\emph{If $w_\ell<0$, then $m$ decreases along $\ell$ by at least $cL-C_1$, where $L$ is the length and $c,C_1>0$ do not depend on $\ell$.} By assumption $G_\ell$ is negative near $u=0$ and near $u=\infty$, where $g_k-g_l<\epsilon$. Its derivative is positive at its zeros, because $\tcal_k>\tcal_l$. So it has no zeros. Consider the squares $[j,j+1]\times[0,1]$ of $\ell$ in which $|m|<R+C_0$ at some point. On each of them the area of $\log u$ is at least some $\kappa>0$. Otherwise a sequence of such maps would converge to a constant, by Step 3, and this would be a zero of some $G_\ell$. All these areas lie in $|\log|u||\le R+3C_0$, so by Step 2 their sum is at most $4\pi C(R+3C_0)$. Hence the number of these squares is bounded. On them $|m'|\le C_0$, and elsewhere $m'\le-c$.
+
+\psg{8-29}
+\step{The sum of the weights}
+Let $n_0$ and $n_1$ be the numbers of zeros of $\delta_{matter}$ and of $\prod_ih_i$ behind the strip, where the marked points $\zeta_k,\dots,\zeta_{l-1}$ lie. By \eqref{eq:f0}, and since $f_0$ has no zeros and no poles, the product of all $u_{i,\alpha}$ has $n_0-n_1$ zeros there, counted with sign. So
+\begin{equation*}
+\sum_\ell w_\ell=\text{sum of the weights of }p_k,\dots,p_{l-1}+n_0-n_1 .
+\end{equation*}
+By Lemma~\ref{l:one-factor}, applied to the inputs behind the strip and to $q$, $n_0$ is at most half the number of crossings of $q$-degree $\frac12$ of $D(p_k),\dots,D(p_{l-1})$. Hence $\sum_\ell w_\ell\le M_{kl}-n_1$.
+
+\psg{8-30}
+\step{The lower bound}
+After passing to a subsequence, the points of $Z$ in each piece converge. Remove from the piece small disjoint disks around the limits. The rest $P$ is connected and contains the boundary arcs. Two components of $S$ over $P$ can be joined over a removed disk in which several branch points come together. Then $\log|u|$ can be bounded on one of them and tend to $-\infty$ on the other. So we consider the components of $S$ over $P$. By Step 3 $\log|u|$ varies on each of them by a bounded amount. After passing to a subsequence, it is bounded on the component or it tends to $-\infty$ there.
+
+\psg{8-31}
+Over the piece that contains $x_\nu$ there is a component of the second kind. Choose a piece with a component $E$ of the second kind that has the smallest number of strips between it and $\zeta_0$. Consider the strip that leads from this piece toward $\zeta_0$, or the half-strip at $\zeta_0$, and let $k<l$ be its arcs. Since $E$ covers all of $P$, at least one strip $\ell_0$ of $S$ over it starts at $E$.
+
+\psg{8-32}
+First, $w_\ell\ge0$ for all $\ell$ over this strip. For the half-strip at $\zeta_0$ this holds because $w_\ell$ is a weight of the output. Otherwise suppose $w_\ell<0$. By Step 4 the mean $m$ is bounded from above at the start of $\ell$. By Step 6 it tends to $-\infty$ at the end, and so does $\log|u|$ on a component over the next piece, against our choice. With Step 7 we get $w_{\ell_0}\le M_{kl}-n_1$.
+
+\psg{8-33}
+Second, $G_{\ell_0}<0$ near $u=0$. If $l\ge k+2$, this is assumption (1). Let $l=k+1$. Then the strip lies in the half-strip at $\zeta_k$. If $n_1\ge1$, then $D(p_k)$ has a crossing of two strands with the same label, because $n_1$ is the number of such crossings that are lost between $p_k$ and $q$ (Lemma~\ref{l:winding-point}). So the claim is assumption (2). If $n_1=0$, then $S$ is unbranched behind the strip. The two lifted $y$-curves of a strand meet only once, so $q$ has the coordinates of $p_k$, and $n_0=0$. So $w_{\ell_0}$ is a weight of $p_k$, and $G_{\ell_0}$ has a zero at $p_k$. Since its derivative is positive at every zero, it is negative near $u=0$.
+
+\psg{8-34}
+So $m$ decreases along $\ell_0$ at a constant rate, from values that tend to $-\infty$. If the strip ends at another piece, $\log|u|$ tends to $-\infty$ on a component over that piece, against our choice. In the half-strip at $\zeta_0$ the mean $m$ decreases forever, but $u\ne0$ at the output. This contradiction proves the lower bound.
+\end{proof}
+
+\subsection{Crossing number filtration}
+
+\psg{8.1-1}
+Let $c_1,c_2\in\ccal$ be two black points configurations. For a diagram $D\in\pcal(c_1,c_2)$ and a vertex $i$ of $\Gamma$ we define
+\begin{equation*}
+cross_i(D)=\text{number of crossings between two strands labeled }(i),\qquad cross(D)=\sum_{i\in\Gamma}cross_i(D).
+\end{equation*}
+The crossings are counted in a taut diagram that represents $D$. For two strands $a,b$ let $m_{ab}(D)$ be the number of lifts of $b$ that lie on one side of a fixed lift of $a$ at the bottom and on the other side at the top. By Lemma~\ref{l:crossing-numbers}, $a$ and $b$ cross exactly $m_{ab}(D)$ times in every
+taut representative. So $cross_i(D)$ is the sum of $m_{ab}(D)$ over the pairs of strands labeled $(i)$, and it does not depend on the representative. Crossings of strands with different labels and crossings with red strands are not counted. We write $\pcal_k(c_1,c_2)$ for the set of $D\in\pcal(c_1,c_2)$ with $cross(D)=k$.
+
+\psg{8.1-2}
+\begin{definition}[Crossing number filtration]\label{def:crossing-filtration}
+For each vertex $i$ of $\Gamma$ let $k_i\geq0$ be an integer, and let $\vec k=(k_i)$ and $|\vec k|=\sum_ik_i$. The \emph{crossing number filtration} on the free module $\C[\eta,\hbar]\cdot\pcal(c_1,c_2)$ is the increasing filtration by the submodules
+\begin{equation*}
+\fcal_{\vec k}\bigl(\C[\eta,\hbar]\cdot\pcal(c_1,c_2)\bigr)=\C[\eta,\hbar]\cdot\{D\in\pcal(c_1,c_2)\mid cross_i(D)\leq k_i\text{ for all }i\}.
+\end{equation*}
+For $k\in\Z_{\geq0}$ we define
+\begin{equation*}
+\fcal_k\bigl(\C[\eta,\hbar]\cdot\pcal(c_1,c_2)\bigr)=\C[\eta,\hbar]\cdot\{D\in\pcal(c_1,c_2)\mid cross(D)\leq k\}=\sum_{|\vec k|=k}\fcal_{\vec k}\bigl(\C[\eta,\hbar]\cdot\pcal(c_1,c_2)\bigr).
+\end{equation*}
+\end{definition}
+
+\psg{8.1-3}
+The parameters $\eta$ and $\hbar$ have filtration degree $0$. Let $\mathrm{gr}_k=\fcal_k/\fcal_{k-1}$ denote the associated graded for the total crossing number, and let $\mathrm{gr}$ be the direct sum over $k$. If $\tcal^w_{c_1}>\tcal^w_{c_2}$, the
+module $CF(\tcal^w_{c_1},\tcal^w_{c_2})$ is free over $\C[\eta,\hbar]$ on the intersection points $p$ that are used as inputs. By Proposition~\ref{p:intersection as diagram} the diagrams $D(p)\in\pcal(c_1,c_2)$ are pairwise distinct. So $CF(\tcal^w_{c_1},\tcal^w_{c_2})$ is a
+submodule of $\C[\eta,\hbar]\cdot\pcal(c_1,c_2)$, and it has the induced filtrations $\fcal_{\vec k}$ and $\fcal_k$. We denote an intersection point and its diagram by the same letter.
+
+\psg{8.1-4}
+\begin{xexample}[Two black points of one vertex]\label{ex:root-two-points}
+Let $\Gamma$ be one vertex with $d=2$ and no red points, and let $c=\{x_1,x_2\}$ be as in Example~\ref{ex:two-black}. Let $s$ be the diagram $\tau$ of that example. Its strand $a$ goes from $x_1$ to $x_2$ and its strand $b$ goes from $x_2$ to $x_1$, both over the arc of the circle from $x_1$ to $x_2$, and they
+cross once. In our drawings the argument increases to the left, so $x_2$ is the left and $x_1$ the right end of this arc. Let $t_1$ and $t_2$ be the vertical diagrams with one dot on the strand at the left point $x_2$ and at the right point $x_1$, and let $\mathrm{id}$ be the identity diagram.
+\end{xexample}
+
+\psg{8.1-5}
+In $\mathrm{KLRW}$, relation (f) of Figure~\ref{fig:KLRW} is $t_1\circ s-s\circ t_2=\hbar\cdot\mathrm{id}$. In both products the dot lies on the strand $a$, above the crossing in $t_1\circ s$ and below it in $s\circ t_2$. So in Floer theory we look for a triangle with the inputs $s$ and $t_1$ and the output $\mathrm{id}$. The
+$q$-gradings allow it: by the table in Section 1.3 they are $-1$, $1$ and $0$. The crossing numbers are $1$, $0$ and $0$, so one crossing is lost. We show that such a triangle meets the diagonal $y_a=y_b$ exactly once. Hence it is counted with the weight $\hbar$.
+
+\psg{8.1-6}
+Write $y=e^{\rho+\sqrt{-1}\theta}$ and let $\alpha\in(0,2\pi)$ be the angle from $x_1$ to $x_2$. Choose the angular coordinate so that $x_1$ and $x_2$ have the angles $0$ and $\alpha$. Fix a small $t>0$. In the region that contains the intersection points below, let the $y$-curves
+of the three wrapped copies of $\tcal_c$ be
+\begin{equation*}
+\tcal_1:\ \theta=2\rho,\ \ \theta=\alpha+2\rho;\qquad\tcal_2:\ \theta=\rho+t,\ \ \theta=\alpha+\rho+t;\qquad\tcal_3:\ \theta=0,\ \ \theta=\alpha.
+\end{equation*}
+The slopes are $2>1>0$, so $\tcal_1>\tcal_2>\tcal_3$. At the point $s\in\tcal_1\cap\tcal_2$ the strand $a$ passes from the curve of $x_1$ to the curve of $x_2$, and $b$ passes from the curve of $x_2$ to the curve of $x_1$. This gives
+\begin{equation*}
+2\rho_a=\alpha+\rho_a+t,\quad\alpha+2\rho_b=\rho_b+t,\qquad\text{that is,}\qquad\rho_a=t+\alpha,\quad\rho_b=t-\alpha.
+\end{equation*}
+At $t_1\in\tcal_2\cap\tcal_3$ both values of $\rho$ are $-t$. At $\mathrm{id}\in\tcal_1\cap\tcal_3$ both are $0$.
+
+\psg{8.1-7}
+The boundary of the triangle runs from $\mathrm{id}$ along $\tcal_1$ to $s$, along $\tcal_2$ to $t_1$, and along $\tcal_3$ back to $\mathrm{id}$. We follow $\zeta=\log y_a-\log y_b$ on it. On $\tcal_1$ and then on $\tcal_2$ we may take $\rho_a=r(t+\alpha)$ and $\rho_b=r(t-\alpha)$, where
+$r$ goes from $0$ to $1$ and then back to $0$. This gives
+\begin{equation*}
+\zeta=2r\alpha+\sqrt{-1}\,(4r-1)\alpha\ \text{ on }\tcal_1,\qquad\zeta=2r\alpha+\sqrt{-1}\,(2r+1)\alpha\ \text{ on }\tcal_2 .
+\end{equation*}
+From there to $t_1$, and on $\tcal_3$ to $\mathrm{id}$, we may keep $\rho_a=\rho_b$, and then $\zeta=\sqrt{-1}\,\alpha$ does not change. So $\zeta$ goes from $-\sqrt{-1}\,\alpha$ to $\sqrt{-1}\,\alpha$, and in between $\mathrm{Re}\,\zeta>0$. In Figure~\ref{fig:crossing-winding}, follow this path: it passes
+the point $\zeta=0$, where $y_a=y_b$, on the right.
+
+\psg{8.1-8}
+\begin{xfigure}
+\drawing{crossing-winding}
+\caption{The path of $\zeta=\log y_a-\log y_b$ along the boundary of the triangle in Example~\ref{ex:root-two-points}, drawn for $\alpha=\frac{4\pi}5$. The horizontal axis is $\mathrm{Re}\,\zeta=\log|y_a|-\log|y_b|$, and the vertical axis is $\mathrm{Im}\,\zeta=\arg y_a-\arg y_b$. The path starts at
+$-\sqrt{-1}\,\alpha$, follows $\tcal_1$ to the intersection point $s$ at $(2+3\sqrt{-1})\alpha$, and follows $\tcal_2$ to $\sqrt{-1}\,\alpha$. The open circles on the vertical axis are multiples of $2\pi\sqrt{-1}$, where $y_a=y_b$. The path makes a half turn around $0$ in the
+counterclockwise direction. The dashed path has the same ends. It is used to compute the winding number of $h=2-2\cosh\zeta$.}
+\label{fig:crossing-winding}
+\end{xfigure}
+
+\psg{8.1-9}
+For two points the function of the diagonal is
+\begin{equation*}
+h=\Bigl(1-\frac{y_a}{y_b}\Bigr)\Bigl(1-\frac{y_b}{y_a}\Bigr)=2-2\cosh\zeta=-\zeta^2+\dots .
+\end{equation*}
+It vanishes exactly for $\zeta\in2\pi\sqrt{-1}\,\Z$. Since $0<\alpha<2\pi$, only $\zeta=0$ lies between the two ends of the path. So the path can be deformed in the half-plane $\mathrm{Re}\,\zeta\geq0$, without meeting a zero of $h$, to the segment from $-\sqrt{-1}\,\alpha$ to $\sqrt{-1}\,\alpha$ with a small half circle on the right of $0$. On the segment
+$h$ is positive. On the half circle $h$ is close to $-\zeta^2$, so it makes a full counterclockwise turn. Hence $h$ has winding number $1$ along the boundary of the triangle, and by the argument principle it has one zero in the triangle, which is simple.
+
+\psg{8.1-10}
+\textbf{The branch point and the lost dot.} By Theorem~\ref{cylindrical model} the covering $S\to\D$ of such a triangle has degree $2$ and one simple branch point, over the zero of $h$. Its Euler characteristic is $2\cdot1-1=1$, so $S$ is a disk. The function $\Phi_u$ has a simple pole at the branch point and no other poles or
+zeros, because there are no matter hyperplanes. The weights show the same pole. Along the boundary of $S$ we follow the paths of $s$ and $t_1$ and the path of $\mathrm{id}$ backwards. The total weights are $0$, $1$ and $0$, so $\Phi_u$ makes $0+1-0=1$ clockwise turn. Its winding number $-1$ is the number of zeros minus the number of
+poles.
+
+\psg{8.1-11}
+So one point of the triangle accounts for all three changes: a crossing is lost, a dot is lost, and a factor $\hbar$ appears. The computation determines the weight of such a triangle. It does not show that one exists. Section 8.3 counts them.
+
+\psg{8.1-12}
+\textbf{The general case.} For a wrapped Lagrangian $\tcal^w_c$ let $q_c\in\tcal^w_c$ be the point at which all $|y_{i,\alpha}|$ and all $|u_{i,\alpha}|$ are $1$. Let $\tcal^w_c>\tcal^w_{c'}$ and $p\in\tcal^w_c\cap\tcal^w_{c'}$. Denote by
+$\gamma_p$ the path that goes from $q_c$ to $p$ in $\tcal^w_c$ and from $p$ to $q_{c'}$ in $\tcal^w_{c'}$. It is unique up to homotopy, because $\tcal^w_c$ and $\tcal^w_{c'}$ are contractible. The function $h_i$ has no zeros on it, because these Lagrangians lie over
+$T_O/W$.
+
+\psg{8.1-13}
+\begin{xlemma}[Each crossing is one turn of $h_i$]\label{l:winding-point}
+Let $\tcal^w_c>\tcal^w_{c'}$, let $p\in\tcal^w_c\cap\tcal^w_{c'}$ have the diagram $D\in\pcal(c,c')$, and let $i$ be a vertex of $\Gamma$. Then $h_i(q_c)$ and $h_i(q_{c'})$ are positive real numbers, and along $\gamma_p$ the argument of $h_i$ increases by $2\pi\,cross_i(D)$.
+\end{xlemma}
+
+\psg{8.1-14}
+\begin{proof}
+\step{One pair of strands}
+Let $a$ and $b$ be two strands of $D$ labeled $(i)$, and put $\zeta=\log y_a-\log y_b$. The two factors of $h_i$ that belong to $a$ and $b$ have the product
+\begin{equation*}
+\Bigl(1-\frac{y_a}{y_b}\Bigr)\Bigl(1-\frac{y_b}{y_a}\Bigr)=2-2\cosh\zeta=-\bigl(2\sinh(\zeta/2)\bigr)^2 .
+\end{equation*}
+At $q_c$ and at $q_{c'}$ we have $|y_a|=|y_b|$, so $\zeta=\sqrt{-1}\,\varphi$ with $\varphi\in\R$. Here $\varphi\notin2\pi\Z$, because the $y$-curves of one Lagrangian with the same label are disjoint. So the product is $2-2\cos\varphi>0$ at both ends of $\gamma_p$. This proves the first claim.
+
+\psg{8.1-15}
+\step{The change of the argument}
+Lemma~\ref{l:one-factor} computes the change for the path that starts on $\tcal_c$, follows the isotopy to $\tcal^w_c$, continues as $\gamma_p$, and follows the isotopy to $\tcal_{c'}$. Let this path run through the points with all $|y|=|u|=1$ during the isotopies. There the product above stays positive, by the argument of Step 1, so its argument
+changes only along $\gamma_p$. The corrections $\kappa$ in the lemma are $0$, because $\mathrm{Re}\,\zeta=0$ at both ends. By the lemma the argument of $2\sinh(\zeta/2)$ increases by $\pi m_{ab}(D)$, so the argument of the product increases by $2\pi m_{ab}(D)$. The sum over all pairs of strands labeled $(i)$ is
+$2\pi\,cross_i(D)$.
+\end{proof}
+
+\psg{8.1-16}
+Every crossing gives a turn in the same direction, for the following reason. By Step 2 of the proof of Lemma~\ref{l:one-factor}, the order $\tcal^w_c>\tcal^w_{c'}$ has this consequence: if $\mathrm{Im}\,\zeta$ passes a multiple of $2\pi$ upwards, then $\mathrm{Re}\,\zeta>0$ at $p$, and if it passes downwards, then $\mathrm{Re}\,\zeta<0$ at $p$.
+In both cases $\zeta$ passes the zero of $2-2\cosh\zeta$ counterclockwise. Example~\ref{ex:root-two-points} is the first case.
+
+\psg{8.1-17}
+\begin{xlemma}[The root divisor counts lost crossings]\label{l:root-count}
+Let $\tcal^w_{c_1}>\tcal^w_{c_2}>\tcal^w_{c_3}$, and let $\D\to\MCB(\Gamma,\vec d)$ be a holomorphic triangle that contributes $D_{13}$ to the composition of $D_{12}$ and $D_{23}$. For every vertex $i$, the number of zeros of $h_i$ on $\D$, counted with multiplicity, is
+\begin{equation*}
+\#(\D\cap\Delta_i)=cross_i(D_{12})+cross_i(D_{23})-cross_i(D_{13}).
+\end{equation*}
+So $\D$ is counted with the power $\hbar^{\,cross(D_{12})+cross(D_{23})-cross(D_{13})}$. It avoids the root divisor if and only if this exponent is $0$.
+\end{xlemma}
+
+\psg{8.1-18}
+\begin{proof}
+The boundary of $\D$ lies on the three Lagrangians, where $h_i$ has no zeros. By the argument principle the number of zeros is the winding number of $h_i$ along the boundary in the counterclockwise direction. By the definition of a holomorphic triangle in Section 5.2, the corners $D_{12}$, $D_{23}$, $D_{13}$ follow each other in this direction.
+So the boundary runs from $D_{13}$ along $\tcal^w_{c_1}$ to $D_{12}$, along $\tcal^w_{c_2}$ to $D_{23}$, and along $\tcal^w_{c_3}$ to $D_{13}$.
+
+\psg{8.1-19}
+Each Lagrangian is contractible, so we can deform its arc to
+pass through the point $q_{c_1}$, $q_{c_2}$ or $q_{c_3}$. The boundary becomes $\gamma_{D_{12}}$, followed by $\gamma_{D_{23}}$ and by the inverse of $\gamma_{D_{13}}$. By Lemma~\ref{l:winding-point} the winding number is
+$cross_i(D_{12})+cross_i(D_{23})-cross_i(D_{13})$. The number $\D\cdot H_{root}$ is the sum over $i$ of these numbers. They are all $\geq0$, so the sum is $0$ if and only if $\D$ does not meet $H_{root}$.
+\end{proof}
+
+\psg{8.1-20}
+\begin{proposition}[Composition respects the crossing number filtration]\label{p:resolve-crossing}
+For any $c_1,c_2,c_3\in\ccal$ and wrapped Lagrangians $\tcal^w_{c_1}>\tcal^w_{c_2}>\tcal^w_{c_3}$, the composition
+\begin{equation*}
+\mu_2:CF(\tcal^w_{c_2},\tcal^w_{c_3})\otimes CF(\tcal^w_{c_1},\tcal^w_{c_2})\to CF(\tcal^w_{c_1},\tcal^w_{c_3})
+\end{equation*}
+preserves the crossing number filtration. Namely, if a diagram $D_{13}\in CF(\tcal^w_{c_1},\tcal^w_{c_3})$ appears in $\mu_2(D_{23},D_{12})$, then for every vertex $i$ of $\Gamma$
+\begin{equation*}
+cross_i(D_{13})\leq cross_i(D_{12})+cross_i(D_{23}).
+\end{equation*}
+\end{proposition}
+
+\psg{8.1-21}
+\begin{proof}
+If $D_{13}$ appears in $\mu_2(D_{23},D_{12})$, there is a holomorphic triangle $\D\to\MCB(\Gamma,\vec d)$ with these corners. The map $\MCB(\Gamma,\vec d)\to T/W\to\Sym^{d_i}\C^*_y$ is holomorphic, so $h_i$ is a holomorphic function on $\D$. It is not zero on the boundary. So the number of its zeros
+is finite and $\geq0$, and Lemma~\ref{l:root-count} gives
+\begin{equation*}
+0\leq\#(\D\cap\Delta_i)=cross_i(D_{12})+cross_i(D_{23})-cross_i(D_{13}).
+\end{equation*}
+Here the complex structure is that of $\MCB(\Gamma,\vec d)$, as everywhere in this section, and transversality is obtained by a change of the curves, as explained in the introduction to this section.
+\end{proof}
+
+\psg{8.1-22}
+The colimit that defines wrapped Floer cohomology uses compositions with continuation elements. We determine these elements. For two wrappings $\tcal^{w'}_c>\tcal^w_c$ the continuation element in $CF(\tcal^{w'}_c,\tcal^w_c)$ counts holomorphic disks with one output point, whose boundary moves
+through the Lagrangians of a positive isotopy between $\tcal^w_c$ and $\tcal^{w'}_c$. As in Section 5.3, the isotopy consists of images of products of curves that lie over $T_O/W$.
+
+\psg{8.1-23}
+\begin{xlemma}[Continuation elements]\label{l:continuation-element}
+Let $c\in\ccal$ and $\tcal^{w'}_c>\tcal^w_c$, where $\tcal^{w'}_c$ is obtained from $\tcal^w_c$ by a positive isotopy as in Section 5.3. The continuation element in $CF(\tcal^{w'}_c,\tcal^w_c)$ is the intersection point $e$ whose diagram is the identity diagram in $\pcal(c,c)$, with coefficient $1$. The disks that define it do not meet the root divisor.
+\end{xlemma}
+
+\psg{8.1-24}
+\begin{proof}
+\step{The disks avoid the root divisor}
+Let $\D$ be a disk of this count with the output $D\in\pcal(c,c)$. As for the output corner of a triangle, the boundary of $\D$ leaves $D$ along $\tcal^{w'}_c$ and returns to it along $\tcal^w_c$. In between it moves through the isotopy. All Lagrangians of the isotopy are contractible. So we can deform the boundary to
+the path from $D$ to $q_c\in\tcal^{w'}_c$, followed by the points $q_c$ of all Lagrangians of the isotopy, and by the path from $q_c\in\tcal^w_c$ to $D$. The function $h_i$ is positive at all points $q_c$. By Lemma~\ref{l:winding-point} its winding number along the boundary is $-cross_i(D)$. It is also the number of zeros of $h_i$
+on $\D$. So $0\leq-cross_i(D)$, hence $cross_i(D)=0$ for all $i$, and $\D$ does not meet $H_{root}$.
+
+\psg{8.1-25}
+\step{The element}
+By Step 1 all disks of the count lie in $\ycal_o$, and conversely every disk in $\ycal_o$ is a disk in $\MCB(\Gamma,\vec d)$. So the continuation element in $\MCB(\Gamma,\vec d)$ is the same as the one in $\ycal_o$. That element is $e$ with coefficient $1$, by Lemma~\ref{l:continuation-stage2}.
+\end{proof}
+
+\psg{8.1-26}
+The gradings alone do not give Step 1. The output of a disk of this count has $q$-grading $0$ and all $q_i$-gradings $0$ (Section~\ref{s:grading}). In Example~\ref{ex:root-two-points} the crossing $s$ with one dot has these gradings too, and so does $\mathrm{id}$. The winding number of $h_i$ excludes the crossing.
+
+\psg{8.1-27}
+\begin{corollary}[The associated graded of wrapped Floer cohomology]\label{c:GrHW}
+There is a natural total crossing number filtration on $HW(\tcal_{c_1},\tcal_{c_2})$, and for all $k\in\Z_{\geq0}$ there is a canonical isomorphism
+\begin{equation*}
+\mathrm{gr}_k\,HW(\tcal_{c_1},\tcal_{c_2})\cong\C[\eta,\hbar]\cdot\pcal_k(c_1,c_2).
+\end{equation*}
+It sends the class of an intersection point with diagram $D$ to $D$, for every wrapping in which $D$ occurs.
+\end{corollary}
+
+\psg{8.1-28}
+\begin{proof}
+\step{The continuation maps respect the filtration}
+Let $\tcal^{w'}_{c_1}>\tcal^w_{c_1}>\tcal_{c_2}$. The map
+$CF(\tcal^w_{c_1},\tcal_{c_2})\to CF(\tcal^{w'}_{c_1},\tcal_{c_2})$ of the colimit is $D\mapsto\mu_2(D,e)$, where $e\in CF(\tcal^{w'}_{c_1},\tcal^w_{c_1})$ is the continuation element. By Lemma~\ref{l:continuation-element} it is the identity diagram in $\pcal(c_1,c_1)$, and it lies in $\fcal_0$. By
+Proposition~\ref{p:resolve-crossing} the continuation maps respect the filtration.
+
+\psg{8.1-29}
+\step{On $\mathrm{gr}_k$ the continuation maps send $D$ to $D$}
+Let $cross(D)=k$. In $\mathrm{gr}_k$ only the outputs $D'$ of $\mu_2(D,e)$ with $cross(D')=k$ remain. By Lemma~\ref{l:root-count} the triangles with these outputs do not meet the root divisor. So they lie in $\ycal_o$, and they are counted without a factor $\hbar$. By Corollary~\ref{stage2:continuation map} the only output in $\ycal_o$ is
+$D$, with coefficient $1$. So the image of $D$ is $D$ plus a combination of diagrams with fewer crossings, and on $\mathrm{gr}_k$ the continuation map is the inclusion of free modules
+\begin{equation*}
+\C[\eta,\hbar]\cdot(\tcal^w_{c_1}\cap\tcal_{c_2})_k\hookrightarrow\C[\eta,\hbar]\cdot(\tcal^{w'}_{c_1}\cap\tcal_{c_2})_k .
+\end{equation*}
+Here the subscript $k$ denotes the points that are used as inputs and whose diagrams have crossing number $k$.
+
+\psg{8.1-30}
+\step{Passage to the colimit}
+Filtered colimits of modules are exact. So $\colim\fcal_kCF\to HW$ is injective, and we define $\fcal_kHW(\tcal_{c_1},\tcal_{c_2})$ as its image. Then $\mathrm{gr}_kHW=\colim\mathrm{gr}_kCF$. By Step 2 this is the free module on the union of the sets $(\tcal^w_{c_1}\cap\tcal_{c_2})_k$. By
+Proposition~\ref{p:intersection as diagram} every element of $\pcal_k(c_1,c_2)$ is realized by some wrapping, and after further wrapping it satisfies the condition on inputs. So the union is $\pcal_k(c_1,c_2)$.
+\end{proof}
+
+\psg{8.1-31}
+The filtration of $HW(\tcal_{c_1},\tcal_{c_2})$ starts at $k=0$ and is exhausting, and all $\mathrm{gr}_k$ are free. So $HW(\tcal_{c_1},\tcal_{c_2})$ is a free $\C[\eta,\hbar]$-module. A basis is obtained by choosing for each $D\in\pcal(c_1,c_2)$ a wrapping in which $D$ occurs. The class of $D$ in
+$\mathrm{gr}_k$ does not depend on the wrapping. The class of $D$ in $HW$ can depend on it, by diagrams with fewer crossings. Section 8.2 gives an example.
+
+\psg{8.1-32}
+\begin{xlemma}[$\acal$ is a filtered category]\label{l:filtered-category}
+Assume transversality and gluing as in Remark~\ref{rem:scope}(1).
+\begin{enumerate}
+\item Let $\tcal^w_{c_2}>\tcal_{c_2}$ be a member of a standard sequence. For every $k$, each class in $\fcal_kHW(\tcal_{c_1},\tcal_{c_2})$ has a representative in $\fcal_kCF(\tcal^w_{c_1},\tcal^w_{c_2})$ if $\tcal^w_{c_1}$ is a member of a standard sequence that is wrapped far enough.
+\item If $\xi\in\fcal_kHW(\tcal_{c_1},\tcal_{c_2})$ and $\xi'\in\fcal_lHW(\tcal_{c_2},\tcal_{c_3})$, then $\xi'\circ\xi\in\fcal_{k+l}HW(\tcal_{c_1},\tcal_{c_3})$. The identities lie in $\fcal_0$.
+\end{enumerate}
+\end{xlemma}
+
+\psg{8.1-33}
+Here an element of $CF(\tcal^w_{c_1},\tcal^w_{c_2})$ represents a class in $HW(\tcal_{c_1},\tcal_{c_2})$ by composition with the continuation element $e_2\in CF(\tcal^w_{c_2},\tcal_{c_2})$. Two morphisms of $\acal$ are composed as in Definition~\ref{def:colimit}. The second one is represented in $CF(\tcal^w_{c_2},\tcal_{c_3})$ and the first one in
+$CF(\tcal^w_{c_1},\tcal^w_{c_2})$, and $\mu_2$ of the two represents the product if $\tcal^w_{c_1}$ is wrapped far enough.
+
+\psg{8.1-34}
+\begin{proof}
+\step{Composition with $e_2$ sends $D$ to $D$ plus diagrams with fewer crossings}
+Let $D\in CF(\tcal^w_{c_1},\tcal^w_{c_2})$. The element $e_2$ is the identity diagram, so no output of $\mu_2(e_2,D)$ has more crossings than $D$, by Proposition~\ref{p:resolve-crossing}. The outputs with $cross(D)$ crossings come from triangles in $\ycal_o$, by Lemma~\ref{l:root-count}. By Proposition~\ref{p:stage2, taut composition} there is only one, the diagram $D$
+with coefficient $1$.
+
+\psg{8.1-35}
+\step{Part (1)}
+We use induction on $k$, with $\fcal_{-1}=0$. Let $\xi\in\fcal_kHW(\tcal_{c_1},\tcal_{c_2})$. By Corollary~\ref{c:GrHW} there is a finite combination $x=\sum_Dr_DD$ of diagrams $D\in\pcal_k(c_1,c_2)$ with the same class in $\mathrm{gr}_k$ as $\xi$. If $\tcal^w_{c_1}$ is wrapped far enough, all these $D$ occur in $\tcal^w_{c_1}\cap\tcal^w_{c_2}$, by the range condition in the proof
+of Proposition~\ref{p:intersection as diagram} and since the bound on $M(D)$ grows, and so do all possible outputs of $\mu_2(e_2,D)$ in $\tcal^w_{c_1}\cap\tcal_{c_2}$. By Step 1 the class of $x\in\fcal_kCF(\tcal^w_{c_1},\tcal^w_{c_2})$ differs from $\xi$ by an element of $\fcal_{k-1}HW(\tcal_{c_1},\tcal_{c_2})$. By induction this element has a representative in $\fcal_{k-1}CF(\tcal^w_{c_1},\tcal^w_{c_2})$ after further wrapping of $\tcal_{c_1}$. Composition with a continuation element moves $x$ to this wrapping and keeps it in $\fcal_k$. We add the two representatives.
+
+\psg{8.1-36}
+\step{Part (2)}
+By the definition of the filtration $\xi'$ has a representative in $\fcal_lCF(\tcal^w_{c_2},\tcal_{c_3})$ for some $\tcal^w_{c_2}$, which we may wrap further so that $\tcal^w_{c_2}>\tcal_{c_2}$. By part (1) $\xi$ has a representative in $\fcal_kCF(\tcal^w_{c_1},\tcal^w_{c_2})$ for every member
+$\tcal^w_{c_1}$ of a standard sequence that is wrapped far enough. We take one that is also wrapped far enough for the product of the two. By Proposition~\ref{p:resolve-crossing} this product lies in $\fcal_{k+l}$. The identity of $\tcal_c$ is the class of the continuation element, which is a diagram without crossings.
+The product does not depend on the representatives. Let $z\in CF(\tcal^w_{c_2},\tcal_{c_3})$ and $x\in CF(\tcal^w_{c_1},\tcal^w_{c_2})$ represent $\xi'$ and $\xi$. Further wrapping of $\tcal_{c_1}$ does not change the class of $z\circ x$, by associativity. By Step 1 composition with $e_2$ is injective on the colimit over $\tcal^w_{c_1}$, because it is the identity on the associated graded modules. So any two choices of $x$ agree after further wrapping. Two choices of $z$ agree after composition with continuation elements $e\in CF(\tcal^{w'}_{c_2},\tcal^w_{c_2})$. If $x'\in CF(\tcal^w_{c_1},\tcal^{w'}_{c_2})$ represents $\xi$, so does $e\circ x'$, since $e_2\circ e$ is the continuation element of $\tcal^{w'}_{c_2}$. Hence $(z\circ e)\circ x'=z\circ(e\circ x')$ has the class of $z\circ x$.
+\end{proof}
+
+\psg{8.1-37}
+So $\acal$ has an associated graded category $\mathrm{gr}(\acal)$. It has the same objects, its morphism spaces are the associated graded modules, and the product of the classes of $\xi'\in\fcal_l$ and $\xi\in\fcal_k$ is the class of $\xi'\circ\xi$ in $\fcal_{k+l}/\fcal_{k+l-1}$.
+
+\psg{8.1-38}
+\begin{corollary}[The associated graded categories agree]\label{stage 2: graded level}
+Assume transversality and gluing as in Remark~\ref{rem:scope}(1). We have an equivalence of $\C[\eta,\hbar]$-linear categories
+\begin{equation*}
+\mathrm{gr}(\mathrm{KLRW})\cong\mathrm{gr}(\acal),\qquad c\mapsto\tcal_c .
+\end{equation*}
+On morphisms it is the identity of $\C[\eta,\hbar]\cdot\pcal(c_1,c_2)$. Here $\mathrm{KLRW}$ has the filtration of Section 4.4, in which $\fcal_k$ is spanned by the diagrams with at most $k$ crossings of strands with the same label.
+\end{corollary}
+
+\psg{8.1-39}
+\begin{proof}
+By Corollary~\ref{c:GrHW} and Lemma~\ref{lm:GrKLRW} we have canonical isomorphisms
+\begin{equation*}
+\mathrm{gr}\,HW(\tcal_{c_1},\tcal_{c_2})\cong\C[\eta,\hbar]\cdot\pcal(c_1,c_2)\cong\mathrm{gr}\,\Hom_{\mathrm{KLRW}}(c_1,c_2).
+\end{equation*}
+It remains to compare the compositions. Let $\acal_o$ be the category of Section 7 with the objects $\tcal_c$. It counts the disks in $\ycal_o$ with the weights $\eta^{\D\cdot H_{matter}}$, and its morphism spaces are $\C[\eta]\cdot\pcal(c_1,c_2)$. Theorem~\ref{thm:stage2} is an isomorphism $\mathrm{KLRW}_{\hbar=0}\cong\acal_o$ that sends a
+taut diagram to the intersection point with this diagram. We extend it to $\C[\eta,\hbar]$ and show that it gives both graded categories:
+\begin{equation*}
+\mathrm{gr}(\mathrm{KLRW})\cong\mathrm{KLRW}_{\hbar=0}\otimes_{\C[\eta]}\C[\eta,\hbar]\cong\acal_o\otimes_{\C[\eta]}\C[\eta,\hbar]\cong\mathrm{gr}(\acal).
+\end{equation*}
+
+\psg{8.1-40}
+\step{The first isomorphism}
+This is Proposition~\ref{p:gr-category}(1). It sends a diagram $D$ to its class in degree $cross(D)$. The reason is that in relations (d) to (g) of Figure~\ref{fig:KLRW} every term with a factor $\hbar$ has one crossing of equal labels fewer than the other terms. So these terms vanish in $\mathrm{gr}(\mathrm{KLRW})$, and the relations of
+$\mathrm{KLRW}_{\hbar=0}$ remain.
+
+\psg{8.1-41}
+\step{The last isomorphism}
+The product of $D_{12}$ and $D_{23}$ in $\mathrm{gr}(\acal)$ keeps the outputs $D_{13}$ of $\mu_2(D_{23},D_{12})$ with $cross(D_{13})=cross(D_{12})+cross(D_{23})$. By Lemma~\ref{l:root-count} these are the outputs of the triangles that do not meet the root divisor. They are the triangles in $\ycal_o$. Their intersection numbers with $H_{matter}$ are the same in
+$\ycal_o$ and in $\MCB(\Gamma,\vec d)$, so they have the same weights, which are powers of $\eta$. Hence $\mathrm{gr}(\acal)$ and $\acal_o\otimes_{\C[\eta]}\C[\eta,\hbar]$ have the same structure constants on the diagrams.
+\end{proof}
+
+\psg{8.1-42}
+As a check of the corollary, let $D_{12}\in\pcal(c_1,c_2)$ and $D_{23}\in\pcal(c_2,c_3)$ be diagrams whose concatenation has a bigon between two strands with the same label. Then the product of $D_{12}$ and $D_{23}$ is $0$ in both graded categories. In $\mathrm{gr}(\mathrm{KLRW})$ this is relation (a). In $\mathrm{gr}(\acal)$ suppose that a triangle contributes to the product. It avoids the root divisor, so its covering $S\to\D$ is a union of
+copies of $\D$ (Lemma~\ref{l:triangles-stage2}(1)). Then the windings of the strands add up, and the output is the straightened diagram with some weights. This diagram has at least two crossings of equal labels fewer than $D_{12}$ and $D_{23}$ together. By Lemma~\ref{l:root-count} the triangle then meets the root divisor, a contradiction.
+
+\subsection{Continuation maps and Robust diagrams}
+
+\psg{8.2-1}
+Let $c_1,c_2\in\ccal$. The continuation maps that compute wrapped Floer cohomology may not be the identity matrix in the basis given by $\pcal(c_1,c_2)$. Correspondingly, $HW(\tcal_{c_1},\tcal_{c_2})$ may not be canonically isomorphic to $\C[\eta,\hbar]\cdot\pcal(c_1,c_2)$. To define a functor from $\mathrm{KLRW}$ to $\acal$ we need well-defined
+elements of $HW(\tcal_{c_1},\tcal_{c_2})$ only for the elementary diagrams of Definition~\ref{def:elementary}, which generate $\mathrm{KLRW}$. In this subsection we show that every elementary diagram defines such an element.
+
+\psg{8.2-2}
+\begin{definition}[Robust diagrams]\label{def:robust}
+Let $c_1,c_2\in\ccal$ be two black points configurations and let $D\in\pcal(c_1,c_2)$ be a weighted taut strands diagram. We say that $D$ is a \textbf{robust diagram} (under the continuation maps) if the following holds for all wrappings
+\begin{equation*}
+\tcal^{w'}_{c_1}>\tcal^w_{c_1}>\tcal^w_{c_2}>\tcal^{w'}_{c_2}
+\end{equation*}
+such that $D$ is the diagram of a point $p\in\tcal^w_{c_1}\cap\tcal^w_{c_2}$. So $\tcal^{w'}_{c_1}$ is wrapped further than $\tcal^w_{c_1}$, and $\tcal^{w'}_{c_2}$ is wrapped less far than $\tcal^w_{c_2}$. Let $e_1\in CF(\tcal^{w'}_{c_1},\tcal^w_{c_1})$ and $e_2\in CF(\tcal^w_{c_2},\tcal^{w'}_{c_2})$ be the continuation elements. Then the compositions $p\circ e_1$ and $e_2\circ p$ are equal to the intersection points with the diagram $D$ in
+$\tcal^{w'}_{c_1}\cap\tcal^w_{c_2}$ and $\tcal^w_{c_1}\cap\tcal^{w'}_{c_2}$, with coefficient $1$ and no further terms.
+\end{definition}
+
+\psg{8.2-3}
+\begin{xexample}[The crossing with and without a dot]\label{ex:robust-two-points}
+We continue Example~\ref{ex:root-two-points}. The crossing $s$ has $q$-grading $-1$. A diagram without crossings has as $q$-grading its total weight, which is $\geq0$. So composition of $s$ with a continuation element has no output with fewer crossings, and $s$ is robust by Lemma~\ref{l:lowest-filtrant} below.
+
+Now let $D$ be the crossing $s$ with weight $1$ on the strand $a$, and let $e$ be a continuation element. An output of $D\circ e$ with one crossing is $D$ itself, with coefficient $1$, by Step 2 of the proof of Corollary~\ref{c:GrHW}. An output without crossings has $q$-grading $0$ and $q_1$-grading $0$, as $D$ has, so it is $\mathrm{id}$. One crossing is lost, so
+\begin{equation*}
+D\circ e=D+n\,\hbar\cdot\mathrm{id},\qquad n\in\Z .
+\end{equation*}
+\end{xexample}
+
+\psg{8.2-4}
+The number $n$ can be different from $0$. The diagrams $s$, $t_1$, $t_2$ are robust (Proposition~\ref{p:elementary-robust}), so they have well-defined classes $[s]$, $[t_1]$, $[t_2]$ in $HW(\tcal_c,\tcal_c)$, as explained after that proposition. The products $[t_1]\circ[s]$ and $[s]\circ[t_2]$ do not depend on the wrappings. By Section 8.3 both contain the point $D$ with coefficient $1$, and exactly one of them
+contains in addition the term $\pm\hbar\cdot\mathrm{id}$. Which one depends on the relative positions of the wrapped Lagrangians (Figure~\ref{fig:2-cases}).
+
+\psg{8.2-5}
+So the class of the point $D$ depends on the wrappings. It is $[t_1]\circ[s]$ in the positions where this product has no term $\pm\hbar\cdot\mathrm{id}$, and $[s]\circ[t_2]$ in the other positions. The two classes differ by $\pm\hbar\cdot\mathrm{id}$. They correspond to the two places of the dot in $\mathrm{KLRW}$, above and below the crossing. For this
+reason we do not assign an element of $HW$ to every weighted taut diagram.
+
+\psg{8.2-6}
+\begin{lemma}[A criterion for robust diagrams]\label{l:lowest-filtrant}
+Let $D\in\pcal(c_1,c_2)$ be a weighted taut strands diagram. Suppose that there is no diagram $D'\in\pcal(c_1,c_2)$ that satisfies both of the following conditions:
+\begin{enumerate}
+\item $D'$ and $D$ have the same $q$-grading and the same $q_i$-grading for every vertex $i$;
+\item $cross_j(D')\leq cross_j(D)$ for all vertices $j$, and $cross_i(D')<cross_i(D)$ for at least one vertex $i$.
+\end{enumerate}
+Then $D$ is a robust diagram.
+\end{lemma}
+
+\psg{8.2-7}
+\begin{proof}
+\step{Every output has the gradings of $D$}
+Let $e_1$ and $e_2$ be continuation elements as in Definition~\ref{def:robust}. By Lemma~\ref{l:continuation-element} they are the points of the identity diagrams, which have $q$-grading $0$ and $q_i$-gradings $0$. Let $D'$ be a diagram that appears in $D\circ e_1$ or in $e_2\circ D$.
+By Proposition~\ref{p:degrees}(2) the gradings are additive under composition, with $\eta$ and $\hbar$ in degree $0$. So $D'$ has the same gradings as $D$.
+
+\psg{8.2-8}
+\step{Every output has the crossing numbers of $D$}
+The identity diagrams have no crossings, so $cross_j(D')\leq cross_j(D)$ for all $j$ by Proposition~\ref{p:resolve-crossing}. If one of these inequalities were strict, $D'$ would satisfy (1) and (2), against the assumption. So all of them are equalities.
+
+\psg{8.2-9}
+\step{The only output is $D$, with coefficient $1$}
+By Step 2 and Lemma~\ref{l:root-count} the triangles with the output $D'$ do not meet the root divisor, so they lie in $\ycal_o$. The concatenation of $D$ with an identity diagram, on either side, is taut and equal to $D$. So by Proposition~\ref{p:stage2, taut composition} the composition in $\ycal_o$ has the single output $D$, with coefficient $1$. Hence
+$D\circ e_1=D$ and $e_2\circ D=D$.
+\end{proof}
+
+\psg{8.2-10}
+Condition (2) compares the crossing numbers of all labels. Suppose for instance that $D$ has one crossing of two strands $(i)$, and that $D'$ has one crossing of two strands $(j)$ with $j\neq i$ in its place. Then $cross_i(D')<cross_i(D)$ and $cross_j(D')>cross_j(D)$. By Proposition~\ref{p:resolve-crossing} $D'$ cannot appear in $D\circ e_1$ or $e_2\circ D$, and
+condition (2) does not hold for it.
+
+\psg{8.2-11}
+\begin{proposition}[Elementary diagrams are robust]\label{p:elementary-robust}
+Elementary weighted taut diagrams are robust diagrams.
+\end{proposition}
+
+\psg{8.2-12}
+\begin{proof}
+\step{Elementary diagrams without a crossing of two strands with the same label}
+Let $D$ be such a diagram. This case contains the vertical diagrams with one dot, the diagrams without crossings, and the diagrams whose only crossing is between strands of different labels or between a black and a red strand. Here $cross_i(D)=0$ for all $i$. Crossing numbers are $\geq0$, so no $D'$ satisfies condition (2) of Lemma~\ref{l:lowest-filtrant}, and $D$ is robust.
+
+\psg{8.2-13}
+\step{Elementary diagrams with a crossing of two strands labeled $(i)$}
+Let $D$ be such a diagram. By Definition~\ref{def:elementary} this crossing is the only one of $D$, and all weights are $0$. So the $q$-grading of $D$ is $-1$. Let $D'$ satisfy condition (2) of Lemma~\ref{l:lowest-filtrant}. Since $cross_i(D)=1$ and $cross_j(D)=0$ for $j\neq i$, all crossing numbers $cross_j(D')$ are $0$. By the table in Section 1.3 the $q$-grading of $D'$ is then the
+sum of its weights and of $\frac12$ for each crossing of strands whose labels are joined by an arrow and each crossing of a black strand with a red strand of the same label. So it is $\geq0$, and $D'$ does not satisfy condition (1). By Lemma~\ref{l:lowest-filtrant} $D$ is robust.
+\end{proof}
+
+\psg{8.2-14}
+\textbf{The elements of $HW$ given by robust diagrams.} Let $D\in\pcal(c_1,c_2)$ be robust. Its intersection points in two complexes $CF(\tcal^w_{c_1},\tcal_{c_2})$ and $CF(\tcal^{\bar w}_{c_1},\tcal_{c_2})$ have the same image in $CF(\tcal^{w'}_{c_1},\tcal_{c_2})$ for a larger wrapping $w'$, namely the point with the diagram $D$. So $D$ defines one element
+$[D]\in HW(\tcal_{c_1},\tcal_{c_2})$. The same holds if $\tcal_{c_2}$ is also wrapped, by the condition on $e_2$. The product $[D_{23}]\circ[D_{12}]$ of two robust diagrams is the class of $\mu_2(D_{23},D_{12})$ for any wrappings $\tcal^w_{c_1}>\tcal^w_{c_2}>\tcal^w_{c_3}$ in which both diagrams occur, if $\tcal^w_{c_1}$ is wrapped far enough for them (Lemma~\ref{l:compactness-root}) and each $\tcal^w_{c_k}$ is a member of a standard sequence or a small change of one over a compact set. To see this, take members $\tcal'_{c_1}>\tcal'_{c_2}$ of standard sequences that are wrapped further than $\tcal^w_{c_1},\tcal^w_{c_2},\tcal^w_{c_3}$, and far enough for the products below, and in which both diagrams occur. Let $D'_{12}$ be the point
+with the diagram $D_{12}$ in $\tcal'_{c_1}\cap\tcal'_{c_2}$, and let $e_1,e_2$ be the continuation elements from $\tcal'_{c_1}$ to $\tcal^w_{c_1}$ and from $\tcal'_{c_2}$ to $\tcal^w_{c_2}$. Then $D_{12}\circ e_1=e_2\circ D'_{12}$, since both are the point with the diagram $D_{12}$. So
+\begin{equation*}
+(D_{23}\circ D_{12})\circ e_1=(D_{23}\circ e_2)\circ D'_{12},
+\end{equation*}
+and $D_{23}\circ e_2$ is the point with the diagram $D_{23}$. It stays this point after composition with the continuation element from $\tcal^w_{c_3}$ to $\tcal_{c_3}$. So by Definition~\ref{def:colimit} the right side represents $[D_{23}]\circ[D_{12}]$.
+
+\psg{8.2-15}
+By Proposition~\ref{p:elementary-robust} there is a $\C[\eta,\hbar]$-linear functor
+\begin{equation*}
+\mathrm{FreeElem}\to\acal,\qquad c\mapsto\tcal_c,\qquad(D_1,\dots,D_k)\mapsto[D_k]\circ\cdots\circ[D_1],
+\end{equation*}
+where $\mathrm{FreeElem}$ is the category of chains of elementary diagrams of Definition~\ref{def:free-elem}, and $D_1$ is the first diagram of the chain. The element $[D]$ lies in $\fcal_{cross(D)}$. By Proposition~\ref{p:resolve-crossing} a chain is sent to $\fcal_k$, where $k$ is the sum of the crossing numbers of its diagrams. The next subsection computes the relation between
+a dot and a crossing of strands with the same label in $\acal$. Section 8.4 uses the functor to compare $\mathrm{KLRW}$ with $\acal$.

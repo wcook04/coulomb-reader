@@ -1,0 +1,325 @@
+\section{Introduction}
+
+\psg{1-1}
+Quiver Hecke categories, or KLRW categories, categorify quantum groups and lead to homological invariants of links in $\R^3$. Their morphisms are strand diagrams modulo local relations. Diagrams on a cylinder give invariants of links in $\R^2\times S^1$, of which links in $\R^3$ are a special case. We embed this cylindrical category in a Fukaya category of a multiplicative Coulomb branch (Theorem~\ref{main theorem}), as the first author predicted from mirror symmetry (Section 1.4).
+
+\psg{1-2}
+\textbf{The KLRW category.} Let $\Gamma$ be a finite directed graph without loops and with at most one edge, in either direction, between two vertices. Integers $d_i\ge0$ and a finite set $F\subset\R$ of red points, possibly empty, of which $m_i$ are labeled by $i$, define the KLRW category $\mathcal C_{\Gamma,\vec d,F}$.
+
+\psg{1-3}
+\begin{itemize}
+\item An object is a set $c$ of black points on $\R\setminus F$, of which $d_i$ are labeled by $i$.
+\item A morphism from $c_1$ to $c_2$ is a $\C[\hbar,\eta]$-linear combination of strand diagrams in $\R\times[0,1]$, with formal parameters $\hbar,\eta$. Black strands, which may carry dots, join $c_1$ at the bottom to $c_2$ at
+the top and preserve labels. Red strands are the vertical lines over $F$.
+\item Every strand meets every horizontal line once. Crossings are transverse, no three strands meet in a point, and no dot lies on a crossing.
+\item In $D_{23}\circ D_{12}$ the diagram $D_{23}$ is on top.
+\item Diagrams are taken up to isotopy and modulo the relations in Figure~\ref{fig:KLRW}.
+\end{itemize}
+
+\psg{1-4}
+\begin{figure}
+\drawing{rel-a}\drawing{rel-b}\drawing{rel-c}\drawing{rel-d}\drawing{rel-e}\drawing{rel-f}\drawing{rel-g}
+\caption{The nontrivial relations. Black strands are labeled $(i)$, red strands $[i]$. In (b) and (d) there is an arrow $(j)\to(i)$. For an arrow $(i)\to(j)$ their right-hand
+sides are multiplied by $-1$. Relation (c) also holds when the black strand starts on the left of the red strand.}
+\label{fig:KLRW}
+\end{figure}
+
+\psg{1-5}
+Two strands \emph{interact} if both are black, with labels equal or joined by an arrow, or if they are $(i)$ and $[i]$. Besides (a) to (g) three rules hold:
+\begin{itemize}
+\item Strands that do not interact can be pulled apart when they cross twice.
+\item Except in (f) and (g), where a term with $\hbar$ appears, a dot can be moved through a crossing.
+\item Except in (d) and (e), where a term with $\eta\hbar$ appears, a strand can be moved across the crossing of two others.
+\end{itemize}
+
+\psg{1-6}
+From now on $F$ lies on the circle $S^1$, and $\mathrm{KLRW}$ denotes the category $\mathcal C^{cyl}_{\Gamma,\vec d,F}$ of diagrams on $S^1\times[0,1]$ with the same relations. In all pictures the argument increases to the left.
+
+\psg{1-7}
+The smallest example has one vertex, $d=1$ and one red point. Let $v_\pm$ be the strand that winds $\pm1$ times, and $\delta$ the vertical strand with one dot. In $v_-\circ v_+$ and in $v_+\circ v_-$ the strand crosses the red strand twice, once in each direction, so relation (c) gives
+\begin{equation*}
+v_-\circ v_+=v_+\circ v_-=\eta\,\delta,\qquad \End(c)=\C[\hbar,\eta][\delta,v_+,v_-]/(v_+v_--\eta\,\delta).
+\end{equation*}
+
+\psg{1-8}
+The proofs do not use the following results. For $\hbar=\eta=1$ the categories $\mathcal C_{\Gamma,\vec d,\emptyset}$, for all $\vec d$ together, categorify the negative half of the quantum group of $\Gamma$ \cite[Theorem 1.1]{Khovanov-Lauda-diagrammatics-1},
+\cite[Theorem 8]{Khovanov-Lauda-diagrammatics-2}, \cite[Sections 3.2 and 4.1]{Rouquier-2kac}. Quotients of such categories categorify the irreducible highest weight representations \cite[Theorem 6.2]{Kang-Kashiwara} and, with red points, their tensor products \cite[Theorem B]{Webster}, \cite[Theorem A]{Webster-weighted}. For
+type ADE this gives homological invariants of links in $\R^3$ \cite[Theorem A.1]{Webster}, and the cylindrical categories give those of links in $\R^2\times S^1$ labeled with minuscule representations \cite[Theorem 7.10]{webster2022coherent}.
+
+\psg{1-9}
+\textbf{The Coulomb branch.} The same data $(\Gamma,\vec d,F)$ determine a group and two representations:
+\begin{equation}\label{group and rep}
+G:=\prod_{i\in\Gamma}GL(\C^{d_i}),\qquad N_B:=\bigoplus_{(i)\to(j)}\Hom(\C^{d_i},\C^{d_j}),\qquad N_F:=\bigoplus_{i}\Hom(\C^{m_i},\C^{d_i}).
+\end{equation}
+The summand $N_F$ is called the \emph{framing}.
+
+\psg{1-10}
+Braverman, Finkelberg and Nakajima \cite{BFN} attach to a complex reductive group $G$ and a representation $N$ two affine varieties, the additive Coulomb branch $\ACB(G,N)$ and the multiplicative $\MCB(G,N)$, which should describe vacua of 3d $\mathcal N=4$ gauge theories. Let $T\subset G$ be a maximal torus with dual torus $T^\vee$ and Weyl group $W$. The space $\MCB(G,N)$ maps to $T/W$, and outside finitely many hypersurfaces in $T/W$ it is $(T^\vee\times T)/W$ (Section~\ref{s:general-CB}).
+
+\psg{1-11}
+Our space $\MCB(\Gamma,\vec d):=\MCB(G,N_B)$ does not depend on the red points. They enter through a function $\mathcal W$ on it, the superpotential, with parameters $a_{i,\beta}\in\C^*$ whose arguments are the red points. Here $\mathcal W=\sum_{i,\alpha}u_{i,\alpha}$ has one term per coordinate $y_{i,\alpha}$ of $T$, with factors $1-a_{i,\beta}/y_{i,\alpha}$.
+
+\subsection{Geometry of Coulomb branches for quiver gauge theory}
+
+\subsubsection{Coordinates and superpotential}
+
+\psg{1.1.1-1}
+We first give coordinates in which $\mathcal W$ is a sum. Let $T=\prod_i\prod_{\alpha=1}^{d_i}\C^*$ be the diagonal matrices in $G$, with coordinates $y_{i,\alpha}$. Here $(i,\alpha)$ stands for black point number $\alpha$ of label $i$, and $[i,\beta]$ for red point number $\beta$. The Weyl group $W=\prod_iS_{d_i}$ permutes the indices $\alpha$ on $T$ and $T^\vee$ simultaneously.
+
+\psg{1.1.1-2}
+\begin{definition}[Hyperplanes and $T_O$]\label{def:1.1}
+Fix $a\in T_F=\prod_i\prod_{\beta=1}^{m_i}\C^*$ whose coordinates $a_{i,\beta}$ have pairwise distinct arguments. We write $T_O\subset T$ for the complement of the following loci, called hyperplanes:
+\begin{enumerate}
+\item $y_{i,\alpha}=y_{i,\beta}$, for all $i$ and $\alpha\ne\beta$;
+\item $y_{i,\alpha}=y_{j,\beta}$, for all arrows $(j)\to(i)$ and all $\alpha,\beta$;
+\item $y_{i,\alpha}=a_{i,\beta}$, for all $i,\alpha,\beta$.
+\end{enumerate}
+Those in (1) are the \emph{root hyperplanes}, those in (2) and (3) the \emph{matter hyperplanes}.
+\end{definition}
+
+\psg{1.1.1-3}
+The group $W$ acts freely on $T_O$. Let $\widetilde{\MCB}(\Gamma,\vec d):=\MCB(\Gamma,\vec d)\times_{T/W}T$, and let $\MCB(\Gamma,\vec d)_O$ and $\widetilde{\MCB}(\Gamma,\vec d)_O$ be the parts over $T_O/W$ and $T_O$.
+
+\psg{1.1.1-4}
+\begin{theorem}[Coordinates over $T_O$]\label{trivialization-intro}
+For $a\in T_F$ as in Definition~\ref{def:1.1} there is a $W$-equivariant isomorphism over $T_O$
+\begin{equation*}
+(u,y):\widetilde{\MCB}(\Gamma,\vec d)_O\longrightarrow T^\vee\times T_O
+\end{equation*}
+such that the function
+\begin{equation*}
+\mathcal W:=\sum_{i,\alpha}u_{i,\alpha}
+\end{equation*}
+extends to a $W$-invariant regular function on $\widetilde{\MCB}(\Gamma,\vec d)$, that is, to a regular function on $\MCB(\Gamma,\vec d)$.
+\end{theorem}
+
+\psg{1.1.1-5}
+Let $x_{i,\alpha}$ be the coordinates on $T^\vee$ given by abelianization (Section~\ref{localization section}). By Definition~\ref{d:u-variable},
+\begin{equation*}
+u_{i,\alpha}=x_{i,\alpha}^{-1}\prod_{(j)\to(i)}\prod_{\beta=1}^{d_j}\Bigl(1-\frac{y_{j,\beta}}{y_{i,\alpha}}\Bigr)
+\prod_{\beta=1}^{m_i}\Bigl(1-\frac{a_{i,\beta}}{y_{i,\alpha}}\Bigr)\prod_{\beta\neq\alpha}\Bigl(1-\frac{y_{i,\alpha}}{y_{i,\beta}}\Bigr)^{-1}.
+\end{equation*}
+The first two products vanish on matter hyperplanes, and the last has poles on root hyperplanes.
+
+\psg{1.1.1-6}
+\begin{proof}[Proof of Theorem~\ref{trivialization-intro}]
+The functions $(x,y)$ are equivariant coordinates over $T_O$ (Proposition~\ref{p:local-geom}). There $W$ permutes the $u_{i,\alpha}$, and $u_{i,\alpha}x_{i,\alpha}$ is invertible, so $(u,y)$ are equivariant coordinates. Each sum $\sum_\alpha u_{i,\alpha}$ is a monopole operator (Definition~\ref{monopole operators}, Proposition~\ref{p:Pn-class}, \cite[Section 8(i), (8.2)]{Finkelberg-Tsymbaliuk}). Such an operator is a regular function on a deformation of $\MCB(G,N_B\oplus N_F)$, and $\MCB(\Gamma,\vec d)$ is the complement of a divisor there (Proposition~\ref{removing framing}).
+\end{proof}
+
+\psg{1.1.1-7}
+While $u$, $\mathcal W$ and $T_O$ depend on $a$, the space $\MCB(\Gamma,\vec d)$ does not. The function $\mathcal W$ is the single-valued part of the `upstairs superpotential' of \cite[Appendix B.2.3]{aganagic-knot-2}. Related functions on other spaces appear in \cite[Section 7]{gaiottowitten2011} and \cite[Section 1.8]{braverman2014}.
+
+\subsubsection{Holomorphic curves and cylindrical model}
+
+\psg{1.1.2-1}
+To count disks, we describe holomorphic maps from a Riemann surface $C$ to $\MCB(\Gamma,\vec d)$ that send $\partial C$ to the part over $T_O/W$. We project them to $T/W=\prod_i\Sym^{d_i}\C^*_y$ and then classify the lifts. For the projected maps we use the \emph{cylindrical model} of Heegaard Floer theory \cite[Section 13]{lipshitz2006cylindrical}, which replaces maps to symmetric products by branched coverings.
+
+\psg{1.1.2-2}
+\begin{lemma}[Maps to a symmetric product]
+For a Riemann surface $X$ the assignment $\varphi\mapsto S=\{(z,x)\mid x\in\varphi(z)\}$ is \full[1.1.2-3]{a~bijection} between
+\begin{itemize}
+\item holomorphic maps $\varphi:C\to\Sym^dX$ transverse to the locus where two points coincide, and
+\item smooth closed complex curves $S\subset C\times X$ whose projection to $C$ is a covering of degree $d$, branched only at simple ramification points, at most one over each point of $C$.
+\end{itemize}
+\end{lemma}
+
+\psg{1.1.2-3}
+Likewise, a map $C\to\prod_i\Sym^{d_i}\C^*_y$ transverse to the union of the root hyperplanes gives a covering $S=\bigsqcup_iS_i$ of $C$ with at most one ramification point over each point. The points of
+$S_i$ over $z$ are the values $y_{i,1},\dots,y_{i,d_i}$ at $z$. Let $y:S\to\C^*_y$ be the projection, $C_O\subset C$ the part that maps to $T_O/W$, and $S_O$ the part of $S$ over $C_O$.
+
+\psg{1.1.2-4}
+\begin{lemma}[Lifts over $T_O$]\label{l:lifts-over-TO}
+Fix a holomorphic map $C_O\to T_O/W$, with its covering $S_O\to C_O$. Its lifts to $\MCB(\Gamma,\vec d)_O=(T^\vee\times T_O)/W$ are in \full[1.1.2-7]{canonical bijection} with the holomorphic functions $\Phi_u:S_O\to\C^*_u$.
+If $s\in S_i$ lies over $z\in C_O$ and is the value of $y_{i,\alpha}$ at $z$, then $\Phi_u(s)$ is the value of $u_{i,\alpha}$ at $z$.
+\end{lemma}
+
+\psg{1.1.2-5}
+A map $C\to T/W$ is called transverse to $(T\setminus T_O)/W$ if it meets one hyperplane at a time, at isolated points and with multiplicity one. At a root hyperplane multiplicity one means that the function $(y_{i,\alpha}-y_{i,\beta})^2$ on $C$ has a simple zero. We name,
+for such a map, the points of $S$ over these points of $C$:
+\begin{itemize}
+\item $S_{(i)}$ consists of the ramification points of $S_i\to C$;
+\item $S_{[i]\to(i)}=\{s\in S_i\mid y(s)=a_{i,\beta}\text{ for some }\beta\}$;
+\item $S_{(i)\to(j)}=\{(s_i,s_j)\in S_i\times_CS_j\mid y(s_i)=y(s_j)\}$, for an arrow $(i)\to(j)$.
+\end{itemize}
+
+\psg{1.1.2-6}
+\begin{theorem}[Cylindrical model for $\MCB(\Gamma,\vec d)$]\label{cylindrical model intro}
+Fix a holomorphic map $C\to T/W=\prod_i\Sym^{d_i}\C^*_y$ transverse to $(T\setminus T_O)/W$, with its covering $S\to C$. Its lifts to $\MCB(\Gamma,\vec d)$ are in bijection with holomorphic maps $\Phi_u:S\to\P^1_u$ that have
+\begin{enumerate}
+\setcounter{enumi}{-1}
+\item a value in $\C^*_u$ at every point of $S$ not named in (1), (2) or (3);
+\item a simple pole at every point of $S_{(i)}$;
+\item a simple zero at every point of $S_{[i]\to(i)}$;
+\item for every pair $(s_i,s_j)\in S_{(i)\to(j)}$, a simple zero at one of the two points and a value in $\C^*_u$ at the other.
+\end{enumerate}
+\end{theorem}
+
+\psg{1.1.2-7}
+This is Theorem~\ref{cylindrical model}. Near one hyperplane the Coulomb branch is a trivial factor times that of one of three small quivers \cite[Section 5]{BFN}. Their equations show the zeros and poles:
+\begin{itemize}
+\item two black points of one vertex: $u_1=x_1^{-1}(1-y_1/y_2)^{-1}$, with $x_1$ invertible, has a simple pole on $S$ where $y_1=y_2$. The disk stays in the space, because the remaining coordinate $(x_1-x_2)/(y_1-y_2)$ is regular. Its denominator has a simple zero, and $x_1=x_2$ where the two sheets of $S$ meet.
+\item one black and one red point: $u=x^{-1}(1-a/y)$, with $x$ invertible, has a simple zero where $y=a$.
+\item two black points joined by $(i)\to(j)$: $u_iu_j=z\,(1-y_i/y_j)$ with $z=(x_ix_j)^{-1}$ invertible and $u_i,u_j$ regular. The product has a simple zero, so exactly one of the two has a simple zero.
+\end{itemize}
+
+\psg{1.1.2-8}
+\begin{remark}
+Our approach is inspired by cylindrical models for Fukaya categories of symmetric powers and related spaces \cite{Colin-Honda-Tian, Honda-Tian-Yuan, Mak-Smith}.
+\end{remark}
+
+\subsection{Fukaya category calculations}
+\label{s:intro-Fuk}
+
+\psg{1.2-1}
+To an object $c$ of $\mathrm{KLRW}$ we assign a Lagrangian. Number its points, so that $c=\{\theta_{i,\alpha}\}\subset S^1$. Let
+\begin{equation*}
+\widetilde{\mathcal T}_c:=\{(u,y)\in T^\vee\times T_O\mid\arg u_{i,\alpha}=0,\ \arg y_{i,\alpha}=\theta_{i,\alpha}\text{ for all }(i,\alpha)\}.
+\end{equation*}
+Its image $\mathcal T_c\subset(T^\vee\times T_O)/W=\MCB(\Gamma,\vec d)_O$ does not depend on the numbering and is \full[1.2-2]{a closed submanifold} of $\MCB(\Gamma,\vec d)$.
+
+\psg{1.2-2}
+All arguments are constant on $\mathcal T_c$, so it is Lagrangian for the product K\"ahler form on $T^\vee\times T_O$
+\begin{equation*}
+\omega=\tfrac{\sqrt{-1}}{2}\sum_{i,\alpha}\bigl(d\log u_{i,\alpha}\wedge d\log\bar u_{i,\alpha}+d\log y_{i,\alpha}\wedge d\log\bar y_{i,\alpha}\bigr),
+\end{equation*}
+though not for the holomorphic symplectic form of the Coulomb branch. As $\omega$ does not extend over the hyperplanes, our disk counts use only that $\mathcal T_c$ is totally real.
+
+\psg{1.2-3}
+\textbf{The Fukaya--Seidel category} $\Fuk(\MCB(\Gamma,\vec d),\mathcal W)$ is defined here on the objects $\mathcal T_c$. It is partially wrapped \cite{GPS1, GPS2}: before two Lagrangians are intersected, the ends of the first are \emph{wrapped} around the cylinders $\C^*_y$ and $\C^*_u$. In each factor $\C^*_u$ the potential $\mathcal W=\sum_{i,\alpha}u_{i,\alpha}$ tends to $+\infty$ along the ray $u>0$. Just beyond the ray's end we place a \emph{stop}, a point of the circle at $u=\infty$ that the wrapping may not cross. We wrap $\mathcal T_c$ only through products of curves inside $T^\vee\times T_O$, to work in one cylinder at a time.
+
+\psg{1.2-4}
+Morphisms from $\mathcal T_{c_1}$ to $\mathcal T_{c_2}$ are spanned over $\C[\hbar,\eta]$ by the intersection points of $\mathcal T_{c_2}$ with wrapped versions of $\mathcal T_{c_1}$, in the limit over further wrapping. Let $H_{root}$ and $H_{matter}$ be the reduced divisors over the root and the matter hyperplanes. The composition counts holomorphic triangles $\mathcal D$ with signs (Section~\ref{s:bigon-adjacent}) and weights
+\begin{equation*}
+\eta^{\,\mathcal D\cdot H_{matter}}\,\hbar^{\,\mathcal D\cdot H_{root}}.
+\end{equation*}
+Intersections with $H_{matter}$ give the factors $\eta$ in Figure~\ref{fig:KLRW}, those with $H_{root}$ the factors $\hbar$. We also write $\mathcal A$ for this category (Figure~\ref{fig:dictionary}).
+
+\psg{1.2-5}
+\begin{xfigure}
+\drawing{dictionary}
+\caption{Strand diagrams and curves in $\C^*_y$, $\C^*_u$, cut open at dashed sides. (a) Black points and the rays of $\mathcal T_c$. (b) A strand and a point $p\in\mathcal T_{c_2}\cap\mathcal T^w_{c_1}$ ($w$ for wrapped). (c) A double crossing and a triangle over $a$. (d) A dot and a turn around $u=0$. The point $(n)$ means $n$ dots.}
+\label{fig:dictionary}
+\end{xfigure}
+
+\psg{1.2-6}
+\begin{theorem}[Main theorem]\label{main theorem}
+Let $\Gamma$ be a finite quiver without loops and with at most one arrow between two vertices, $\vec d$ a dimension vector, and $a\in T_F$ as in Definition~\ref{def:1.1}. Let $F$ be the set of points $\arg a_{i,\beta}\in S^1$, labeled by $i$. Assume that $\MCB(\Gamma,\vec d)$ is smooth. With the wrappings above and the orientation data of Section~\ref{s:bigon-adjacent} there is a fully faithful functor of $\C[\hbar,\eta]$-linear categories
+\begin{equation*}
+\mathrm{KLRW}=\mathcal C^{cyl}_{\Gamma,\vec d,F}\;\hookrightarrow\;\Fuk(\MCB(\Gamma,\vec d),\mathcal W),\qquad c\mapsto\mathcal T_c .
+\end{equation*}
+\end{theorem}
+
+\psg{1.2-7}
+The proof also uses transversality and gluing for the disks that meet the root divisor, which the statement does not list (Remark~\ref{rem:scope}(1)). Smoothness is known for type ADE \cite[Remark 3.9(1)]{BFN-slice}, \cite[Section 1.1]{braverman2014}.
+All morphisms between the $\mathcal T_c$ have degree $0$ (Section~\ref{s:wrapping}), so $\mathcal A$ is an ordinary category.
+
+\psg{1.2-8}
+\begin{xremark}[Added in this edition: what the proof assumes]\label{rem:scope}
+The proof of Theorem~\ref{main theorem} uses (1), which the paper does not list as an assumption and this edition does not prove. It does not use (2).
+\begin{enumerate}
+\item\label{main gluing} \emph{Transversality and gluing for disks that meet the root divisor.} It is assumed that the triangles, one-parameter families of disks with four marked points and double covers of Section 8.3 are, for generic curves in the cylinders, cut out transversely and oriented, and that every isolated broken disk (disks joined at boundary points) is the end of exactly one branch of a family. The products in $\mathcal A$, relations (f) and (g), and associativity, which compares the ends of a family, need this. The case $\hbar=0$ does not. The method of Section 8.3 is also used in \cite[Lemma 3.5]{Tian-Yuan}, for maps without a pole. The editor found no reference for maps to $\P^1_u$ with a pole at the branch point.
+\item\label{main comparison} \emph{Comparison.} The paper takes $\mathcal A$ to be a full subcategory of the Fukaya category, in the setting of \cite{GPS1, GPS2}. Its Section 5.3 says that products of curves give cofinal wrappings, points to Section 5.5 for the reason, and also offers them as the definition of wrapping. This edition uses the definition and does not prove that $\mathcal A$ is a full subcategory of the partially wrapped category.
+\end{enumerate}
+\end{xremark}
+
+\psg{1.2-9}
+\begin{xexample}[One black point and one red point]\label{smallest case}
+For $\Gamma$ one vertex and $d=m=1$,
+\begin{equation*}
+\MCB(\Gamma,\vec d)=\C^*_x\times\C^*_y,\qquad\mathcal W=u=x^{-1}\Bigl(1-\frac ay\Bigr),\qquad\mathcal T_c=\{\arg y=\theta,\ u>0\}.
+\end{equation*}
+Wrapping turns the end of a ray at $y=\infty$ counterclockwise and the ends at $y=0$ and $u=0$ clockwise, while the stop holds the end at $u=\infty$. Follow the wrapping from $\mathcal T_c$ to $\mathcal T^w_c$, then $\mathcal T^w_c$ to an intersection point with $\mathcal T_c$, and return on $\mathcal T_c$. We call the point $(k,n)$ if this loop turns $k$ times around $\C^*_y$ and $n$ times clockwise around $u=0$. It corresponds to the strand with $k$ turns and $n$ dots, where $n\ge0$ because of the stop (Example~\ref{ex:points-kn}).
+\end{xexample}
+
+\psg{1.2-10}
+The product of $(1,0)$ and $(-1,0)$, the points of $v_+$ and $v_-$, counts triangles that cover $a$ once in $\C^*_y$ (Lemma~\ref{lm:bigon-with-red}). On them $u$ has one simple zero and no poles, so along the boundary it turns once counterclockwise around $0$. The boundary is homotopic to the loops of the two inputs followed by the reversed loop of the output. The input loops do not turn around $u=0$, so the output loop turns once clockwise, and the output has one dot, $n=1$. The one such triangle (Figure~\ref{fig:smallest}, Section~\ref{s:bigon-red}) meets $H_{matter}=\{y=a\}$ once, which gives the factor $\eta$ in relation (c).
+
+\psg{1.2-11}
+\begin{xfigure}
+\drawing{smallest-case}
+\caption{The products (a) $v_-\circ v_+$ and (b) $v_+\circ v_+$ in Example~\ref{smallest case}. From top to bottom: the strand diagram and the triangle in $\C^*_y$, both unrolled, so that the red point appears twice, and the triangle's image under $u$. Corners $1$ and $2$ are the factors, $3$ is the product. Only in (a) does the triangle cover $a$.}
+\label{fig:smallest}
+\end{xfigure}
+
+\psg{1.2-12}
+\textbf{Outline of the proof.} By Theorem~\ref{cylindrical model intro} a holomorphic disk in $\MCB(\Gamma,\vec d)$ is a covering $S$ of the disk with maps $y:S\to\C^*_y$ and $\Phi_u:S\to\P^1_u$, so every count becomes a count in cylinders. With both divisors removed, only the terms without $\hbar$ and $\eta$ remain. The disks are then products of triangles and give the concatenation of two diagrams, or zero if it contains a double crossing as in relation (a), (b) or (c) (Theorem~\ref{thm:stage1}). With the matter divisor put back, $\Phi_u$ may vanish on a triangle, which gives the dots in (b) and (c) (Theorem~\ref{thm:stage2}).
+
+\psg{1.2-13}
+With the root divisor put back, $S$ may be branched, which gives the terms with $\hbar$. We filter both categories by crossings of equal labels. The associated graded categories agree by the case $\hbar=0$, so it remains to check the relations (Proposition~\ref{p: KLRW recog}). Gradings decide most of them.
+
+\psg{1.2-14}
+For (f) we count double covers $S$ of a triangle with one branch point. Such a cover is determined by the image of this point. The image can tend to a corner or a side of the triangle. With these six limits as its sides, the space of covers is a hexagon. On some covers there is a holomorphic map $y$ with boundary on the given curves. These covers form a one-dimensional family, and those with a map $\Phi_u$ form another. A cover with both maps is a triangle in the Coulomb branch. So the coefficient of $\hbar$ in a product is the intersection number of the two families in the hexagon, which depends only on the order of their ends. This order differs between the two products in (f), so the coefficients differ by $\pm1$ (Section 8.3). Relation (g) follows.
+
+\psg{1.2-15}
+\begin{conjecture}[Generation]\label{generation}
+The objects $\mathcal T_c$ generate $\Fuk(\MCB(\Gamma,\vec d),\mathcal W)$.
+\end{conjecture}
+
+\psg{1.2-16}
+\begin{remark}
+The thimbles of a Lefschetz fibration generate its Fukaya--Seidel category \cite[Theorem 18.24]{Seidel-book}, \cite[Corollary 1.17]{GPS2}, \cite[Theorem A]{Biran-Cornea-cone}. This does not apply to $\mathcal W$, which \full[1.2-16]{need not be a fibration near infinity}. For example, $\C^*\to\C$ has no critical points and no thimbles, but a ray $\R_{>0}e^{\sqrt{-1}\theta}$, the analogue of $\mathcal T_c$, generates its category. The multivalued potential $\mathcal W_{eq}$ of Section 1.4 can have critical points, whose thimbles include some, but not generally all, of the $\mathcal T_c$. No available result shows that these thimbles generate.
+\end{remark}
+
+\subsection{Gradings}\label{intro gradings}
+
+\psg{1.3-1}
+Link invariants are graded by powers of a variable $q$, and we now find this grading on the Fukaya category. Seidel and Smith \cite{SS} began the search for such invariants in Floer theory, continued in \cite{abouzaid-smith:khovanov, manolescu, manolescu2, Mak-Smith}. There the braid group acts in a simple geometric way, but the categories, as first constructed, lack the $q$-grading. The space in \cite{SS} is \full[1.3-6]{a deformation} of an additive Coulomb branch \cite[Theorem 1.1]{manolescu}, \cite[Theorem A.1]{webster2022coherent}. Ours is multiplicative, and the removal of a divisor gives the grading.
+
+\psg{1.3-2}
+A function $f$ without zeros gives a grading: the degree of a path from a contractible Lagrangian to itself, closed up inside it, is the number of turns of $f$ around $0$. We take the monopole operator $f_0=r_{\mathbf 1}$ of the cocharacter $\mathbf 1=(1,\dots,1)$, because $\MCB(\Gamma,\vec d)$ is the complement of the divisor $\{r_{\mathbf 1}=0\}$ in a deformation of $\MCB(G,N_B\oplus N_F)$ (Proposition~\ref{removing framing}). The functions $f_i=\prod_\alpha y_{i,\alpha}$ give further gradings $q_i$, the number of
+turns of the strands labeled $i$.
+
+\psg{1.3-3}
+Up to \full[1.3-5]{a correction} by the $q_i$, $f_0$ gives the $q$-grading of $\mathrm{KLRW}$ (Section~\ref{s:grading}). A dot has degree $1$, a crossing of equal labels
+$-1$, and any other crossing of interacting strands $\frac12$. All else, including $\hbar$ and $\eta$, has degree $0$.
+
+\psg{1.3-4}
+The relation to link invariants is explained in \cite{aganagic-knot-1, aganagic-knot-2, aganagic-icm} and especially in \cite[Sections 5.4 and 5.5]{ALR}, which for one vertex expresses the braid group action by complexes of the $\mathcal T_c$ and computes link homology as spaces of morphisms. LePage and Shende later used the theorems of this paper to prove that this is Khovanov homology \cite[Theorem 1.1]{LePage-Shende}.
+
+\subsection{Homological mirror symmetry}
+
+\psg{1.4-1}
+Mirror symmetry relates the Fukaya category of a space to coherent sheaves on its mirror, the B-side. Here the expected mirror is a symplectic resolution $\ACB(G,N_B\oplus N_F)_\chi$ of the additive Coulomb branch. The embedding of Theorem~\ref{main theorem} and the form of $\mathcal W$ were proposed in \cite{aganagic-knot-1, aganagic-knot-2, aganagic-icm}. An equivalence of $\Fuk(\MCB(\Gamma,\vec d),\mathcal W)$ with $\Coh(\ACB(G,N_B\oplus N_F)_\chi)$ was conjectured in \cite[Section 7.5.9]{aganagic-knot-2}.
+
+\psg{1.4-2}
+For type ADE such symplectic resolutions exist \full[1.4-2]{under conditions on $\vec d$ and $F$} \cite[Section 5]{webster2022coherent}. They carry tilting bundles by work of Bezrukavnikov and Kaledin \cite{Bezrukavnikov-Kaledin}, \cite[Theorems 1.4 and 1.8]{kaledin2008derived}. Webster constructed one explicitly \cite[Theorem A]{webster2019coherent} and showed that its endomorphism algebra is Morita equivalent to the cylindrical KLRW algebra \cite[Theorem 6.21, Lemma 6.34 and Theorem 8.14]{webster2022coherent}. For such a resolution, and if the assumption (1) and the comparison (2) of Remark~\ref{rem:scope} hold, this result and Theorem~\ref{main theorem} at $\hbar=\eta=1$ give
+\begin{equation}\label{HMS}
+D^b\Coh(\ACB(G,N_B\oplus N_F)_\chi)\;\cong\;\mathrm{Perf}(\mathrm{KLRW})\;\hookrightarrow\;\mathrm{Perf}\,\Fuk(\MCB(\Gamma,\vec d),\mathcal W),
+\end{equation}
+where $\mathrm{Perf}$ is the closure under shifts, cones and direct summands. The second functor is an equivalence if Conjecture~\ref{generation} holds.
+
+\psg{1.4-3}
+An `equivariant' extension of $\mathcal W$ was proposed in \cite[Appendix B.2.3]{aganagic-knot-2}:
+\begin{equation}\label{equivariant superpotential}
+\mathcal W_{eq}=\mathcal W+\sum_{i\in\Gamma}\Lambda_i\log f_i+\Lambda_0\log f_0,\qquad\Lambda_i,\Lambda_0\in\C.
+\end{equation}
+The logarithms define a covering of $\MCB(\Gamma,\vec d)$, whose deck transformations should be \full[1.4-6]{mirror to a torus action} on the B-side \cite[Section 0]{Givental-mirror}, \cite[Remark 4.6]{teleman2014gauge}, \cite[Section 4]{shende2021toric}. In \eqref{HMS} the grading of $\mathrm{KLRW}$ does come from a torus action on $\ACB(G,N_B\oplus N_F)_\chi$ \cite{aganagic-knot-1, webster2022coherent}.
+
+\psg{1.4-4}
+\begin{remark}
+If all $d_i=1$, a related statement is proved in \cite[Theorems A and B]{gammage2019homological}, \cite{mcbreen2018homological}, without superpotential and with the multiplicative space on the B-side, by microsheaves \cite{nadler-shende}, \cite[Theorem 1.4]{GPS3}.
+\end{remark}
+
+\psg{1.4-5}
+\begin{remark}
+If all $d_i=1$, $T_O$ is mirror to the fiber over $1$ of a map from the mirror multiplicative Coulomb branch to a torus \cite[Theorem 1.4]{McBreen-Shende-Zhou}, \cite{gammage2019homological}. In general we expect a similar statement, with a Fukaya category of $T$ with coefficients in a schober in place of that of $T_O$.
+\end{remark}
+
+\psg{1.4-6}
+\begin{remark}
+Jin \cite[Theorem 1.4]{jin2022homological} obtains $\Coh(T/W)$ from a Fukaya category of $\ACB(G,0)$ for the real part of the holomorphic symplectic form, if the dual group $G^\vee$ has connected center. We do not entirely understand the relation to our work.
+\end{remark}
+
+\psg{1.4-7}
+\begin{remark}
+Cautis and Kamnitzer \cite{cautis-kamnitzer-1, cautis-kamnitzer-2} obtained link invariants for $\mathfrak{sl}_m$ from coherent sheaves on convolution products in an affine Grassmannian, where the $q$-grading also comes from a torus action. For type ADE \full[1.4-12]{under a dominance condition} $\ACB(G,N_B\oplus N_F)_\chi$ is the preimage there of a transversal slice
+\cite[Theorem 3.10]{BFN-slice}, \cite[Section 5]{BFN-line}.
+\end{remark}
+
+\subsection{Acknowledgements of the authors}
+
+\psg{1.5-1}
+We would like to thank Mohammed Abouzaid, Ivan Smith, Ben Webster and Xin Jin for many insightful discussions. We would especially like to thank Cheuk-Yu Mak, Yin Tian and Tianyu Yuan for explaining the work in \cite{Mak-Smith} and \cite{Honda-Tian-Yuan}. The main disk counts were done with the generous help of Tianyu Yuan.
+
+\psg{1.5-2}
+M.A. is supported, in part, by the NSF foundation grant PHY2112880 and by the Simons Investigator Award. V.S. is supported by Novo Nordisk Foundation grant NNF20OC0066298, Villum Fonden Villum Investigator grant 37814, and Danish National Research Foundation grant DNRF157.

@@ -1,0 +1,41 @@
+{
+ "name": "braid-red-proof",
+ "alt": "Four equations between strand diagrams, one per line: the braid relation with a red strand, the same relation composed with a crossing, the same after a triple-point move, and the relation that moves a dot through a crossing, multiplied by eta.",
+ "steps": [
+  {
+   "text": "Line 1 is relation (e). The two black strands cross to the right of the red strand in the first diagram and to the left of it in the second.",
+   "light": [
+    "ink",
+    "red"
+   ]
+  },
+  {
+   "text": "In line 2 every diagram has one more crossing of $(i)$ and $[i]$ at the bottom. By hypothesis this crossing is not a zero divisor, so line 2 implies line 1.",
+   "light": [
+    "ink",
+    "red"
+   ]
+  },
+  {
+   "text": "In line 3 follow the strand from the middle foot in each of the two diagrams on the left. It crosses the red strand to the left and returns, and bounds a bigon with it: below the black crossing in the first diagram, above it in the second.",
+   "light": [
+    "ink",
+    "red"
+   ]
+  },
+  {
+   "text": "Relation (c) replaces each bigon by $\\eta$ times a dot. In line 4 the dot is below the black crossing in the first diagram and above it in the second.",
+   "light": [
+    "dot"
+   ]
+  },
+  {
+   "text": "Line 4 holds by relation (g), so line 1 holds. A functor that respects isotopies, the triple-point move between the orders $[i],(i),(i)$ and $(i),(i),[i]$, and relations (c) and (g), and sends the crossing of $(i)$ and $[i]$ to a morphism that is not a zero divisor, therefore respects relation (e).",
+   "light": [
+    "ink",
+    "red",
+    "dot"
+   ]
+  }
+ ]
+}

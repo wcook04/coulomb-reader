@@ -1,0 +1,19 @@
+# from arXiv (tools/fetch.sh)
+paper/
+# made by tools/layers.py
+web/public/data/
+web/public/figures/
+web/public/*.pdf
+web/content/changes.json
+node_modules/
+dist/
+.lake/
+.DS_Store
+*.aux
+*.log
+*.out
+*.synctex.gz
+
+# Generated from both texts, notes and Lean by tools/links.py
+web/content/joined.json
+__pycache__/

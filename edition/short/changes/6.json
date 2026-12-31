@@ -1,0 +1,201 @@
+{
+ "6-1": {
+  "from": [
+   "o6-1",
+   "o6-3",
+   "o6-4"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The degrees are stated for the Lagrangians $\\mathcal T_c$ and for classes that come from functions, the only case that is used. The path of an intersection point is stated; it is the one of Section 5.3. The paper calls $\\mathrm{Hom}(\\mathcal T_c,\\mathcal T_{c'})$ a torsor for the grading space. Here this is said of the degrees on that space.",
+  "full": [
+   "6-1",
+   "6-2",
+   "6-3",
+   "6-4",
+   "6-5",
+   "6-11"
+  ]
+ },
+ "6-2": {
+  "from": [
+   "o6-2"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact"
+  ],
+  "why": "The product in $f_i$ is written with the index $\\alpha$ alone, since the vertex $i$ is fixed. The $q$-grading by $f_0$ is combined with the $q_i$-gradings in \\eqref{eq:f0-symmetric}; the entry on Proposition~\\ref{p:degrees} gives the reason. That $f_0$ has no zeros is Proposition~\\ref{removing framing}.",
+  "full": [
+   "6-5",
+   "6-6"
+  ]
+ },
+ "6-3": {
+  "from": [
+   "o6-2"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact"
+  ],
+  "why": "Formula (22) follows from Proposition~\\ref{p:111} and Definition~\\ref{d:u-variable}; both are cited here. The braces name the rule that comes from each product, as the last paragraph of the section does in the paper.",
+  "full": [
+   "6-6"
+  ]
+ },
+ "6-4": {
+  "from": [
+   "o6-3",
+   "o6-4"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The sentence that introduces the rules says which of them give the $q$-degree and which the $q_i$-degree. The branches of the arguments that belong to them are in Definition~\\ref{d:q-degree}.",
+  "full": [
+   "6-11",
+   "6-12"
+  ]
+ },
+ "6-5": {
+  "from": [
+   "o6-4"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Rule 6 states both signs. A black point at $\\theta_0$ is first moved slightly towards larger arguments, so that the number of passages is defined also for strands that start or end there. This agrees with the angles in $[\\theta_0,\\theta_0+2\\pi)$ of Definition~\\ref{d:q-degree}.",
+  "full": [
+   "6-13",
+   "6-34",
+   "6-35"
+  ]
+ },
+ "6-6": {
+  "from": [
+   "o6-5"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The paper names the factor of (22) behind each rule. The symmetric form has one factor $s(Z)$ for each pair of strands in rules 2 to 4, and its exponential factors give the integers $e_i$. The example of one black and one red point shows why the correction is needed: $f_0$ gives the degrees $0$ and $1$ to the two strands that wind once, and the rules give $\\frac12$ to both.",
+  "full": [
+   "6-7",
+   "6-8",
+   "6-9",
+   "6-10",
+   "6-14",
+   "6-15",
+   "6-32"
+  ]
+ },
+ "6-7": {
+  "from": [],
+  "kinds": [
+   "definition added",
+   "added step"
+  ],
+  "why": "Defines the angle $\\kappa(Z)$ and says what it is for: the argument of $s(Z)$ varies on $\\mathcal T_c$, and the degree must not depend on the end points of the path.",
+  "full": [
+   "6-18",
+   "6-19"
+  ]
+ },
+ "6-8": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "The choice of trivialization that belongs to the rules, written as a branch of the argument on every $\\mathcal T_c$. The $q$-degree lies in $\\frac12\\Z$.",
+  "full": [
+   "6-16",
+   "6-17"
+  ]
+ },
+ "6-9": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The change of argument of one factor of (22) at the crossings of two strands, which gives the values in rules 2 to 4. Sections 7 and 8 use it too.",
+  "full": [
+   "6-20"
+  ]
+ },
+ "6-10": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The change of argument of one factor at the crossings is proved. $\\mathrm{Im}\\,Z$ passes one zero of $s$ for each crossing, upwards on the right or downwards on the left, and both contribute $+\\pi$.",
+  "full": [
+   "6-21",
+   "6-22"
+  ]
+ },
+ "6-11": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The positivity of the wrapping determines the side on which the path passes the zero. The comparison is made for black and for red strands.",
+  "full": [
+   "6-23",
+   "6-24"
+  ]
+ },
+ "6-12": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The change of argument on the whole path. Its ends may move because $\\kappa(Z)$ measures the argument of $s(Z)$ on $\\mathcal T_c$. With $\\mathrm{Re}\\,Z=0$ on both isotopies and one sign of $\\mathrm{Re}\\,Z$ between them only the zeros contribute, because a half plane without the zeros is simply connected.",
+  "full": [
+   "6-25",
+   "6-26",
+   "6-27"
+  ]
+ },
+ "6-13": {
+  "from": [
+   "o6-3",
+   "o6-4",
+   "o6-5"
+  ],
+  "kinds": [
+   "correction",
+   "added step"
+  ],
+  "why": "The paper gives the rules as one choice of trivialization for the grading by $f_0$. The rules give the degree of $f_0$ plus $\\frac12\\sum_ie_i\\deg_{f_i}$, so the two differ by a combination of the $q_i$-gradings. For one black and one red point the two strands that wind once have degrees $0$ and $1$ for $f_0$, and $\\frac12$ and $\\frac12$ by the rules. Part (2) states the additivity that Sections 7 and 8 use.",
+  "full": [
+   "6-28"
+  ]
+ },
+ "6-14": {
+  "from": [
+   "o6-5"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The paper names the factors of (22) behind rules 1 to 4, and the proof gives the numbers. Rule 1 needs the weight to count clockwise turns around $u=0$, as corrected in Section 5.3. Rule 6 is the degree of $f_i$ for an explicit choice of branches.",
+  "full": [
+   "6-29",
+   "6-30"
+  ]
+ },
+ "6-15": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Degrees add for all disks in $\\mathcal M^\\times(\\Gamma,\\vec d)$, because $f_0$ and $f_i$ have no zeros there and do not turn along the boundary of a disk. Continuation elements have degree $0$, so the degrees do not depend on the wrapping. The proofs of Sections 7 and 8 use both facts. The disks of a continuation element have their only corner at an output, so their boundary is homotopic to the inverse of $\\gamma_p$.",
+  "full": [
+   "6-31",
+   "6-33"
+  ]
+ }
+}

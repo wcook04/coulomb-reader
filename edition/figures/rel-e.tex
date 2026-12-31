@@ -1,0 +1,28 @@
+% Relation (e) of Figure 1: the crossing of two black strands (i) moved across a red strand [i].
+% Adapted from the authors' TikZ code, main.tex:451-474. First diagram: crossing to the right of the red strand; second: to the left.
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{figstyle}
+% every sign is centred as if it were an eta, so that = and - stand at the same height in all panels and in rel-c.tex
+\newcommand\evensign[2]{\sign{#1}{\smash{#2}\vphantom{\eta}}}
+\begin{document}
+\begin{tikzpicture}
+  % the black strands cross at (0.8,1), at distance 0.3 from the red strand x = 0.5; the second diagram is the mirror image
+  \draw[red strand] (0.5,0) -- (0.5,2);
+  \draw[strand] (0,0) to[out=90, in=240] (0.8,1) to[out=60, in=-90] (1,2);
+  \draw[strand] (1,0) to[out=90, in=-60] (0.8,1) to[out=120, in=-90] (0,2);
+  \foot{(0,0)}{i} \redfoot{(0.5,0)}{i} \foot{(1,0)}{i}
+  \evensign{(1.5,1)}{-}
+  \begin{scope}[shift={(2,0)}]
+    \draw[red strand] (0.5,0) -- (0.5,2);
+    \draw[strand] (1,0) to[out=90, in=-60] (0.2,1) to[out=120, in=-90] (0,2);
+    \draw[strand] (0,0) to[out=90, in=240] (0.2,1) to[out=60, in=-90] (1,2);
+    \foot{(0,0)}{i} \redfoot{(0.5,0)}{i} \foot{(1,0)}{i}
+  \end{scope}
+  \evensign{(3.75,1)}{=\,\eta\hbar}
+  \begin{scope}[shift={(4.5,0)}]
+    \draw[red strand] (0.5,0) -- (0.5,2);
+    \draw[strand] (0,0) -- (0,2) (1,0) -- (1,2);
+    \foot{(0,0)}{i} \redfoot{(0.5,0)}{i} \foot{(1,0)}{i}
+  \end{scope}
+\end{tikzpicture}
+\end{document}

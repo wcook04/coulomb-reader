@@ -1,0 +1,38 @@
+{
+ "name": "hexagon",
+ "alt": "A hexagon whose six sides are labelled by degenerations of a disk with six marked points, with drawings of two of them: two disks that meet at the branch point q, and a chain of three disks with nodes b and a and the branch point q in the middle disk.",
+ "steps": [
+  {
+   "text": "The interior of the hexagon parametrises the branched double covers $\\mathcal S\\to\\mathcal D$ by the position of the branch point in $\\mathcal D$. The boundary is reached when the branch point tends to the boundary of $\\mathcal D$.",
+   "light": [
+    "ink"
+   ]
+  },
+  {
+   "text": "Below the side $(36)$ the branch point has moved to the marked point under $3$ and $6$. The middle disk contains $3$, $6$ and the branch point $q$, and the nodes $a$ and $b$ join it to the disks with $4,5$ and with $1,2$. This is the label $(12b)(3a6b)(a45)$.",
+   "light": [
+    "disk",
+    "mark"
+   ]
+  },
+  {
+   "text": "On the side $(456q)(q123)$ the branch point has moved to the boundary segment between two marked points of $\\mathcal D$. The two sheets of $\\mathcal S$ then meet only at $q$, one with $1,2,3$ and one with $4,5,6$.",
+   "light": [
+    "mark",
+    "disk"
+   ]
+  },
+  {
+   "text": "The sides alternate between the two types. A side of the second type lies between the two sides that belong to the neighbouring marked points; for example $(456q)(q123)$ lies between $(36)$ and $(14)$.",
+   "light": [
+    "ink"
+   ]
+  },
+  {
+   "text": "For each of the compositions $t_1s$ and $st_2$, the conditions on the maps to $\\mathbb C^*_y$ and to $\\mathbb P^1_u$ each cut out a one-dimensional subset of this hexagon. The coefficient of $\\hbar\\cdot\\mathrm{id}$ is the intersection number of the two subsets. Figure 18 determines it from the sides on which they end and from the order of their two end points on the side $(36)$.",
+   "light": [
+    "ink"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,738 @@
+{
+ "8-1": {
+  "from": [
+   "o8-1"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Repeats the hypothesis of the main theorem that $\\mathcal M^\\times(\\Gamma,\\vec d)$ is smooth."
+ },
+ "8-2": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "Recalls what taut, weight and $\\mathcal P(c_1,c_2)$ mean, because Sections 8.1 and 8.2 use these terms in every statement."
+ },
+ "8-3": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "Recalls wrapped versions, the relation $>$ and the diagram $D(p)$ from Section 5.3."
+ },
+ "8-4": {
+  "from": [
+   "o8-2"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The paper says that the two isomorphisms of Section 5 fail for $\\hbar\\ne0$. This is said here with the property that is lost: they are no longer canonical, as a dot above or below a crossing shows. $\\mathrm{Hom}_{\\mathrm{KLRW}}(c_1,c_2)$ is still isomorphic to the free module on $\\mathcal P(c_1,c_2)$, by Lemma 4.10. The two isomorphisms are printed again."
+ },
+ "8-5": {
+  "from": [
+   "o8-3"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Lists the four hypotheses of Proposition 4.13 and the place where each one is verified."
+ },
+ "8-6": {
+  "from": [
+   "o8-4"
+  ],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "The paper writes $H_{root}$ here for the root divisor of Section 2.4. Its equation is added with the multiplicity, because $\\hbar$ records the intersection number: $(y_1-y_2)^2$ is a reduced equation of the diagonal in the symmetric product."
+ },
+ "8-7": {
+  "from": [
+   "o8-4"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Recalls the weights and the category $\\mathcal A$, says why $\\mathcal A$ is an ordinary category, and extends the orientation data of Section 7.2 to the whole space."
+ },
+ "8-8": {
+  "from": [
+   "o8.1-8"
+  ],
+  "kinds": [
+   "definition added",
+   "added step"
+  ],
+  "why": "The formula for $HW$ stands here, before its first use, with the wrappings that it runs over. The passage names what the comparison with the partially wrapped category needs, and which hypothesis of Corollary 5.14 the standard sequence does not meet. It also says which other wrappings have a map to $HW$: not all wrapped versions have a common further wrapping. The known result on products is named, with the reason why it does not apply."
+ },
+ "8-9": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says how far the first Lagrangian has to be wrapped when products and the maps of the colimit are computed, why only finitely many outputs are possible, and that disks then stay in a compact part."
+ },
+ "8-10": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Names the points that are used as inputs. If a pair of Lagrangians is not wrapped far enough for a point of large weight, disks can come close to $u=0$ near this input. For wrapped versions outside the standard sequences the bound concerns every pair of $u$-curves with the same label."
+ },
+ "8-11": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Every output satisfies the condition on inputs again, so products and continuation maps are defined on the span of these points. Every diagram satisfies the condition after further wrapping, so the colimit is the one of the paper."
+ },
+ "8-12": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says which complex structure is used, and names the assumption on transversality and gluing on which the associativity of the products rests."
+ },
+ "8-13": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Fixes the notation for the lemma on compactness."
+ },
+ "8-14": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Extends the compactness of Section 7 to disks that meet the root divisor, where the functions $u$ have poles."
+ },
+ "8-15": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says what the two assumptions mean for a standard sequence, and shows by an example what the second one excludes."
+ },
+ "8-16": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Reduces the lemma to bounds for $u$ on the boundary, and names the set where the covering is branched or $u$ has zeros or poles. The order of these zeros and poles is bounded, also if the disk is not transverse to the hyperplanes."
+ },
+ "8-17": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The boundary values determine how often $y$ and $u$ take a value where they are not constant. This replaces a bound for the energy."
+ },
+ "8-18": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Bounds the derivatives of the map to the symmetric products. The single values of $y$ have no such bound at a branch point."
+ },
+ "8-19": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Excludes a rescaled limit on a half-plane by its winding numbers."
+ },
+ "8-20": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Zeros and branch points keep a distance from the boundary, and $\\log u$ has bounded derivative away from them. The rescaling is done at points chosen by their distance from the zeros, so that the limit has bounded derivative."
+ },
+ "8-21": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The sum of the functions $u$ of one vertex is regular across the root divisor. Its large values lie in a sector."
+ },
+ "8-22": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Compares the size of the regular function in the interior with the sizes of the functions $u$ on the boundary."
+ },
+ "8-23": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Computes the slope of the logarithm of the regular function along a strip."
+ },
+ "8-24": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "A large value would grow toward the output, where the functions are finite."
+ },
+ "8-25": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Branch points can move far into a strip, so more pieces of the disk are needed than in Section 7. The parallelogram is an example."
+ },
+ "8-26": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Between the pieces the map to $T/W$ is nearly constant."
+ },
+ "8-27": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Defines the weight that a strand has along a strip, and computes the slope of $\\log|u|$. The values of $|u|$ at the two ends of a segment can differ by a bounded factor."
+ },
+ "8-28": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "A strip with negative weight passes the region of moderate $|u|$ in bounded time, because its area there is bounded."
+ },
+ "8-29": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Bounds the sum of the weights by the zeros of the matter function. Poles of $u$ decrease the sum."
+ },
+ "8-30": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "When branch points come together, two sheets joined by a thin neck can have very different $|u|$. So the components are taken outside small disks."
+ },
+ "8-31": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Chooses the last component on which $u$ tends to $0$."
+ },
+ "8-32": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The weights along the next strip are not negative, so each of them is at most their sum."
+ },
+ "8-33": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The slope of $\\log|u|$ near $u=0$ is negative. Near an input this uses the second assumption."
+ },
+ "8-34": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "A small value would decrease further toward the output, where $u$ is not $0$."
+ },
+ "8.1-1": {
+  "from": [
+   "o8.1-1"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added",
+   "reference made exact"
+  ],
+  "why": "The crossings are those between two strands with the same label. The number $m_{ab}(D)$ is defined again, and Lemma 4.2a shows that the count does not depend on the taut representative."
+ },
+ "8.1-2": {
+  "from": [
+   "o8.1-2",
+   "o8.1-3"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The paper defines the filtration on $\\mathbb C\\mathcal P(c_1,c_2)$. Here it is defined over $\\mathbb C[\\eta,\\hbar]$, as Corollary 8.3 uses it. The symbol $|\\vec k|$ is defined."
+ },
+ "8.1-3": {
+  "from": [
+   "o8.1-4"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Places $\\eta$ and $\\hbar$ in filtration degree $0$ and defines the filtration on the Floer complexes, which Proposition 8.2 uses."
+ },
+ "8.1-4": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The smallest product in which the crossing number can drop: a dot and a crossing of two black points of one vertex."
+ },
+ "8.1-5": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "Relation (f) for this example, the gradings and crossing numbers of the product, and what the computation shows."
+ },
+ "8.1-6": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "Explicit curves and intersection points for this example."
+ },
+ "8.1-7": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The path of $\\log y_a-\\log y_b$ along the boundary of the triangle."
+ },
+ "8.1-8": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "A drawing of this path."
+ },
+ "8.1-9": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The path passes around one zero of the function of the diagonal, so its winding number is $1$ and the triangle has weight $\\hbar$."
+ },
+ "8.1-10": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "Relates the count to the cylindrical model: a double cover with one branch point, and a pole of $\\Phi_u$ there. The turns of $u$ along the boundary give the same pole."
+ },
+ "8.1-11": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "Collects the three effects of the branch point and says what the computation leaves to Section 8.3."
+ },
+ "8.1-12": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "The paths that are used to compute the winding number in general."
+ },
+ "8.1-13": {
+  "from": [
+   "o8.1-6"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The proof of Proposition 8.2 uses an equality between an intersection number and crossing numbers. This lemma is the local computation behind it."
+ },
+ "8.1-14": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Reduces the winding number to one pair of strands, and shows that $h_i$ is positive at both ends of the path."
+ },
+ "8.1-15": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The lemma of Section 6 on the crossings of two strands gives the change of the argument for one pair. Its proof is not repeated here."
+ },
+ "8.1-16": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The sign. The order $\\mathcal T^w_c>\\mathcal T^w_{c'}$ decides on which side the path passes the diagonal, so both kinds of crossing contribute with the same sign."
+ },
+ "8.1-17": {
+  "from": [
+   "o8.1-6"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "States the equality from the proof of Proposition 8.2 as a lemma, because the proofs of Corollaries 8.3 and 8.4 and of Lemma 8.6 use it."
+ },
+ "8.1-18": {
+  "from": [
+   "o8.1-6"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The proof of the equality by the argument principle. The order of the corners is part of the definition of a holomorphic triangle in Section 5.2."
+ },
+ "8.1-19": {
+  "from": [
+   "o8.1-6"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Cuts the boundary of the triangle into the three paths of Lemma 8.1b and adds the winding numbers."
+ },
+ "8.1-20": {
+  "from": [
+   "o8.1-5"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The factors of $\\mu_2$ are written in the order of Proposition 7.2; the paper writes them here in the opposite order. The Lagrangians are written $\\mathcal T^w_{c_k}$ throughout, for which the paper also writes $\\mathcal T_1$, $\\mathcal T_3$."
+ },
+ "8.1-21": {
+  "from": [
+   "o8.1-6"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The authors' proof. The space is $\\mathcal M^\\times(\\Gamma,\\vec d)$, for which the paper writes $\\mathcal Y$ here, and the reason for positivity is given."
+ },
+ "8.1-22": {
+  "from": [
+   "o8.1-8"
+  ],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "Recalls what a continuation element counts."
+ },
+ "8.1-23": {
+  "from": [
+   "o8.1-8"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The paper states that the continuation element is the point of the identity diagram. A proof is added for the space with the root divisor, where the gradings alone also allow a crossing with one dot."
+ },
+ "8.1-24": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The winding number of $h_i$ is $-cross_i(D)$ for an output $D$, and it is $\\ge0$, so $cross_i(D)=0$."
+ },
+ "8.1-25": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The disks avoid the root divisor, so the element is the one of Lemma 7.3a."
+ },
+ "8.1-26": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says why the winding number is needed in addition to the gradings."
+ },
+ "8.1-27": {
+  "from": [
+   "o8.1-7"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Says that the isomorphism is canonical and what it does to an intersection point. Corollary 8.4 and Proposition 4.13 use this."
+ },
+ "8.1-28": {
+  "from": [
+   "o8.1-8"
+  ],
+  "kinds": [
+   "correction",
+   "reworded"
+  ],
+  "why": "The identity diagram lies in $\\mathcal P(c_1,c_1)$; the paper prints $\\mathcal P(c_1,c_2)$. The formula for $HW$ now stands at the beginning of the section."
+ },
+ "8.1-29": {
+  "from": [
+   "o8.1-8"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The paper states that the graded continuation map is the identity on diagrams. The reason is that an output with the same crossing number comes from a triangle that avoids the root divisor, to which Corollary 7.3 applies."
+ },
+ "8.1-30": {
+  "from": [
+   "o8.1-8"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Why the associated graded of the colimit is the colimit of the associated graded modules, and why all diagrams occur as inputs after further wrapping."
+ },
+ "8.1-31": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Consequences of the corollary for $HW$ itself: it is free, and its basis depends on the wrappings."
+ },
+ "8.1-32": {
+  "from": [
+   "o8.1-9"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The paper says that $\\mathcal A$ is a filtered category. This is stated as a lemma, because a product is computed with both Lagrangians wrapped, and the representatives must lie in the right step of the filtration."
+ },
+ "8.1-33": {
+  "from": [
+   "o8.1-9"
+  ],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "How two morphisms of $\\mathcal A$ are represented and composed."
+ },
+ "8.1-34": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The argument of Corollary 8.3 for a wrapping of the second Lagrangian."
+ },
+ "8.1-35": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Representatives in the same step of the filtration, by induction on the number of crossings."
+ },
+ "8.1-36": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Composition respects the filtration, by Proposition 8.2, when the first Lagrangian is wrapped far enough for the product. The product does not depend on the representatives, because composition with a continuation element is injective on the colimit."
+ },
+ "8.1-37": {
+  "from": [
+   "o8.1-9"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The authors' definition of the associated graded category, with its composition."
+ },
+ "8.1-38": {
+  "from": [
+   "o8.1-10"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "States the coefficients, the map on objects and morphisms, and the filtration on $\\mathrm{KLRW}$."
+ },
+ "8.1-39": {
+  "from": [
+   "o8.1-11"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Theorem 7.1 is a statement over $\\mathbb C[\\eta]$. It is recalled, and the proof is written as a chain of three isomorphisms that connects it with the two graded categories."
+ },
+ "8.1-40": {
+  "from": [],
+  "kinds": [
+   "added step",
+   "reference made exact"
+  ],
+  "why": "Proposition 4.10a(1) is this isomorphism. In Figure 1 every term with $\\hbar$ has one crossing of equal labels fewer."
+ },
+ "8.1-41": {
+  "from": [
+   "o8.1-11"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The authors' argument that the graded composition uses the disks that avoid the root divisor, with the reference to the count of lost crossings."
+ },
+ "8.1-42": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "A check of the corollary: a bigon between strands of the same label gives the product $0$ on both sides."
+ },
+ "8.2-1": {
+  "from": [
+   "o8.2-1"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The module is written over $\\mathbb C[\\eta,\\hbar]$, as in Corollary 8.3; the paper writes $\\mathbb C\\mathcal P(c_1,c_2)$ for short. The purpose of the subsection is added."
+ },
+ "8.2-2": {
+  "from": [
+   "o8.2-2"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The order of the four wrappings, which the paper leaves to the words continuation map, is written out. The coefficient of the output is stated to be $1$, as in Corollary 7.3; the element of $HW$ defined after Proposition 8.7 uses this."
+ },
+ "8.2-3": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The crossing is robust. For a crossing with a dot, the output with one crossing is determined, and a multiple of the identity diagram can remain."
+ },
+ "8.2-4": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The products of the robust diagrams do not depend on the wrappings. The result of Section 8.3 says which terms they contain."
+ },
+ "8.2-5": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "Shows that the point of a crossing with a dot has different classes in $HW$ for different wrappings."
+ },
+ "8.2-6": {
+  "from": [
+   "o8.2-3"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Condition (2) of the paper is $cross_i(D')<cross_i(D)$ for some $i$. Here $cross_j(D')\\le cross_j(D)$ for all $j$ is added to it, so the lemma covers more diagrams, for example a crossing $(i)$-$(i)$ next to two strands with another label. The printed lemma is correct. The authors' proof also gives this form, and the proof of Proposition 8.7 in this edition uses it for a crossing $(i)$-$(i)$."
+ },
+ "8.2-7": {
+  "from": [
+   "o8.2-4"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact"
+  ],
+  "why": "The decomposition by gradings, with a reference for the reason why composition preserves them."
+ },
+ "8.2-8": {
+  "from": [
+   "o8.2-4"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The authors' step that $D$ lies in the lowest part of the filtration, written with the crossing numbers of all labels."
+ },
+ "8.2-9": {
+  "from": [
+   "o8.2-4"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The lowest part of the filtration can contain several diagrams, for example one dot on either of two vertical strands. For this case a further argument is added: the triangles avoid the root divisor, and Proposition 7.2 gives the output $D$."
+ },
+ "8.2-10": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "An example for the form of condition (2)."
+ },
+ "8.2-11": {
+  "from": [
+   "o8.2-5"
+  ],
+  "kinds": [
+   "same"
+  ],
+  "why": "Unchanged. A short name and a label are added."
+ },
+ "8.2-12": {
+  "from": [
+   "o8.2-6",
+   "o8.2-7"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The paper treats vertical diagrams and diagrams with one crossing. The case is extended to diagrams without crossings whose strands are not vertical, and to crossings of different labels."
+ },
+ "8.2-13": {
+  "from": [
+   "o8.2-7"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The computation of the $q$-grading, to which the paper refers, is written out."
+ },
+ "8.2-14": {
+  "from": [
+   "o8.2-8"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Why a robust diagram defines one element of $HW$, and how two such elements are composed. The independence of the product of the wrappings is proved."
+ },
+ "8.2-15": {
+  "from": [
+   "o8.2-8"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "States the functor on chains of elementary diagrams, which Section 8.4 uses."
+ }
+}

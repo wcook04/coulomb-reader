@@ -1,0 +1,382 @@
+{
+ "3.4-1": {
+  "from": [
+   "o3.4-1"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The section now says at its start how the framed, deformed space is related to $\\mathcal M^\\times(\\Gamma,\\vec d)$, which has no framing (Proposition 3.6). The conditions on $\\Gamma$ and $a$ from Section 1 are repeated because the results need them. The parameter in $T_F$ is written $a$; the paper writes $\\beta$, which is also an index."
+ },
+ "3.4-2": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says what the section computes and where it is used."
+ },
+ "3.4-3": {
+  "from": [
+   "o3.4-1"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The square is stated as the definition of the pulled-back space, with the action of $W$."
+ },
+ "3.4-4": {
+  "from": [
+   "o3.4-3"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The three types of hyperplanes and the functions $\\Delta_R$, $\\Delta_I$, $\\Delta_F$. The hyperplanes in $T$ are written $\\widetilde H$ throughout, and $H$ is kept for their images in $T/W$, as in Definition 2.13. The printed items use $H$ and $\\widetilde H$ for them, and once $\\widetilde{\\mathcal H}$."
+ },
+ "3.4-5": {
+  "from": [
+   "o3.4-2",
+   "o3.4-3"
+  ],
+  "kinds": [
+   "moved",
+   "reworded"
+  ],
+  "why": "$T_O$ is used after its hyperplanes have been listed. The number of the black point is written $\\alpha$, printed as $\\alpha_i$. Adds that the image of a hyperplane in $T/W$ does not depend on this number."
+ },
+ "3.4-6": {
+  "from": [
+   "o3.4-3"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Adds the description of the fibers near each hyperplane, which the paper announces before its list: the three equations and the fibers."
+ },
+ "3.4-7": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The product $r_{\\mathbf 1}r_{-\\mathbf 1}$ shows that $r_{\\mathbf 1}$ is invertible away from the framing hyperplanes. So at the root and internal hyperplanes the framing can be left out."
+ },
+ "3.4-8": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The sources of the three equations: Proposition 2.15 for $N_B$ with Examples 2.13b and 3.2 at the root and internal hyperplanes, and the deformed version 2.18a at a framing hyperplane."
+ },
+ "3.4-9": {
+  "from": [
+   "o3.4-4"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "For $\\mathcal M^\\times(\\Gamma,\\vec d)$ the framing hyperplanes change only the coordinate $u$. The fiber stays $T^\\vee$. The text says why these hyperplanes are removed all the same."
+ },
+ "3.4-10": {
+  "from": [
+   "o3.4-5"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The part over $T_O$ is defined and marked by the subscript $O$, as in Section 1; the paper writes a superscript $O$ here. Over $T_O$ the function $r_{\\mathbf 1}$ has no zeros, so removing its zero set changes nothing, and the statement says so before it gives the ring."
+ },
+ "3.4-11": {
+  "from": [
+   "o3.4-7"
+  ],
+  "kinds": [
+   "added step",
+   "correction"
+  ],
+  "why": "Proposition 3.6 is an isomorphism over $T/W$ and is pulled back to $T$ here. The ring displayed in the printed proof is that of the pulled-back space; the tilde of $\\widetilde{\\mathcal M}^\\times$ is missing there by a misprint."
+ },
+ "3.4-12": {
+  "from": [
+   "o3.4-6",
+   "o3.4-7"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "In the printed proof the superscript $O$ refers here to the pair $(G,N_B)$, that is, to the complement of the root and internal hyperplanes; this set is written out. The reason why the variety is affine is completed: each divisor removed is the zero set of one global function."
+ },
+ "3.4-13": {
+  "from": [
+   "o3.4-6"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The reason why $x$ and $u$ generate the same ring: each factor of $u_{i,\\alpha}x_{i,\\alpha}$ divides one of $\\Delta_I$, $\\Delta_F$, $\\Delta_R$ up to an invertible function."
+ },
+ "3.5-1": {
+  "from": [
+   "o3.5-1"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The sets $S$, $S_O$, $S_{(i)}$, $S_{[i]\\to(i)}$ and $S_{(i)\\to(j)}$ are recalled from the introduction."
+ },
+ "3.5-2": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "States what transverse means at a point of the curve, in formulas that the proof uses. The assumption on boundary points of $C$ is added; it holds for every disk in the paper."
+ },
+ "3.5-3": {
+  "from": [
+   "o3.5-2"
+  ],
+  "kinds": [
+   "correction",
+   "reworded"
+  ],
+  "why": "The statement is that of Theorem 1.5 in this edition. The printed condition (0) concerns only points over $C_O$. It leaves $\\Phi_u$ free at the other sheets over a point where the curve meets a hyperplane, and then some $\\Phi_u$ come from no lift. Example: $d=2$, $m=1$, $y_1=a(1+t)$, $y_2=3a$ for $|t|<1$, $\\Phi_u=t$ on the first sheet and $t^5$ on the second. The hypotheses on $\\Gamma$ and $a$ and the description of the bijection are added."
+ },
+ "3.5-4": {
+  "from": [
+   "o3.5-7"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The order of the proof: the small quivers first, then the reduction to them."
+ },
+ "3.5-5": {
+  "from": [
+   "o3.5-7"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The first computation that the paper leaves to the reader: one framing hyperplane. The statement and the inverse map are written out."
+ },
+ "3.5-6": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The proof in both directions, with uniqueness of the lift."
+ },
+ "3.5-7": {
+  "from": [],
+  "kinds": [
+   "example added",
+   "reference made exact"
+  ],
+  "why": "The printed proof refers to Example 3.3, whose space includes the framing. The space of the theorem is its open subset $\\{r_1\\neq0\\}$, by Proposition 3.6, and the lifts are computed there. The lift $p=t$, $q=1$, which meets $\\{r_1=0\\}$, does not satisfy condition (2)."
+ },
+ "3.5-8": {
+  "from": [
+   "o3.5-7"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The second computation: one arrow."
+ },
+ "3.5-9": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The equation of Example 3.2 in the coordinates $u$ of Definition 3.8, which are $r_{-1,0}$ and $r_{0,-1}$. The letter $u$ in the printed example denotes $r_{1,0}$."
+ },
+ "3.5-10": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The orders of vanishing add up to one, which gives the two kinds of lift. Conversely $z$ is determined by $u_i$ and $u_j$."
+ },
+ "3.5-11": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "One lift of each kind. The pair of orders $(2,-1)$ is not a lift. Condition (3) of this theorem excludes it, as printed; the printed condition (3) of Theorem 1.5, a simple zero of the product, allows it."
+ },
+ "3.5-12": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says why the next lemma is needed."
+ },
+ "3.5-13": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "At a root hyperplane the curve in $T/W$ has no local lift to $T$. The printed proof compares the spaces over $T$. This added lemma passes from $T/W$ to $T$ and back."
+ },
+ "3.5-14": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The curve over $T$ is smooth by transversality, with the coordinate $s$, $s^2=t$, at a root hyperplane."
+ },
+ "3.5-15": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The two constructions, and why the descended map is holomorphic at a branch point."
+ },
+ "3.5-16": {
+  "from": [
+   "o3.5-7"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The third computation: two black points of one vertex."
+ },
+ "3.5-17": {
+  "from": [
+   "o3.5-7"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Example 3.4 gives the ring of $\\mathcal M^\\times$, which consists of invariants. The computation needs the space before the quotient, and this passage gives its equation."
+ },
+ "3.5-18": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The function $(x_1-x_2)/(y_1-y_2)$ is holomorphic on every lift, so a lift is one function $X$ without zeros."
+ },
+ "3.5-19": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The simple pole of $\\Phi_u$ and the inverse map."
+ },
+ "3.5-20": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The case $y=1\\pm s$ with numbers. Each $u$ has a pole and their sum has none."
+ },
+ "3.5-21": {
+  "from": [
+   "o3.5-3"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The sheaf argument in terms of extensions over a point: lifts and maps $\\Phi_u$ are determined over $C_O$, so extensions are unique and can be found locally."
+ },
+ "3.5-22": {
+  "from": [
+   "o3.5-6"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The point $\\tilde p$ of $T$ over the image of $p$ is the lift that the printed proof chooses. Its stabilizer is now taken into account."
+ },
+ "3.5-23": {
+  "from": [
+   "o3.5-4"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The simplified quiver of the printed proof is named for each type of hyperplane, and its Coulomb branch is the space without framing."
+ },
+ "3.5-24": {
+  "from": [
+   "o3.5-4"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The chart of Proposition 2.15 is written as the product of a torus and the space of the small quiver, pulled back to the open set $V$ of $T$. A framing hyperplane is not a hyperplane of $(G,N_B)$, so the chart there is item 1 of Proposition 2.15 for this pair, and no parameter is needed."
+ },
+ "3.5-25": {
+  "from": [
+   "o3.5-4",
+   "o3.5-6"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Two properties of the isomorphisms that the comparison of $u$ needs: they preserve the coordinates $x$ and $y$, and they commute with the reflection."
+ },
+ "3.5-26": {
+  "from": [
+   "o3.5-5",
+   "o3.5-6"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The ratio of the two functions $u$ is the product of the factors that belong to the other hyperplanes. The notation $Q$, $u_{i,a}$, $U_p$ of the printed text is replaced by $\\Gamma$, $u_{k,\\gamma}$, $V$."
+ },
+ "3.5-27": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The ratio written out for a root hyperplane."
+ },
+ "3.5-28": {
+  "from": [
+   "o3.5-6",
+   "o3.5-7"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The ratio defines a function on $S$, where the orders of zeros and poles are measured. The individual $u_{i,\\alpha}$ are in general not functions on $C$."
+ },
+ "3.5-29": {
+  "from": [
+   "o3.5-7"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The product decomposition of lifts and of the curve $S$. The paper mentions the compatibility with disjoint unions of quivers."
+ },
+ "3.5-30": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The sheets that take no part in the collision. This gives the corrected condition (0)."
+ },
+ "3.5-31": {
+  "from": [
+   "o3.5-7"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The three lemmas are applied, which completes the proof."
+ }
+}

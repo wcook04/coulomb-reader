@@ -1,0 +1,32 @@
+{
+ "name": "taut-winding",
+ "alt": "A cylinder with a vertical red strand at the front and a black strand that winds twice around the cylinder and crosses the red strand twice.",
+ "steps": [
+  {
+   "text": "The red strand $[i]$ is vertical. It stays at one point of the circle at every height.",
+   "light": [
+    "red"
+   ]
+  },
+  {
+   "text": "Follow the black strand $(i)$ up from its foot. It is dashed at the back of the cylinder. It makes two full turns and ends above its foot.",
+   "light": [
+    "ink"
+   ]
+  },
+  {
+   "text": "The black strand crosses the red strand once in each turn. Between the two crossings the black arc goes once around the cylinder, and together with the red arc it forms a closed loop.",
+   "light": [
+    "ink",
+    "red"
+   ]
+  },
+  {
+   "text": "This loop goes around the cylinder, so it bounds no disk. The two strands have no bigon, and the diagram is taut. Strands of a taut diagram can therefore cross more than once.",
+   "light": [
+    "ink",
+    "red"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,539 @@
+\subsection{The filtration by crossings}\label{s:crossing-filtration}
+
+\psg{4.4-1}
+From here on $\hbar$ is not set to $0$. We filter the morphisms of $\mathrm{KLRW}$ by the number of crossings between black strands with the same label. We
+prove that the weighted taut diagrams give a basis over $\C[\hbar,\eta]$ (Proposition~\ref{p:basis-hbar}), and that the associated graded category is
+$\mathrm{KLRW}_{\hbar=0}$ with $\hbar$ added as a free parameter (Proposition~\ref{p:gr-category}). Section~\ref{s:recognition} deduces the criterion that
+Section 8 applies to the Fukaya category.
+
+\psg{4.4-2}
+We use the terms of Section~\ref{s:strand-diagrams}. A strand diagram is \emph{taut} if it has no bigon. An element $p\in\pcal(c_1,c_2)$ is a taut diagram, up to isotopy and triple-point moves, with an integer $\ge0$ on each black strand, called its
+\emph{weight}. The \emph{class} of a strand diagram records which points are joined by its strands and the homotopy class of each strand with fixed ends. It does not record the crossings. By Lemma~\ref{l:exchange}, every class contains a taut diagram, and two
+taut diagrams are equivalent if and only if they have the same class. So an element of $\pcal(c_1,c_2)$ is a class together with a weight for each black strand.
+
+\psg{4.4-3}
+Let $D$ be a KLRW diagram, that is, a strand diagram with dots. Let $\mathrm{cross}_i(D)$ be the number of crossings between black strands with label $(i)$, and let
+\begin{equation*}
+\mathrm{cross}(D)=\sum_{i\in\Gamma}\mathrm{cross}_i(D).
+\end{equation*}
+Crossings between strands with different labels, and crossings with red strands, are not counted. The number $\mathrm{cross}(D)$ is defined for a diagram and not
+for its class modulo the relations.
+
+\psg{4.4-4}
+This number is chosen because of the terms with $\hbar$ in Figure~\ref{fig:KLRW}. In each of the relations (d), (e), (f) and (g), the two diagrams on the left contain one crossing of two
+strands $(i)$, and the diagram on the right, whose coefficient contains $\hbar$, contains none. Relation (a) states that a diagram is $0$. In the relations (b) and (c) and in all moves without correction terms, every diagram has the same value of $\mathrm{cross}$. So terms with $\hbar$ have a smaller value of
+$\mathrm{cross}$ than the diagrams from which they arise.
+
+\psg{4.4-5}
+\textbf{Notation for products.} Consider strands that are next to each other, and number them from left to right at each height. We write $\tau_k$ for the crossing of the strands in the positions $k$
+and $k+1$, and $y_k$ for a dot on the strand in position $k$. In a product the factor on the right is the lower diagram. If the strands in the positions $k$ and $k+1$ have the same label, relations (a),
+(f) and (g) are
+\begin{equation*}
+\tau_k\tau_k=0,\qquad y_k\tau_k-\tau_ky_{k+1}=\hbar,\qquad\tau_ky_k-y_{k+1}\tau_k=\hbar.
+\end{equation*}
+
+\psg{4.4-6}
+\begin{xexample}[Two black points of one vertex, with $\hbar$]\label{ex:nilhecke}
+Let $\Gamma$ be one vertex with $d=2$ and no red points. We consider diagrams in a strip, as at the beginning of Section 1, so that strands do not wind. The endomorphism algebra of a configuration is
+\begin{equation*}
+N=\C[\hbar,\eta]\langle y_1,y_2,\tau\rangle,\qquad y_1y_2=y_2y_1,\quad\tau^2=0,\quad y_1\tau-\tau y_2=\hbar,\quad\tau y_1-y_2\tau=\hbar.
+\end{equation*}
+By the last two relations, dots can be moved above crossings. So every element has the form $p+q\,\tau$ with $p,q\in\C[\hbar,\eta][y_1,y_2]$.
+\end{xexample}
+
+\psg{4.4-7}
+The polynomials $p$ and $q$ are unique. To see this, let $N$ act on $\C[\hbar,\eta][y_1,y_2]$. The dots act by multiplication, and
+\begin{equation*}
+\tau(f)=\hbar\,\frac{f-s(f)}{y_1-y_2},\qquad s\text{ exchanges }y_1\text{ and }y_2.
+\end{equation*}
+The function $\tau(f)$ is symmetric, so $\tau(\tau(f))=0$. A direct computation gives the other two relations. If $p+q\,\tau$ acts as $0$, then its value $p$ on $1$ is $0$, and its value $\hbar\,q$ on $y_1$ is
+$0$. So $p=q=0$. The weighted taut diagrams of this example are $y_1^ay_2^b$ and $y_1^ay_2^b\,\tau$, and we have shown that they form a basis of $N$.
+
+\psg{4.4-8}
+Now filter $N$ by the number of crossings. Let $\fcal_0=\C[\hbar,\eta][y_1,y_2]$ and $\fcal_1=N$. In the associated graded algebra $\mathrm{gr}(N)=\fcal_0\oplus\fcal_1/\fcal_0$ let $\bar\tau$ be the class of $\tau$ in degree
+$1$. The left side of $y_1\tau-\tau y_2=\hbar$ is a combination of diagrams with one crossing, and the right side lies in $\fcal_0$. So in $\fcal_1/\fcal_0$ we have
+\begin{equation*}
+y_1\bar\tau=\bar\tau y_2,\qquad\bar\tau y_1=y_2\bar\tau,\qquad\bar\tau^2=0.
+\end{equation*}
+These are the relations of $N$ without their terms in $\hbar$. The basis and the ring of coefficients $\C[\hbar,\eta]$ are unchanged.
+
+\psg{4.4-9}
+Products that use the terms in $\hbar$ are lost in $\mathrm{gr}(N)$. For example, $\tau y_1\tau=(y_2\tau+\hbar)\tau=\hbar\,\tau$. Hence
+\begin{equation*}
+(\tau y_1)^2=\hbar\,\tau y_1\ \text{ in }N,\qquad(\bar\tau y_1)^2=0\ \text{ in }\mathrm{gr}(N).
+\end{equation*}
+For $\hbar=1$ the element $\tau y_1$ is an idempotent of $N$, while $\bar\tau y_1$ is nilpotent. The rest of this section extends this example to all configurations on the circle.
+
+\psg{4.4-10}
+\textbf{The filtration.} For $k\ge0$ let $\fcal_k\Hom_{\mathrm{KLRW}}(c_1,c_2)\subset\Hom_{\mathrm{KLRW}}(c_1,c_2)$ be the $\C[\hbar,\eta]$-submodule spanned by the morphisms that are represented by KLRW diagrams $D$ from $c_1$ to $c_2$ with
+$\mathrm{cross}(D)\le k$. These submodules increase with $k$. Their union is the whole module, because a diagram has finitely many crossings. A morphism lies in $\fcal_k$ if at least one of its expressions by diagrams uses only
+diagrams with at most $k$ such crossings. For example, $y_1\tau-\tau y_2$ lies in $\fcal_0$, because it equals $\hbar$. We put $\fcal_{-1}=0$.
+
+\psg{4.4-11}
+\begin{lemma}[Composition and the filtration]\label{lm:composition-filtered}
+The composition in the KLRW category preserves the filtration, namely
+\begin{equation*}
+-\circ-:\ \fcal_l\Hom_{\mathrm{KLRW}}(c_2,c_3)\otimes\fcal_k\Hom_{\mathrm{KLRW}}(c_1,c_2)\longrightarrow\fcal_{k+l}\Hom_{\mathrm{KLRW}}(c_1,c_3).
+\end{equation*}
+\end{lemma}
+
+\psg{4.4-12}
+\begin{proof}
+Composition is stacking of diagrams, and $\mathrm{cross}(\mathrm{concat}(D',D))=\mathrm{cross}(D')+\mathrm{cross}(D)$. So the claim holds for diagrams. It follows for their linear combinations, because composition is
+$\C[\hbar,\eta]$-bilinear.
+\end{proof}
+
+\psg{4.4-13}
+For a weighted taut diagram $p\in\pcal(c_1,c_2)$ we define $\mathrm{cross}_i(p)$ for $i\in\Gamma$ and $\mathrm{cross}(p)$ in the same way, by counting crossings in a taut diagram that represents $p$. They do not depend on this diagram, because isotopies and triple-point moves keep the number of
+crossings of each pair of strands. Let $\pcal_k(c_1,c_2)\subset\pcal(c_1,c_2)$ be the subset of those $p$ with $\mathrm{cross}(p)=k$. Then
+\begin{equation*}
+\pcal(c_1,c_2)=\bigsqcup_{k\ge0}\pcal_k(c_1,c_2),\qquad\C[\hbar,\eta]\cdot\pcal(c_1,c_2)=\bigoplus_{k\ge0}\C[\hbar,\eta]\cdot\pcal_k(c_1,c_2).
+\end{equation*}
+Here $\C[\hbar,\eta]\cdot P$ denotes the free module with basis $P$.
+
+\psg{4.4-14}
+When $\hbar$ is not set to $0$, an element $p\in\pcal(c_1,c_2)$ does not determine a morphism. Equivalent taut diagrams can differ by the terms with $\eta\hbar$ in (d) and (e), and a dot that moves through a crossing can produce a term with $\hbar$, by (f) and (g). We
+therefore choose diagrams. For each class $w$ of strand diagrams from $c_1$ to $c_2$ choose a taut diagram $D_w$ in this class, without dots. For an element $p\in\pcal(c_1,c_2)$ with class $w$ let $D_p$ be the diagram $D_w$ with dots at the top of each black strand, as many as its weight.
+
+\psg{4.4-15}
+\begin{xproposition}[Basis over ${\C[\hbar,\eta]}$]\label{p:basis-hbar}
+Let $c_1,c_2\in\ccal$. For every $k\ge0$ the diagrams $D_p$ with $p\in\pcal(c_1,c_2)$ and $\mathrm{cross}(p)\le k$ form a basis of the $\C[\hbar,\eta]$-module $\fcal_k\Hom_{\mathrm{KLRW}}(c_1,c_2)$. In particular,
+$\Hom_{\mathrm{KLRW}}(c_1,c_2)$ is a free $\C[\hbar,\eta]$-module with basis $\{D_p\mid p\in\pcal(c_1,c_2)\}$.
+\end{xproposition}
+
+\psg{4.4-16}
+\begin{proof}
+\step{The diagrams $D_p$ with $\mathrm{cross}(p)\le k$ span $\fcal_k$}
+We show that every diagram $D$ is a combination of diagrams $D_p$ with $\mathrm{cross}(p)\le\mathrm{cross}(D)$. We use induction on the number of all crossings of $D$. Moving a dot through a crossing, or a strand across a crossing, changes
+$D$ at most by a multiple of a diagram with fewer crossings and a smaller value of $\mathrm{cross}$, by (d) to (g). The induction hypothesis covers these terms, so we may ignore them. We move all dots to the top.
+
+\psg{4.4-17}
+If $D$ is taut, it is equivalent to the diagram $D_w$ of its class $w$, by Lemma~\ref{l:exchange}(3). So $D$ equals some $D_p$ with $\mathrm{cross}(p)=\mathrm{cross}(D)$, up to terms that we ignore. If $D$ is not taut, Lemma~\ref{l:exchange}(1) gives triple-point
+moves after which some bigon meets no other strand. Relation (a), (b) or (c), or the removal of a bigon between strands that do not interact, expresses $D$ by diagrams with two crossings fewer. The value of $\mathrm{cross}$ does not increase, and the
+induction hypothesis applies.
+
+\psg{4.4-18}
+\step{A category $\lcal$ with rational functions as coefficients}
+It remains to prove that the diagrams $D_p$ are linearly independent. In Example~\ref{ex:nilhecke} this follows from the action of $N$ on polynomials. In general we construct a functor $\Theta$ from $\mathrm{KLRW}$ to a category $\lcal$, in which the classes $w$ of
+strand diagrams are linearly independent over fields of rational functions. Step 7 shows that $\Theta(D_w)$ is a non-zero multiple of $w$, plus a combination of classes with fewer crossings of equal labels. Step 8 deduces that the $D_p$ are linearly independent.
+
+\psg{4.4-19}
+For $c\in\ccal$ let $K_c$ be the field of rational functions over $\C(\hbar,\eta)$ in variables $y_a$, one for each black point $a\in c$. Classes of strand diagrams can be composed by stacking, and each class has an inverse, given by the reflected diagram. A
+class $w$ from $c$ to $c'$, written $w:c\to c'$, gives a field isomorphism $K_c\to K_{c'}$, $f\mapsto w(f)$. It sends $y_a$ to $y_{a'}$ if a strand joins $a$ to $a'$. Let $\lcal$ have the objects $\ccal$ and the morphisms
+\begin{equation*}
+\Hom_{\lcal}(c,c')=\bigoplus_{w:c\to c'}K_{c'}\cdot w,\qquad(f\,w)\circ(g\,v)=f\,w(g)\;wv.
+\end{equation*}
+Here $wv$ is the class of $w$ stacked on $v$. This composition is associative and $\C[\hbar,\eta]$-bilinear.
+
+\psg{4.4-20}
+\step{A functor $\Theta:\mathrm{KLRW}\to\lcal$ on elementary pieces}
+A diagram without crossings and dots goes to its class. A diagram with vertical strands and one dot, on the strand at $a$, goes to $y_a$ times the class of the vertical diagram. Let $X$ be a diagram with one crossing and no dots, let $x$ be its class, and let $l$ and $r$ be the top ends of the
+strands that leave the crossing to the left and to the right. With $n$ and $q$ as explained after the formula, we set
+\begin{equation*}
+\Theta(X)=\begin{cases}
+\hbar\,(y_l-y_r)^{-1}(n-x)&\text{if the strands are black with the same label,}\\
+x&\text{if they do not interact,}\\
+x\ \text{ or }\ q\,x&\text{in all other cases.}
+\end{cases}
+\end{equation*}
+
+\psg{4.4-21}
+Here $n$ is the class of the diagram that arises from $X$ when the crossing is replaced by two arcs that do not cross. It preserves labels because the two labels agree. In the last case the labels are joined by an arrow of the framed quiver, $(j)\to(i)$ or $[i]\to(i)$, and $q=\eta(y_{head}-y_{tail})$ is
+the value of a bigon between the two strands. Here $y_{head}$ and $y_{tail}$ are the variables at the top of the strands at the head and at the tail of the arrow, and $y_{tail}=0$ for a red strand. We take $\Theta(X)=x$ if the strand at the head passes from left to right, and
+$\Theta(X)=q\,x$ if it passes from right to left.
+
+\psg{4.4-22}
+If the crossings and dots of $D$ lie at different heights, $D$ is a composition of such pieces, and $\Theta(D)$ is defined as the product of their images. An isotopy changes the pieces in two ways. It moves them without changing the order of the heights, which does not
+change the product. Or it exchanges the heights of two successive pieces. Then the dots or crossings of the two pieces lie on disjoint sets of strands. The coefficient of each piece contains only variables of its own strands, and the other piece carries these variables along unchanged. So the product is the
+same in both orders, and $\Theta(D)$ is invariant under isotopy.
+
+\psg{4.4-23}
+\step{The relations with two strands hold in $\lcal$}
+The remaining relations concern two or three neighboring strands in an arc of the circle. At each height these strands pass through distinct points of a configuration. We number the positions of these points in the arc from left to right. For a configuration $c$ let
+$y_k\in K_c$ be the variable of the point in position $k$ if this point is black, and put $y_k=0$ if it is red. In the formulas we omit the factors that come from diagrams without crossings, since these only carry each variable along its strand.
+
+\psg{4.4-24}
+Let $s_k$ be the class of the crossing of the strands in the positions $k$ and $k+1$. It is a morphism between two configurations, and it carries each variable from the position of its strand below the crossing to the position above. So
+\begin{equation*}
+s_k\,f=s_k(f)\,s_k ,
+\end{equation*}
+where $s_k(f)$ is the expression $f$ with $y_k$ and $y_{k+1}$ exchanged. This includes the case in which one of the two strands is red, because the value $0$ changes its position together with this strand. We also have $s_k^2=1$ and $s_1s_2s_1=s_2s_1s_2$, because the diagrams on both sides have the
+same class.
+
+\psg{4.4-25}
+If the strands in the positions $k$ and $k+1$ are black with the same label, $\tau_k$ goes to $\hbar\,\partial_k$ with $\partial_k=(y_k-y_{k+1})^{-1}(1-s_k)$. We check the relations for $k=1$. Since $s_1\partial_1=\partial_1$, we have $\partial_1^2=(y_1-y_2)^{-1}(\partial_1-s_1\partial_1)=0$, which is (a). Further,
+\begin{equation*}
+\begin{aligned}
+y_1\partial_1-\partial_1y_2&=(y_1-y_2)^{-1}\bigl(y_1-y_1s_1-y_2+y_1s_1\bigr)=1,\\
+\partial_1y_1-y_2\partial_1&=(y_1-y_2)^{-1}\bigl(y_1-y_2s_1-y_2+y_2s_1\bigr)=1.
+\end{aligned}
+\end{equation*}
+These are (f) and (g). For two other strands that interact, one of the two crossings of a bigon has the coefficient $1$ and the other has $q$. The product is $q$, which is (b) or (c). If the strands do not interact, the product is $1$. Dots pass
+through all crossings except those of two black strands with the same label, because $s_1$ carries variables along strands.
+
+\psg{4.4-26}
+\step{Triple-point moves with at most two equal labels}
+Such a move is the comparison of $\tau_1\tau_2\tau_1$ with $\tau_2\tau_1\tau_2$, for given labels at the bottom. In both products each pair of strands crosses once, in the same direction. If no two of the strands are black with the same label, both images are the same product of coefficients, times $s_1s_2s_1$. So they agree.
+
+\psg{4.4-27}
+Now let two of the strands be black with label $(i)$ and let the third strand $r$ be red or have another label. Write $\alpha(u,t)$ for the coefficient of a crossing in which $r$ passes a strand $(i)$ from left to right, and $\beta(u,t)$ for the other direction. Here $u$ is the variable of
+the strand $(i)$, and $t$ is that of $r$. Then $\alpha(u,t)\beta(u,t)=q(u,t)$ is the value of a bigon between them.
+
+\psg{4.4-28}
+Suppose first that $r$ is in position $1$ at the bottom. Then $r$ crosses both other strands from left to right and ends in position $3$. We get
+\begin{equation*}
+\begin{aligned}
+\tau_1\tau_2\tau_1&\mapsto\hbar\,\partial_1\,\alpha(y_1,y_3)\,\alpha(y_2,y_3)\,s_2s_1,\\
+\tau_2\tau_1\tau_2&\mapsto\alpha(y_1,y_3)\,\alpha(y_2,y_3)\,s_2s_1\,\hbar\,\partial_2.
+\end{aligned}
+\end{equation*}
+The product of the two coefficients is symmetric in $y_1$ and $y_2$, so it commutes with $\partial_1$. Moreover $s_2s_1\partial_2=\partial_1s_2s_1$. So the two images agree. If $r$ is in position $3$, the mirror image of this computation applies, with $\beta$ in place of $\alpha$.
+
+\psg{4.4-29}
+Suppose now that $r$ is in position $2$ at the bottom. Then it also ends in position $2$. In $\tau_1\tau_2\tau_1$ it passes first to the left and then back to the right. We move all $s_k$ to the right of the coefficients:
+\begin{equation*}
+\begin{aligned}
+\tau_1\tau_2\tau_1&\mapsto\alpha(y_1,y_2)\,s_1\cdot\hbar\,\partial_2\cdot\beta(y_2,y_1)\,s_1\\
+&=\frac{\hbar}{y_1-y_3}\,\alpha(y_1,y_2)\,s_1(1-s_2)\,\beta(y_2,y_1)\,s_1\\
+&=\frac{\hbar}{y_1-y_3}\bigl(q(y_1,y_2)-\alpha(y_1,y_2)\,\beta(y_3,y_2)\,s_1s_2s_1\bigr).
+\end{aligned}
+\end{equation*}
+The second line uses that $s_1$ sends $y_2-y_3$ to $y_1-y_3$. The third line uses $s_1\beta(y_2,y_1)s_1=\beta(y_1,y_2)$, $s_1s_2\,\beta(y_2,y_1)=\beta(y_3,y_2)\,s_1s_2$ and $\alpha\beta=q$.
+
+\psg{4.4-30}
+In $\tau_2\tau_1\tau_2$ the strand $r$ passes first to the right and then back to the left. In the same way, since $s_2$ sends $y_1-y_2$ to $y_1-y_3$, we get
+\begin{equation*}
+\begin{aligned}
+\tau_2\tau_1\tau_2&\mapsto\beta(y_3,y_2)\,s_2\cdot\hbar\,\partial_1\cdot\alpha(y_2,y_3)\,s_2\\
+&=\frac{\hbar}{y_1-y_3}\,\beta(y_3,y_2)\,s_2(1-s_1)\,\alpha(y_2,y_3)\,s_2\\
+&=\frac{\hbar}{y_1-y_3}\bigl(q(y_3,y_2)-\alpha(y_1,y_2)\,\beta(y_3,y_2)\,s_2s_1s_2\bigr).
+\end{aligned}
+\end{equation*}
+
+\psg{4.4-31}
+The terms with three crossings cancel in the difference, and
+\begin{equation*}
+\tau_1\tau_2\tau_1-\tau_2\tau_1\tau_2\mapsto\hbar\,\frac{q(y_1,y_2)-q(y_3,y_2)}{y_1-y_3}.
+\end{equation*}
+If $r$ does not interact with the strands $(i)$, then $q=1$ and the difference is $0$. If there is an arrow $(r)\to(i)$, or if $r$ is red with label $[i]$, then $q(u,t)=\eta(u-t)$ and the difference is $\eta\hbar$. If there is an arrow $(i)\to(r)$, then $q(u,t)=-\eta(u-t)$ and the
+difference is $-\eta\hbar$. These are relations (d) and (e) and the triple-point moves without correction term.
+
+\psg{4.4-32}
+\step{Triple-point moves with three equal labels}
+We show that $\partial_1\partial_2\partial_1=\partial_2\partial_1\partial_2$, which is the braid relation of divided differences. All products are compositions in $\lcal$. Put $\Delta=(y_1-y_2)(y_1-y_3)(y_2-y_3)$ and $g=(y_2-y_3)^{-1}$, so that $s_1(g)=(y_1-y_3)^{-1}$. Since $\partial_2=g(1-s_2)$, we have
+\begin{equation*}
+\partial_1\partial_2\partial_1=\partial_1\,g\,\partial_1-\partial_1\,g\,s_2\,\partial_1 .
+\end{equation*}
+For the first product we insert $\partial_1=(y_1-y_2)^{-1}(1-s_1)$ on the left and use $s_1\partial_1=\partial_1$:
+\begin{equation*}
+\partial_1\,g\,\partial_1=\frac{g-s_1(g)}{y_1-y_2}\,\partial_1=\frac{1}{(y_1-y_3)(y_2-y_3)}\,\partial_1=\Delta^{-1}(1-s_1).
+\end{equation*}
+
+\psg{4.4-33}
+For the second product we move $s_1$ and $s_2$ to the right of the coefficients. This gives
+\begin{equation*}
+s_2\,\partial_1=\frac{1}{y_1-y_3}\,(s_2-s_2s_1),\qquad s_1s_2\,\partial_1=\frac{1}{y_2-y_3}\,(s_1s_2-s_1s_2s_1).
+\end{equation*}
+Hence
+\begin{equation*}
+\partial_1\,g\,s_2\,\partial_1=\frac{1}{y_1-y_2}\bigl(g\,s_2\,\partial_1-s_1(g)\,s_1s_2\,\partial_1\bigr)=\Delta^{-1}(s_2-s_2s_1-s_1s_2+s_1s_2s_1).
+\end{equation*}
+
+\psg{4.4-34}
+So $\partial_1\partial_2\partial_1=\Delta^{-1}(1-s_1-s_2+s_1s_2+s_2s_1-s_1s_2s_1)$. The substitution $y_1\mapsto-y_3$, $y_2\mapsto-y_2$, $y_3\mapsto-y_1$ together with the exchange of $s_1$ and $s_2$ exchanges $\partial_1$ and $\partial_2$, and it fixes the right side. Hence
+$\partial_1\partial_2\partial_1=\partial_2\partial_1\partial_2$. Multiplied by $\hbar^3$, this is the triple-point move. All relations hold, and $\Theta$ is a $\C[\hbar,\eta]$-linear functor on $\mathrm{KLRW}$.
+
+\psg{4.4-35}
+\step{The leading term of $\Theta(D_w)$}
+The product $\Theta(D_w)$ has a factor $n-x$ for each crossing of equal labels. We expand it. If $x$ is chosen at every such crossing, the result is $u_w\,w$, where $u_w\in K_{c_2}$ is a product of factors $-\hbar(y_l-y_r)^{-1}$, $q$ and $1$, transported to the top. So $u_w\ne0$. If $n$ is chosen at $h\ge1$ crossings, the result is a multiple of
+the class $w'$ of a diagram with $\mathrm{cross}(D_w)-h$ crossings of equal labels. A taut diagram in the class $w'$ has at most as many, by Lemma~\ref{l:crossing-numbers}. Writing $\mathrm{cross}(w)$ for $\mathrm{cross}(D_w)$, we obtain
+\begin{equation*}
+\Theta(D_w)=u_w\,w+\sum_{\mathrm{cross}(w')<\mathrm{cross}(w)}f_{w'}\,w',\qquad u_w\ne0,\quad f_{w'}\in K_{c_2}.
+\end{equation*}
+
+\psg{4.4-36}
+\step{The diagrams $D_p$ are linearly independent}
+A linear combination of the $D_p$ has the form $\sum_wg_wD_w$, where $g_w$ is a polynomial over $\C[\hbar,\eta]$ in the dots at the top and only finitely many $g_w$ are not $0$. Suppose that it is $0$ and that some $g_w\ne0$. Among the classes with $g_w\ne0$ choose $w$ with the largest $\mathrm{cross}(w)$. In
+\begin{equation*}
+0=\sum_{w_1}g_{w_1}\Theta(D_{w_1})
+\end{equation*}
+the coefficient of $w$ is $g_wu_w$. By the formula of the preceding step, a term with $w_1\ne w$ contains only $w_1$ and classes with fewer crossings than $w_1$, and $w$ is not among them. So $g_wu_w=0$ in the field $K_{c_2}$, and $g_w=0$. This is a contradiction. The same argument shows that $\Theta$ is
+injective on morphisms.
+\end{proof}
+
+\psg{4.4-37}
+In Example~\ref{ex:nilhecke} the leading term of $\tau$ is $-\hbar(y_1-y_2)^{-1}s_1$, and the other term of $\Theta(\tau)$ is $\hbar(y_1-y_2)^{-1}$, which has no crossing.
+
+\psg{4.4-38}
+\begin{lemma}[The graded pieces]\label{lm:GrKLRW}
+Let $\mathrm{gr}^{\fcal}_k\Hom_{\mathrm{KLRW}}(c_1,c_2)=\fcal_k/\fcal_{k-1}$. For any $c_1,c_2\in\ccal$ and $k\ge0$ we have a canonical isomorphism of $\C[\eta,\hbar]$-modules
+\begin{equation*}
+\Phi_k:\mathrm{gr}^{\fcal}_k\Hom_{\mathrm{KLRW}}(c_1,c_2)\cong\C[\eta,\hbar]\cdot\pcal_k(c_1,c_2),
+\end{equation*}
+where the right side is the free module with basis $\pcal_k(c_1,c_2)$. It sends the class of a taut diagram $D$ with $\mathrm{cross}(D)=k$ to the element of $\pcal_k(c_1,c_2)$ represented by $D$, whose weights are the numbers of dots.
+\end{lemma}
+
+\psg{4.4-39}
+\begin{proof}
+By Proposition~\ref{p:basis-hbar}, $\fcal_k$ has the basis of all $D_p$ with $\mathrm{cross}(p)\le k$, and $\fcal_{k-1}$ has the basis of those with $\mathrm{cross}(p)\le k-1$. So the quotient is free on the classes of the $D_p$ with $\mathrm{cross}(p)=k$. Let $\Phi_k$ send the class of $D_p$ to $p$. For any diagram
+$D$ with $\mathrm{cross}(D)\le k$ this means
+\begin{equation*}
+D=\sum_pr_pD_p\quad\Longrightarrow\quad\Phi_k(D)=\sum_{\mathrm{cross}(p)=k}r_p\,p .
+\end{equation*}
+The coefficients $r_p\in\C[\hbar,\eta]$ are unique, so $\Phi_k(D)$ is well defined.
+
+\psg{4.4-40}
+It remains to see that $\Phi_k$ does not depend on the choice of the $D_p$. Let $D$ be any taut diagram that represents $p\in\pcal_k(c_1,c_2)$. By Lemma~\ref{l:exchange}(3) it is related to $D_p$ by isotopies, triple-point moves and moves of dots through crossings. Each of these changes the morphism at most by the right side of
+one of the relations (d) to (g), which has one crossing of equal labels fewer. So $D-D_p\in\fcal_{k-1}$, and $D$ and $D_p$ have the same class in $\fcal_k/\fcal_{k-1}$.
+\end{proof}
+
+\psg{4.4-41}
+Let $\mathrm{gr}(\mathrm{KLRW})$ denote the associated graded category. Its set of objects is $\ccal$, and its morphism spaces are
+\begin{equation*}
+\Hom_{\mathrm{gr}(\mathrm{KLRW})}(c_1,c_2)=\bigoplus_{k\ge0}\mathrm{gr}^{\fcal}_k\Hom_{\mathrm{KLRW}}(c_1,c_2).
+\end{equation*}
+For $f\in\fcal_k$ and $g\in\fcal_l$ the composition of the classes of $g$ and $f$ is the class of $g\circ f$ in $\fcal_{k+l}/\fcal_{k+l-1}$. This is well defined by Lemma~\ref{lm:composition-filtered}. The parameters $\hbar$ and $\eta$ have degree $0$.
+
+\psg{4.4-42}
+\begin{xproposition}[The associated graded category]\label{p:gr-category}
+\begin{enumerate}
+\item Sending a diagram $D$ to its class in degree $\mathrm{cross}(D)$ defines an isomorphism of $\C[\hbar,\eta]$-linear categories
+\begin{equation*}
+\mathrm{KLRW}_{\hbar=0}\otimes_{\C}\C[\hbar]\longrightarrow\mathrm{gr}(\mathrm{KLRW}).
+\end{equation*}
+\item Let $X$ be a diagram with one crossing and no dots, between black strands whose labels are joined by an arrow or between a black strand $(i)$ and a red strand $[i]$. In $\mathrm{KLRW}$ and in $\mathrm{gr}(\mathrm{KLRW})$, if $E\circ X=0$ then $E=0$, and if $X\circ E=0$ then $E=0$.
+\end{enumerate}
+\end{xproposition}
+
+\psg{4.4-43}
+So the composition of $p\in\pcal_k(c_1,c_2)$ and $p'\in\pcal_l(c_2,c_3)$ in $\mathrm{gr}(\mathrm{KLRW})$ is given by the formula after Proposition~\ref{stage2:KRLW has basis}. It is $0$ if a bigon between strands with the same label is removed in the straightening. Otherwise it is the straightening of $\mathrm{concat}(p',p)$,
+multiplied by the values $q_{ab}$ of the bigons that are removed.
+
+\psg{4.4-44}
+\begin{proof}[Proof of Proposition~\ref{p:gr-category}]
+(1) The classes of diagrams in $\mathrm{gr}(\mathrm{KLRW})$ satisfy the relations of $\mathrm{KLRW}_{\hbar=0}$. In (d) to (g) the left side is a combination of diagrams with $\mathrm{cross}(D)=k$, and the right side lies in $\fcal_{k-1}$, so the combination has the class $0$ in degree $k$. Relation (a) holds because the diagram is $0$. The other
+relations contain only diagrams with the same value of $\mathrm{cross}$. This value is additive under composition, so we obtain a functor. This functor sends the basis $\pcal(c_1,c_2)$ of Proposition~\ref{stage2:KRLW has basis} to the basis of Lemma~\ref{lm:GrKLRW}. So it is an isomorphism.
+
+\psg{4.4-45}
+(2) In $\mathrm{KLRW}$ we use the functor $\Theta$ from the proof of Proposition~\ref{p:basis-hbar}. The morphism $\Theta(X)$ is the class $x$ or $q\,x$ with $q\ne0$. It is invertible in $\lcal$, because $q$ is invertible in the field of coefficients. If $E\circ X=0$, then $\Theta(E)\circ\Theta(X)=0$, so $\Theta(E)=0$. Since $\Theta$ is injective, $E=0$. The
+case $X\circ E=0$ is the same.
+
+\psg{4.4-46}
+In $\mathrm{gr}(\mathrm{KLRW})$ let $X'$ be the diagram in which the same two strands cross back. If $E\circ X=0$, then $E\circ X\circ X'=0$. By (b) or (c), $X\circ X'=q\,n$, where $n$ is a diagram without crossings and $q$ is the value of the bigon, a polynomial in the dots at the top of $n$. Since $n$ is
+invertible, $E\circ q=0$.
+
+\psg{4.4-47}
+By (1), dots pass through all crossings in $\mathrm{gr}(\mathrm{KLRW})$. So $E$ can be written uniquely as $E=\sum_wg_w\,w$, where $w$ runs over the classes, each represented by its taut diagram without dots, and $g_w$ is a polynomial over $\C[\hbar,\eta]$ in the dots at the top. When $q$ moves from the bottom of
+$w$ to the top, it becomes the polynomial $w(q)$ in the variables of the points at which the two strands end. This is $\eta(y_a-y_b)$ with $a\ne b$, or $\eta y_a$, so $w(q)\ne0$. We obtain
+\begin{equation*}
+0=E\circ q=\sum_wg_w\,w(q)\,w .
+\end{equation*}
+So $g_w\,w(q)=0$ for all $w$. A ring of polynomials over $\C[\hbar,\eta]$ has no zero divisors, so $g_w=0$. If $X\circ E=0$, we compose with $X'$ from above and get $q\,g_w=0$ for all $w$.
+\end{proof}
+
+\subsection{Recognizing KLRW}\label{s:recognition}
+
+\psg{4.5-1}
+Section 8 compares $\mathrm{KLRW}$ with a category $\acal$ whose morphisms are Floer cohomology groups. This needs a functor $\mathrm{KLRW}\to\acal$ and a proof that it is an isomorphism on morphisms. Lemma~\ref{lm: short-cut} reduces the number of relations that must be checked to define the functor. Proposition~\ref{p: KLRW recog} shows that it is enough to
+know the functor on associated graded categories.
+
+\psg{4.5-2}
+\begin{lemma}[Filtered functors]\label{lm: filtered isom}
+Let $R$ be a commutative ring, and let $\acal,\bcal$ be two $R$-linear categories. Assume given on all morphism modules an exhausting increasing filtration by $R$-submodules $\fcal_k$, indexed by $k\in\Z_{\ge0}$, such that $\fcal_l\circ\fcal_k\subset\fcal_{k+l}$ and the identities lie in $\fcal_0$. If $\psi:\acal\to\bcal$ is an
+$R$-linear functor that respects the filtrations, and $\mathrm{gr}\,\psi:\mathrm{gr}\,\acal\to\mathrm{gr}\,\bcal$ is an isomorphism of categories, then $\psi$ is an equivalence of categories.
+\end{lemma}
+
+\psg{4.5-3}
+\begin{proof}
+The categories $\acal$ and $\mathrm{gr}\,\acal$ have the same objects, and so do $\bcal$ and $\mathrm{gr}\,\bcal$. So $\psi$ is a bijection on objects. Let $\psi:V\to V'$ be the map on one morphism module. Put $\fcal_{-1}=0$. For each $k\ge0$ we have a commutative diagram with exact rows
+\begin{equation*}
+\begin{tikzcd}
+0\ar[r]&\fcal_{k-1}V\ar[r]\ar[d]&\fcal_kV\ar[r]\ar[d]&\mathrm{gr}_kV\ar[r]\ar[d]&0\\
+0\ar[r]&\fcal_{k-1}V'\ar[r]&\fcal_kV'\ar[r]&\mathrm{gr}_kV'\ar[r]&0
+\end{tikzcd}
+\end{equation*}
+The right vertical map is an isomorphism by assumption, and the left one by induction on $k$. By the five lemma the middle one is an isomorphism. The filtrations are exhausting, so $V=\bigcup_k\fcal_kV$ and $V'=\bigcup_k\fcal_kV'$. Hence $V\to V'$ is an isomorphism, and $\psi$ is fully faithful.
+\end{proof}
+
+\psg{4.5-4}
+\begin{xlemma}[Zero-divisors in a filtered category]\label{l:filtered-zero-divisor}
+Let $\acal$ be an $R$-linear category with a filtration as in Lemma~\ref{lm: filtered isom}. Let $f\in\fcal_k$ be a morphism whose class $\bar f\in\mathrm{gr}_k\,\acal$ is not a zero-divisor in $\mathrm{gr}\,\acal$. This means that $e\circ\bar f=0$ implies $e=0$, and $\bar f\circ e=0$ implies $e=0$. Then $f$ is not a
+zero-divisor in $\acal$, in the same sense.
+\end{xlemma}
+
+\psg{4.5-5}
+\begin{proof}
+Suppose that $E\circ f=0$ and $E\ne0$. Let $l$ be the smallest integer with $E\in\fcal_l$. It exists because the filtration is exhausting and indexed by $\Z_{\ge0}$. The class $\bar E\in\fcal_l/\fcal_{l-1}$ is not $0$. But $\bar E\circ\bar f$ is the class of $E\circ f=0$ in $\fcal_{k+l}/\fcal_{k+l-1}$, so $\bar E=0$. This is a
+contradiction. The case $f\circ E=0$ is the same.
+\end{proof}
+
+\psg{4.5-6}
+\textbf{The relations as conditions on a functor.} The category $\mathrm{FreeElem}$ of Definition~\ref{def:free-elem} has the chains of elementary diagrams as bases of its morphism modules, and no relations hold between them. We write $\langle E\rangle$ for the chain of length $1$ that consists of the elementary diagram $E$. In a product of chains the upper diagram stands on
+the left. For a black point $a\in c$ we write $y_a$ for the vertical diagram from $c$ to $c$ with one dot, on the strand at $a$. A functor on $\mathrm{FreeElem}$ \emph{annihilates} a relation if it takes the same value on both sides. The following relations define the quotient $\mathrm{KLRW}$ of $\mathrm{FreeElem}$, by Lemma~\ref{l:presentation}.
+
+\psg{4.5-7}
+\begin{xdefinition}[List of the KLRW relations]\label{def:relation-list}
+\begin{enumerate}
+\item \emph{Isotopy.} The vertical diagram without dots is the identity. If $Z$ has no crossings and no dots, then
+\begin{equation*}
+\langle Z\rangle\langle E\rangle=\langle Z\circ E\rangle,\qquad\langle E\rangle\langle Z\rangle=\langle E\circ Z\rangle,\qquad\langle Z\rangle\langle y_a\rangle=\langle y_{a'}\rangle\langle Z\rangle
+\end{equation*}
+for every elementary diagram $E$ without dots, where $a'$ is the top end of the strand of $Z$ that starts at $a$.
+Two successive elementary diagrams with a dot or a crossing on disjoint sets of strands can exchange their heights.
+\item \emph{Relations} (a), (b), (c), (f) and (g) of Figure~\ref{fig:KLRW}.
+\item \emph{Free moves of two strands.} A dot passes through a crossing of its strand with a red strand or with a black strand of a different label. A bigon between strands that do not interact is removed.
+\item \emph{Free triple-point moves}, for all labels at the bottom except those in (5).
+\item \emph{Braid relations with a correction term:} relation (d), for the labels $(i),(j),(i)$ from left to right with an arrow between $(i)$ and $(j)$, and relation (e), for the labels $(i),[i],(i)$.
+\end{enumerate}
+\end{xdefinition}
+
+\psg{4.5-8}
+Part (4) contains the triple-point move for three strands with the same label. It also contains the moves for the labels $[i],(i),(i)$ and $(j),(i),(i)$, where the two strands $(i)$ are next to each other at the bottom. The proof of Lemma~\ref{lm: short-cut} uses these two. All moves of (4) belong to condition (1) of that lemma, so Section 8 checks each of them.
+
+\psg{4.5-9}
+\begin{xlemma}[Presentation by elementary diagrams]\label{l:presentation}
+The functor $\mathrm{FreeElem}\to\mathrm{KLRW}$ that composes the diagrams of a chain induces an isomorphism from the quotient of $\mathrm{FreeElem}$ by the relations of Definition~\ref{def:relation-list} to $\mathrm{KLRW}$.
+\end{xlemma}
+
+\psg{4.5-10}
+\begin{proof}
+All relations of the list hold in $\mathrm{KLRW}$, so the functor is defined on the quotient. We construct its inverse. Let $D$ be a diagram whose crossings and dots lie at different heights. Cut $D$ by horizontal circles into pieces with at most one crossing or dot. A piece without a dot is an elementary diagram. A piece with a dot is isotopic to $y_a\circ Z$, where $Z$ is
+the piece without its dot, and we assign to it $\langle y_a\rangle\langle Z\rangle$. The product of the chains of all pieces is a chain for $D$. If a circle moves without passing a crossing or a dot, a diagram without crossings is transferred from one piece to the next. By (1) the chain does not change in the quotient.
+
+\psg{4.5-11}
+Now let $D$ move by an isotopy. We may assume that crossings or dots have equal heights only at finitely many times, and only two of them each time. Between these times we move the circles along with $D$. Let $Z_l$ be the diagram without crossings that is traced by the points of $D$ on the $l$-th circle. The piece $E_l$ between the circles $l-1$ and $l$ becomes
+$Z_l\circ E_l\circ Z_{l-1}^{-1}$, and by (1) the factors $Z_l$ cancel in the product. At the remaining times two successive pieces exchange their heights. Their crossings or dots lie on disjoint sets of strands, since no three strands meet in a point and dots do not meet crossings or other dots. So (1) applies again, and the chain depends only on the isotopy class of $D$.
+
+\psg{4.5-12}
+A local relation of $\mathrm{KLRW}$ changes a diagram inside a disk. After an isotopy, the heights of this disk contain no other crossing or dot. Then the two sides of the relation give chains that differ by one of the relations (2) to (5), multiplied by the same chains above and below. So sending $D$ to its chain defines a $\C[\hbar,\eta]$-linear functor from $\mathrm{KLRW}$ to the
+quotient. The pieces of $D$ compose to $D$, and the composition of a chain is cut into the diagrams of this chain. So the two functors are inverse to each other.
+\end{proof}
+
+\psg{4.5-13}
+\begin{lemma}[The braid relations follow from the others]\label{lm: short-cut}
+Let $\acal$ be a $\C[\hbar,\eta]$-linear category with objects $\ccal$, and let there be a $\C[\hbar,\eta]$-linear functor
+\begin{equation*}
+\psi:\mathrm{FreeElem}\to\acal,
+\end{equation*}
+the identity on objects, that satisfies the following conditions:
+\begin{enumerate}
+\item It annihilates all KLRW relations except possibly the braid relations (d) and (e) of Figure~\ref{fig:KLRW}, that is, the relations (1) to (4) of Definition~\ref{def:relation-list}.
+\item Let $D$ be an elementary diagram with a crossing of type $(i)$-$[i]$, between a black strand with label $(i)$ and a red strand with label $[i]$. Then $\psi(D)$ is not a zero-divisor in $\acal$. This means that for any morphism $E$ that can be composed with $\psi(D)$ on the respective side
+\begin{equation*}
+\psi(D)\circ E=0\ \Longrightarrow\ E=0,\qquad E\circ\psi(D)=0\ \Longrightarrow\ E=0.
+\end{equation*}
+\item Let $D$ be an elementary diagram with a crossing of type $(i)$-$(j)$, where $(i)$ and $(j)$ are joined by an arrow. Then $\psi(D)$ is not a zero-divisor, in the same sense.
+\end{enumerate}
+Then $\psi$ also annihilates the braid relations, and hence descends to a functor $\psi:\mathrm{KLRW}\to\acal$.
+\end{lemma}
+
+\psg{4.5-14}
+\begin{proof}
+The two relations to be shown are (d) and (e). We compose the difference of the two sides from below with a crossing that is not a zero-divisor, and show that the result is $0$. All products below are taken in $\acal$, that is, after applying $\psi$. We use the notation $\tau_k$, $y_k$ of Section~\ref{s:crossing-filtration} for the three strands in question. The other strands are vertical.
+
+\psg{4.5-15}
+\step{Relation (e), for two black strands and a red strand}
+For the labels $(i),[i],(i)$ at the bottom, put
+\begin{equation*}
+B=\tau_1\tau_2\tau_1-\tau_2\tau_1\tau_2-\eta\hbar .
+\end{equation*}
+Relation (e) is $B=0$.
+
+\psg{4.5-16}
+We compose $B$ from below with the crossing $\tau_1$ from the labels $[i],(i),(i)$ to $(i),[i],(i)$. The black strand of this crossing is in position $2$ at the bottom. Relation (c) for the bigon $\tau_1\tau_1$ gives
+\begin{equation*}
+\tau_1\tau_2\tau_1\cdot\tau_1=\eta\,\tau_1\tau_2\,y_2 .
+\end{equation*}
+In the second product we first use the triple-point move for the labels $[i],(i),(i)$, which is free by part (4) of Definition~\ref{def:relation-list}. It gives a bigon $\tau_2\tau_2$ at the top. The black strand of this bigon is in position $3$. By (c), and because $y_3$ commutes with $\tau_1$,
+\begin{equation*}
+\tau_2\tau_1\tau_2\cdot\tau_1=\tau_2\tau_2\,\tau_1\tau_2=\eta\,y_3\,\tau_1\tau_2=\eta\,\tau_1\,y_3\,\tau_2 .
+\end{equation*}
+
+\psg{4.5-17}
+The two strands that cross in $\tau_2$ are now black with label $(i)$, so $\tau_2y_2-y_3\tau_2=\hbar$ by (g). Hence
+\begin{equation*}
+B\,\tau_1=\eta\,\tau_1(\tau_2y_2-y_3\tau_2)-\eta\hbar\,\tau_1=0 .
+\end{equation*}
+By condition (2), $B=0$. Figure~\ref{fig:braid-with-red-proof} shows this computation. Each diagram is read from bottom to top. The step between line 2 and line 3 is the free triple-point move. Line 4 follows from relation (g). It implies line 3, line 3 implies line 2, and line 2 implies line 1, which is relation (e).
+
+\psg{4.5-18}
+\begin{figure}
+\drawing{braid-red-proof}
+\caption{Relation (e) of Figure~\ref{fig:KLRW}, for two black strands $(i)$ and a red strand $[i]$, derived from relations (c) and (g) when the crossing of $(i)$ and $[i]$ is not a zero divisor. Each line is one equation between diagrams, read from bottom to top, and the words between two lines give the reason why the lines are equivalent. Line 1 is relation (e). Line 2 is line 1 composed below with a crossing of $(i)$ and $[i]$, and the implication from line 2 back to line 1 uses the hypothesis on that crossing. Line 4 is relation (g), multiplied by $\eta$ and composed above with a crossing of $(i)$ and $[i]$.}
+\label{fig:braid-with-red-proof}
+\end{figure}
+
+\psg{4.5-19}
+\step{Relation (d), for the arrow $(j)\to(i)$}
+Let the labels at the bottom be $(i),(j),(i)$, and let $B$ be given by the same formula. Relation (d) is $B=0$. We compose from below with the crossing $\tau_1$ from $(j),(i),(i)$ to $(i),(j),(i)$. By (b) for the bigon $\tau_1\tau_1$, and by the free triple-point move for $(j),(i),(i)$ and (b) for the bigon $\tau_2\tau_2$,
+\begin{equation*}
+\begin{aligned}
+\tau_1\tau_2\tau_1\cdot\tau_1&=\eta\,\tau_1\tau_2\,(y_2-y_1),\\
+\tau_2\tau_1\tau_2\cdot\tau_1&=\tau_2\tau_2\,\tau_1\tau_2=\eta\,(y_3-y_2)\,\tau_1\tau_2 .
+\end{aligned}
+\end{equation*}
+In the first product the bigon is at the bottom, where $(j)$ is in position $1$ and the strand $(i)$ of the bigon is in position $2$. In the second product the bigon is at the top, where $(j)$ is in position $2$ and the strand $(i)$ of the bigon is in position $3$. The dot on $(i)$ has the sign $+$, because $(i)$ is the head of the arrow.
+
+\psg{4.5-20}
+A dot on $(j)$ passes through the crossing $\tau_1$, whose strands have different labels, and it is not on the strands of $\tau_2$. So $y_2\,\tau_1\tau_2=\tau_1\,y_1\,\tau_2=\tau_1\tau_2\,y_1$, and the two terms with a dot on $(j)$ cancel. What remains is the expression of Step 1,
+\begin{equation*}
+B\,\tau_1=\eta\,\tau_1(\tau_2y_2-y_3\tau_2)-\eta\hbar\,\tau_1=0,
+\end{equation*}
+by (g) for the two strands $(i)$. By condition (3), $B=0$. Figure~\ref{fig:braid-iji-proof} shows this computation. The step between line 2 and line 3 is the free triple-point move, and the two terms with a dot on $(j)$ cancel in line 4. Line 5 follows from relation (g), and each line implies the line above it.
+
+\psg{4.5-21}
+\begin{figure}
+\drawing{braid-iji-proof}
+\caption{Relation (d) of Figure~\ref{fig:KLRW}, for two strands $(i)$ and a strand $(j)$ with an arrow $(j)\to(i)$, derived from relations (b) and (g) when the crossing of $(j)$ and $(i)$ is not a zero divisor. Each line is one equation between diagrams, read from bottom to top, and the words between two lines give the reason why the lines are equivalent. Line 1 is relation (d). Line 2 is line 1 composed below with a crossing of $(j)$ and $(i)$, and the implication from line 2 back to line 1 uses the hypothesis on that crossing. Line 5 is relation (g), multiplied by $\eta$ and composed above with a crossing of $(j)$ and $(i)$. For an arrow $(i)\to(j)$ the sign of $\eta$ changes in every line.}
+\label{fig:braid-iji-proof}
+\end{figure}
+
+\psg{4.5-22}
+\step{Relation (d), for the arrow $(i)\to(j)$}
+Now both bigons have the opposite sign by (b), and relation (d) is $B'=0$ with
+\begin{equation*}
+B'=\tau_1\tau_2\tau_1-\tau_2\tau_1\tau_2+\eta\hbar .
+\end{equation*}
+The computation of Step 2 gives $B'\,\tau_1=-\eta\,\tau_1(\tau_2y_2-y_3\tau_2)+\eta\hbar\,\tau_1=0$. By condition (3), $B'=0$.
+
+\psg{4.5-23}
+So $\psi$ annihilates all relations of Definition~\ref{def:relation-list}. By Lemma~\ref{l:presentation}, $\mathrm{KLRW}$ is the quotient of $\mathrm{FreeElem}$ by these relations. So $\psi$ descends to $\mathrm{KLRW}$.
+\end{proof}
+
+\psg{4.5-24}
+\begin{proposition}[Recognition of KLRW]\label{p: KLRW recog}
+Let $\acal$ be a $\C[\eta,\hbar]$-linear category with objects $\ccal$ whose morphism spaces $\Hom_{\acal}(c_1,c_2)$ are free $\C[\eta,\hbar]$-modules. We assume the following.
+\begin{enumerate}
+\item The morphism spaces $\Hom_{\acal}(c_1,c_2)$ have an exhausting increasing filtration by $\C[\eta,\hbar]$-submodules $\fcal_k\Hom_{\acal}(c_1,c_2)$, $k\in\Z_{\ge0}$, compatible with composition, and the identities lie in $\fcal_0$.
+\item For all $c_1,c_2\in\ccal$ and $k\ge0$ an isomorphism of $\C[\eta,\hbar]$-modules is given:
+\begin{equation*}
+\Psi_k:\mathrm{gr}^{\fcal}_k\Hom_{\acal}(c_1,c_2)\cong\C[\eta,\hbar]\cdot\pcal_k(c_1,c_2).
+\end{equation*}
+\item With the identification of Lemma~\ref{lm:GrKLRW}, the $\Psi_k$ define an isomorphism of graded categories
+\begin{equation*}
+\Psi:\mathrm{gr}(\acal)\cong\mathrm{gr}(\mathrm{KLRW}).
+\end{equation*}
+\item There is a $\C[\eta,\hbar]$-linear functor
+\begin{equation*}
+\psi:\mathrm{KLRW}\to\acal,
+\end{equation*}
+the identity on objects, that respects the filtration, and $\mathrm{gr}\,\psi=\Psi^{-1}$.
+\end{enumerate}
+Then $\psi$ is an equivalence of categories.
+\end{proposition}
+
+\psg{4.5-25}
+\begin{proof}
+We apply Lemma~\ref{lm: filtered isom} to $\psi:\mathrm{KLRW}\to\acal$ with $R=\C[\eta,\hbar]$. The filtration of $\mathrm{KLRW}$ is exhausting and indexed by $\Z_{\ge0}$, its composition is compatible with the filtration by Lemma~\ref{lm:composition-filtered}, and the identities lie in $\fcal_0$, because they are diagrams without crossings. The filtration of
+$\acal$ has these properties by (1). By (3) and (4), $\mathrm{gr}\,\psi=\Psi^{-1}$ is an isomorphism. So $\psi$ is an equivalence. Since it is the identity on objects, it is an isomorphism of categories.
+\end{proof}
+
+\psg{4.5-26}
+The hypotheses are listed in the order in which Section 8 verifies them. Corollary~\ref{stage 2: graded level} gives an isomorphism $\mathrm{gr}(\mathrm{KLRW})\cong\mathrm{gr}(\acal)$ before the functor $\psi$ is constructed. On the basis diagrams it agrees with $\mathrm{gr}\,\psi$ up to signs. So $\mathrm{gr}\,\psi$ is an isomorphism too, and
+Section 8 takes $\Psi=(\mathrm{gr}\,\psi)^{-1}$. The proof does not use that the morphism spaces of $\acal$ are free. Their freeness follows from (1) and (2), because a module with an exhausting filtration indexed by $\Z_{\ge0}$ is free if all
+its graded pieces are free.
+
+\psg{4.5-27}
+In Section 8, $\acal$ is the category of the Lagrangians $\tcal_c$, and $\fcal_k$ is defined by the number of crossings of equal labels. The functor $\psi$ is first defined on $\mathrm{FreeElem}$. Condition (1) of Lemma~\ref{lm: short-cut} is checked for each relation. Conditions (2) and (3) are then obtained as follows. Let $X$ be an elementary diagram with a crossing of type $(i)$-$[i]$ or $(i)$-$(j)$. By
+Proposition~\ref{p:gr-category}(2) it is not a zero-divisor in $\mathrm{gr}(\mathrm{KLRW})$. The isomorphism of Corollary~\ref{stage 2: graded level}, whose construction does not use $\psi$, sends the class of $X$ to the class of $\psi(X)$. So the class of $\psi(X)$ is not a zero-divisor in $\mathrm{gr}(\acal)$, and by Lemma~\ref{l:filtered-zero-divisor} $\psi(X)$ is not a zero-divisor in $\acal$. By
+Lemma~\ref{lm: short-cut}, $\psi$ descends to $\mathrm{KLRW}$, and Proposition~\ref{p: KLRW recog} applies.

@@ -1,0 +1,43 @@
+{
+ "name": "degenerations-two",
+ "alt": "Four rows, one for each of the cases (36) and (25) on the y cylinder and (36) and (14) on the u cylinder, each showing a chain of three disks, the image of its boundary on three pairs of Lagrangians, and the two triangles and the middle region into which the image breaks.",
+ "steps": [
+  {
+   "text": "The squares are the nodes $a$ and $b$ of the chain of three disks. Points $1$ and $2$ now lie on the left line of $\\mathcal T_2$ and points $4$ and $5$ on the right one, the reverse of Figure 16.",
+   "light": [
+    "mark",
+    "lagtwo"
+   ]
+  },
+  {
+   "text": "In (a) the corners $3,a,6,b$ of the middle disk all lie on $\\mathcal T_1\\cap\\mathcal T_3$, so $\\mathcal T_2$ does not enter. The quadrilateral is the same as in Figure 16(a). In (c) the middle disk $(3a6b)$ is likewise the region of Figure 16(d).",
+   "light": [
+    "mark",
+    "lagone",
+    "lagthree"
+   ]
+  },
+  {
+   "text": "In (b) both nodes lie on $\\mathcal T_2\\cap\\mathcal T_3$, and the middle disk is the quadrilateral $(2a5b)$. The one-parameter family of maps to $\\mathcal D\\times\\mathbb C^*_y$ therefore ends at $(25)_y$, where that for $t_1\\circ s$ ends at $(14)_y$.",
+   "light": [
+    "mark",
+    "lagtwo",
+    "lagthree"
+   ]
+  },
+  {
+   "text": "In (c) and (d) the middle disk covers the end $u=\\infty$, the image of $q$. It has two corners with interior angle greater than $\\pi$, at $3$ and $6$ in (c) and at $1$ and $a$ in (d).",
+   "light": [
+    "disk",
+    "diskedge"
+   ]
+  },
+  {
+   "text": "For $s\\circ t_2$ the family for $y$ ends on the sides $(36)$ and $(25)$ of the hexagon, and the family for $u$ on $(36)$ and $(14)$. Compared with $t_1\\circ s$, the sides $(14)$ and $(25)$ are exchanged. The ends on $(36)$ are the same for both compositions, because the middle disk $(3a6b)$ involves only $\\mathcal T_1$ and $\\mathcal T_3$ and has the same image. With the order of these ends fixed, the exchange of the other two sides makes the two intersection numbers in Figure 18 differ by one.",
+   "light": [
+    "ink",
+    "mark"
+   ]
+  }
+ ]
+}

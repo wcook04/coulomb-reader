@@ -1,0 +1,49 @@
+# Builds the Lean files as anyone would after cloning the repository: Mathlib from its build cache, Tau Ceti from its public cache as far as that
+# has the pinned commit, and the rest from source. Every warning is an error. The last step lists the axioms that the theorems use.
+name: lean
+on:
+  push:
+    branches: [main]
+    paths: ["lean/**", "tools/axioms.lean", ".github/workflows/lean.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lean
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    defaults:
+      run:
+        shell: bash
+        working-directory: lean
+    env:
+      LAKE_ARTIFACT_CACHE: "true"
+      LAKE_RESTORE_ARTIFACTS: "true"
+    steps:
+      - uses: actions/checkout@v7
+      - name: make room for Mathlib
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+      - name: install elan
+        run: |
+          curl -sSfL --retry 5 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib from its build cache
+        run: lake exe cache get
+      # The addresses are those that FormalCommons/symplectic-geometry uses (.github/tauceti-cache.sh). Without an answer Lake compiles the modules.
+      - name: Tau Ceti from its build cache
+        continue-on-error: true
+        run: |
+          printf '%s\n' 'cache.defaultService = "tauceti-public"' '[[cache.service]]' 'name = "tauceti-public"' 'kind = "s3"' \
+            'artifactEndpoint = "https://cache.taucetiproject.org/artifacts"' 'revisionEndpoint = "https://cache.taucetiproject.org/revisions"' > "$RUNNER_TEMP/lake-cache.toml"
+          LAKE_CONFIG="$RUNNER_TEMP/lake-cache.toml" timeout 10m lake cache get --service tauceti-public --repo TauCetiProject/TauCeti --package TauCeti --mappings-only --max-revs=500
+          echo "LAKE_CONFIG=$RUNNER_TEMP/lake-cache.toml" >> "$GITHUB_ENV"
+      - name: build every file of CoulombFloer
+        run: lake build --wfail
+      - name: the axioms that the theorems use
+        run: |
+          (echo "import Lean"; ls CoulombFloer/*.lean | sed -E 's#/#.#; s#(.*)\.lean#import \1#'; cat ../tools/axioms.lean) > "$RUNNER_TEMP/axioms.lean"
+          lake env lean "$RUNNER_TEMP/axioms.lean"

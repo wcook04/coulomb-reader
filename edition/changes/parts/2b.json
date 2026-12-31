@@ -1,0 +1,452 @@
+{
+ "2.4-1": {
+  "from": [
+   "o2.4-1"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Says what the section proves, where it is used, and which assumptions on $G$ hold."
+ },
+ "2.4-2": {
+  "from": [
+   "o2.4-1"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Recalls the notation of Section 2.1 that this section uses, and separates $\\mathcal O=\\mathbb C[[t]]$ from the ring of functions $\\mathcal O(X)$."
+ },
+ "2.4-3": {
+  "from": [
+   "o2.4-1"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The change of base in words. The product on $K^T(R_{G,N})$ is named, since the next lemma takes the spectrum of this ring."
+ },
+ "2.4-4": {
+  "from": [
+   "o2.4-2"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The map $\\widetilde\\mu$ is defined, and the statement now says that the Weyl group acts with quotient $\\mathcal M^\\times(G,N)$."
+ },
+ "2.4-5": {
+  "from": [],
+  "kinds": [
+   "added step",
+   "reference made exact"
+  ],
+  "why": "The cited Lemma 5.3 is stated in equivariant homology. This gives the K-theoretic form for products of groups $GL_d$, the case that later sections use."
+ },
+ "2.4-6": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The same isomorphism for groups that are not products of $GL_d$, with the place in the literature: Proposition 4.1 of Merkurjev's article, and Proposition 2.21 there for the diagonal of $G/B$. Later sections do not use this case."
+ },
+ "2.4-7": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Applies the isomorphism to $R_{G,N}$ and explains the action of the Weyl group."
+ },
+ "2.4-8": {
+  "from": [
+   "o2.4-3"
+  ],
+  "kinds": [
+   "reworded",
+   "correction"
+  ],
+  "why": "The locus $y^\\chi=1$ is a subtorus only for a primitive character; for $SL_2$ and its root it has two components. For the quivers of the paper every such character is primitive. The weight $0$ is left out, since it would give all of $T$. Weights are written $\\xi$, as in Proposition 2.4, because $w$ and $W$ denote Weyl group elements. The word downstairs, which the paper uses in $T$ and in $T/W$, is kept for $T/W$."
+ },
+ "2.4-9": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Lists the hyperplanes of a quiver and says where the parameters $a_{i,\\beta}$ of Definition 1.1 enter."
+ },
+ "2.4-10": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Introduces the two smallest cases."
+ },
+ "2.4-11": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The smallest matter hyperplane, with its two fibers and the two ways in which a curve can cross it. The proof of Theorem 3.11 uses this case."
+ },
+ "2.4-12": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The smallest root hyperplane: equation and fibers of the unfolded branch of $GL_2$."
+ },
+ "2.4-13": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "Proof of the equation from Proposition 2.5, first part."
+ },
+ "2.4-14": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "Proof of the equation, second part. Proposition 2.5 describes the invariant ring, and the unfolded ring has to be recovered from it."
+ },
+ "2.4-15": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The quotient by the Weyl group in coordinates."
+ },
+ "2.4-16": {
+  "from": [
+   "o2.4-6"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added",
+   "moved"
+  ],
+  "why": "The definition of $G_\\alpha$, moved before its first use. The word connected is added: in $GL_4$ the subgroup $GL_2\\times(\\mathbb C^*)^2$ and its extension by the permutation of the last two coordinates have the same roots."
+ },
+ "2.4-17": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Case 2 of Proposition 2.15 refers for coordinates to Proposition 2.5, which describes the ring of invariants. This lemma gives the ring of the unfolded branch."
+ },
+ "2.4-18": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof, first part: the coroot is primitive, so $G_\\alpha$ satisfies the assumption on the fundamental group."
+ },
+ "2.4-19": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof, continued: the reflection and the decomposition into invariants."
+ },
+ "2.4-20": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof, second part."
+ },
+ "2.4-21": {
+  "from": [
+   "o2.4-4"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Says what the notation is for."
+ },
+ "2.4-22": {
+  "from": [
+   "o2.4-5"
+  ],
+  "kinds": [
+   "reworded",
+   "correction"
+  ],
+  "why": "$X_O$ is defined as $X\\setminus\\bigcup_iD_i$, which is how the paper describes it in the sentence after its definition. The printed formula $X_O=\\bigcap_iU(D_i^o)$ gives this set for $n\\geq2$. For one divisor, as for $GL_2$ with $N=0$, it gives $X\\setminus D_1^{sing}$. The set $X_o$ is written $X_{\\leq1}$, because $T_o$ has another meaning in Section 7. The notation $D_i^{sm}$ is not used later and is omitted. The definition does not ask for transverse intersections, which its formulas do not use."
+ },
+ "2.4-23": {
+  "from": [
+   "o2.4-5"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Describes the two open sets in words."
+ },
+ "2.4-24": {
+  "from": [
+   "o2.4-6"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says how the definition is applied to $T$: each hyperplane is listed once, although $\\alpha$ and $-\\alpha$ define the same one."
+ },
+ "2.4-25": {
+  "from": [
+   "o2.4-6"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "States a condition under which the hyperplanes are transverse, checks it for quivers, and says what remains true without it. Proposition 2.15 does not need it."
+ },
+ "2.4-26": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Extends the abelianization map to the unfolded branch, so that the isomorphisms of Proposition 2.15 can be compared."
+ },
+ "2.4-27": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Gives the reason why $x^\\lambda$ and $y^\\xi$ are rational functions on every unfolded branch."
+ },
+ "2.4-28": {
+  "from": [
+   "o2.4-6"
+  ],
+  "kinds": [
+   "reworded",
+   "correction",
+   "reference made exact"
+  ],
+  "why": "In case 3 the $w$-weight space alone is not enough when $-w$ is also a weight: $N=\\mathbb C_1\\oplus\\mathbb C_{-1}$ gives $(1-y^{-1})(1-y)$. For the quivers of this paper the printed formula is correct. The reduction near a hyperplane is in Section 5 of the reference, not in Section 6. The isomorphisms are named through the map $ab$."
+ },
+ "2.4-29": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Compares the corrected case 3 with the printed one."
+ },
+ "2.4-30": {
+  "from": [],
+  "kinds": [
+   "added step",
+   "reference made exact"
+  ],
+  "why": "The paper gives a reference and no proof, and the reference treats homology. The proof in K-theory is an addition of this edition."
+ },
+ "2.4-31": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Step 1: the statement on fixed points, and what it is used for."
+ },
+ "2.4-32": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Step 1: how the points of the affine Grassmannian are written."
+ },
+ "2.4-33": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Step 1, for the affine Grassmannian and for $R_{G,N}$."
+ },
+ "2.4-34": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Step 2, first part: the localization theorem in equivariant K-theory for spaces that may be singular, with its place in the literature and the reason for it."
+ },
+ "2.4-35": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Step 2, second part: the comparison of $G$ and $G'$ by localization."
+ },
+ "2.4-36": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Step 3: the matter factors that are removed are invertible on the open set."
+ },
+ "2.4-37": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Step 4: near a root hyperplane the representation can be replaced by $0$."
+ },
+ "2.4-38": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Step 5: the isomorphisms respect products and the coordinates $(x,y)$."
+ },
+ "2.4-39": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says which functions agree on the two sides and which change by a factor."
+ },
+ "2.4-40": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The two kinds of model written for a quiver, as they are used in the proof of Theorem 3.11."
+ },
+ "2.4-41": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says which coordinates remain invertible near the hyperplane of an arrow, and which one acquires a pole."
+ },
+ "2.5-1": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says what the deformation is used for in Section 3."
+ },
+ "2.5-2": {
+  "from": [
+   "o2.5-1"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The parameter $\\beta$ is written $a$, as in Definition 1.1. The hypothesis on $T_F$ is one sentence."
+ },
+ "2.5-3": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Explains why the fiber over $a=1$ is the undeformed branch, and recalls the basis that is used."
+ },
+ "2.5-4": {
+  "from": [
+   "o2.5-2"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Recalls the exponent $d(k,l)$."
+ },
+ "2.5-5": {
+  "from": [
+   "o2.5-3"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The relation $r_0=1$ is written out, as in Proposition 2.4. The algebra, printed as $\\mathcal A_C^\\times$, is written $\\mathcal A^\\times$ as in Section 2.1, and is defined. The weights of $T_F$ are written $\\zeta_i$, because $\\eta$ is a formal parameter."
+ },
+ "2.5-6": {
+  "from": [
+   "o2.5-4"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The comparison with Proposition 2.4 is made precise by applying it to the torus $T\\times T_F$."
+ },
+ "2.5-7": {
+  "from": [
+   "o2.5-4"
+  ],
+  "kinds": [
+   "added step",
+   "reference made exact"
+  ],
+  "why": "Shows that the list of relations is complete, and says that the reference treats homology."
+ },
+ "2.5-8": {
+  "from": [
+   "o2.5-5"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The paper says that $T_F$ acts canonically. The action is written out, because the formula depends on it. In the convention of Proposition 2.17 the printed formula, which is kept, belongs to $(a\\cdot v)_i=a_i^{-1}v_i$. This is the action on $\\mathrm{Hom}(\\mathbb C^2,\\mathbb C)$ through the source, as for the framing in Section 3. The action $(a\\cdot v)_i=a_iv_i$ would give $a_i^{-1}$ in place of $a_i$. The representation has one name, and $u,v$ are written $r_1,r_{-1}$, because $u$ is a coordinate in Theorem 1.2. The title names the points of the quiver."
+ },
+ "2.5-9": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says what the deformation does to the singular point and to the hyperplane."
+ },
+ "2.5-10": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Section 3 uses the local models for the deformed branch, where the hyperplanes of the framing have moved. The paper states them only for the undeformed branch."
+ },
+ "2.5-11": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "After the deformation several matter hyperplanes can have the same character. The condition for transverse intersections is stated for this case."
+ },
+ "2.5-12": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof, by the argument for Proposition 2.15."
+ },
+ "2.5-13": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof, last step: the three rings that are compared."
+ },
+ "2.5-14": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Introduces the example."
+ },
+ "2.5-15": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "All three cases of the local description in one example, with the changes of coordinates."
+ },
+ "2.5-16": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "Connects the charts with the zeros and poles of the coordinates $u$ of Theorem 1.2."
+ }
+}

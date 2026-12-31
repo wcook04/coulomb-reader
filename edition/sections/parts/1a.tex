@@ -1,0 +1,135 @@
+\section{Introduction}
+
+\psg{1-1}
+This article relates two categories. The first is algebraic. Its morphisms are strand diagrams on a cylinder, modulo local relations. It is the
+cylindrical version of the quiver Hecke category, also called the KLRW category, which is used to categorify quantum groups and leads to homological
+invariants of links. The second is geometric. Its morphisms are Floer cohomology groups of Lagrangian submanifolds of a multiplicative Coulomb branch. We
+embed the first category in the second (Theorem~\ref{main theorem}). The embedding sends a configuration of points on a circle to an explicit Lagrangian,
+and it turns the composition of strand diagrams into a count of holomorphic triangles.
+
+\psg{1-2}
+\textbf{The KLRW category.} Let $\Gamma$ be a finite directed graph with no edge from a vertex to itself and at most one edge, in either direction, between
+any two vertices. Choose a natural number $d_i\ge 0$ for each vertex $i$, and a finite set $F$ of points on the line $\R$, each labeled by a vertex of
+$\Gamma$. The set $F$ may be empty. We draw its points in red, and we write $m_i$ for the number of points of $F$ labeled $i$. The KLRW category
+$\mathcal C_{\Gamma,\vec d,F}$ is defined as follows.
+
+\psg{1-3}
+\begin{itemize}
+\item An object is a set $c$ of distinct points on the line, none of them in $F$, of which $d_i$ are labeled by the vertex $i$. We draw these points in
+black and call $c$ a \emph{configuration of black points}.
+\item A morphism from $c_1$ to $c_2$ is a linear combination, with coefficients in $\C[\hbar,\eta]$, of strand diagrams in the strip $\R\times[0,1]$. Here
+$\hbar$ and $\eta$ are formal parameters. The black strands of a diagram join the points of $c_1$ at the bottom to the points of $c_2$ at the top and
+preserve labels. The red strands are the vertical lines $\{x\}\times[0,1]$ with $x\in F$.
+\item Every strand meets every horizontal line exactly once. Two strands cross transversely, and no three strands meet in a point. A black strand may
+carry dots, which lie away from the crossings.
+\item The composition $D_{23}\circ D_{12}$ is the diagram $D_{23}$ stacked on top of the diagram $D_{12}$.
+\end{itemize}
+
+\psg{1-4}
+Diagrams are taken up to isotopies through diagrams of this kind, and modulo the local relations in Figure~\ref{fig:KLRW}. In the figures, $(i)$ marks a
+black strand labeled $i$, and $[i]$ marks a red strand labeled $i$. The parameter $\eta$ appears where a strand crosses a red strand of its own label, or
+a strand whose label is joined to its own by an arrow, and crosses back. The parameter $\hbar$ appears where a dot passes through a crossing of two
+strands with the same label. The product $\eta\hbar$ appears in (d) and (e), where a strand with an
+adjacent label, or a red strand with the same label, moves across a crossing of two strands with the same label.
+
+\psg{1-5}
+\begin{figure}
+\drawing{rel-a}\drawing{rel-b}\drawing{rel-c}\drawing{rel-d}\drawing{rel-e}\drawing{rel-f}\drawing{rel-g}
+\caption{The nontrivial relations: (a) bigon, (b) bigon with neighbor, (c) bigon with red, (d) braid with neighbor, (e) braid with red, (f) dot passes crossing, (g) another dot passes crossing. In (b) and (d) there is an arrow $(j)\to(i)$. If the arrow is $(i)\to(j)$, the right-hand
+sides of (b) and (d) are multiplied by $-1$. Relation (c) also holds when the black strand starts on the left of the red strand.}
+\label{fig:KLRW}
+\end{figure}
+
+\psg{1-6}
+In all other cases strands and dots move freely:
+\begin{itemize}
+\item a dot passes through a crossing of its strand with a red strand, or with a black strand of a different label;
+\item two strands that cross twice are pulled apart when both are black with different labels not joined by an arrow, or when one is black, the other is
+red, and their labels differ;
+\item a strand moves across the crossing of two other strands, except in the two cases (d) and (e), where the correction term appears.
+\end{itemize}
+Relation (b) can be read without a choice of sides: the double crossing of two strands whose labels are joined by an arrow equals $\eta$ times the
+difference of two vertical diagrams, the one with a dot on the strand at the head of the arrow minus the one with a dot on the strand at its tail.
+
+\psg{1-7}
+\textbf{The cylindrical category.} We study the category $\mathcal C^{cyl}_{\Gamma,\vec d,F}$, which is defined in the same way with the line $\R$ replaced
+by a circle and the strip by the cylinder $S^1\times[0,1]$. The set $F$ now lies on the circle, and strands may wind around the cylinder. All relations are
+local, so they are the same once left and right are fixed on the cylinder: in all pictures the argument on the circle increases to the left. With the opposite orientation (f) and (g) change the sign of $\hbar$, and (d) and (e) change sign, while (a), (b) and (c) are symmetric. Multiplying each diagram by $-1$ for every crossing of two strands with the same label restores the relations, so the category is isomorphic. From now on $\mathrm{KLRW}$ denotes this cylindrical category.
+
+\psg{1-8}
+The smallest example shows the effect of a red point. Let $\Gamma$ be one vertex, let $d=1$, and let $F$ be one point. The circle without the red point
+is an interval, so all objects are isomorphic. A diagram is \emph{taut} if no two lifts of its strands to the universal cover of the
+cylinder cross twice (Section~\ref{s:KLRW}). A taut diagram from $c$ to $c$ has one black strand. It is determined by the number of times that it winds around the cylinder and by the number of its dots. Let $v_+$ and $v_-$ be the strands without dots that wind once in the positive
+and once in the negative direction, and let $\delta$ be the vertical strand with one dot. In $v_-\circ v_+$ the strand crosses the red strand and crosses
+back. Relation (c) replaces the double crossing by $\eta$ times a dot, so
+\begin{equation*}
+v_-\circ v_+=v_+\circ v_-=\eta\,\delta,\qquad \End(c)=\C[\hbar,\eta][\delta,v_+,v_-]/(v_+v_--\eta\,\delta).
+\end{equation*}
+For $\hbar=\eta=1$ this is the polynomial ring $\C[v_+,v_-]$. Example~\ref{smallest case} finds the same ring in Floer cohomology.
+
+\psg{1-9}
+For $\hbar=\eta=1$ and without red points, the categories $\mathcal C_{\Gamma,\vec d,\emptyset}$ categorify the negative half of the quantum group
+$U_{\mathfrak q}(\mathfrak g)$ whose Dynkin diagram is $\Gamma$ \cite[Theorem 1.1]{Khovanov-Lauda-diagrammatics-1},
+\cite[Theorem 8]{Khovanov-Lauda-diagrammatics-2}, \cite[Sections 3.2 and 4.1]{Rouquier-2kac}. Each red point labeled $i$ adds the $i$-th fundamental
+representation as a tensor factor \cite[Proposition 4.39]{Webster}, \cite[Theorem A]{Webster-weighted}. Quotients of these categories categorify the
+irreducible highest weight representations \cite[Theorem 6.2]{Kang-Kashiwara} and their tensor products \cite[Theorem B]{Webster}. For $\Gamma$ of type ADE
+this leads to homological invariants of links in $\R^3$ \cite[Theorem A.1]{Webster}, and the cylindrical categories lead to homological invariants of links
+in $\R^2\times S^1$ labeled with minuscule representations \cite[Theorem 7.10]{webster2022coherent}. The two agree for links in a ball
+\cite[Theorem 7.11]{webster2022coherent}. The proofs in this article use only the definition by diagrams.
+
+\psg{1-10}
+\textbf{The geometric side.} The same data $(\Gamma,\vec d,F)$ determine a group and two representations:
+\begin{equation}\label{group and rep}
+G:=\prod_{i\in\Gamma}GL(\C^{d_i}),\qquad N_B:=\bigoplus_{(i)\to(j)}\Hom(\C^{d_i},\C^{d_j}),\qquad N_F:=\bigoplus_{i}\Hom(\C^{m_i},\C^{d_i}).
+\end{equation}
+The points of $N_B$ are the representations of the quiver $\Gamma$ with dimension vector $\vec d$, and $G$ acts on them by change of basis. The points of
+$N_B\oplus N_F$ are the representations of the framed quiver $\overline\Gamma$, which has in addition, for each vertex $i$, a framing vertex $[i]$ of
+dimension $m_i$ and an arrow $[i]\to(i)$. The group $G$ does not act on the spaces at the framing vertices.
+
+\psg{1-11}
+Braverman, Finkelberg and Nakajima \cite{BFN} attach to a complex reductive group $G$ and a representation $N$ two affine algebraic varieties, the
+additive Coulomb branch $\ACB(G,N)$ and the multiplicative Coulomb branch $\MCB(G,N)$. In physics they describe vacua of a three-dimensional $N=4$ gauge
+theory and of the corresponding four-dimensional theory on a circle \cite[Appendix B.1]{aganagic-knot-2}, \cite[Remark 3.9(2)]{BFN-slice}. Their rings of
+functions are the equivariant Borel--Moore homology and the equivariant K-theory of a space of triples, with the convolution product
+(Section~\ref{s:general-CB}). Both have twice the rank of $G$ as their dimension. The additive one is holomorphic symplectic on its smooth locus
+\cite[Proposition 6.15]{BFN}, the multiplicative one at least on a dense open subset. Let $T\subset G$ be a maximal torus, $\mathfrak t$ its Lie algebra and
+$W$ the Weyl group. There are maps $\ACB(G,N)\to\mathfrak t/W$ and $\MCB(G,N)\to T/W$. The additive Coulomb branches and their resolutions include slices in
+affine Grassmannians, cotangent bundles of flag varieties of $GL_n$, and Hilbert schemes of points on $A_n$ surfaces \cite[Section 1]{webster2019coherent},
+\cite[Appendix A]{webster2022coherent}.
+
+\psg{1-12}
+For $G=(\C^*)^n$ and $N=0$ the multiplicative Coulomb branch is $T^\vee\times T$, where $T^\vee$ is the dual torus. In general, $\MCB(G,N)$ agrees with
+$(T^\vee\times T)/W$ over the complement of finitely many hypersurfaces in $T/W$. The roots of $G$ and the weights of $N$ determine these hypersurfaces, and
+they determine how the fibers $T^\vee$ degenerate over them (Section~\ref{s:general-CB}).
+
+\psg{1-13}
+We write $\MCB(\Gamma,\vec d):=\MCB(G,N_B)$. This space does not depend on the red points. They enter through a function
+$\mathcal W:\MCB(\Gamma,\vec d)\to\C$, the superpotential, in the following way. The Coulomb branch of the framed quiver has a deformation
+$\MCB(G,N_B\oplus N_F)_a$ with a parameter $a=(a_{i,\beta})\in\prod_i(\C^*)^{m_i}$, and $\MCB(\Gamma,\vec d)$ is an open subset of it
+(Proposition~\ref{removing framing}). The function $\mathcal W$ is the restriction of a sum of monopole operators, which are particular functions on the
+deformation. We choose $a$ so that the arguments $\arg a_{i,\beta}$ are the positions of the red points on the circle.
+
+\psg{1-14}
+The purpose of this article is to embed $\mathrm{KLRW}$ in the Fukaya--Seidel category $\Fuk(\MCB(\Gamma,\vec d),\mathcal W)$. The relation between the two
+was proposed in \cite{aganagic-knot-1, aganagic-knot-2, aganagic-icm} and conjectured in \cite[Section 7.5.9]{aganagic-knot-2}, with the superpotential of
+\cite[Appendix B.2.3]{aganagic-knot-2}. Figure~\ref{fig:dictionary} shows how the features of strand diagrams correspond to geometry. It uses two terms of Section~\ref{s:intro-Fuk}.
+The Lagrangian $\mathcal T_c$ is a product of rays, two for each point of $c$: the ray in $\C^*_y$ whose argument is this point, and the ray $u>0$ in $\C^*_u$, where $u$ is a
+coordinate of the fiber $T^\vee$. The \emph{stop} is a point of the circle at $u=\infty$, which a wrapped Lagrangian may not cross.
+
+\psg{1-15}
+\begin{xfigure}
+\drawing{dictionary}
+\caption{Strand diagrams and their counterparts in the Coulomb branch. Each rectangle is a cylinder $\C^*_y$ or $\C^*_u$ cut open: its dashed sides are identified, and
+the argument increases to the left. (a) A configuration $c$ of two black points, and $\mathcal T_c$. The red point is the argument of $a$. (b) A strand from $c_1$ to $c_2$, and an
+intersection point $p$ of $\mathcal T_{c_2}$ with $\mathcal T^w_{c_1}$, a wrapped copy of $\mathcal T_{c_1}$. (c) A strand that crosses a red strand and crosses back, and a
+holomorphic triangle that covers $a$. Its sides lie on the Lagrangians of the bottom, middle and top configurations. The corners $1$ and $2$ are the factors of a product, and $3$ is the product.
+(d) A strand with one dot, and the point $(1)$ of $\mathcal T^w_c\cap\mathcal T_c$. The numbers $(0)$ and $(1)$ count turns around $u=0$. One turn is one dot.}
+\label{fig:dictionary}
+\end{xfigure}
+
+\psg{1-16}
+\textbf{Plan of the article.} Section~\ref{s:general-CB} recalls Coulomb branches. Section~\ref{s:MCB-quiver} computes $\MCB(\Gamma,\vec d)$ and
+$\mathcal W$ in coordinates and proves the cylindrical model, which describes a disk in $\MCB(\Gamma,\vec d)$ by a branched cover of the disk with a map to
+a cylinder and a meromorphic function. Section~\ref{s:KLRW} gives bases for the morphism spaces of $\mathrm{KLRW}$ and criteria that recognize this
+category. Section~5 computes Floer cohomology after the root and matter divisors have been removed. Section~\ref{s:grading} treats gradings. Section~7 puts
+back the matter divisor, and Section~8 puts back the root divisor and proves the main theorem.

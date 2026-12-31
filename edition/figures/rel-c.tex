@@ -1,0 +1,20 @@
+% Relation (c) of Figure 1: the bigon of a black strand (i) and a red strand [i].
+% Adapted from the authors' TikZ code, main.tex:384-396. Same arrangement.
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{figstyle}
+\begin{document}
+\begin{tikzpicture}
+  % left side: the black strand starts to the right of the red strand, passes to its left and returns
+  \draw[red strand] (0,0) -- (0,2);
+  \draw[strand] (0.5,0) to[up] (-0.5,1) to[up] (0.5,2);
+  \redfoot{(0,0)}{i} \foot{(0.5,0)}{i}
+  \sign{(1.2,1)}{=\,\eta}
+  % right side: vertical strands, one dot on the black one
+  \begin{scope}[shift={(2,0)}]
+    \draw[red strand] (0,0) -- (0,2);
+    \draw[strand] (0.5,0) -- (0.5,2);
+    \sdot{(0.5,1)}
+    \redfoot{(0,0)}{i} \foot{(0.5,0)}{i}
+  \end{scope}
+\end{tikzpicture}
+\end{document}

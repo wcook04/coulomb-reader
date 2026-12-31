@@ -1,0 +1,620 @@
+\subsection{Wrapping and Intersections}\label{s:wrapping}
+
+\psg{5.3-1}
+This section defines the wrapped versions $\tcal^w_c$ of the Lagrangians $\tcal_c$ in $(T^\vee\times T_O)/W$, and it labels the intersection points of two of them by weighted
+taut diagrams (Proposition~\ref{p:intersection as diagram}). A weighted taut diagram is a strand diagram without bigons in which each black strand carries an integer $\ge0$
+(Definition~\ref{taut strands diagram}). Each Lagrangian is a product of curves, one in each cylinder $\C^*_y$ or $\C^*_u$. So we find the intersection points in one cylinder at a time, as in Section 5.2.
+Section 5.4 uses the labels to compute the composition.
+
+\psg{5.3-2}
+\textbf{The stop.} We consider the partial wrapping given by the potential
+\begin{equation*}
+\wcal=\sum_{i,\alpha}u_{i,\alpha}:(T^\vee\times T_O)/W\to\C .
+\end{equation*}
+In one factor $\C^*_u$ with $\wcal=u$ the stop is one point of the circle at the end $u=\infty$. Our convention is that it is the point where $\wcal\to+\infty$ along the positive real axis, which is
+$\arg u=0$. The ray $\arg u=0$ of $\tcal_c$ ends there, and a Lagrangian must not end at the stop. So we use the stop of $e^{-\sqrt{-1}\epsilon}\wcal$ with a small $\epsilon>0$. It lies at $\arg u=\epsilon$. We still write $\Fuk(-,\wcal)$ for the category with this stop.
+
+\psg{5.3-3}
+Write $u=e^{\rho+\sqrt{-1}\varphi}$. The symplectic form of this factor is $d\rho\wedge d\varphi=d(\rho\,d\varphi)$. On the circles $\rho=\pm R$ with $R>0$ the form $\rho\,d\varphi$ is $\pm R\,d\varphi$. So the Reeb flow
+at infinity increases $\varphi$ at the end $\rho=+\infty$ and decreases $\varphi$ at the end $\rho=-\infty$, and a positive isotopy moves the ends of a curve in these directions. The end of a wrapped ray at $u=\infty$ therefore moves from
+$\varphi=0$ toward the stop at $\varphi=\epsilon$ and never passes it. At the end $u=0$ there is no stop, and the curve can turn any number of times. In a factor $\C^*_y$ there is no stop at either end.
+
+\psg{5.3-4}
+\begin{xdefinition}[Wrapped versions of $\tcal_c$]\label{def:wrapped}
+Let $c=\{\theta_{i,\alpha}\}$ be a black points configuration with a numbering of its points. A \emph{wrapped version} $\tcal_c^w$ of $\tcal_c$ is the image in $(T^\vee\times T_O)/W$ of a
+product of curves $\tcal^w_{c,u_{i,\alpha}}\subset\C^*_{u_{i,\alpha}}$ and $\tcal^w_{c,y_{i,\alpha}}\subset\C^*_{y_{i,\alpha}}$. These curves are obtained from the rays $\arg u_{i,\alpha}=0$ and $\arg y_{i,\alpha}=\theta_{i,\alpha}$
+by an isotopy such that at every time:
+\begin{enumerate}
+\item each curve is a section of $\log|\cdot|$ whose argument is constant near both ends;
+\item the argument at the end $\infty$ never decreases, and the argument at the end $0$ never increases;
+\item the product lies in $T^\vee\times T_O$;
+\item the argument of each $u$-curve at the end $\infty$ is less than $\epsilon$.
+\end{enumerate}
+The isotopy is part of the data of $\tcal^w_c$.
+\end{xdefinition}
+
+\psg{5.3-5}
+Condition (3) concerns only the $y$-curves. It says that two $y$-curves of $\tcal^w_c$ are disjoint if their labels are equal or joined by an arrow, and that no $y$-curve with label $i$ contains
+a point $a_{i,\beta}$. A different numbering of $c$ permutes the factors and gives the same Lagrangian $\tcal^w_c$.
+
+\psg{5.3-6}
+\textbf{The order.} Let $\tcal^w_{c_1}$ and $\tcal^w_{c_2}$ be wrapped versions of $\tcal_{c_1}$ and $\tcal_{c_2}$. We write $\tcal^w_{c_1}>\tcal^w_{c_2}$ if for each vertex $i$ and all
+$\alpha,\beta\in\{1,\dots,d_i\}$
+\begin{equation*}
+\tcal^w_{c_1,y_{i,\alpha}}>\tcal^w_{c_2,y_{i,\beta}}\qquad\text{and}\qquad\tcal^w_{c_1,u_{i,\alpha}}>\tcal^w_{c_2,u_{i,\beta}}
+\end{equation*}
+in the sense of Definition~\ref{def:positive}: the curves are transverse, and at each intersection point the argument of the first minus the argument of the second has positive derivative in $\log|\cdot|$. We write
+$\tcal^w_{c_1}>\dots>\tcal^w_{c_n}$ if $\tcal^w_{c_k}>\tcal^w_{c_l}$ for all $k<l$. Curves with different labels are not compared, because an intersection point pairs only curves with the same label.
+
+\psg{5.3-7}
+If $\tcal^w_{c_1}>\tcal^w_{c_2}$, every intersection point of the two Lagrangians has degree $0$ in $CF(\tcal^w_{c_1},\tcal^w_{c_2})$. In each factor $\C^*$ the degree is $0$ by the definition of the order. The degrees are defined by the
+product form $\Omega$ of \eqref{hol vol T}, so the degree in the product is the sum of the degrees in the factors.
+
+\psg{5.3-8}
+\textbf{Cofinal sequences.} A sequence $\tcal_c^{(1)},\tcal_c^{(2)},\dots$ of wrapped versions, each obtained from the one before by continuing the isotopy, is called \emph{cofinal} if
+$\tcal_c^{(N')}>\tcal_c^{(N)}$ for $N'>N$ and if the arguments at the ends have the following limits. For each $y$-curve they tend to $+\infty$ at $y=\infty$ and to $-\infty$ at $y=0$. For each $u$-curve
+they tend to $\epsilon$ at $u=\infty$ and to $-\infty$ at $u=0$. Here arguments are real numbers that are followed along the isotopy.
+
+\psg{5.3-9}
+\textbf{A standard sequence.} We now construct a cofinal sequence. All $y$-curves are rotated by the same function $h_t$ of $\log|y|$, where $t\ge0$ is the time of the isotopy. This function is a sum of two terms. The large term makes $t$ full
+turns at each end of the cylinder, and it is $0$ near the red points, so that no curve is turned across a red point. The small term separates the ends of curves that start at the same angle, and it makes such curves meet
+transversely. All $u$-curves are rotated by a similar function $h_t^-$ of $\log|u|$, whose large term makes turns only on the side of $u=0$.
+
+\psg{5.3-10}
+Fix finitely many configurations, and let $\delta_0\in(0,\epsilon)$ be smaller than the distance on the circle between any two distinct points of these configurations and of $F$. We choose the following functions.
+\begin{itemize}
+\item Let $I\subset\R$ be a nonempty bounded open interval that contains all $\log|a_{i,\beta}|$. Let $\chi_1:\R\to[-1,1]$ be smooth and nondecreasing, equal to $-1$ near $-\infty$, to $0$ on $I$ and to $1$ near $+\infty$. Let
+$\chi_1^-=\min(\chi_1,0)$, which is again smooth. These functions give the large terms.
+\item Let $\chi_0:\R\to[-1,1]$ be smooth and nondecreasing, equal to $-1$ near $-\infty$ and to $1$ near $+\infty$, such that $\chi_0'>0$ exactly on an open interval that contains $I$ and the support of $\chi_1'$. It gives the small terms.
+\item Let $b(t)$ and $b^-(t)$ be smooth functions of $t\ge0$ with positive bounded derivatives, $b(0)=b^-(0)=0$, $b(t)<\delta_0$, and $b^-(t)$ tending to $\epsilon$. They are the sizes of the small terms.
+\end{itemize}
+
+\psg{5.3-11}
+For $t\ge0$ put
+\begin{equation*}
+h_t=2\pi t\,\chi_1+b(t)\,\chi_0,\qquad h_t^-=2\pi t\,\chi_1^-+b^-(t)\,\chi_0 .
+\end{equation*}
+Let $\tcal_c^{(t)}$ be the image of the product of the curves
+\begin{equation*}
+\arg y_{i,\alpha}=\theta_{i,\alpha}+h_t(\log|y_{i,\alpha}|),\qquad\arg u_{i,\alpha}=h^-_t(\log|u_{i,\alpha}|).
+\end{equation*}
+For $t=0$ this is $\tcal_c$.
+
+\psg{5.3-12}
+\begin{xlemma}[The standard sequence]\label{standard wrapping}
+Each $\tcal_c^{(t)}$ is a wrapped version of $\tcal_c$. If $c_1$ and $c_2$ are among the chosen configurations and $N'>N\ge0$ are integers, then $\tcal^{(N')}_{c_1}>\tcal^{(N)}_{c_2}$. For each chosen $c$ the sequence
+$\tcal_c^{(1)},\tcal_c^{(2)},\dots$ is cofinal.
+\end{xlemma}
+
+\psg{5.3-13}
+\begin{proof}
+At the ends $h_t$ has the values $\pm(2\pi t+b(t))$, and $h_t^-$ has the values $-(2\pi t+b^-(t))$ and $b^-(t)<\epsilon$. This gives (1), (2) and (4) of Definition~\ref{def:wrapped} and the limits. For (3), two $y$-curves
+of the same $c$ are rotated by the same angle at equal $|y|$, so they stay disjoint. For $\log|y|\in I$ the large term is $0$ and the rotation has absolute value at most $b(t)<\delta_0$, so no curve passes a point $a_{i,\beta}$.
+
+\psg{5.3-14}
+For the order, consider $h_{N'}-h_N=2\pi(N'-N)\chi_1+(b(N')-b(N))\chi_0$. It has positive derivative where $\chi_0'>0$. Outside this interval it equals $\pm(2\pi(N'-N)+b(N')-b(N))$. The angle $b(N')-b(N)$ lies in
+$(0,\delta_0)$, so by the choice of $\delta_0$ the curves of $\theta_{i,\alpha}\in c_1$ and $\theta_{i,\beta}\in c_2$ do not meet there, also if $\theta_{i,\alpha}=\theta_{i,\beta}$. Hence they meet only where the
+derivative is positive. The same argument applies to $h^-_{N'}-h^-_N$, since $0<b^-(N')-b^-(N)<\epsilon<2\pi$.
+\end{proof}
+
+\psg{5.3-15}
+\textbf{Continuation elements.} A morphism from $\tcal_{c_1}$ to $\tcal_{c_2}$ is represented by an intersection point of a wrapped version of $\tcal_{c_1}$ with $\tcal_{c_2}$. To compare two wrapped versions we use the
+\emph{continuation element} $\kappa\in CF(\tcal^{w'}_c,\tcal^w_c)$ of a positive isotopy from $\tcal^w_c$ to $\tcal^{w'}_c$ \cite[Definition 3.25]{GPS1}. It has two properties that determine it.
+\begin{enumerate}
+\item If the isotopy is short enough, then $\kappa$ is the unit of the algebra $CF(\tcal^{w'}_c,\tcal^w_c)$, the Floer cohomology of $\tcal^w_c$ with itself.
+\item For one isotopy followed by another, $\kappa$ is the product of the two continuation elements.
+\end{enumerate}
+The products $\circ$ count holomorphic triangles, as in Section 5.2.
+
+\psg{5.3-16}
+\begin{xdefinition}[Morphisms and composition]\label{def:colimit}
+On the objects $\tcal_c$ we define the category $\Fuk((T^\vee\times T_O)/W,\wcal)$ as follows. For $c_1,c_2\in\ccal$
+\begin{equation*}
+\Hom_{\Fuk}(\tcal_{c_1},\tcal_{c_2}):=\operatorname*{colim}_{N}\,CF\bigl(\tcal^{(N)}_{c_1},\tcal_{c_2}\bigr),
+\end{equation*}
+where $\tcal^{(N)}_{c_1}$ is a standard sequence and the maps are $p\mapsto p\circ\kappa$. Let $x\in\Hom_{\Fuk}(\tcal_{c_1},\tcal_{c_2})$ and $z\in\Hom_{\Fuk}(\tcal_{c_2},\tcal_{c_3})$. Represent $z$ by an element $z'$ of $CF(\tcal^{(N)}_{c_2},\tcal_{c_3})$. For $N'>N$ large enough represent $x$
+by an element $x'$ of $CF(\tcal^{(N')}_{c_1},\tcal^{(N)}_{c_2})$, which means that $x$ is the class of $\kappa_2\circ x'$, where $\kappa_2\in CF(\tcal^{(N)}_{c_2},\tcal_{c_2})$ is the continuation element. Then $z\circ x$ is the class of $z'\circ x'$ for all sufficiently large $N'$.
+\end{xdefinition}
+
+\psg{5.3-17}
+The proof of Theorem~\ref{thm:stage1} shows that such representatives exist, and that neither $\Hom_{\Fuk}$ nor $z\circ x$ depends on the choices. In this section every $N'>N$ for which $x'$ exists gives the class $z\circ x$, because the weights and the winding numbers of $x'$ and $z'$ add. In Sections 7 and 8 it matters that $N'$ is large.
+There a triangle can meet the matter divisor. Then its output has a larger weight, and it is an intersection point only if $\tcal_{c_1}$ is wrapped far enough. Section~\ref{s:compactness} gives an example and a number $N'$ that is large enough. The definition follows the construction of wrapped Fukaya categories in \cite[Definition 3.36 and Lemma 3.37]{GPS1}, in which the continuation
+elements are inverted. In that construction all positive isotopies of a Lagrangian are used. Here we use only products of curves.
+
+\psg{5.3-18}
+\textbf{Independence of the finite set.} The standard sequence depends on the chosen finite set of configurations only through the bound $\delta_0$ on $b$, since $\chi_0$, $\chi_1$ and $b^-$ can be fixed once. Let $b$ and $b'$ belong to two finite sets that both contain the configurations in question. Write $\tcal^{(N)}_c$ and $\tcal^{\prime(N)}_c$ for the two sequences, and suppose first that $b(t)<b'(t)$ for all $t>0$. For $N'>N$ the rotations differ by $2\pi(N'-N)\chi_1+(b'(N')-b(N))\chi_0$, and $b'(N')-b(N)$ is positive and smaller than the bound for $b'$. So $\tcal^{\prime(N')}_{c_1}>\tcal^{(N)}_{c_2}$ by the proof of Lemma~\ref{standard wrapping}.
+The conditions of Definition~\ref{def:wrapped} are convex in the lifted angle functions, so linear interpolation is a positive isotopy from $\tcal^{(N)}_c$ to $\tcal^{\prime(N')}_c$, and any two such isotopies are homotopic. Let $f_c\in CF(\tcal^{\prime(N')}_c,\tcal^{(N)}_c)$ be its continuation element. The maps $p\mapsto p\circ f_{c_1}$ are compatible with the maps of the two colimits by (2) above, and they define
+\begin{equation*}
+\Psi:\ \operatorname*{colim}_N\,CF(\tcal^{(N)}_{c_1},\tcal_{c_2})\longrightarrow\operatorname*{colim}_{N'}\,CF(\tcal^{\prime(N')}_{c_1},\tcal_{c_2}).
+\end{equation*}
+The element $f_{c_1}$ is the point of the identity diagram (Step 2 of the proof of Theorem~\ref{thm:stage1}, Lemmas~\ref{l:continuation-stage2} and \ref{l:continuation-element}). So here and in Section 7 the map $\Psi$ sends each diagram to itself. In Section 8 it sends a diagram to itself plus diagrams with fewer crossings, as in the proof of Corollary~\ref{c:GrHW}. It is then the identity on the associated graded modules of the filtration by crossings, which is exhausting and starts at $0$. In all cases $\Psi$ is an isomorphism.
+
+\psg{5.3-19}
+It respects composition. Let $z$ and $x$ be represented by $z'$ and $x'$ as in Definition~\ref{def:colimit}. Then $\Psi(z)$ is the class of $z'\circ f_{c_2}$ with $f_{c_2}\in CF(\tcal^{\prime(M)}_{c_2},\tcal^{(N)}_{c_2})$, and $\Psi(x)$ is the class of $\kappa_2\circ x'\circ f_{c_1}$ with $f_{c_1}\in CF(\tcal^{\prime(M')}_{c_1},\tcal^{(N')}_{c_1})$. For $M'$ large there is $x''\in CF(\tcal^{\prime(M')}_{c_1},\tcal^{\prime(M)}_{c_2})$ with $f_{c_2}\circ x''=x'\circ f_{c_1}$, by induction on the number of crossings, since composition with $f_{c_2}$ keeps each diagram up to diagrams with fewer crossings. All diagrams that occur have the degrees of $x'$ and at most as many crossings of strands with equal labels, and there are only finitely many of these, so one $M'$ is large enough for all of them. The product $\kappa_2\circ f_{c_2}$ is the continuation element of $\tcal^{\prime(M)}_{c_2}$, so $x''$ represents $\Psi(x)$.
+Hence $\Psi(z)\circ\Psi(x)$ is the class of $z'\circ f_{c_2}\circ x''=z'\circ x'\circ f_{c_1}$, which is $\Psi(z\circ x)$. For arbitrary $b$ and $b'$ we choose $b''$ smaller than both and compose one of the two maps from the colimit for $b''$ with the inverse of the other. A smaller $b''$ gives the same result, because the continuation elements of successive isotopies multiply. So the category does not depend on the finite sets. The same argument compares a standard sequence with one whose curves are changed slightly over a compact set, as Sections 7 and 8 allow.
+The products in this comparison have to be associative. In this section Proposition~\ref{disk calculation in maximally punctured case} gives all products, for all wrapped versions, and they are those of diagrams in $\mathrm{KLRW}$ at $\hbar=\eta=0$, which are associative. In Section 7 associativity is proved at the end of Section~\ref{s:compactness}. In Section 8 it depends on Remark~\ref{rem:scope}(1), as all products there do.
+
+\psg{5.3-20}
+\textbf{Relation to the general theory.} Theorem~\ref{thm:stage1} is a statement about the category of Definition~\ref{def:colimit}. Sections 7 and 8 use the same wrappings. To identify this category with the partially wrapped category of \cite{GPS1, GPS2} one would have to show at least that the standard
+sequence is cofinal among all positive isotopies of $\tcal_c$, and that the stop of the sum $\wcal$ can be replaced by the stops of the factors. For a product of two stopped Liouville manifolds, \cite[Proposition 7.5]{GPS2} gives cofinal wrappings of two Lagrangians whose product, after a correction at infinity, is cofinal among all wrappings of the product Lagrangian. The stop there is the product stop, which is formed from the stops of the factors. Applied to one factor after the other, this covers
+the product $T^\vee\times T$ of cylinders. It does not cover $(T^\vee\times T_O)/W$, where hyperplanes are removed and a quotient is taken, and it does not compare the product stop with the stop of $\wcal$. The two statements are not proved here for this quotient, and no reference for them was found (Remark~\ref{rem:scope}(2)). Section~\ref{s:liouville} compares the Liouville structures involved.
+
+\psg{5.3-21}
+Figure~\ref{fig:wrap-T} shows one factor of each kind, with $\tcal_{c_2}$ not wrapped. In (a), follow $\tcal^w_{c_1}$: it passes between the points $a_1$ and $a_2$ of two red strands, as before the wrapping. In (b), compare its two ends: the upper one stays
+beside the stop, and all turns are made toward $u=0$. The wrapped curves are drawn as straight lines.
+
+\psg{5.3-22}
+\begin{figure}
+\drawing{wrapping}
+\caption{One factor of $\mathcal T_{c_1}$ and one factor of $\mathcal T_{c_2}$ before and after a positive linear wrapping of $\mathcal T_{c_1}$: (a) in $\mathbb C^*_y$, (b) in $\mathbb C^*_u$. Each cylinder is cut open along a vertical line: the two dashed sides are identified, $\log|y|$ or $\log|u|$ increases upwards, and the argument increases to the left. In each panel the left drawing shows the Lagrangians before the wrapping and the right drawing shows them after it, with $\mathcal T^w_{c_1}>\mathcal T_{c_2}$ and with the points of $\mathcal T^w_{c_1}\cap\mathcal T_{c_2}$ marked. The crosses $a_1$, $a_2$ are the points removed from $\mathbb C^*_y$. The thick segment on the end $u=\infty$ is the stop. In (b) both Lagrangians have $\arg u=0$ by definition; they are drawn slightly apart.}
+\label{fig:wrap-T}
+\end{figure}
+
+\psg{5.3-23}
+\begin{xexample}[One black point and one red point]\label{ex:points-kn}
+Let $\Gamma$ be one vertex with $d=m=1$, as in Example~\ref{smallest case}, and let $c_1=c_2=c=\{\theta\}$. Then $W$ is trivial and $T_O=\C^*_y\setminus\{a\}$. We list the points of $\tcal_c^{(N)}\cap\tcal_c$ for
+an integer $N\ge1$. Such a point is a pair $(p_y,p_u)$ with
+\begin{equation*}
+h_N(\log|p_y|)=2\pi k,\qquad h^-_N(\log|p_u|)=-2\pi n,\qquad k,n\in\Z .
+\end{equation*}
+The function $h_N$ increases from $-(2\pi N+b(N))$ to $2\pi N+b(N)$ and takes each value between them once. So there is exactly one $p_y$ for each $k$ with $|k|\le N$. The function $h^-_N$ increases from
+$-(2\pi N+b^-(N))$ to $b^-(N)$. So there is exactly one $p_u$ for each $n$ with $0\le n\le N$.
+\end{xexample}
+
+\psg{5.3-24}
+\textbf{The strand of the point $(k,n)$.} Start at $\theta$ on the circle $|y|=1$ and follow the isotopy to the point of the wrapped curve $\tcal^{(N)}_{c,y}$ on this circle. Continue along the wrapped curve to $p_y$. The
+argument is now $\theta+2\pi k$. Return to $|y|=1$ along the ray $\tcal_{c,y}$, on which the argument is constant. The argument has changed by $2\pi k$ in total, so the path gives a strand that winds $k$ times around the
+cylinder.
+
+\psg{5.3-25}
+\textbf{The weight of the point $(k,n)$.} In $\C^*_u$ the same construction gives a path from $u=1$ to $u=1$. The argument changes by $-2\pi n$, so this loop turns $n$ times clockwise around $u=0$. We call $n$ the weight. It is never negative, because
+the argument on the wrapped curve is less than $\epsilon$: the curve does not pass the stop. So $(k,n)$ is the point named in Example~\ref{smallest case}, and its diagram is $v_{k,n}$ of Example~\ref{ex:one-black-one-red}. As $N$ grows, all $k\in\Z$ and all
+$n\ge0$ occur.
+
+\psg{5.3-26}
+\textbf{The general case.} Let $\tcal^w_{c_1}>\tcal^w_{c_2}$, and let $p\in\tcal^w_{c_1}\cap\tcal^w_{c_2}$. We assign to $p$ a weighted taut diagram $D(p)\in\pcal(c_1,c_2)$. Number the points of $c_1$ and of $c_2$. A
+preimage of $p$ on the product of the curves of $c_1$ lies on a permuted product of the curves of $c_2$. So there is a $\sigma\in W$, written $\sigma(i,\alpha)=(i,\sigma_i(\alpha))$, such that $p$ is given by points
+\begin{equation*}
+p_{y,(i,\alpha)}\in\tcal^w_{c_1,y_{i,\alpha}}\cap\tcal^w_{c_2,y_{\sigma(i,\alpha)}},\qquad
+p_{u,(i,\alpha)}\in\tcal^w_{c_1,u_{i,\alpha}}\cap\tcal^w_{c_2,u_{\sigma(i,\alpha)}} .
+\end{equation*}
+The permutation $\sigma$ is unique, because the $y$-curves of $\tcal^w_{c_2}$ with the same label are disjoint.
+
+\psg{5.3-27}
+\textbf{The strands.} The diagram $D(p)$ lies in $S^1\times[0,1]$, with $c_1$ at the bottom and $c_2$ at the top. Write $(c_1)_{i,\alpha}$ for the point of $c_1$ with this number, on the circle $|y|=1$. Write $(c_1)^w_{i,\alpha}$ for the
+point where $\tcal^w_{c_1,y_{i,\alpha}}$ meets this circle. There is one such point, since the curve is a section of $\log|y|$. We use the same notation for $c_2$. Consider the path
+\begin{equation*}
+(c_1)_{i,\alpha}\leadsto(c_1)^w_{i,\alpha}\leadsto p_{y,(i,\alpha)}\leadsto(c_2)^w_{\sigma(i,\alpha)}\leadsto(c_2)_{\sigma(i,\alpha)} .
+\end{equation*}
+The first and last segments lie on $|y|=1$ and are given by the isotopies. The second one lies on $\tcal^w_{c_1,y_{i,\alpha}}$ and the third one on $\tcal^w_{c_2,y_{\sigma(i,\alpha)}}$.
+
+\psg{5.3-28}
+The argument of $y$ along this path is a path on the circle from $(c_1)_{i,\alpha}$ to $(c_2)_{\sigma(i,\alpha)}$. The strand of $D(p)$ that starts at $(c_1)_{i,\alpha}$ is the straight strand in $S^1\times[0,1]$ with the homotopy class of this
+path. Lifts of straight strands and of red strands to $\R\times[0,1]$ are straight lines, and two of them cross at most once. So the strands form a taut diagram by Lemma~\ref{l:crossing-numbers}, after a small isotopy that removes
+triple points.
+
+\psg{5.3-29}
+\textbf{The weights.} In the factor $\C^*_{u_{i,\alpha}}$ the same construction gives a loop. It starts at $u=1$, runs along $\tcal^w_{c_1,u_{i,\alpha}}$ to $p_{u,(i,\alpha)}$ and returns along $\tcal^w_{c_2,u_{\sigma(i,\alpha)}}$ to $u=1$, with
+the segments given by the isotopies at its two ends. The weight of the strand is the number of its turns around $u=0$, and each clockwise turn contributes $+1$. A different numbering of $c_1$ or $c_2$ permutes the
+factors and gives the same diagram $D(p)$.
+
+\psg{5.3-30}
+Figure~\ref{fig:intersection-strands} shows two examples. In (a) there is one strand. The isotopy drawn here fixes the end $y=\infty$ of $\tcal^w_{c_1}$, so on this end the curve still has the argument $c_1$, and it is marked $c_1$ there. Hence the path that starts at this
+end, runs down $\tcal^w_{c_1}$ to $p_y$ and returns along $\tcal_{c_2}$ changes the argument as the path of the construction does, by a little more than one turn. In $\C^*_u$, follow $\tcal^w_{c_1}$ from the end next to the stop: it meets $\tcal_{c_2}$ after $0$, $1$ and $2$ clockwise turns, and the third point is $p_u$, of weight $2$. In (b) there are two strands
+with the same label. The permutation $\sigma$ exchanges $1$ and $2$, and each of the points $\alpha$ and $\beta$ gives one strand.
+
+\psg{5.3-31}
+\begin{figure}
+\drawing{strands-points-one}\drawing{strands-points-two}
+\caption{Two intersection points and their diagrams $D(p)$, which are read from bottom to top. The cylinders $\mathbb C^*_y$ and $\mathbb C^*_u$ are cut open as in Figure~\ref{fig:wrap-T}, and the argument increases to the left. (a) A strand of weight $2$ that winds around the cylinder, and its point $p=(p_y,p_u)$. The path that starts at $c_1$ on the end $y=\infty$, runs down $\mathcal T^w_{c_1}$ to $p_y$ and returns along $\mathcal T_{c_2}$ to $c_2$ gives the strand. The numbers in brackets are the weights of the three intersection points in $\mathbb C^*_u$. (b) Two crossing strands of weight $0$, and their point $p=\{\alpha,\beta\}$, for $c_1=c_2$. The numbers $1$, $2$ name the points of the configuration and the factors of the Lagrangians. The point $\alpha$ lies on factor $1$ of $\mathcal T^w_{c_1}$ and factor $2$ of $\mathcal T_{c_2}$, and $\beta$ lies on factor $2$ of $\mathcal T^w_{c_1}$ and factor $1$ of $\mathcal T_{c_2}$. The two unmarked points on each cylinder give the diagram with two vertical strands. All factors have $\arg u=0$ before the wrapping; in $\mathbb C^*_u$ they are drawn slightly apart.}
+\label{fig:intersection-strands}
+\end{figure}
+
+\psg{5.3-32}
+\begin{proposition}[Intersection points are weighted taut diagrams]\label{p:intersection as diagram}
+Let $c_1,c_2\in\ccal$. If $\tcal^w_{c_1}>\tcal^w_{c_2}$, then $p\mapsto D(p)$ is an injection
+\begin{equation*}
+\tcal^w_{c_1}\cap\tcal^w_{c_2}\hookrightarrow\pcal(c_1,c_2).
+\end{equation*}
+Every element of $\pcal(c_1,c_2)$ is realized by some wrapping. More precisely, let $\tcal^{(1)}_{c_1},\tcal^{(2)}_{c_1},\dots$ be a cofinal sequence with $\tcal^{(N)}_{c_1}>\tcal_{c_2}$ for all $N$. Then the images of
+$\tcal^{(N)}_{c_1}\cap\tcal_{c_2}$ increase with $N$, and their union is $\pcal(c_1,c_2)$.
+\end{proposition}
+
+\psg{5.3-33}
+\begin{proof}
+\step{One factor}
+Take one curve of $\tcal^w_{c_1}$ and one curve of $\tcal^w_{c_2}$ in the same cylinder, both $y$-curves or both $u$-curves with the same label. Write them as $\arg=g_1(\rho)$ and $\arg=g_2(\rho)$ with $\rho=\log|\cdot|$, where the real functions
+$g_1,g_2$ are followed along the isotopies from constants $\theta_1$, $\theta_2$. The curves meet over $\rho$ if and only if
+\begin{equation*}
+g_1(\rho)-g_2(\rho)=2\pi k\qquad\text{for some }k\in\Z .
+\end{equation*}
+The path of the construction then runs from $\theta_1$ to $\theta_2+2\pi k$ on the universal cover. So $k$ is determined by the homotopy class of the path.
+
+\psg{5.3-34}
+By the definition of the order, $g_1-g_2$ has positive derivative wherever it equals $2\pi k$. So it takes this value at most once, and it takes it if and only if
+\begin{equation*}
+(g_1-g_2)(-\infty)<2\pi k<(g_1-g_2)(+\infty).
+\end{equation*}
+Here $\pm\infty$ stands for the constant values near the ends, which are not in $2\pi\Z$ by transversality. We call these inequalities the \emph{range condition}.
+
+\psg{5.3-35}
+\step{Weights are $\ge0$}
+In a $u$-factor $\theta_1=\theta_2=0$. The values $g_1(+\infty)$ and $g_2(+\infty)$ lie in $[0,\epsilon)$ by (2) and (4) of Definition~\ref{def:wrapped}. So the range condition gives $2\pi k<\epsilon$ and hence $k\le0$. The
+argument of $u$ changes by $2\pi k$ along the loop, so the weight is $-k\ge0$.
+
+\psg{5.3-36}
+\step{The map is injective}
+The diagram $D(p)$ determines $\sigma$, since its strands join $(c_1)_{i,\alpha}$ to $(c_2)_{\sigma(i,\alpha)}$. The homotopy classes of the strands determine the integer $k$ in each $y$-factor, and the weights determine it in each $u$-factor. By the first
+step there is at most one intersection point for each $k$. So $D(p)$ determines all components of $p$.
+
+\psg{5.3-37}
+\step{Every diagram occurs}
+Let $D\in\pcal(c_1,c_2)$. By Lemma~\ref{l:exchange}(3), $D$ is given by a permutation $\sigma\in W$, by the homotopy classes of its strands and by its weights, that is, by $\sigma$ and an integer $k$ for each $y$-factor and an integer $k\le0$ for each $u$-factor.
+It is the diagram of a point of $\tcal^{(N)}_{c_1}\cap\tcal_{c_2}$ if and only if the range condition holds in all factors. In a cofinal sequence its left side is nonincreasing in $N$ and tends to $-\infty$. Its right side is
+nondecreasing. It tends to $+\infty$ in $y$-factors, and it is positive in $u$-factors for large $N$. So the images increase, and $D$ lies in all of them from some $N$ on. By Lemma~\ref{standard wrapping} cofinal sequences exist.
+\end{proof}
+
+\psg{5.3-38}
+For the standard sequence the image can be written down. A diagram lies in the image of $\tcal^{(N)}_{c_1}\cap\tcal_{c_2}$ if and only if along each strand the argument changes by at most $2\pi N$ in absolute value, and each weight is
+at most $N$. Indeed, the range condition for a $y$-factor says that the argument changes by less than $2\pi N+b(N)$ in absolute value. This change is a multiple of $2\pi$ or differs from all multiples of $2\pi$ by more than $\delta_0$, and $b(N)<\delta_0$. So the
+condition is the same with the bound $2\pi N$. For a $u$-factor of weight $n$ it says $n\ge0$ and $2\pi n<2\pi N+b^-(N)$, which is $0\le n\le N$. In particular the image is finite.
+
+\subsection{Composition}\label{s:composition}
+
+\psg{5.4-1}
+This section computes the product of two intersection points in $(T^\vee\times T_O)/W$ (Proposition~\ref{disk calculation in maximally punctured case}) and proves the first stage of the main theorem, the embedding for $\hbar=\eta=0$
+(Theorem~\ref{thm:stage1}). The coefficients are $\C$.
+
+\psg{5.4-2}
+Recall that $\ccal$ is the set of black points configurations $c=\{\theta_{i,\alpha}\}$, the objects of $\mathrm{KLRW}$. Let $\Delta\subset\prod_i(S^1)^{d_i}$ be the set of points for which $\theta_{i,\alpha}=\theta_{i,\beta}$ for some $i$ and some $\alpha\ne\beta$. Consider the
+pull-back diagram
+\begin{equation*}
+\begin{tikzcd}
+\widetilde{\ccal}\ar[r]\ar[d]&\prod_i(S^1)^{d_i}\setminus\Delta\ar[d]\\
+\ccal\ar[r]&\bigl(\prod_i(S^1)^{d_i}\setminus\Delta\bigr)/W
+\end{tikzcd}
+\end{equation*}
+in which the horizontal maps are inclusions. A point $\tilde c\in\widetilde{\ccal}$ over $c$ is a numbering of the points of $c$. It determines the lift $\widetilde{\tcal}_{\tilde c}\subset T^\vee\times T_O$ of $\tcal_c$, the product of the rays $\arg u_{i,\alpha}=0$ and
+$\arg y_{i,\alpha}=\theta_{i,\alpha}$. In the same way $\tilde c$ determines a lift $\widetilde{\tcal}^w_{\tilde c}$ of each wrapped version $\tcal^w_c$.
+
+\psg{5.4-3}
+Let $\tcal^w_{c_1}>\tcal^w_{c_2}>\tcal^w_{c_3}$. The product of $p_{12}\in\tcal^w_{c_1}\cap\tcal^w_{c_2}$ and $p_{23}\in\tcal^w_{c_2}\cap\tcal^w_{c_3}$ is
+\begin{equation*}
+p_{23}\circ p_{12}=\sum_{p_{13}\in\tcal^w_{c_1}\cap\tcal^w_{c_3}}n(p_{12},p_{23};p_{13})\,p_{13} .
+\end{equation*}
+The integer $n(p_{12},p_{23};p_{13})$ is the signed number of holomorphic triangles $\dcal\to(T^\vee\times T_O)/W$ with inputs $p_{12},p_{23}$ and output $p_{13}$. They are defined as in Section 5.2: $\dcal$ is the closed disk with three marked boundary points, which
+go to the three intersection points, and the arcs between them go to the three Lagrangians. We say that $p_{13}$ \emph{appears} in the product if its coefficient is not $0$.
+
+\psg{5.4-4}
+\begin{xexample}[Products for one black point and one red point]\label{ex:product-kn}
+We continue Example~\ref{ex:points-kn}, with $\tcal_c^{(N_1)}>\tcal_c^{(N_2)}>\tcal_c$ for integers $N_1>N_2\ge1$. Let $p_{12}$ be the point with winding number $k$ and weight $n$, and let $p_{23}$ be the point with winding number $l$ and weight $n'$. For $p_{12}$ both curves are wrapped, and these numbers are those of the diagram $D(p_{12})$. By
+Lemma~\ref{lm: obvious-disk-1} there is exactly one triangle in $\C^*_y$ and one in $\C^*_u$ with these corners. On the universal cover the arguments $2\pi k$ and $2\pi l$ add. So the third corner has winding number $k+l$ and weight $n+n'$.
+\end{xexample}
+
+\psg{5.4-5}
+In this space the point $a$ is removed from $\C^*_y$, so the triangle in $\C^*_y$ counts only if it does not cover $a$. By Lemma~\ref{lm:bigon-with-red} it covers $a$ if and only if the stacked strands form a bigon with the red strand. A strand that winds
+$k$ times and then $l$ times crosses a lift of the red strand and crosses back if and only if $k$ and $l$ have opposite signs. Hence
+\begin{equation*}
+(l,n')\circ(k,n)=
+\begin{cases}
+(k+l,\,n+n')&\text{if }kl\ge0,\\
+0&\text{if }kl<0.
+\end{cases}
+\end{equation*}
+With $v_\pm=(\pm1,0)$ and with $\delta=(0,1)$ for the dot, as in Section 1, this is the ring $\C[\delta,v_+,v_-]/(v_+v_-)$, which is $\End(c)$ of Section 1 at $\hbar=\eta=0$.
+
+\psg{5.4-6}
+The general rule is the same, with one condition for each pair of strands that interact. We recall three terms from Section~\ref{s:strand-diagrams}. Two strands \emph{interact} if they are black with the same label, or black with labels joined by an arrow, or a black strand $(i)$ and a red
+strand $[i]$. The diagram $\mathrm{concat}(D_{23},D_{12})$ is $D_{23}$ stacked on top of $D_{12}$. Its \emph{straightening} is the weighted taut diagram whose strands have the same ends and the same homotopy classes, with the weights added on each strand. We say that a bigon between two
+strands is \emph{removed} in the straightening if two lifts of these strands to $\R\times[0,1]$ cross in $D_{12}$ and cross back in $D_{23}$.
+
+\psg{5.4-7}
+\begin{proposition}[Triangles with all divisors removed]\label{disk calculation in maximally punctured case}
+Let $c_1,c_2,c_3\in\ccal$, and choose wrapped versions of $\tcal_{c_1},\tcal_{c_2},\tcal_{c_3}$ with $\tcal^w_{c_1}>\tcal^w_{c_2}>\tcal^w_{c_3}$. Choose intersection points $p_{ij}\in\tcal^w_{c_i}\cap\tcal^w_{c_j}$ for $ij=12,23,13$, and let
+$D_{ij}=D(p_{ij})\in\pcal(c_i,c_j)$. Then $p_{13}$ appears in $p_{23}\circ p_{12}$ if and only if all of the following hold:
+\begin{enumerate}
+\item $D_{13}$ is the straightening of $\mathrm{concat}(D_{23},D_{12})$, with the weights added on each strand.
+\item No bigon between black strands with the same label is removed.
+\item No bigon between black strands whose labels are joined by an arrow, in either direction, is removed.
+\item No bigon between a black strand $(i)$ and a red strand $[i]$ is removed.
+\end{enumerate}
+If (2), (3) and (4) hold, then $p_{23}\circ p_{12}$ is the point with the diagram described in (1), with coefficient $1$. Otherwise $p_{23}\circ p_{12}=0$.
+\end{proposition}
+
+\psg{5.4-8}
+So bigons may be removed only between strands that do not interact: two black strands whose labels are different and not joined by an arrow, or a black strand $(i)$ and a red strand $[j]$ with $j\ne i$.
+
+\psg{5.4-9}
+\begin{proof}
+\step{Disks in $(T^\vee\times T_O)/W$ in the cylindrical model}
+We have $(T^\vee\times T_O)/W=\MCB(\Gamma,\vec d)_O$ by Theorem~\ref{trivialization-intro}. So by Theorem~\ref{cylindrical model} a holomorphic map $\dcal\to(T^\vee\times T_O)/W$ is a covering $S=\bigsqcup_iS_i$ of $\dcal$ with holomorphic maps $y:S\to\C^*_y$ and $u:S\to\C^*_u$. All
+hyperplanes are removed, so the conditions at the hyperplanes become the following.
+
+\psg{5.4-10}
+\begin{enumerate}
+\item[(i)] Each $S_i\to\dcal$ is an unramified covering of degree $d_i$. Since $\dcal$ is simply connected, $S_i=\bigsqcup_{\alpha=1}^{d_i}S_{i,\alpha}$, where each $S_{i,\alpha}$ is a copy of $\dcal$.
+\item[(ii)] For each $i$, the map $S_i\to\dcal\times\C^*_y$ is an embedding. In other words, $y_{i,\alpha}(z)\ne y_{i,\beta}(z)$ for all $z\in\dcal$ and $\alpha\ne\beta$, where $y_{i,\alpha}$ is the restriction of $y$ to $S_{i,\alpha}=\dcal$.
+\item[(iii)] For each arrow $(i)\to(j)$, the images of $S_i$ and $S_j$ in $\dcal\times\C^*_y$ are disjoint.
+\item[(iv)] For each $i$, the image of $S_i$ in $\C^*_y$ contains no $a_{i,\beta}$.
+\end{enumerate}
+By (i) such a map is the same as a map $(u_{i,\alpha},y_{i,\alpha}):\dcal\to T^\vee\times T$ with (ii), (iii) and (iv), up to the action of $W$.
+
+\psg{5.4-11}
+We proceed as follows. Step 2 shows that exactly one map $f:\dcal\to T^\vee\times T$ has the corners $p_{12}$ and $p_{23}$. Step 3 shows that its third corner is $p_{13}$ if and only if (1) holds. Step 4 shows that $f$ avoids the hyperplanes if and only if (2), (3) and (4) hold.
+Step 5 computes the coefficient.
+
+\psg{5.4-12}
+\step{There is exactly one map $f$ with the corners $p_{12}$ and $p_{23}$}
+Number the points of $c_2$. Then number the points of $c_1$ and $c_3$ so that the permutations of $D_{12}$ and $D_{23}$ are trivial. This fixes lifts of the three Lagrangians to $T^\vee\times T_O$ that pass through lifts of $p_{12}$ and $p_{23}$. A disk that
+contributes has a unique lift to $T^\vee\times T_O$ with boundary on these lifts, because $T^\vee\times T_O\to(T^\vee\times T_O)/W$ is a covering and $\dcal$ is simply connected.
+
+\psg{5.4-13}
+In each factor $\C^*_{y_{i,\alpha}}$ and $\C^*_{u_{i,\alpha}}$ the three curves satisfy the order $>$. By Lemma~\ref{lm: obvious-disk-1} exactly one holomorphic triangle in this factor has the given two inputs. The lemma uses only the order and the conical ends, so it
+holds in $\C^*_u$ too, where the triangle is compact and does not reach the stop. A disk with three marked boundary points has no moduli and no automorphisms, and we fix the marked points. So the triangles in the factors are defined on the same
+$\dcal$, and together they form exactly one map $f:\dcal\to T^\vee\times T$.
+
+\psg{5.4-14}
+\step{The third corner of $f$ is $p_{13}$ if and only if (1) holds}
+Let $q\in\tcal^w_{c_1}\cap\tcal^w_{c_3}$ be the third corner of $f$. It lies in $T^\vee\times T_O$, because it lies on $\widetilde{\tcal}^w_{\tilde c_1}$. In each factor lift the triangle to the universal cover. If $\theta_1,\theta_2,\theta_3$ are the arguments of the three unwrapped rays, then
+the path of $p_{12}$ runs from $\theta_1$ to $\theta_2+2\pi k$, and the path of $p_{23}$, shifted by $2\pi k$, runs from there to $\theta_3+2\pi(k+l)$. The corner $q$ lies on the first and the third of these lifted curves. So its path runs from $\theta_1$
+to $\theta_3+2\pi(k+l)$.
+
+\psg{5.4-15}
+For the $y$-factors this says that the strands of $D(q)$ have the homotopy classes of the strands of $\mathrm{concat}(D_{23},D_{12})$. For the $u$-factors it says that the weights are added. So $D(q)$ is the diagram described in (1). If (1) holds, then
+$D(p_{13})=D(q)$, and $p_{13}=q$ by the injectivity in Proposition~\ref{p:intersection as diagram}. Conversely, if $p_{13}=q$, then (1) holds.
+
+\psg{5.4-16}
+\step{$f$ satisfies (ii), (iii) and (iv) if and only if (2), (3) and (4) hold}
+Take two components $y_{i,\alpha}$ and $y_{j,\beta}$ of $f$ with $i=j$ and $\alpha\neq\beta$, or with an arrow between $i$ and $j$. For $k=1,2,3$ the two $y$-curves of $\tcal^w_{c_k}$ are disjoint at every time of the isotopy, by (3) of Definition~\ref{def:wrapped}, and in each of the two factors the order $>$ holds. These are the assumptions of
+Lemma~\ref{lm: bigon-and-diagonal}. The order between curves of different factors is not used. By this lemma $y_{i,\alpha}(z)=y_{j,\beta}(z)$ for some $z\in\dcal$ if and only if $\mathrm{concat}(D_{23},D_{12})$ has a bigon between the two strands on the universal
+cover, that is, a bigon that is removed. The case $i=j$ shows that (ii) is equivalent to (2). The case of an arrow shows that (iii) is equivalent to (3).
+
+\psg{5.4-17}
+In the same way, apply Lemma~\ref{lm:bigon-with-red} to each component $y_{i,\alpha}$ and each point $a_{i,\beta}$, which the $y$-curves with label $i$ avoid at every time. The image of $y_{i,\alpha}$ contains $a_{i,\beta}$ if and only if a bigon between the strand $(i,\alpha)$ and the red strand at $\arg a_{i,\beta}$ is removed.
+So (iv) is equivalent to (4).
+
+\psg{5.4-18}
+\step{The coefficient is $1$}
+By Steps 2 to 4 the only disk that can contribute is $f$. It lies in $T^\vee\times T_O$ if and only if (2), (3) and (4) hold, and its third corner is the point $q$ described in (1). The linearized operator at $f$ is a direct sum of
+Cauchy--Riemann operators of rank one, one for each factor. All corners have degree $0$ in each factor, so each of these operators has index $0$. For an operator of rank one on a disk the kernel or the cokernel is zero, so both are zero here, and $f$ is regular.
+
+\psg{5.4-19}
+The sign of $f$ is the product of the signs of the triangles in the factors, and each of these is $+1$ with the normalization of Remark~\ref{rk:signs}. By the last part of this remark the generators do not depend on the numbering of the factors. So $n(p_{12},p_{23};q)=1$ if (2), (3) and (4)
+hold, and the product is $0$ otherwise.
+\end{proof}
+
+\psg{5.4-20}
+\begin{xexample}[Two strands that cross twice]\label{ex:tau-squared}
+Let $\Gamma$ be one vertex with $d=2$ and $m=0$, and let $c=\{\theta_1,\theta_2\}$ with $0<\theta_1-\theta_2<2\pi$. Take wrapped versions $\tcal_1>\tcal_2>\tcal_3$ of $\tcal_c$, and let $p_{12}$ and $p_{23}$ both have the diagram of Figure~\ref{fig:intersection-strands}(b), in which the two strands cross once and have weight $0$. In $p_{23}\circ p_{12}$ the strands cross and
+cross back, so the product is $0$ by Proposition~\ref{disk calculation in maximally punctured case}(2).
+\end{xexample}
+
+\psg{5.4-21}
+We check this on the disk itself. The triangles of the two strands form a disk in $T^\vee\times T$, and we look for the points of this disk at which $y_1=y_2$. Figure~\ref{fig:enter-label}(a) shows two such triangles for another pair of strands. Write $y=e^Z$ with $Z=\rho+\sqrt{-1}\theta$, and let the $y$-curves of $\tcal_1,\tcal_2,\tcal_3$ have constant slopes $s_1>s_2>s_3$ in a region that contains the
+triangles, and arguments $\theta_1,\theta_2$ on $\rho=0$. The triangle $f_1$ of the first strand and the triangle $f_2$ of the second strand are bounded by the lines
+\begin{align*}
+f_1:&\quad\theta=\theta_1+s_1\rho,&\theta&=\theta_2+s_2\rho,&\theta&=\theta_1+s_3\rho,\\
+f_2:&\quad\theta=\theta_2+s_1\rho,&\theta&=\theta_1+s_2\rho,&\theta&=\theta_2+s_3\rho.
+\end{align*}
+
+\psg{5.4-22}
+The holomorphic map $Z\mapsto\sqrt{-1}(\theta_1+\theta_2)-Z$ exchanges the two triples of lines. By uniqueness of the triangles, $f_2=\sqrt{-1}(\theta_1+\theta_2)-f_1$. So $f_1(z)=f_2(z)$ if and only if
+$f_1(z)=\frac{\sqrt{-1}}2(\theta_1+\theta_2)$. On the line $\rho=0$ the first triangle is the segment from $\theta=\theta_2$ to $\theta=\theta_1$, and its midpoint is an interior point of the triangle. Hence there is exactly one such $z$. At this $z$ we have $y_1=y_2$. The equation
+$f_1(z)=f_2(z)+2\pi\sqrt{-1}\,m$ with an integer $m\ne0$ has no solution, since the segment on $\rho=0$ has length $\theta_1-\theta_2<2\pi$. So the map to $T^\vee\times T$ meets the root hyperplane $\{y_1=y_2\}$ exactly once. It does not give a disk
+in $(T^\vee\times T_O)/W$, and the product is $0$, as in relation (a) of Figure~\ref{fig:KLRW}.
+
+\psg{5.4-23}
+\begin{theorem}[Embedding for $\hbar=\eta=0$]\label{thm:stage1}
+Let $\Gamma$, $\vec d$ and $a$ be as in Definition~\ref{def:1.1}, and let $F=\{\arg a_{i,\beta}\}$ be the set of red points. There is a fully faithful functor of $\C$-linear categories
+\begin{align*}
+\mathrm{KLRW}|_{\hbar=\eta=0}&\longrightarrow\Fuk\bigl((T^\vee\times T_O)/W,\wcal\bigr)\\
+c&\longmapsto\tcal_c .
+\end{align*}
+The morphisms between the objects $\tcal_c$ and their composition are those of Definition~\ref{def:colimit}. All these morphisms have degree $0$, so for degree reasons the operations $\mu_k$ of an $A_\infty$-category vanish on them for $k\ne2$.
+\end{theorem}
+
+\psg{5.4-24}
+\begin{proof}
+\step{The Floer complexes}
+Fix $c_1,c_2\in\ccal$ and let $\tcal_{c_1}^{(N)}>\tcal_{c_2}$, $N\ge1$, be the standard sequence. All intersection points have degree $0$, so the differential is $0$. By Proposition~\ref{p:intersection as diagram}
+\begin{equation*}
+CF(\tcal^{(N)}_{c_1},\tcal_{c_2})=\C\bigl\langle\tcal^{(N)}_{c_1}\cap\tcal_{c_2}\bigr\rangle\hookrightarrow\C\pcal(c_1,c_2),\qquad p\mapsto D(p).
+\end{equation*}
+The union of the images is $\C\pcal(c_1,c_2)$. It remains to show that the maps of the colimit are the inclusions of these subspaces.
+
+\psg{5.4-25}
+\step{The maps of the colimit}
+For $N'>N$ the map $CF(\tcal^{(N)}_{c_1},\tcal_{c_2})\to CF(\tcal^{(N')}_{c_1},\tcal_{c_2})$ is $p\mapsto p\circ\kappa$, where $\kappa\in CF(\tcal^{(N')}_{c_1},\tcal^{(N)}_{c_1})$ is the continuation element. Let $e$ be the point of
+$\tcal^{(N')}_{c_1}\cap\tcal^{(N)}_{c_1}$ whose diagram has vertical strands and weights $0$. It exists because the range condition of the proof of Proposition~\ref{p:intersection as diagram} holds with $k=0$ in all factors. We claim that $\kappa=e$.
+
+\psg{5.4-26}
+First consider short isotopies. In the standard family $\tcal^{(t)}=\tcal_{c_1}^{(t)}$ with real $t\ge0$, let $\kappa_{t',t}\in CF(\tcal^{(t')},\tcal^{(t)})$ be the continuation element for $t'>t$. If $t'-t$ is smaller than a constant $\tau$, all rotations at the ends differ by less than the number
+$\delta_0$ of Section~\ref{s:wrapping}. Then $\tcal^{(t')}>\tcal^{(t)}$ by the argument for Lemma~\ref{standard wrapping}, and by the range condition the only point of $\tcal^{(t')}\cap\tcal^{(t)}$ is $e$. So $\kappa_{t',t}=\lambda e$ with $\lambda\in\C$. By
+Proposition~\ref{disk calculation in maximally punctured case} we have $e\circ e=e$, since vertical strands have no crossings. If $t'-t$ is small enough, $\kappa_{t',t}$ is the unit of an algebra that is not zero, so $\lambda\ne0$. Every other $\kappa_{t',t}$ with $t'-t<\tau$ is a product of such elements, so $\lambda\ne0$ for it too.
+
+\psg{5.4-27}
+The number $\lambda$ is the same for all $(t,t')$ with $0<t'-t<\tau$. Indeed, these pairs form a connected set, along which $\tcal^{(t')}$ and $\tcal^{(t)}$ stay disjoint at infinity and $e$ stays their only intersection point. The isomorphisms of Floer cohomology for such a deformation \cite[Lemma 3.21]{GPS1} carry
+continuation elements to continuation elements. They carry $e$ to $e$, because the point $e$ and the generator chosen for it in Remark~\ref{rk:signs} vary continuously.
+The theorem needs only $\lambda\ne0$. Let $\lambda_c(N)e$ be the continuation element in $CF(\tcal^{(N)}_c,\tcal_c)$. For any nonzero values, $p\mapsto\lambda_{c_1}(N)^{-1}D(p)$ on $CF(\tcal^{(N)}_{c_1},\tcal_{c_2})$ is compatible with the maps of the colimit, and Steps 3 and 4 hold with these maps.
+
+\psg{5.4-28}
+For $t<t'<t''$ with $t''-t<\tau$ the equation $\kappa_{t'',t}=\kappa_{t',t}\circ\kappa_{t'',t'}$ gives $\lambda=\lambda^2$. So $\lambda=1$. Now let $t=N$ and $t'=N'$. Choose
+$N=t_0<t_1<\dots<t_m=N'$ with steps shorter than $\tau$ such that $\tcal^{(t_k)}>\tcal^{(t_l)}$ for all $k>l$. This excludes only finitely many values of each $t_k$, those for which two ends coincide. The continuation element is the composition of $m$ short
+ones, and $e\circ\dots\circ e=e$.
+
+\psg{5.4-29}
+\step{The isomorphism of morphism spaces}
+Stacking $D(p)$ on vertical strands creates no crossing and adds the weight $0$. So $p\circ e$ is the point with the diagram $D(p)$, by Proposition~\ref{disk calculation in maximally punctured case}. The maps of the colimit are therefore the inclusions of
+subspaces of $\C\pcal(c_1,c_2)$, and the colimit is the union. Other choices in the construction of the standard sequence give the same space, since the points are labeled by diagrams. Together with Proposition~\ref{taut strands at zero} we obtain canonical isomorphisms of vector spaces
+\begin{equation}\label{punctured functoriality via taut strands}
+\Hom_{\mathrm{KLRW}}(c_1,c_2)_{\hbar=\eta=0}\cong\C\pcal(c_1,c_2)\cong\Hom_{\Fuk}(\tcal_{c_1},\tcal_{c_2}).
+\end{equation}
+
+\psg{5.4-30}
+\step{The composition}
+Let $D_{12}\in\pcal(c_1,c_2)$ and $D_{23}\in\pcal(c_2,c_3)$. We compose the classes $x$ and $z$ that \eqref{punctured functoriality via taut strands} assigns to them, by the rule of Definition~\ref{def:colimit}. For $N$ large there is a point $p_{23}\in\tcal^{(N)}_{c_2}\cap\tcal_{c_3}$ with the diagram $D_{23}$, and it
+represents $z$. Fix $N$. By the range condition, for $N'$ large there is also a point $p_{12}\in\tcal^{(N')}_{c_1}\cap\tcal^{(N)}_{c_2}$ with the diagram $D_{12}$. The continuation element $\kappa_2\in CF(\tcal^{(N)}_{c_2},\tcal_{c_2})$ is the point of the identity diagram, by Step 2. So
+$\kappa_2\circ p_{12}$ is the point with the diagram $D_{12}$, because stacking vertical strands on $D_{12}$ creates no crossing, and $p_{12}$ represents $x$. The class $z\circ x$ is therefore that of $p_{23}\circ p_{12}$.
+
+\psg{5.4-31}
+By Proposition~\ref{disk calculation in maximally punctured case}, $p_{23}\circ p_{12}$ has the straightening of $\mathrm{concat}(D_{23},D_{12})$ as its diagram, with weights added, if no bigon between interacting strands is removed. It is $0$ otherwise. This depends only on $D_{12}$ and $D_{23}$, so $z\circ x$ does not depend on $N$ and $N'$. By Lemma~\ref{lm: KLRW composition hbar eta all zero}
+this is the composition $D_{23}\circ D_{12}$ in $\mathrm{KLRW}$ for $\hbar=\eta=0$. The identity of $c$ is the diagram with vertical strands and weights $0$, and it corresponds to the class of $e$, the identity of $\tcal_c$.
+
+\psg{5.4-32}
+\step{Higher operations}
+The operation $\mu_k$ has degree $2-k$, and all morphisms between the objects $\tcal_c$ have degree $0$. So $\mu_k=0$ for $k\ne2$ on these objects. The full subcategory with these objects is an ordinary category, and $c\mapsto\tcal_c$ is a functor to it. The functor is fully faithful by
+\eqref{punctured functoriality via taut strands}.
+\end{proof}
+
+\subsection{Comparison of Liouville structure}\label{s:liouville}
+
+\psg{5.5-1}
+The space $(T^\vee\times T_O)/W$ is an affine algebraic variety, and such a variety carries a Liouville structure. We compare this structure with that of the product $T^\vee\times T$ and with that of $\MCB(\Gamma,\vec d)$, which contains
+$(T^\vee\times T_O)/W$ as an open subset by Theorem~\ref{trivialization-intro}. In both cases a divisor $\{f=0\}$ is removed. Lemma~\ref{liouville-comparison} shows that the structures before and after the removal can be chosen equal where $|f|\ge\epsilon$, for any given
+$\epsilon>0$. Corollary~\ref{cofinality-comparison} shows that a criterion for cofinality has the same answer in both structures, for wrappings that stay in this region.
+
+\psg{5.5-2}
+In general the standard sequence of Section~\ref{s:wrapping} does not stay in such a region (see the end of this section). So the comparison does not prove that this sequence is cofinal in the sense of \cite{GPS1, GPS2}. The proof of Theorem~\ref{thm:stage1} does not use this section. In this section
+$\epsilon$ is the bound for $|f|$, and it has no relation to the angle of the stop.
+
+\psg{5.5-3}
+\textbf{Terms.} A \emph{Liouville domain} is a compact manifold $V$ with boundary and a one-form $\lambda$ such that $d\lambda$ is symplectic and the vector field $X$ with $d\lambda(X,\cdot)=\lambda$ points outward along $\partial V$. Then $\lambda$ restricts to a contact form on $\partial V$. The
+\emph{completion} of $V$ is $V$ with the end $\partial V\times[0,\infty)_s$ attached, on which the one-form is $e^s\lambda|_{\partial V}$. A \emph{Legendrian} $\Lambda\subset\partial V$ is a submanifold of dimension $\frac12\dim V-1$ on which $\lambda$ vanishes. An \emph{isotopy} of Liouville structures is a smooth
+family of Liouville domains. The completions of the domains in such a family are related by symplectomorphisms that preserve the one-forms up to exact one-forms (Moser's argument). So they have equivalent wrapped Fukaya categories.
+
+\psg{5.5-4}
+\begin{xdefinition}[Algebraic Liouville structures]\label{def:algebraic Liouville}
+Let $Z$ be a smooth affine algebraic variety and $\xi:Z\to\C^M$ a closed algebraic embedding. Put
+\begin{equation*}
+\phi=\log(1+|\xi|^2),\qquad\lambda_Z=-d^c\phi,\qquad\omega=d\lambda_Z,\qquad\text{where }d^c\phi=d\phi\circ J .
+\end{equation*}
+The function $\phi$ is strictly plurisubharmonic and exhausting, so $\omega$ is a K\"ahler form. The \emph{algebraic Liouville structure} of $Z$ is given by the Liouville domain $\{\phi\le C\}$ with the form $\lambda_Z$, for any $C$ larger than all critical values of $\phi$.
+We say that this domain \emph{completes to} $Z$. Its completion is diffeomorphic to $Z$, because $\phi$ has no critical points outside the domain. The form $\omega$ on $Z$ itself has finite volume, so as a Liouville manifold $Z$ stands for the completion.
+\end{xdefinition}
+
+\psg{5.5-5}
+The proof of the next lemma shows that the critical points of $\phi$ form a compact set, so such a $C$ exists. It also shows that two embeddings of $Z$ give isotopic structures. The function $|\xi|^2=e^\phi-1$ has the same sublevel sets and the same critical points as $\phi$, and it gives an isotopic
+structure.
+
+\psg{5.5-6}
+\begin{lemma}[Removing a divisor]\label{liouville-comparison}
+Suppose $Z$ is a smooth affine algebraic variety, and $f:Z\to\C$ a regular function that is not identically zero on any component. Let $\lambda_Z$ and $\lambda_{Z\setminus f^{-1}(0)}$ be algebraic Liouville structures on $Z$ and $Z\setminus f^{-1}(0)$.
+
+Fix $\epsilon>0$. Then there are a Liouville domain $\overline Z\subset Z$ completing to $Z$ and an isotopy of Liouville structures $\lambda_{Z\setminus f^{-1}(0)}\sim\widetilde\lambda_{Z\setminus f^{-1}(0)}$ such that
+$\lambda_Z=\widetilde\lambda_{Z\setminus f^{-1}(0)}$ on $\overline Z\cap\{|f|\ge\epsilon\}$. Moreover, $\partial\overline Z\cap\{|f|\geq\epsilon\}$ is contained in the boundary of the Liouville domain of $\widetilde\lambda_{Z\setminus f^{-1}(0)}$.
+\end{lemma}
+
+\psg{5.5-7}
+\begin{proof}
+\step{The function that gives $\widetilde\lambda$}
+Let $U=Z\setminus f^{-1}(0)$. Let $\phi$ be the function that gives $\lambda_Z$, and $\phi'$ the function on $U$ that gives $\lambda_U$. Let $\chi:\R\to[0,\infty)$ be smooth and convex, with $\chi=0$ on $(-\infty,\log\frac1\epsilon]$ and with constant slope $\chi'=\nu>0$ near $+\infty$. Then
+$0\le\chi'\le\nu$. We choose $\nu$ in Step 3. On $U$ define
+\begin{equation*}
+\psi=\phi+\chi(-\log|f|),\qquad\psi_t=(1-t)\psi+t\phi'\quad(0\le t\le1).
+\end{equation*}
+The function $\log|f|$ is pluriharmonic on $U$ and $\chi$ is convex, so $\psi$ and all $\psi_t$ are strictly plurisubharmonic. On $\{|f|\ge\epsilon\}$ we have $\psi=\phi$ and $d^c\psi=d^c\phi$.
+
+\psg{5.5-8}
+All $\psi_t$ are exhausting. Indeed, let a sequence in $U$ leave every compact subset of $U$ while $\phi$ stays bounded on it. It stays in a compact subset of $Z$, so $f\to0$ along it and $\chi(-\log|f|)\to\infty$. Since $\phi\ge0$ and $\chi\ge0$, the function $\psi$ is
+exhausting. So is $\phi'\ge0$, and $\psi_t$ is at least $\frac12\psi$ or at least $\frac12\phi'$.
+
+\psg{5.5-9}
+\step{The functions near infinity}
+By resolution of singularities there is a smooth projective variety $X\supset U$ such that $D=X\setminus U$ is a divisor with normal crossings and the following holds. Near each point of $D$ there are coordinates $z_1,z_2,\dots$ with $D=\{z_1\cdots z_r=0\}$ and
+\begin{equation*}
+\phi=-\sum_{i\le r}2k_i\log|z_i|+\dots,\quad\phi'=-\sum_{i\le r}2k_i'\log|z_i|+\dots,\quad-\log|f|=-\sum_{i\le r}b_i\log|z_i|+\dots
+\end{equation*}
+with integers $k_i,k_i'\ge0$ and $b_i$, up to smooth functions. For $\phi$ one resolves $X$ until the coordinates of $\xi$ and the function $1$ generate an invertible fractional ideal, and similarly for $\phi'$. For $f$ this holds because $f$ has no zeros and poles on $U$. The integers belong to the components of $D$.
+
+\psg{5.5-10}
+We need two facts about these integers. First, $k'_i>0$ for every component, because $\phi'$ is exhausting on $U$ and so tends to $\infty$ at every point of $D$. Second, if $k_i=0$ then $b_i>0$. To see this, take a point of the component that lies on no other component. Near it $\phi$ is bounded, so
+$|f|\to0$ at this point, by the argument that showed that $\psi$ is exhausting. Hence $b_i>0$.
+
+\psg{5.5-11}
+\step{The critical points of all $\psi_t$ lie in one compact subset of $U$}
+Choose $\nu$ so small that $\nu|b_i|\le1$ for all components. Near a point $p\in D$ put $s=\chi'(-\log|f|)\in[0,\nu]$. Then
+\begin{equation*}
+d\psi_t=-\sum_{i\le r}c_i\,d\log|z_i|+\text{a bounded form},\qquad c_i=(1-t)(2k_i+sb_i)+2tk_i' .
+\end{equation*}
+If $k_i\ge1$, then $c_i\ge(1-t)+2t\ge1$. If $k_i=0$, then $b_i>0$ and $c_i\ge0$. If $k_i=0$ for all $i\le r$, then $f\to0$ at $p$, so $s=\nu$ near $p$ and $c_i\ge(1-t)\nu+2t\geq\min(\nu,2)$. In all cases $\sum_{i\le r}c_i$ is at least the positive constant $\min(\nu,1)$ near $p$.
+
+\psg{5.5-12}
+Let $v=\sum_{i\le r}|z_i|\,\partial_{|z_i|}$ be the radial vector field in $z_1,\dots,z_r$. It satisfies $d\log|z_i|(v)=1$, and the value of a bounded form on $v$ tends to $0$ at $p$. So $d\psi_t(v)<0$ near $p$, for all $t$. Since $D$ is compact, it has a neighborhood in $X$ that contains no
+critical point of any $\psi_t$. The complement of this neighborhood is a compact subset of $U$ that contains all critical points.
+
+\psg{5.5-13}
+\step{Conclusion}
+The case $f=1$ of Step 3 shows that the critical points of $\phi$ on $Z$ form a compact set, and that two embeddings give isotopic structures. Let $C$ be larger than all critical values of $\phi$ and of all $\psi_t$. The sets $\{\psi_t\le C\}$ with the forms $-d^c\psi_t$ are a smooth family of Liouville
+domains. For $t=1$ it gives $\lambda_U$. We take $\widetilde\lambda_U=-d^c\psi$, for $t=0$, and $\overline Z=\{\phi\le C\}$. On $\{|f|\ge\epsilon\}$ the functions $\phi$ and $\psi$ agree with their first derivatives, so the two forms agree on $\overline Z\cap\{|f|\ge\epsilon\}$. If
+$\phi(z)=C$ and $|f(z)|\ge\epsilon$, then $\psi(z)=C$, which is the last claim.
+\end{proof}
+
+\psg{5.5-14}
+A wrapping is a family $L_t$, $t\ge0$, of Lagrangians whose boundaries $\partial L_t\subset\partial\overline Z$ are Legendrian and move in the positive direction: $\alpha(\frac{\partial}{\partial t}\partial L_t)>0$ for a contact form $\alpha$, a positive multiple of $\lambda_Z$ on $\partial\overline Z$. With a stop, $\alpha$ is defined on its complement only. The cofinality criterion of \cite[Lemma 2.2]{GPS2} says that the family is cofinal if there is such a form $\alpha$ with
+\begin{equation*}
+\int_0^\infty\min_{\partial L_t}\alpha\Bigl(\frac{\partial}{\partial t}\partial L_t\Bigr)\,dt=\infty .
+\end{equation*}
+
+\psg{5.5-15}
+\begin{corollary}[Cofinality on a divisor complement]\label{cofinality-comparison}
+In the situation of Lemma~\ref{liouville-comparison}, let $L_t\subset\overline Z\cap\{|f|\ge\epsilon\}$ be a family of Lagrangians with Legendrian boundary $\partial L_t\subset\partial\overline Z$. Then $L_t$ satisfies this cofinality criterion with respect to $\lambda_Z$ if and only
+if it does with respect to $\widetilde\lambda_{Z\setminus f^{-1}(0)}$.
+\end{corollary}
+
+\psg{5.5-16}
+\begin{proof}
+Let $V$ be the Liouville domain of $\widetilde\lambda=\widetilde\lambda_{Z\setminus f^{-1}(0)}$, and let $P=\partial\overline Z\cap\{|f|\ge\epsilon\}$. By Lemma~\ref{liouville-comparison}, $P\subset\partial V$ and $\lambda_Z=\widetilde\lambda$ on $P$. All $\partial L_t$ lie in $P$. A contact form on $\partial\overline Z$ is $\alpha=e^g\lambda_Z$ with a smooth
+function $g$. Extend $g$ from the closed submanifold $\partial\overline Z$ to a smooth function on $Z$, and let $\alpha'=e^g\widetilde\lambda$ on $\partial V$. Then $\alpha$ and $\alpha'$ have the same values on vectors tangent to the family $\partial L_t$. So the two integrals are equal. The other
+direction is the same with $\overline Z$ and $V$ exchanged.
+\end{proof}
+
+\psg{5.5-17}
+\textbf{Application.} On $T$ consider the $W$-invariant regular function
+\begin{equation*}
+f=\prod_i\prod_{\alpha\ne\beta}\Bigl(1-\frac{y_{i,\alpha}}{y_{i,\beta}}\Bigr)\prod_{(i)\to(j)}\prod_{\alpha,\beta}\Bigl(1-\frac{y_{i,\alpha}}{y_{j,\beta}}\Bigr)\prod_i\prod_{\alpha,\beta}\Bigl(1-\frac{a_{i,\beta}}{y_{i,\alpha}}\Bigr).
+\end{equation*}
+It vanishes exactly on the hyperplanes of Definition~\ref{def:1.1}. We apply Lemma~\ref{liouville-comparison} twice, to two spaces $Z$ that contain a copy or a covering of
+\begin{equation*}
+Q=(T^\vee\times T_O)/W .
+\end{equation*}
+Let $\lambda_Q$ be the algebraic Liouville structure of $Q$.
+
+\psg{5.5-18}
+First let $Z=\MCB(\Gamma,\vec d)$, and assume that it is smooth. For the pull-back of $f$ we have $Z\setminus f^{-1}(0)=Q$. The lemma gives a structure $\widetilde\lambda_1$ on $Q$ and a domain $\overline Z_1\subset Z$ with
+\begin{equation*}
+\lambda_Q\sim\widetilde\lambda_1,\qquad\widetilde\lambda_1=\lambda_{\MCB(\Gamma,\vec d)}\ \text{ on }\overline Z_1\cap\{|f|\ge\epsilon\}.
+\end{equation*}
+
+\psg{5.5-19}
+Now let $Z=T^\vee\times T$, embedded by the functions $u_{i,\alpha}^{\pm1},y_{i,\alpha}^{\pm1}$. Then $Z\setminus f^{-1}(0)=T^\vee\times T_O$, and the quotient map $\pi:T^\vee\times T_O\to Q$ is a finite unramified covering. In the proof of the lemma we take for $\phi'$ the pull-back by $\pi$ of the function that gives
+$\lambda_Q$. It is again strictly plurisubharmonic and exhausting, and the proof is the same. The functions $\phi$, $f$ and $\phi'$ are $W$-invariant, so all $\psi_t$ are, and the isotopy descends to $Q$. This gives a structure $\widetilde\lambda_2$ on $Q$ and a domain $\overline Z_2\subset Z$ with
+\begin{equation*}
+\lambda_Q\sim\widetilde\lambda_2,\qquad\pi^*\widetilde\lambda_2=\lambda_{T^\vee\times T}\ \text{ on }\overline Z_2\cap\{|f|\ge\epsilon\}.
+\end{equation*}
+So $\widetilde\lambda_1$ and $\widetilde\lambda_2$ are isotopic. The first agrees with the structure of $\MCB(\Gamma,\vec d)$ and the second with that of $T^\vee\times T$, where $|f|\ge\epsilon$.
+
+\psg{5.5-20}
+The structure $\lambda_{T^\vee\times T}$ can be replaced by the product structure. The function $\phi$ of $T^\vee\times T$ is a strictly convex exhausting function of the real coordinates $\log|u_{i,\alpha}|$ and $\log|y_{i,\alpha}|$. The K\"ahler form of the product, $\omega$ of Section~\ref{s:intro-Fuk}, comes from the function
+$\sum_{i,\alpha}\bigl((\log|u_{i,\alpha}|)^2+(\log|y_{i,\alpha}|)^2\bigr)$, up to a constant factor, and this function has the same properties. Convex combinations of the two also have these properties, so each has exactly one critical point, its minimum. Hence the two structures are isotopic. For every function $G$ of these real
+coordinates $d^cG$ is a combination of the forms $d\arg u_{i,\alpha}$ and $d\arg y_{i,\alpha}$. So it vanishes on $\widetilde{\tcal}_{\tilde c}$, which is Lagrangian for all structures in the isotopy.
+
+\psg{5.5-21}
+\textbf{The bound for $|f|$.} The Lagrangian $\tcal_c$ lies in $\{|f|\ge\epsilon\}$ for small $\epsilon$. On $\tcal_c$ each factor of $f$ has the form $1-re^{\sqrt{-1}\gamma}$, where $r>0$ varies and $\gamma\notin2\pi\Z$ is constant. Its absolute value is at least $|\sin\gamma|$ if $\cos\gamma>0$, and at least $1$ otherwise. So $|f|$
+is bounded below by a positive constant. The forms $\lambda_{T^\vee\times T}$ and $\pi^*\widetilde\lambda_2$ agree on $\overline Z_2$ where $|f|\ge\epsilon$, so on this domain $\tcal_c$ is Lagrangian for $\widetilde\lambda_2$ as well.
+
+\psg{5.5-22}
+For the structure of $\MCB(\Gamma,\vec d)$ we obtain less. The structures $\widetilde\lambda_1$ and $\widetilde\lambda_2$ are isotopic, so a symplectomorphism between their completions carries $\tcal_c\cap\overline Z_2$, extended along the end, to a Lagrangian for $\widetilde\lambda_1$. It is not proved here that $\tcal_c$ itself is Lagrangian for
+$\lambda_{\MCB(\Gamma,\vec d)}$.
+
+\psg{5.5-23}
+Each single $\tcal^{(t)}_c$ of the standard family also lies in $\{|f|\ge\epsilon\}$ for some $\epsilon$ that depends on $t$. Let $s$ be the logarithm of the modulus $r$ in a factor $1-re^{\sqrt{-1}\gamma}$, and let $s_0>0$. Where $|s|\ge s_0$, the factor has absolute value at least $1-e^{-s_0}$. Consider the points with $|s|\le s_0$.
+\begin{itemize}
+\item In a factor $1-y/y'$ the two entries are rotated by $h_t(\log|y|)$ and $h_t(\log|y'|)$. The function $h_t$ is uniformly continuous, so for small $s_0$ the two rotations differ by less than $\delta_0/2$. The unwrapped arguments differ by more than $\delta_0$, so $\gamma$ has distance at least $\delta_0/2$ from $2\pi\Z$.
+\item In a factor $1-a_{i,\beta}/y$ we have $\log|y|\in I$ for small $s_0$. There the rotation is at most $b(t)<\delta_0$, so $\gamma$ has distance at least $\delta_0-b(t)$ from $2\pi\Z$.
+\end{itemize}
+In both cases the factor is bounded below as in the previous estimate.
+
+\psg{5.5-24}
+For the whole family $\tcal^{(t)}_c$ with $t\ge0$ no single $\epsilon$ suffices if $c$ has two points whose labels are equal or joined by an arrow. All full turns are made over a fixed bounded interval of $\log|y|$. So for large $t$ some subinterval of length $O(1/t)$ carries a full turn. Let $y$ and $y'$ be the coordinates of
+the two points. There are points of $\tcal^{(t)}_c$ at which $y$ and $y'$ have equal arguments and nearly equal moduli, while the moduli of all coordinates stay in a fixed bounded interval. There $f$ is nearly $0$. Therefore Corollary~\ref{cofinality-comparison} does not show that the standard sequence is cofinal in
+the sense of \cite{GPS2}. This is why Definition~\ref{def:colimit} takes these sequences as the definition of wrapping.

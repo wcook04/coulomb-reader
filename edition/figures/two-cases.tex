@@ -1,0 +1,47 @@
+% The two cases for the order of (36)_y and (36)_u (Figure 18 of the paper, main.tex:3091-3178).
+% Adapted from the authors' TikZ code. The hexagon is that of hexagon.tex, with the sides in the same places.
+% Only the order of the end points on the boundary matters, so the constraint curves are drawn as straight chords.
+%   t_1 s : the y curve joins (36)_y to (14)_y, the u curve joins (36)_u to (25)_u   (red in the paper, role red here)
+%   s t_2 : the y curve joins (36)_y to (25)_y, the u curve joins (36)_u to (14)_u   (blue in the paper, role lagthree here)
+% The end points on (14) and (25) are mirror images in x = 0, so each crossing of one composition lies on x = 0. With P the end
+% on (36) at x = p > 0 and Q the end on the opposite side at x = -q, the crossing has height P_y + (Q_y - P_y) p/(p+q).
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{figstyle}
+\tikzset{base/.style={line width=1.3pt}, fibre/.style={line width=1.3pt, line cap=butt, dash pattern=on 4pt off 2.4pt}}
+\newcommand\shared[1]{\fill[fill=red] (#1) circle[radius=3.1pt]; \fill[fill=lagthree] (#1) circle[radius=1.7pt];}
+\newcommand\own[2]{\fill[fill=#1] (#2) circle[radius=2.6pt];}
+% #1 fraction of the side (36), from its left end, at which (36)_y lies;  #2 the same for (36)_u
+\newcommand\casepanel[2]{
+  \foreach \k in {0,...,5} \coordinate (V\k) at (60*\k:\R);
+  \draw[outline] (V0) \foreach \k in {1,...,5} { -- (V\k)} -- cycle;
+  \foreach \k in {0,...,5} \fill[ink] (V\k) circle[radius=2pt];
+  \coordinate (y36) at ($(V4)!#1!(V5)$); \coordinate (u36) at ($(V4)!#2!(V5)$);
+  \coordinate (y14) at ($(V2)!\fa!(V3)$); \coordinate (u14) at ($(V2)!\fb!(V3)$);
+  \coordinate (u25) at ($(V1)!\fa!(V0)$); \coordinate (y25) at ($(V1)!\fb!(V0)$);
+  \draw[draw=red, base] (y36) -- (y14);       \draw[draw=red, fibre] (u36) -- (u25);
+  \draw[draw=lagthree, base] (y36) -- (y25);  \draw[draw=lagthree, fibre] (u36) -- (u14);
+  \shared{y36} \shared{u36} \own{red}{y14} \own{red}{u25} \own{lagthree}{u14} \own{lagthree}{y25}
+  \node[tag, inner sep=6pt, anchor=north] at (y36) {$(36)_y$}; \node[tag, inner sep=6pt, anchor=north] at (u36) {$(36)_u$};
+  \node[tag, inner sep=6pt, anchor=east] at (y14) {$(14)_y$};  \node[tag, inner sep=6pt, anchor=east] at (u14) {$(14)_u$};
+  \node[tag, inner sep=6pt, anchor=west] at (u25) {$(25)_u$};  \node[tag, inner sep=6pt, anchor=west] at (y25) {$(25)_y$};
+  \node[tag, text=red, anchor=west] at (-1.25,1.3) {$(t_1s)_y$}; \node[tag, text=red, anchor=east] at (1.25,1.3) {$(t_1s)_u$};}
+% #1 fraction t of the two ends on (36) from the nearer corner, #2 the fraction (\fa or \fb) on the slanted sides
+\newcommand\pure[2]{
+  \pgfmathsetmacro\p{\R*(0.5-#1)} \pgfmathsetmacro\q{\R*(0.5+0.5*#2)} \pgfmathsetmacro\s{\R*sin(60)}
+  \pgfmathsetmacro\h{-\s+(\s*(1-#2)+\s)*\p/(\p+\q)}
+  \draw[draw=mark, line width=1.5pt] (0,\h) circle[radius=5.5pt]; \fill[fill=mark] (0,\h) circle[radius=2pt];}
+\begin{document}
+\begin{tikzpicture}
+\def\R{2.5} \def\t{0.15} \def\fa{0.25} \def\fb{0.6}
+\begin{scope}
+  \casepanel{\t}{1-\t} \pure{\t}{\fb}
+  \node[tag, text=lagthree] at (-1.88,0) {$(st_2)_u$}; \node[tag, text=lagthree] at (1.88,0) {$(st_2)_y$};
+  \panel{(0,-3.3)}{a}
+\end{scope}
+\begin{scope}[shift={(6.7,0)}]
+  \casepanel{1-\t}{\t} \pure{\t}{\fa}
+  \node[tag, text=lagthree, anchor=west] at (-1.58,-0.25) {$(st_2)_u$}; \node[tag, text=lagthree, anchor=east] at (1.58,-0.25) {$(st_2)_y$};
+  \panel{(0,-3.3)}{b}
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,15 @@
+% Relation (a) of Figure 1: the bigon of two black strands with the same label (i).
+% Adapted from the authors' TikZ code, main.tex:289-298. Strands 0.5 apart and diagrams of height 2, as in rel-c.tex.
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{figstyle}
+% every sign is centred as if it were an eta, so that = and - stand at the same height in all panels and in rel-c.tex
+\newcommand\evensign[2]{\sign{#1}{\smash{#2}\vphantom{\eta}}}
+\begin{document}
+\begin{tikzpicture}
+  % the strands exchange places at height 1; by symmetry they cross at (0.25,0.5) and (0.25,1.5)
+  \draw[strand] (0,0) to[up] (0.5,1) to[up] (0,2);
+  \draw[strand] (0.5,0) to[up] (0,1) to[up] (0.5,2);
+  \foot{(0,0)}{i} \foot{(0.5,0)}{i}
+  \evensign{(1.05,1)}{=\,0}
+\end{tikzpicture}
+\end{document}

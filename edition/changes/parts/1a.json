@@ -1,0 +1,152 @@
+{
+ "1-1": {
+  "from": [
+   "o1-3"
+  ],
+  "kinds": [
+   "moved",
+   "reworded"
+  ],
+  "why": "Says at the start what is proved: which two categories, in which direction the functor goes, and what it does to objects and to composition."
+ },
+ "1-2": {
+  "from": [
+   "o1-1"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Two opposite arrows between the same two vertices are excluded explicitly. The proofs use at most one arrow between two vertices. The graph is finite, because $G$ is a finite product over its vertices."
+ },
+ "1-3": {
+  "from": [
+   "o1-1"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The parameters $\\hbar$ and $\\eta$ are introduced before the figure that uses them, and the ring of coefficients is named. The condition on tangencies is worded as: every strand meets every horizontal line once. This includes the vertical strands of the figure. The paper excludes horizontal and vertical tangencies."
+ },
+ "1-4": {
+  "from": [
+   "o1-1"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The marks $(i)$ and $[i]$ and the two parameters are explained in words before the figure. The product $\\eta\\hbar$ in relations (d) and (e) is mentioned as well."
+ },
+ "1-5": {
+  "from": [
+   "o1-4"
+  ],
+  "kinds": [
+   "figure redrawn",
+   "reworded"
+  ],
+  "why": "The seven relations are redrawn. The caption keeps the names of the relations and says which diagrams change sign when the arrow is reversed, and that relation (c) has a mirror image. The mirror image does not follow from the printed relations and is used in the proofs."
+ },
+ "1-6": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "Lists the relations for all other crossings, dots and triple points. The paper indicates them by calling those of its Figure 1 the nontrivial ones. The last sentence gives the sign of (b) without a choice of sides."
+ },
+ "1-7": {
+  "from": [
+   "o1-2"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Defines the cylindrical category and fixes the name KLRW for it, as it is used from here on. The orientation of the circle is stated, because relations (f) and (g) distinguish left from right."
+ },
+ "1-8": {
+  "from": [],
+  "kinds": [
+   "example added",
+   "definition added"
+  ],
+  "why": "The smallest case of the definition. It is taken up again in Example 1.7b, where the same ring is found in Floer cohomology. The word taut is defined where it is first needed."
+ },
+ "1-9": {
+  "from": [
+   "o1-2"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact"
+  ],
+  "why": "States which references categorify one half of the quantum group, and which ones its highest weight modules and their tensor products, with the places. The theorem on links in $\\mathbb R^2\\times S^1$ is for minuscule labels."
+ },
+ "1-10": {
+  "from": [
+   "o1-5",
+   "o1-6"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The paper speaks of automorphisms given by the action of $G$. Here the action is described as change of basis: two points of $N_B$ give isomorphic representations if and only if they lie in the same orbit. The framed quiver is defined here, because the next passages use it."
+ },
+ "1-11": {
+  "from": [
+   "o1-7"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact"
+  ],
+  "why": "The three examples are named as additive Coulomb branches and their resolutions, because the additive Coulomb branch is affine and cotangent bundles of flag varieties are not. The symplectic structure on the whole smooth locus is stated for the additive branch, for which the reference proves it. The four-dimensional theory on a circle, to which the multiplicative branch belongs, is named."
+ },
+ "1-12": {
+  "from": [
+   "o1-7"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The generic form of the multiplicative Coulomb branch, which the rest of the introduction uses, stands on its own."
+ },
+ "1-13": {
+  "from": [
+   "o1-8",
+   "o1.1.1-7"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Says how the red points enter: through a parameter $a$ of a deformation whose open subset is the space of the theorem."
+ },
+ "1-14": {
+  "from": [
+   "o1-9"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact",
+   "definition added"
+  ],
+  "why": "The paper says that the identification was proposed in [2, 3, 4] and conjectured in [3]. The places in the references are given. The two terms that the figure needs are explained."
+ },
+ "1-15": {
+  "from": [],
+  "kinds": [
+   "figure redrawn"
+  ],
+  "why": "An added figure that shows both sides of the theorem next to each other. The caption says for each panel what corresponds to what."
+ },
+ "1-16": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "An outline of the sections, with the role of each."
+ }
+}

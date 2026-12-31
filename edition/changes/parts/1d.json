@@ -1,0 +1,154 @@
+{
+ "1.4-1": {
+  "from": [
+   "o1.4-1"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact"
+  ],
+  "why": "Defines the resolution parameter. The printed text calls the statement a conjecture of the reference. The current version of the reference states it as a result of the joint work that became this article; the first version has a conjecture for spaces of half the dimension."
+ },
+ "1.4-2": {
+  "from": [
+   "o1.4-2"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact"
+  ],
+  "why": "The paper names both articles for the tilting bundle: Kaledin's constructs it on symplectic resolutions, with the quantization of Bezrukavnikov and Kaledin. Webster makes this explicit for Coulomb branches (Theorem A of [43]). The paper says that the endomorphism algebra coincides with the cylindrical KLRW algebra; Lemma 6.34 of [44] gives a Morita equivalence, which is what the formula uses. The lemma needs a quiver that is a tree, and resolutions are known to exist for type ADE, so $\\Gamma$ is taken of this type."
+ },
+ "1.4-3": {
+  "from": [
+   "o1.4-3",
+   "o1.4-4"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The formula is written with its hypotheses, the derived category and the values $\\hbar=\\eta=1$, and $\\mathrm{Perf}$ is defined. It needs the assumption (1) and the comparison (2) of Remark 1.7a, which this edition adds. The passage says which form of generation makes the second functor an equivalence."
+ },
+ "1.4-4": {
+  "from": [
+   "o1.4-5"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The functions in the formula are defined where the formula stands."
+ },
+ "1.4-5": {
+  "from": [
+   "o1.4-6",
+   "o1.4-7"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The space and the map of the square are named."
+ },
+ "1.4-6": {
+  "from": [
+   "o1.4-7"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact",
+   "added step"
+  ],
+  "why": "Same content with places in the references. The passage says what each function is used for: $\\mathcal W$ gives the stop, and $\\mathcal W_{eq}$ gives the covering and the gradings."
+ },
+ "1.4-7": {
+  "from": [
+   "o1.4-8"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact"
+  ],
+  "why": "Adds the factor $2$ between the two conventions for degrees, and names the places in the references where the bundle is equivariant, where its endomorphism algebra is graded and where the diagrams are."
+ },
+ "1.4-8": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Tells the reader that the remarks can be skipped."
+ },
+ "1.4-9": {
+  "from": [
+   "o1.4-9"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact"
+  ],
+  "why": "Names the theorems, and says which of the two articles treats the Fukaya category and how the algebra on the B-side is obtained."
+ },
+ "1.4-10": {
+  "from": [
+   "o1.4-10"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact"
+  ],
+  "why": "The B-side is described as in Theorem 1.4 of the reference: the fiber over $1$ of a map from the mirror to a torus. The paper describes it as the core of a certain conical Lagrangian inside the mirror."
+ },
+ "1.4-11": {
+  "from": [
+   "o1.4-11"
+  ],
+  "kinds": [
+   "correction",
+   "reference made exact"
+  ],
+  "why": "The paper writes $\\mathrm{Coh}(T^\\vee/W)$. In its notation, where $T$ is the maximal torus of $G$, the torus in the cited theorem is $T$. The condition on the center in that theorem is added."
+ },
+ "1.4-12": {
+  "from": [
+   "o1.4-12"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact",
+   "definition added"
+  ],
+  "why": "The space called `our space' in the paper is named: it is the additive Coulomb branch on the B-side, for quivers of type ADE. The first reference treats the affine space, and the second its resolution. The labels of the links are named. The group $G_\\Gamma$ is the adjoint one, as in Section 2(i) of the reference on slices."
+ },
+ "1.5-1": {
+  "from": [
+   "o1.5-1"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Small changes of grammar. The heading says that the thanks are the authors'."
+ },
+ "1.5-2": {
+  "from": [
+   "o1.5-2"
+  ],
+  "kinds": [
+   "same"
+  ],
+  "why": "Unchanged."
+ },
+ "1.6-1": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "A table of the notation, with the place of each definition."
+ },
+ "1.6-2": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "The second half of the table."
+ }
+}

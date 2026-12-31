@@ -1,0 +1,21 @@
+{
+ "0-1": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says whose results these are, under which license the paper is adapted, what is this edition's own, that the authors have not reviewed it, how it was made, and which statements have no number in the paper.",
+  "full": []
+ },
+ "0-2": {
+  "from": [
+   "oabstract-1"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Names the data, says that the result is an embedding, and states the hypothesis of the main theorem. The last sentence but one says how the two sides correspond.",
+  "full": []
+ }
+}

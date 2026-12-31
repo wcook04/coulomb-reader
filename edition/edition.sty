@@ -1,0 +1,264 @@
+% edition.sty: the form of the PDF of the funnel edition and of the longer version.
+% tools/text.py reads the mathematical macros of the last part for the website, so each stands at the start of its line.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{edition}[2026/12/30 The funnel edition of arXiv:2406.04258]
+% The page leaves room for the numbers in the outer margin.
+\RequirePackage[letterpaper,left=1in,right=1.05in,top=0.9in,bottom=0.95in,marginparwidth=0.7in,marginparsep=10pt]{geometry}
+\RequirePackage{amsmath,amssymb,mathtools,amsthm}
+\RequirePackage[math-style=TeX,bold-style=TeX]{unicode-math}
+\setmainfont{STIXTwoText}[Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,Scale=0.914]
+\setmathfont{STIXTwoMath-Regular.otf}[Scale=0.914]
+\linespread{0.89}
+\RequirePackage{microtype,graphicx,xcolor,caption,titlesec,array,tikz}
+\RequirePackage[shortlabels]{enumitem}
+\RequirePackage{tikz-cd}
+\usetikzlibrary{shapes.geometric,calc}
+\definecolor{edlink}{HTML}{3D3A8C}
+\definecolor{edmark}{HTML}{75757F}
+\RequirePackage[colorlinks=true,linkcolor=edlink,citecolor=edlink,urlcolor=edlink,bookmarksnumbered=true]{hyperref}
+% The formulas of the section titles, as they stand in the outline of the PDF.
+\pdfstringdefDisableCommands{\def\times{×}\def\setminus{∖}\def\RM{∖}\def\Delta{Δ}\def\Sym{Sym}\def\C{ℂ}\def\vee{∨}\def\hbar{ℏ}\let\mathbf\@firstofone}
+
+% ---- Text ----
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\clubpenalty=9000 \widowpenalty=9000
+\allowdisplaybreaks[1]
+\expandafter\def\expandafter\normalsize\expandafter{\normalsize\abovedisplayskip 7pt plus 2pt minus 4pt\belowdisplayskip\abovedisplayskip\abovedisplayshortskip 2pt plus 2pt\belowdisplayshortskip 5pt plus 2pt minus 3pt}
+\titleformat{\section}{\Large\bfseries\raggedright}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\raggedright}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\raggedright}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{18pt plus 5pt minus 3pt}{7pt plus 2pt}
+\titlespacing*{\subsection}{0pt}{13pt plus 4pt minus 2pt}{4.5pt plus 1pt}
+\titlespacing*{\subsubsection}{0pt}{11pt plus 3pt minus 1pt}{4pt plus 1pt}
+\setcounter{tocdepth}{2}
+\setlist{topsep=4pt plus 1pt,itemsep=2.5pt plus 1pt,parsep=0pt,leftmargin=2em}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false,skip=5pt}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\textfloatsep}{12pt plus 3pt minus 4pt}\setlength{\floatsep}{10pt plus 2pt minus 3pt}\setlength{\intextsep}{10pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{0.92} \renewcommand{\bottomfraction}{0.8} \renewcommand{\textfraction}{0.08} \renewcommand{\floatpagefraction}{0.93}
+
+\makeatletter
+\newsavebox{\ed@table}
+% ---- Passages ----
+% \psg{3.2-4} names a place in the PDF, psg.3.2-4. A passage that is not as in the paper has its number in small grey type in the outer margin.
+% In the longer version the number leads to the entry in the list of changes at the end. The funnel edition has no such list, and the number leads
+% to the passage on the website, where the Changes tab shows both texts and the reason. tools/pdf.sh writes \changed{3.2-4} for each of them into changes.tex.
+\newcommand{\ed@site}{https://wcook04.github.io/coulomb-reader/}
+\def\ed@zero{0}
+\def\ed@webid#1-#2\relax{\def\ed@a{#1}\xdef\ed@web{\ifx\ed@a\ed@zero abstract\else#1\fi-#2}}
+\newcommand{\ed@chg}[1]{\@ifundefined{changerows}{\href{\ed@site\#/\ed@web?t=changes}{#1}}{\hyperlink{chg.\ed@id}{#1}}}
+\newif\ifed@waits
+\newcommand{\changed}[1]{\global\@namedef{ed@c@#1}{}}
+\newcommand{\psg}[1]{\par\gdef\ed@id{#1}\ed@webid#1\relax\global\ed@waitstrue}
+\newcommand{\ed@mark}{\Hy@raisedlink{\hypertarget{psg.\ed@id}{}}\@ifundefined{ed@c@\ed@id}{}{\rlap{\hskip\columnwidth\hskip 11pt\ed@chg{\normalfont\fontsize{6.5}{7}\selectfont\color{edmark}\ed@id}}}}
+% At the start of the next paragraph, wherever its left edge is.
+\newcommand{\ed@place}{\ifed@waits\global\ed@waitsfalse\hbox to 0pt{\hskip-\@totalleftmargin\ed@mark\hss}\fi}
+\AddToHook{para/begin}{\ed@place}
+% Before a figure or a table, which are centred.
+\newcommand{\ed@above}{\ifed@waits\global\ed@waitsfalse\par\dimen@\prevdepth\nointerlineskip\hbox to 0pt{\vbox to 0pt{\hbox{\strut\ed@mark}\vss}\hss}\nobreak\prevdepth\dimen@\fi}
+\let\ed@center\center \let\ed@tabular\tabular \let\ed@endtabular\endtabular
+% A table that is wider than the text is made to fit. Its rows have room for fractions, and no page ends between its number and its first row.
+\renewcommand{\center}{\ed@above\@beginparpenalty\@M\ed@center\small\def\arraystretch{1.4}\def\tabular{\setbox\ed@table\hbox\bgroup\ed@tabular}\def\endtabular{\ed@endtabular\egroup
+  \ifdim\wd\ed@table>\linewidth\resizebox{\linewidth}{!}{\usebox\ed@table}\else\usebox\ed@table\fi}}
+
+% ---- Statements, with the authors' numbers ----
+\newtheoremstyle{edplain}{9pt plus 2pt}{9pt plus 2pt}{\itshape}{}{\bfseries}{.}{0.5em}{}
+\newtheoremstyle{edupright}{9pt plus 2pt}{9pt plus 2pt}{}{}{\bfseries}{.}{0.5em}{}
+\theoremstyle{edplain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+% A statement that the paper does not have is 5.3a after 5.3.
+\newcounter{xstatement}[theorem]
+\@addtoreset{xstatement}{section}
+\renewcommand{\thexstatement}{\thetheorem\alph{xstatement}}
+\newtheorem{xlemma}[xstatement]{Lemma}
+\newtheorem{xproposition}[xstatement]{Proposition}
+\theoremstyle{edupright}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{xdefinition}[xstatement]{Definition}
+\newtheorem{xexample}[xstatement]{Example}
+\newtheorem{xremark}[xstatement]{Remark}
+\newcounter{edstep}
+\AtBeginEnvironment{proof}{\setcounter{edstep}{0}}
+% \full[3.2-5]{the words}: the words that name a step, and the passage of the longer version that carries it out. They open it on the website.
+% As there, they are black with a dotted line under them.
+\RequirePackage[normalem]{ulem}
+\newcommand{\full}[2][]{\@ifundefined{changerows}{\href{\ed@site\#/\ed@web?t=full\ifx\relax#1\relax\else\&f=#1\fi}{\color{black}\dotuline{#2}}}{#2}}
+% Words that only the PDF or only the web page has. tools/text.py reads both.
+\newcommand{\pdfonly}[1]{#1}
+\newcommand{\webonly}[1]{}
+\newcommand{\step}[1]{\par\addvspace{4pt plus 1pt}\stepcounter{edstep}\noindent\textbf{Step \theedstep. #1.} \ignorespaces}
+
+% ---- Figures ----
+% The drawings of a figure stand in rows, with letters when there are several. They are made to fit the width and the height of the page.
+\newcounter{eddrawing} \newcounter{edadded}
+\newsavebox{\ed@box}
+\newcommand{\ed@list}{}
+\newcommand{\drawing}[1]{\stepcounter{eddrawing}\g@addto@macro\ed@list{\ed@draw{#1}}}
+\newcommand{\ed@one}[1]{\sbox{\ed@box}{\IfFileExists{figures/#1.pdf}{\includegraphics[scale=0.88]{figures/#1.pdf}}{\PackageError{edition}{figures/#1.pdf is missing}{tools/fig.sh draws it}}}\ifdim\wd\ed@box>\linewidth\resizebox{\linewidth}{!}{\usebox{\ed@box}}\else\usebox{\ed@box}\fi}
+\newcommand{\ed@draw}[1]{\stepcounter{eddrawing}\ifnum\ed@many>1 \begin{tabular}[b]{@{}c@{}}\ed@one{#1}\\[-4pt]\small(\alph{eddrawing})\end{tabular}\else\ed@one{#1}\fi\hskip 2.2em plus 1em\penalty0\hskip 0pt\relax}
+\newcommand{\ed@show}{\edef\ed@many{\theeddrawing}\setcounter{eddrawing}{0}%
+  \setbox\ed@table\vbox{\centering\lineskip 10pt\lineskiplimit 6pt\ed@list\unskip\unskip\unpenalty\unskip\par}%
+  \dimen@\dimexpr\textheight-9\baselineskip\relax
+  \ifdim\dimexpr\ht\ed@table+\dp\ed@table\relax>\dimen@{\centering\resizebox{!}{\dimen@}{\box\ed@table}\par}\else\box\ed@table\fi\gdef\ed@list{}}
+\newcommand{\ed@figure}{\setcounter{eddrawing}{0}\gdef\ed@list{}\ed@above\let\ed@caption\caption\renewcommand{\caption}{\ed@show\ed@caption}}
+\let\ed@float\figure
+\let\ed@endfloat\endfigure
+\renewenvironment{figure}[1][!htbp]{\global\setcounter{edadded}{0}\ed@float[!htbp]\ed@figure}{\ed@endfloat}
+% An added figure is 1a after Figure 1.
+\newenvironment{xfigure}[1][!htbp]{\stepcounter{edadded}\ed@float[!htbp]\ed@figure\addtocounter{figure}{-1}%
+  \edef\thefigure{\theed@now\alph{edadded}}\edef\theHfigure{\thefigure}}{\ed@endfloat}
+\newcommand{\theed@now}{\number\numexpr\value{figure}+1\relax}
+
+% ---- First page ----
+\renewcommand{\maketitle}{\thispagestyle{plain}{\centering\parbox{0.8\linewidth}{\centering\LARGE\bfseries\@title}\par\vskip 12pt{\large\@author\par}}\vskip 12pt}
+\newenvironment{credit}{\let\ed@keep\ifed@waits\global\ed@waitsfalse\maketitle\global\let\ifed@waits\ed@keep
+  \list{}{\leftmargin 2.6em\rightmargin 2.6em}\item\relax\small}{\endlist\vskip 2pt}
+\renewenvironment{abstract}{\list{}{\leftmargin 2.6em\rightmargin 2.6em}\item\relax\small\textbf{Abstract.} \ignorespaces}{\endlist}
+
+% The contents stand in two small columns, so that the introduction begins on the first page.
+\RequirePackage{multicol}
+\renewcommand{\tableofcontents}{\par\addvspace{16pt plus 2pt}\begingroup\setlength{\columnsep}{2.4em}\setlength{\multicolsep}{3pt}%
+  \noindent{\bfseries Contents}\par\nobreak
+  \begin{multicols}{2}\fontsize{8.7}{11}\selectfont\hyphenpenalty\@M\def\@pnumwidth{1.3em}\def\@tocrmarg{2.2em plus 1fil}\def\@dotsep{3}%
+  \def\l@section##1##2{\addpenalty\@secpenalty\addvspace{3.5pt plus 1pt}\setlength\@tempdima{1.4em}\begingroup\parindent\z@\rightskip2.2em plus 1fil\parfillskip-2.2em
+    \leavevmode\bfseries\advance\leftskip\@tempdima\hskip-\leftskip##1\nobreak\hfill\nobreak\hb@xt@\@pnumwidth{\hss##2}\par\endgroup}%
+  \def\l@subsection{\@dottedtocline{2}{1.4em}{2em}}\@starttoc{toc}\end{multicols}\endgroup}
+
+% ---- The list of changes, from edition/changes by way of tools/text.py tex ----
+\newcommand{\changehead}[1]{\par\addvspace{11pt plus 2pt}{\noindent\bfseries #1\par}\nobreak\vskip 2pt}
+\newcommand{\change}[4]{\par\noindent\hangindent 4.2em\hangafter 1\hbox to 4.2em{\Hy@raisedlink{\hypertarget{chg.#1}{}}\hyperlink{psg.#1}{#1}\hss}%
+  \textit{\@firstupper#2\relax}\def\ed@from{#3}\ifx\ed@from\@empty\else\ (#3)\fi. #4\par\vskip 2.5pt plus 1pt}
+\def\@firstupper#1{\uppercase{#1}}
+\newcommand{\listofchanges}{\@ifundefined{changerows}{}{\clearpage\section*{Changes from the paper}\addcontentsline{toc}{section}{Changes from the paper}%
+  {\small\noindent Each entry begins with the number that stands in the margin of the text, then the kind of change, the place in the paper (arXiv:2406.04258v1), and the reason.
+  Passages without a number in the margin are as in the paper.\par\changerows}}}
+\newcommand{\references}{\InputIfFileExists{references.tex}{}{}}
+\renewcommand{\@biblabel}[1]{[#1]}
+% The references stand in two columns.
+\renewenvironment{thebibliography}[1]{\setlength{\columnsep}{2em}\begin{multicols}{2}[\section*{\refname}]\footnotesize\raggedright
+  \list{\@biblabel{\@arabic\c@enumiv}}{\settowidth\labelwidth{\@biblabel{#1}}\leftmargin\labelwidth\advance\leftmargin\labelsep\itemsep 2pt plus 1pt\parsep\z@\topsep\z@
+    \usecounter{enumiv}\let\p@enumiv\@empty\renewcommand\theenumiv{\@arabic\c@enumiv}}\sfcode`\.\@m}{\endlist\end{multicols}}
+\AtBeginDocument{\InputIfFileExists{changes.tex}{}{}}
+\makeatother
+
+% ---- The authors' macros ----
+\def\MCB{\mcal^\times}
+\def\ACB{\mcal^+}
+\def\CB{\mcal}
+\def\ET{\End(\tcal)}
+\def\bn{[Q]_{ab}^{\Box}}
+\def\cn{[Q]_{ab}^{\circ}}
+\def\BN{[Q]^{\Box}}
+\def\CN{[Q]^{\circ}}
+\def\BConf{\text{BConf}}
+\def\RConf{\text{RConf}}
+\def\Sd{S_{\vec d}}
+\def\T{\tcal}
+\def\xcong#1{\stackrel{#1}{\cong}}
+\def\Y{\ycal}
+\def\H{\hcal}
+\def\pt{\text{pt}}
+\def\GK{G(\K)}
+\def\GO{G(\O)}
+\def\acal{{\mathcal A}}
+\def\bcal{{\mathcal B}}
+\def\ccal{{\mathcal C}}
+\def\dcal{{\mathcal D}}
+\def\ecal{{\mathcal E}}
+\def\fcal{{\mathcal F}}
+\def\hcal{{\mathcal H}}
+\def\mcal{{\mathcal M}}
+\def\ical{{\mathcal I}}
+\def\ocal{{\mathcal O}}
+\def\lcal{{\mathcal L}}
+\def\pcal{{\mathcal P}}
+\def\rcal{{\mathcal R}}
+\def\scal{{\mathcal S}}
+\def\tcal{{\mathcal T}}
+\def\xcal{{\mathcal X}}
+\def\ycal{{\mathcal Y}}
+\def\wcal{{\mathcal W}}
+\def\yo{{\mathcal Y}^o}
+\def\xb{{\mathbf X}}
+\def\yb{{\mathbf Y}}
+\def\h{\hat}
+\def\gf{{\mathfrak g}}
+\def\gfrak{{\mathfrak g}}
+\def\hf{{\mathfrak h}}
+\def\hfrak{{\mathfrak h}}
+\def\tf{{\mathfrak t}}
+\def\tfrak{{\mathfrak t}}
+\def\kf{{\mathfrak k}}
+\def\kfrak{{\mathfrak k}}
+\def\K{{\mathcal{K}}}
+\def\O{{\mathcal{O}}}
+\def\A{{\mathbb{A}}}
+\def\B{{\mathbb{B}}}
+\def\R{{\mathbb{R}}}
+\def\C{{\mathbb{C}}}
+\def\Z{{\mathbb{Z}}}
+\def\N{{\mathbb{N}}}
+\def\P{{\mathbb{P}}}
+\def\bS{{\mathbb{S}}}
+\def\CS{\C^*}
+\def\cs{{\CS}}
+\def\S{{\mathcal{S}}}
+\def\D{{\mathcal{D}}}
+\def\bD{{\mathbb{D}}}
+\def\GL{{^L}G}
+\def\La{\Lambda}
+\def\In{\subset}
+\def\la{\langle}
+\def\d{\partial}
+\def\ra{\rangle}
+\def\wt#1{\widetilde{#1}}
+\def\wb{\overline}
+\def\wh{\widehat}
+\def\RM{\backslash}
+\def\into{\hookrightarrow}
+\def\xto{\xrightarrow}
+\def\acts{\curvearrowright}
+\def\congto{\xrightarrow{\sim}}
+\def\bfT{{\mathbf{T}}}
+\def\bfTT{{\bfT^\vee \times \bfT}}
+\def\bfL{{\mathbf{L}}}
+\def\bfW{{\mathbf{W}}}
+\def\bfR{{\mathbf{R}}}
+\def\bfTh{\boldsymbol{\Theta}}
+\def\symprod{\prod^{Sym}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Hilb}{Hilb}
+\DeclareMathOperator{\Bun}{Bun}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Coh}{Coh}
+\DeclareMathOperator{\Mod}{Mod}
+\DeclareMathOperator{\Dmod}{D-mod}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\Fuk}{Fuk}
+\DeclareMathOperator{\NH}{NH}
+\DeclareMathOperator{\Str}{Str}
+\DeclareMathOperator{\DotStr}{DotStr}
+\DeclareMathOperator{\cNH}{cNH}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\pure}{pure}
+\def\WFuk{\wcal\Fuk}
+\def\rij{{[i,j]}}
+\def\bij{{(i,j)}}
+\def\LRA{\Leftrightarrow}
+\def\cp{{\C\pcal}}

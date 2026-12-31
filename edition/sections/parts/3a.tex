@@ -1,0 +1,416 @@
+\section{Cylindrical model for disks in Coulomb branches}\label{s:MCB-quiver}
+
+\psg{3-1}
+This section applies Section~\ref{s:general-CB} to a quiver $\Gamma$. Let $T_O\subset T$ be the complement of the hyperplanes of Definition~\ref{def:1.1}. Sections 3.1 to 3.3 give coordinates $(u,y)$ on the part of $\MCB(\Gamma,\vec d)$
+over $T_O/W$ and express the superpotential $\mathcal W$ in them. Sections 3.4 and 3.5 use these coordinates to prove the cylindrical model, Theorem~\ref{cylindrical model}. All later disk counts are
+made with this model.
+
+\subsection{Quiver gauge theory}
+
+\psg{3.1-1}
+Let $\Gamma$ be a quiver, that is, a directed graph. As in Section 1, no arrow joins a vertex to itself, and at most one arrow joins two vertices. We number the
+vertices $1,\dots,r$ and write $(i)$ for the vertex $i$. The framed quiver $\overline\Gamma$ has in addition, for each vertex $(i)$, a \emph{framing vertex} $[i]$ and an
+arrow $[i]\to(i)$. Around the number of a vertex, round brackets mark a vertex of $\Gamma$, and square brackets a framing vertex.
+
+\psg{3.1-2}
+A representation of $\overline\Gamma$ consists of a vector space for each vertex and a linear map for each arrow. We attach $\C^{d_i}$ to $(i)$ and $\C^{m_i}$ to $[i]$.
+The tuples $\vec d=(d_i)$ and $\vec m=(m_i)$ are the dimension vectors. The representations with these spaces form the vector space
+\begin{equation*}
+N=N_B\oplus N_F,\qquad N_B=\bigoplus_{(i)\to(j)}\Hom(\C^{d_i},\C^{d_j}),\qquad N_F=\bigoplus_i\Hom(\C^{m_i},\C^{d_i}).
+\end{equation*}
+In this section $N$ always includes the framing. The space of Section 1 is $\MCB(\Gamma,\vec d)=\MCB(G,N_B)$, without the framing.
+
+\psg{3.1-3}
+The group, its maximal torus and the flavor torus are
+\begin{equation*}
+G=\prod_iGL(d_i),\qquad T=\prod_i(\C^*)^{d_i},\qquad T_F=\prod_i(\C^*)^{m_i}.
+\end{equation*}
+A point $y\in T$ has coordinates $y_{i,\alpha}$ with $1\le\alpha\le d_i$. A point $a\in T_F$ has coordinates $a_{i,\beta}$ with $1\le\beta\le m_i$. The moduli stack of
+representations is $N/G$. The Coulomb branch $\MCB(G,N)$ of Section~\ref{s:general-CB} is attached to the pair $(G,N)$.
+
+\psg{3.1-4}
+All signs below depend on how these groups act on $N$. An element $g=(g_i)\in G$ sends a map $f:\C^{d_i}\to\C^{d_j}$ to $g_jfg_i^{-1}$, and a map
+$f:\C^{m_i}\to\C^{d_i}$ to $g_if$. The torus $T_F$ acts trivially on $N_B$, and $a\in T_F$ sends $f:\C^{m_i}\to\C^{d_i}$ to $fa_i^{-1}$, where $a_i$ is the diagonal matrix with
+entries $a_{i,\beta}$. So the weights of $T\times T_F$ are
+\begin{equation*}
+\frac{y_{j,\beta}}{y_{i,\alpha}}\ \text{ for each arrow }(i)\to(j),\qquad\qquad\frac{y_{i,\alpha}}{a_{i,\beta}}\ \text{ for each arrow }[i]\to(i).
+\end{equation*}
+In both cases the coordinate at the head of the arrow is divided by the coordinate at its tail. The opposite action of $T_F$, by $f\mapsto fa_i$, would replace $a$ by $a^{-1}$ in all formulas.
+
+\subsection{Examples}\label{ss:example}
+
+\psg{3.2-1}
+We compute the Coulomb branches of five small quivers. For each of them we also give the functions $u_{i,\alpha}$ that Definition~\ref{d:u-variable} attaches to every quiver, one for each black point
+$(i,\alpha)$. For a fixed vertex $i$, their sum over $\alpha$ is the image under the abelianization map of the monopole operator whose coweight has one entry $-1$, at the vertex $i$, and all other entries $0$. The sum of all $u_{i,\alpha}$ is the superpotential
+$\mathcal W$. The letter $u$ is used for these functions only, and other operators are called $p$, $q$ and $z$.
+
+\psg{3.2-2}
+The examples show how the $u_{i,\alpha}$ behave along the hyperplanes:
+\begin{itemize}
+\item Example~\ref{ex:pure-abelian} has no hyperplane, and $u$ is invertible.
+\item In Example~\ref{ex:(1)-(1)} an arrow gives a zero of $u_1$ or of $u_2$.
+\item In Examples~\ref{ex:[1]-(1)} and~\ref{ex:red-parameter} a red point gives a zero of $u$.
+\item In Example~\ref{ex:gl2} two black points of one vertex give poles of $u_1$ and $u_2$.
+\item Example~\ref{ex:(2)-(1)} combines an arrow with two black points of one vertex.
+\end{itemize}
+
+\psg{3.2-3}
+The notation is that of Section~\ref{s:general-CB}. We write $\ocal=\C[[t]]$, $\K=\C((t))$ and $Gr_G=G(\K)/G(\ocal)$, and $X_*(T)$ for the group of cocharacters of $T$. The spaces $T_{G,N}$ and $R_{G,N}\subset T_{G,N}$ over $Gr_G$ are those of
+\eqref{e:RGN-TGN}. The ring of functions on $\MCB(G,N)$ is $\acal^\times(G,N)=K^{G(\ocal)}(R_{G,N})$. For a minuscule coweight $\lambda$ the monopole operator $r_\lambda$ is the class of the structure sheaf of the part of $R_{G,N}$ over the orbit $Gr^\lambda$
+(Definition~\ref{monopole operators}). As in Section~\ref{s:general-CB}, $\ocal(X)$ is the ring of functions on a variety $X$, for example $\ocal(T)$, while $G(\ocal)$ and $N(\ocal)$ are the points of $G$ and $N$ over $\C[[t]]$.
+
+\psg{3.2-4}
+In the abelian case, where $G=T$, one formula suffices. Let $N$ have the weights $\xi_1,\dots,\xi_n$. The space $R_{T,N}$ is a disjoint union of vector spaces, one for each cocharacter
+$\lambda$. So the monopole operators $r_\lambda$ form a basis of $\acal^\times(T,N)$ over $\ocal(T)$. For a torus the abelianization map of Section~\ref{localization section} is a map $ab:\acal^\times(T,N)\to\ocal(T^\vee\times T)$, and by
+Proposition~\ref{localization iso}(1)
+\begin{equation*}
+ab(r_\lambda)=x^\lambda\prod_{k=1}^n\bigl(1-y^{-\xi_k}\bigr)^{\max(0,-\langle\xi_k,\lambda\rangle)}.
+\end{equation*}
+Here $x^\lambda$ is the function on $T^\vee$ given by $\lambda$. A weight $\xi_k$ contributes the factor $1-y^{-\xi_k}$, with the inverse of the weight, and only if it pairs negatively with $\lambda$. The map $ab$ is an injective ring homomorphism, so a relation
+between monopole operators can be checked on their images. The formula is also the case $N'=0$ of Proposition~\ref{p:abelian-remove-matter}.
+
+\psg{3.2-5}
+\begin{example}[One black point]\label{ex:pure-abelian}
+Let $\Gamma$ be one vertex with $d=1$ and $m=0$. Then $G=GL_1$ and $N=0$, so $T_{G,N}=R_{G,N}=Gr_T$, whose points are numbered by $X_*(T)=\Z$. The group $G(\ocal)$ acts trivially on them. The
+products of the operators are $r_\lambda r_\mu=r_{\lambda+\mu}$, and
+\begin{equation*}
+\acal^\times(T,0)=K^{T(\ocal)}(Gr_T)=K^T(\pt)\otimes\C[X_*(T)]=\ocal(T\times T^\vee).
+\end{equation*}
+The same holds for $G=T=(\C^*)^n$ and $N=0$.
+
+Let $x=r_1$ be the coordinate on $T^\vee$. The function of Definition~\ref{d:u-variable} is $u=x^{-1}=r_{-1}$.
+\end{example}
+
+\psg{3.2-6}
+\begin{example}[Two black points joined by an arrow]\label{ex:(1)-(1)}
+Let $\Gamma$ be the quiver $(2)\to(1)$ with $d_1=d_2=1$ and no framing. Then $G=GL_1\times GL_1$, and $N=\Hom(\C,\C)=\C$ has the weight $y_1/y_2$. The monopole operators are $r_{m,n}$ with
+$(m,n)\in\Z^2$, and the weight pairs with $(m,n)$ to $m-n$. Proposition~\ref{prop abelian coulomb branch coordinates} gives
+\begin{gather*}
+r_{1,1}r_{-1,-1}=1,\qquad r_{1,0}r_{0,1}=r_{1,1}\Bigl(1-\frac{y_2}{y_1}\Bigr),\\
+r_{1,0}r_{-1,0}=r_{0,1}r_{0,-1}=1-\frac{y_2}{y_1}.
+\end{gather*}
+With $p=r_{1,0}$, $q=r_{0,1}$ and $z=r_{-1,-1}$ the Coulomb branch is
+\begin{equation*}
+\MCB(G,N)=\Bigl\{pqz=1-\frac{y_2}{y_1}\Bigr\}\subset\C_p\times\C_q\times\C^*_z\times(\C^*)^2_{y_1,y_2}.
+\end{equation*}
+The group $W$ is trivial, and the map $\mu:\MCB(G,N)\to T/W=T$ of Section~\ref{s:general-CB} is the projection to $(y_1,y_2)$.
+\end{example}
+
+\psg{3.2-7}
+We check that $p$, $q$ and $z^{\pm1}$ generate the ring and that there is no further relation. The cocharacter $(1,1)$ pairs to $0$ with the weight, and no factor appears in a product of operators whose
+pairings have the same sign. So
+\begin{equation*}
+r_{m,n}=z^{-n}p^{m-n}\ \text{ for }m\ge n,\qquad r_{m,n}=z^{-m}q^{n-m}\ \text{ for }m\le n.
+\end{equation*}
+In the ring defined by $pqz=1-y_2/y_1$ every mixed product $pq$ can be replaced by $z^{-1}(1-y_2/y_1)$. Over $\ocal(T)$ this ring is therefore spanned by the monomials above. They are mapped to the
+basis $r_{m,n}$, so the map from this ring to $\acal^\times(G,N)$ is an isomorphism.
+
+\psg{3.2-8}
+Let $x_1,x_2$ be the coordinates on $T^\vee$. The formula of the abelian case gives
+\begin{align*}
+r_{1,0}&\mapsto x_1,&r_{-1,0}&\mapsto x_1^{-1}\Bigl(1-\frac{y_2}{y_1}\Bigr),\\
+r_{0,1}&\mapsto x_2\Bigl(1-\frac{y_2}{y_1}\Bigr),&r_{0,-1}&\mapsto x_2^{-1},\\
+r_{1,1}&\mapsto x_1x_2,&r_{-1,-1}&\mapsto x_1^{-1}x_2^{-1}.
+\end{align*}
+The factor appears for $(-1,0)$ and $(0,1)$, which pair with the weight to $-1$.
+
+\psg{3.2-9}
+The functions of Definition~\ref{d:u-variable} in Example~\ref{ex:(1)-(1)} are
+\begin{equation*}
+u_1=x_1^{-1}\Bigl(1-\frac{y_2}{y_1}\Bigr)=r_{-1,0}=qz,\qquad u_2=x_2^{-1}=r_{0,-1}=pz .
+\end{equation*}
+The factor $1-y_2/y_1$ belongs to $u_1$, because the arrow points to $(1)$. The product is $u_1u_2=z(1-y_2/y_1)$, and $z$ is invertible. The divisor
+over $y_1=y_2$ has two components, $\{q=0\}$ and $\{p=0\}$. On the first one $u_1$ vanishes, on the second one $u_2$. Both vanish on the intersection $\{p=q=0\}$. A holomorphic curve along which $1-y_2/y_1$ has a simple zero does not pass through
+the intersection, because there $u_1u_2$ would have a zero of order at least $2$. So exactly one of $u_1$ and $u_2$ vanishes at such a point of the curve. These are the two cases of condition (3) in Theorem~\ref{cylindrical model}.
+
+\psg{3.2-10}
+\begin{example}[One black point and one framing vertex]\label{ex:[1]-(1)}
+Let $\Gamma$ be one vertex with $d=m=1$. Then $G=GL_1$, and $N=N_F=\C$ has the weight $y$. By Proposition~\ref{prop abelian coulomb branch coordinates},
+\begin{equation*}
+\acal^\times(G,N)=\bigoplus_{\lambda\in\Z}\C[y,y^{-1}]\,r_\lambda,\qquad
+r_\lambda r_\mu=r_{\lambda+\mu}\cdot
+\begin{cases}
+1&\text{if }\lambda\mu\ge0,\\
+(1-1/y)^{\min(|\lambda|,|\mu|)}&\text{if }\lambda\mu<0.
+\end{cases}
+\end{equation*}
+With $p=r_1$ and $q=r_{-1}$ this is the ring
+\begin{equation*}
+\acal^\times(G,N)=\C[y,y^{-1},p,q]/(pq=1-1/y).
+\end{equation*}
+The fiber of $\mu:\MCB(GL_1,\C)\to\C^*$, $(p,q,y)\mapsto y$, over $y\ne1$ is $\{pq=1-1/y\}\cong\C^*_p$. The fiber over $y=1$ is $\{pq=0\}$, two lines that meet in a point.
+\end{example}
+
+\psg{3.2-11}
+We now add the parameter $a\in T_F=\C^*$ to Example~\ref{ex:[1]-(1)}. The next example is the smallest case of the constructions in Section~\ref{ss:quiver-local-geom}.
+
+\psg{3.2-12}
+\begin{xexample}[The red point as a parameter]\label{ex:red-parameter}
+Let $\Gamma$, $d$ and $m$ be as in Example~\ref{ex:[1]-(1)}, and let $a\in T_F=\C^*$. The weight of $T\times T_F$ on $N$ is $y/a$. By Proposition~\ref{prop deformed abelian coulomb branch coordinates} the
+deformed Coulomb branch and the images of $p=r_1$ and $q=r_{-1}$ are
+\begin{equation*}
+\MCB(G,N)_a=\Bigl\{pq=1-\frac ay\Bigr\}\subset\C_p\times\C_q\times\C^*_y,\qquad p\mapsto x,\quad q\mapsto x^{-1}\Bigl(1-\frac ay\Bigr).
+\end{equation*}
+Example~\ref{ex:[1]-(1)} is the case $a=1$. Remove the divisor $p=0$. For every $a$ the rest is
+\begin{equation*}
+\{(p,y)\in\C^*\times\C^*\}=\C^*_x\times\C^*_y=\MCB(G,0)=\MCB(\Gamma,\vec d),\qquad x=p.
+\end{equation*}
+The function of Definition~\ref{d:u-variable} is the restriction of $q$ to this subset, and so is the superpotential:
+\begin{equation*}
+\mathcal W=u=x^{-1}\Bigl(1-\frac ay\Bigr).
+\end{equation*}
+\end{xexample}
+
+\psg{3.2-13}
+In Example~\ref{ex:red-parameter} the space $\C^*_x\times\C^*_y$ is the same for all $a$. Its embedding $(x,y)\mapsto(p,q,y)=(x,x^{-1}(1-a/y),y)$ in the deformed Coulomb branch
+depends on $a$, and so does $\mathcal W$. The function $u$ is regular on the whole space and has a simple zero along $y=a$. So $(u,y)$ are coordinates on $\C^*\times\C^*$ only where $y\ne a$. The fiber of the deformed
+Coulomb branch over $y=a$ consists of the lines $p=0$ and $q=0$. The line $p=0$ has been removed, together with the point where the two lines meet. On the rest of the line $q=0$ the function $u$ is $0$ and $x\in\C^*$ is a coordinate.
+
+\psg{3.2-14}
+\begin{example}[Two black points of one vertex]\label{ex:gl2}
+Let $\Gamma$ be one vertex with $d=2$ and $m=0$. Then $G=GL_2$ and $N=0$. Let $x_1,x_2$ be the coordinates on $T^\vee$. The symmetric group $S_2$ exchanges the indices of the $x_i$ and of the $y_i$ at the same time. By
+Proposition~\ref{pure gauge theory coordinates}, the coordinate ring of $\MCB(G,N)$ is
+\begin{equation*}
+\C\Bigl[x_1^{\pm1},x_2^{\pm1},y_1^{\pm1},y_2^{\pm1},\frac{x_1-x_2}{y_1-y_2}\Bigr]^{S_2}.
+\end{equation*}
+Write $[n_1,n_2]$ for the $S_2$-orbit of a cocharacter $(n_1,n_2)\in X_*(T)=\Z^2$. These brackets do not refer to a framing vertex. Proposition~\ref{p:abelianize} gives
+\begin{align*}
+r_{[1,1]}&\mapsto x_1x_2,&r_{[1,0]}&\mapsto\frac{x_1}{1-y_2/y_1}+\frac{x_2}{1-y_1/y_2},\\
+r_{[-1,-1]}&\mapsto(x_1x_2)^{-1},&r_{[-1,0]}&\mapsto\frac{x_1^{-1}}{1-y_1/y_2}+\frac{x_2^{-1}}{1-y_2/y_1}.
+\end{align*}
+\end{example}
+
+\psg{3.2-15}
+The generator in Proposition~\ref{pure gauge theory coordinates} is $\frac{x_1/x_2-1}{y_1/y_2-1}=\frac{y_2}{x_2}\cdot\frac{x_1-x_2}{y_1-y_2}$. It differs from the one above by the invertible function $y_2/x_2$, so the rings
+are equal.
+
+\psg{3.2-16}
+The denominators come from tangent spaces. The orbit $Gr^{[-1,0]}$ is the set of lattices $L$ with $L_0\subset L\subset t^{-1}L_0$ and $\dim L/L_0=1$, where $L_0=\ocal^2$ has the basis $e_1,e_2$. It is the projective line of the
+lines in $t^{-1}L_0/L_0\cong\C^2$. The torus $T$ fixes the two lines $\C e_1$ and $\C e_2$, which correspond to $(-1,0)$ and $(0,-1)$. The tangent space at $\C e_1$ is $\Hom(\C e_1,\C e_2)$. Its weight is $y_2/y_1$. In
+Proposition~\ref{p:abelianize} a weight $y^\xi$ gives the factor $1-y^{-\xi}$, here $1-y_1/y_2$. At $\C e_2$ the indices are exchanged. For $[1,0]$ the tangent weights are the inverse ones. The orbits of $[1,1]$ and $[-1,-1]$ are points.
+
+\psg{3.2-17}
+The functions of Definition~\ref{d:u-variable} in Example~\ref{ex:gl2} are the two terms of $r_{[-1,0]}$:
+\begin{equation*}
+u_1=\frac{x_1^{-1}}{1-y_1/y_2},\qquad u_2=\frac{x_2^{-1}}{1-y_2/y_1}.
+\end{equation*}
+Each of them has a simple pole along $y_1=y_2$, because $x_1$ and $x_2$ are invertible. Their sum is regular:
+\begin{equation*}
+\mathcal W=u_1+u_2=x_1^{-1}+\frac{y_1}{x_1x_2}\cdot\frac{x_1-x_2}{y_1-y_2}.
+\end{equation*}
+This is an element of the ring in Example~\ref{ex:gl2}. In the same way $r_{[1,0]}\mapsto x_1+y_2\frac{x_1-x_2}{y_1-y_2}$.
+
+\psg{3.2-18}
+\begin{example}[Two black points of one vertex and one of an adjacent vertex]\label{ex:(2)-(1)}
+Let $\Gamma$ be the quiver $(2)\to(1)$ with $d_1=2$, $d_2=1$ and no framing. Then $G=GL_2\times GL_1$, and $N=\Hom(\C,\C^2)$ has the weights $y_{1,1}/y_2$ and $y_{1,2}/y_2$. We write $x_2,y_2$ for $x_{2,1},y_{2,1}$, and
+$r_{[n_1,n_2],n}$ for the operator with the orbit $[n_1,n_2]$ on $GL_2$ and the cocharacter $n$ on $GL_1$. Then
+\begin{align*}
+r_{[1,0],0}&\mapsto\frac{x_{1,1}}{1-y_{1,2}/y_{1,1}}+\frac{x_{1,2}}{1-y_{1,1}/y_{1,2}},\\
+r_{[-1,0],0}&\mapsto\frac{x_{1,1}^{-1}(1-y_2/y_{1,1})}{1-y_{1,1}/y_{1,2}}+\frac{x_{1,2}^{-1}(1-y_2/y_{1,2})}{1-y_{1,2}/y_{1,1}},\\
+r_{[1,1],0}&\mapsto x_{1,1}x_{1,2},\\
+r_{[-1,-1],0}&\mapsto(x_{1,1}x_{1,2})^{-1}\Bigl(1-\frac{y_2}{y_{1,1}}\Bigr)\Bigl(1-\frac{y_2}{y_{1,2}}\Bigr),\\
+r_{[0,0],1}&\mapsto x_2\Bigl(1-\frac{y_2}{y_{1,1}}\Bigr)\Bigl(1-\frac{y_2}{y_{1,2}}\Bigr),\\
+r_{[0,0],-1}&\mapsto x_2^{-1}.
+\end{align*}
+\end{example}
+
+\psg{3.2-19}
+We compute the second line of Example~\ref{ex:(2)-(1)} from Proposition~\ref{p:abelianize}. The orbit is the projective line of Example~\ref{ex:gl2}. Consider its fixed point $\lambda'=((-1,0),0)$.
+\begin{itemize}
+\item The monomial is $x^{\lambda'}=x_{1,1}^{-1}$.
+\item The weights $y_{1,1}/y_2$ and $y_{1,2}/y_2$ pair with $\lambda'$ to $-1$ and $0$. So $t^{\lambda'}N(\ocal)=t^{-1}\ocal\oplus\ocal$, and its quotient by the intersection with $N(\ocal)$ is the line $t^{-1}\ocal/\ocal$ of weight
+$y_{1,1}/y_2$. This gives the numerator $1-y_2/y_{1,1}$.
+\item The tangent weight is $y_{1,2}/y_{1,1}$. This gives the denominator $1-y_{1,1}/y_{1,2}$.
+\end{itemize}
+The fixed point $((0,-1),0)$ gives the second term.
+
+\psg{3.2-20}
+The other lines are found in the same way. For $[1,0]$ and $[1,1]$ no weight of $N$ pairs negatively, and there is no numerator. For $[-1,-1]$ and for the cocharacter $1$ of $GL_1$ both weights pair to $-1$, which gives two factors. For the
+cocharacter $-1$ of $GL_1$ both pair to $1$. The functions of Definition~\ref{d:u-variable} are
+\begin{equation*}
+u_{1,1}=\frac{x_{1,1}^{-1}(1-y_2/y_{1,1})}{1-y_{1,1}/y_{1,2}},\qquad u_{1,2}=\frac{x_{1,2}^{-1}(1-y_2/y_{1,2})}{1-y_{1,2}/y_{1,1}},\qquad u_{2,1}=x_2^{-1}.
+\end{equation*}
+So $r_{[-1,0],0}\mapsto u_{1,1}+u_{1,2}$ and $r_{[0,0],-1}\mapsto u_{2,1}$.
+
+\subsection{Deformed Coulomb branch and formulas for monopole operators}\label{ss:quiver-local-geom}
+
+\psg{3.3-1}
+Let $\Gamma,\vec d,\vec m$ be fixed, with $G$ and $N=N_B\oplus N_F$ as in Section 3.1. For $a\in T_F$ let $\MCB(G,N)_a$ be the deformed Coulomb branch of Definition~\ref{d:deformed}. It is the fiber over $a$ of the spectrum of
+$K^{G(\ocal)\times T_F}(R_{G,N})$, and for $a=1$ it is $\MCB(G,N)$. We first show that $\MCB(G,N_B)$ is an open subset of $\MCB(G,N)_a$. Then we restrict monopole operators to this subset and write them in coordinates.
+
+\psg{3.3-2}
+We write a cocharacter of $T$ as $(\vec b_1,\dots,\vec b_r)$ with $\vec b_i\in\Z^{d_i}$. Let $\vec 1=(1,\dots,1)$, and let
+\begin{equation*}
+\mathbf 1:=(\vec 1,\dots,\vec 1)\in\Z^{d_1}\times\dots\times\Z^{d_r}.
+\end{equation*}
+This is the cocharacter $t\mapsto(t\cdot\mathrm{id},\dots,t\cdot\mathrm{id})$. It is central in $G$, so the orbit $Gr^{\mathbf 1}$ is a point, and the monopole operator $r_{\mathbf 1}$ is defined.
+
+\psg{3.3-3}
+Proposition~\ref{p:abelianize} also holds with the parameter $a$. A weight $y^\xi a^\zeta$ of $T\times T_F$ on $N$ then gives the factor $1-y^{-\xi}a^{-\zeta}$ in place of $1-y^{-\xi}$, and nothing else changes. To see this, consider the
+Coulomb branch algebra $\acal^\times(G\times T_F,N)$. The points of $Gr_{G\times T_F}$ are the pairs of a point of $Gr_G$ and an element of $X_*(T_F)$. The product adds the elements of $X_*(T_F)$, so the algebra is graded by $X_*(T_F)$. Its part
+of degree $0$ is the ring $K^{G(\ocal)\times T_F}(R_{G,N})$. The operator $r_\lambda$ of this ring is the operator of the coweight $(\lambda,0)$ of $G\times T_F$, to which the proposition applies. The torus $T_F$ acts trivially on $Gr_G$, so the denominators do not change.
+
+\psg{3.3-4}
+On the part of degree $0$ the abelianization map is linear over $\ocal(T_F)$. For a fixed $a\in T_F$ it induces a ring homomorphism
+\begin{equation*}
+ab:\ocal(\MCB(G,N)_a)\longrightarrow\ocal(T^\vee\times T)_{loc},
+\end{equation*}
+where $loc$ means that the functions $y^\alpha-1$ of the roots $\alpha$ are inverted. This map is injective for every $a$. So a relation between functions on $\MCB(G,N)_a$ can be checked on their images under $ab$.
+
+\psg{3.3-5}
+We prove the injectivity. Let $K_a$ be the ring $K^{T\times T_F}(R_{G,N})$ with the parameter set equal to $a$. By Section 2.5, $K_a$ is a free module over $\ocal(T)$, and $\ocal(\MCB(G,N)_a)$ is the ring of $W$-invariants of $K_a$. So $K_a$ embeds in its localization, on which $ab$ is the inverse
+of $\iota_*$ followed by $z^*h_*$ (Section~\ref{localization section}). The matrix of $\iota_*$ in the proof of Proposition~\ref{localization iso} is triangular. Its diagonal entries are products of factors $1-y^{-\alpha}$, which do not contain $a$, so $\iota_*$ is invertible for every
+$a$. The map $z^*h_*$ sends the basis element $r^T_\lambda$ to $x^\lambda$ times factors $1-y^{-\xi}a^{-\zeta}$ with $\xi\ne0$. For fixed $a$ none of these is the zero function on $T$, and the $x^\lambda$ are linearly independent over $\ocal(T)_{loc}$. So $z^*h_*$ is injective as well.
+
+\psg{3.3-6}
+\begin{proposition}[Removing the framing]\label{removing framing}
+For every $a\in T_F$ there is a canonical isomorphism
+\begin{equation*}
+\MCB(G,N)_a\RM\{r_{\mathbf 1}=0\}\;\cong\;\MCB(G,N_B).
+\end{equation*}
+It commutes with the maps to $T/W$. A function on $\MCB(G,N)_a$ and its restriction to $\MCB(G,N_B)$ have the same image under $ab$. In particular, the space on the left-hand side is independent of $a$.
+\end{proposition}
+
+\psg{3.3-7}
+In Example~\ref{ex:red-parameter} this is the isomorphism $\{pq=1-a/y,\ p\ne0\}\cong\C^*_x\times\C^*_y$. For $a=1$ the proposition is the case $\xi=\mathbf 1$ of Proposition~\ref{p:invert}, the K-theoretic form of \cite[Theorem 2.9]{KWWY22}. For general $a$ we apply
+Proposition~\ref{p:invert} to the group $G\times T_F$ and then fix the parameter.
+
+\psg{3.3-8}
+\begin{proof}
+\step{The family over $T_F$}
+The cocharacter $\mathbf 1$ pairs with the weights $y_{j,\beta}/y_{i,\alpha}$ of $N_B$ to $1-1=0$, and with the weights $y_{i,\alpha}/a_{i,\beta}$ of $N_F$ to $1$. So $(\mathbf 1,0)$ is a central cocharacter of $G\times T_F$ with non-negative weights on
+$N$, and the subspace of $N$ that it fixes is $N_B$. By Proposition~\ref{p:invert}, restriction of classes is an injective ring homomorphism
+\begin{equation*}
+\acal^\times(G\times T_F,N)\longrightarrow\acal^\times(G\times T_F,N_B),
+\end{equation*}
+which sends $r_{\mathbf 1}$ to $r_{\mathbf 1}$ and becomes an isomorphism when $r_{\mathbf 1}$ is inverted. It preserves the support in $Gr_{G\times T_F}$, and so the grading by $X_*(T_F)$. The operator $r_{\mathbf 1}$ has degree $0$. In degree $0$ we obtain
+\begin{equation*}
+K^{G(\ocal)\times T_F}(R_{G,N})[r_{\mathbf 1}^{-1}]\cong K^{G(\ocal)\times T_F}(R_{G,N_B}).
+\end{equation*}
+
+\psg{3.3-9}
+\step{The fiber over $a$}
+The torus $T_F$ acts trivially on $N_B$ and on $Gr_G$, so the right-hand side is $\acal^\times(G,N_B)\otimes\ocal(T_F)$. The isomorphism is linear over $\ocal(T_F)$. We set the parameter equal to $a$, that is, we apply $-\otimes_{\ocal(T_F)}\C_a$, where $\C_a$ is
+$\C$ with $\ocal(T_F)$ acting by evaluation at $a$. This commutes with inverting $r_{\mathbf 1}$. The result is
+\begin{equation*}
+\ocal(\MCB(G,N)_a)[r_{\mathbf 1}^{-1}]\cong\acal^\times(G,N_B).
+\end{equation*}
+The spectra of these rings are the two spaces in the proposition. The right-hand side does not contain $a$.
+
+\psg{3.3-10}
+\step{Compatibility with the maps to $T/W$ and with $ab$}
+Restriction of classes is linear over $K^{G\times T_F}(\pt)=\ocal(T/W)\otimes\ocal(T_F)$, so the isomorphism commutes with the maps to $T/W$. By the first step in the proof of Proposition~\ref{p:invert}, the abelianization map for $N$ is the restriction followed by the abelianization map
+for $N_B$. All these maps are linear over $\ocal(T_F)$, so the same holds after the parameter is set equal to $a$.
+\end{proof}
+
+\psg{3.3-11}
+By Proposition~\ref{removing framing}, a monopole operator $r_\lambda$ on $\MCB(G,N)_a$ restricts to a regular function on $\MCB(\Gamma,\vec d)=\MCB(G,N_B)$ for each $a\in T_F$. From here on $r_\lambda$ denotes this restriction. It depends on $a$, although the
+space does not. It is in general different from the monopole operator of the pair $(G,N_B)$ with the same coweight. In Example~\ref{ex:red-parameter} the restriction of $r_{-1}$ is $x^{-1}(1-a/y)$, and the operator of $(G,N_B)=(\C^*,0)$ is $x^{-1}$.
+
+\psg{3.3-12}
+From here on the coordinates $a_{i,\beta}$ have pairwise distinct arguments, and $T_O\subset T$ is the set of Definition~\ref{def:1.1}. It is the set of $y$ with
+\begin{itemize}
+\item $y_{i,\alpha}\ne y_{i,\beta}$ for $\alpha\ne\beta$;
+\item $y_{i,\alpha}\ne y_{j,\beta}$ for every arrow $(j)\to(i)$;
+\item $y_{i,\alpha}\ne a_{i,\beta}$ for $1\le\beta\le m_i$.
+\end{itemize}
+The last condition depends on $a$. For the undeformed space $\MCB(G,N)$ of Section~\ref{s:general-CB} it is the condition $y_{i,\alpha}\ne1$. The formulas of Section~\ref{ss:quiver-local-geom} hold for every $a\in T_F$. The arguments are taken to be distinct because the
+$\arg a_{i,\beta}$ are the red points, which are distinct points of the circle.
+
+\psg{3.3-13}
+Let $x_{i,\alpha}=x^{e_{i,\alpha}}$, where $e_{i,\alpha}\in X_*(T)$ has the entry $1$ at the place $(i,\alpha)$ and $0$ elsewhere. The $x_{i,\alpha}$ are coordinates on $T^\vee$. No point of $T_O$ lies on a hyperplane of the pair $(G,N_B)$. So, by Proposition~\ref{p:local-geom}, the part of $\MCB(\Gamma,\vec d)$ over $T_O/W$ is
+$(T^\vee\times T_O)/W$. A function $f$ on $\MCB(\Gamma,\vec d)$ restricts there to the $W$-invariant function $ab(f)$ of $x$ and $y$. For the monopole operators of minuscule coweights we compute it from Proposition~\ref{p:abelianize}.
+
+\psg{3.3-14}
+We need the coweights with a single entry $-1$. They are expressed by fundamental coweights. For $1\le l\le d$ let
+\begin{equation*}
+\omega_l^\vee=(\underbrace{1,\dots,1}_{l},0,\dots,0)\in\Z^d,\qquad-w_0\omega_l^\vee=(0,\dots,0,\underbrace{-1,\dots,-1}_{l}),
+\end{equation*}
+where $w_0\in S_d$ reverses the order of the entries. For $l<d$ the first one is the $l$-th fundamental coweight of $GL(d)$, and $\omega_d^\vee=\vec 1$. All of them are minuscule. Below we use only $-w_0\omega_1^\vee=(0,\dots,0,-1)$.
+
+\psg{3.3-15}
+For $G=\prod_iGL(d_i)$, a vertex $i$ and $1\le l\le d_i$, let $\omega_{i,l}^\vee$ be the coweight that is $\omega_l^\vee$ in the $i$-th factor and $\vec 0$ in all others:
+\begin{equation*}
+\omega_{i,l}^\vee=(\vec 0,\dots,\vec 0,\omega_l^\vee,\vec 0,\dots,\vec 0)\in\Z^{d_1}\times\dots\times\Z^{d_r}.
+\end{equation*}
+Now let $w_0$ reverse the order in every factor. Then $-w_0\omega_{i,1}^\vee$ has the entry $-1$ at the last place of the $i$-th factor and $0$ elsewhere, that is, $-w_0\omega_{i,1}^\vee=-e_{i,d_i}$.
+
+\psg{3.3-16}
+\begin{proposition}[The monopole operators in the superpotential]\label{p:Pn-class}
+Let $i$ be a vertex with $d_i\ge1$. The restriction of the monopole operator $r_{-w_0\omega_{i,1}^\vee}$ on $\MCB(G,N)_a$ to $(T^\vee\times T_O)/W$ is
+\begin{equation*}
+ab\bigl(r_{-w_0\omega_{i,1}^\vee}\bigr)=\sum_{\alpha=1}^{d_i}x_{i,\alpha}^{-1}\,
+\frac{\displaystyle\prod_{(j)\to(i)}\prod_{\beta=1}^{d_j}\Bigl(1-\frac{y_{j,\beta}}{y_{i,\alpha}}\Bigr)\prod_{\beta=1}^{m_i}\Bigl(1-\frac{a_{i,\beta}}{y_{i,\alpha}}\Bigr)}
+{\displaystyle\prod_{\beta\ne\alpha}\Bigl(1-\frac{y_{i,\alpha}}{y_{i,\beta}}\Bigr)} .
+\end{equation*}
+The first product runs over all arrows of $\Gamma$ that end at $(i)$, and the product in the denominator over $1\le\beta\le d_i$ with $\beta\ne\alpha$.
+\end{proposition}
+
+\psg{3.3-17}
+\begin{proof}
+We repeat the computation after Example~\ref{ex:(2)-(1)} for a general quiver, using Proposition~\ref{p:abelianize} with the parameter $a$. The Weyl orbit of $-w_0\omega_{i,1}^\vee$ consists of the cocharacters $-e_{i,\alpha}$ with $1\le\alpha\le d_i$. So the sum has $d_i$
+terms, and the monomial of the term $\alpha$ is $x_{i,\alpha}^{-1}$. Fix $\alpha$.
+
+\psg{3.3-18}
+\step{The numerator}
+A weight of $N$ contributes a factor if and only if it pairs negatively with $-e_{i,\alpha}$. The weights that pair to $-1$ are those with $y_{i,\alpha}$ in the numerator:
+\begin{equation*}
+\frac{y_{i,\alpha}}{y_{j,\beta}}\ \text{ for }(j)\to(i),\ 1\le\beta\le d_j,\qquad\qquad\frac{y_{i,\alpha}}{a_{i,\beta}}\ \text{ for }1\le\beta\le m_i.
+\end{equation*}
+
+\psg{3.3-19}
+The weights $y_{k,\beta}/y_{i,\alpha}$ of the arrows $(i)\to(k)$ pair to $1$, and all others pair to $0$. This uses that no arrow joins $(i)$ to itself. A weight that pairs to $-1$ contributes the line $t^{-1}\ocal/\ocal$ to
+$t^{\lambda'}N(\ocal)/(t^{\lambda'}N(\ocal)\cap N(\ocal))$, where $\lambda'=-e_{i,\alpha}$, and so one factor. The factors are $1-y_{j,\beta}/y_{i,\alpha}$ and $1-a_{i,\beta}/y_{i,\alpha}$.
+
+\psg{3.3-20}
+\step{The denominator}
+The orbit $Gr^{-w_0\omega_{i,1}^\vee}$ is the projective space of the lines in $t^{-1}L_0/L_0\cong\C^{d_i}$, where $L_0=\ocal^{d_i}$ has the basis $e_1,\dots,e_{d_i}$. The fixed point $-e_{i,\alpha}$ is the line $\C e_\alpha$. The tangent space there is
+$\bigoplus_{\beta\ne\alpha}\Hom(\C e_\alpha,\C e_\beta)$, with the weights $y_{i,\beta}/y_{i,\alpha}$. This gives the factors $1-y_{i,\alpha}/y_{i,\beta}$, in agreement with \eqref{FT eq2} for $r=1$ and $p=0$. For $d_i=1$ the orbit is a point, and the denominator is $1$.
+\end{proof}
+
+\psg{3.3-21}
+The superpotential will be the sum of the operators $r_{-w_0\omega_{i,1}^\vee}$ over all vertices $i$ with $d_i\ge1$. We take the terms of this sum as new coordinates. The operators with a single entry $1$ in place of $-1$ do not contain the parameter $a$: the framing
+weights $y_{i,\alpha}/a_{i,\beta}$ pair with $e_{i,\alpha}$ to $1$ and give no factor. So the red points would not enter a superpotential made from them.
+
+\psg{3.3-22}
+\begin{definition}[The coordinates $u$]\label{d:u-variable}
+For $y\in T_O$ we define fiberwise coordinates $u_{i,\alpha}$ on $T^\vee$, where $1\le i\le r$ and $1\le\alpha\le d_i$, by
+\begin{equation}\label{def u coord}
+u_{i,\alpha}:=x_{i,\alpha}^{-1}\,
+\frac{\displaystyle\prod_{(j)\to(i)}\prod_{\beta=1}^{d_j}\Bigl(1-\frac{y_{j,\beta}}{y_{i,\alpha}}\Bigr)\prod_{\beta=1}^{m_i}\Bigl(1-\frac{a_{i,\beta}}{y_{i,\alpha}}\Bigr)}
+{\displaystyle\prod_{\beta\ne\alpha}\Bigl(1-\frac{y_{i,\alpha}}{y_{i,\beta}}\Bigr)} .
+\end{equation}
+\end{definition}
+
+\psg{3.3-23}
+These are coordinates for the following reason. By the three conditions that define $T_O$, every factor in \eqref{def u coord} is finite and different from $0$ on $T_O$. So $u_{i,\alpha}$ is $x_{i,\alpha}^{-1}$ times an invertible function of $y$, and
+$(x,y)\mapsto(u,y)$ is an isomorphism of $T^\vee\times T_O$ over $T_O$. The Weyl group permutes the $u_{i,\alpha}$ in the same way as the $x_{i,\alpha}$ and the $y_{i,\alpha}$, because each product runs over all indices at a vertex. The coordinates $u$ depend on $a$.
+
+\psg{3.3-24}
+The definition is arranged to ensure
+\begin{equation}\label{W from us}
+ab\bigl(r_{-w_0\omega_{i,1}^\vee}\bigr)=\sum_{\alpha=1}^{d_i}u_{i,\alpha}
+\end{equation}
+for every vertex $i$ with $d_i\ge1$, which is Proposition~\ref{p:Pn-class}. Summing over these $i$ we obtain the superpotential of Theorem~\ref{trivialization-intro}:
+\begin{equation*}
+\mathcal W=\sum_{i,\alpha}u_{i,\alpha}=\sum_i r_{-w_0\omega_{i,1}^\vee}.
+\end{equation*}
+The right-hand side is a regular function on all of $\MCB(\Gamma,\vec d)$, by Proposition~\ref{removing framing}. A single $u_{i,\alpha}$ is defined on the part over $T_O$, and it can have a pole along a root hyperplane, as in Example~\ref{ex:gl2}.
+
+\psg{3.3-25}
+The last operator that we need is the one that was inverted in Proposition~\ref{removing framing}. It gives the grading by $q$ in Section~\ref{s:grading}.
+
+\psg{3.3-26}
+\begin{proposition}[The operator $r_{\mathbf 1}$]\label{p:111}
+The restriction of the monopole operator $r_{\mathbf 1}$, $\mathbf 1=(\vec 1,\dots,\vec 1)$, to $(T^\vee\times T_O)/W$ is
+\begin{equation*}
+ab(r_{\mathbf 1})=\prod_{i,\alpha}x_{i,\alpha}.
+\end{equation*}
+\end{proposition}
+
+\psg{3.3-27}
+\begin{proof}
+We use Proposition~\ref{p:abelianize} with $\lambda=\mathbf 1$. Since $t^\lambda$ is central in $G(\K)$, the orbit $Gr^\lambda$ is a point and $W\lambda=\{\lambda\}$. So the sum has one term, and its denominator is $1$. The cocharacter $\lambda$ has weight $0$ on
+$N_B$ and weight $1$ on $N_F$. Hence $t^\lambda N(\ocal)=N_B(\ocal)\oplus tN_F(\ocal)\subset N(\ocal)$, and the quotient $t^\lambda N(\ocal)/(t^\lambda N(\ocal)\cap N(\ocal))$ is $0$. So the numerator is $1$ as well, for every value of $a$. The term that remains is
+$x^\lambda=\prod_{i,\alpha}x_{i,\alpha}$.
+\end{proof}

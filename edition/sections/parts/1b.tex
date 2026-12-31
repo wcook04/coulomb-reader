@@ -1,0 +1,185 @@
+\subsection{Geometry of Coulomb branches for quiver gauge theory}
+
+\subsubsection{Coordinates and superpotential}
+
+\psg{1.1.1-1}
+Let $T\subset G$ be the maximal torus of diagonal matrices, so that $T=\prod_i\prod_{\alpha=1}^{d_i}\C^*$. The coordinates of $y\in T$ are
+$y_{i,\alpha}\in\C^*$. The pair $(i,\alpha)$ stands for the black point number $\alpha$ among those labeled $i$. In the same way $[i,\beta]$, with
+$1\le\beta\le m_i$, stands for the red point number $\beta$ among those labeled $i$. The dual torus $T^\vee$ also has one coordinate in $\C^*$ for each
+pair $(i,\alpha)$. The Weyl group $W=\prod_iS_{d_i}$ permutes, for each $i$, the indices $\alpha$, and it does so in $T$ and in $T^\vee$ at the same time.
+
+\psg{1.1.1-2}
+\begin{definition}[Hyperplanes and $T_O$]\label{def:1.1}
+Fix $a\in T_F=\prod_i\prod_{\beta=1}^{m_i}\C^*$ whose coordinates $a_{i,\beta}\in\C^*$ have pairwise distinct arguments. We write $T_O\subset T$ for the
+complement of the following loci, which we call hyperplanes:
+\begin{enumerate}
+\item $\widetilde H_{R,i}$, where two of the coordinates $y_{i,1},\dots,y_{i,d_i}$ coincide.
+\item $\widetilde H_{I,j\to i}$, for each arrow $(j)\to(i)$ of $\Gamma$, where some $y_{i,\alpha}$ coincides with some $y_{j,\beta}$.
+\item $\widetilde H_{F,i}$, where some $y_{i,\alpha}$ coincides with some $a_{i,\beta}$.
+\end{enumerate}
+\end{definition}
+
+\psg{1.1.1-3}
+The loci in (1) are the \emph{root hyperplanes}. The loci in (2) and (3) are the \emph{matter hyperplanes}: those in (2) come from the arrows of $\Gamma$,
+and those in (3) from the red points. The set $T_O$ is invariant under $W$, and $W$ acts freely on it. We define two spaces by fiber products:
+\begin{equation*}
+\begin{tikzcd}
+\widetilde{\MCB}(\Gamma,\vec d)\ar[r]\ar[d]&\MCB(\Gamma,\vec d)\ar[d]&\qquad&\widetilde{\MCB}(\Gamma,\vec d)_O\ar[r]\ar[d]&\MCB(\Gamma,\vec d)_O\ar[d]\\
+T\ar[r]&T/W&\qquad&T_O\ar[r]&T_O/W
+\end{tikzcd}
+\end{equation*}
+The subscript $O$ denotes the part that lies over $T_O$ or $T_O/W$.
+
+\psg{1.1.1-4}
+The projection $\widetilde{\MCB}(\Gamma,\vec d)_O\to T_O$ is a trivial bundle with fiber $T^\vee$. The following theorem gives coordinates $u$ on its fibers
+in which the superpotential is a sum of coordinates.
+
+\psg{1.1.1-5}
+\begin{theorem}[Coordinates over $T_O$]\label{trivialization-intro}
+For $a\in T_F$ as in Definition~\ref{def:1.1} there is a $W$-equivariant isomorphism over $T_O$
+\begin{equation*}
+(u,y):\widetilde{\MCB}(\Gamma,\vec d)_O\longrightarrow T^\vee\times T_O
+\end{equation*}
+such that the function
+\begin{equation*}
+\mathcal W:=\sum_{i,\alpha}u_{i,\alpha}
+\end{equation*}
+extends to a $W$-invariant regular function on $\widetilde{\MCB}(\Gamma,\vec d)$, and so defines a regular function on $\MCB(\Gamma,\vec d)$.
+\end{theorem}
+
+\psg{1.1.1-6}
+The coordinates $u$ are explicit. Let $x_{i,\alpha}$ be the coordinates on $T^\vee$ that come from the Coulomb branch of the torus $T$
+(Section~\ref{localization section}). Then, by Definition~\ref{d:u-variable},
+\begin{equation*}
+u_{i,\alpha}=x_{i,\alpha}^{-1}\prod_{(j)\to(i)}\prod_{\beta=1}^{d_j}\Bigl(1-\frac{y_{j,\beta}}{y_{i,\alpha}}\Bigr)
+\prod_{\beta=1}^{m_i}\Bigl(1-\frac{a_{i,\beta}}{y_{i,\alpha}}\Bigr)\prod_{\beta\neq\alpha}\Bigl(1-\frac{y_{i,\alpha}}{y_{i,\beta}}\Bigr)^{-1}.
+\end{equation*}
+The first two products vanish on matter hyperplanes, and the last one has a pole on root hyperplanes. This is how $u$ detects the hyperplanes: along a
+holomorphic curve that crosses a matter hyperplane a coordinate $u_{i,\alpha}$ has a zero, and along one that crosses a root hyperplane it has a pole.
+Theorem~\ref{cylindrical model intro} makes this precise.
+
+\psg{1.1.1-7}
+\begin{proof}[Proof of Theorem~\ref{trivialization-intro}]
+By abelianization, $\widetilde{\MCB}(\Gamma,\vec d)_O$ is isomorphic to $T^\vee\times T_O$ with coordinates $(x,y)$ (Section~\ref{localization section} and
+Proposition~\ref{p:local-geom}). Write the displayed formula as $u_{i,\alpha}=x_{i,\alpha}^{-1}g_{i,\alpha}(y)$. Each factor of $g_{i,\alpha}$ has zeros or
+poles only on one of the hyperplanes of Definition~\ref{def:1.1}, so $g_{i,\alpha}$ is an invertible function on $T_O$. Hence $(x,y)\mapsto(u,y)$ is an
+isomorphism of $T^\vee\times T_O$ over $T_O$, with inverse $x_{i,\alpha}=u_{i,\alpha}^{-1}g_{i,\alpha}(y)$. The products in $g_{i,\alpha}$ run over all
+indices at a vertex, so $g_{i,\sigma(\alpha)}(\sigma y)=g_{i,\alpha}(y)$ for $\sigma\in W$, and the isomorphism is $W$-equivariant.
+
+\psg{1.1.1-8}
+It remains to extend $\mathcal W$. For each vertex $i$, the sum $\sum_\alpha u_{i,\alpha}$ is a monopole operator (Definition~\ref{monopole operators}) of the framed quiver. Its cocharacter has one entry $-1$ at the
+vertex $i$ and zeros elsewhere, and Section~\ref{ss:quiver-local-geom} writes it as $r_{-w_0\omega^\vee_{i,1}}$ (Proposition~\ref{p:Pn-class}; for $\Gamma$ of type ADE see \cite[Section 8(i), (8.2)]{Finkelberg-Tsymbaliuk}). It is a
+regular function on the deformation $\MCB(G,N_B\oplus N_F)_a$. By Proposition~\ref{removing framing}, $\MCB(\Gamma,\vec d)$ is the open subset of this
+deformation on which the monopole operator $r_{\mathbf 1}$ of the cocharacter $\mathbf 1=(\vec 1,\dots,\vec 1)$ is not zero. So $\mathcal W$ is regular on
+$\MCB(\Gamma,\vec d)$, and its pull-back to $\widetilde{\MCB}(\Gamma,\vec d)$ is regular and $W$-invariant.
+\end{proof}
+
+\psg{1.1.1-9}
+The coordinates $u$, the function $\mathcal W$ and the subset $T_O\subset T$ depend on $a$, and so does $\MCB(\Gamma,\vec d)_O$. The space
+$\MCB(\Gamma,\vec d)$ does not. The fiber of $\widetilde{\MCB}(\Gamma,\vec d)$ over a general point of $\widetilde H_{F,i}$ is still $T^\vee$. Over such a point,
+with $y_{i,\alpha}=a_{i,\beta}$, only the coordinate $u_{i,\alpha}$ vanishes, because of the factor $1-a_{i,\beta}/y_{i,\alpha}$.
+
+\psg{1.1.1-10}
+The function $\mathcal W$ is the single-valued part of the `upstairs superpotential' introduced in \cite[Appendix B.2.3]{aganagic-knot-2}, as one can see
+by comparing Definition~\ref{d:u-variable} with that reference. The fiber coordinates there differ from $x$ by factors that are in general multivalued
+functions of $y$. The potentials in \cite[Section 7]{gaiottowitten2011} and \cite[Section 1.8]{braverman2014} are related functions on additive versions of
+the space.
+
+\subsubsection{Holomorphic curves and cylindrical model}
+
+\psg{1.1.2-1}
+Let $C$ be a Riemann surface, possibly with boundary. We describe holomorphic maps $C\to\MCB(\Gamma,\vec d)$ in two steps. First we project them to
+$T/W=\prod_i\Sym^{d_i}\C^*_y$. Then we classify the lifts of a given map $C\to T/W$. For the first step we borrow the cylindrical model from Heegaard Floer
+theory \cite[Section 13]{lipshitz2006cylindrical}, which replaces a map to a symmetric product by a branched cover.
+
+\psg{1.1.2-2}
+\begin{lemma}[Maps to a symmetric product]
+Let $X$ be a Riemann surface. There is a bijection between
+\begin{enumerate}
+\item[(a)] holomorphic maps $\varphi:C\to\Sym^dX$ transverse to the double point locus, and
+\item[(b)] smooth closed complex curves $S\subset C\times X$ whose projection $S\to C$ is a covering of degree $d$, branched only at simple ramification
+points, with at most one of them over each point of $C$.
+\end{enumerate}
+It sends $\varphi$ to $S=\{(z,x)\mid x\in\varphi(z)\}$.
+\end{lemma}
+
+\psg{1.1.2-3}
+\begin{proof}
+Transversality means that the discriminant pulls back to a function on $C$ with simple zeros. The discriminant vanishes to order at least $2$ at the
+singular points of the double point locus, so $\varphi$ meets this locus only where exactly two of the $d$ points coincide. Near such a point the two points
+are the roots of $x^2-e_1x+e_2$, where $e_1^2-4e_2$ has a simple zero on $C$. So $S$ is smooth there and $S\to C$ is simply ramified. Conversely, let $S$ be
+as in (b), and let $\varphi(z)$ be the fiber of $S$ over $z$, counted with multiplicity. Near a ramification point with coordinate $s$, where $s^2=t$ is a
+coordinate on $C$, the embedding gives $x=x_0+x_1s+\dots$ with $x_1\ne0$. The discriminant is $4x_1^2t+O(t^2)$, so $\varphi$ is transverse. The two
+constructions are inverse to each other.
+\end{proof}
+
+\psg{1.1.2-4}
+In the same way, a map $C\to\prod_i\Sym^{d_i}\C^*_y$ transverse to the root hyperplanes corresponds to a curve $S=\bigsqcup_iS_i$, where
+$S_i\subset C\times\C^*_y$ is a covering of $C$ of degree $d_i$ as in (b), and at most one ramification point of $S$ lies over each point of $C$. Each
+piece $S_i$ remembers its vertex $i$. The points of $S_i$ over $z\in C$ are the values of $y_{i,1},\dots,y_{i,d_i}$ at $z$. We write $y:S\to\C^*_y$ for the
+second projection.
+
+\psg{1.1.2-5}
+We now lift. Let $C_O\subset C$ be the part that maps to $T_O/W$, and let $S_O\subset S$ be the part of $S$ over $C_O$. The covering $S_O\to C_O$ is not
+branched, because the root hyperplanes have been removed.
+
+\psg{1.1.2-6}
+\begin{lemma}[Lifts over $T_O$]\label{l:lifts-over-TO}
+Fix a holomorphic map $C_O\to T_O/W$, with its covering $S_O\to C_O$. There is a canonical bijection between
+\begin{enumerate}
+\item[(a)] lifts of this map to $\MCB(\Gamma,\vec d)_O=(T^\vee\times T_O)/W$, and
+\item[(b)] holomorphic functions $\Phi_u:S_O\to\C^*_u$.
+\end{enumerate}
+If $s\in S_i$ lies over $z\in C_O$ and is the value of $y_{i,\alpha}$ at $z$, then $\Phi_u(s)$ is the value of $u_{i,\alpha}$ at $z$.
+\end{lemma}
+
+\psg{1.1.2-7}
+\begin{proof}
+Since $W$ acts freely on $T_O$, the pull-back $\widetilde C$ of $T_O\to T_O/W$ to $C_O$ is a principal $W$-bundle. Lifts to $(T^\vee\times T_O)/W$ are
+the same as $W$-equivariant maps $(u_{i,\alpha}):\widetilde C\to T^\vee$. Equivariance says $u_{i,\sigma(\alpha)}(\sigma\tilde z)=u_{i,\alpha}(\tilde z)$.
+The piece of $S_O$ at the vertex $i$ is the quotient of $\widetilde C\times\{1,\dots,d_i\}$ by $W$, so such a map is the same as a function on $S_O$ with
+values in $\C^*$.
+\end{proof}
+
+\psg{1.1.2-8}
+Consider now a map $C\to T/W$ transverse to $(T\setminus T_O)/W$. It meets the hyperplanes at isolated points, only one hyperplane at each, with
+multiplicity one. We name the points of $S$ that take part:
+\begin{itemize}
+\item $S_{(i)}$ is the set of ramification points of $S_i\to C$. They lie over the points where the curve meets the image of $\widetilde H_{R,i}$ in $T/W$.
+\item $S_{[i]\to(i)}$ is the set of points $s\in S_i$ with $y(s)=a_{i,\beta}$ for some $\beta$. They lie over the points where the curve meets the image of $\widetilde H_{F,i}$.
+\item $S_{(i)\to(j)}$ is the set of pairs $(s_i,s_j)\in S_i\times_CS_j$ with $y(s_i)=y(s_j)$. They lie over the points where the curve meets
+the image of $\widetilde H_{I,i\to j}$.
+\end{itemize}
+
+\psg{1.1.2-9}
+\begin{theorem}[Cylindrical model for $\MCB(\Gamma,\vec d)$]\label{cylindrical model intro}
+Fix a holomorphic map $C\to T/W=\prod_i\Sym^{d_i}\C^*_y$ transverse to $(T\setminus T_O)/W$, with its covering $S\to C$. Lifts of this map
+to $\MCB(\Gamma,\vec d)$ are in bijection with holomorphic maps $\Phi_u:S\to\P^1_u$ that satisfy the following conditions:
+\begin{enumerate}
+\setcounter{enumi}{-1}
+\item $\Phi_u(s)\in\C^*_u$ for every $s\in S$ that is not named in (1), (2) or (3).
+\item $\Phi_u$ has a simple pole at every point of $S_{(i)}$.
+\item $\Phi_u$ has a simple zero at every point of $S_{[i]\to(i)}$.
+\item For every pair $(s_i,s_j)\in S_{(i)\to(j)}$, the map $\Phi_u$ has a simple zero at one of the two points $s_i,s_j$ and a value in $\C^*_u$ at the
+other.
+\end{enumerate}
+\end{theorem}
+
+\psg{1.1.2-10}
+This is Theorem~\ref{cylindrical model}, proved in Section 3.5. The statement is local on $C$. Near a point that meets one hyperplane, the Coulomb branch is a
+product of a torus and the Coulomb branch of one of three small quivers (Proposition~\ref{p:local-geom}, after \cite[Section 5]{BFN}), and the coordinates $u$
+change only by invertible factors. The three cases can be checked by hand:
+\begin{itemize}
+\item Two black points of one vertex. The Coulomb branch, pulled back to $T$, is $\{g\,(y_1-y_2)=x_1-x_2\}$ with $x_1,x_2\in\C^*$ and $g\in\C$
+(Example~\ref{ex:one-root}). Let $y_1=y_0+s$ and $y_2=y_0-s$, where $s^2=t$ is a coordinate on $C$ and $y_0$ is a function of
+$t$ without zeros. Then $u_1=x_1^{-1}(1-y_1/y_2)^{-1}$ has a simple pole at $s=0$.
+\item One black point and one red point. The Coulomb branch is $\C^*_x\times\C^*_y$, because $N_B=0$. So $u=x^{-1}(1-a/y)$ has a simple zero where $y=a$.
+\item Two black points joined by an arrow $(i)\to(j)$. The functions $u_i$ and $u_j$ are regular on the Coulomb branch, $z=(x_ix_j)^{-1}$ is regular and has no zeros, and
+$u_iu_j=z\,(1-y_i/y_j)$ (Lemma~\ref{lift arrow}). The product has a simple zero, so exactly one of $u_i$ and $u_j$ vanishes. There are two kinds of lift.
+\end{itemize}
+
+\psg{1.1.2-11}
+\begin{remark}
+Cylindrical models have recently been used to compute or define Fukaya categories of symmetric powers and of related spaces of higher dimension
+\cite{Colin-Honda-Tian, Honda-Tian-Yuan, Mak-Smith}. Our approach is informed and inspired by these works.
+\end{remark}

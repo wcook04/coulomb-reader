@@ -1,0 +1,32 @@
+{
+ "name": "taut-bigon",
+ "alt": "A cylinder with a vertical red strand and a black strand that crosses it to the left and crosses back; the region between the two crossings is shaded.",
+ "steps": [
+  {
+   "text": "The cylinder, the red strand $[i]$ and the two ends of the black strand are the same as in panel (a).",
+   "light": [
+    "red"
+   ]
+  },
+  {
+   "text": "The black strand $(i)$ stays at the front of the cylinder. It crosses the red strand to the left, returns, and ends above its foot without a turn around the cylinder.",
+   "light": [
+    "ink"
+   ]
+  },
+  {
+   "text": "The black arc and the red arc between the two crossings bound the shaded disk. This disk is a bigon.",
+   "light": [
+    "disk"
+   ]
+  },
+  {
+   "text": "A taut diagram has no bigon, so this diagram is not taut. In both panels the strands cross twice, so the number of crossings alone does not decide whether a diagram is taut.",
+   "light": [
+    "ink",
+    "red",
+    "disk"
+   ]
+  }
+ ]
+}

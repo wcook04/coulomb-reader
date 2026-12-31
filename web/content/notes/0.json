@@ -1,0 +1,163 @@
+{
+ "abstract-1": {
+  "topic": "counts",
+  "points": [
+   {
+    "lead": "What the proof assumes.",
+    "words": "what the proof assumes",
+    "text": "The products in the main theorem count holomorphic disks. Some of these disks meet the root divisor, the locus where two black points of one vertex coincide. For them the proof uses transversality and gluing, which the paper does not list among its assumptions and this edition assumes. <a class=\"ref\" href=\"#/1.2-8\">Remark 1.7a</a> states the assumption exactly. In the case $\\hbar=0$ these disks are not counted, and <a class=\"ref\" href=\"#/7-6\">Theorem 7.1</a> does not need it.",
+    "lean": {
+     "name": "Coulomb.MainTheoremFor",
+     "says": "There are signs for the disks that meet the root divisor, and elements of the KLRW category, one for each intersection point of the Lagrangians, whose products have the signed, weighted counts of triangles as coefficients.",
+     "differs": "In the paper these signs come from orientations of the spaces of disks. Lean leaves them open and asks only that one choice of signs works."
+    }
+   },
+   {
+    "lead": "What this edition adds.",
+    "words": "additions of this edition",
+    "text": "The theorems are the authors’ and keep their numbers. This edition adds definitions that the paper uses without giving them, and small worked examples, such as <a class=\"ref\" href=\"#/1.2-9\">Example 1.7b</a>, the case of one black and one red point. It is condensed from the longer version, which stands in a tab beside the text and writes out many steps of proofs that are not in the paper."
+   }
+  ],
+  "rows": [
+   {
+    "q": "Which parts are proved in Lean?",
+    "html": "The main theorem is stated in Lean and not proved. Lean does prove what would follow from it, namely a full and faithful functor from the diagram category. It also proves that the intersection points are the weighted diagrams (<a class=\"ref\" href=\"#/5.3-14\">Proposition 5.10</a>), many relations between diagrams, and, for one black point, the count of dots by the argument principle. The Lean tab beside a passage says for each piece of code whether it is proved."
+   },
+   {
+    "q": "Has a mathematician reviewed this edition?",
+    "html": "Not yet. The rewording, the added steps, these explanations and the Lean files were written with AI assistance. The Changes tab shows each passage beside the passage of the paper from which it comes, with the reason for every change."
+   },
+   {
+    "q": "Under which licences are the texts and the code?",
+    "html": "The paper, both texts of this edition, the drawings and these explanations are under CC BY 4.0. The code of the page and the Lean files are under the Apache License 2.0. The licences of the libraries and typefaces that the page uses are in <a href=\"licences.txt\">licences.txt</a>."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\hbar",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the root divisor."
+   }
+  ],
+  "uses": [
+   {
+    "id": "1.2-8",
+    "why": "Remark 1.7a states an assumption of the proof and a comparison that the proof does not use."
+   }
+  ]
+ },
+ "abstract-2": {
+  "topic": "mirror",
+  "points": [
+   {
+    "lead": "The main theorem.",
+    "words": "we embed the cylindrical KLRW category",
+    "text": "Strand diagrams on a cylinder are multiplied by stacking, subject to the KLRW relations. Intersection points of Lagrangians in the Coulomb branch are multiplied by counting holomorphic triangles. <a class=\"ref\" href=\"#/1.2-6\">Theorem 1.7</a> identifies the two. A configuration $c$ of black points on the circle gives a Lagrangian $\\mathcal T_c$, the diagrams from $c$ to $c'$ become the morphisms from $\\mathcal T_c$ to $\\mathcal T_{c'}$, and stacking becomes the count of triangles.",
+    "lean": {
+     "name": "Coulomb.MainTheorem",
+     "says": "For every quiver with a smooth Coulomb branch, over $\\C[\\eta,\\hbar]$, the KLRW category has one element for each intersection point of the Lagrangians, and the products of these elements have the signed, weighted counts of triangles as coefficients.",
+     "differs": "The paper gives a functor to the Fukaya–Seidel category. The library that this code uses has no Fukaya category, so Lean describes its morphisms and products directly. That the functor follows from this statement <a class=\"ref\" href=\"#/1.2-6\">is proved</a>."
+    },
+    "originalWords": {
+     "oabstract-1": "can be realized by Lagrangian Floer homology"
+    }
+   },
+   {
+    "lead": "The example in the picture.",
+    "words": "counts of holomorphic disks",
+    "text": "The black strand crosses the red strand and comes back. The relations replace it by a straight strand with one dot, times $\\eta$. On the geometric side one triangle gives the product, and it covers the red point $a$ once. There the disk meets the matter divisor, which gives the factor $\\eta$, and the coordinate $u$ has a zero, which gives the dot (<a class=\"ref\" href=\"#/1.2-10\">Section 1.2</a>).",
+    "lean": {
+     "name": "Coulomb.cls_oppositeRedTurns",
+     "says": "For one black and one red strand, a turn of the black strand followed by the opposite turn equals $\\eta$ times the straight strand with one dot. It holds over every commutative ring.",
+     "differs": "This is the computation with diagrams. On the geometric side Lean proves that the output has one dot for each time the triangle covers the red point. That there is exactly one triangle is shown in <a class=\"ref\" href=\"#/7.2.2-8\">Section 7.2.2</a> of the text."
+    }
+   },
+   {
+    "lead": "What the theorem assumes.",
+    "words": "whenever this space is smooth",
+    "text": "Smoothness is the only hypothesis that Theorem 1.7 names. For one vertex with one black point the space is $\\C^*\\times\\C^*$, which is smooth. For disks that meet the root divisor, where two black points of one vertex coincide, the proof also uses transversality and gluing. The paper does not list these among its assumptions, and this edition assumes them (<a class=\"ref\" href=\"#/1.2-8\">Remark 1.7a</a>).",
+    "lean": {
+     "name": "Coulomb.MainTheoremADE",
+     "says": "The main theorem for quivers of type A, D or E, without a condition on the Coulomb branch.",
+     "differs": "The paper takes smoothness for these types from the literature. Lean proves smoothness in the smallest case, one vertex with one black point."
+    },
+    "originalWords": {
+     "oabstract-1": "multiplicative Coulomb branches"
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "What is a KLRW algebra?",
+    "html": "An algebra of strand diagrams. Its elements are combinations of diagrams with labelled black strands, which may carry dots, and fixed red strands. The product stacks two diagrams, and the <a class=\"ref\" href=\"#/1-4\">relations</a> say how to simplify the result, for example how to pull two strands apart. The letters stand for Khovanov, Lauda, Rouquier and Webster. In this paper it is a category, with one object for each configuration of the black points."
+   },
+   {
+    "q": "What is the theorem used for?",
+    "html": "LePage and Shende use the case of one vertex. A link is cut into cups, a braid and caps. The cups give a Lagrangian, which is resolved by the $\\mathcal T_c$. The braid is a motion of the red points, and it carries this Lagrangian to another one. The morphisms between the two are the Khovanov homology of the link, up to a shift of the two gradings.",
+    "source": {
+     "title": "Aganagic's invariant is Khovanov homology",
+     "who": "E. LePage and V. Shende",
+     "where": "Theorem 1.1",
+     "to": "https://arxiv.org/abs/2505.00327"
+    }
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\Gamma",
+    "id": "1-2",
+    "meaning": "The directed graph whose vertices label the strands and the points."
+   },
+   {
+    "symbol": "\\vec d",
+    "id": "1-2",
+    "meaning": "The numbers $d_i$ of black points, one for each vertex $i$."
+   },
+   {
+    "symbol": "F",
+    "id": "1-2",
+    "meaning": "The fixed red points, each labelled by a vertex."
+   },
+   {
+    "symbol": "c",
+    "id": "1-3",
+    "meaning": "A configuration of black points: distinct points on the circle, away from the red points, $d_i$ of them labelled $i$."
+   },
+   {
+    "symbol": "\\mathcal T_c",
+    "id": "1.2-1",
+    "meaning": "The Lagrangian of the configuration $c$: a product of rays, with each $y$ at the angle of its black point and each $u$ positive."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the root divisor."
+   },
+   {
+    "symbol": "a",
+    "id": "1.1.1-2",
+    "meaning": "The nonzero complex number whose argument is the red point, that is, the angle of the red strand."
+   }
+  ],
+  "uses": [
+   {
+    "id": "1.2-6",
+    "why": "Theorem 1.7 is the precise form of the main result."
+   },
+   {
+    "id": "1.2-10",
+    "why": "The computation for one black and one red point shows how one triangle gives the factor η and the dot."
+   },
+   {
+    "id": "1.2-15",
+    "why": "The theorem describes the morphisms between the chosen Lagrangians. Whether these generate the whole category is Conjecture 1.8."
+   }
+  ],
+  "scene": "red"
+ }
+}

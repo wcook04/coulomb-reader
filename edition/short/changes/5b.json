@@ -1,0 +1,505 @@
+{
+ "5.3-1": {
+  "from": [
+   "o5.3-1",
+   "o5.3-2"
+  ],
+  "kinds": [
+   "reworded",
+   "moved",
+   "added step"
+  ],
+  "why": "The first sentence says what the section does. The paper gives the perturbation $e^{-\\sqrt{-1}\\epsilon}\\mathcal W$ in a footnote. It stands in the text here, because the position of the stop decides the sign and the range of the weights. The direction of a positive isotopy at each end of the cylinder is stated too, with its reason.",
+  "full": [
+   "5.3-1",
+   "5.3-2",
+   "5.3-3"
+  ]
+ },
+ "5.3-2": {
+  "from": [
+   "o5.3-1",
+   "o5.3-3"
+  ],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "The paper uses positive wrappings that remain symmetric products. The four conditions that the later proofs use are listed: sections with conical ends, positivity, products inside $T^\\vee\\times T_O$ at every time, and no crossing of the stop.",
+  "full": [
+   "5.3-4",
+   "5.3-5"
+  ]
+ },
+ "5.3-3": {
+  "from": [
+   "o5.3-3",
+   "o5.4-12"
+  ],
+  "kinds": [
+   "reworded",
+   "moved"
+  ],
+  "why": "The order is stated with the meaning of $>$ for two curves. The proof of Theorem~\\ref{thm:stage1} recalls that all intersection points have degree $0$. The reason is given here, where the order is defined, and with it the reason why the differential and the higher operations vanish.",
+  "full": [
+   "5.3-6",
+   "5.3-7"
+  ]
+ },
+ "5.3-4": {
+  "from": [
+   "o5.3-1"
+  ],
+  "kinds": [
+   "definition added",
+   "added step"
+  ],
+  "why": "The word cofinal is defined by the limits of the arguments at the ends, and an explicit cofinal sequence is given.",
+  "full": [
+   "5.3-8",
+   "5.3-9",
+   "5.3-11"
+  ]
+ },
+ "5.3-5": {
+  "from": [
+   "o5.3-1"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says what the terms of the rotation do, and which properties the explicit sequence has. The first term vanishes near the removed points and the second is small, so the curves do not cross them.",
+  "full": [
+   "5.3-10",
+   "5.3-12",
+   "5.3-13",
+   "5.3-14"
+  ]
+ },
+ "5.3-6": {
+  "from": [
+   "o5.4-12"
+  ],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "The maps of the colimit in the proof of Theorem~\\ref{thm:stage1} are products with continuation elements. They are introduced here with the two properties that the proof uses. The element is written $e$, as in Sections 7 and 8.",
+  "full": [
+   "5.3-15"
+  ]
+ },
+ "5.3-7": {
+  "from": [
+   "o5.3-1",
+   "o5.4-12"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The paper allows two readings of these wrappings: as a cofinal sequence, for which it refers to the end of the section, or as the definition of wrapping in this space. This edition takes the second, and Section 5.5 says what the comparison of Liouville structures gives. The composition of classes in the colimit is defined too. The product is taken for all sufficiently large $N'$, because a triangle that meets the matter divisor can have an output that occurs only after more wrapping.",
+  "full": [
+   "5.3-16"
+  ]
+ },
+ "5.3-8": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says that the composition is well defined. The category has infinitely many objects, and the small angle $b$ depends on the finite set of configurations considered, so the categories for two choices of $b$ have to be compared. Section 8 needs associativity for this, which is an assumption there.",
+  "full": [
+   "5.3-17",
+   "5.3-18",
+   "5.3-19"
+  ]
+ },
+ "5.3-9": {
+  "from": [
+   "o5.3-4"
+  ],
+  "kinds": [
+   "figure redrawn"
+  ],
+  "why": "The cylinders are cut open, the ends and the stop are labeled, and the caption says that both Lagrangians have $\\arg u=0$ before the wrapping.",
+  "full": [
+   "5.3-21",
+   "5.3-22"
+  ]
+ },
+ "5.3-10": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The smallest case of the construction that follows, for one black point and one red point. It shows which winding numbers and weights occur.",
+  "full": [
+   "5.3-23",
+   "5.3-24",
+   "5.3-25"
+  ]
+ },
+ "5.3-11": {
+  "from": [
+   "o5.3-5",
+   "o5.3-6"
+  ],
+  "kinds": [
+   "correction",
+   "reworded"
+  ],
+  "why": "The last two points of the printed path have the index $(i,j)$. They lie on the factor $\\sigma(i,j)$ of the second Lagrangian, as the paper says directly after the displayed path, so the index is now $\\sigma(i,\\alpha)$. The curve that each segment follows is written over its arrow.",
+  "full": [
+   "5.3-26",
+   "5.3-27"
+  ]
+ },
+ "5.3-12": {
+  "from": [
+   "o5.3-6"
+  ],
+  "kinds": [
+   "correction",
+   "added step"
+  ],
+  "why": "The paper counts counterclockwise turns around $u=0$ as $+1$. With the stop at $\\arg u=\\epsilon$, as in its footnote, the loop from $c_1$ through $p$ to $c_2$ turns clockwise, and weights are $\\ge0$. So clockwise turns count $+1$ here, which agrees with the grading in Section 6, where the weight comes from the factor $u^{-1}$. The reason why the strands form a taut diagram is added.",
+  "full": [
+   "5.3-28",
+   "5.3-29"
+  ]
+ },
+ "5.3-13": {
+  "from": [
+   "o5.3-9"
+  ],
+  "kinds": [
+   "figure redrawn"
+  ],
+  "why": "The two components of $p$ have different names, all intersection points are marked with their weights, and the caption explains $\\alpha$ and $\\beta$.",
+  "full": [
+   "5.3-30",
+   "5.3-31"
+  ]
+ },
+ "5.3-14": {
+  "from": [
+   "o5.3-7",
+   "o5.3-8"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The last sentence of the statement is written out for a cofinal sequence. The proof of Theorem~\\ref{thm:stage1} uses that the images increase along the sequence and exhaust $\\mathcal P(c_1,c_2)$.",
+  "full": [
+   "5.3-32"
+  ]
+ },
+ "5.3-15": {
+  "from": [
+   "o5.3-7"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The paper derives the proposition from the model cases of Section 5.2. The steps are written out here for all strands together. This one shows that there is at most one intersection point for each winding number, and that the ends of the curves decide which winding numbers occur.",
+  "full": [
+   "5.3-33",
+   "5.3-34"
+  ]
+ },
+ "5.3-16": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof that the weights are not negative, which uses the position of the stop, and that $D(p)$ determines $p$.",
+  "full": [
+   "5.3-35",
+   "5.3-36"
+  ]
+ },
+ "5.3-17": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof that every diagram occurs from some stage of a cofinal sequence on.",
+  "full": [
+   "5.3-37",
+   "5.3-38"
+  ]
+ },
+ "5.4-1": {
+  "from": [
+   "o5.4-1",
+   "o5.4-2",
+   "o5.4-3",
+   "o5.4-5"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Says what the section shows and where the result is used. The paper draws a pull-back diagram for the lifts of $\\mathcal T_c$ to $T^\\vee\\times T_O$. The lifts are used only in the proof of Proposition~\\ref{disk calculation in maximally punctured case}, and a numbering of the points of $c$ determines them there.",
+  "full": [
+   "5.4-1",
+   "5.4-2",
+   "5.4-3"
+  ]
+ },
+ "5.4-2": {
+  "from": [
+   "o5.4-4"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The value of the product is added, because Theorem~\\ref{thm:stage1} needs that the coefficient is $1$. The paper says that $p_{13}$ appears in the product. This means that its coefficient is not $0$, which is now said. In (3) the arrow may have either direction, which is now said too. The summary in parentheses after the four conditions is omitted, because it repeats (2) to (4).",
+  "full": [
+   "5.4-7",
+   "5.4-8",
+   "5.4-20",
+   "5.4-21",
+   "5.4-22"
+  ]
+ },
+ "5.4-3": {
+  "from": [
+   "o5.4-5",
+   "o5.4-6"
+  ],
+  "kinds": [
+   "correction",
+   "reworded",
+   "definition added"
+  ],
+  "why": "The printed condition (iii) names $S_i$ and $S_j$ for the arrow $(i)\\to(i')$; the second curve is $S_{i'}$. Here the arrow is written $(i)\\to(j)$. The printed condition (i) is a sentence of the text, so (i), (ii) and (iii) here are the printed (ii), (iii) and (iv), written in the coordinates $y_{i,\\alpha}$. The paper's diagram for the lifts of $\\mathcal T_c$ is replaced by a numbering of the points in the next step.",
+  "full": [
+   "5.4-9",
+   "5.4-10"
+  ]
+ },
+ "5.4-4": {
+  "from": [
+   "o5.4-2",
+   "o5.4-7",
+   "o5.4-8"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The paper heads its steps with equivalences. Here the only triangle with the given inputs is found first, and then its output. The reason why every disk lifts to $T^\\vee\\times T_O$ is given.",
+  "full": [
+   "5.4-2",
+   "5.4-11",
+   "5.4-12",
+   "5.4-13",
+   "5.4-14",
+   "5.4-15"
+  ]
+ },
+ "5.4-5": {
+  "from": [
+   "o5.4-4",
+   "o5.4-9",
+   "o5.4-10"
+  ],
+  "kinds": [
+   "definition added",
+   "reworded",
+   "added step"
+  ],
+  "why": "Lemma~\\ref{lm: bigon-and-diagonal} is about two strands. It is applied to every pair of components whose strands interact, and its assumption on the isotopy is checked.",
+  "full": [
+   "5.4-4",
+   "5.4-5",
+   "5.4-6",
+   "5.4-16",
+   "5.4-17"
+  ]
+ },
+ "5.4-6": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof that the disk is regular and counts with the coefficient $1$.",
+  "full": [
+   "5.4-18",
+   "5.4-19"
+  ]
+ },
+ "5.4-7": {
+  "from": [
+   "o5.4-11"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The hypotheses are named, and the subscript $Q$ is omitted, because the quiver is fixed. The statement names the definition of the morphisms and of the composition. The category at $\\hbar=\\eta=0$ is written with a subscript, as in Sections 4 and 7.",
+  "full": [
+   "5.4-23"
+  ]
+ },
+ "5.4-8": {
+  "from": [
+   "o5.4-12"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The paper writes $\\mathcal P(\\mathcal T^w_{c_1},\\mathcal T_{c_2})$ for the diagrams of the intersection points. Since $\\mathcal P$ was introduced for configurations, the complex is now written with its basis $\\mathcal T^w_{c_1}\\cap\\mathcal T_{c_2}$, which embeds in $\\mathcal P(c_1,c_2)$. The colimit is $\\mathbb C\\mathcal P(c_1,c_2)$.",
+  "full": [
+   "5.4-24"
+  ]
+ },
+ "5.4-9": {
+  "from": [
+   "o5.4-13"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proposition~\\ref{disk calculation in maximally punctured case} computes products. To apply it to the maps of the colimit one needs that they are products with the continuation element, and that this element is the point of the identity diagram. The point of the identity diagram is written $p_0$ until it is identified with $e$.",
+  "full": [
+   "5.4-25",
+   "5.4-26",
+   "5.4-27",
+   "5.4-28"
+  ]
+ },
+ "5.4-10": {
+  "from": [
+   "o5.4-13"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The compatibility that the paper derives from Proposition~\\ref{disk calculation in maximally punctured case} is written out.",
+  "full": [
+   "5.4-29"
+  ]
+ },
+ "5.4-11": {
+  "from": [
+   "o5.4-14"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Classes in the colimit are represented by points to which Proposition~\\ref{disk calculation in maximally punctured case} applies. The result depends only on the two diagrams, so it is independent of the choices.",
+  "full": [
+   "5.4-30",
+   "5.4-31",
+   "5.4-32"
+  ]
+ },
+ "5.5-1": {
+  "from": [
+   "o5.5-1"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Says which structures are compared, for what purpose, and that no later proof uses the comparison. It also says why the comparison does not show that the standard sequences are cofinal. The number $\\epsilon$ of this section is the bound for $|f|$ and has nothing to do with the stop.",
+  "full": [
+   "5.5-1",
+   "5.5-2"
+  ]
+ },
+ "5.5-2": {
+  "from": [
+   "o5.5-1"
+  ],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "Defines the K\\\"ahler Liouville structure of an affine variety, called algebraic here, and says what it means that a domain completes to the variety.",
+  "full": [
+   "5.5-3",
+   "5.5-4",
+   "5.5-5"
+  ]
+ },
+ "5.5-3": {
+  "from": [
+   "o5.5-2"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The function $f$ is taken to be regular and not identically zero on any component. The proof works for every $\\epsilon>0$, so the words sufficiently small are omitted. The last sentence of the statement is needed in Corollary~\\ref{cofinality-comparison}.",
+  "full": [
+   "5.5-6"
+  ]
+ },
+ "5.5-4": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The paper states the lemma as a fact. A proof is added. A convex function of $-\\log|f|$ is added to the function of $Z$, so nothing changes where $|f|\\ge\\epsilon$. The critical points stay in one compact set, so the family of functions gives an isotopy of Liouville structures.",
+  "full": [
+   "5.5-7",
+   "5.5-8",
+   "5.5-9",
+   "5.5-10",
+   "5.5-11",
+   "5.5-12",
+   "5.5-13"
+  ]
+ },
+ "5.5-5": {
+  "from": [
+   "o5.5-3"
+  ],
+  "kinds": [
+   "correction",
+   "reworded"
+  ],
+  "why": "The paper prints $\\partial L_t\\subset\\overline Z\\setminus Z$. In Lemma~\\ref{liouville-comparison} $\\overline Z$ is a domain contained in $Z$, so the boundary $\\partial\\overline Z$ is meant, and it is written here.",
+  "full": [
+   "5.5-15"
+  ]
+ },
+ "5.5-6": {
+  "from": [
+   "o5.5-3"
+  ],
+  "kinds": [
+   "definition added",
+   "reference made exact",
+   "added step"
+  ],
+  "why": "A proof of the corollary is added.",
+  "full": [
+   "5.5-14",
+   "5.5-16"
+  ]
+ },
+ "5.5-7": {
+  "from": [
+   "o5.5-1"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The comparison that the paper announces is written out: the function $f$ and the two spaces $Z$ to which the lemma is applied are named. The hypothesis $|f|\\ge\\epsilon$ of the corollary fails for the whole family of wrappings, so the corollary does not prove cofinality. This and the open question for $\\mathcal T_c$ are said.",
+  "full": [
+   "5.5-17",
+   "5.5-18",
+   "5.5-19",
+   "5.5-20",
+   "5.5-22",
+   "5.5-21",
+   "5.5-23",
+   "5.5-24"
+  ]
+ }
+}

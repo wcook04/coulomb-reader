@@ -1,0 +1,42 @@
+{
+ "name": "degenerations-one",
+ "alt": "Four rows, one for each of the cases (36) and (14) on the y cylinder and (25) and (36) on the u cylinder, each showing a chain of three disks, the image of its boundary on three pairs of Lagrangians, and the two triangles and the middle region into which the image breaks.",
+ "steps": [
+  {
+   "text": "The squares are the nodes $a$ and $b$. At each end of a family the disk with corners $1,\\dots,6$ breaks into a chain of three disks. The outer two carry two numbered points each, and the middle one carries the two points in the name of the case together with the branch point $q$.",
+   "light": [
+    "mark"
+   ]
+  },
+  {
+   "text": "In (a) the node $a$ is an intersection of the lines through $3,4$ and through $5,6$, and $b$ of the lines through $2,3$ and through $6,1$. The middle disk $(3a6b)$ is a quadrilateral with all four corners on $\\mathcal T_1\\cap\\mathcal T_3$. Its modulus fixes the position of $(36)_y$ on the side $(36)$ of the hexagon in Figure 13.",
+   "light": [
+    "mark",
+    "lagone",
+    "lagthree"
+   ]
+  },
+  {
+   "text": "In (b) both nodes lie on $\\mathcal T_1\\cap\\mathcal T_2$, and the middle disk is the quadrilateral $(1a4b)$. This is the other end $(14)_y$ of the one-parameter family of maps to $\\mathcal D\\times\\mathbb C^*_y$.",
+   "light": [
+    "mark",
+    "lagone",
+    "lagtwo"
+   ]
+  },
+  {
+   "text": "In (c) and (d) the middle disk covers the end $u=\\infty$. It has two corners with interior angle greater than $\\pi$, at $2$ and $b$ in (c) and at $3$ and $6$ in (d). The boundary can be cut further at these corners, and this freedom is used to place $q$ over $u=\\infty$.",
+   "light": [
+    "disk",
+    "diskedge"
+   ]
+  },
+  {
+   "text": "The figure gives the ends of both families for $t_1\\circ s$: the family for $y$ ends on the sides $(36)$ and $(14)$ of the hexagon, and the family for $u$ on the sides $(36)$ and $(25)$. The order of $(36)_y$ and $(36)_u$ on their common side then decides whether the intersection number of the two curves is $0$ or $\\pm1$.",
+   "light": [
+    "ink",
+    "mark"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,229 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{figstyle}[2026/12/30 Shared style of all figures of the funnel edition]
+% =====================================================================================================================
+% figstyle.sty: colours and macros for every figure. Nobody edits this file while figures are being drawn.
+% Minimal figure:  \documentclass[tikz,border=3pt]{standalone} \usepackage{figstyle} \begin{document}
+%                  \begin{tikzpicture} ... \end{tikzpicture} \end{document}      Compile with tools/fig.sh NAME.
+% Worked samples to copy from: rel-c.tex (strand diagrams), bigon-red.tex (strands, y cylinder, u cylinder).
+%
+% ROLES (use the name, never a mix such as red!50 and never opacity: tools/svg_roles.py rejects any other colour)
+%   ink       black strands, labels, outlines                  \draw[ink] ...          \node[ink] {$=$};
+%   faint     guide lines, hidden edges, ends of cylinders     \draw[guide] (0,0) -- (1,0);
+%   red       framing points and red strands                   \puncture{(0,0)}{a}{0}  \draw[red strand] (0,0) -- (0,2);
+%   nodei     strand of vertex i, only when i and j both occur \draw[strand i] (0,0) -- (0,2);
+%   nodej     strand of vertex j, only when i and j both occur \draw[strand j] (1,0) -- (1,2);
+%   lagone    T_1, the BOTTOM object of the strand diagram     \draw[lag one] ...      (brown in the original)
+%   lagtwo    T_2, the MIDDLE object                           \draw[lag two] ...      (green or purple in the original)
+%   lagthree  T_3, the TOP object                              \draw[lag three] ...    (blue in the original)
+%             A product of two objects only (T_1^w and T_2, no composition) uses lagone (bottom) and lagthree (top).
+%   disk      area of a holomorphic disk                       \flatdisk{...}   \fill[disk] (0,0) -- (1,0) -- (1,1) -- cycle;
+%   diskedge  its boundary, a wide band UNDER the Lagrangians  \draw[disk boundary] (p1) -- (p2);
+%   dot       a dot on a strand                                \sdot{(0,1)}
+%   mark      the one thing a panel is about                   \draw[marked] ...       \lagpoint[mark]{p}{p}{0}
+%             (mark is also a TikZ key: write fill=mark, text=mark or draw=mark, never \fill[mark])
+%   stop      the stop on the u cylinder                       \flatstop{-0.45}{0.09}
+%   paper     white, gaps where one strand passes behind       \draw[strand, over] ...
+% No role is recognised by its colour alone: write (i) or [i] under a strand, \mathcal T_k at the end of a Lagrangian,
+% and a number or letter at an intersection point. Red strands are also thicker than black ones.
+%
+% CONVENTIONS OF THE PAPER THAT THE MACROS BUILD IN
+%   Strand diagrams are read from bottom to top. Horizontal direction = arg y.
+%   A cylinder C^* stands upright: height h = log|y| (or log|u|), so 0 is at the bottom and infinity at the top. The
+%   horizontal coordinate x is counted in turns, x = -arg/(2 pi): the argument increases to the LEFT. With this choice the
+%   page has the complex orientation, a holomorphic disk has its boundary anticlockwise, and T_1 > T_2 > T_3 means that
+%   T_1 leans to the left as it rises and T_3 to the right (main.tex:1849-1867). The original drawings have the same layout.
+%   The stop, at the end u = infinity just after argument 0 (footnote at main.tex:2047), is therefore just left of x = 0.
+%   A wrapped Lagrangian is the straight line x = x0 + s h modulo 1. Slope s < 0 for T_1, 0 for T_2, > 0 for T_3.
+%   Near infinity on the u cylinder no Lagrangian may cross the stop. Check it: x0 + s h at the top must stay on its side.
+%
+% SCALE: 1 unit = 1 cm. Text is 10 pt at printed size, so draw at printed size: at most 14 cm wide, never scaled.
+%   Strand diagrams: height 2, distance between neighbouring strands 0.5 to 0.8.
+%   Cylinders: \begin{scope}[flat] makes one turn 3.6 cm wide and one unit of h 1 cm high. Shift with shift={(6,0)} BEFORE
+%   flat in the list: [shift={(6,0)}, flat]. \begin{scope}[flat, x=3.4cm] changes the width of a turn.
+%
+% LINE STYLES   strand, red strand, strand i, strand j, lag one, lag two, lag three, guide (faint), hidden (faint dashed),
+%   outline (thin ink), disk boundary, marked, over (a white casing; add it to the strand in front), up (smooth vertical ends)
+%     \draw[strand] (0.8,0) to[up] (0,1) to[up] (0.8,2);
+%
+% STRAND MACROS
+%   \foot{(0,0)}{i}  \redfoot{(1,0)}{i}      labels (i) and [i] below a strand;   \foot[nodej]{(0,0)}{j} to colour it
+%   \sdot{(0,1)}                             a dot on a strand
+%   \weight{(0,1)}{2}{0}                     weight (2) beside a strand, at angle 0 (degrees) from the point
+%   \crossing{strand i}{strand j}{0.8}{2}    two straight strands that cross, box 0.8 x 2 with its corner at the origin;
+%                                            the first style is the strand that starts at the left foot
+%   \objbar{lagone}{(0,0)}{\mathcal T_1}{180}  coloured bar where an object sits on a strand; label at angle 180, may be empty
+%   \sign{(1.5,1)}{=\,\eta}                  a sign or coefficient between two diagrams
+%   \panel{(1,-1)}{a}                        panel letter (a)
+%
+% FLAT CYLINDER (inside \begin{scope}[flat]): the strip L <= x <= L+1 of the universal cover, B <= h <= T
+%   \flatcyl{-0.5}{-1.6}{1.6}                sets L, B, T, draws the two ends and the two sides, whose arrows mean "identified"
+%   \flatends{u}                             labels u=0 and u=\infty to the left of the two ends (they need 1 cm of space)
+%   \flatlag[lag one]{0.1}{-0.3}{\fcB}{\fcT} the line x = 0.1 - 0.3 h, drawn from h = B to h = T and wrapped round the strip.
+%                                            Drawn from the first height to the second, so the order gives an orientation
+%   \flatlag[disk boundary]{0.1}{-0.3}{\lagh{p3}}{\lagh{p1}}   the part of the same line between two points
+%   \flatlag[disk arrow]{0.1}{-0.3}{\lagh{p3}}{\lagh{p1}}      an arrowhead at the middle of each piece; draw it last
+%   \lagmeet{p1}{0.1}{-0.3}{0}{0}{0}         computes the point where x = 0.1-0.3h meets x = 0+0h+n, here n = 0, and names it
+%                                            (p1). n chooses the winding. \lagx{p1}, \lagh{p1} are its numbers, x in the strip
+%   \lagpoint{p1}{1}{135}                    black point at (p1) with label 1 at angle 135;  \lagpoint[mark]{...} to mark it
+%   \laglabel{lagone}{(0,1)}{\mathcal T_1}{above}   name of a Lagrangian at its end;  \fcx{x0}{s}{h} = its x in the strip
+%   \flatdisk{\lagat{p1}{0} -- \lagat{p2}{0} -- \lagat{p3}{1} -- cycle}   a region in the universal cover, filled together with
+%                                            its translates by -1, 0, 1 turn and cut to the strip. \lagat{p3}{1} is the point
+%                                            p3 moved by one turn. Inside \flatdisk use \lagat or numbers, never the names (p1),
+%                                            because TikZ does not translate names. A disk that covers an end: see bigon-red.tex
+%   \flatstop{-0.45}{0.09}                   the stop: a solid block on the end u=infinity, centre and width in turns, labelled
+%   \puncture{(0.1,0)}{a}{0}                 framing point, a red cross with label a at angle 0 (label may be empty)
+%   \hole{(0.1,0)}{0}{0}                     any other point removed from a surface, an open circle
+%   Order of drawing: \flatdisk, disk boundary, \flatcyl, Lagrangians, disk arrow, points, labels. \fcL, \fcB, \fcT are set by
+%   \flatset{-0.5}{-1.6}{1.6}, which draws nothing; call it first when something must lie under the cylinder.
+%
+% ROUND CYLINDER (ordinary scope, 1 unit = 1 cm), for the same x and h
+%   \roundcyl{0.8}{0}{2}                     radius 0.8, from h = 0 to h = 2
+%   \roundlag[lag one]{0}{-0.5}{0}{2}        the line x = 0 - 0.5 h on it; the parts at the back are dashed
+%   \fill[ink] \roundpt{0.1}{1} circle[radius=1.7pt];     the point x = 0.1, h = 1 (front when x is within 1/4 of an integer)
+%   \roundstop{-0.12}{0.10}                  the stop on the upper rim
+%   Horizontal, as in the wrapping figures of the original:  \begin{scope}[rotate=-90] ... \end{scope}
+%   (infinity then lies to the right and the argument increases upwards; labels stay upright).
+%
+% Fonts: newtx (Times with matching mathematics), tested through tectonic. It supplies \mathbb and the amssymb symbols, so a
+% figure must not load amssymb. A document that prints next to these figures loads \usepackage{newtxtext,newtxmath} too.
+% =====================================================================================================================
+\RequirePackage[T1]{fontenc}
+\RequirePackage{amsmath}
+\RequirePackage{newtxtext,newtxmath} % newtxmath supplies the amssymb symbols; do not load amssymb
+\RequirePackage{tikz}
+\usetikzlibrary{calc,arrows.meta,decorations.markings}
+
+\definecolor{ink}{HTML}{1B1B1F}
+\definecolor{faint}{HTML}{9A9AA2}
+\definecolor{red}{HTML}{E02331}
+\definecolor{nodei}{HTML}{0A2E47}
+\definecolor{nodej}{HTML}{9A78CC}
+\definecolor{lagone}{HTML}{7E4408}
+\definecolor{lagtwo}{HTML}{2FA57A}
+\definecolor{lagthree}{HTML}{1C40A6}
+\definecolor{disk}{HTML}{FCF0B4}
+\definecolor{diskedge}{HTML}{F0C63A}
+\definecolor{dot}{HTML}{050507}
+\definecolor{mark}{HTML}{A8107E}
+\definecolor{stop}{HTML}{45454D}
+\definecolor{paper}{HTML}{FFFFFF}
+% For a figure with several drawings: the same colours to the eye, but with a class of their own in the SVG (f-ink f-ink-b), so that a
+% step of the guide can light one drawing alone. Inside its scope a drawing begins with \colorlet{ink}{ink-b} and so on.
+\definecolor{ink-b}{HTML}{1E1E22}
+\definecolor{disk-b}{HTML}{FCF0B7}
+\definecolor{mark-b}{HTML}{A81081}
+\definecolor{ink-c}{HTML}{18181C}
+\definecolor{disk-c}{HTML}{FCF0B1}
+\definecolor{mark-c}{HTML}{A8107B}
+
+\tikzset{
+  every picture/.append style={ink, line width=0.8pt, line cap=round, line join=round},
+  outline/.style={draw=ink, line width=0.8pt},
+  guide/.style={draw=faint, line width=0.7pt},
+  hidden/.style={draw=faint, line width=0.7pt, line cap=butt, dash pattern=on 2.4pt off 1.8pt},
+  strand/.style={draw=ink, line width=1.3pt},
+  strand i/.style={draw=nodei, line width=1.3pt},
+  strand j/.style={draw=nodej, line width=1.3pt},
+  red strand/.style={draw=red, line width=1.9pt},
+  lag one/.style={draw=lagone, line width=1.2pt},
+  lag two/.style={draw=lagtwo, line width=1.2pt},
+  lag three/.style={draw=lagthree, line width=1.2pt},
+  marked/.style={draw=mark, line width=1.5pt},
+  disk boundary/.style={draw=diskedge, line width=4.6pt},
+  disk arrow/.style={draw=none, postaction={decorate}, decoration={markings,
+    mark=at position 0.5 with {\arrow[ink, line width=0.8pt]{Stealth[length=6pt, width=5pt, inset=1.2pt]}}}},
+  over/.style={preaction={draw=paper, line width=4.6pt, line cap=butt}},
+  up/.style={out=90, in=-90},
+  flat/.style={x=3.6cm, y=1cm},
+  behind/.style={line cap=butt, dash pattern=on 2.4pt off 1.8pt},
+  tag/.style={inner sep=2.6pt, outer sep=0pt, font=\normalsize},
+}
+
+% strands
+\newcommand\foot[3][ink]{\node[tag, text=#1, anchor=north, yshift=-1.5pt] at #2 {$(#3)$\strut};}
+\newcommand\redfoot[2]{\node[tag, text=red, anchor=north, yshift=-1.5pt] at #1 {$[#2]$\strut};}
+\newcommand\sdot[1]{\fill[dot] #1 circle[radius=2.6pt];}
+\newcommand\weight[3]{\path #1 node[tag, inner sep=4pt, anchor=#3+180] {$(#2)$};}
+\newcommand\crossing[4]{\draw[#1] (0,0) -- (#3,#4); \draw[#2] (#3,0) -- (0,#4);}
+\newcommand\objbar[4]{\draw[draw=#1, line width=2.6pt, line cap=butt] #2 ++(-5.5pt,0) -- ++(11pt,0);
+  \path #2 node[tag, inner sep=8pt, text=#1, anchor=#4+180] {$#3$};}
+\newcommand\sign[2]{\node[tag] at #1 {$#2$};}
+\newcommand\panel[2]{\node[tag, anchor=base] at #1 {(#2)};}
+
+% flat cylinder
+\newcommand\flatset[3]{\xdef\fcL{#1}\xdef\fcB{#2}\xdef\fcT{#3}}
+\newcommand\flatcyl[3]{\flatset{#1}{#2}{#3}%
+  \draw[outline] (#1,#2) -- (#1+1,#2) (#1,#3) -- (#1+1,#3);
+  \foreach \fs@e in {0,1} \draw[hidden, postaction={decorate}, decoration={markings,
+    mark=at position 0.5 with {\arrow[faint, solid, line width=0.7pt]{Stealth[length=6.5pt, width=6pt, inset=0pt]}}}]
+    (#1+\fs@e,#2) -- (#1+\fs@e,#3);}
+\newcommand\flatends[1]{\node[tag, inner sep=4pt, anchor=east] at (\fcL,\fcB) {$#1=0$};
+  \node[tag, inner sep=4pt, anchor=east] at (\fcL,\fcT) {$#1=\infty$};}
+\newcommand\flatlag[5][lag one]{%
+  \pgfmathsetmacro\fs@a{#4}\pgfmathsetmacro\fs@b{#5}\pgfmathsetmacro\fs@s{#3}%
+  \pgfmathsetmacro\fs@lo{min(\fs@a,\fs@b)}\pgfmathsetmacro\fs@hi{max(\fs@a,\fs@b)}%
+  \begin{scope}\clip (\fcL,\fcB) ++(0,-4pt) rectangle ([yshift=4pt]\fcL+1,\fcT);% cuts wide line ends at the two sides
+  \foreach \fs@n in {-9,...,9}{%
+    \pgfmathsetmacro\fs@x{(#2)+\fs@n-(\fcL)}% x - L at h = 0
+    \pgfmathparse{abs(\fs@s)<0.0001 ? 1 : 0}%
+    \ifnum\pgfmathresult=1
+      \pgfmathsetmacro\fs@p{\fs@x>=0 && \fs@x<1 ? \fs@lo : 1}\pgfmathsetmacro\fs@q{\fs@x>=0 && \fs@x<1 ? \fs@hi : 0}%
+    \else
+      \pgfmathsetmacro\fs@u{-\fs@x/\fs@s}\pgfmathsetmacro\fs@v{(1-\fs@x)/\fs@s}%
+      \pgfmathsetmacro\fs@p{max(min(\fs@u,\fs@v),\fs@lo)}\pgfmathsetmacro\fs@q{min(max(\fs@u,\fs@v),\fs@hi)}%
+    \fi
+    \pgfmathparse{\fs@q>\fs@p+0.004 ? (\fs@a<\fs@b ? 1 : 2) : 0}\let\fs@d\pgfmathresult
+    \ifnum\fs@d=1 \draw[#1] ({\fcL+\fs@x+\fs@s*\fs@p},\fs@p) -- ({\fcL+\fs@x+\fs@s*\fs@q},\fs@q);\fi
+    \ifnum\fs@d=2 \draw[#1] ({\fcL+\fs@x+\fs@s*\fs@q},\fs@q) -- ({\fcL+\fs@x+\fs@s*\fs@p},\fs@p);\fi
+  }\end{scope}}
+\newcommand\fcx[3]{(#1)+(#2)*(#3)-floor((#1)+(#2)*(#3)-(\fcL))}
+\newcommand\lagx[1]{\csname fs@x@#1\endcsname}
+\newcommand\lagh[1]{\csname fs@h@#1\endcsname}
+\newcommand\lagmeet[6]{%
+  \pgfmathsetmacro\fs@r{((#4)+(#6)-(#2))/((#3)-(#5))}\expandafter\xdef\csname fs@h@#1\endcsname{\fs@r}%
+  \pgfmathsetmacro\fs@r{\fcx{#2}{#3}{\fs@r}}\expandafter\xdef\csname fs@x@#1\endcsname{\fs@r}%
+  \coordinate (#1) at (\lagx{#1},\lagh{#1});}
+\newcommand\lagat[2]{({\lagx{#1}+(#2)},\lagh{#1})}
+\newcommand\lagpoint[4][ink]{\fill[fill=#1] (#2) circle[radius=2pt];
+  \path (#2) node[tag, inner sep=4pt, text=#1, anchor=#4+180] {$#3$};}
+\newcommand\laglabel[4]{\node[tag, text=#1, #4] at #2 {$#3$};}
+\newcommand\flatdisk[1]{\begin{scope}\clip (\fcL,\fcB) rectangle (\fcL+1,\fcT);
+  \foreach \fs@n in {-1,0,1} \fill[disk, shift={(\fs@n,0)}] #1;\end{scope}}
+\newcommand\flatstop[2]{\node[tag, text=stop, anchor=south east, inner xsep=0pt, yshift=1pt] at ({(#1)+(#2)/2},\fcT) {stop};
+  \fill[stop] ({(#1)-(#2)/2},\fcT) ++(0,-2.4pt) rectangle ++(#2,0) ++(0,4.8pt) rectangle ++(-#2,-4.8pt);}
+\newcommand\puncture[3]{\draw[draw=red, line width=1.5pt] #1 ++(-2.7pt,-2.7pt) -- ++(5.4pt,5.4pt) ++(-5.4pt,0) -- ++(5.4pt,-5.4pt);
+  \path #1 node[tag, inner sep=5pt, text=red, anchor=#3+180] {$#2$};}
+\newcommand\hole[3]{\filldraw[draw=ink, fill=paper, line width=0.9pt] #1 circle[radius=2.2pt];
+  \path #1 node[tag, inner sep=5pt, anchor=#3+180] {$#2$};}
+
+% round cylinder
+\newcommand\rcE{0.28}
+\newcommand\rcx[1]{\rcR*sin(360*(#1))}
+\newcommand\rcy[2]{(#2)-\rcE*\rcR*cos(360*(#1))}
+\newcommand\roundpt[2]{({\rcx{#1}},{\rcy{#1}{#2}})}
+\newcommand\roundcyl[3]{\xdef\rcR{#1}\xdef\rcB{#2}\xdef\rcT{#3}%
+  \draw[outline] (-#1,#3) -- (-#1,#2) plot[domain=-0.25:0.25, samples=41] ({\rcx{\x}},{\rcy{\x}{#2}}) -- (#1,#3);
+  \draw[hidden] plot[domain=0.25:0.75, samples=41] ({\rcx{\x}},{\rcy{\x}{#2}});
+  \draw[outline] plot[domain=0:1, samples=81] ({\rcx{\x}},{\rcy{\x}{#3}}) -- cycle;}
+\newcommand\roundlag[5][lag one]{%
+  \pgfmathsetmacro\fs@a{#4}\pgfmathsetmacro\fs@b{#5}\pgfmathsetmacro\fs@s{#3}\pgfmathsetmacro\fs@z{#2}%
+  \pgfmathsetmacro\fs@lo{min(\fs@a,\fs@b)}\pgfmathsetmacro\fs@hi{max(\fs@a,\fs@b)}%
+  \foreach \fs@k in {-16,...,16}{%
+    \pgfmathparse{abs(\fs@s)<0.0001 ? 1 : 0}%
+    \ifnum\pgfmathresult=1
+      \pgfmathsetmacro\fs@in{\fs@z>=\fs@k/2-0.25 && \fs@z<\fs@k/2+0.25 ? 1 : 0}%
+      \pgfmathsetmacro\fs@p{\fs@in ? \fs@lo : 1}\pgfmathsetmacro\fs@q{\fs@in ? \fs@hi : 0}%
+    \else
+      \pgfmathsetmacro\fs@u{(\fs@k/2-0.25-\fs@z)/\fs@s}\pgfmathsetmacro\fs@v{(\fs@k/2+0.25-\fs@z)/\fs@s}%
+      \pgfmathsetmacro\fs@p{max(min(\fs@u,\fs@v),\fs@lo)}\pgfmathsetmacro\fs@q{min(max(\fs@u,\fs@v),\fs@hi)}%
+    \fi
+    \pgfmathparse{\fs@q>\fs@p+0.004 ? 1 : 0}%
+    \ifnum\pgfmathresult=1
+      \pgfmathsetmacro\fs@f{\fs@a<\fs@b ? \fs@p : \fs@q}\pgfmathsetmacro\fs@g{\fs@a<\fs@b ? \fs@q : \fs@p}%
+      \ifodd\fs@k \def\fs@w{behind}\else \def\fs@w{}\fi
+      \draw[#1, \fs@w] plot[domain=0:1, samples=31]
+        ({\rcx{\fs@z+\fs@s*(\fs@f+\x*(\fs@g-\fs@f))}},{\rcy{\fs@z+\fs@s*(\fs@f+\x*(\fs@g-\fs@f))}{\fs@f+\x*(\fs@g-\fs@f)}});
+    \fi}}
+\newcommand\roundstop[2]{\draw[draw=stop, line width=5pt, line cap=butt]
+  plot[domain={(#1)-(#2)/2}:{(#1)+(#2)/2}, samples=11] ({\rcx{\x}},{\rcy{\x}{\rcT}});}
+\endinput

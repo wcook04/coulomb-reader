@@ -1,0 +1,41 @@
+{
+ "name": "wrapping",
+ "alt": "On the y cylinder and on the u cylinder, two vertical lines before wrapping; after wrapping one of them is a sloping line that goes round the cylinder and meets the other in two points, and on the u cylinder its upper end stays beside the stop.",
+ "steps": [
+  {
+   "text": "Before the wrapping, $\\arg y$ or $\\arg u$ is constant on each Lagrangian, so each is a vertical line. In (a) the two lines have different arguments and do not meet. In (b) both are the ray $\\arg u=0$; they are drawn slightly apart so that both can be seen.",
+   "light": [
+    "lagone",
+    "lagthree"
+   ]
+  },
+  {
+   "text": "In (a) the wrapped Lagrangian $\\mathcal T^w_{c_1}$ turns towards larger $\\arg y$ as $|y|$ increases and towards smaller $\\arg y$ as $|y|$ decreases. It still passes between the removed points $a_1$ and $a_2$, because the isotopy does not cross them.",
+   "light": [
+    "lagone",
+    "red"
+   ]
+  },
+  {
+   "text": "In (b) there is a stop on the end $u=\\infty$. The upper end of $\\mathcal T^w_{c_1}$ cannot pass it, so all the turns are made towards $u=0$.",
+   "light": [
+    "lagone",
+    "stop"
+   ]
+  },
+  {
+   "text": "The dots are the points of $\\mathcal T^w_{c_1}\\cap\\mathcal T_{c_2}$. A larger wrapping adds points near both ends $y=0$ and $y=\\infty$ in (a), and only near the end $u=0$ in (b).",
+   "light": [
+    "ink"
+   ]
+  },
+  {
+   "text": "The figure illustrates $\\mathcal T^w_{c_1}>\\mathcal T_{c_2}$: by Definition 5.2 the relation means that the two Lagrangians meet transversely and that their Floer complex is concentrated in degree $0$, and it is required in every $y$ factor and in every $u$ factor. Section 5.3 assigns a weighted taut strands diagram to every intersection point: the strands come from the $y$ factors and the weights from the $u$ factors.",
+   "light": [
+    "lagone",
+    "lagthree",
+    "ink"
+   ]
+  }
+ ]
+}

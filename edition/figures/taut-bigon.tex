@@ -1,0 +1,23 @@
+% Panel (b) of the figure at 4.1-10 of the edition; not in the paper. taut-winding.tex is panel (a): same cylinder, same red strand, same ends.
+% x = position on the circle in turns, h = height, 0 <= h <= 2.9. The point (x,h) of the cylinder is drawn at (R sin 2 pi x, h - e R cos 2 pi x).
+% Red strand: x = -0.09. Black strand: x = -0.0325 + 0.1325 cos(360 h/2.9), from x = 0.1 over x = -0.165 (h = 1.45) back to x = 0.1, all in front.
+% It meets the red strand where cos(360 h/2.9) = -0.0575/0.1325, at h = 2.9 * 115.72/360 = 0.932 and h = 2.9 - 0.932 = 1.968.
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{figstyle}
+\renewcommand\rcE{0.22}% as in taut-winding.tex
+\begin{document}
+\begin{tikzpicture}
+\def\H{2.9} \def\xr{-0.09} \def\xm{-0.0325} \def\xd{0.1325}
+\newcommand\xb[1]{(\xm+\xd*cos(360*(#1)/\H))}
+\pgfmathsetmacro\p{\H*acos((\xr-(\xm))/\xd)/360}
+\pgfmathsetmacro\q{\H-\p}
+\pgfmathsetmacro\xf{\xb{0}}
+\newcommand\blackarc[2]{plot[domain=#1:#2, samples=81] ({\rcx{\xb{\x}}},{\rcy{\xb{\x}}{\x}})}
+% \rcR is set by \roundcyl, which therefore comes first; the bigon lies inside its outline
+\roundcyl{1}{0}{\H}
+\fill[disk] \blackarc{\p}{\q} -- cycle;
+\draw[red strand] \roundpt{\xr}{0} -- \roundpt{\xr}{\H};
+\draw[strand] \blackarc{0}{\H};
+\redfoot{\roundpt{\xr}{0}}{i} \foot{\roundpt{\xf}{0}}{i}
+\end{tikzpicture}
+\end{document}

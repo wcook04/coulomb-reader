@@ -1,0 +1,376 @@
+\section{KLRW category}\label{s:KLRW}
+
+\psg{4-1}
+This section gives a basis of the morphism spaces of $\mathrm{KLRW}$ for $\hbar=\eta=0$, for $\hbar=0$ and in general, each time with the criterion by which Section 5, 7 or 8 recognizes the category (Lemma~\ref{lm: KLRW composition hbar eta all zero}, Propositions~\ref{p: KLRW h=0 recog} and~\ref{p: KLRW recog}).
+
+\subsection{Configurations and strand diagrams}\label{s:strand-diagrams}
+
+\psg{4.1-1}
+\begin{definition}[Configurations]\label{def:configurations}
+A \textbf{red points configuration on $S^1$} of type $\vec m=(m_i)$ is a finite subset $F=\bigsqcup_iF^{(i)}\subset S^1$ with $|F^{(i)}|=m_i$. Given $F$, a \textbf{black points configuration on $S^1$} of type $\vec d=(d_i)$ is a finite subset $c=\bigsqcup_ic^{(i)}\subset S^1\setminus F$ with $|c^{(i)}|=d_i$.
+\end{definition}
+
+\psg{4.1-2}
+We fix $F$ and write $\ccal$ for the set of black points configurations, the objects of the $\C[\hbar,\eta]$-linear category $\mathrm{KLRW}$. Let $\mathrm{concat}(D_{23},D_{12})$ be $D_{23}$ stacked on $D_{12}$, and $D_{23}\circ D_{12}$ the morphism that it represents.
+
+\psg{4.1-3}
+The bases will consist of diagrams without bigons. A \emph{bigon} is an embedded disk in the cylinder bounded by two arcs of different strands. If no other strand meets it, it is \emph{removed} by moving one arc across the other. A
+\emph{triple-point move} moves a strand across the crossing of two others.
+
+\psg{4.1-4}
+\begin{definition}[Weighted taut diagrams]\label{taut strands diagram}
+A \textbf{taut diagram} is a strand diagram without bigons between any two strands. It is \textbf{weighted} if each black strand carries an integer weight $\ge0$. Isotopies with fixed ends and triple-point moves give \emph{equivalent} taut diagrams. The equivalence classes of weighted taut diagrams from $c_1$ to $c_2$ form the set $\pcal(c_1,c_2)$.
+\end{definition}
+
+\psg{4.1-5}
+On a cylinder two strands can cross several times without a bigon, if one winds around the other. Among the $n_{ab}(D)$ crossings of strands $a,b$ of a diagram $D$, those that cannot be removed are counted on the universal cover $\R\times[0,1]$: let $m_{ab}(D)$ be the number of lifts of $b$ that start on one side of a fixed lift of $a$ and end on the other. Two lifts change their order exactly if they cross an odd number of times, so $n_{ab}(D)-m_{ab}(D)$ is even and $\ge0$. The number $m_{ab}(D)$ depends only on the \emph{class} of $D$, the homotopy classes of its strands with fixed ends, which the moves above preserve.
+
+\psg{4.1-6}
+\begin{xlemma}[Straightening and exchange]\label{l:exchange}\label{l:crossing-numbers}
+A diagram $D$ is taut if and only if any two lifts of strands cross at most once, that is, $n_{ab}(D)=m_{ab}(D)$ for all $a,b$.
+\begin{enumerate}
+\item Isotopies, triple-point moves and removals of bigons make every diagram taut.
+\item If two lifts in a taut diagram cross and no lift ends between them at the top, the diagram
+is equivalent to one in which this crossing lies above all others.
+\item Taut diagrams from $c_1$ to $c_2$ are equivalent if and only if they have the same class.
+\end{enumerate}
+\end{xlemma}
+
+\psg{4.1-7}
+\begin{proof}
+We first prove the criterion. The sides of a bigon have lifts that cross twice. \full[4.1-15]{Conversely}, if some lifts cross twice, then two crossings of the same two lifts with the smallest difference in height bound a bigon.
+
+\psg{4.1-8}
+For (1) and (2), triple-point moves \full[4.1-19]{clear other strands} out of a smallest bigon or the region between the two lifts above their crossing. Then the bigon can be removed, or the crossing moved to the top. Part (3) follows from (2) by \full[4.1-28]{induction} on the number of crossings.
+\end{proof}
+
+\psg{4.1-9}
+For $D_{12}\in\pcal(c_1,c_2)$ and $D_{23}\in\pcal(c_2,c_3)$ exactly one $D_{13}\in\pcal(c_1,c_3)$ has the class of
+$\mathrm{concat}(D_{23},D_{12})$ and the sum of the weights (Lemma~\ref{l:exchange}). It is the \emph{straightening} of the concatenation. If the concatenation is taut, we write $D_{13}=\mathrm{concat}(D_{23},D_{12})$ and call this a \textbf{taut concatenation}. Each bigon has two crossings, so the straightening removes
+\begin{equation*}
+k_{ab}=\tfrac12\bigl(m_{ab}(D_{12})+m_{ab}(D_{23})-m_{ab}(D_{13})\bigr)\text{ bigons between $a$ and $b$.}
+\end{equation*}
+
+\psg{4.1-10}
+Setting $\hbar=0$ gives a $\C[\eta]$-linear category $\mathrm{KLRW}_{\hbar=0}$ in which strands and dots move freely across all crossings. So we regard an element of
+$\pcal(c_1,c_2)$ as a morphism with its weights as dots. The relations replace a removable bigon between strands $a,b$ by its \emph{value}
+\begin{equation*}
+q_{ab}=q_{ba}=\begin{cases}
+0&\text{if $a$ and $b$ are black with the same label,}\\
+\eta\,(y_a-y_b)&\text{if $a$ is $(i)$, $b$ is $(j)$, with an arrow $(j)\to(i)$,}\\
+\eta\,y_a&\text{if $a$ is $(i)$ and $b$ is $[i]$,}\\
+1&\text{if $a$ and $b$ do not interact,}
+\end{cases}
+\qquad y_a=\text{a dot on $a$.}
+\end{equation*}
+
+\subsection{Bases of the morphism spaces}\label{s:taut-bases}
+
+\psg{4.2-1}
+\begin{proposition}[Basis for $\hbar=\eta=0$]\label{taut strands at zero}
+The weighted taut diagrams give canonical isomorphisms of vector spaces
+\begin{equation*}
+\Hom_{\mathrm{KLRW}}(c_1,c_2)_{\hbar=\eta=0}\cong\C\pcal(c_1,c_2),\qquad c_1,c_2\in\ccal.
+\end{equation*}
+\end{proposition}
+
+\psg{4.2-2}
+\begin{proof}
+We work over $\C[\eta]$ at $\hbar=0$, as needed for Proposition~\ref{stage2:KRLW has basis}. Both steps remain valid for $\eta=0$.
+\step{Spanning}
+If a diagram is not taut, triple-point moves give a removable bigon.
+Replacing it by its value leaves two crossings fewer, and induction applies.
+
+\psg{4.2-3}
+\step{Linear independence}
+For a diagram $D$ let $\overline D$ be the taut diagram of the same class with the numbers of dots as weights. In the free module $\C[\eta]\cdot\pcal(c_1,c_2)$ we put
+\begin{equation*}
+\Phi(D)=\Bigl(\prod_{\{a,b\}}q_{ab}^{\,(n_{ab}(D)-m_{ab}(D))/2}\Bigr)\overline D,\qquad q_{ab}^0=1.
+\end{equation*}
+Here $n_{ab}(D)$ counts the crossings of $a$ and $b$, $m_{ab}(D)$ those that cannot be removed, and $y_a$ in $q_{ab}$ raises the weight of $a$ by $1$. Isotopies, triple-point moves and moves of dots preserve $\Phi(D)$, as they keep the class, $n_{ab}$ and the dots. Removing a bigon lowers $n_{ab}$ by $2$ and takes away one factor $q_{ab}$, the value of the bigon. Therefore $\Phi$ is defined on morphisms. For a taut $D$ all exponents are $0$, so $\Phi(D)$ is the basis element $D$, and the weighted taut diagrams are linearly independent.
+\end{proof}
+
+\psg{4.2-4}
+By both steps $\Phi$ is an isomorphism. Applied to concatenations, it gives the composition in $\mathrm{KLRW}_{\hbar=0}$:
+\begin{equation*}
+D_{23}\circ D_{12}=\Bigl(\prod_{\{a,b\}}q_{ab}^{\,k_{ab}}\Bigr)D_{13}.
+\end{equation*}
+For a taut concatenation this is $D_{23}\circ D_{12}=\mathrm{concat}(D_{23},D_{12})$.
+
+\psg{4.2-5}
+\begin{lemma}[Composition for $\hbar=\eta=0$]\label{lm: KLRW composition hbar eta all zero}
+Let $D_{12}\in\pcal(c_1,c_2)$ and $D_{23}\in\pcal(c_2,c_3)$ have the straightening $D_{13}$. For $\hbar=\eta=0$ the morphism $D_{23}\circ D_{12}$ is $0$ or $D_{13}$. It is $D_{13}$ if and only if the straightening removes no bigon between
+\begin{enumerate}
+\item black strands with the same label,
+\item black strands with labels joined by an arrow, or
+\item a black strand $(i)$ and a red strand $[i]$.
+\end{enumerate}
+\end{lemma}
+
+\psg{4.2-6}
+\begin{proof}
+At $\eta=0$ the value $q_{ab}$ is $0$ in these three cases and $1$ otherwise, and $D_{13}\ne0$ by Proposition~\ref{taut strands at zero}.
+\end{proof}
+
+\psg{4.2-7}
+\begin{proposition}[Basis for $\hbar=0$]\label{stage2:KRLW has basis}
+When $\hbar=0$, the map $\Phi$ is a canonical isomorphism of $\C[\eta]$-modules, by the proof of Proposition~\ref{taut strands at zero}, which holds over $\C[\eta]$:
+\begin{equation*}
+\Hom_{\mathrm{KLRW}}(c_1,c_2)_{\hbar=0}\cong\C[\eta]\cdot\pcal(c_1,c_2).
+\end{equation*}
+\end{proposition}
+
+\subsection{Recognizing KLRW for $\hbar=0$}\label{s:recognition-h0}
+
+\psg{4.3-1}
+For $\hbar=0$ the category is determined by taut concatenations and products of two elementary diagrams, which we define first.
+
+\psg{4.3-2}
+\begin{definition}[Elementary diagrams]\label{def:elementary}
+A weighted taut diagram is \emph{elementary} if
+\begin{enumerate}
+\item its strands are vertical and all weights are $0$ except one, which is $1$; or
+\item it has at most one crossing and all weights are $0$.
+\end{enumerate}
+\end{definition}
+
+\psg{4.3-3}
+\begin{definition}[Chains]\label{def:free-elem}
+Let $\mathrm{Elem}(c,c')\subset\pcal(c,c')$ be the set of elementary diagrams. Let $\mathrm{FreeElem}$ be the $\C[\eta,\hbar]$-linear category with objects $\ccal$ and morphism spaces
+\begin{equation*}
+\Hom_{\mathrm{FreeElem}}(c,c')=\bigoplus_{k\ge0}\ \bigoplus_{c=c_0,c_1,\dots,c_k=c'}\C[\eta,\hbar]\cdot\mathrm{Elem}(c_0\to c_1\to\cdots\to c_k),
+\end{equation*}
+where $\mathrm{Elem}(c_0\to\cdots\to c_k)=\prod_{l=1}^k\mathrm{Elem}(c_{l-1},c_l)$ is the set of chains of length $k$. Composition is concatenation of chains.
+\end{definition}
+
+\psg{4.3-4}
+Composing chains gives a functor $\mathrm{FreeElem}\to\mathrm{KLRW}$, surjective on morphisms because elementary diagrams generate them. Section~\ref{s:recognition} uses it to define functors from $\mathrm{KLRW}$.
+
+\psg{4.3-5}
+\begin{proposition}[Recognition for $\hbar=0$]\label{p: KLRW h=0 recog}
+Let $\acal$ be a $\C[\eta]$-linear category with the objects and the morphism modules $\C[\eta]\cdot\pcal(c_1,c_2)$ of $\mathrm{KLRW}_{\hbar=0}$. Suppose that the compositions $\circ_{\acal}$ of $\acal$ and $\circ_K$ of $\mathrm{KLRW}_{\hbar=0}$ satisfy
+\begin{equation}\label{char KLRW hbar=0}
+D_{23}\circ_KD_{12}=D_{23}\circ_{\acal}D_{12}
+\end{equation}
+for all weighted taut diagrams $c_1\xto{D_{12}}c_2\xto{D_{23}}c_3$ such that
+\begin{enumerate}
+\item $D_{12}$ and $D_{23}$ are elementary, or
+\item $\mathrm{concat}(D_{23},D_{12})$ is taut.
+\end{enumerate}
+Then \eqref{char KLRW hbar=0} holds for all $D_{12},D_{23}$ and the identity is an isomorphism of categories $\mathrm{KLRW}_{\hbar=0}\to\acal$.
+\end{proposition}
+
+\psg{4.3-6}
+\begin{proof}
+\step{Elementary $D_{23}$ and any $D_{12}$}
+If the concatenation is taut, (2) applies. Otherwise $D_{23}$ has one crossing, of two lifts that also cross in $D_{12}$. We bring these crossings together to apply (1). No lift lies between
+these lifts at the bottom of $D_{23}$, since it would cross one of them. So Lemma~\ref{l:exchange}(2) moves their crossing to the top of $D_{12}$. We cut $D_{12}$ below it with all weights in the lower part. By (2)
+\begin{equation*}
+D_{12}=D_{42}\circ_KD_{14}=D_{42}\circ_{\acal}D_{14},\qquad D_{42}\text{ elementary}.
+\end{equation*}
+By (1) both products of $D_{23}$ and $D_{42}$ are the value of one bigon, a sum $\sum_\nu r_\nu E_\nu$ with $r_\nu\in\C[\eta]$ and diagrams $E_\nu$ without crossings. Therefore $\mathrm{concat}(E_\nu,D_{14})$ is taut, and (2) gives
+\begin{equation*}
+\begin{aligned}
+&D_{23}\circ_KD_{12}=(D_{23}\circ_KD_{42})\circ_KD_{14}=\sum_\nu r_\nu\,(E_\nu\circ_KD_{14})\\
+&\quad=\sum_\nu r_\nu\,(E_\nu\circ_{\acal}D_{14})=(D_{23}\circ_{\acal}D_{42})\circ_{\acal}D_{14}=D_{23}\circ_{\acal}D_{12}.
+\end{aligned}
+\end{equation*}
+
+\psg{4.3-7}
+\step{Any $D_{23}$ and $D_{12}$}
+We use induction on the number of crossings of $D_{23}$. Without crossings the concatenation is taut. Otherwise we cut $D_{23}$ above its lowest crossing, into an elementary $D_{24}$ and an upper part $D_{43}$ with all weights. By (2), Step 1 and induction
+\begin{equation*}
+\begin{aligned}
+&D_{23}\circ_KD_{12}=(D_{43}\circ_KD_{24})\circ_KD_{12}=D_{43}\circ_K(D_{24}\circ_KD_{12})\\
+&\quad=D_{43}\circ_{\acal}(D_{24}\circ_{\acal}D_{12})=(D_{43}\circ_{\acal}D_{24})\circ_{\acal}D_{12}=D_{23}\circ_{\acal}D_{12}.
+\end{aligned}
+\end{equation*}
+\end{proof}
+
+\subsection{The filtration by crossings}\label{s:crossing-filtration}
+
+\psg{4.4-1}
+A filtration reduces the general case to the case $\hbar=0$ (Proposition~\ref{p:gr-category}). Let $\mathrm{cross}(D)$ be the number of crossings of $D$ between black strands with the same label. The terms with $\hbar$ in Figure~\ref{fig:KLRW} have one such crossing fewer than the others.
+Let $\tau_k$ be the crossing of the strands in positions $k,k+1$ from the left and $y_k$ a dot in position $k$. For equal labels (a), (f) and (g) are
+\begin{equation*}
+\tau_k\tau_k=0,\qquad y_k\tau_k-\tau_ky_{k+1}=\hbar,\qquad\tau_ky_k-y_{k+1}\tau_k=\hbar.
+\end{equation*}
+
+\psg{4.4-2}
+For $k\ge0$ the diagrams $D$ with $\mathrm{cross}(D)\le k$ span a $\C[\hbar,\eta]$-submodule $\fcal_k\Hom_{\mathrm{KLRW}}(c_1,c_2)$. This filtration is increasing and exhausting.
+
+\psg{4.4-3}
+\begin{lemma}[Filtration]\label{lm:composition-filtered}
+The composition in the KLRW category preserves the filtration, because $\mathrm{cross}$ is additive under stacking:
+\begin{equation*}
+-\circ-:\ \fcal_l\Hom_{\mathrm{KLRW}}(c_2,c_3)\otimes\fcal_k\Hom_{\mathrm{KLRW}}(c_1,c_2)\longrightarrow\fcal_{k+l}\Hom_{\mathrm{KLRW}}(c_1,c_3).
+\end{equation*}
+\end{lemma}
+
+\psg{4.4-4}
+Because of the terms $\eta\hbar$ in (d) and (e), equivalent taut diagrams can be different morphisms. So we choose a taut diagram $D_w$ without dots in each class $w$. For $p\in\pcal(c_1,c_2)$ of class $w$ let $D_p$ be $D_w$ with the weights of $p$ as dots at the top. We put $\pcal_k(c_1,c_2)=\{p\in\pcal(c_1,c_2)\mid\mathrm{cross}(D_p)=k\}$.
+
+\psg{4.4-5}
+\begin{xproposition}[Basis over ${\C[\hbar,\eta]}$]\label{p:basis-hbar}
+For every $k\ge0$ the diagrams $D_p$ with $p\in\bigsqcup_{l\le k}\pcal_l(c_1,c_2)$ form a basis of $\fcal_k\Hom_{\mathrm{KLRW}}(c_1,c_2)$ over $\C[\hbar,\eta]$.
+\end{xproposition}
+
+\psg{4.4-6}
+\begin{proof}
+\step{Spanning}
+By induction on the number of all crossings we write a diagram $D$ as a combination of $D_p$ with $\mathrm{cross}(D_p)\le\mathrm{cross}(D)$. Moving a strand or dot across a crossing adds only terms with fewer crossings and smaller $\mathrm{cross}$. Up to such terms a taut diagram is some $D_p$, and any other has a bigon whose removal does not raise $\mathrm{cross}$ (Lemma~\ref{l:exchange}).
+
+\psg{4.4-7}
+\step{A functor $\Theta$}
+To prove linear independence, we map $\mathrm{KLRW}$ to a category in which the classes of diagrams are independent by definition. A morphism there is a sum $\sum_wf_w\,w$ over classes $w$ of diagrams, with rational functions $f_w$ of $\hbar,\eta$ and the dots at the top. The composition is $(f\,w)\circ(g\,v)=f\,w(g)\,wv$, where $wv$ is the class of $w$ stacked on $v$ and $w(g)$ is $g$ with every dot moved to the top along its strand of $w$.
+
+\psg{4.4-8}
+As in the polynomial representation of KLR algebras, a crossing of equal labels goes to $\hbar$ times a divided difference. The functor $\Theta$ sends a diagram without crossings to its class, with the dots as factors, and a crossing of class $x$ with left and right top ends $l,r$ to
+\begin{equation*}
+\begin{cases}
+\hbar\,(y_l-y_r)^{-1}(n-x)&\text{if its labels are equal,}\\
+q_{ab}\,x&\text{if a strand $(i)$ moves to the left of $b$,}\\
+x&\text{in all other cases.}
+\end{cases}
+\end{equation*}
+Here $n$ is the class of the diagram with the crossing resolved, $a$ is the strand $(i)$, and $b$ is $[i]$ or a strand $(j)$ with an arrow $(j)\to(i)$. With $n$ as $1$ and $x$ as the exchange $s$ of two variables, the first line is the operator $f\mapsto\hbar\,(f-sf)/(y_l-y_r)$. The two crossings of a bigon multiply to $q_{ab}$. The relations are \full[4.4-25]{checked directly}, with divided differences for equal labels. The images of the \full[4.4-29]{two diagrams on the left of (d) and (e)} differ by the right-hand side:
+\begin{equation*}
+\Theta(\tau_1\tau_2\tau_1-\tau_2\tau_1\tau_2)=\hbar\,\frac{q(y_1)-q(y_3)}{y_1-y_3}=\pm\eta\hbar,\qquad q(y)=q_{ab}\text{ for $b$ in the middle and a dot $y$ on }a.
+\end{equation*}
+
+\psg{4.4-9}
+\step{Linear independence}
+Choosing $x$ at every crossing of equal labels in $\Theta(D_w)$ gives $u_w\,w$ with $u_w\ne0$, and the other choices give classes with smaller $\mathrm{cross}$. Let $\sum_wg_wD_w=0$ with polynomials $g_w\ne0$ in the dots at the top. For a $w$ with the largest $\mathrm{cross}(D_w)$ the coefficient of $w$ in $\sum_{w'}g_{w'}\Theta(D_{w'})$ is $g_wu_w\ne0$, a contradiction.
+\end{proof}
+
+\psg{4.4-10}
+\begin{lemma}[Graded pieces]\label{lm:GrKLRW}
+Let $\mathrm{gr}^{\fcal}_k\Hom_{\mathrm{KLRW}}(c_1,c_2)=\fcal_k/\fcal_{k-1}$ with $\fcal_{-1}=0$. There are canonical isomorphisms of $\C[\eta,\hbar]$-modules
+\begin{equation*}
+\Phi_k:\mathrm{gr}^{\fcal}_k\Hom_{\mathrm{KLRW}}(c_1,c_2)\cong\C[\eta,\hbar]\cdot\pcal_k(c_1,c_2),\qquad c_1,c_2\in\ccal,\ k\ge0.
+\end{equation*}
+They send the image of a taut diagram $D$ with $\mathrm{cross}(D)=k$ to the element that it represents.
+\end{lemma}
+
+\psg{4.4-11}
+\begin{proof}
+This follows from Proposition~\ref{p:basis-hbar}, because other taut diagrams for $p$ differ from $D_p$ by elements of $\fcal_{k-1}$.
+\end{proof}
+
+\psg{4.4-12}
+\begin{xproposition}[Graded category]\label{p:gr-category}
+Let $\mathrm{gr}(\mathrm{KLRW})$ have the morphism spaces $\bigoplus_{k\ge0}\fcal_k/\fcal_{k-1}$ and the induced composition.
+\begin{enumerate}
+\item Sending $D$ to its image in $\mathrm{gr}^{\fcal}_k$ for $k=\mathrm{cross}(D)$ gives an isomorphism of $\C[\hbar,\eta]$-linear categories
+\begin{equation*}
+\mathrm{KLRW}_{\hbar=0}\otimes_{\C}\C[\hbar]\longrightarrow\mathrm{gr}(\mathrm{KLRW}).
+\end{equation*}
+\item Let $X$ be an elementary diagram with a crossing of type $(i)\text{-}[i]$ or $(i)\text{-}(j)$ with $i,j$ joined by an arrow. Then $X$ is not a zero-divisor in $\mathrm{gr}(\mathrm{KLRW})$ or $\mathrm{KLRW}$: if $E\circ X=0$ or $X\circ E=0$ then $E=0$.
+\end{enumerate}
+\end{xproposition}
+
+\psg{4.4-13}
+\begin{proof}
+(1) The terms with $\hbar$ have smaller $\mathrm{cross}$, so the images satisfy the relations of $\mathrm{KLRW}_{\hbar=0}$. By Proposition~\ref{stage2:KRLW has basis} and Lemma~\ref{lm:GrKLRW} a basis goes to a basis.
+
+\psg{4.4-14}
+(2) If $E\circ X=0$ in $\mathrm{gr}(\mathrm{KLRW})$, composing with the reflection of $X$ gives $E\circ q=0$ for the value $q$ of a bigon. By Lemma~\ref{lm:GrKLRW} write $E=\sum_wg_w\,D_w$ with polynomials $g_w$ in the dots at the top. By (1) $q$ passes to the top of $D_w$ and becomes a polynomial $w(q)\ne0$. So $g_w\,w(q)=0$ and $g_w=0$. The case $X\circ E=0$ is similar.
+
+\psg{4.4-15}
+The claim for $\mathrm{KLRW}$ follows, because in every linear category with an exhausting filtration $(\fcal_k)_{k\ge0}$ respected by composition, $f\in\fcal_k$ is not a zero-divisor if its image in $\mathrm{gr}_k$ is not a zero-divisor. Let $E\ne0$ and let $l$ be the smallest index with $E\in\fcal_l$. In $\mathrm{gr}$ the image of $E$ is not $0$, and neither are its compositions with that of $f$. Hence $E\circ f\ne0$ and $f\circ E\ne0$.
+\end{proof}
+
+\subsection{Recognizing KLRW}\label{s:recognition}
+
+\psg{4.5-1}
+Section 8 compares $\mathrm{KLRW}$ with a category of Lagrangians. For this we compare filtered categories by their graded categories.
+
+\psg{4.5-2}
+\begin{lemma}[Filtered functors]\label{lm: filtered isom}
+Let $\acal$ and $\bcal$ be linear categories over a commutative ring $R$ whose morphism modules have exhausting increasing filtrations by submodules $(\fcal_k)_{k\in\Z_{\ge0}}$ with $\fcal_l\circ\fcal_k\subset\fcal_{k+l}$ and identities in $\fcal_0$. If an $R$-linear functor $\psi:\acal\to\bcal$ respects the filtrations and $\mathrm{gr}\,\psi$ is an isomorphism of categories, then $\psi$ is an equivalence.
+\end{lemma}
+
+\psg{4.5-3}
+\begin{proof}
+By induction on $k$ and the five lemma $\psi$ is an isomorphism on each $\fcal_k$. Every morphism lies in some $\fcal_k$, so $\psi$ is fully faithful. On objects it is bijective like $\mathrm{gr}\,\psi$.
+\end{proof}
+
+\psg{4.5-4}
+\begin{xdefinition}[KLRW relations]\label{def:relation-list}
+Composing chains makes $\mathrm{KLRW}$ the quotient of $\mathrm{FreeElem}$ by these relations, where \emph{free} moves add no terms:
+\begin{enumerate}
+\item Isotopies, which are \full[4.5-11]{generated by four kinds of relations}. First, the vertical diagram without dots is the identity. Second, for a diagram $V$ without crossings or dots, the chain of $V$ and an elementary diagram without dots, in either order, equals the stacked diagram. Third, a dot moves along its strand from below $V$ to above it. Fourth, dots or crossings on disjoint strands exchange their heights.
+\item Relations (a), (b), (c), (f) and (g).
+\item Free moves of dots through crossings of different labels, and removal of bigons between strands that do not interact.
+\item Free triple-point moves for all labels except those in (5).
+\item Relation (d) for labels $(i),(j),(i)$ with $i,j$ joined by an arrow, and (e) for $(i),[i],(i)$.
+\end{enumerate}
+\end{xdefinition}
+
+\psg{4.5-5}
+\begin{lemma}[Braid relations]\label{lm: short-cut}
+Let $\acal$ be a $\C[\hbar,\eta]$-linear category with objects $\ccal$ and $\psi:\mathrm{FreeElem}\to\acal$ a $\C[\hbar,\eta]$-linear functor that is
+the identity on objects. Assume:
+\begin{enumerate}
+\item $\psi$ annihilates (1) to (4) of Definition~\ref{def:relation-list}, the relations other than (d) and (e).
+\item If $D$ is elementary with a crossing of type $(i)\text{-}[i]$ then $\psi(D)$ is not a zero-divisor in $\acal$: $E\circ\psi(D)=0$ or $\psi(D)\circ E=0$ implies $E=0$.
+\item The same holds for a crossing of type $(i)\text{-}(j)$ with $i,j$ joined by an arrow.
+\end{enumerate}
+Then $\psi$ annihilates (d) and (e) and descends to a functor $\mathrm{KLRW}\to\acal$.
+\end{lemma}
+
+\psg{4.5-6}
+\begin{proof}
+We compose both sides of (e) and of (d) with a crossing that is not a zero-divisor and show that the results are equal. We omit $\psi$.
+\step{Relation (e)}
+For labels $(i),[i],(i)$ the relation is $B=0$ with $B=\tau_1\tau_2\tau_1-\tau_2\tau_1\tau_2-\eta\hbar$. We compose from below with $\tau_1:[i],(i),(i)\to(i),[i],(i)$. Here $\tau_k$ crosses the strands in positions $k,k+1$, whatever their labels. Relation (c) removes the bigon $\tau_1\tau_1$ in the first product and, after a free triple-point move, $\tau_2\tau_2$ in the second:
+\begin{equation*}
+\begin{aligned}
+\tau_1\tau_2\tau_1\cdot\tau_1&=\eta\,\tau_1\tau_2\,y_2,\\
+\tau_2\tau_1\tau_2\cdot\tau_1&=\tau_2\tau_2\,\tau_1\tau_2=\eta\,y_3\,\tau_1\tau_2=\eta\,\tau_1\,y_3\,\tau_2 .
+\end{aligned}
+\end{equation*}
+As $\tau_2$ crosses two strands $(i)$, (g) gives
+\begin{equation*}
+B\,\tau_1=\eta\,\tau_1(\tau_2y_2-y_3\tau_2)-\eta\hbar\,\tau_1=0,
+\end{equation*}
+and $B=0$ by (2) (Figure~\ref{fig:braid-with-red-proof}).
+
+\psg{4.5-7}
+\begin{figure}
+\drawing{braid-red-proof}
+\caption{Relation (e) of Figure~\ref{fig:KLRW}, for two black strands $(i)$ and a red strand $[i]$, derived from relations (c) and (g). Each line is one equation between diagrams, read from bottom to top. The words between two lines say why the lines are equivalent.}
+\label{fig:braid-with-red-proof}
+\end{figure}
+
+\psg{4.5-8}
+\step{Relation (d)}
+The \full[4.5-20]{same computation} applies to $(i),(j),(i)$ with an arrow $(j)\to(i)$ and with (b) in place of (c). In $B\,\tau_1$ the two terms with a dot on $(j)$ cancel, because this dot moves freely: $y_2\,\tau_1\tau_2=\tau_1\tau_2\,y_1$. Hence $B=0$ by (3) (Figure~\ref{fig:braid-iji-proof}). For an arrow $(i)\to(j)$ every $\eta$ changes sign.
+\end{proof}
+
+\psg{4.5-9}
+\begin{figure}
+\drawing{braid-iji-proof}
+\caption{Relation (d) of Figure~\ref{fig:KLRW}, for two strands $(i)$ and a strand $(j)$ with an arrow $(j)\to(i)$, derived from relations (b) and (g). The lines are read as in Figure~\ref{fig:braid-with-red-proof}.}
+\label{fig:braid-iji-proof}
+\end{figure}
+
+\psg{4.5-10}
+\begin{proposition}[Recognition of KLRW]\label{p: KLRW recog}
+Let $\acal$ be a $\C[\eta,\hbar]$-linear category with objects $\ccal$ and free morphism modules. Assume:
+\begin{enumerate}
+\item The modules $\Hom_{\acal}(c_1,c_2)$ have filtrations $(\fcal_k)_{k\in\Z_{\ge0}}$ with the properties in Lemma~\ref{lm: filtered isom}.
+\item There are given isomorphisms of $\C[\eta,\hbar]$-modules
+\begin{equation*}
+\Psi_k:\mathrm{gr}^{\fcal}_k\Hom_{\acal}(c_1,c_2)\cong\C[\eta,\hbar]\cdot\pcal_k(c_1,c_2),\qquad c_1,c_2\in\ccal,\ k\ge0.
+\end{equation*}
+\item With Lemma~\ref{lm:GrKLRW} they define an isomorphism of graded categories $\Psi:\mathrm{gr}(\acal)\cong\mathrm{gr}(\mathrm{KLRW})$.
+\item There is a $\C[\eta,\hbar]$-linear functor $\psi:\mathrm{KLRW}\to\acal$ that is the identity on objects and respects the filtration, with $\mathrm{gr}\,\psi=\Psi^{-1}$.
+\end{enumerate}
+Then $\psi$ is an equivalence of categories.
+\end{proposition}
+
+\psg{4.5-11}
+\begin{proof}
+By (3) and (4) $\mathrm{gr}\,\psi:\mathrm{gr}(\mathrm{KLRW})\to\mathrm{gr}(\acal)$ is the inverse of the isomorphism $\Psi$, so Lemma~\ref{lm: filtered isom} applies.
+\end{proof}

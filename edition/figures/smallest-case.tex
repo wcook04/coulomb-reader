@@ -1,0 +1,101 @@
+% Not in the paper. One vertex, d = 1, m = 1: the example after the main theorem in the edition; objects T_1 > T_2 > T_3, three wrapped copies of one T_c.
+% x = -arg/(2 pi) in turns, h = log|y| or log|u|. The red point is a = 1, so its lifts are x = n, h = 0. The black point is x = 1/2 + n.
+% v_+ winds once with arg y increasing, that is one turn to the left; v_- winds once to the right.
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{figstyle}
+\begin{document}
+\begin{tikzpicture}
+\def\turn{2.0}% cm for one turn in y, in the strand diagrams and in the universal cover below them
+\def\L{-1.85} \def\R{0.95} \def\B{-1.5} \def\T{2.5}
+% y cylinder: T_1 has slope -1/2, T_2 slope 0, T_3 slope 1, and each passes through a lift of the black point at h = 0.
+\def\sOne{-0.5} \def\sThree{1}
+% u cylinder: T_1: x = -0.4 (h - 2), T_2: x = 0, T_3: x = 0.3 (h - 0.9). At h = 2.5 they are at -0.2, 0 and 0.48.
+% The stop covers -0.395 < x < -0.305 and, one turn on, 0.605 < x < 0.695, so no end crosses it.
+\def\uOne{0.8} \def\tOne{-0.4} \def\uThree{-0.27} \def\tThree{0.3}
+% #1 = shift, #2, #3 = lifts of the black point on which T_2 and T_3 start (T_1 starts on 0.5)
+\newcommand\strands[2]{%
+  \draw[red strand] (-1,0) -- (-1,2) (0,0) -- (0,2);
+  \draw[strand] (0.5,0) to[up] (#1,1) to[up] (#2,2);
+  \objbar{lagone}{(0.5,0)}{\mathcal T_1}{0} \objbar{lagtwo}{(#1,1)}{\mathcal T_2}{180}
+  \redfoot{(-1,0)}{i} \redfoot{(0,0)}{i} \foot{(0.5,0)}{i}}
+\newcommand\cover[2]{%
+  % intersection points from the slopes and the lifts
+  \pgfmathsetmacro\ha{(#1-0.5)/\sOne}            % 1 = T_1 and T_2, x = #1
+  \pgfmathsetmacro\hb{(#1-(#2))/\sThree}         % 2 = T_2 and T_3, x = #1
+  \pgfmathsetmacro\hc{(#2-0.5)/(\sOne-\sThree)}  % 3 = T_1 and T_3
+  \pgfmathsetmacro\xc{0.5+\sOne*\hc}
+  \coordinate (q1) at (#1,\ha); \coordinate (q2) at (#1,\hb); \coordinate (q3) at (\xc,\hc);
+  \fill[disk] (q1) -- (q2) -- (q3) -- cycle;
+  \draw[disk boundary] (q1) -- (q2) -- (q3) -- cycle;
+  \draw[outline] (\L,\B) -- (\R,\B) (\L,\T) -- (\R,\T);
+  \begin{scope}\clip (\L,\B) rectangle (\R,\T);
+    \draw[lag one] ({0.5+\sOne*\B},\B) -- ({0.5+\sOne*\T},\T);
+    \draw[lag two] (#1,\B) -- (#1,\T);
+    \draw[lag three] ({#2+\sThree*\B},\B) -- ({#2+\sThree*\T},\T);
+  \end{scope}
+  \draw[disk arrow] (q1) -- (q2); \draw[disk arrow] (q2) -- (q3); \draw[disk arrow] (q3) -- (q1);
+  \pgfmathsetmacro\he{(\R-(#2))/\sThree}
+  \laglabel{lagone}{({0.5+\sOne*\T},\T)}{\mathcal T_1}{above}
+  \laglabel{lagtwo}{(#1,\T)}{\mathcal T_2}{above}
+  \laglabel{lagthree}{(\R,\he)}{\mathcal T_3}{right}}
+\newcommand\ucyl{\flatcyl{-0.5}{\B}{\T} \flatends{u}
+  \flatlag[lag one]{\uOne}{\tOne}{\fcB}{\fcT} \flatlag[lag two]{0}{0}{\fcB}{\fcT} \flatlag[lag three]{\uThree}{\tThree}{\fcB}{\fcT}
+  \laglabel{lagone}{({\fcx{\uOne}{\tOne}{\fcT}},\fcT)}{\mathcal T_1}{above}
+  \laglabel{lagtwo}{(0,\fcT)}{\mathcal T_2}{above}
+  \laglabel{lagthree}{({\fcx{\uThree}{\tThree}{\fcT}},\fcT)}{\mathcal T_3}{above}
+  \flatstop{-0.35}{0.09}}
+% ------------------------------------------------------------------------ (a) v_- after v_+: lifts 0.5, -0.5, 0.5
+% 1 = (-0.5, 2), 2 = (-0.5, -1), 3 = (0.5, 0). At h = 0 the triangle is -0.5 < x < 0.5, which contains the lift x = 0 of a.
+\begin{scope}[x=\turn cm]
+  \strands{-0.5}{0.5}
+  \objbar{lagthree}{(0.5,2)}{\mathcal T_3}{0}
+  \sign{(-1.45,1.75)}{v_-\circ v_+}
+\end{scope}
+\begin{scope}[shift={(0,-3.7)}, x=\turn cm, y=0.75cm]
+  \cover{-0.5}{0.5}
+  \node[tag, inner sep=4pt, anchor=east] at (\L,\B) {$y=0$}; \node[tag, inner sep=4pt, anchor=east] at (\L,\T) {$y=\infty$};
+  \puncture{(-1,0)}{a}{180} \puncture{(0,0)}{a}{180}
+  \lagpoint{q1}{1}{35} \lagpoint{q2}{2}{150} \lagpoint{q3}{3}{270}
+\end{scope}
+% u cylinder: 1 = (0, 2), 2 = (0, 0.9). 3 has winding 1: 0.8 - 0.4 h = -0.27 + 0.3 h + 1, h = 0.1, x = 0.76 = -0.24 (mod 1).
+\begin{scope}[shift={(-0.9,-8.2)}, flat, x=3.4cm, y=0.75cm]
+  \flatset{-0.5}{\B}{\T}
+  \lagmeet{c1}{\uOne}{\tOne}{0}{0}{0} \lagmeet{c2}{0}{0}{\uThree}{\tThree}{0} \lagmeet{c3}{\uOne}{\tOne}{\uThree}{\tThree}{1}
+  \flatdisk{\lagat{c3}{-1} -- \lagat{c2}{-1} -- \lagat{c1}{-1} -- \lagat{c3}{0} -- \lagat{c2}{0} -- \lagat{c1}{0}
+    -- \lagat{c3}{1} -- ({\lagx{c3}+1},\fcB) -- ({\lagx{c3}-1},\fcB) -- cycle}
+  \flatlag[disk boundary]{0}{0}{\lagh{c1}}{\lagh{c2}}
+  \flatlag[disk boundary]{\uThree}{\tThree}{\lagh{c2}}{\lagh{c3}}
+  \flatlag[disk boundary]{\uOne}{\tOne}{\lagh{c3}}{\lagh{c1}}
+  \ucyl
+  \flatlag[disk arrow]{0}{0}{\lagh{c1}}{\lagh{c2}}
+  \flatlag[disk arrow]{\uThree}{\tThree}{\lagh{c2}}{\lagh{c3}}
+  \flatlag[disk arrow]{\uOne}{\tOne}{\lagh{c3}}{\lagh{c1}}
+  \lagpoint{c1}{1}{35} \lagpoint{c2}{2}{0} \lagpoint{c3}{3}{270}
+\end{scope}
+\panel{(-0.9,-10.2)}{a}
+% ------------------------------------------------------------------------ (b) v_+ after v_+: lifts 0.5, -0.5, -1.5
+% 1 = (-0.5, 2), 2 = (-0.5, 1), 3 = (-0.167, 1.333). The triangle lies in h >= 1 and contains no lift of a.
+\begin{scope}[shift={(6.9,0)}, x=\turn cm]
+  \strands{-0.5}{-1.5}
+  \objbar{lagthree}{(-1.5,2)}{\mathcal T_3}{180}
+  \sign{(0.5,1.75)}{v_+\circ v_+}
+\end{scope}
+\begin{scope}[shift={(6.9,-3.7)}, x=\turn cm, y=0.75cm]
+  \cover{-0.5}{-1.5}
+  \node[tag, inner sep=4pt, anchor=east] at (\L,\B) {$y=0$}; \node[tag, inner sep=4pt, anchor=east] at (\L,\T) {$y=\infty$};
+  \puncture{(-1,0)}{a}{180} \puncture{(0,0)}{a}{180}
+  \lagpoint{q1}{1}{35} \lagpoint{q2}{2}{150} \lagpoint{q3}{3}{270}
+\end{scope}
+% u cylinder: 1 and 2 as in (a). 3 has winding 0: 0.8 - 0.4 h = -0.27 + 0.3 h, h = 1.529, x = 0.189.
+\begin{scope}[shift={(6.0,-8.2)}, flat, x=3.4cm, y=0.75cm]
+  \flatset{-0.5}{\B}{\T}
+  \lagmeet{d1}{\uOne}{\tOne}{0}{0}{0} \lagmeet{d2}{0}{0}{\uThree}{\tThree}{0} \lagmeet{d3}{\uOne}{\tOne}{\uThree}{\tThree}{0}
+  \flatdisk{\lagat{d1}{0} -- \lagat{d2}{0} -- \lagat{d3}{0} -- cycle}
+  \draw[disk boundary] (d1) -- (d2) -- (d3) -- cycle;
+  \ucyl
+  \draw[disk arrow] (d1) -- (d2); \draw[disk arrow] (d2) -- (d3); \draw[disk arrow] (d3) -- (d1);
+  \lagpoint{d1}{1}{35} \lagpoint{d2}{2}{150} \lagpoint{d3}{3}{270}
+\end{scope}
+\panel{(6.0,-10.2)}{b}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,44 @@
+{
+ "name": "dot-crossing-two",
+ "alt": "Three panels: a dot on the right strand followed by a crossing, with two vertical strands as output; a hexagon with corners 1 to 6 on the y cylinder; and its image on the u cylinder, which contains the whole end u = infinity.",
+ "steps": [
+  {
+   "text": "Read (a) from bottom to top. Here the dot comes first: $t_2$ consists of the strands $1$ and $4$, with the dot on $4$, and the crossing $s$ consists of the strands $2$ and $5$. The output is again the identity, with strands $6$ and $3$.",
+   "light": [
+    "ink",
+    "dot"
+   ]
+  },
+  {
+   "text": "The lines in (b) and (c) are the same as in the figure for $t_1\\circ s$. Only the choice of the intersection points $1,2,4,5$ has changed: $1$ and $2$ now lie on the left line of $\\mathcal T_2$, and $4$ and $5$ on the right one.",
+   "light": [
+    "lagone",
+    "lagtwo",
+    "lagthree"
+   ]
+  },
+  {
+   "text": "In (b) follow the arrows through $1,2,3,4,5,6$ and back to $1$. The boundary goes round twice before it closes, so the small triangle in the middle is covered twice.",
+   "light": [
+    "disk",
+    "diskedge"
+   ]
+  },
+  {
+   "text": "In (c) the point $4$ carries the dot and lies one turn lower on $\\mathcal T_1$. The edge from $3$ to $4$ therefore crosses the dashed side, and the region above the boundary contains the whole end $u=\\infty$.",
+   "light": [
+    "disk",
+    "diskedge",
+    "lagone"
+   ]
+  },
+  {
+   "text": "The signed number of disks with these projections that send the branch point of $\\mathcal S\\to\\mathcal D$ to $u=\\infty$ is the coefficient of $\\hbar\\cdot id$ in $s\\circ t_2$. The text shows that, for a generic choice of positions, exactly one of $t_1\\circ s$ and $s\\circ t_2$ has this term, and that the number for $t_1\\circ s$ minus the number for $s\\circ t_2$ is $1$. This gives the term $\\hbar\\cdot id$ in the relation between a dot and a crossing.",
+   "light": [
+    "disk",
+    "diskedge",
+    "dot"
+   ]
+  }
+ ]
+}

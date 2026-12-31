@@ -1,0 +1,875 @@
+{
+ "places": {
+  "fig:KLRW": [
+   "Coulomb.KLRW",
+   "Coulomb.Rel",
+   "Coulomb.stage2Coeff_oneRed",
+   "Coulomb.stage2Coeff_oneArrow"
+  ],
+  "#1-7": [
+   "Coulomb.stage2Coeff_oneRed"
+  ],
+  "def:1.1": [
+   "Coulomb.TO",
+   "Coulomb.FramedQuiver"
+  ],
+  "trivialization-intro": [
+   "Coulomb.superW_mem",
+   "Coulomb.superW"
+  ],
+  "cylindrical model intro": [
+   "Coulomb.DiskTheorem"
+  ],
+  "#1.2-2": [
+   "Coulomb.Wrapped.isLagrangianEmbedding_lift"
+  ],
+  "main theorem": [
+   "Coulomb.MainTheorem",
+   "Coulomb.MainTheoremFor",
+   "Coulomb.IsWrappedModel",
+   "Coulomb.mainTheorem_embeds",
+   "Coulomb.mainTheorem_embeds_homotopyCategory"
+  ],
+  "#1.2-7": [
+   "Coulomb.MainTheoremADE"
+  ],
+  "#1.2-9": [
+   "Coulomb.coulombRing_smooth_of_one"
+  ],
+  "#1.2-10": [
+   "Coulomb.wt_eq_add_matterNo"
+  ],
+  "d:coulomb": [
+   "Coulomb.coulombRing"
+  ],
+  "ex:pure-abelian": [
+   "Coulomb.coulombRing_eq_adjoin_of_one",
+   "Coulomb.coulombRing_smooth_of_one"
+  ],
+  "ex:gl2": [
+   "Coulomb.superW_oneVertex_two"
+  ],
+  "d:u-variable": [
+   "Coulomb.uFactor"
+  ],
+  "#3.5-1": [
+   "Coulomb.IsTransverse"
+  ],
+  "cylindrical model": [
+   "Coulomb.DiskTheorem",
+   "Coulomb.DiskData",
+   "Coulomb.IsWeakDisk",
+   "Coulomb.IsTransverse",
+   "Coulomb.Lifts",
+   "Coulomb.not_lifts_redDisk",
+   "Coulomb.IsWeakDisk.exists_isPseudoholomorphicOn"
+  ],
+  "#4.1-1": [
+   "Coulomb.Config"
+  ],
+  "taut strands diagram": [
+   "Coulomb.WDiag",
+   "Coulomb.exists_represents"
+  ],
+  "#4.1-9": [
+   "Coulomb.Diag.comp"
+  ],
+  "#4.2-4": [
+   "Coulomb.stage2Coeff",
+   "Coulomb.stage2_assoc"
+  ],
+  "lm: KLRW composition hbar eta all zero": [
+   "Coulomb.Diag.comp"
+  ],
+  "#4.3-2": [
+   "Coulomb.Gen"
+  ],
+  "#4.3-3": [
+   "Coulomb.Word"
+  ],
+  "#4.4-1": [
+   "Coulomb.Diag.sameCross"
+  ],
+  "#4.4-2": [
+   "Coulomb.crossLT"
+  ],
+  "#4.4-5": [
+   "Coulomb.linearIndependent_taut"
+  ],
+  "lm:GrKLRW": [
+   "Coulomb.linearIndependent_taut",
+   "Coulomb.crossLT"
+  ],
+  "#4.5-4": [
+   "Coulomb.Rel"
+  ],
+  "p: KLRW recog": [
+   "Coulomb.KLRW.existsUnique_lift"
+  ],
+  "#5.1-4": [
+   "Coulomb.Wrapped.isLagrangianEmbedding_lift"
+  ],
+  "lm: obvious-disk-1": [
+   "Coulomb.unique_of_ne_zero"
+  ],
+  "#5.3-2": [
+   "Coulomb.Wrapped"
+  ],
+  "#5.3-3": [
+   "Coulomb.Positive"
+  ],
+  "#5.3-7": [
+   "Coulomb.IsWrappedModel"
+  ],
+  "#5.3-11": [
+   "Coulomb.MeetsAt"
+  ],
+  "p:intersection as diagram": [
+   "Coulomb.isInter_unique",
+   "Coulomb.exists_isInter",
+   "Coulomb.MeetsAt"
+  ],
+  "disk calculation in maximally punctured case": [
+   "Coulomb.Stage1",
+   "Coulomb.Triangles"
+  ],
+  "thm:stage1": [
+   "Coulomb.Stage1"
+  ],
+  "#7-4": [
+   "Coulomb.matterNo"
+  ],
+  "thm:stage2": [
+   "Coulomb.Stage2",
+   "Coulomb.stage2Coeff",
+   "Coulomb.stage2_assoc"
+  ],
+  "#7.2.2-8": [
+   "Coulomb.wt_eq_add_matterNo",
+   "Coulomb.stage2Coeff_oneRed"
+  ],
+  "#7.2.3-1": [
+   "Coulomb.lifts_arrowDisk"
+  ],
+  "#8-4": [
+   "Coulomb.muCoeff",
+   "Coulomb.matterNo",
+   "Coulomb.rootNo"
+  ],
+  "#8-6": [
+   "Coulomb.IsGenerator",
+   "Coulomb.exists_isGenerator"
+  ],
+  "p:resolve-crossing": [
+   "Coulomb.Diag.sameCross"
+  ],
+  "#8.3-16": [
+   "Coulomb.RegularTriple"
+  ]
+ },
+ "declarations": [
+  {
+   "name": "Coulomb.FramedQuiver",
+   "title": "Which data determine the strands?",
+   "status": "definition",
+   "file": "CoulombFloer/Quiver.lean",
+   "paper": "Introduction",
+   "lines": [
+    244,
+    244
+   ],
+   "relation": "closeMatch",
+   "says": "At vertex $i$ draw $d_i$ black strands. Each red point has a vertex label and a nonzero complex parameter $a_r$. Its angle fixes the position of the red strand on the circle. No two red angles may agree.",
+   "differs": "Lean stores the angle and the logarithm of the radius separately. The numbers $1$ and $2$ have different radii but give the same red line. The quiver also excludes opposite arrows between two vertices, so the arrow in Figure 1(b) has a unique direction."
+  },
+  {
+   "name": "Coulomb.Config",
+   "title": "Placing the black points on the circle",
+   "status": "definition",
+   "file": "CoulombFloer/Quiver.lean",
+   "paper": "Definition 4.1",
+   "lines": [
+    1566,
+    1569
+   ],
+   "relation": "closeMatch",
+   "says": "For each label $i$, place $d_i$ black points on the circle. No two points may coincide, even if their labels differ. None can lie at a red point.",
+   "differs": "Lean numbers the black points of each label to keep track of their paths. If two have the same label, interchanging their numbers gives an isomorphic object."
+  },
+  {
+   "name": "Coulomb.WDiag",
+   "title": "What does a weighted diagram record?",
+   "status": "definition",
+   "file": "CoulombFloer/Diagram.lean",
+   "paper": "Definition 4.2",
+   "label": "taut strands diagram",
+   "relation": "closeMatch",
+   "says": "For each black strand, record which upper endpoint it reaches, how many times it winds round the cylinder, and how many dots it carries. The winding is a signed integer. The dot count is nonnegative.",
+   "differs": "The paper draws the diagram between two configurations $c_1,c_2$. Lean stores the matching, windings and dots without the endpoint angles. To count crossings one also needs those angles. Two strands with zero winding can cross if their endpoints occur in opposite orders."
+  },
+  {
+   "name": "Coulomb.Diag.comp",
+   "title": "How to stack two diagrams",
+   "status": "definition",
+   "file": "CoulombFloer/Diagram.lean",
+   "paper": "Lemma 4.4",
+   "label": "lm: KLRW composition hbar eta all zero",
+   "relation": "relatedMatch",
+   "says": "Follow a strand to its middle endpoint, then take the strand that starts there. Its final endpoint gives the new matching. Add the two winding numbers along this path.",
+   "differs": "For example, winding $2$ followed by winding $-1$ gives winding $1$. This definition determines the matching and winding numbers. Dots and the coefficients for removing crossings enter the product separately."
+  },
+  {
+   "name": "Coulomb.Diag.sameCross",
+   "title": "Which crossings count towards the filtration?",
+   "status": "definition",
+   "file": "CoulombFloer/Diagram.lean",
+   "paper": "Section 8.1",
+   "lines": [
+    2716,
+    2720
+   ],
+   "relation": "exactMatch",
+   "says": "For each pair of black strands with the same label, count the crossings forced by their lifted endpoints. If one pair must cross three times, it contributes three.",
+   "differs": "A taut diagram realizes this minimum. Drawing an extra pair of crossings on the way out and back leaves the minimum unchanged. Crossings with red strands and between different labels contribute zero."
+  },
+  {
+   "name": "Coulomb.Gen",
+   "title": "What can happen in one elementary step?",
+   "status": "definition",
+   "file": "CoulombFloer/KLRW.lean",
+   "paper": "Definition 4.6",
+   "lines": [
+    1625,
+    1631
+   ],
+   "relation": "exactMatch",
+   "says": "An elementary step either puts one dot on a vertical strand, keeping all strands vertical, or moves the strands without dots and makes at most one crossing in total.",
+   "differs": "The second possibility includes a move with no crossing. A rotation on the cylinder can change the positions of all the black points in such a move."
+  },
+  {
+   "name": "Coulomb.Word",
+   "title": "When can two steps follow one another?",
+   "status": "definition",
+   "file": "CoulombFloer/KLRW.lean",
+   "paper": "Definition 4.7",
+   "lines": [
+    1637,
+    1643
+   ],
+   "relation": "closeMatch",
+   "says": "Put elementary diagrams one above the next. Each step must start at the configuration where the preceding step ends. The resulting chain runs from $c$ at the bottom to $c^{\\prime}$ at the top.",
+   "differs": "Before taking the quotient, every chain is a separate basis vector. The relations may equate two vectors or express one as a sum of several others."
+  },
+  {
+   "name": "Coulomb.Rel",
+   "title": "Which combinations of chains vanish?",
+   "status": "definition",
+   "file": "CoulombFloer/KLRW.lean",
+   "paper": "Figure 1",
+   "label": "fig:KLRW",
+   "relation": "closeMatch",
+   "says": "Each relation sets a linear combination of chains to zero. One example replaces a black strand crossing a red strand of its own label and returning by $\\eta$ times a vertical strand with one dot.",
+   "differs": "Two sums give the same morphism if their difference belongs to the ideal generated by these relations. The isotopy relation allows two distant crossings to exchange heights."
+  },
+  {
+   "name": "Coulomb.KLRW",
+   "title": "Objects, morphisms and composition in KLRW",
+   "status": "definition",
+   "file": "CoulombFloer/KLRW.lean",
+   "paper": "Introduction",
+   "lines": [
+    244,
+    262
+   ],
+   "relation": "closeMatch",
+   "says": "The objects are configurations of black points. A morphism is a linear combination of chains of elementary diagrams on the cylinder, modulo the diagram relations. Composition stacks the chains.",
+   "differs": "The paper uses $\\mathbb C[\\eta,\\hbar]$. Lean allows any commutative coefficient ring with two chosen elements $\\eta,\\hbar$. One can therefore set either parameter to zero in the definition."
+  },
+  {
+   "name": "Coulomb.KLRW.existsUnique_lift",
+   "title": "Why checking the relations suffices",
+   "status": "proved",
+   "file": "CoulombFloer/KLRWLift.lean",
+   "paper": "Definition 4.7",
+   "lines": [
+    1637,
+    1644
+   ],
+   "relation": "relatedMatch",
+   "says": "Choose an object for each configuration and a map between the corresponding objects for each elementary diagram. Extend to chains by composition and to sums by linearity. If the two sides of each relation have the same image, there is a unique linear functor on the KLRW category with those assignments.",
+   "differs": "For instance, cutting a diagram into elementary steps can put two distant crossings in either order. Checking the exchange relation ensures that both cuts give the same map."
+  },
+  {
+   "name": "Coulomb.exists_represents",
+   "title": "Drawing a diagram one step at a time",
+   "status": "proved",
+   "file": "CoulombFloer/Basis.lean",
+   "paper": "Definition 4.2",
+   "label": "taut strands diagram",
+   "relation": "relatedMatch",
+   "says": "Given a weighted taut diagram between two configurations, one can draw it as a chain of elementary diagrams with all the dots at the bottom.",
+   "differs": "The theorem gives at least one such chain. It need not be unique. Two crossings on disjoint sets of strands can occur in either order."
+  },
+  {
+   "name": "Coulomb.linearIndependent_taut",
+   "title": "Can different taut diagrams cancel?",
+   "status": "proved",
+   "file": "CoulombFloer/Basis.lean",
+   "paper": "Lemma 4.10",
+   "label": "lm:GrKLRW",
+   "relation": "relatedMatch",
+   "says": "Choose a representative chain with all dots at the bottom for each weighted taut diagram between two fixed configurations. Over an integral domain with $\\eta\\ne0$ and $\\hbar\\ne0$, a finite linear combination of their classes vanishes only if all its coefficients vanish.",
+   "differs": "The paper moves dots to the top to prove that the diagrams span. Lean proves independence with dots at the bottom. This result requires both parameters to be nonzero, so a separate argument is needed when $\\hbar=0$."
+  },
+  {
+   "name": "Coulomb.crossLT",
+   "title": "Why the crossing bound shifts by one",
+   "status": "definition",
+   "file": "CoulombFloer/KLRW.lean",
+   "paper": "Section 4",
+   "lines": [
+    1692,
+    1696
+   ],
+   "relation": "closeMatch",
+   "says": "Take the span of chains with strictly fewer than $k$ crossings between black strands of the same label. With $k=1$ these chains have no such crossings. With $k=0$ the span is zero.",
+   "differs": "The paper indexes by the largest number of crossings allowed. For $k>0$ the corresponding term of its filtration is $\\mathcal F_{k-1}$."
+  },
+  {
+   "name": "Coulomb.stage2Coeff",
+   "title": "Finding the coefficient of an output diagram",
+   "status": "definition",
+   "file": "CoulombFloer/Concat.lean",
+   "paper": "Theorem 7.1",
+   "label": "thm:stage2",
+   "relation": "relatedMatch",
+   "says": "Stack $D_{23}$ on $D_{12}$. If straightening gives a different matching or winding from $D_{13}$, its coefficient is zero. A bigon between black strands of the same label also gives zero. Otherwise multiply the input dot monomial by the polynomial for the bigons removed. The coefficient of the dot monomial of $D_{13}$ is the answer.",
+   "differs": "This rule defines an integer coefficient at $\\hbar=0$ and $\\eta=1$. The theorem in the paper also compares the product with a count of triangles."
+  },
+  {
+   "name": "Coulomb.stage2_assoc",
+   "title": "Does it matter which two diagrams multiply first?",
+   "status": "proved",
+   "file": "CoulombFloer/ConcatAssoc.lean",
+   "paper": "Theorem 7.1",
+   "label": "thm:stage2",
+   "relation": "relatedMatch",
+   "says": "Fix three diagrams $A,B,C$ and an output $D$. To find the coefficient of $D$ in $(AB)C$, sum over all intermediate diagrams in $AB$. Doing the same with the intermediate diagrams in $BC$ gives the same coefficient in $A(BC)$.",
+   "differs": "The parameters are $\\hbar=0$ and $\\eta=1$. Lean proves this equality from the coefficient formula. In the paper, associativity also follows from composition in the KLRW category."
+  },
+  {
+   "name": "Coulomb.stage2Coeff_oneRed",
+   "title": "How many dots does a return add?",
+   "status": "proved",
+   "file": "CoulombFloer/Tests.lean",
+   "paper": "Figure 1(c)",
+   "label": "fig:KLRW-bigon-red",
+   "relation": "broadMatch",
+   "says": "With one black strand and one red point at angle zero, consecutive windings $a,b$ give $(|a|+|b|-|a+b|)/2$ extra dots. For $a=2$ and $b=-1$ this gives one extra dot and a net winding of one.",
+   "differs": "Here the formula gives $(2+1-1)/2=1$. Figure 1 shows a single bigon. The calculation allows several and sets $\\eta=1$, so removing a bigon contributes a dot with scalar coefficient one."
+  },
+  {
+   "name": "Coulomb.stage2Coeff_oneArrow",
+   "title": "Which end of an arrow gets the dot?",
+   "status": "proved",
+   "file": "CoulombFloer/Tests.lean",
+   "paper": "Figure 1(b)",
+   "label": "fig:KLRW-ij",
+   "relation": "broadMatch",
+   "says": "Take one black strand at each end of an arrow. Wind the strands and then reverse the winding, with no dots on either input. If the relative winding has absolute value $k$, the dot polynomial is $(y_{\\mathrm{head}}-y_{\\mathrm{tail}})^k$. For $k=2$ the term with a dot on each strand has coefficient $-2$.",
+   "differs": "The picture shows $k=1$. Each dot at the tail introduces a minus sign. For $k=2$ there are two ways to choose one head dot and one tail dot, both with sign $-1$. Lean uses $\\hbar=0$ and $\\eta=1$."
+  },
+  {
+   "name": "Coulomb.TO",
+   "title": "Which coincidences are excluded?",
+   "status": "definition",
+   "file": "CoulombFloer/CoulombRing.lean",
+   "paper": "Definition 1.1",
+   "label": "def:1.1",
+   "relation": "exactMatch",
+   "says": "Start with one nonzero coordinate $y$ for each black point. Remove coincidences between two black points of the same label, between black points joined by an arrow and between a black point and a red parameter of its label.",
+   "differs": "For example, two black points of different labels may have equal $y$ coordinates in $\\mathbf T_O$ if no arrow joins their vertices and they avoid the remaining forbidden coincidences."
+  },
+  {
+   "name": "Coulomb.coulombRing",
+   "title": "Which rational functions belong to the ring?",
+   "status": "definition",
+   "file": "CoulombFloer/CoulombRing.lean",
+   "paper": "Definition 2.1",
+   "label": "d:coulomb",
+   "relation": "relatedMatch",
+   "says": "First require invariance under permutations of strands of each label on $\\mathbf T^\\vee\\times\\mathbf T$. For the unframed quiver a wall is a coincidence of two points with the same label or with labels joined by an arrow. Require the function to be regular away from the walls and on the chart for each individual wall.",
+   "differs": "This description is by abelianization. The paper starts with equivariant K-theory. The identification of the two rings is unproved in Lean."
+  },
+  {
+   "name": "Coulomb.coulombRing_eq_adjoin_of_one",
+   "title": "Why both coordinates can be inverted",
+   "status": "proved",
+   "file": "CoulombFloer/OneVertex.lean",
+   "paper": "Example 3.1",
+   "label": "ex:pure-abelian",
+   "relation": "closeMatch",
+   "says": "With one vertex and one black point the coordinate ring is $\\mathbb C[x^{\\pm1},y^{\\pm1}]$. Thus both $x$ and $y$ must be nonzero, and one can take negative powers of either.",
+   "differs": "This calculation uses the ring defined by abelianization. It allows any number of red points. Adding a red point changes the potential, even though this ring stays the same."
+  },
+  {
+   "name": "Coulomb.coulombRing_smooth_of_one",
+   "title": "Checking smoothness in the one-strand example",
+   "status": "proved",
+   "file": "CoulombFloer/OneVertex.lean",
+   "paper": "Theorem 1.7",
+   "label": "main theorem",
+   "relation": "relatedMatch",
+   "says": "For one vertex and one black point the coordinate ring is smooth over $\\mathbb C$. This verifies the smoothness hypothesis used in the Lean statement of Theorem 1.7 for this example.",
+   "differs": "The paper records smoothness for types A, D and E. This calculation deals only with the two-dimensional torus that occurs when the single vertex has dimension one."
+  },
+  {
+   "name": "Coulomb.uFactor",
+   "title": "Computing the factor in the fibre coordinate",
+   "status": "definition",
+   "file": "CoulombFloer/CoulombRing.lean",
+   "paper": "Definition 3.8",
+   "label": "d:u-variable",
+   "relation": "closeMatch",
+   "says": "Fix $y\\in T_O$. For a strand $p$, multiply $1-y_q/y_p$ over the strands $q$ at the tails of arrows into its vertex. Include $1-a_r/y_p$ for each red point of its label. Divide by the product of $1-y_p/y_q$ over the other black strands of that label.",
+   "differs": "For example, with no arrows, no other black point and one matching red point, the factor is $1-a/y_p$. Multiplying by $x_p^{-1}$ gives the paper’s $u_p$."
+  },
+  {
+   "name": "Coulomb.superW",
+   "title": "Adding the fibre coordinates",
+   "status": "definition",
+   "file": "CoulombFloer/CoulombRing.lean",
+   "paper": "Theorem 1.2",
+   "label": "trivialization-intro",
+   "relation": "relatedMatch",
+   "says": "Compute $u_{i,\\alpha}$ for each black strand and add the results. Their sum is the superpotential $\\mathcal W$.",
+   "differs": "An individual $u_{i,\\alpha}$ can have a pole where two points with the same label meet. The formula gives the sum. A separate proof checks that it extends across those collisions."
+  },
+  {
+   "name": "Coulomb.superW_mem",
+   "title": "The sum is regular across every wall",
+   "status": "proved",
+   "file": "CoulombFloer/OneVertex.lean",
+   "paper": "Theorem 1.2",
+   "label": "trivialization-intro",
+   "relation": "narrowMatch",
+   "says": "For every framed quiver the sum $\\mathcal W=\\sum u_{i,\\alpha}$ belongs to the coordinate ring defined by abelianization. In particular it passes the local test at each wall even where individual summands have denominators.",
+   "differs": "This proves the regularity assertion for that ring. It does not supply the isomorphism in the paper’s theorem or the identification of this ring with equivariant K-theory."
+  },
+  {
+   "name": "Coulomb.superW_oneVertex_two",
+   "title": "Exchanging two strands leaves the potential unchanged",
+   "status": "proved",
+   "file": "CoulombFloer/OneVertex.lean",
+   "paper": "Example 3.4",
+   "label": "ex:gl2",
+   "relation": "closeMatch",
+   "says": "With two black strands at one vertex and no red points, the potential is $\\mathcal W=\\frac{x_1^{-1}}{1-y_1/y_2}+\\frac{x_2^{-1}}{1-y_2/y_1}$. Exchanging the two indices interchanges the summands and preserves the sum.",
+   "differs": "This is the function $r_{[-1,0]}$ in the paper’s example. The Lean calculation treats this one function among the several displayed there."
+  },
+  {
+   "name": "Coulomb.DiskData",
+   "title": "Reading a sheet from two polynomials",
+   "status": "definition",
+   "file": "CoulombFloer/Disk.lean",
+   "paper": "Theorem 3.11",
+   "label": "cylindrical model",
+   "relation": "relatedMatch",
+   "says": "For each vertex and each point $z$ of the disk, give two polynomials $P_i,Q_i$. The roots $y$ of $P_i$ specify the points over $z$. At a simple root, the corresponding fibre value is $u=Q_i(y)/P_i^{\\prime}(y)$.",
+   "differs": "A polynomial records the sheets even when continuation round a loop permutes its roots. The raw data impose no degree or holomorphy conditions. The definition of a weak disk adds both."
+  },
+  {
+   "name": "Coulomb.IsWeakDisk",
+   "title": "When can the two polynomials share roots?",
+   "status": "definition",
+   "file": "CoulombFloer/Disk.lean",
+   "paper": "Theorem 3.11",
+   "label": "cylindrical model",
+   "relation": "relatedMatch",
+   "says": "The coefficients of $P_i,Q_i$ vary holomorphically inside the disk and continuously up to its boundary. The polynomial $P_i$ is monic of degree $d_i$, has no zero root and has higher degree than $Q_i$. Inside the disk the two may share a root only at a matching red point or at a root shared with an adjacent vertex.",
+   "differs": "The restriction on common roots gives the nonvanishing requirement in condition (0) in the interior. The definition leaves open whether every holomorphic disk in the Coulomb branch produces such data."
+  },
+  {
+   "name": "Coulomb.IsTransverse",
+   "title": "Testing transversality with one derivative",
+   "status": "definition",
+   "file": "CoulombFloer/Disk.lean",
+   "paper": "Theorem 3.11",
+   "label": "cylindrical model",
+   "relation": "closeMatch",
+   "says": "Multiply the equations of the root and matter divisors along the disk. At every zero in the interior the derivative of the product must be nonzero.",
+   "differs": "Near a single transverse crossing the product looks like $z$ times a nonvanishing function. A tangency gives a zero of order at least two. Meeting two divisors at once does too, since each supplies a vanishing factor."
+  },
+  {
+   "name": "Coulomb.Lifts",
+   "title": "Which fibre values must vanish?",
+   "status": "definition",
+   "file": "CoulombFloer/Disk.lean",
+   "paper": "Theorem 3.11",
+   "label": "cylindrical model",
+   "relation": "closeMatch",
+   "says": "At a matching red parameter the fibre value must vanish. When two base coordinates joined by an arrow coincide, exactly one of their two fibre values must vanish. The required zeros are simple.",
+   "differs": "These are conditions (2) and (3) for a transverse weak disk. For (1), at a transverse root collision $Q$ stays nonzero and $P^{\\prime}$ has a simple zero on the cover. Thus $u=Q/P^{\\prime}$ has a simple pole."
+  },
+  {
+   "name": "Coulomb.DiskTheorem",
+   "title": "When do the disk data give a map?",
+   "status": "stated",
+   "file": "CoulombFloer/Disk.lean",
+   "paper": "Theorem 3.11",
+   "label": "cylindrical model",
+   "relation": "narrowMatch",
+   "says": "Take a transverse weak disk whose boundary avoids the divisors and has finite nonzero fibre values. The claim asks whether the prescribed data off the divisors come from a map to the Coulomb branch, holomorphic in the interior and continuous up to the boundary. It says this happens exactly when the lifting conditions hold.",
+   "differs": "Lean states this for a disk without proving it. The paper allows a general curve $C$. Starting with polynomial data also leaves open the converse construction of such data from an arbitrary map with transverse projection."
+  },
+  {
+   "name": "Coulomb.not_lifts_redDisk",
+   "title": "Why a transverse red crossing can fail",
+   "status": "proved",
+   "file": "CoulombFloer/DiskExamples.lean",
+   "paper": "Theorem 3.11",
+   "label": "cylindrical model",
+   "relation": "relatedMatch",
+   "says": "Let $y=1+z/2$ and put the red point at $a=1$. At $z=0$ the base hits the red point transversely, since $y-a=z/2$. The choice $u=1$ fails the lifting test because $u$ never vanishes.",
+   "differs": "Here recovering $x$ would give $x=(1-1/y)/u=0$ at the centre. A point of the one-strand torus must have $x\\ne0$. The example in Lean isolates the need for condition (2)."
+  },
+  {
+   "name": "Coulomb.lifts_arrowDisk",
+   "title": "Two choices of zero at an arrow collision",
+   "status": "proved",
+   "file": "CoulombFloer/DiskExamples.lean",
+   "paper": "Theorem 3.11",
+   "label": "cylindrical model",
+   "relation": "relatedMatch",
+   "says": "For the arrow $0\\to 1$, take $y_0=1+z/2$ at the tail and $y_1=1$ at the head. The coordinates agree only at $z=0$. Set one fibre value to $z$ and the other to $1$. Either choice of which value vanishes satisfies the lifting conditions.",
+   "differs": "Lean checks condition (3) for each of these examples. The declaration does not construct the corresponding holomorphic maps to the Coulomb branch."
+  },
+  {
+   "name": "Coulomb.Wrapped",
+   "title": "How far can a wrapped ray turn?",
+   "status": "definition",
+   "file": "CoulombFloer/Wrapped.lean",
+   "paper": "Section 5.3",
+   "lines": [
+    2037,
+    2046
+   ],
+   "relation": "closeMatch",
+   "says": "For each strand, draw a curve in $y$ and one in $u$. Give the angle as a smooth function of the logarithm of the radius, constant near both ends. If the forbidden direction is $\\epsilon$, the lifted angle near $u=\\infty$ must stay strictly between $\\epsilon-2\\pi$ and $\\epsilon$.",
+   "differs": "The Lagrangian is the product of these curves. Further conditions keep their base projections away from forbidden coincidences. The paper takes $\\epsilon$ small and positive. The main claim in Lean allows every $0<\\epsilon<2\\pi$."
+  },
+  {
+   "name": "Coulomb.Positive",
+   "title": "How to check the order at a crossing",
+   "status": "definition",
+   "file": "CoulombFloer/Wrapped.lean",
+   "paper": "Section 5.3",
+   "lines": [
+    2055,
+    2059
+   ],
+   "relation": "closeMatch",
+   "says": "Compare a strand on the first wrapped copy with one of the same label on the second. Wherever their angles agree modulo $2\\pi$, the first angle must increase faster than the second as a function of log radius. This test applies separately in $y$ and $u$. Near $u=\\infty$ the first lifted angle must be greater than the second.",
+   "differs": "At a crossing the difference of the two angles passes upwards through a multiple of $2\\pi$. Crossing that same level again would require a downward crossing. A level may never be reached."
+  },
+  {
+   "name": "Coulomb.MeetsAt",
+   "title": "Reading windings and dots from the angles",
+   "status": "definition",
+   "file": "CoulombFloer/Wrapped.lean",
+   "paper": "Section 5.3",
+   "lines": [
+    2082,
+    2099
+   ],
+   "relation": "closeMatch",
+   "says": "At a proposed intersection follow the matching of the strands. For each matched pair subtract the second angle from the first, keeping track of whole turns. In $y$ the difference must be $2\\pi$ times the winding. In $u$ it must be $-2\\pi$ times the number of dots.",
+   "differs": "For example, angle differences $4\\pi$ in $y$ and $-2\\pi$ in $u$ give winding two and one dot. Section 5.3 of the authors’ paper says “counter-clockwise”. The stop and positivity give the clockwise convention used here."
+  },
+  {
+   "name": "Coulomb.isInter_unique",
+   "title": "Could two intersections have the same diagram?",
+   "status": "proved",
+   "file": "CoulombFloer/Intersections.lean",
+   "paper": "Proposition 5.10",
+   "label": "p:intersection as diagram",
+   "relation": "narrowMatch",
+   "says": "Fix two wrapped copies in positive order. If two intersections have the same matching, windings and dot counts, they are the same intersection.",
+   "differs": "This is the uniqueness assertion in the proposition. The fixed pair may have too little wrapping to give an intersection for each possible diagram."
+  },
+  {
+   "name": "Coulomb.exists_isInter",
+   "title": "Choosing wrappings for a given diagram",
+   "status": "proved",
+   "file": "CoulombFloer/Intersections.lean",
+   "paper": "Proposition 5.10",
+   "label": "p:intersection as diagram",
+   "relation": "narrowMatch",
+   "says": "Choose a weighted taut diagram and a stop angle in $(0,2\\pi)$. One can wrap the two configurations in positive order so that an intersection realises that diagram.",
+   "differs": "The order of the choices matters. The wrapping may depend on the diagram. The proposition does not require a single pair of wrapped copies to realise all diagrams at once."
+  },
+  {
+   "name": "Coulomb.Wrapped.isLagrangianEmbedding_lift",
+   "title": "Why the lifted copy is Lagrangian",
+   "status": "proved",
+   "file": "CoulombFloer/LibraryLagrangians.lean",
+   "paper": "Section 1.2",
+   "lines": [
+    738,
+    739
+   ],
+   "relation": "closeMatch",
+   "says": "Lift a wrapped copy to logarithmic coordinates. The resulting map is an embedding. Its image has half the ambient real dimension and the product symplectic form restricts to zero there.",
+   "differs": "In each logarithmic coordinate plane the lift is a curve. A two-form restricts to zero on a curve, so the sum of the forms vanishes on their product. Lean checks this for wrapped copies before passing to the quotient."
+  },
+  {
+   "name": "Coulomb.IsWeakDisk.exists_isPseudoholomorphicOn",
+   "title": "Local coordinates away from the divisors",
+   "status": "proved",
+   "file": "CoulombFloer/LibraryCoordinates.lean",
+   "paper": "Theorem 3.11",
+   "label": "cylindrical model",
+   "relation": "relatedMatch",
+   "says": "Start with the polynomial data of a weak disk. Choose an interior point where both the root and matter polynomials are nonzero. Near that point the logarithms of $y$ and $u$ give a pseudoholomorphic map for the standard complex structures.",
+   "differs": "This checks the local equation for the complex structures in the Tau Ceti library. Extending a map across the divisors is a separate part of the lifting problem."
+  },
+  {
+   "name": "Coulomb.unique_of_ne_zero",
+   "title": "Two input corners determine the triangle",
+   "status": "proved",
+   "file": "CoulombFloer/Uniqueness.lean",
+   "paper": "Lemma 5.3",
+   "label": "lm: obvious-disk-1",
+   "relation": "narrowMatch",
+   "says": "Consider triangles in $\\mathbb C^*$ with boundary arcs on three specified curves. At every meeting of the first and third curves, require the first angle to have the greater slope in log radius. If two holomorphic triangles agree at the two input corners, they agree on the whole closed disk.",
+   "differs": "This proves uniqueness, so the output corner is forced whenever a triangle exists. The middle angle function need only be continuous. The first and third must be continuously differentiable."
+  },
+  {
+   "name": "Coulomb.Triangles",
+   "title": "Which triangles contribute to a given output?",
+   "status": "definition",
+   "file": "CoulombFloer/Disk.lean",
+   "paper": "Section 5.4",
+   "lines": [
+    2161,
+    2171
+   ],
+   "relation": "closeMatch",
+   "says": "Fix three wrapped copies and diagrams $D_{12},D_{23},D_{13}$. The first two diagrams specify the input corners and the third specifies the output. The set consists of transverse triangles satisfying the boundary, corner and lifting conditions.",
+   "differs": "Lean describes the triangles by polynomial families in the cylindrical coordinates. Forming the set is separate from proving it finite or assigning a sign to each member."
+  },
+  {
+   "name": "Coulomb.Stage1",
+   "title": "Which products survive away from both divisors?",
+   "status": "stated",
+   "file": "CoulombFloer/Statement.lean",
+   "paper": "Proposition 5.11",
+   "label": "disk calculation in maximally punctured case",
+   "relation": "closeMatch",
+   "says": "Fix a positively ordered triple and two input intersections. To count triangles missing all divisors, straighten the concatenation and add the dots along each strand. The proposed count is one for this output and zero for any other, unless a forbidden bigon occurs. In that case all counts are zero.",
+   "differs": "The forbidden bigons join black strands of equal or adjacent labels, or a black strand to a red strand of its label. Only the inputs must be given as intersections. This unproved statement concerns the count needed for the embedding."
+  },
+  {
+   "name": "Coulomb.Stage2",
+   "title": "Counting triangles that miss the root divisor",
+   "status": "stated",
+   "file": "CoulombFloer/Statement.lean",
+   "paper": "Theorem 7.1",
+   "label": "thm:stage2",
+   "relation": "relatedMatch",
+   "says": "For a positively ordered triple, choose one intersection on each of the three pairs. Assume every weak triangle avoiding the root divisor is transverse. The claim is that there are finitely many triangles avoiding that divisor and that their signed count gives the diagram coefficient at $\\hbar=0$, $\\eta=1$.",
+   "differs": "A black strand crossing a matching red line and returning acquires a dot. If the wrapping does not allow that extra turn, there is no intersection for the proposed output. Here all three corners are assumed to occur. Lean leaves the count unproved. The paper also constructs a functor."
+  },
+  {
+   "name": "Coulomb.matterNo",
+   "title": "Counting visits to a matter divisor",
+   "status": "definition",
+   "file": "CoulombFloer/Model.lean",
+   "paper": "Section 7",
+   "lines": [
+    2285,
+    2285
+   ],
+   "relation": "closeMatch",
+   "says": "Count the interior points of the disk mapping to a framing or internal matter divisor. If two different points of the disk land at the same point of a divisor, they contribute two.",
+   "differs": "For a finite transverse intersection this is the intersection number. Transversality makes every zero simple. The count itself gives no extra weight to a multiple zero."
+  },
+  {
+   "name": "Coulomb.rootNo",
+   "title": "Which intersections contribute to $\\hbar$?",
+   "status": "definition",
+   "file": "CoulombFloer/Model.lean",
+   "paper": "Section 8",
+   "lines": [
+    2711,
+    2711
+   ],
+   "relation": "closeMatch",
+   "says": "Count the points inside the disk where two black points of the same label coincide. This gives the exponent of $\\hbar$ in the weight of a transverse triangle.",
+   "differs": "For instance, two transverse visits give $\\hbar^2$. At a tangency the set of preimages could have just one point even if the intersection multiplicity is two. For finite transverse intersections every multiplicity is one."
+  },
+  {
+   "name": "Coulomb.wt_eq_add_matterNo",
+   "title": "Why the output gains a dot",
+   "status": "proved",
+   "file": "CoulombFloer/Winding.lean",
+   "paper": "Figure 1(c)",
+   "label": "fig:KLRW-bigon-red",
+   "relation": "relatedMatch",
+   "says": "Take a transverse triangle with one vertex in the quiver and one black point. Add the dot counts of the inputs. For each point inside the triangle that maps to a red point, add one more dot. This gives the output dot count.",
+   "differs": "The paper draws the corresponding relation between strand diagrams. The formula determines the output weight without deciding how many triangles contribute or with which signs."
+  },
+  {
+   "name": "Coulomb.muCoeff",
+   "title": "How do the two weights enter composition?",
+   "status": "definition",
+   "file": "CoulombFloer/Model.lean",
+   "paper": "Section 8",
+   "lines": [
+    2711,
+    2711
+   ],
+   "relation": "closeMatch",
+   "says": "Fix two inputs and an output. A triangle with $m$ intersections with the matter divisors and $r$ with the root divisor contributes $\\pm\\eta^m\\hbar^r$. Sum these contributions to obtain the coefficient of the output in the product.",
+   "differs": "At each arrow collision, the sign changes if the fibre coordinate at the tail vanishes. The additional sign is $+1$ when the triangle misses the root divisor. Otherwise Lean takes that sign as input. Deriving it from orientations is a separate question."
+  },
+  {
+   "name": "Coulomb.RegularTriple",
+   "title": "What is a regular triple?",
+   "status": "definition",
+   "file": "CoulombFloer/Regular.lean",
+   "paper": "Section 8.3",
+   "lines": [
+    2976,
+    2977
+   ],
+   "relation": "closeMatch",
+   "says": "Each pair must be positively ordered, and its weak bigons must be constant. Every weak triangle must meet the divisors transversely, even before the lifting test. For a triangle satisfying the lifting and corner conditions, the only allowed first-order deformation is zero.",
+   "differs": "The paper asks for generic positions. This definition lists conditions needed at those positions. Whether the conditions can be achieved is a separate question."
+  },
+  {
+   "name": "Coulomb.IsGenerator",
+   "title": "Why an intersection needs room for extra dots",
+   "status": "definition",
+   "file": "CoulombFloer/Model.lean",
+   "paper": "Proposition 5.10",
+   "label": "p:intersection as diagram",
+   "relation": "relatedMatch",
+   "says": "First check that an intersection realizes the diagram. Then count all dots and crossings of the diagram. If there are two dots and one crossing, the total is three. Near $u=0$ the first fibre angle must trail the second by more than three full turns in this example. Check the bound for every pair of strands with the same label.",
+   "differs": "Proposition 5.10 asks for an intersection. A product can add a dot when a bigon disappears. To allow for this, Section 8 uses the dot count plus half the number of crossings of $q$-degree $\\frac12$ for inputs with equal-label crossings. Lean uses the dot count plus all crossings."
+  },
+  {
+   "name": "Coulomb.exists_isGenerator",
+   "title": "Getting enough turns for a chosen diagram",
+   "status": "proved",
+   "file": "CoulombFloer/Generators.lean",
+   "paper": "Proposition 5.10",
+   "label": "p:intersection as diagram",
+   "relation": "relatedMatch",
+   "says": "Fix a stop angle in $(0,2\\pi)$ and a weighted taut diagram between two configurations. For some pair of positively ordered wrappings, that diagram occurs as an intersection and satisfies the additional bound on the number of turns near $u=0$.",
+   "differs": "The proposition asks for an intersection. Lean proves that one can also wrap far enough to meet the stronger requirement for a generator. The choice of wrapping can depend on the diagram."
+  },
+  {
+   "name": "Coulomb.IsWrappedModel",
+   "title": "Which morphisms do the intersections represent?",
+   "status": "definition",
+   "file": "CoulombFloer/Model.lean",
+   "paper": "Section 8",
+   "lines": [
+    2711,
+    2711
+   ],
+   "relation": "relatedMatch",
+   "says": "For three chosen objects $X,Y,Z$, finite families of maps $X\\to Y$ and $Y\\to Z$ must have representatives on one regular triple of wrappings. Composition there counts finitely many signed, weighted triangles with generator outputs. On regular pairs the undotted vertical generator represents the identity when it occurs. Two representatives on regular pairs giving the same map must be connected by continuation steps in either direction.",
+   "differs": "The common wrapping lets us use the same copy of $Y$ in both maps. It also ensures that every morphism comes from intersections. Matching products alone would allow extra morphisms. Remark 1.7a(2) asks for this comparison with the partially wrapped category."
+  },
+  {
+   "name": "Coulomb.MainTheoremFor",
+   "title": "The claim for a single quiver",
+   "status": "stated",
+   "file": "CoulombFloer/Statement.lean",
+   "paper": "Theorem 1.7",
+   "label": "main theorem",
+   "relation": "relatedMatch",
+   "says": "Fix a framed quiver, a stop angle, a commutative ring $R$ and the two weights. The claim asks for signs and diagram classes that give the wrapped morphisms and products. For each pair of wrapped copies these classes must be linearly independent. Each class equals its diagram up to terms with fewer crossings between black strands of the same label.",
+   "differs": "For a diagram with no such crossings the class is fixed. With one crossing the correction may contain only diagrams with none. The claim asks for a consistent choice of signs. It leaves open how to derive them from orientations."
+  },
+  {
+   "name": "Coulomb.MainTheorem",
+   "title": "The main claim for smooth Coulomb branches",
+   "status": "stated",
+   "file": "CoulombFloer/Statement.lean",
+   "paper": "Theorem 1.7",
+   "label": "main theorem",
+   "relation": "closeMatch",
+   "says": "Assume the coordinate ring of the unframed Coulomb branch is smooth over $\\mathbb C$. For every stop angle between $0$ and $2\\pi$, excluding the endpoints, the claim says that the diagram category over $\\mathbb C[\\eta,\\hbar]$ describes the wrapped morphisms and their weighted triangle products.",
+   "differs": "Lean builds the ring using abelianization. Its agreement with the equivariant K-theory definition remains unproved here. Remark 1.7a separates two questions. Can we justify the counts at the root divisor? Do the resulting maps agree with all morphisms between the chosen objects in the partially wrapped category?"
+  },
+  {
+   "name": "Coulomb.MainTheoremAtOne",
+   "title": "What happens when both weights equal one?",
+   "status": "stated",
+   "file": "CoulombFloer/Statement.lean",
+   "paper": "Theorem 1.7",
+   "label": "main theorem",
+   "relation": "closeMatch",
+   "says": "Set $\\eta=\\hbar=1$. Each triangle then contributes just its sign, regardless of how many times it meets either divisor. The claim concerns the resulting products over $\\mathbb C$ for a smooth unframed branch and a stop angle in $(0,2\\pi)$.",
+   "differs": "This is the specialization used in the authors’ introduction. For example, a matching red crossing and return contribute one dot with coefficient one. Lean states the comparison with diagram multiplication separately and leaves it unproved."
+  },
+  {
+   "name": "Coulomb.MainTheoremADE",
+   "title": "The claim in types A, D and E",
+   "status": "stated",
+   "file": "CoulombFloer/Statement.lean",
+   "paper": "Theorem 1.7",
+   "label": "main theorem",
+   "relation": "narrowMatch",
+   "says": "When the graph is a disjoint union of Dynkin diagrams of types A, D and E, the claim describes the wrapped morphisms and products over $\\mathbb C[\\eta,\\hbar]$ for every stop angle in $(0,2\\pi)$.",
+   "differs": "The graph test in Lean is that twice the identity minus the adjacency matrix is positive definite. The paper cites smoothness for such graphs. Lean makes no separate smoothness assumption in this unproved statement."
+  },
+  {
+   "name": "Coulomb.MainTheoremMod2",
+   "title": "Why signs disappear modulo two",
+   "status": "stated",
+   "file": "CoulombFloer/Statement.lean",
+   "paper": "Theorem 1.7",
+   "label": "main theorem",
+   "relation": "relatedMatch",
+   "says": "For a quiver of type ADE and a stop angle in $(0,2\\pi)$, the diagram category should give the wrapped morphisms and products over $\\mathbb F_2[\\eta,\\hbar]$. With the three corners fixed, two triangles of equal weight cancel because $1+1=0$. Reversing a sign has no effect, since $-1=1$.",
+   "differs": "This unproved variant of the main statement was added in Lean. The paper uses complex coefficients. Reducing the signs modulo two still leaves the geometric problem of justifying the counts."
+  },
+  {
+   "name": "Coulomb.mainTheorem_embeds",
+   "title": "When do the counts give an embedding?",
+   "status": "proved",
+   "file": "CoulombFloer/Embedding.lean",
+   "paper": "Theorem 1.7",
+   "label": "main theorem",
+   "relation": "closeMatch",
+   "says": "Assume the main statement on counts and smoothness of the unframed branch. Fix a stop angle in $(0,2\\pi)$. One choice of signs works for every linear category in which the chosen objects have the prescribed wrapped morphism spaces, identities and triangle products. Sending $c$ to $T_c$ then gives a fully faithful linear functor over $\\mathbb C[\\eta,\\hbar]$.",
+   "differs": "Lean proves the implication from the stated hypotheses. In the partially wrapped category we still need to verify them. Even if every triangle product agrees, there might be additional morphisms between the same two objects. Fullness rules those out."
+  },
+  {
+   "name": "Coulomb.mainTheorem_embeds_homotopyCategory",
+   "title": "Embedding into the homotopy category",
+   "status": "proved",
+   "file": "CoulombFloer/LibraryTarget.lean",
+   "paper": "Theorem 1.7",
+   "label": "main theorem",
+   "relation": "closeMatch",
+   "says": "Assume the main statement on counts, smoothness and a stop angle in $(0,2\\pi)$. One choice of signs gives a fully faithful embedding into the homotopy category of any cohomologically unital $A_\\infty$ category whose intersection representatives give the prescribed wrapped morphisms and products on cohomology.",
+   "differs": "A representative here has degree zero and vanishing differential. Two representatives give the same morphism if their difference is a boundary. Identities are required on cohomology. Lean constructs an ordinary functor on these classes. Constructing an $A_\\infty$ functor and checking the hypotheses for the partially wrapped category are separate problems."
+  },
+  {
+   "name": "Coulomb.mainTheoremFor_of_d_eq_zero",
+   "title": "What if there are no black strands?",
+   "status": "proved",
+   "file": "CoulombFloer/Tests.lean",
+   "paper": "Theorem 1.7",
+   "label": "main theorem",
+   "relation": "narrowMatch",
+   "says": "If every $d_i$ is zero there are no black strands. Only the empty configuration remains, the diagram is the identity and the triangle is constant. Lean proves the main statement for these data.",
+   "differs": "The proof allows arbitrary red points, coefficients and stop angle. With no black strands, there are no collisions at which a sign or a gluing argument is needed."
+  }
+ ]
+}

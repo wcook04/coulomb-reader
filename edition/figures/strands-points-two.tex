@@ -1,0 +1,53 @@
+% intersection-strands-2.png (Figure 7(b) of the paper, main.tex:2116-2132; construction of D(p) at main.tex:2083-2096).
+% x = -arg/(2 pi) in turns, h = log|y| or log|u|. c_1 = c_2 = {1, 2}; point 1 has the larger argument, so it lies on the left.
+% alpha = (line 1 of T_{c_1}^w) with (line 2 of T_{c_2}); beta = (line 2 of T_{c_1}^w) with (line 1 of T_{c_2}).
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{figstyle}
+\newcommand\Tonew{\mathcal T^{w}_{c_1}} \newcommand\Ttwo{\mathcal T_{c_2}}
+% \pairs{c}{s}: lines x = -c + s h, x = c + s h of T_{c_1}^w and x = -c, x = c of T_{c_2}; alpha at h = 2c/s, beta at h = -2c/s
+\newcommand\pairs[3]{%
+  \flatlag[lag one]{-#1}{#2}{\fcB}{\fcT} \flatlag[lag one]{#1}{#2}{\fcB}{\fcT}
+  \flatlag[lag three]{-#1}{0}{\fcB}{\fcT} \flatlag[lag three]{#1}{0}{\fcB}{\fcT}
+  \lagmeet{#3a}{-#1}{#2}{#1}{0}{0} \lagmeet{#3b}{#1}{#2}{-#1}{0}{0}
+  \lagpoint[mark]{#3a}{\alpha}{200} \lagpoint[mark]{#3b}{\beta}{20}
+  \laglabel{lagone}{({-#1+(#2)*\fcT},\fcT)}{1}{above} \laglabel{lagone}{({#1+(#2)*\fcT},\fcT)}{2}{above}
+  \laglabel{lagthree}{(-#1,\fcT)}{1}{above} \laglabel{lagthree}{(#1,\fcT)}{2}{above}
+  \laglabel{lagone}{({(#2)*\fcB},\fcB)}{\Tonew}{below} \laglabel{lagthree}{(0,\fcB)}{\Ttwo}{below}}
+\begin{document}
+\begin{tikzpicture}
+% ------------------------------------------------------------------------------------------------ the strand diagram
+\def\c{0.10}% wider apart than on the cylinders y and u, for legibility
+\begin{scope}[shift={(0,-1.1)}]
+  \pgfmathsetmacro\slope{2*\c/2.2}
+  \roundcyl{0.95}{0}{2.2}
+  \roundlag[strand]{-\c}{\slope}{0}{2.2} \roundlag[strand]{\c}{-\slope}{0}{2.2}
+  \objbar{lagone}{\roundpt{-\c}{0}}{1}{270} \objbar{lagone}{\roundpt{\c}{0}}{2}{270}
+  \objbar{lagthree}{\roundpt{-\c}{2.2}}{}{90} \objbar{lagthree}{\roundpt{\c}{2.2}}{}{90}
+  \path \roundpt{-\c}{2.2} node[tag, text=lagthree, anchor=south, yshift=2pt] {$1$};
+  \path \roundpt{\c}{2.2} node[tag, text=lagthree, anchor=south, yshift=2pt] {$2$};
+  \node[tag, text=lagone, anchor=east] at (-1.05,0) {$c_1$};
+  \node[tag, text=lagthree, anchor=east] at (-1.05,2.2) {$c_2$};
+  \path \roundpt{-0.068}{1.72} node[tag, text=mark, anchor=east] {$\beta$};
+  \path \roundpt{0.068}{1.72} node[tag, text=mark, anchor=west] {$\alpha$};
+  \path \roundpt{-0.046}{0.86} node[tag, anchor=east] {$(0)$};
+  \path \roundpt{0.046}{0.86} node[tag, anchor=west] {$(0)$};
+  \node[tag] at (0,-1.2) {$D(p)$};
+\end{scope}
+\draw[ink, {Stealth[length=6pt, width=5pt, inset=1.2pt]}-{Stealth[length=6pt, width=5pt, inset=1.2pt]}] (1.4,0) -- (2.2,0);
+% ------------------------------------------------------------------------------------------------ the y cylinder
+% c = 0.08, s = -0.15: alpha at h = -1.067, beta at h = 1.067. The lines of T_{c_1}^w end at x = -0.365, -0.205 (top) and
+% 0.205, 0.365 (bottom).
+\begin{scope}[shift={(5.0,0)}, flat, x=3.4cm]
+  \flatcyl{-0.5}{-1.9}{1.9} \flatends{y}
+  \pairs{0.08}{-0.15}{y}
+\end{scope}
+% ------------------------------------------------------------------------------------------------ the u cylinder
+% The same lines. The upper ends x = -0.365, -0.205 lie to the right of the stop
+% (-0.505 < x < -0.435), so all four intersection points have winding number 0.
+\begin{scope}[shift={(10.0,0)}, flat, x=3.4cm]
+  \flatcyl{-0.60}{-1.9}{1.9} \flatends{u}
+  \pairs{0.08}{-0.15}{u}
+  \flatstop{-0.47}{0.07}
+\end{scope}
+\end{tikzpicture}
+\end{document}

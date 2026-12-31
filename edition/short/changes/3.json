@@ -1,0 +1,538 @@
+{
+ "3-1": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "States what the section proves and what it is used for.",
+  "full": [
+   "3-1"
+  ]
+ },
+ "3.1-1": {
+  "from": [
+   "o3.1-1",
+   "o3.1-2"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The framed quiver, the group and the two representations are those of the introduction. The point of $T_F$ is called $a$ throughout; the printed text calls it $\\beta$ and its coordinates $a_{i,\\alpha}$. The action of $T_F$ and the weights are stated, because the factors $1-a_{i,\\beta}/y_{i,\\alpha}$ require that $T_F$ acts on $N_F$ with the weights $a_{i,\\beta}^{-1}$.",
+  "full": [
+   "3.1-1",
+   "3.1-2",
+   "3.1-3",
+   "3.1-4"
+  ]
+ },
+ "3.2-1": {
+  "from": [
+   "o3.2-1"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Says which example is the local model for which hyperplane, and where the proof uses it. The paper draws each quiver; here its arrow, its dimensions and the weights of $N$ are given in words.",
+  "full": [
+   "3.2-1",
+   "3.2-2",
+   "3.2-3",
+   "3.2-4"
+  ]
+ },
+ "3.2-2": {
+  "from": [
+   "o3.2-2"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The three spaces that agree here are named in one line.",
+  "full": [
+   "3.2-5"
+  ]
+ },
+ "3.2-3": {
+  "from": [
+   "o3.2-3"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The operators $r_{1,0}$ and $r_{0,1}$ are called $p$ and $q$ in place of $u$ and $v$, because $u$ in Definition~\\ref{d:u-variable} comes from negative coweights. The sign $=$ in the image of $r_{0,1}$ is now $\\mapsto$, and $N=C$ is $N=\\mathbb C$.",
+  "full": [
+   "3.2-6",
+   "3.2-7",
+   "3.2-8"
+  ]
+ },
+ "3.2-4": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The equation in the functions $u_1,u_2$ of Definition~\\ref{d:u-variable}. The proof of Theorem~\\ref{cylindrical model} and Section 7 use it.",
+  "full": [
+   "3.2-9"
+  ]
+ },
+ "3.2-5": {
+  "from": [
+   "o3.2-4"
+  ],
+  "kinds": [
+   "example added",
+   "reworded"
+  ],
+  "why": "The operators $r_1$ and $r_{-1}$ are called $p$ and $q$ in place of $u$ and $v$. By Definition~\\ref{d:u-variable} the function $u$ of this quiver is $r_{-1}$, which was called $v$. The fibers over $T$ and the equation with the parameter $a$ are added.",
+  "full": [
+   "2.1-21",
+   "2.1-22",
+   "2.1-23",
+   "2.4-11",
+   "3.2-10",
+   "3.2-11",
+   "3.2-12",
+   "3.2-13"
+  ]
+ },
+ "3.2-6": {
+  "from": [
+   "o3.2-5"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact"
+  ],
+  "why": "The coordinate ring is the case $d=2$ of Proposition~\\ref{pure gauge theory coordinates}, which is now the reference. Section 3.8 of \\cite{BFM}, to which the paper refers, treats the related groups $SL_2$ and $PGL_2$ in the arXiv version.",
+  "full": [
+   "3.2-14",
+   "3.2-15"
+  ]
+ },
+ "3.2-7": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Shows that $u_1$ and $u_2$ have poles along $y_1=y_2$ while their sum lies in the coordinate ring.",
+  "full": [
+   "3.2-16",
+   "3.2-17"
+  ]
+ },
+ "3.2-8": {
+  "from": [
+   "o3.2-6"
+  ],
+  "kinds": [
+   "correction",
+   "reworded",
+   "added step"
+  ],
+  "why": "The image of $r_{[-1,0],0}$ has $x_{1,1}^{-1}$ and $x_{1,2}^{-1}$, where $x_{1,1}$ and $x_{1,2}$ are printed. The coweight is $(-1,0)$, and Proposition~\\ref{p:Pn-class} for $i=1$ and Example~\\ref{ex:gl2} have the inverses. The other five formulas are unchanged. The weights of $N$ replace ``of weight $(-1,-1)$ under $GL_1$''.",
+  "full": [
+   "3.2-18",
+   "3.2-19",
+   "3.2-20"
+  ]
+ },
+ "3.3-1": {
+  "from": [
+   "o3.3-5"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Gives the form of Proposition~\\ref{p:abelianize} with the parameter $a$. Proposition~\\ref{prop deformed abelian coulomb branch coordinates}, to which the paper refers, states it only for a torus. The injectivity of $ab$ for each fixed $a$ gets its reason; injectivity over all of $T_F$ would not imply it.",
+  "full": [
+   "3.3-3",
+   "3.3-4",
+   "3.3-5"
+  ]
+ },
+ "3.3-2": {
+  "from": [
+   "o3.3-1",
+   "o3.3-8",
+   "o3.3-2"
+  ],
+  "kinds": [
+   "reworded",
+   "moved"
+  ],
+  "why": "The quiver is $\\Gamma$, printed as $Q$ here, and the parameter is $a$, printed as $\\beta$. The cocharacter $\\mathbf 1=(\\vec 1,\\dots,\\vec 1)$ is defined in the statement that first uses it. Added is that the isomorphism commutes with the maps to $T/W$ and with $ab$, which the later computations use.",
+  "full": [
+   "3.3-1",
+   "3.3-2",
+   "3.3-6"
+  ]
+ },
+ "3.3-3": {
+  "from": [
+   "o3.3-3"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact",
+   "added step"
+  ],
+  "why": "\\cite[Theorem 2.9]{KWWY22} is stated for equivariant Borel--Moore homology, and Proposition~\\ref{p:invert} is its form in K-theory, without a parameter. The parameter is added by applying it to $G\\times T_F$.",
+  "full": [
+   "3.3-7",
+   "3.3-8",
+   "3.3-9",
+   "3.3-10"
+  ]
+ },
+ "3.3-4": {
+  "from": [
+   "o3.3-4",
+   "o3.3-5"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Recalls $T_O$, which here includes the condition $y_{i,\\alpha}\\ne a_{i,\\beta}$, defines the coordinates $x_{i,\\alpha}$, and says why a function on the Coulomb branch can be written in $x$ and $y$ over $T_O$. This holds for the restrictions of the operators $r_\\lambda$ of $\\mathcal M^\\times(G,N)_a$. They depend on $a$ and differ in general from the monopole operators of $(G,N_B)$.",
+  "full": [
+   "3.3-11",
+   "3.3-12",
+   "3.3-13"
+  ]
+ },
+ "3.3-5": {
+  "from": [
+   "o3.3-6",
+   "o3.3-7",
+   "o3.3-9"
+  ],
+  "kinds": [
+   "correction",
+   "reworded"
+  ],
+  "why": "The framing factor is $1-a_{i,\\beta}/y_{i,\\alpha}$ with the index $\\alpha$ of the sum. Printed is $y_{i,\\alpha}$ where the index of the sum is $\\alpha_i$, and $\\beta_i$ has two ranges. The ranges of the sum and of the three products are written out. Only the coweight $\\omega^\\vee_{i,1}$ is used, so only this one is defined, at every vertex, also when $d_i=1$. In the printed definition of the coweights the last factor $\\mathbb Z^{d_n}$ is a misprint for $\\mathbb Z^{d_r}$.",
+  "full": [
+   "3.3-14",
+   "3.3-15",
+   "3.3-16"
+  ]
+ },
+ "3.3-6": {
+  "from": [
+   "o3.3-10"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Lists the weights that give the numerator and the tangent weights that give the denominator. The case $d_i=1$, which Proposition~\\ref{p:gln-monopole} does not contain, is included: the projective space is then a point.",
+  "full": [
+   "3.3-17",
+   "3.3-18",
+   "3.3-19",
+   "3.3-20"
+  ]
+ },
+ "3.3-7": {
+  "from": [
+   "o3.3-11"
+  ],
+  "kinds": [
+   "correction",
+   "reworded"
+  ],
+  "why": "The coordinate is defined as a summand of Proposition~\\ref{p:Pn-class}, so the formula stands once. Its framing factor has the index of the summand; printed is $y_{i,\\alpha}$ for $y_{i,\\alpha_i}$.",
+  "full": [
+   "3.3-22"
+  ]
+ },
+ "3.3-8": {
+  "from": [
+   "o3.3-12"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Adds why the $u_{i,\\alpha}$ are coordinates, and the relation to the superpotential $\\mathcal W$ of Theorem~\\ref{trivialization-intro}.",
+  "full": [
+   "3.3-21",
+   "3.3-23",
+   "3.3-24"
+  ]
+ },
+ "3.3-9": {
+  "from": [
+   "o3.3-13"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The operator is written $r_{\\mathbf 1}$.",
+  "full": [
+   "3.3-25",
+   "3.3-26"
+  ]
+ },
+ "3.3-10": {
+  "from": [
+   "o3.3-14"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The printed proof says that the orbit is a point, which gives one term with denominator $1$. The reason why the numerator is $1$ is added.",
+  "full": [
+   "3.3-27"
+  ]
+ },
+ "3.4-1": {
+  "from": [
+   "o3.4-1"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Describes the points of the pulled-back space and the action of $W$, and says how the space with framing is related to $\\mathcal M^\\times(\\Gamma,\\vec d)$. The parameter in $T_F$ is written $a$; the paper writes $\\beta$, which is also an index.",
+  "full": [
+   "3.4-1",
+   "3.4-2",
+   "3.4-3"
+  ]
+ },
+ "3.4-2": {
+  "from": [
+   "o3.4-3"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The hyperplanes are those of Definition~\\ref{def:1.1}, so only their three functions are given.",
+  "full": [
+   "3.4-4",
+   "3.4-5"
+  ]
+ },
+ "3.4-3": {
+  "from": [
+   "o3.4-2",
+   "o3.4-3"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Adds the equations near each hyperplane, from which the fibers can be read off. The paper announces a description of the fibers before its list of hyperplanes.",
+  "full": [
+   "3.4-6",
+   "3.4-8"
+  ]
+ },
+ "3.4-4": {
+  "from": [
+   "o3.4-4"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The sources of the three equations are added. For $\\mathcal M^\\times(\\Gamma,\\vec d)$ the fibers do not change over the framing hyperplanes; they are removed all the same, because a coordinate $u_{i,\\alpha}$ vanishes there.",
+  "full": [
+   "3.4-7",
+   "3.4-8",
+   "3.4-9"
+  ]
+ },
+ "3.4-5": {
+  "from": [
+   "o3.4-5"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The part over $T_O$ is defined and marked by the subscript $O$, as in Section 1; the paper writes a superscript $O$ here. Over $T_O$ the function $r_{\\mathbf 1}$ has no zeros, so removing its zero set changes nothing, and the statement says so before it gives the ring.",
+  "full": [
+   "3.4-10"
+  ]
+ },
+ "3.4-6": {
+  "from": [
+   "o3.4-6",
+   "o3.4-7"
+  ],
+  "kinds": [
+   "reworded",
+   "added step",
+   "correction"
+  ],
+  "why": "The ring displayed in the printed proof is that of the pulled-back space; the tilde of $\\widetilde{\\mathcal M}^\\times$ is missing there by a misprint. The superscript $O$ refers there to the hyperplanes of the pair $(G,N_B)$. Here the space is restricted to the smaller set $T_O$ at once, and the framing hyperplanes are removed too.",
+  "full": [
+   "3.4-11",
+   "3.4-12",
+   "3.4-13"
+  ]
+ },
+ "3.5-1": {
+  "from": [
+   "o3.5-1"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "States what transverse means, in the form that the proof uses. At a root hyperplane the difference of the two coordinates has no sign on $C$, so the condition is on its square.",
+  "full": [
+   "3.5-1",
+   "3.5-2"
+  ]
+ },
+ "3.5-2": {
+  "from": [
+   "o3.5-2"
+  ],
+  "kinds": [
+   "correction",
+   "reworded"
+  ],
+  "why": "The printed condition (0) concerns only points over $C_O$. It leaves $\\Phi_u$ free at the other sheets over a point where the curve meets a hyperplane, and then some $\\Phi_u$ come from no lift. Example: $d=2$, $m=1$, $y_1=a(1+t)$, $y_2=3a$ for $|t|<1$, $\\Phi_u=t$ on the first sheet and $t^5$ on the second. The conditions are now those of Theorem~\\ref{cylindrical model intro}. The hypotheses on $\\Gamma$, $a$ and the boundary of $C$ and the description of the bijection are added.",
+  "full": [
+   "3.5-3"
+  ]
+ },
+ "3.5-3": {
+  "from": [
+   "o3.5-7"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The idea of the printed proof in two sentences.",
+  "full": [
+   "3.5-4"
+  ]
+ },
+ "3.5-4": {
+  "from": [
+   "o3.5-3"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The sheaf argument in terms of extensions over a point: lifts and maps $\\Phi_u$ are determined over $C_O$, so extensions are unique and can be found locally.",
+  "full": [
+   "3.5-21"
+  ]
+ },
+ "3.5-5": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The printed proof compares the spaces over $T$, while $C$ is mapped to $T/W$, and at a root hyperplane this map has no local lift to $T$. The passage from one to the other is added.",
+  "full": [
+   "3.5-12",
+   "3.5-13",
+   "3.5-15"
+  ]
+ },
+ "3.5-6": {
+  "from": [
+   "o3.5-6"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The point $\\tilde p$ of $T$ over the image of $p$ is the lift that the printed proof chooses. Its stabilizer is now taken into account.",
+  "full": [
+   "3.5-14",
+   "3.5-22"
+  ]
+ },
+ "3.5-7": {
+  "from": [
+   "o3.5-4"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The simplified quiver of the printed proof is named for each type of hyperplane, and its Coulomb branch is the space without framing. A framing hyperplane is not a hyperplane of $(G,N_B)$, so the chart there is item 1 of Proposition 2.15 for this pair, and no parameter is needed. The chart is written as a product over the torus $T'$ of the small quiver and commutes with the exchange $\\sigma$ of the two coordinates.",
+  "full": [
+   "3.5-23",
+   "3.5-24",
+   "3.5-25"
+  ]
+ },
+ "3.5-8": {
+  "from": [
+   "o3.5-5",
+   "o3.5-6",
+   "o3.5-7"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The ratio of the two functions $u$ is the product of the factors that belong to the other hyperplanes. It is a function on $S$, where the zeros and poles are measured. The sheets that take no part in the collision give the corrected condition (0). The notation $Q$, $u_{i,a}$, $U_p$ of the printed text is replaced by $\\Gamma$, $u_{k,\\gamma}$, $V$.",
+  "full": [
+   "3.5-26",
+   "3.5-27",
+   "3.5-28",
+   "3.5-29",
+   "3.5-30"
+  ]
+ },
+ "3.5-9": {
+  "from": [
+   "o3.5-7"
+  ],
+  "kinds": [
+   "added step",
+   "reference made exact"
+  ],
+  "why": "The first computation that the paper leaves to the reader. The printed proof refers to Example 3.3, whose space includes the framing. The space of the theorem is its open subset $\\{r_1\\neq0\\}$, by Proposition 3.6, and the lifts are computed there. The lift $r_1=t$, $r_{-1}=1$ over $y=a/(1-t)$, which meets $\\{r_1=0\\}$, does not satisfy condition (2).",
+  "full": [
+   "3.5-5",
+   "3.5-6",
+   "3.5-7",
+   "3.5-31"
+  ]
+ },
+ "3.5-10": {
+  "from": [
+   "o3.5-7"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The second computation. The orders of vanishing add up to one, which gives the two kinds of lift. The pair of orders $(2,-1)$ is not a lift. Condition (3) of this theorem excludes it, as printed; the printed condition (3) of Theorem 1.5, a simple zero of the product, allows it.",
+  "full": [
+   "3.5-8",
+   "3.5-9",
+   "3.5-10",
+   "3.5-11",
+   "3.5-31"
+  ]
+ },
+ "3.5-11": {
+  "from": [
+   "o3.5-7"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The third computation. Example 3.4 gives the ring of $\\mathcal M^\\times$, which consists of invariants; the computation needs the space before the quotient, whose equation is that of the root chart in Section 3.4.",
+  "full": [
+   "3.5-16",
+   "3.5-17",
+   "3.5-18",
+   "3.5-19",
+   "3.5-20"
+  ]
+ }
+}

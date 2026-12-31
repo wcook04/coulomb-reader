@@ -1,0 +1,3120 @@
+{
+ "8-1": {
+  "topic": "space",
+  "points": [
+   {
+    "lead": "What the root divisor adds.",
+    "words": "put back the root divisor",
+    "text": "The root divisor is the locus where two black points of one vertex coincide. In Section 7 it was removed, so no triangle could meet it. Now there are additional triangles, and each meeting with the root divisor gives a factor $\\hbar$. They account for the terms with $\\hbar$ in the relations of <a class=\"ref\" href=\"#/1-4\">Figure 1</a>, for example when a dot passes a crossing of two strands of equal label.",
+    "lean": {
+     "name": "Coulomb.rootNo",
+     "says": "For a disk, the number of points of the open disk at which two black points of one vertex coincide.",
+     "differs": "The paper counts these points with multiplicity. For the transverse disks to which Lean applies this number, all multiplicities are $1$."
+    },
+    "originalWords": {
+     "o8-1": "with no divisor removed"
+    }
+   },
+   {
+    "lead": "What the identification is used for.",
+    "words": "with their diagrams",
+    "text": "Section 8 speaks of the crossings of an intersection point and means those of its diagram. For a fixed wrapping, each point is sent to its diagram. This embeds the space spanned by the points in the space spanned by all diagrams, because different points have different diagrams. So the number of crossings, which is defined for diagrams, also gives a filtration on the spaces of the Floer theory.",
+    "lean": {
+     "name": "Coulomb.MeetsAt",
+     "says": "What it means that a point has a given diagram: the arguments of $y$ on the two curves differ by $2\\pi$ times the number of turns, and those of $u$ by $-2\\pi$ times the number of dots.",
+     "differs": "Lean uses the diagram itself as the name of the point, as the passage does. Section 5.3 defines the diagram by a path through the point."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Does the diagram determine the morphism that a point defines?",
+    "html": "For $\\hbar\\ne0$ it does so only up to terms with fewer crossings. Points with the same diagram in two different wrappings can define morphisms that differ by multiples of $\\hbar$ of diagrams with fewer crossings of equal labels. <a class=\"ref\" href=\"#/8.2-1\">Section 8.2</a> has an example: one crossing with a dot."
+   },
+   {
+    "q": "How can strands of one vertex cross if their black points may not coincide?",
+    "html": "A crossing only means that the two black points have the same angle. They coincide if their distances from $0$ agree as well, and the diagram does not show these distances. The diagram records a path that runs inside the two Lagrangians, and there black points of one vertex never coincide. So where two strands cross, the two points have the same angle and different distances from $0$."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\MCB(\\Gamma,\\vec d)",
+    "id": "1-11",
+    "meaning": "The multiplicative Coulomb branch, the space that contains the Lagrangians $\\mathcal T_c$."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the root divisor."
+   },
+   {
+    "symbol": "\\tcal^w_{c_1}>\\tcal^w_{c_2}",
+    "id": "5.3-3",
+    "meaning": "The first Lagrangian is wrapped further than the second."
+   }
+  ],
+  "uses": [
+   {
+    "id": "7-6",
+    "why": "Theorem 7.1 determines the products for $\\hbar=0$, that is, the triangles that avoid the root divisor."
+   },
+   {
+    "id": "1.2-8",
+    "why": "For triangles that meet the root divisor the proof assumes transversality and gluing, as stated in Remark 1.7a(1)."
+   },
+   {
+    "id": "5.3-14",
+    "why": "Proposition 5.10 says that intersection points of two wrapped versions have different diagrams, and that every diagram occurs after enough wrapping."
+   },
+   {
+    "id": "5.3-12",
+    "why": "The strand diagram of an intersection point is defined there."
+   }
+  ]
+ },
+ "8-2": {
+  "topic": "strands",
+  "points": [
+   {
+    "lead": "No canonical basis of diagrams.",
+    "words": "the order of dots and crossings",
+    "text": "Let $s$ be a crossing of two strands of equal label, and let $t_1$ and $t_2$ be a dot on the left and on the right strand. By relation (f) of <a class=\"ref\" href=\"#/1-4\">Figure 1</a>, $t_1\\circ s$ and $s\\circ t_2$ differ by $\\hbar\\cdot\\mathrm{id}$. Both have one crossing and one dot on the same strand, so they have the same weighted diagram. A basis therefore needs a rule for the places of dots, unless $\\hbar=0$.",
+    "lean": {
+     "name": "Coulomb.linearIndependent_taut",
+     "says": "Over a domain with $\\eta$ and $\\hbar$ different from $0$, choose for every weighted taut diagram a way to draw it with all dots at the bottom. The resulting morphisms of KLRW are linearly independent.",
+     "differs": "This is one half of the statement that such a choice gives a basis. <a class=\"ref\" href=\"#/4.4-5\">Proposition 4.9a</a> also shows that they span, and it puts the dots at the top."
+    },
+    "originalWords": {
+     "o8-2": "there is no longer an isomorphism"
+    }
+   },
+   {
+    "lead": "The same difficulty for intersection points.",
+    "words": "continuation maps can add terms",
+    "text": "A continuation map compares the intersection points of one wrapping with those of a further one. It is the product with one fixed intersection point of two wrapped versions of the same Lagrangian, the point whose diagram is the identity. So it counts triangles, and some of these can meet the root divisor. Their outputs have the factor $\\hbar$ and fewer crossings. So the image of a point can contain points with other diagrams.",
+    "lean": {
+     "name": "Coulomb.MainTheoremFor.continuation_topCoeff",
+     "says": "Assume the main theorem over a domain with $\\eta,\\hbar\\ne0$, and count triangles with the signs that occur in it. Then two combinations of points related by continuation maps have the same coefficients at the diagrams with the largest number of crossings of equal labels that occurs in them.",
+     "differs": "The passage says which terms can change. Lean says which terms cannot change, as a consequence of the main theorem."
+    }
+   },
+   {
+    "lead": "What replaces the two isomorphisms.",
+    "words": "the recognition criterion",
+    "text": "Let a functor send $\\fcal_k$ to $\\fcal_k$ for every $k$, and let it be bijective on each quotient $\\fcal_k/\\fcal_{k-1}$. Then it is bijective on morphisms. It is injective, because the part with the most crossings has a nonzero image in the quotient. It is surjective, because one can match the terms with the most crossings, subtract, and treat the remainder in the same way. This ends, since the remainder has fewer crossings.",
+    "lean": {
+     "name": "Coulomb.filtered_comparison",
+     "says": "Assume for a linear map of filtered modules: an element whose image lies one step lower lies there itself, and every element is an image up to the previous step. If the filtrations start with zero and exhaust the modules, the map is bijective.",
+     "differs": "This is the linear algebra behind Proposition 4.13. The categories, the functor and the comparison of the quotients are not part of the statement."
+    },
+    "originalWords": {
+     "o8-3": "the recognition principle of Proposition 4.13"
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Why is a functor needed if the graded categories already agree?",
+    "html": "Two different categories can have the same associated graded category. For example, the difference $t_1\\circ s-s\\circ t_2=\\hbar\\cdot\\mathrm{id}$ has no crossing. So it is zero in the quotient $\\fcal_1/\\fcal_0$, and the graded category would be the same with $-\\hbar$ or $0$ in place of $\\hbar$. The functor is defined on the actual morphisms, so the relations have to be checked with these terms."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\pcal(c_1,c_2)",
+    "id": "4.1-4",
+    "meaning": "The set of weighted taut diagrams from $c_1$ to $c_2$, up to isotopy and triple-point moves."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1-4",
+    "meaning": "The formal parameter of the correction terms in relations (d) to (g)."
+   },
+   {
+    "symbol": "s",
+    "id": "8.1-3",
+    "meaning": "The diagram with one crossing of two black strands of equal label."
+   },
+   {
+    "symbol": "t_1",
+    "id": "8.1-3",
+    "meaning": "A dot on the left strand."
+   },
+   {
+    "symbol": "t_2",
+    "id": "8.1-3",
+    "meaning": "A dot on the right strand."
+   },
+   {
+    "symbol": "\\mathrm{id}",
+    "id": "8.1-3",
+    "meaning": "The diagram with two vertical strands and no dots."
+   },
+   {
+    "symbol": "\\fcal_k",
+    "id": "4.4-2",
+    "meaning": "The span of the diagrams with at most $k$ crossings between black strands of equal label."
+   }
+  ],
+  "uses": [
+   {
+    "id": "4.4-5",
+    "why": "Proposition 4.9a gives a basis of the morphisms in KLRW after a choice of one drawing for each diagram."
+   },
+   {
+    "id": "4.5-10",
+    "why": "Proposition 4.13 lists what has to be shown for a functor out of KLRW to be an equivalence."
+   }
+  ]
+ },
+ "8-3": {
+  "topic": "space",
+  "points": [
+   {
+    "lead": "Why the discriminant vanishes only to first order.",
+    "words": "vanishes to first order",
+    "text": "For two black points the discriminant is $(y_1-y_2)^2$, which has a double zero as a function of the ordered pair. An unordered pair has the coordinates $e_1=y_1+y_2$ and $e_2=y_1y_2$, and there the discriminant is $e_1^2-4e_2$. Its derivative with respect to $e_2$ is $-4$, so its zeros have order one. For $d_i>2$ only two positions come together near a general point of $\\Delta_i$, and the other factors are not zero.",
+    "lean": {
+     "name": "Coulomb.rootFn",
+     "says": "For a disk, the product over all vertices $i$ of the discriminants of the monic polynomials whose roots are the positions $y_{i,\\alpha}$.",
+     "differs": "The text uses $h_i$, which differs from the discriminant by a factor without zeros. That the zero has order one along $\\Delta_i$ is not part of the definition in Lean."
+    }
+   },
+   {
+    "lead": "One factor $\\hbar$ for each meeting.",
+    "words": "vanishes exactly along $H_{root}$",
+    "text": "A disk is counted with the weight $\\eta^m\\hbar^r$, where $m$ and $r$ are its intersection numbers with the matter divisor and the root divisor. Since $\\prod_ih_i$ vanishes to first order along $H_{root}$, the number $r$ is the number of zeros of this function on the disk, counted with multiplicity. So each transverse meeting of two black points of one vertex gives exactly one factor $\\hbar$.",
+    "lean": {
+     "name": "Coulomb.IsTransverse",
+     "says": "The product of the equations of the two divisors, as a function on the disk, has only simple zeros in the open disk. So the disk meets the divisors transversely, and at different points.",
+     "differs": "The text describes the root divisor. Lean describes the disks for which each meeting counts once, and it treats the root divisor and the matter divisor together in one equation."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "What is the invertible factor?",
+    "html": "It is $\\pm\\prod_\\alpha y_{i,\\alpha}^{1-d_i}$. Two black points $a$ and $b$ of vertex $i$ contribute $(1-y_a/y_b)(1-y_b/y_a)=-(y_a-y_b)^2/(y_ay_b)$ to $h_i$. The numerator is the factor of the discriminant, and the denominator has no zeros because all positions lie in $\\C^*$. Each $y_{i,\\alpha}$ occurs in $d_i-1$ pairs, which gives the exponent."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "h_i",
+    "id": "7-3",
+    "meaning": "The function that vanishes where two black points of vertex $i$ coincide."
+   },
+   {
+    "symbol": "\\Delta_i",
+    "id": "8-3",
+    "meaning": "The set of unordered lists of $d_i$ positions in which two positions coincide."
+   },
+   {
+    "symbol": "\\Sym^{d_i}\\C^*_y",
+    "id": "1.1.2-1",
+    "meaning": "The space of unordered lists of $d_i$ positions in $\\C^*$."
+   },
+   {
+    "symbol": "H_{root}",
+    "id": "8-3",
+    "meaning": "The root divisor, where two black points of one vertex coincide."
+   },
+   {
+    "symbol": "y_{i,\\alpha}",
+    "id": "1.1.1-1",
+    "meaning": "The position in $\\C^*$ of black point number $\\alpha$ of vertex $i$."
+   },
+   {
+    "symbol": "d_i",
+    "id": "1-2",
+    "meaning": "The number of black points of vertex $i$."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the root divisor."
+   }
+  ],
+  "uses": [
+   {
+    "id": "7-3",
+    "why": "The function $h_i$ is defined there as a product over ordered pairs of black points of vertex $i$."
+   }
+  ]
+ },
+ "8-4": {
+  "topic": "floer",
+  "points": [
+   {
+    "lead": "The target of the main theorem.",
+    "words": "The category $\\acal$",
+    "text": "The category $\\acal$ is what the main theorem compares with $\\mathrm{KLRW}$. Its morphisms are combinations of intersection points in the limit over wrappings, and its product counts triangles with their weights and signs. That $\\acal$ is a full subcategory of the usual partially wrapped Fukaya category is a separate statement, which the theorem does not use (<a class=\"ref\" href=\"#/1.2-8\">Remark 1.7a</a>).",
+    "lean": {
+     "name": "Coulomb.IsWrappedModel",
+     "says": "What it means that a linear category with objects $\\tcal_c$ is computed by intersection points and triangles: products are the weighted counts, and two combinations of points that define the same morphism are connected by a chain of continuation maps.",
+     "differs": "This is a description of $\\acal$ as a list of properties. The text constructs $\\acal$ as a limit. Lean does not construct a category with these properties."
+    },
+    "originalWords": {
+     "o8-4": "be a full subcategory of the Fukaya category"
+    }
+   },
+   {
+    "lead": "Why the product is strictly associative.",
+    "words": "$\\mu_k=0$ for $k\\ne2$",
+    "text": "In a Fukaya category the operation $\\mu_k$ with $k$ inputs changes the degree by $2-k$. In general $\\mu_2$ is associative only up to terms that are built from the differential $\\mu_1$ and $\\mu_3$ together. All intersection points have degree $0$, so $\\mu_1$ and $\\mu_3$ vanish. Hence no cohomology has to be taken, and $\\mu_2$ is an associative product, as in an ordinary category.",
+    "lean": {
+     "name": "Coulomb.operation_zero_of_degree",
+     "says": "In a graded complex vector space that is zero outside degree $0$, every element of degree $2-k$ with $k\\ne2$ is zero.",
+     "differs": "This is the argument for $\\mu_k=0$. That the intersection points have degree $0$ is computed in the text from the volume form, which this statement does not contain."
+    }
+   },
+   {
+    "lead": "What the constant disks are needed for.",
+    "words": "There are no holomorphic spheres",
+    "text": "For associativity one follows families of disks with four marked points to their ends. In general a sphere, or a disk with boundary on one Lagrangian, can split off there and give an additional term. Here all of these are constant. As all degrees are $0$, each end is then a pair of triangles. The pairs are the two ways to place the brackets in a product of three factors, and the ends of a family cancel.",
+    "lean": {
+     "name": "Coulomb.RegularTriple",
+     "says": "Three Lagrangians, each wrapped further than the next, are in general position: only constant disks with two corners exist, all triangles meet the divisors transversely, and no triangle has a nonzero first-order deformation.",
+     "differs": "This is a form of transversality for triangles, as a definition. The families of disks with four marked points and their ends are not in Lean. For disks that meet the root divisor the text assumes that gluing holds."
+    }
+   },
+   {
+    "lead": "The volume form at the root divisor.",
+    "words": "extends over $H_{root}$ without zeros or poles",
+    "text": "Let two black points of one vertex meet, and put $w=y_1-y_2$ and $g=(x_1-x_2)/w$, where $x_1$ and $x_2$ are their coordinates on the dual torus. By <a class=\"ref\" href=\"#/3.2-6\">Example 3.4</a> $g$ is regular, and near the divisor $x_1+x_2$, $y_1+y_2$, $g$ and $w^2$ are coordinates. Up to an invertible factor the volume form is $dx_1\\wedge dx_2\\wedge dy_1\\wedge dy_2$. Since $d(x_1-x_2)\\wedge dw=w\\,dg\\wedge dw=\\frac12\\,dg\\wedge d(w^2)$, it has no zero and no pole there."
+   }
+  ],
+  "rows": [
+   {
+    "q": "Why is a disk in $\\C^*$ with boundary on one curve constant?",
+    "html": "Lift the disk to the universal cover $\\C$. Its boundary then lies on an arc of one lift of the curve. The complement of an arc in the plane is connected and unbounded. If the disk covered a point outside the arc, it would therefore cover the whole complement, because by the open mapping theorem its image can end only at the arc. But the image is bounded. So it lies in the arc, and a holomorphic map with this property is constant."
+   },
+   {
+    "q": "Why do $\\delta_{matter}$ and the $h_i$ have no zeros on such a disk?",
+    "html": "Their boundary values make no turn around $0$. The boundary of the disk is a loop in $\\tcal^w_c$, and there the functions have no zeros, because $\\tcal^w_c$ lies over $T_O/W$. As $\\tcal^w_c$ is contractible, the loop can be shrunk to a point inside it. The number of turns around $0$ does not change on the way, so it is $0$. By the argument principle it is also the number of zeros on the disk."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\acal",
+    "id": "8-4",
+    "meaning": "The category with the objects $\\mathcal T_c$ whose products count triangles with the factors $\\eta$ and $\\hbar$."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the root divisor."
+   },
+   {
+    "symbol": "H_{root}",
+    "id": "8-3",
+    "meaning": "The root divisor, where two black points of one vertex coincide."
+   },
+   {
+    "symbol": "H_{matter}",
+    "id": "7-2",
+    "meaning": "The matter divisor, where a black point meets a red point of its vertex or a black point across an arrow."
+   },
+   {
+    "symbol": "H",
+    "id": "7.2.3-5",
+    "meaning": "A chosen part of the matter divisor that fixes signs. Its closure is used here because disks may now cross the root divisor."
+   },
+   {
+    "symbol": "\\mu_k",
+    "id": "5.2-2",
+    "meaning": "The operation with $k$ inputs that counts disks with $k+1$ marked points on the boundary."
+   },
+   {
+    "symbol": "HW",
+    "id": "5.3-7",
+    "meaning": "The space of morphisms: the limit of the spaces $CF$ when the first Lagrangian is wrapped further and further."
+   },
+   {
+    "symbol": "CF",
+    "id": "5.2-2",
+    "meaning": "The free module over $\\C[\\eta,\\hbar]$ with intersection points of the two Lagrangians as a basis. Section 8 takes only those allowed as inputs."
+   },
+   {
+    "symbol": "\\MCB(\\Gamma,\\vec d)",
+    "id": "1-11",
+    "meaning": "The multiplicative Coulomb branch, the space that contains the Lagrangians $\\mathcal T_c$."
+   },
+   {
+    "symbol": "\\delta_{matter}",
+    "id": "7-2",
+    "meaning": "The product of one factor for each pair of points that can meet on the matter divisor. It is zero exactly there."
+   },
+   {
+    "symbol": "h_i",
+    "id": "7-3",
+    "meaning": "The function that vanishes where two black points of vertex $i$ coincide."
+   },
+   {
+    "symbol": "T^\\vee\\times T_O",
+    "id": "1.1.1-4",
+    "meaning": "The part of $T^\\vee\\times T$ over the positions without collisions of interacting points."
+   }
+  ],
+  "uses": [
+   {
+    "id": "5.3-7",
+    "why": "Definition 5.9b describes morphisms as a limit over wrappings and products as counts of triangles."
+   },
+   {
+    "id": "8-3",
+    "why": "The root divisor is the zero locus of the functions $h_i$ described there, and the exponent of $\\hbar$ counts these zeros on a disk."
+   },
+   {
+    "id": "3.2-6",
+    "why": "Example 3.4 gives the regular functions near a point where two black points of one vertex meet."
+   },
+   {
+    "id": "1.2-8",
+    "why": "Remark 1.7a states the transversality and gluing that the associativity of the product needs when disks meet the root divisor."
+   }
+  ]
+ },
+ "8-5": {
+  "topic": "floer",
+  "points": [
+   {
+    "lead": "Why $u$ stays away from $0$.",
+    "words": "by more turns than",
+    "text": "Consider a long strip of the disk between two Lagrangians, without zeros or poles of $u$. Toward the output the mean of $\\log|u|$ changes at the rate $\\arg u$ on the first Lagrangian minus $\\arg u$ on the other. Extra clockwise turns of the first Lagrangian near $u=0$ lower this rate, and each dot adds $2\\pi$. With more turns than dots the rate is negative, so a small $|u|$ would decrease without end. But at the output $u\\ne0$.",
+    "lean": {
+     "name": "Coulomb.strip_mean_slope",
+     "says": "Let $F$ be holomorphic on a rectangle of height $1$, and let $\\operatorname{Im}F$ on the upper side exceed that on the lower side by a constant $\\theta$. Then the mean of $\\operatorname{Re}F$ over vertical segments changes at the rate $\\theta$.",
+     "differs": "With $F=\\log u$ this is the rate in the argument. That it is negative for small $|u|$ follows from the wrapping and is not in Lean."
+    }
+   },
+   {
+    "lead": "How one sheet can get all the weight.",
+    "words": "Sheets can exchange weight",
+    "text": "A sheet of the covering $S$ follows one black point. Over a strip of the disk it has a weight, which is the number of dots if the strip ends at a corner. Where two black points of one vertex meet, a loop around the branch point leads from one sheet to the other. So beyond this point the inputs determine only the sum of the two weights. In the worst case one sheet has all of it.",
+    "lean": {
+     "name": "Coulomb.IsGenerator",
+     "says": "A point is allowed as an input if, near $u=0$, the first Lagrangian is turned clockwise relative to the second by more than $n$ turns, for any two strands of equal label. Here $n$ is the number of dots and crossings of its diagram.",
+     "differs": "The number $n$ bounds the dots of all strands together, so it covers the exchange described in the text. It is larger than the bound $M(p)-1$ in Definition 8.0a(1), because all crossings are counted fully."
+    }
+   },
+   {
+    "lead": "Why $u$ stays bounded.",
+    "words": "must stay in a compact part",
+    "text": "A single $u_{i,\\alpha}$ has a pole where two black points of vertex $i$ meet, but in the sum the poles cancel. On the boundary large values of $u$ lie in the narrow sector $0\\le\\arg u\\lt\\epsilon$ and cannot cancel, so one large value makes a large sum. At $u=\\infty$ the first Lagrangian has the larger argument. This makes the mean of the logarithm of a large sum grow toward the output. But at the output the sum is finite.",
+    "lean": {
+     "name": "Coulomb.uRat_add_mem_root",
+     "says": "For two black points of one vertex, the sum of their coordinates $u$ is a regular function near the general points at which the two positions coincide. Each of the two coordinates may have a pole there.",
+     "differs": "This is the cancellation of the poles. The estimate on the boundary and the growth toward the output are not in Lean."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Why is it not enough to wrap the first Lagrangian far, as in Section 7?",
+    "html": "This adds turns between the first Lagrangian and the other two, but not between the second and the third. Near the second input the disk is a strip between these two. In Section 7 each sheet over this strip has the weight of its strand, and there are enough turns for it, because the input is an intersection point. If the disk meets the root divisor near this input, one sheet can get more weight. So the second and the third Lagrangian need enough turns as well."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "u_{i,\\alpha}",
+    "id": "1.1.1-5",
+    "meaning": "The coordinate on the fibre of the Coulomb branch that belongs to black point number $\\alpha$ of vertex $i$."
+   },
+   {
+    "symbol": "\\epsilon",
+    "id": "5.3-1",
+    "meaning": "The angle of the stop, a small positive number. Curves in $\\C^*_u$ may not turn past it at $u=\\infty$."
+   },
+   {
+    "symbol": "\\MCB(\\Gamma,\\vec d)",
+    "id": "1-11",
+    "meaning": "The multiplicative Coulomb branch, the space that contains the Lagrangians $\\mathcal T_c$."
+   },
+   {
+    "symbol": "S",
+    "id": "1.1.2-3",
+    "meaning": "The covering of the disk whose points over $z$ are the black points of all vertices at $z$."
+   },
+   {
+    "symbol": "u",
+    "id": "1.1.1-5",
+    "meaning": "The coordinates on the fibre of the Coulomb branch, one for each black point."
+   }
+  ],
+  "uses": [
+   {
+    "id": "5.3-5",
+    "why": "The standard sequence fixes how far the curves are turned at $u=0$ and at $u=\\infty$."
+   },
+   {
+    "id": "6-5",
+    "why": "The $q$-degrees of the different kinds of crossings are listed there."
+   }
+  ]
+ },
+ "8-6": {
+  "topic": "floer",
+  "points": [
+   {
+    "lead": "What $M(p)$ bounds.",
+    "words": "Let $M(p)$ be the total weight",
+    "text": "A product can have more dots than its two factors together. Each meeting with the matter divisor adds one dot and removes two crossings of $q$-degree $\\frac12$. These are crossings of a black strand with a red strand of its label, or with a black strand whose vertex is joined to its own by an arrow. So each counts as half a dot, and the output has at most $M(p)+M(p')$ dots.",
+    "lean": {
+     "name": "Coulomb.WDiag.size",
+     "says": "For a weighted diagram, the total number of dots plus the number of all crossings, of black strands with each other and with red strands.",
+     "differs": "The text counts only crossings of $q$-degree $\\frac12$, and each of them with the factor $\\frac12$. So the number in Lean is at least $M(p)$."
+    }
+   },
+   {
+    "lead": "Where the bound $M(p)-1$ comes from.",
+    "words": "by more than $M(p)-1$ turns",
+    "text": "Near the corner $p$ a disk can meet the root divisor only if a crossing of equal labels of $p$ is lost there. Then dots can move between strands, and at worst one strand gets all of them. The pole of $u$ at the meeting uses up one turn, so at most $M(p)-1$ dots remain. The estimate for small $|u|$ in <a class=\"ref\" href=\"#/8-5\">the paragraph on wrapping</a> needs more turns between the two Lagrangians than this strand has dots.",
+    "lean": {
+     "name": "Coulomb.IsGenerator",
+     "says": "The point is an intersection point, and for any two strands of equal label the first Lagrangian is turned clockwise near $u=0$ by more than $n$ turns relative to the second. Here $n$ is the number of dots and crossings of the diagram.",
+     "differs": "The condition in Lean is stronger. It is required for every point, also without crossings of equal labels, and all crossings are counted fully."
+    }
+   },
+   {
+    "lead": "The smallest product with a condition.",
+    "words": "by more than $M(p)+M(p')$ turns",
+    "text": "Let a black strand cross a red strand of its label in $p$ and return in $p'$. Neither diagram has a dot, but $p'\\circ p$ is $\\eta$ times the vertical strand with one dot. A point with one dot exists only if the outer Lagrangians differ by more than one turn at $u=0$. With fewer turns this point does not exist, and the product would be counted as $0$. Here $M(p)+M(p')=\\frac12+\\frac12=1$, so (2) is exactly this requirement.",
+    "lean": {
+     "name": "Coulomb.wt_eq_add_matterNo",
+     "says": "For one black point and any number of red points: the number of dots of the output of a triangle is the sum of those of the inputs, plus the number of points where the triangle meets the matter divisor.",
+     "differs": "In the example the triangle meets the matter divisor once, so the output has one dot. The condition on the number of turns is not part of this theorem."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Can an intersection point exist and not belong to $CF$?",
+    "html": "Yes. Let two black strands of equal label cross once, with two dots on each and no other strands. The point exists as soon as the two Lagrangians differ by more than two turns at $u=0$, because each strand needs turns only for its own two dots. But $M(p)=4$, so the point belongs to $CF$ only if they differ by more than three turns."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "M(p)",
+    "id": "8-6",
+    "meaning": "The number of dots of $p$ plus half the number of its crossings of $q$-degree $\\frac12$, the kinds of crossing in relations (b) and (c)."
+   },
+   {
+    "symbol": "q",
+    "id": "6-5",
+    "meaning": "The grading in which a dot has degree $1$ and a crossing of equal labels degree $-1$."
+   },
+   {
+    "symbol": "CF",
+    "id": "8-6",
+    "meaning": "The free module over $\\C[\\eta,\\hbar]$ with intersection points of the two Lagrangians as a basis. Section 8 takes only those that satisfy (1)."
+   }
+  ],
+  "uses": [
+   {
+    "id": "6-5",
+    "why": "The $q$-degrees of dots and of the different kinds of crossings are listed there."
+   },
+   {
+    "id": "8-5",
+    "why": "The reason for wrapping by more turns than the weights of the sheets is given there."
+   }
+  ]
+ },
+ "8-7": {
+  "topic": "floer",
+  "points": [
+   {
+    "lead": "No diagram is lost.",
+    "words": "Further wrapping achieves both conditions",
+    "text": "The number $M(p)$ depends only on the diagram, while the number of turns between the two Lagrangians at $u=0$ grows without bound when the first Lagrangian is wrapped further. So every diagram satisfies the condition from some stage on. The condition only delays the stage at which a point is used, and the morphisms in the limit over all wrappings are the same as without it.",
+    "lean": {
+     "name": "Coulomb.exists_isGenerator",
+     "says": "For every weighted taut diagram there are two wrapped versions, the first wrapped further than the second, such that the diagram is an intersection point that satisfies the condition of Lean on its dots and crossings.",
+     "differs": "The text wraps the first Lagrangian further and further. Lean shows only that suitable wrapped versions exist, for its stronger condition."
+    }
+   },
+   {
+    "lead": "The number $M$ of an output.",
+    "words": "their $M$ is at most $M(p)+M(p')$",
+    "text": "Dots have $q$-degree $1$, crossings of equal labels $-1$, and the crossings that $M$ counts $\\frac12$. So $M$ is the $q$-degree plus the number of crossings of equal labels. In a product the $q$-degrees add up. One crossing of equal labels is lost for each of the $r$ meetings with the root divisor (<a class=\"ref\" href=\"#/8.1-6\">Lemma 8.1b</a>). So the output has $M=M(p)+M(p')-r$, and by (2) there are enough turns for it."
+   }
+  ],
+  "rows": [
+   {
+    "q": "Why is condition (1) satisfied when $M=0$?",
+    "html": "Condition (1) then asks that at $u=0$ the argument on the first curve exceeds that on the second by less than one full turn. At $u=\\infty$ both arguments lie between $0$ and $\\epsilon$. On the way to $u=0$ the first minus the second can pass multiples of $2\\pi$ only downwards, by the order of the two Lagrangians. So it stays below $2\\pi$. For an elementary crossing of equal labels $M$ is $0$, because the diagram has no dots and no crossing of $q$-degree $\\frac12$."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "M",
+    "id": "8-6",
+    "meaning": "The number $M(p)$ of an intersection point $p$: its dots plus half the number of its crossings of $q$-degree $\\frac12$."
+   },
+   {
+    "symbol": "CF",
+    "id": "8-6",
+    "meaning": "The free module over $\\C[\\eta,\\hbar]$ whose basis is the set of intersection points that satisfy the condition (1)."
+   },
+   {
+    "symbol": "q",
+    "id": "6-5",
+    "meaning": "The grading in which a dot has degree $1$ and a crossing of equal labels degree $-1$."
+   }
+  ],
+  "uses": [
+   {
+    "id": "8-6",
+    "why": "Definition 8.0a contains the two conditions and the number $M$."
+   },
+   {
+    "id": "6-13",
+    "why": "Proposition 6.0c says that products preserve the $q$-degree."
+   }
+  ]
+ },
+ "8.1-1": {
+  "topic": "strands",
+  "points": [
+   {
+    "lead": "Terms with fewer crossings are dropped.",
+    "words": "the same associated graded category",
+    "text": "Its morphisms of degree $k$ are combinations of diagrams with at most $k$ crossings of equal labels, up to combinations of diagrams with fewer than $k$. In a product only those terms remain that have as many of these crossings as the two factors together. For example, a crossing $s$ of equal labels and a dot have one crossing together. So in <a class=\"ref\" href=\"#/1-4\">relation (f)</a> the term $\\hbar\\cdot\\mathrm{id}$ becomes zero.",
+    "lean": {
+     "name": "Coulomb.CrossFiltration",
+     "says": "A combination of weighted diagrams lies in step $k$ if every diagram with a nonzero coefficient has at most $k$ crossings of black strands of equal label.",
+     "differs": "This is the filtration by crossings before the quotients are taken. The associated graded category is not part of this definition."
+    }
+   },
+   {
+    "lead": "Why the triangles of Section 7 are enough.",
+    "words": "filtered by crossings of equal labels",
+    "text": "A triangle that meets the root divisor $r$ times has an output with $r$ fewer crossings of equal labels than its two inputs together (<a class=\"ref\" href=\"#/8.1-6\">Lemma 8.1b</a>). So if terms with fewer crossings are dropped, only the triangles that avoid the root divisor remain. These are the triangles that Section 7 has counted.",
+    "lean": {
+     "name": "Coulomb.RootCount.top_iff",
+     "says": "Assume that (meetings with the root divisor) + (crossings of equal labels in the output) = (such crossings in the two inputs) for all triangles. Then a triangle has no meeting exactly if its output has as many such crossings as its inputs.",
+     "differs": "This is the comparison for one triangle. The formula that Lean assumes is Lemma 8.1b(2), summed over the vertices."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Is the comparison the same as setting $\\hbar=0$?",
+    "html": "No. If terms with fewer crossings are dropped, $\\hbar$ remains a variable, and $\\hbar$ times a diagram is not zero. Only those terms of a product disappear whose diagrams have fewer crossings of equal labels than the two factors together. In the terms that remain no crossing of equal labels is lost, so their coefficients do not contain $\\hbar$, and they are the same as in Section 7. This is why the results for $\\hbar=0$ can be used."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\acal",
+    "id": "8-4",
+    "meaning": "The category with the objects $\\mathcal T_c$ whose products count triangles with the factors $\\eta$ and $\\hbar$."
+   },
+   {
+    "symbol": "s",
+    "id": "8.1-3",
+    "meaning": "The diagram with one crossing of two black strands of equal label."
+   },
+   {
+    "symbol": "\\mathrm{id}",
+    "id": "8.1-3",
+    "meaning": "The diagram with two vertical strands and no dots."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the root divisor."
+   }
+  ],
+  "uses": [
+   {
+    "id": "4.4-2",
+    "why": "The filtration of KLRW by the number of crossings of equal labels is defined there."
+   },
+   {
+    "id": "8-4",
+    "why": "The category $\\acal$ is defined there."
+   }
+  ]
+ },
+ "8.1-2": {
+  "topic": "strands",
+  "points": [
+   {
+    "lead": "Why only equal labels are counted.",
+    "words": "count the crossings of two strands $(i)$",
+    "text": "Crossings with red strands and crossings of strands with different labels are left out, because the numbers have to measure the meetings with the root divisor, where two black points of one vertex coincide. A triangle loses one crossing of equal labels for each such meeting (<a class=\"ref\" href=\"#/8.1-6\">Lemma 8.1b</a>). A meeting with the matter divisor removes two crossings of the other kinds, and the numbers do not change.",
+    "lean": {
+     "name": "Coulomb.Diag.sameCross",
+     "says": "The sum, over all pairs of different black strands with the same vertex, of the number of times that the two strands cross.",
+     "differs": "This is $\\mathrm{cross}(D)$. The number $\\mathrm{cross}_i(D)$ for one vertex is a separate definition, `Coulomb.Diag.vertexCross`."
+    },
+    "originalWords": {
+     "o8.1-1": "total crossing number"
+    }
+   },
+   {
+    "lead": "What remains in the quotient.",
+    "words": "the total crossing number filtration is",
+    "text": "The quotient $\\mathrm{gr}_k=\\fcal_k/\\fcal_{k-1}$ has the diagrams with exactly $k$ crossings of equal labels as a basis. For $\\hbar\\ne0$ a diagram $D$ defines a morphism only after a choice, for example of the places of its dots. Two choices differ by terms such as $\\hbar E$, where the diagram $E$ has fewer crossings. Since $D+\\hbar E$ and $D$ have the same class in $\\mathrm{gr}_k$, each diagram stands for one well-defined element of the quotient.",
+    "originalWords": {
+     "o8.1-4": "associated graded"
+    }
+   },
+   {
+    "lead": "One bound for each vertex.",
+    "words": "For $\\vec k=(k_i)$",
+    "text": "The finer filtration bounds the number of crossings at each vertex separately. The bounds of two factors add up to bounds for their product, because a triangle can lose crossings of strands labelled $i$ but cannot create them (<a class=\"ref\" href=\"#/8.1-6\">Lemma 8.1b</a>). This holds for each vertex $i$ by itself. The comparison with KLRW in <a class=\"ref\" href=\"#/4.5-10\">Proposition 4.13</a> uses only the total number of crossings.",
+    "lean": {
+     "name": "Coulomb.VertexFiltration",
+     "says": "A combination of weighted diagrams satisfies the bounds $(k_i)$ if every diagram with a nonzero coefficient has at most $k_i$ crossings of strands labelled $i$, for all vertices $i$.",
+     "differs": "The definition is the one in the text, over any commutative ring. Lean states it as a condition on a combination, not as a submodule."
+    },
+    "originalWords": {
+     "o8.1-2": "increasing filtration"
+    }
+   },
+   {
+    "lead": "What the lowest step contains.",
+    "words": "the increasing filtration",
+    "text": "The step $\\fcal_0$ is spanned by the diagrams in which no two strands of equal label cross. They may still have dots, turns, and crossings with red strands or with strands of other vertices. If every vertex has at most one black point, $\\fcal_0$ contains all diagrams. In this case there is also no root divisor, and $\\hbar$ does not occur in any product.",
+    "lean": {
+     "name": "Coulomb.CrossFiltration",
+     "says": "A combination of weighted diagrams lies in step $k$ if every diagram with a nonzero coefficient has at most $k$ crossings of black strands of equal label.",
+     "differs": "This is $\\fcal_k$ of the text, over any commutative ring in place of $\\C[\\eta,\\hbar]$."
+    },
+    "originalWords": {
+     "o8.1-3": "crossing number filtration"
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Can two strands cross more than once in a taut diagram?",
+    "html": "Yes. For example, a strand that goes twice around the cylinder crosses a vertical strand twice. In a taut diagram two strands cross only as often as their ends and turns require. So the numbers $\\mathrm{cross}_i(D)$ can be computed from the ends and turns alone, and they do not depend on the drawing of $D$."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\pcal(c_1,c_2)",
+    "id": "4.1-4",
+    "meaning": "The set of weighted taut diagrams from $c_1$ to $c_2$, up to isotopy and triple-point moves."
+   },
+   {
+    "symbol": "\\mathrm{cross}_i(D)",
+    "id": "4.4-1",
+    "meaning": "The number of crossings between black strands labelled $i$."
+   },
+   {
+    "symbol": "\\mathrm{cross}(D)",
+    "id": "4.4-1",
+    "meaning": "The number of crossings between black strands of equal label."
+   },
+   {
+    "symbol": "\\fcal_{\\vec k}",
+    "id": "8.1-2",
+    "meaning": "The span of the diagrams with at most $k_i$ crossings between black strands labelled $i$, for every vertex $i$."
+   },
+   {
+    "symbol": "\\fcal_k",
+    "id": "8.1-2",
+    "meaning": "The span of the diagrams with at most $k$ crossings between black strands of equal label."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the root divisor."
+   },
+   {
+    "symbol": "\\mathrm{gr}_k",
+    "id": "8.1-2",
+    "meaning": "The quotient $\\fcal_k/\\fcal_{k-1}$, in which only diagrams with exactly $k$ crossings of equal labels remain."
+   },
+   {
+    "symbol": "CF",
+    "id": "8-6",
+    "meaning": "The free module over $\\C[\\eta,\\hbar]$ whose basis is the set of intersection points that satisfy the condition (1) of Definition 8.0a."
+   }
+  ],
+  "uses": [
+   {
+    "id": "4.4-1",
+    "why": "The numbers of crossings of black strands with equal labels are defined there."
+   },
+   {
+    "id": "4.4-4",
+    "why": "Equivalent taut diagrams have the same numbers of crossings, so these numbers do not depend on the drawing."
+   },
+   {
+    "id": "5.3-14",
+    "why": "Proposition 5.10 says that different intersection points have different diagrams, so $CF$ is part of the module of all diagrams."
+   },
+   {
+    "id": "8-6",
+    "why": "Which intersection points may be used as inputs is fixed there."
+   }
+  ]
+ },
+ "8.1-3": {
+  "topic": "counts",
+  "points": [
+   {
+    "lead": "Whether such a triangle exists.",
+    "words": "a triangle with inputs $s,t_1$",
+    "text": "The example computes the weight of such a triangle. Whether one exists depends on the wrapping. The term $\\hbar\\cdot\\mathrm{id}$ can come from triangles for $t_1\\circ s$ or from triangles for $s\\circ t_2$. The two signed counts change with the curves, but their difference is <a class=\"ref\" href=\"#/8.3-8\">the same for all wrappings</a>. Section 8.3 shows that it is $\\pm1$.",
+    "lean": {
+     "name": "Coulomb.TwoStrandTriangle",
+     "says": "If a triangle has the inputs $s$, $t_1$ and the output $\\mathrm{id}$, then the logarithms of the two positions are exchanged along the boundary. The triangle meets the root divisor exactly once, and $u$ has a simple pole there.",
+     "differs": "This is the content of the example, for transverse triangles and an arc that does not contain the angle $0$. Like the text, Lean does not claim that such a triangle exists."
+    }
+   },
+   {
+    "lead": "The boundary exchanges the two points.",
+    "words": "the strands change places",
+    "text": "The crossing $s$ exchanges the two black points, while the dot and the identity do not. So after one trip around the boundary $y_a$ and $y_b$ have changed places. The strands stay within one arc, so no full turn is added to the logarithms. Hence $\\zeta$ ends at minus the value with which it started. The function $2-2\\cosh\\zeta$ is even, so it returns to its first value, and its turns around $0$ can be counted."
+   },
+   {
+    "lead": "Why the output has no dot.",
+    "words": "has a simple pole",
+    "text": "A dot is one clockwise turn of $\\Phi_u$ around $0$. One simple pole and no zeros give one clockwise turn along the boundary of $S$, by the argument principle. There are no zeros because there are no red points and no other vertices. The turns along the boundary are the dots of the inputs minus those of the output. The inputs $s$ and $t_1$ have one dot together, so the output has none.",
+    "lean": {
+     "name": "Coulomb.BranchPole",
+     "says": "What it means that $u$ has a simple pole at a branch point: near it the covering has the form $t\\mapsto z+t^2$, and $1/u$ has a simple zero at $t=0$.",
+     "differs": "Lean gives this as a definition for two black points of one vertex. That the pole is there is a part of Theorem 3.11 in the text."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Why is the covering $S$ a disk?",
+    "html": "It is a double covering of a disk with one simple branch point. Without the branch point its Euler characteristic would be $2\\cdot1=2$, and the branch point lowers it by $1$. The boundary of $S$ is one circle, because the two points are exchanged after one trip around the boundary of the triangle. A connected surface with one boundary circle and Euler characteristic $1$ is a disk."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "a",
+    "id": "8.1-3",
+    "meaning": "The strand of $s$ that goes from the right end of the arc to the left end."
+   },
+   {
+    "symbol": "b",
+    "id": "8.1-3",
+    "meaning": "The strand of $s$ that goes from the left end of the arc to the right end."
+   },
+   {
+    "symbol": "s",
+    "id": "8.1-3",
+    "meaning": "The diagram in which the two strands cross once within the arc."
+   },
+   {
+    "symbol": "\\mathrm{id}",
+    "id": "8.1-3",
+    "meaning": "The diagram with two vertical strands and no dots."
+   },
+   {
+    "symbol": "\\zeta",
+    "id": "8.1-3",
+    "meaning": "The difference of the logarithms of the positions of the strands $a$ and $b$, followed continuously."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the root divisor."
+   },
+   {
+    "symbol": "S",
+    "id": "1.1.2-3",
+    "meaning": "The covering of the disk whose points over $z$ are the black points at $z$."
+   },
+   {
+    "symbol": "\\Phi_u",
+    "id": "1.1.2-6",
+    "meaning": "The function on the covering whose value at a black point is its coordinate $u$."
+   },
+   {
+    "symbol": "t_1",
+    "id": "8.1-3",
+    "meaning": "The diagram with vertical strands and one dot at the left end of the arc."
+   },
+   {
+    "symbol": "t_2",
+    "id": "8.1-3",
+    "meaning": "The diagram with vertical strands and one dot at the right end of the arc."
+   }
+  ],
+  "uses": [
+   {
+    "id": "1.1.2-2",
+    "why": "Where two black points of one vertex meet transversely, the covering has a simple branch point."
+   },
+   {
+    "id": "8-3",
+    "why": "The exponent of $\\hbar$ is the number of zeros of the function in this example, counted with multiplicity."
+   },
+   {
+    "id": "1-4",
+    "why": "Relation (f) of Figure 1 is the relation that this triangle has to explain."
+   }
+  ]
+ },
+ "8.1-4": {
+  "topic": "counts",
+  "points": [
+   {
+    "lead": "A half circle gives a full turn.",
+    "words": "the dashed one",
+    "text": "On the half circle write $\\zeta=re^{\\sqrt{-1}\\,\\varphi}$, where $\\varphi$ goes from $-\\frac\\pi2$ to $\\frac\\pi2$. The argument of $-\\zeta^2$ is $2\\varphi+\\pi$, so it goes from $0$ to $2\\pi$. On the straight parts the function $2-2\\cosh\\zeta$ is positive, and its argument does not change. So $2-2\\cosh\\zeta$ goes once around $0$ along the whole path, and by the argument principle the triangle meets the diagonal once.",
+    "lean": {
+     "name": "Coulomb.Turns",
+     "says": "A function on the unit circle goes $n$ times around $0$ if it has no zero there and its argument, followed continuously, increases by $2\\pi n$.",
+     "differs": "This is the general definition of the number of turns. The figure applies it to $2-2\\cosh\\zeta$ along the boundary of the triangle, and this computation is not in Lean."
+    }
+   },
+   {
+    "lead": "Why the path may be deformed.",
+    "words": "without meeting them",
+    "text": "The number of turns of $2-2\\cosh\\zeta$ can change only if the path is moved across a zero. All zeros are marked points on the vertical axis. Between its ends the path has $\\mathrm{Re}\\,\\zeta>0$, where there are no zeros. So it can be moved close to the part of the axis between $-\\sqrt{-1}\\,\\alpha$ and $\\sqrt{-1}\\,\\alpha$. The only marked point there is $0$, and the dashed path also passes it on the right."
+   },
+   {
+    "lead": "The position of the corner.",
+    "words": "from $-\\sqrt{-1}\\,\\alpha$ to $s$",
+    "text": "In the drawing the angles on $\\tcal_1$ grow twice as fast as $\\log|y|$, and the path starts at $-\\sqrt{-1}\\,\\alpha$, so $\\mathrm{Im}\\,\\zeta=2\\,\\mathrm{Re}\\,\\zeta-\\alpha$. On $\\tcal_2$ they grow at the same rate as $\\log|y|$, and the path ends at $\\sqrt{-1}\\,\\alpha$, so $\\mathrm{Im}\\,\\zeta=\\mathrm{Re}\\,\\zeta+\\alpha$. The two lines meet at $\\mathrm{Re}\\,\\zeta=2\\alpha$. The positive real part means that at the corner the strand $a$ is farther from $0$ than the strand $b$.",
+    "lean": {
+     "name": "Coulomb.MeetsAt",
+     "says": "For each strand, one equation for the radius $|y|$ and one for $|u|$ at a point with a given diagram. If the diagram has no turns and no dots, they say that the two curves of the strand have equal arguments at these radii.",
+     "differs": "If the arc does not contain the angle $0$, the diagram $s$ has no turns and no dots in Lean. The equations for $y$ then give the corner in the figure."
+    }
+   }
+  ],
+  "rows": [],
+  "symbols": [
+   {
+    "symbol": "\\zeta",
+    "id": "8.1-3",
+    "meaning": "The difference of the logarithms of the positions of the strands $a$ and $b$, followed continuously."
+   },
+   {
+    "symbol": "\\alpha",
+    "id": "8.1-4",
+    "meaning": "The angle of the arc in which the two strands move."
+   },
+   {
+    "symbol": "y_a",
+    "id": "8.1-3",
+    "meaning": "The position of the black point of strand $a$."
+   },
+   {
+    "symbol": "y_b",
+    "id": "8.1-3",
+    "meaning": "The position of the black point of strand $b$."
+   },
+   {
+    "symbol": "s",
+    "id": "8.1-3",
+    "meaning": "The corner whose strand diagram is the crossing $s$, an intersection point of $\\tcal_1$ and $\\tcal_2$."
+   }
+  ],
+  "uses": [
+   {
+    "id": "8.1-3",
+    "why": "The figure computes the number of turns that Example 8.1a uses."
+   }
+  ],
+  "guide": [
+   {
+    "text": "The plane shows $\\zeta$, with $\\log|y_a|-\\log|y_b|$ to the right and $\\arg y_a-\\arg y_b$ upwards. The open circles on the vertical axis are the values at which the two black points coincide.",
+    "light": [
+     "faint",
+     "ink"
+    ]
+   },
+   {
+    "text": "The path starts at $-\\sqrt{-1}\\,\\alpha$ and follows $\\tcal_1$ up to the corner $s$. It crosses the horizontal axis to the right of $0$.",
+    "light": [
+     "lagone"
+    ]
+   },
+   {
+    "text": "From $s$ the path returns along $\\tcal_2$ to $\\sqrt{-1}\\,\\alpha$. From start to end it has gone upwards, and it has passed the marked point $0$ on the right side.",
+    "light": [
+     "lagtwo"
+    ]
+   },
+   {
+    "text": "The dashed path has the same ends. It stays on the vertical axis except for a small half circle to the right of $0$. Along it the turns of $2-2\\cosh\\zeta$ are easy to count.",
+    "light": [
+     "mark"
+    ]
+   }
+  ]
+ },
+ "8.1-5": {
+  "topic": "counts",
+  "points": [
+   {
+    "lead": "Why a lost crossing is a meeting.",
+    "words": "once for each lost crossing",
+    "text": "Along the boundary of the triangle the function $h_i$ turns once around $0$ for each crossing of the inputs, as in <a class=\"ref\" href=\"#/8.1-4\">Figure 9a</a>, and once backwards for each crossing of the output. Lost crossings are the difference. By the argument principle their number is the number of zeros of $h_i$ on the triangle, which are its meetings with $\\Delta_i$. <a class=\"ref\" href=\"#/8.1-6\">Lemma 8.1b</a> makes this precise.",
+    "lean": {
+     "name": "Coulomb.RootCount",
+     "says": "The formula for one vertex, summed over all vertices: the crossings of equal labels that a triangle loses are as many as its meetings with the root divisor.",
+     "differs": "The text counts the crossings at one vertex $i$. Lean adds them over all vertices and considers triangles that are transverse to the divisors."
+    }
+   }
+  ],
+  "rows": [],
+  "symbols": [
+   {
+    "symbol": "\\Delta_i",
+    "id": "8-3",
+    "meaning": "The set of unordered lists of $d_i$ positions in which two positions coincide."
+   },
+   {
+    "symbol": "h_i",
+    "id": "7-3",
+    "meaning": "The function that vanishes where two black points of vertex $i$ coincide."
+   }
+  ],
+  "uses": [
+   {
+    "id": "8.1-3",
+    "why": "Example 8.1a shows that one lost crossing of two strands gives one meeting with the diagonal."
+   }
+  ]
+ },
+ "8.1-6": {
+  "topic": "gradings",
+  "points": [
+   {
+    "lead": "One crossing gives one turn.",
+    "words": "increases by $2\\pi\\,\\mathrm{cross}_i(p)$",
+    "text": "For two strands $a$ and $b$ labelled $i$ put $\\zeta=\\log y_a-\\log y_b$. Their factor $2-2\\cosh\\zeta$ in $h_i$ has a double zero at each multiple of $2\\pi\\sqrt{-1}$. The strands cross when $\\mathrm{Im}\\,\\zeta$ is a multiple of $2\\pi$. There $\\mathrm{Re}\\,\\zeta\\ne0$, so $\\zeta$ passes the zero on one side. Since $\\zeta$ starts and ends on the vertical axis, this is half a turn. The zero is double, so the factor makes a full turn.",
+    "lean": {
+     "name": "Coulomb.VertexTurns",
+     "says": "If the first Lagrangian is wrapped further, then $h_i$ has no zero along the path through an intersection point with diagram $D$. Its argument, followed continuously from $0$, ends at $2\\pi\\,\\mathrm{cross}_i(D)$, for every vertex $i$.",
+     "differs": "This is the lemma for one particular path, on which $\\log|y|$ changes linearly. In the text the path may be any path $\\gamma^w_p$."
+    }
+   },
+   {
+    "lead": "Lost crossings are meetings of black points.",
+    "words": "the number of zeros of $h_i$ on $\\D$",
+    "text": "The boundary of the triangle can be deformed into the paths of the two inputs and the path of the output in the opposite direction. On each path $h_i$ makes one turn for each crossing by (1). By the argument principle the number of zeros is therefore the number of crossings of the inputs minus that of the output. A number of zeros is never negative, so crossings can be lost but not created.",
+    "lean": {
+     "name": "Coulomb.VertexRootCount",
+     "says": "For every triangle and every vertex $i$, the number of points at which two black points of $i$ coincide, plus the crossings of strands labelled $i$ in the output, equals the number of such crossings in the two inputs.",
+     "differs": "Lean considers triangles that are transverse to the divisors. For them every zero is simple, so counting points is the same as counting with multiplicity."
+    },
+    "originalWords": {
+     "o8.1-6": "hence the desired inequality"
+    }
+   },
+   {
+    "lead": "The power of $\\hbar$ depends only on the diagrams.",
+    "words": "$\\#(\\D\\cap\\Delta_i)=\\mathrm{cross}_i(D_{12})+\\mathrm{cross}_i(D_{23})-\\mathrm{cross}_i(D_{13}).$",
+    "text": "All triangles with the same inputs and the same output have the same power of $\\hbar$, because its exponent is the sum of these numbers over all vertices $i$. If the exponent is $0$, the triangle avoids the root divisor, and Section 7 has already counted it. The exponent is $1$ in <a class=\"ref\" href=\"#/8.1-3\">Example 8.1a</a>, where a crossing and a dot give the term $\\hbar\\cdot\\mathrm{id}$ of relation (f).",
+    "lean": {
+     "name": "Coulomb.RootCount",
+     "says": "The formula for one vertex, summed over all vertices: the crossings of equal labels that a triangle loses are as many as its meetings with the root divisor.",
+     "differs": "This gives the exponent of $\\hbar$ in the weight of a triangle, for triangles that are transverse to the divisors."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Why are all absolute values equal to $1$ at $q_c$?",
+    "html": "This makes $h_i$ positive at $q_c$. If $|y_a|=|y_b|$, then the two factors $1-y_a/y_b$ and $1-y_b/y_a$ of $h_i$ are complex conjugates, and their product is $|1-y_a/y_b|^2$. So $h_i$ is positive at both ends of the path and makes a whole number of turns. For this only the equality of the $|y|$ matters. The values of $|u|$ do not enter $h_i$."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\D",
+    "id": "5.2-2",
+    "meaning": "The closed unit disk with marked points on its boundary, three of them for a triangle."
+   },
+   {
+    "symbol": "h_i",
+    "id": "7-3",
+    "meaning": "The function that vanishes where two black points of vertex $i$ coincide."
+   },
+   {
+    "symbol": "\\Delta_i",
+    "id": "8-3",
+    "meaning": "The set of unordered lists of $d_i$ positions in which two positions coincide."
+   },
+   {
+    "symbol": "D_{12}",
+    "id": "8.1-6",
+    "meaning": "The diagram of the first factor, from $c_1$ to $c_2$. It is the lower part of the stacked diagram."
+   },
+   {
+    "symbol": "D_{23}",
+    "id": "8.1-6",
+    "meaning": "The diagram of the second factor, from $c_2$ to $c_3$. It is the upper part of the stacked diagram."
+   },
+   {
+    "symbol": "D_{13}",
+    "id": "8.1-6",
+    "meaning": "The diagram of the output, from $c_1$ to $c_3$."
+   },
+   {
+    "symbol": "\\mathrm{cross}_i(D_{12})",
+    "id": "4.4-1",
+    "meaning": "The number of crossings between black strands labelled $i$ in the diagram $D_{12}$."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the root divisor."
+   },
+   {
+    "symbol": "q_c",
+    "id": "8.1-6",
+    "meaning": "The point of the wrapped Lagrangian at which all $|y|$ and $|u|$ are $1$."
+   },
+   {
+    "symbol": "\\gamma^w_p",
+    "id": "8.1-6",
+    "meaning": "The path from $q_c$ through the intersection point $p$ to $q_{c'}$."
+   },
+   {
+    "symbol": "\\tcal^w_c",
+    "id": "5.3-2",
+    "meaning": "A wrapped version of $\\mathcal T_c$: a product of curves whose ends have been turned."
+   },
+   {
+    "symbol": "y_{i,\\alpha}",
+    "id": "1.1.1-1",
+    "meaning": "The position in $\\C^*$ of black point number $\\alpha$ of vertex $i$."
+   },
+   {
+    "symbol": "u_{i,\\alpha}",
+    "id": "1.1.1-5",
+    "meaning": "The coordinate on the fibre of the Coulomb branch that belongs to black point number $\\alpha$ of vertex $i$."
+   },
+   {
+    "symbol": "\\mathrm{cross}_i(D)",
+    "id": "4.4-1",
+    "meaning": "The number of crossings between black strands labelled $i$."
+   },
+   {
+    "symbol": "D",
+    "id": "5.3-12",
+    "meaning": "The strand diagram of the intersection point $p$: turns are read in the cylinders of $y$, weights in those of $u$."
+   },
+   {
+    "symbol": "\\zeta",
+    "id": "8.1-7",
+    "meaning": "The difference of the logarithms of the positions of the strands $a$ and $b$, followed continuously."
+   },
+   {
+    "symbol": "p",
+    "id": "8.1-6",
+    "meaning": "An intersection point of the two wrapped Lagrangians."
+   },
+   {
+    "symbol": "\\mathrm{cross}_i(p)",
+    "id": "8.1-2",
+    "meaning": "The number of crossings between black strands labelled $i$ in the diagram of $p$."
+   }
+  ],
+  "uses": [
+   {
+    "id": "8-4",
+    "why": "The weight of a triangle is defined there: its number of meetings with the root divisor is the exponent of $\\hbar$."
+   },
+   {
+    "id": "5.3-2",
+    "why": "A wrapped version is a product of curves, each with one point for every radius. So it is contractible and has exactly one point $q_c$."
+   },
+   {
+    "id": "6-9",
+    "why": "Lemma 6.0b computes the change of the argument for one pair of strands."
+   }
+  ]
+ },
+ "8.1-7": {
+  "topic": "counts",
+  "points": [
+   {
+    "lead": "Why all turns have the same direction.",
+    "words": "turns by $\\pi$ for each crossing",
+    "text": "The first Lagrangian is wrapped further, so where its curve meets one of the second, the first argument minus the second increases with $|y|$. It follows that a strand that overtakes another counterclockwise has the larger $|y|$ at $p$ (<a class=\"ref\" href=\"#/6-9\">Lemma 6.0b</a>, proof). If $a$ overtakes $b$, then $|y_a|>|y_b|$, and $\\zeta$ goes up to the right of the zero. If $b$ overtakes $a$, then $\\zeta$ goes down to the left. Both are counterclockwise.",
+    "lean": {
+     "name": "Coulomb.lifted_radius_sign",
+     "says": "Let one curve be wrapped further than another, and let the difference of their arguments be $2\\pi n$ at one radius. Then the difference is smaller than $2\\pi n$ only at smaller radii and larger only at larger radii.",
+     "differs": "This is the step that compares $|y_a|$ and $|y_b|$, for one curve of each Lagrangian. The conclusion about the path of $\\zeta$ is not part of the statement."
+    }
+   },
+   {
+    "lead": "The isotopies contribute nothing.",
+    "words": "by the paths of these points",
+    "text": "The path in Lemma 6.0b is longer than $\\gamma^w_p$. It begins with the isotopy from $\\mathcal T_c$ to $\\tcal^w_c$ and ends with the isotopy from $\\tcal^w_{c'}$ back to $\\mathcal T_{c'}$. If all $|y|$ are $1$ there, then $\\zeta=\\sqrt{-1}\\,\\varphi$ with a real number $\\varphi$. So $2\\sinh(\\zeta/2)=2\\sqrt{-1}\\sin(\\varphi/2)$ stays on one half of the imaginary axis, and its argument is constant. For the same reason the corrections $\\kappa$ in the lemma are $0$.",
+    "lean": {
+     "name": "Coulomb.OneFactor",
+     "says": "Let a path of $\\zeta$ start and end on the imaginary axis and avoid the zeros of $\\sinh(\\zeta/2)$. If it ends higher, let $\\mathrm{Re}\\,\\zeta\\ge0$ on it, otherwise $\\mathrm{Re}\\,\\zeta\\le0$. Then the argument of $2\\sinh(\\zeta/2)$ increases by $\\pi$ for each zero between the ends.",
+     "differs": "This is Lemma 6.0b for ends with $\\kappa=0$. In the text the order of the Lagrangians implies on which side the path runs. Lean assumes it."
+    }
+   },
+   {
+    "lead": "From one pair to all pairs.",
+    "words": "$2-2\\cosh\\zeta=-(2\\sinh(\\zeta/2))^2$",
+    "text": "Lemma 6.0b is about $2\\sinh(\\zeta/2)$. The factor of $h_i$ is minus its square. The square doubles the change of the argument, and the minus sign adds the same constant at both ends of the path. The function $h_i$ is the product of these factors over all pairs of strands labelled $i$, so the changes add up to $2\\pi$ for each crossing of two such strands.",
+    "lean": {
+     "name": "Coulomb.sinh_pair",
+     "says": "For every complex number $\\zeta$, the product $(1-e^{\\zeta})(1-e^{-\\zeta})$ equals $-(2\\sinh(\\zeta/2))^2$.",
+     "differs": "With $e^\\zeta=y_a/y_b$ this is the factor of $h_i$ for one pair of strands. The change of the argument is not part of the identity."
+    }
+   }
+  ],
+  "rows": [],
+  "symbols": [
+   {
+    "symbol": "h_i",
+    "id": "7-3",
+    "meaning": "The function that vanishes where two black points of vertex $i$ coincide."
+   },
+   {
+    "symbol": "\\zeta",
+    "id": "8.1-7",
+    "meaning": "The difference of the logarithms of the positions of the strands $a$ and $b$, followed continuously."
+   },
+   {
+    "symbol": "q_c",
+    "id": "8.1-6",
+    "meaning": "The point of the wrapped Lagrangian at which all $|y|$ and $|u|$ are $1$."
+   },
+   {
+    "symbol": "\\gamma^w_p",
+    "id": "8.1-6",
+    "meaning": "The path through the intersection point $p$ that joins the points $q_c$ and $q_{c'}$ of the two Lagrangians."
+   },
+   {
+    "symbol": "\\kappa",
+    "id": "6-7",
+    "meaning": "The amount by which the argument of $2\\sinh(\\zeta/2)$ at an end of the path differs from $\\pm\\frac\\pi2$."
+   }
+  ],
+  "uses": [
+   {
+    "id": "6-7",
+    "why": "The correction $\\kappa$ is defined there."
+   },
+   {
+    "id": "6-9",
+    "why": "Lemma 6.0b says that the argument of $2\\sinh(\\zeta/2)$ increases by $\\pi$ for each crossing, up to the corrections at the ends."
+   }
+  ]
+ },
+ "8.1-8": {
+  "topic": "counts",
+  "points": [
+   {
+    "lead": "Zeros counted on the boundary.",
+    "words": "the winding number of $h_i$",
+    "text": "The function $h_i$ is holomorphic on the disk and vanishes exactly where the disk meets $\\Delta_i$. So the number of these points, with multiplicity, is the number of times that $h_i$ goes around $0$ along the boundary. The boundary lies on three Lagrangians, which are contractible and on which $h_i$ has no zeros. So the turning along each arc depends only on the ends of the arc.",
+    "lean": {
+     "name": "Coulomb.turns_of_simple_zeros",
+     "says": "A function that is holomorphic in the open disk and continuous on the closed disk, with simple zeros and none on the boundary, goes around $0$ along the boundary as often as it has zeros.",
+     "differs": "The text counts zeros with multiplicity. Lean proves the case of simple zeros, in which the disk meets $\\Delta_i$ transversely."
+    }
+   },
+   {
+    "lead": "How the boundary becomes three paths.",
+    "words": "the inverse of $\\gamma^w_{D_{13}}$",
+    "text": "Each of the three arcs of the boundary lies on one Lagrangian $\\tcal^w_{c_k}$. As this is contractible, the arc can be moved, with its ends fixed, until it passes through $q_{c_k}$. The part of the boundary from $q_{c_1}$ through $D_{12}$ to $q_{c_2}$ is then $\\gamma^w_{D_{12}}$, and the next part is $\\gamma^w_{D_{23}}$. The last part goes from $q_{c_3}$ through $D_{13}$ to $q_{c_1}$. This is $\\gamma^w_{D_{13}}$ backwards, so its turns count negatively.",
+    "lean": {
+     "name": "Coulomb.VertexRootCount",
+     "says": "For every triangle and every vertex $i$, the zeros of $h_i$ on the triangle and the crossings of strands labelled $i$ in the product are together as many as the crossings of such strands in the two factors.",
+     "differs": "This is the formula of Lemma 8.1b(2) for triangles that meet $\\Delta_i$ transversely. The proof by the argument principle has not been carried out in Lean."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Why are the zeros counted with multiplicity?",
+    "html": "The argument principle counts them in this way, and it is the reason for the formula. If the triangle crosses the root divisor transversely, all zeros are simple, and the number is the number of meeting points. If it is tangent to the divisor, two simple zeros have come together in one double zero. The turns of $h_i$ along the boundary do not change, so the double zero has to count as two."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "q_c",
+    "id": "8.1-6",
+    "meaning": "The point of the wrapped Lagrangian at which all $|y|$ and $|u|$ are $1$."
+   },
+   {
+    "symbol": "h_i",
+    "id": "7-3",
+    "meaning": "The function that vanishes where two black points of vertex $i$ coincide."
+   },
+   {
+    "symbol": "\\Delta_i",
+    "id": "8-3",
+    "meaning": "The set of unordered lists of $d_i$ positions in which two positions coincide."
+   },
+   {
+    "symbol": "\\gamma^w_{D_{13}}",
+    "id": "8.1-6",
+    "meaning": "The path through the corner of the product, from $q_{c_1}$ to $q_{c_3}$."
+   },
+   {
+    "symbol": "D_{12}",
+    "id": "8.1-6",
+    "meaning": "The diagram of the first factor."
+   },
+   {
+    "symbol": "D_{23}",
+    "id": "8.1-6",
+    "meaning": "The diagram of the second factor."
+   },
+   {
+    "symbol": "D_{13}",
+    "id": "8.1-6",
+    "meaning": "The diagram of the product."
+   }
+  ],
+  "uses": [
+   {
+    "id": "8.1-6",
+    "why": "The points $q_c$ and the paths $\\gamma^w_p$ are defined there. The arcs of the boundary may be moved because wrapped versions are contractible."
+   }
+  ]
+ },
+ "8.1-9": {
+  "topic": "counts",
+  "points": [
+   {
+    "lead": "Products of filtration steps.",
+    "words": "preserves the crossing number filtration",
+    "text": "The step $\\fcal_k$ of the filtration is spanned by the diagrams with at most $k$ crossings of equal labels. Adding the inequality over all vertices shows that the product of an element of $\\fcal_l$ with an element of $\\fcal_k$ lies in $\\fcal_{k+l}$. So the product also induces a product on the quotients $\\fcal_k/\\fcal_{k-1}$ (<a class=\"ref\" href=\"#/8.1-17\">Lemma 8.3a</a>). <a class=\"ref\" href=\"#/8.1-19\">Corollary 8.4</a> compares this induced product with the stacking of diagrams.",
+    "lean": {
+     "name": "Coulomb.RootCount.filtered",
+     "says": "Suppose that each triangle loses one crossing of equal labels for each meeting with the root divisor. Then an output with nonzero coefficient has at most as many such crossings as the two factors together.",
+     "differs": "Lean counts the crossings of all vertices together, and the text has a bound for each vertex. The hypothesis is the formula of Lemma 8.1b(2), added over all vertices, for triangles that meet the root divisor and the matter divisor transversely."
+    },
+    "originalWords": {
+     "o8.1-5": "preserves the crossing number filtration"
+    }
+   },
+   {
+    "lead": "A separate bound for each vertex.",
+    "words": "for every vertex $i$",
+    "text": "The bound at vertex $i$ comes from the function $h_i$, which involves only the black points of vertex $i$. It is stronger than a bound on the total. Suppose that the two factors together have one crossing of strands labelled $i$ and none of strands labelled $j$. An output with one crossing at $j$ and none at $i$ has the same total, but the bound at $j$ excludes it.",
+    "lean": {
+     "name": "Coulomb.VertexRootCount.filtered",
+     "says": "Suppose that the formula for lost crossings holds at each vertex, for all transverse triangles. Then an output with nonzero coefficient has, at each vertex, at most as many crossings of strands with this label as the two factors together.",
+     "differs": "This is the inequality of the text. This formula, Lemma 8.1b(2), is a hypothesis in Lean, and only the step from the formula to the inequality is carried out."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Can the output have fewer crossings than the two factors together?",
+    "html": "Yes. Each lost crossing is a point where the triangle meets the root divisor, and it gives a factor $\\hbar$ (<a class=\"ref\" href=\"#/8.1-6\">Lemma 8.1b</a>). In <a class=\"ref\" href=\"#/8.1-3\">Example 8.1a</a> the factors are a crossing $s$ of two strands of one label and a dot. A triangle with the output $\\mathrm{id}$ loses the crossing of $s$ and has the weight $\\hbar$."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "CF",
+    "id": "8-6",
+    "meaning": "The free module over $\\C[\\eta,\\hbar]$ whose basis is the set of intersection points that satisfy the condition (1) of Definition 8.0a."
+   },
+   {
+    "symbol": "\\mu_2",
+    "id": "8-4",
+    "meaning": "The product of two intersection points, which counts holomorphic triangles with weights and signs."
+   },
+   {
+    "symbol": "\\fcal_k",
+    "id": "8.1-2",
+    "meaning": "The span of the diagrams with at most $k$ crossings between black strands of equal label."
+   },
+   {
+    "symbol": "h_i",
+    "id": "7-3",
+    "meaning": "The function that vanishes where two black points of vertex $i$ coincide."
+   },
+   {
+    "symbol": "D_{12}",
+    "id": "8.1-6",
+    "meaning": "The diagram of the first factor, from $c_1$ to $c_2$. It is the lower part of the stacked diagram."
+   },
+   {
+    "symbol": "D_{23}",
+    "id": "8.1-6",
+    "meaning": "The diagram of the second factor, from $c_2$ to $c_3$. It is the upper part of the stacked diagram."
+   },
+   {
+    "symbol": "D_{13}",
+    "id": "8.1-6",
+    "meaning": "The diagram of an output of the product, from $c_1$ to $c_3$."
+   },
+   {
+    "symbol": "s",
+    "id": "8.1-3",
+    "meaning": "The diagram with one crossing of two black strands of equal label."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the root divisor."
+   },
+   {
+    "symbol": "\\tcal^w_{c_1}",
+    "id": "5.3-2",
+    "meaning": "A wrapped version of the Lagrangian of the configuration $c_1$: a product of curves whose ends have been turned."
+   }
+  ],
+  "uses": [
+   {
+    "id": "8.1-6",
+    "why": "Lemma 8.1b says that the number of lost crossings at a vertex is the number of zeros of a function on the triangle."
+   }
+  ],
+  "spine": "A triangle can lose crossings of equal labels and never gains any. So the product respects the filtration by the number of these crossings. This allows the comparison with KLRW on the quotients, where no triangle meets the root divisor."
+ },
+ "8.1-10": {
+  "topic": "counts",
+  "points": [
+   {
+    "lead": "Zeros count positively.",
+    "words": "As $h_i$ is holomorphic",
+    "text": "Near a zero of order $m$ a holomorphic function is $z^m$ times a function without zeros, so each zero of $h_i$ adds a positive number to the count. For a smooth function such as $\\bar z$ a zero can count as $-1$. Disks are often made transverse by a change of the complex structure, but then $h_i$ need not be holomorphic on them. So Section 8 fixes the complex structure and moves only the curves.",
+    "lean": {
+     "name": "Coulomb.IsWeakDisk.diffContOnCl_rootFn",
+     "says": "For each vertex take the discriminant, the product of the squared differences of the positions $y$ of its black points. Along a holomorphic disk the product of these discriminants over all vertices is holomorphic inside the disk and continuous up to the boundary.",
+     "differs": "The discriminant of vertex $i$ is $h_i$ times a factor without zeros, so it has the same zeros. The text uses each $h_i$ separately, and Lean the product over all vertices. That zeros count positively is not part of this theorem."
+    }
+   },
+   {
+    "lead": "An output needs a triangle.",
+    "words": "there is a holomorphic triangle",
+    "text": "The coefficient of $D_{13}$ in the product is a sum over the triangles with the corners $D_{12}$, $D_{23}$ and $D_{13}$. If this coefficient is not zero, then there is at least one such triangle. One triangle is enough for the inequality, whatever its sign is. The converse can fail, because two triangles with equal weights and opposite signs cancel in the sum.",
+    "lean": {
+     "name": "Coulomb.nonempty_of_muCoeff_ne_zero",
+     "says": "If a diagram has a nonzero coefficient in the product of two intersection points, then there is a triangle with these three corners. This holds for every choice of signs and over every commutative ring.",
+     "differs": "This is the first sentence of the proof. The reason is that an empty sum is zero."
+    },
+    "originalWords": {
+     "o8.1-6": "is a holomorphic triangle interpolating"
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Why is the number of zeros of $h_i$ finite?",
+    "html": "Because $h_i$ has no zeros on the boundary of the disk. The boundary lies on wrapped Lagrangians, where no two black points of one vertex coincide. If there were infinitely many zeros, they would accumulate at a point of the closed disk. By continuity $h_i$ is zero at that point, so the point lies in the interior. By the identity theorem $h_i$ would then vanish on the whole disk, and by continuity also on its boundary, which is impossible."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "h_i",
+    "id": "7-3",
+    "meaning": "The function that vanishes where two black points of vertex $i$ coincide."
+   },
+   {
+    "symbol": "D_{12}",
+    "id": "8.1-6",
+    "meaning": "The diagram of the first factor, from $c_1$ to $c_2$. It is the lower part of the stacked diagram."
+   },
+   {
+    "symbol": "D_{23}",
+    "id": "8.1-6",
+    "meaning": "The diagram of the second factor, from $c_2$ to $c_3$. It is the upper part of the stacked diagram."
+   },
+   {
+    "symbol": "D_{13}",
+    "id": "8.1-6",
+    "meaning": "The diagram of an output of the product, from $c_1$ to $c_3$."
+   }
+  ],
+  "uses": [
+   {
+    "id": "8.1-6",
+    "why": "Lemma 8.1b expresses the number of zeros by the crossings of the three diagrams."
+   }
+  ]
+ },
+ "8.1-11": {
+  "topic": "floer",
+  "points": [
+   {
+    "lead": "What the maps do to a diagram.",
+    "words": "the maps of the colimit",
+    "text": "Such a map multiplies an intersection point by the continuation element $e$ of a further wrapping. For $\\hbar\\ne0$ the product can contain several diagrams. Only one of them has as many crossings of equal labels as the given point, namely the diagram of this point, with coefficient $1$ (<a class=\"ref\" href=\"#/8.1-14\">Corollary 8.3</a>, proof). The others come from triangles that meet the root divisor, so they have fewer crossings and factors $\\hbar$.",
+    "lean": {
+     "name": "Coulomb.ContStep",
+     "says": "One continuation map: a combination of intersection points is multiplied by the point of the identity diagram, and the product is the signed, weighted count of triangles. Either the first Lagrangian is wrapped further, or the second one is wrapped back.",
+     "differs": "The maps of the colimit are the first kind. That the continuation element is the point of the identity diagram is Lemma 8.2a. In Lean this is part of the definition."
+    }
+   }
+  ],
+  "rows": [],
+  "symbols": [
+   {
+    "symbol": "e",
+    "id": "5.3-6",
+    "meaning": "The continuation element, which compares a further wrapping of a Lagrangian with an earlier one."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the root divisor."
+   }
+  ],
+  "uses": [
+   {
+    "id": "8-4",
+    "why": "The spaces of morphisms are defined there as a colimit over the wrappings."
+   },
+   {
+    "id": "5.3-6",
+    "why": "The maps of the colimit are products with the continuation elements, which are introduced there."
+   }
+  ]
+ },
+ "8.1-12": {
+  "topic": "floer",
+  "points": [
+   {
+    "lead": "What the continuation element is for.",
+    "words": "The continuation element",
+    "text": "A morphism in $HW$ is given by intersection points for some wrapping of the first Lagrangian. To pass to a further wrapping one composes with the continuation element, which is defined by a count of disks with one output. <a class=\"ref\" href=\"#/7.1-10\">Lemma 7.3a</a> computes this count for the disks that avoid the root divisor. In the whole Coulomb branch more disks could contribute. The lemma says that none do, so the element stays the same.",
+    "lean": {
+     "name": "Coulomb.ContinuationElement",
+     "says": "For a positive isotopy, the identity diagram is an intersection point, and no disk with one output meets the root divisor. The signed, weighted count of these disks is $1$ for the identity diagram and $0$ for every other diagram.",
+     "differs": "This is the lemma, for disks that meet the divisors transversely. In Lean the signs of the disks are part of the data. In the text they come from orientations."
+    },
+    "originalWords": {
+     "o8.1-8": "labelled by the ’identity diagram’"
+    }
+   },
+   {
+    "lead": "No crossings in the identity diagram.",
+    "words": "the identity diagram",
+    "text": "In this diagram every strand is vertical and has no dot, so it has no crossings. By <a class=\"ref\" href=\"#/8.1-9\">Proposition 8.2</a> composition with $e$ then never raises the number of crossings of equal labels. So the passage to a further wrapping respects the filtration, which is the first step in the <a class=\"ref\" href=\"#/8.1-15\">proof of Corollary 8.3</a>. The composition can still add diagrams with fewer crossings.",
+    "lean": {
+     "name": "Coulomb.WDiag.one",
+     "says": "The diagram in which every strand goes to its own starting point, with no turns and no dots.",
+     "differs": "Lean only names the diagram here. That the count of disks gives this diagram with coefficient $1$ is the separate statement `Coulomb.ContinuationElement`."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Why does $e$ go from the further wrapped version to the less wrapped one?",
+    "html": "Because the product is defined only when each Lagrangian is wrapped further than the next. Let $p$ be an intersection point of $\\tcal^w_c$ with another Lagrangian that is wrapped less. With $\\tcal^{w^{\\prime}}_c>\\tcal^w_c$ the composition $p\\circ e$ is defined, and it is a morphism from $\\tcal^{w^{\\prime}}_c$ to the other Lagrangian. So composition with $e$ moves $p$ to the further wrapping."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "e",
+    "id": "5.3-6",
+    "meaning": "The continuation element, which compares a further wrapping of a Lagrangian with an earlier one."
+   },
+   {
+    "symbol": "CF",
+    "id": "8-6",
+    "meaning": "The free module over $\\C[\\eta,\\hbar]$ whose basis is the set of intersection points that satisfy the condition (1) of Definition 8.0a."
+   },
+   {
+    "symbol": "HW",
+    "id": "5.3-7",
+    "meaning": "The space of morphisms: the limit of the spaces $CF$ when the first Lagrangian is wrapped further and further."
+   },
+   {
+    "symbol": "\\tcal^w_c",
+    "id": "5.3-2",
+    "meaning": "A wrapped version of $\\mathcal T_c$: a product of curves whose ends have been turned."
+   }
+  ],
+  "uses": [
+   {
+    "id": "5.3-6",
+    "why": "The continuation element of a positive isotopy is introduced there."
+   },
+   {
+    "id": "7.1-10",
+    "why": "Lemma 7.3a finds the element when disks that meet the root divisor are not counted."
+   }
+  ]
+ },
+ "8.1-13": {
+  "topic": "counts",
+  "points": [
+   {
+    "lead": "The path runs backwards.",
+    "words": "the inverse of $\\gamma^w_p$",
+    "text": "The path $\\gamma^w_p$ runs to $p$ along $\\tcal^{w^{\\prime}}_c$ and continues from $p$ along $\\tcal^w_c$. The boundary of the disk leaves $p$ along $\\tcal^{w^{\\prime}}_c$, so it follows this path backwards. By <a class=\"ref\" href=\"#/8.1-6\">Lemma 8.1b</a> the argument of $h_i$ therefore changes by $-2\\pi\\,\\mathrm{cross}_i(p)$. In between, the boundary passes through the Lagrangians of the isotopy. There it can be moved to their points $q_c$, where $h_i$ is positive, so this part adds nothing.",
+    "lean": {
+     "name": "Coulomb.OneCornerWinding.continuation",
+     "says": "Suppose that on each disk with one output the number of meetings with the root divisor is minus the number of crossings of equal labels. If the count without the root divisor gives the identity diagram, so does the full count.",
+     "differs": "The first hypothesis is the formula of the text, summed over all vertices. The deformation of the boundary that proves it is not in Lean. The second hypothesis is Lemma 7.3a."
+    }
+   },
+   {
+    "lead": "No inputs, so no crossing can be lost.",
+    "words": "the winding number of $h_i$ is $-\\mathrm{cross}_i(p)\\le0$",
+    "text": "For a triangle the number of zeros of $h_i$ is the number of crossings in the two inputs minus the number in the output (<a class=\"ref\" href=\"#/8.1-6\">Lemma 8.1b</a>). The disks here have no inputs, so the number of zeros is minus the number of crossings. Neither number can be negative, so both are $0$. So the disk avoids the root divisor, and it was already counted in Section 7.",
+    "lean": {
+     "name": "Coulomb.OneCornerWinding.vanish",
+     "says": "If the number of meetings with the root divisor is minus the number of crossings of equal labels, for each disk with one output, then both numbers are $0$ for each such disk.",
+     "differs": "The argument is the one in the text. Lean uses the total over all vertices, and the text argues for each vertex."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Do the gradings already exclude a crossing in the output?",
+    "html": "No. Continuation maps preserve all degrees (<a class=\"ref\" href=\"#/6-13\">Proposition 6.0c</a>), so each output has $q$-degree $0$ and $q_i$-degree $0$. In <a class=\"ref\" href=\"#/8.1-3\">Example 8.1a</a> the crossing $s$ with one dot has $q$-degree $-1+1=0$, and its two strands turn by opposite angles, so its $q_i$-degree is $0$ as well. The gradings do not distinguish it from the identity diagram. It is excluded because $h_i$ would have $-1$ zeros on the disk."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\gamma^w_p",
+    "id": "8.1-6",
+    "meaning": "The path from $q_c$ to $p$ on the first Lagrangian and on to such a point on the second."
+   },
+   {
+    "symbol": "q_c",
+    "id": "8.1-6",
+    "meaning": "The point of the wrapped Lagrangian at which all $|y|$ and $|u|$ are $1$."
+   },
+   {
+    "symbol": "h_i",
+    "id": "7-3",
+    "meaning": "The function that vanishes where two black points of vertex $i$ coincide."
+   },
+   {
+    "symbol": "\\tcal^w_c",
+    "id": "5.3-2",
+    "meaning": "A wrapped version of $\\mathcal T_c$: a product of curves whose ends have been turned."
+   },
+   {
+    "symbol": "\\ycal_o",
+    "id": "7-1",
+    "meaning": "The part of the Coulomb branch where no two black points of one vertex coincide."
+   },
+   {
+    "symbol": "e",
+    "id": "5.3-6",
+    "meaning": "The continuation element, which compares a further wrapping of a Lagrangian with an earlier one."
+   },
+   {
+    "symbol": "s",
+    "id": "8.1-3",
+    "meaning": "The diagram with one crossing of two black strands of equal label."
+   },
+   {
+    "symbol": "q",
+    "id": "6-5",
+    "meaning": "The grading in which a dot has degree $1$ and a crossing of equal labels degree $-1$."
+   },
+   {
+    "symbol": "q_i",
+    "id": "6-5",
+    "meaning": "The grading by the number of turns of the strands labelled $i$."
+   },
+   {
+    "symbol": "p",
+    "id": "8.1-13",
+    "meaning": "The only corner of the disk, its output."
+   },
+   {
+    "symbol": "\\mathrm{cross}_i(p)",
+    "id": "8.1-2",
+    "meaning": "The number of crossings between black strands labelled $i$ in the diagram of $p$."
+   }
+  ],
+  "uses": [
+   {
+    "id": "8.1-6",
+    "why": "Lemma 8.1b gives the turns of $h_i$ along the path through $p$."
+   },
+   {
+    "id": "7.1-11",
+    "why": "For disks that avoid the root divisor the element is computed there, with coefficient $1$."
+   }
+  ]
+ },
+ "8.1-14": {
+  "topic": "floer",
+  "points": [
+   {
+    "lead": "Independence of the wrapping.",
+    "words": "a canonical isomorphism",
+    "text": "For every wrapping that is far enough there is exactly one intersection point with the diagram $D$. A continuation map sends it to the point with the diagram $D$ for the further wrapping, plus multiples of $\\hbar$ of diagrams with fewer crossings of equal labels. These extra terms are zero in $\\mathrm{gr}_k$. So all points with the diagram $D$ have the same class there, and the isomorphism involves no choice.",
+    "lean": {
+     "name": "Coulomb.GradedWrappedBasis",
+     "says": "Each intersection point defines a morphism. Let step $k$ be the span of the morphisms from points with at most $k$ crossings of equal labels. Modulo step $k-1$ it is free on the diagrams with exactly $k$, and points go to their diagrams.",
+     "differs": "The content is that of the text. Lean allows all pairs of wrapped Lagrangians in general position, while the text wraps the first Lagrangian along one standard sequence."
+    },
+    "originalWords": {
+     "o8.1-7": "$Gr_k(HW(\\T_{c_1}, \\T_{c_2})) \\cong \\C[\\eta, \\hbar]\\cdot \\pcal_k(c_1, c_2), \\forall k \\in \\Z_{\\geq 0}.$"
+    }
+   },
+   {
+    "lead": "The filtration on the limit.",
+    "words": "natural total crossing number filtration",
+    "text": "An element of $HW$ is represented by a combination of intersection points for some wrapping. It belongs to the step $k$ if it has a representative in which every diagram has at most $k$ crossings of equal labels. The word total means that the crossings of all vertices are added. By <a class=\"ref\" href=\"#/8.1-9\">Proposition 8.2</a> further wrapping keeps such a representative in the step $k$.",
+    "lean": {
+     "name": "Coulomb.hwLT",
+     "says": "The span of the morphisms given by intersection points whose diagrams have strictly fewer than $k$ crossings of equal labels.",
+     "differs": "The step $k$ of the text is `hwLT` with $k+1$, because the bound in Lean is strict. Lean defines the step as a span of morphisms, and the text defines it as the image of the limit of the modules $\\fcal_kCF$."
+    },
+    "originalWords": {
+     "o8.1-7": "There is a natural total crossing number filtration"
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Does a diagram $D$ also define one element of $HW$?",
+    "html": "Not always. The class of its point in $HW$ can depend on the wrapping, by multiples of $\\hbar$ of diagrams with fewer crossings. <a class=\"ref\" href=\"#/8.2-1\">Section 8.2</a> shows this for a crossing with a dot. For the elementary diagrams, which generate KLRW, the element is well defined (<a class=\"ref\" href=\"#/8.2-5\">Proposition 8.7</a>)."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "HW",
+    "id": "5.3-7",
+    "meaning": "The space of morphisms: the limit of the spaces $CF$ when the first Lagrangian is wrapped further and further."
+   },
+   {
+    "symbol": "\\mathrm{gr}_k",
+    "id": "8.1-2",
+    "meaning": "The quotient $\\fcal_k/\\fcal_{k-1}$, in which only diagrams with exactly $k$ crossings of equal labels remain."
+   },
+   {
+    "symbol": "\\pcal_k(c_1,c_2)",
+    "id": "4.4-4",
+    "meaning": "The weighted taut diagrams with exactly $k$ crossings between black strands of equal label."
+   },
+   {
+    "symbol": "CF",
+    "id": "8.1-2",
+    "meaning": "The free $\\C[\\eta,\\hbar]$-module on the intersection points of the two Lagrangians that are used as inputs."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the root divisor."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   },
+   {
+    "symbol": "\\tcal^{(N)}_{c_1}",
+    "id": "5.3-4",
+    "meaning": "The member number $N$ of the standard sequence of wrappings, in which the ends have made about $N$ turns."
+   },
+   {
+    "symbol": "\\tcal_{c_1}",
+    "id": "1.2-1",
+    "meaning": "The Lagrangian of the configuration $c_1$: a product of rays."
+   }
+  ],
+  "uses": [
+   {
+    "id": "8.1-2",
+    "why": "The quotients $\\mathrm{gr}_k$ are defined there."
+   },
+   {
+    "id": "5.3-14",
+    "why": "Proposition 5.10 says that every weighted taut diagram belongs to an intersection point after enough wrapping."
+   }
+  ],
+  "spine": "In the main theorem the morphism spaces of KLRW and of $\\acal$ are compared through a filtration. This corollary finds the quotients of the filtration on the geometric side. They have the same basis of diagrams as those of KLRW in Lemma 4.10."
+ },
+ "8.1-15": {
+  "topic": "floer",
+  "points": [
+   {
+    "lead": "The leading term of a continuation map.",
+    "words": "gives only $D$ with coefficient $1$",
+    "text": "The identity diagram has no crossings, so stacking $D$ on it gives $D$ itself, without a bigon. For such a pair Section 7 finds exactly one triangle, with weight $1$. So the image of $D$ is $D$ plus diagrams with fewer crossings of equal labels. In a combination of diagrams those with the most crossings therefore keep their coefficients. It follows that a continuation map is injective, also for $\\hbar\\ne0$.",
+    "lean": {
+     "name": "Coulomb.TautTriangleProduct.one_left",
+     "says": "Suppose that for every two diagrams whose stacked diagram is taut, exactly one triangle avoids the root divisor, and its output is the stacked diagram. Then for the factors $\\mathrm{id}$ and $D$ there is exactly one such triangle, and its output is $D$.",
+     "differs": "The hypothesis is Proposition 7.2. Lean counts the triangles without signs, and in the text the sign is $+1$. Triangles that meet the root divisor are not considered."
+    },
+    "originalWords": {
+     "o8.1-8": "we have continuation map is identity on the basis"
+    }
+   },
+   {
+    "lead": "Added terms with fewer crossings.",
+    "words": "The continuation maps",
+    "text": "In Section 7 the disks that meet the root divisor are not counted, and there the map $D\\mapsto\\mu_2(D,e)$ sends an intersection point to the point with the same diagram. In $\\acal$ this map can add diagrams with fewer crossings of equal labels, with a factor $\\hbar$ for each lost crossing. In the example of <a class=\"ref\" href=\"#/8.2-1\">Section 8.2</a> the added term is a multiple of $\\hbar\\cdot\\mathrm{id}$. For this reason the corollary describes the quotients $\\mathrm{gr}_k$.",
+    "lean": {
+     "name": "Coulomb.ContStep",
+     "says": "One continuation step: a combination of intersection points is multiplied by the identity diagram, and the product is computed by counting triangles. Either the first Lagrangian is replaced by a version that is wrapped further, or the second by a version that is wrapped less.",
+     "differs": "The passage uses only the case in which the first Lagrangian is wrapped further. The other case occurs in the proof of Lemma 8.3a and in Definition 8.5."
+    },
+    "originalWords": {
+     "o8.1-8": "The continuation map is realized by composition"
+    }
+   }
+  ],
+  "rows": [],
+  "symbols": [
+   {
+    "symbol": "e",
+    "id": "5.3-6",
+    "meaning": "The continuation element, which compares a further wrapping of a Lagrangian with an earlier one."
+   },
+   {
+    "symbol": "\\mu_2",
+    "id": "8-4",
+    "meaning": "The product of two intersection points, which counts holomorphic triangles with weights and signs."
+   },
+   {
+    "symbol": "\\fcal_k",
+    "id": "8.1-2",
+    "meaning": "The span of the diagrams with at most $k$ crossings between black strands of equal label."
+   },
+   {
+    "symbol": "\\mathrm{gr}_k",
+    "id": "8.1-2",
+    "meaning": "The quotient $\\fcal_k/\\fcal_{k-1}$, in which only diagrams with exactly $k$ crossings of equal labels remain."
+   },
+   {
+    "symbol": "\\mathrm{cross}(D)",
+    "id": "4.4-1",
+    "meaning": "The number of crossings between black strands of equal label."
+   },
+   {
+    "symbol": "\\ycal_o",
+    "id": "7-1",
+    "meaning": "The part of the Coulomb branch where no two black points of one vertex coincide."
+   },
+   {
+    "symbol": "\\acal",
+    "id": "8-4",
+    "meaning": "The category with the objects $\\mathcal T_c$ whose products count triangles with the factors $\\eta$ and $\\hbar$."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the root divisor."
+   }
+  ],
+  "uses": [
+   {
+    "id": "8.1-12",
+    "why": "Lemma 8.2a says that the continuation element is the identity diagram."
+   },
+   {
+    "id": "8.1-6",
+    "why": "A triangle that loses no crossing of equal labels does not meet the root divisor."
+   },
+   {
+    "id": "7.1-8",
+    "why": "Corollary 7.3 computes the product with the identity diagram from the triangles that avoid the root divisor."
+   }
+  ]
+ },
+ "8.1-16": {
+  "topic": "floer",
+  "points": [
+   {
+    "lead": "Why quotients and limit commute.",
+    "words": "filtered colimits are exact",
+    "text": "If an element of $\\fcal_kCF$ becomes zero in $HW$, then it is zero after some further wrapping. The continuation maps up to that wrapping stay inside $\\fcal_k$, so the limit of the modules $\\fcal_kCF$ is a submodule of $HW$. Similarly, if an element of $\\fcal_kCF$ becomes equal in $HW$ to one of $\\fcal_{k-1}CF$, the two agree after further wrapping. So the quotient of the limits is the limit of the quotients.",
+    "lean": {
+     "name": "Coulomb.Cochain.eval_eq_of_eqvGen",
+     "says": "Two combinations of intersection points that are joined by finitely many continuation maps, followed in either direction, define the same morphism. It holds in every linear category whose morphisms and products are these counts.",
+     "differs": "The passage needs the converse, that an equality in the limit is visible after finitely many maps. In Lean the converse is part of the definition of such a category."
+    }
+   },
+   {
+    "lead": "From free quotients to a free module.",
+    "words": "$HW$ is free",
+    "text": "Choose for each diagram a point that has it, and take the class of this point in $HW$. An element of $\\fcal_k$ agrees with a combination of these classes modulo $\\fcal_{k-1}$, so after at most $k+1$ corrections nothing remains, and the classes span $HW$. They are independent: if $k$ is the largest crossing number in a relation, the relation modulo $\\fcal_{k-1}$ would relate basis elements of $\\mathrm{gr}_k$.",
+    "lean": {
+     "name": "Coulomb.filtered_comparison",
+     "says": "Let a linear map join two modules with increasing submodules that begin with $0$ and exhaust the module. If it is injective and surjective in each step modulo the step before, then it is bijective.",
+     "differs": "The theorem applies to the map from the free module on the diagrams to $HW$ that sends each diagram to its chosen class. This map and the two conditions on it are not in Lean."
+    }
+   },
+   {
+    "lead": "Every diagram occurs.",
+    "words": "every diagram occurs for large $N$",
+    "text": "Further wrapping turns the ends of the rays further, so points with more turns and dots appear. By <a class=\"ref\" href=\"#/5.3-14\">Proposition 5.10</a> every weighted taut diagram is reached. In Section 8 a point with a crossing of equal labels is used as an input only if its numbers of dots and of crossings of $q$-degree $\\frac12$ satisfy <a class=\"ref\" href=\"#/8-6\">a bound that grows with $N$</a>. So every diagram is allowed as an input after enough wrapping.",
+    "lean": {
+     "name": "Coulomb.exists_isGenerator",
+     "says": "Every weighted taut diagram belongs to an intersection point that may be an input, for suitable wrapped versions. The stop is the angle that the curves may not turn past at $u=\\infty$. It can be any angle strictly between $0$ and $2\\pi$.",
+     "differs": "In Lean both wrapped versions may depend on the diagram. The text keeps the second Lagrangian fixed and uses one sequence of wrappings for all diagrams."
+    }
+   }
+  ],
+  "rows": [],
+  "symbols": [
+   {
+    "symbol": "HW",
+    "id": "5.3-7",
+    "meaning": "The space of morphisms: the limit of the spaces $CF$ when the first Lagrangian is wrapped further and further."
+   },
+   {
+    "symbol": "CF",
+    "id": "8.1-2",
+    "meaning": "The free $\\C[\\eta,\\hbar]$-module on the intersection points of the two Lagrangians that are used as inputs."
+   },
+   {
+    "symbol": "\\fcal_k",
+    "id": "8.1-2",
+    "meaning": "The span of the diagrams with at most $k$ crossings between black strands of equal label."
+   },
+   {
+    "symbol": "\\mathrm{gr}_k",
+    "id": "8.1-2",
+    "meaning": "The quotient $\\fcal_k/\\fcal_{k-1}$, in which only diagrams with exactly $k$ crossings of equal labels remain."
+   },
+   {
+    "symbol": "\\pcal_k(c_1,c_2)",
+    "id": "4.4-4",
+    "meaning": "The weighted taut diagrams with exactly $k$ crossings between black strands of equal label."
+   },
+   {
+    "symbol": "N",
+    "id": "5.3-5",
+    "meaning": "The stage of the wrapping: in the standard sequence every end except $u=\\infty$ has made about $N$ turns."
+   }
+  ],
+  "uses": [
+   {
+    "id": "8.1-15",
+    "why": "On $\\mathrm{gr}_k$ the continuation maps send each diagram to itself, so the limit is the union of the bases."
+   },
+   {
+    "id": "8-6",
+    "why": "The condition on the points that are used as inputs holds for every diagram after enough wrapping."
+   },
+   {
+    "id": "5.3-17",
+    "why": "The proof of Proposition 5.10 shows that every diagram occurs for a far enough wrapping."
+   }
+  ]
+ },
+ "8.1-17": {
+  "topic": "strands",
+  "points": [
+   {
+    "lead": "The product on the quotients.",
+    "words": "$\\mathrm{gr}(\\acal)$ is defined",
+    "text": "The category $\\mathrm{gr}(\\acal)$ has the objects of $\\acal$, and its morphisms are sums of elements of the quotients $\\fcal_k/\\fcal_{k-1}$. The product of the classes of $\\xi^{\\prime}$ and $\\xi$ is the class of $\\xi^{\\prime}\\circ\\xi$ modulo $\\fcal_{k+l-1}$. If $\\xi$ is changed by an element of $\\fcal_{k-1}$, then by the lemma the product changes by an element of $\\fcal_{k+l-1}$, which is zero in the quotient. The same holds for $\\xi^{\\prime}$.",
+    "lean": {
+     "name": "Coulomb.FilteredWrapped",
+     "says": "Each intersection point defines a morphism. Let step $k$ be the span of the morphisms from points with at most $k$ crossings of equal labels. Products of steps $k$ and $l$ lie in step $k+l$, and identities lie in step $0$.",
+     "differs": "This is the lemma, with the filtration described by the elements that span it. The category $\\mathrm{gr}(\\acal)$ is not constructed in this statement."
+    },
+    "originalWords": {
+     "o8.1-9": "graded category $Gr(\\acal)$"
+    }
+   },
+   {
+    "lead": "Products that vanish in the quotient.",
+    "words": "$\\xi'\\circ\\xi\\in\\fcal_{k+l}HW(\\tcal_{c_1},\\tcal_{c_3})$",
+    "text": "A product with fewer than $k+l$ crossings of equal labels is zero in $\\mathrm{gr}(\\acal)$, even if it is not zero in $\\acal$. For example, let $s$ be a crossing of two strands of one label and $t_1$ a dot on the left strand. Both $s$ and $t_1\\circ s$ lie in $\\fcal_1$. By <a class=\"ref\" href=\"#/8.3-36\">Section 8.3</a> their product $s\\circ t_1\\circ s$ is $\\pm\\hbar\\,s$. This lies in $\\fcal_1$ and is zero in $\\fcal_2/\\fcal_1$.",
+    "lean": {
+     "name": "Coulomb.RootCount.cochain_filtered",
+     "says": "Suppose that a triangle loses one crossing of equal labels for each meeting with the root divisor. If all diagrams of one combination have at most $k$ such crossings and those of another at most $l$, their product has at most $k+l$.",
+     "differs": "Lean fixes three wrapped Lagrangians and combinations of their intersection points. The text needs one more step, because elements of $HW$ first have to be represented on three such Lagrangians."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Where is the assumption of Remark 1.7a(1) used?",
+    "html": "In the associativity of the product in $\\acal$. Associativity is needed to show that the product of two elements of $HW$ does not depend on the intersection points that represent them. For triangles that meet the root divisor it uses transversality and gluing, which <a class=\"ref\" href=\"#/1.2-8\">Remark 1.7a</a> states as an assumption. The bound on the crossings itself comes from the zeros of a holomorphic function."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\fcal_k",
+    "id": "8.1-2",
+    "meaning": "The span of the diagrams with at most $k$ crossings between black strands of equal label."
+   },
+   {
+    "symbol": "HW",
+    "id": "5.3-7",
+    "meaning": "The space of morphisms: the limit of the spaces $CF$ when the first Lagrangian is wrapped further and further."
+   },
+   {
+    "symbol": "\\acal",
+    "id": "8-4",
+    "meaning": "The category with the objects $\\mathcal T_c$ whose products count triangles with the factors $\\eta$ and $\\hbar$."
+   },
+   {
+    "symbol": "\\mathrm{gr}(\\acal)",
+    "id": "8.1-17",
+    "meaning": "The category $\\acal$ with a simpler product: outputs with fewer crossings of equal labels than the two factors have together are dropped."
+   },
+   {
+    "symbol": "s",
+    "id": "8.1-3",
+    "meaning": "The diagram with one crossing of two black strands of equal label."
+   },
+   {
+    "symbol": "t_1",
+    "id": "8.1-3",
+    "meaning": "A dot on the left strand."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the root divisor."
+   },
+   {
+    "symbol": "\\xi",
+    "id": "8.1-17",
+    "meaning": "The first morphism, from $\\tcal_{c_1}$ to $\\tcal_{c_2}$. It lies in step $k$ of the filtration."
+   },
+   {
+    "symbol": "\\xi'",
+    "id": "8.1-17",
+    "meaning": "The second morphism, from $\\tcal_{c_2}$ to $\\tcal_{c_3}$. It lies in step $l$ of the filtration."
+   }
+  ],
+  "uses": [
+   {
+    "id": "1.2-8",
+    "why": "Remark 1.7a(1) contains the assumption under which products in $\\acal$ are associative."
+   },
+   {
+    "id": "8.1-9",
+    "why": "Proposition 8.2 bounds the crossings of a product of two intersection points."
+   },
+   {
+    "id": "8.1-12",
+    "why": "The identity is the class of the continuation element, whose diagram has no crossings."
+   }
+  ]
+ },
+ "8.1-18": {
+  "topic": "floer",
+  "points": [
+   {
+    "lead": "A common middle Lagrangian.",
+    "words": "a representative of $\\xi$ that ends on $\\tcal^w_{c_2}$",
+    "text": "Triangles multiply two intersection points only if the first morphism ends on the same Lagrangian on which the second begins. The representative of $\\xi^{\\prime}$ begins on the wrapped version $\\tcal^w_{c_2}$, while $\\xi$ is given by points on $\\tcal_{c_2}$ itself. So the proof looks for a representative $x$ of $\\xi$ that ends on $\\tcal^w_{c_2}$ and still has at most $k$ crossings of equal labels. Proposition 8.2 then bounds the product.",
+    "lean": {
+     "name": "Coulomb.IsWrappedModel.comp_eval",
+     "says": "For three wrapped Lagrangians in general position, the composition of the morphisms given by two combinations of intersection points is the morphism given by their product, which counts triangles. It holds in every linear category with these morphisms and products.",
+     "differs": "This is the rule by which the text multiplies after both factors have the same middle Lagrangian. The search for the representative $x$ is not in this theorem."
+    }
+   },
+   {
+    "lead": "Correction by induction.",
+    "words": "$D$ plus diagrams with fewer crossings",
+    "text": "Corollary 8.3 gives a combination $x_0$ of diagrams with $k$ crossings that has the same class in $\\mathrm{gr}_k$ as $\\xi$. Composition with the continuation element keeps these leading terms, so it sends $x_0$ to $\\xi$ up to an error in $\\fcal_{k-1}HW$. By induction on $k$ the error has a representative with at most $k-1$ crossings, after further wrapping. Subtracting it from $x_0$ gives $x$. For $k=0$ there is no error, because $\\fcal_{-1}=0$.",
+    "lean": {
+     "name": "Coulomb.filtered_comparison",
+     "says": "Let a linear map join two modules with increasing submodules that begin with $0$ and exhaust the module. If it is injective and surjective in each step modulo the step before, then it is bijective.",
+     "differs": "In the text the map is composition with $e_2$, in the limit over wrappings. It sends each diagram to itself plus diagrams with fewer crossings, which gives injectivity and surjectivity modulo the step before. This application is not in Lean."
+    }
+   },
+   {
+    "lead": "Another choice of the middle Lagrangian.",
+    "words": "For all choices",
+    "text": "Let $z$ represent $\\xi^{\\prime}$ on $\\tcal^w_{c_2}$, and let $e$ be the continuation element from a further wrapped version to $\\tcal^w_{c_2}$. On the further wrapped version $\\xi^{\\prime}$ is represented by $z\\circ e$. If $x^{\\prime}$ represents $\\xi$ there, then $e\\circ x^{\\prime}$ represents $\\xi$ on $\\tcal^w_{c_2}$, because continuation elements compose to continuation elements. By associativity $(z\\circ e)\\circ x^{\\prime}=z\\circ(e\\circ x^{\\prime})$, so both choices give the same product.",
+    "lean": {
+     "name": "Coulomb.Cochain.eval_eq_of_step",
+     "says": "A continuation map for the first or the second Lagrangian does not change the morphism that a combination of intersection points defines. It holds in every linear category whose products are the counts of triangles and in which continuation elements are identities.",
+     "differs": "The text also uses the associativity of the products, which depends on Remark 1.7a(1). Lean starts from a category, so associativity is assumed there."
+    }
+   }
+  ],
+  "rows": [],
+  "symbols": [
+   {
+    "symbol": "\\fcal_k",
+    "id": "8.1-2",
+    "meaning": "The span of the diagrams with at most $k$ crossings between black strands of equal label."
+   },
+   {
+    "symbol": "HW",
+    "id": "5.3-7",
+    "meaning": "The space of morphisms: the limit of the spaces $CF$ when the first Lagrangian is wrapped further and further."
+   },
+   {
+    "symbol": "CF",
+    "id": "8.1-2",
+    "meaning": "The free $\\C[\\eta,\\hbar]$-module on the intersection points of the two Lagrangians that are used as inputs."
+   },
+   {
+    "symbol": "\\mathrm{gr}_k",
+    "id": "8.1-2",
+    "meaning": "The quotient $\\fcal_k/\\fcal_{k-1}$, in which only diagrams with exactly $k$ crossings of equal labels remain."
+   },
+   {
+    "symbol": "\\xi",
+    "id": "8.1-17",
+    "meaning": "The first morphism, from $\\tcal_{c_1}$ to $\\tcal_{c_2}$. It lies in step $k$ of the filtration."
+   },
+   {
+    "symbol": "\\xi'",
+    "id": "8.1-17",
+    "meaning": "The second morphism, from $\\tcal_{c_2}$ to $\\tcal_{c_3}$. It lies in step $l$ of the filtration."
+   },
+   {
+    "symbol": "e_2",
+    "id": "8.1-18",
+    "meaning": "The continuation element from the wrapped version $\\tcal^w_{c_2}$ to $\\tcal_{c_2}$."
+   },
+   {
+    "symbol": "x_0",
+    "id": "8.1-18",
+    "meaning": "A combination of diagrams with exactly $k$ crossings of equal labels that has the same class in $\\mathrm{gr}_k$ as $\\xi$."
+   },
+   {
+    "symbol": "x",
+    "id": "8.1-18",
+    "meaning": "The corrected combination, which represents $\\xi$ and ends on $\\tcal^w_{c_2}$."
+   }
+  ],
+  "uses": [
+   {
+    "id": "5.3-7",
+    "why": "Definition 5.9b says how two elements of $HW$ are multiplied by means of a wrapped middle Lagrangian."
+   },
+   {
+    "id": "8.1-14",
+    "why": "Corollary 8.3 gives the combination of diagrams with the same class in $\\mathrm{gr}_k$."
+   },
+   {
+    "id": "7.1-6",
+    "why": "Proposition 7.2 shows that composition with $e_2$ has the leading term $D$ with coefficient $1$."
+   }
+  ]
+ },
+ "8.1-19": {
+  "topic": "strands",
+  "points": [
+   {
+    "lead": "What the corollary leaves open.",
+    "words": "$\\C[\\eta,\\hbar]$-linear categories",
+    "text": "The corollary compares products up to diagrams with fewer crossings of equal labels. Such diagrams do appear in KLRW and in $\\acal$, for example when a dot passes a crossing of equal labels. Their coefficients cannot be read off from the graded categories. <a class=\"ref\" href=\"#/8.3-4\">Section 8.3</a> finds the coefficient in this example up to a sign, and Section 8.4 then uses <a class=\"ref\" href=\"#/4.5-10\">Proposition 4.13</a> to obtain the main theorem.",
+    "lean": {
+     "name": "Coulomb.GradedWrappedPresentation",
+     "says": "Each step $k$ of the filtration has a linear map to KLRW at $\\hbar=0$ whose kernel is step $k-1$. These maps respect products and send points with $k$ crossings to their diagrams. The morphism spaces at $\\hbar=0$ are the direct sums of their images.",
+     "differs": "KLRW at $\\hbar=0$ means here that $\\hbar$ is zero in the relations and still allowed in the coefficients. By Proposition 4.10a this category is $\\mathrm{gr}(\\mathrm{KLRW})$. Lean describes the maps without constructing the graded categories."
+    },
+    "originalWords": {
+     "o8.1-10": "We have equivalence of categories"
+    }
+   },
+   {
+    "lead": "The same basis on both sides.",
+    "words": "on morphisms is the identity",
+    "text": "On both sides the weighted taut diagrams are a basis of the quotients. In KLRW a diagram can be drawn in several ways, for example with a dot above or below a crossing. In $\\acal$ its point can be taken for several wrappings. Different choices change the morphism only by diagrams with fewer crossings of equal labels. So the class of a diagram is well defined, and only products remain to be compared.",
+    "lean": {
+     "name": "Coulomb.GradedWrappedBasis",
+     "says": "Each intersection point defines a morphism. Let step $k$ be the span of the morphisms from points with at most $k$ crossings of equal labels. Modulo step $k-1$ it is free on the diagrams with exactly $k$, and points go to their diagrams.",
+     "differs": "This is the statement for $\\acal$, Corollary 8.3. For KLRW the text uses Lemma 4.10. The comparison of the products is not part of this statement."
+    }
+   }
+  ],
+  "rows": [],
+  "symbols": [
+   {
+    "symbol": "\\mathrm{gr}(\\mathrm{KLRW})",
+    "id": "4.4-12",
+    "meaning": "KLRW with a simpler product: diagrams with fewer crossings of equal labels than the two factors have together are dropped."
+   },
+   {
+    "symbol": "\\mathrm{gr}(\\acal)",
+    "id": "8.1-17",
+    "meaning": "The category $\\acal$ with a simpler product: outputs with fewer crossings of equal labels than the two factors have together are dropped."
+   },
+   {
+    "symbol": "\\mathrm{KLRW}",
+    "id": "1-6",
+    "meaning": "The cylindrical category of strand diagrams. Morphisms are combinations of diagrams modulo the relations of Figure 1."
+   },
+   {
+    "symbol": "\\acal",
+    "id": "8-4",
+    "meaning": "The category with the objects $\\mathcal T_c$ whose products count triangles with the factors $\\eta$ and $\\hbar$."
+   },
+   {
+    "symbol": "\\tcal_c",
+    "id": "1.2-1",
+    "meaning": "The Lagrangian of the configuration $c$: a product of rays, with each $y$ at the angle of its black point and each $u$ positive."
+   },
+   {
+    "symbol": "\\pcal(c_1,c_2)",
+    "id": "4.1-4",
+    "meaning": "The set of weighted taut diagrams from $c_1$ to $c_2$, up to isotopy and triple-point moves."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the root divisor."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   }
+  ],
+  "uses": [
+   {
+    "id": "4.4-10",
+    "why": "Lemma 4.10 gives the basis of diagrams for the quotients of KLRW."
+   },
+   {
+    "id": "8.1-14",
+    "why": "Corollary 8.3 gives the same basis for the quotients of $\\acal$."
+   },
+   {
+    "id": "8.1-17",
+    "why": "Lemma 8.3a shows that $\\mathrm{gr}(\\acal)$ is a category."
+   }
+  ],
+  "spine": "This is the first of the two parts of the proof of the main theorem. It shows that KLRW and $\\acal$ have the same products up to diagrams with fewer crossings of equal labels. The second part, in Sections 8.2 to 8.4, constructs a functor between them."
+ },
+ "8.1-20": {
+  "topic": "counts",
+  "points": [
+   {
+    "lead": "Triangles that vanish in the graded category.",
+    "words": "only triangles without lost crossings count",
+    "text": "A triangle that meets the root divisor has lost crossings of equal labels, so its output is zero in $\\mathrm{gr}(\\acal)$. For example, let $s$ be a crossing of two strands of one label, and $t_1$ and $t_2$ dots on the left and right strand. In $\\acal$ the products $t_1\\circ s$ and $s\\circ t_2$ <a class=\"ref\" href=\"#/8.3-4\">differ by $\\pm\\hbar\\cdot\\mathrm{id}$</a>. In $\\mathrm{gr}(\\acal)$ they are equal, as in KLRW at $\\hbar=0$.",
+    "lean": {
+     "name": "Coulomb.RootCount.top_iff",
+     "says": "Suppose that each triangle loses one crossing of equal labels for each meeting with the root divisor. Then the output of a triangle has as many such crossings as the two factors together if and only if the triangle avoids the root divisor.",
+     "differs": "This is the step in the text. The hypothesis is the formula of Lemma 8.1b, added over all vertices, for triangles that meet the root divisor and the matter divisor transversely."
+    },
+    "originalWords": {
+     "o8.1-11": "uses disks that avoid the root divisors"
+    }
+   },
+   {
+    "lead": "Relations without $\\hbar$.",
+    "words": "is $\\mathrm{KLRW}_{\\hbar=0}$ with $\\hbar$ adjoined",
+    "text": "In relations (d) to (g) of <a class=\"ref\" href=\"#/1-4\">Figure 1</a> each term with a factor $\\hbar$ has one crossing of equal labels fewer than the other terms. So these terms are zero in $\\mathrm{gr}(\\mathrm{KLRW})$, and the relations with $\\hbar=0$ remain. The variable $\\hbar$ is still allowed in the coefficients of morphisms. But the product of two diagrams has coefficients that are polynomials in $\\eta$ alone.",
+    "lean": {
+     "name": "Coulomb.hbarZeroCoeff",
+     "says": "The coefficient of a diagram in the product of two diagrams at $\\hbar=0$: an integer times a power of $\\eta$. The exponent counts bigons between strands with labels joined by an arrow, or between a black and a red strand of equal label.",
+     "differs": "These are the coefficients by which diagrams are multiplied in $\\mathrm{KLRW}_{\\hbar=0}$. That $\\mathrm{gr}(\\mathrm{KLRW})$ has the same coefficients is Proposition 4.10a in the text and not part of this definition."
+    }
+   },
+   {
+    "lead": "Equal weights in both counts.",
+    "words": "is the category of Section 7",
+    "text": "A triangle in $\\ycal_o$ is also a triangle in the whole Coulomb branch, and it meets the matter divisor in the same points. So it has the same power of $\\eta$ in both counts. The signs agree because $\\acal$ is defined with the orientation data of Section 7. Hence the products in $\\mathrm{gr}(\\acal)$ have the coefficients that the proof of <a class=\"ref\" href=\"#/7-6\">Theorem 7.1</a> identified with those of $\\mathrm{KLRW}_{\\hbar=0}$.",
+    "lean": {
+     "name": "Coulomb.Stage2",
+     "says": "If the triangles that avoid the root divisor meet the matter divisor transversely, then finitely many of them have given corners. Their number, counted with signs, is the coefficient of the output in KLRW at $\\hbar=0$ and $\\eta=1$.",
+     "differs": "This is the count behind Theorem 7.1. Lean sets $\\eta=1$. This loses nothing, because the two factors determine the power of $\\eta$: it is the number of bigons removed between strands that interact. The category $\\mathrm{gr}(\\acal)$ does not appear."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "What is the product if two strands of one label cross in both factors?",
+    "html": "If they form a bigon, the product is zero in both graded categories. In $\\mathrm{gr}(\\mathrm{KLRW})$ this is relation (a) of <a class=\"ref\" href=\"#/1-4\">Figure 1</a>. In $\\mathrm{gr}(\\acal)$ a contributing triangle would avoid the root divisor. By <a class=\"ref\" href=\"#/7.1-2\">Lemma 7.1a</a> its output would be the straightened diagram, in which the two crossings of the bigon are gone. But a triangle that avoids the root divisor loses no crossing of equal labels. So no triangle contributes, and the product is zero."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\mathrm{gr}(\\mathrm{KLRW})",
+    "id": "4.4-12",
+    "meaning": "KLRW with a simpler product: diagrams with fewer crossings of equal labels than the two factors have together are dropped."
+   },
+   {
+    "symbol": "\\mathrm{gr}(\\acal)",
+    "id": "8.1-17",
+    "meaning": "The category $\\acal$ with a simpler product: outputs with fewer crossings of equal labels than the two factors have together are dropped."
+   },
+   {
+    "symbol": "\\mathrm{KLRW}_{\\hbar=0}",
+    "id": "4.4-12",
+    "meaning": "The category KLRW with $\\hbar=0$ in the relations."
+   },
+   {
+    "symbol": "\\ycal_o",
+    "id": "7-1",
+    "meaning": "The part of the Coulomb branch where no two black points of one vertex coincide."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the root divisor."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   },
+   {
+    "symbol": "s",
+    "id": "8.1-3",
+    "meaning": "The diagram with one crossing of two black strands of equal label."
+   },
+   {
+    "symbol": "t_1",
+    "id": "8.1-3",
+    "meaning": "A dot on the left strand."
+   },
+   {
+    "symbol": "t_2",
+    "id": "8.1-3",
+    "meaning": "A dot on the right strand."
+   }
+  ],
+  "uses": [
+   {
+    "id": "4.4-12",
+    "why": "Proposition 4.10a(1) identifies $\\mathrm{gr}(\\mathrm{KLRW})$ with KLRW at $\\hbar=0$, with $\\hbar$ adjoined."
+   },
+   {
+    "id": "8.1-6",
+    "why": "Lemma 8.1b shows that a triangle without lost crossings avoids the root divisor."
+   },
+   {
+    "id": "7-6",
+    "why": "The proof of Theorem 7.1 identifies the products of Section 7 with those of KLRW at $\\hbar=0$."
+   }
+  ]
+ },
+ "8.2-1": {
+  "topic": "strands",
+  "points": [
+   {
+    "lead": "A basis that depends on choices.",
+    "words": "a diagram need not define one element of $HW$",
+    "text": "Choose a wrapping for each diagram and take the class of its intersection point. These classes form a basis of $HW$ (<a class=\"ref\" href=\"#/8.1-16\">proof of Corollary 8.3</a>). For another choice of wrappings a basis element can change by multiples of $\\hbar$ of diagrams with fewer crossings of equal labels. So the diagrams label a basis for every choice, but in general a diagram alone does not determine an element.",
+    "lean": {
+     "name": "Coulomb.Cochain.eval_eq_of_step",
+     "says": "A continuation map for the first or the second Lagrangian does not change the morphism that a combination of intersection points defines. It holds in every linear category whose products are the counts of triangles and in which continuation elements are identities.",
+     "differs": "By this theorem the class of a point equals the class of its whole image under a continuation map, including the terms with fewer crossings. If there are such terms, the new point alone can have a different class, as the text says."
+    },
+    "originalWords": {
+     "o8.2-1": "may not be the identity matrix"
+    }
+   },
+   {
+    "lead": "Why elementary diagrams are enough.",
+    "words": "which is enough for the functor",
+    "text": "An elementary diagram has one dot on vertical strands, or no dots and at most one crossing. Every strand diagram can be cut between its dots and crossings into such pieces. So a functor on KLRW is determined by its values on elementary diagrams, and only these need well-defined elements of $HW$. The image of any other diagram is a product of these elements.",
+    "lean": {
+     "name": "Coulomb.Gen",
+     "says": "The elementary diagrams from one configuration to another: vertical strands with one dot, or a diagram without dots that has at most one crossing of any type.",
+     "differs": "This is Definition 4.6. That chains of these diagrams span the morphisms of KLRW is the separate theorem `Coulomb.span_cls`."
+    }
+   },
+   {
+    "lead": "The place of the dot.",
+    "words": "differ by $\\pm\\hbar\\cdot\\mathrm{id}$",
+    "text": "The strand $a$ goes from right to left, so a dot on it is $t_1$ above the crossing and $t_2$ below it. In KLRW these two diagrams differ by $\\hbar\\cdot\\mathrm{id}$, by relation (f) of <a class=\"ref\" href=\"#/1-4\">Figure 1</a>. An intersection point does not record whether a dot lies above or below the crossing. So $X$ is the leading term of both products, and one of them has the additional term $\\pm\\hbar\\cdot\\mathrm{id}$.",
+    "lean": {
+     "name": "Coulomb.DotPositions",
+     "says": "For one vertex with two black points, some wrapped versions give $t_1\\circ s=X$ and $s\\circ t_2=X-\\varepsilon\\hbar\\cdot\\mathrm{id}$, others $t_1\\circ s=X+\\varepsilon\\hbar\\cdot\\mathrm{id}$ and $s\\circ t_2=X$, for one sign $\\varepsilon$. The diagram $X$ does not satisfy Definition 8.5.",
+     "differs": "This is the example of the text, for given signs of the triangles. The text deduces it from the computation of disks in Section 8.3, which is not in Lean."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "How can the functor treat a crossing with a dot?",
+    "html": "As a product of two elementary diagrams. In KLRW a dot above the crossing and a dot below it give two different morphisms, and each of them is a crossing times a dot in a definite order. The functor sends each to the product of the two classes in this order, which is well defined. The ambiguity concerns the single intersection point whose diagram has both the crossing and the dot, because this diagram does not record the order."
+   },
+   {
+    "q": "Why can only a multiple of $\\hbar\\cdot\\mathrm{id}$ be added to $X$?",
+    "html": "Because an added diagram has the degrees of $X$ and fewer crossings. It has no crossing, and the lost crossing gives the factor $\\hbar$. Without crossings its $q$-degree is the number of its dots. This is $0$, because $X$ has the $q$-degree $-1+1=0$. Two strands that do not cross keep their order around the circle, so both move by the same number of places. Since the $q_1$-degree is $0$, this number is $0$, and the diagram is $\\mathrm{id}$."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "HW",
+    "id": "5.3-7",
+    "meaning": "The space of morphisms: the limit of the spaces $CF$ when the first Lagrangian is wrapped further and further."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the root divisor."
+   },
+   {
+    "symbol": "s",
+    "id": "8.1-3",
+    "meaning": "The diagram with one crossing of two black strands of equal label."
+   },
+   {
+    "symbol": "t_1",
+    "id": "8.1-3",
+    "meaning": "A dot on the left strand."
+   },
+   {
+    "symbol": "t_2",
+    "id": "8.1-3",
+    "meaning": "A dot on the right strand."
+   },
+   {
+    "symbol": "X",
+    "id": "8.2-1",
+    "meaning": "The crossing $s$ with one dot on the strand $a$, and the intersection point with this diagram."
+   },
+   {
+    "symbol": "a",
+    "id": "8.1-3",
+    "meaning": "The strand of $s$ that goes from the right black point to the left one."
+   },
+   {
+    "symbol": "\\varepsilon",
+    "id": "8.3-4",
+    "meaning": "The sign with which $\\hbar$ appears when a dot passes the crossing $s$."
+   },
+   {
+    "symbol": "q_1",
+    "id": "6-5",
+    "meaning": "The grading by the number of turns of the black strands, which all have the label $1$ here."
+   }
+  ],
+  "uses": [
+   {
+    "id": "8.1-15",
+    "why": "The continuation maps can add diagrams with fewer crossings of equal labels."
+   },
+   {
+    "id": "4.3-2",
+    "why": "Definition 4.6 says which diagrams are called elementary."
+   },
+   {
+    "id": "8.1-3",
+    "why": "The strands $a$ and $b$, the crossing $s$ and the dots are introduced in Example 8.1a."
+   },
+   {
+    "id": "8.2-5",
+    "why": "Proposition 8.7 gives $s$, $t_1$ and $t_2$ classes that do not depend on the wrapping."
+   },
+   {
+    "id": "8.3-34",
+    "why": "The two kinds of positions, and the product that has the additional term in each of them, are found there."
+   }
+  ]
+ },
+ "8.2-2": {
+  "topic": "floer",
+  "points": [
+   {
+    "lead": "A condition at each end.",
+    "words": "both $p\\circ e_1$ and $e_2\\circ p$",
+    "text": "Composition with $e_1$ replaces the first Lagrangian by a version that is wrapped further, as in the limit that defines $HW$. Composition with $e_2$ replaces the second Lagrangian by a less wrapped version. In a product the first factor ends on a wrapped middle Lagrangian, but its class in $HW$ refers to the unwrapped one, so $e_2$ is needed. If both conditions hold, all these points define the same element of $HW$.",
+    "lean": {
+     "name": "Coulomb.RobustDiagram",
+     "says": "Whenever the identity diagram and $D$ may be used as inputs, their product is $D$ with coefficient $1$ and nothing else. This is required for the identity diagram as first factor and as second factor, on all triples of wrapped Lagrangians in general position.",
+     "differs": "These are the two conditions of the text. Lean refers to triples in general position and does not mention the isotopies that join the wrapped versions."
+    },
+    "originalWords": {
+     "o8.2-2": "the compositions $D_{12} \\circ e_1$ and $e_2 \\circ D_{12}$"
+    }
+   },
+   {
+    "lead": "Which further terms could occur.",
+    "words": "and no further terms",
+    "text": "The product of $D$ with a continuation element always contains the point with the diagram $D$, with coefficient $1$. This was shown in the proofs of <a class=\"ref\" href=\"#/8.1-15\">Corollary 8.3</a> and <a class=\"ref\" href=\"#/8.1-18\">Lemma 8.3a</a>. All other terms have fewer crossings of equal labels and a factor $\\hbar$ for each lost crossing. The definition requires that these terms are absent. For $\\hbar=0$ every weighted taut diagram satisfies it.",
+    "lean": {
+     "name": "Coulomb.TautTriangleProduct.one_left",
+     "says": "Suppose that for every two diagrams whose stacked diagram is taut, exactly one triangle avoids the root divisor, and its output is the stacked diagram. Then for the factors $\\mathrm{id}$ and $D$ there is exactly one such triangle, and its output is $D$.",
+     "differs": "This gives the term $D$ in $p\\circ e_1$, because exactly one triangle that avoids the root divisor contributes to it. The definition is about the remaining triangles, those that meet the root divisor, and this theorem does not count them."
+    },
+    "originalWords": {
+     "o8.2-2": "consist of a single output intersection"
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Is $p\\circ e_1$ the same point as $p$?",
+    "html": "In general not. It is an intersection point of other curves, so its radii $|y|$ and $|u|$ are usually different. What stays the same is the diagram, that is, the matching of the black points, the turns of the strands and the numbers of dots. For given wrapped versions at most one intersection point has a given diagram (<a class=\"ref\" href=\"#/5.3-14\">Proposition 5.10</a>), so the diagram is enough to name the point."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\pcal(c_1,c_2)",
+    "id": "4.1-4",
+    "meaning": "The set of weighted taut diagrams from $c_1$ to $c_2$, up to isotopy and triple-point moves."
+   },
+   {
+    "symbol": "CF",
+    "id": "8.1-2",
+    "meaning": "The free $\\C[\\eta,\\hbar]$-module on the intersection points of the two Lagrangians that are used as inputs."
+   },
+   {
+    "symbol": "HW",
+    "id": "5.3-7",
+    "meaning": "The space of morphisms: the limit of the spaces $CF$ when the first Lagrangian is wrapped further and further."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the root divisor."
+   },
+   {
+    "symbol": "\\tcal^w_{c_1}",
+    "id": "5.3-2",
+    "meaning": "A wrapped version of the Lagrangian of the configuration $c_1$: a product of curves whose ends have been turned."
+   },
+   {
+    "symbol": "e_1",
+    "id": "8.2-2",
+    "meaning": "The continuation element from the further wrapped version of the first Lagrangian to the earlier one."
+   },
+   {
+    "symbol": "e_2",
+    "id": "8.2-2",
+    "meaning": "The continuation element from the wrapped version $\\tcal^w_{c_2}$ to the version of the second Lagrangian that is wrapped less."
+   },
+   {
+    "symbol": "p",
+    "id": "8.2-2",
+    "meaning": "The intersection point with the diagram $D$, before the wrappings are changed."
+   }
+  ],
+  "uses": [
+   {
+    "id": "5.3-3",
+    "why": "The order of wrapped versions is defined there."
+   },
+   {
+    "id": "8.1-12",
+    "why": "Lemma 8.2a says that the continuation elements are identity diagrams."
+   },
+   {
+    "id": "7.1-6",
+    "why": "Proposition 7.2 gives the term $D$ with coefficient $1$ in both compositions."
+   }
+  ]
+ },
+ "8.2-3": {
+  "topic": "strands",
+  "points": [
+   {
+    "lead": "A test without counting disks.",
+    "words": "no $D'\\in\\pcal(c_1,c_2)$ satisfies both conditions",
+    "text": "Suppose that the composition of $D$ with a continuation element has an extra term $D^{\\prime}$. It has the degrees of $D$, because continuation maps preserve all degrees. It has lost at least one crossing of equal labels, and it has gained none at any vertex. So $D^{\\prime}$ satisfies (1) and (2). If no such diagram exists, there is no extra term. This can be checked on diagrams alone.",
+    "lean": {
+     "name": "Coulomb.RobustnessCriterion",
+     "says": "Suppose that no diagram has the degrees of $D$, at most as many crossings of equal labels at each vertex, and fewer at one vertex. Then the products of $D$ with the identity diagram on either side are $D$ with coefficient $1$.",
+     "differs": "This is the lemma, for given signs of the triangles. A crossing with a red strand of the same label has $q$-degree $\\frac12$, so Lean uses twice the $q$-degree. The proof in the text is not carried out in Lean."
+    },
+    "originalWords": {
+     "o8.2-3": "If there exists no diagram"
+    }
+   },
+   {
+    "lead": "Why all vertices are compared.",
+    "words": "for all vertices $j$",
+    "text": "By <a class=\"ref\" href=\"#/8.1-9\">Proposition 8.2</a> the number of crossings cannot grow at any vertex. So a diagram with one crossing less at vertex $i$ and one crossing more at vertex $j$ cannot be an extra term. Condition (2) of the authors asks only for fewer crossings at one vertex, so it includes such a diagram. This edition adds the inequality at all vertices, and the lemma then applies to more diagrams $D$.",
+    "lean": {
+     "name": "Coulomb.LowerCompetitor",
+     "says": "The property that a diagram has the same $q$-degree and the same degree at each vertex as $D$, at most as many crossings of equal labels at each vertex, and fewer at one vertex.",
+     "differs": "This is the conjunction of conditions (1) and (2) of this edition. The degree at a vertex counts how often its strands pass a chosen point of the circle, with opposite signs for the two directions, as in Section 6."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Does the lemma cover every diagram without dots?",
+    "html": "No. Let two strands labelled $i$ cross each other, and let both cross a red strand of label $i$ that stands between them. The $q$-degree is $-1+\\frac12+\\frac12=0$, and the $q_i$-degree is $0$. The diagram with two vertical strands has the same degrees and fewer crossings, so the lemma does not decide whether the crossed diagram satisfies Definition 8.5. In KLRW, relation (e) of <a class=\"ref\" href=\"#/1-4\">Figure 1</a> has a correction term $\\eta\\hbar$ for these strands."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\pcal(c_1,c_2)",
+    "id": "4.1-4",
+    "meaning": "The set of weighted taut diagrams from $c_1$ to $c_2$, up to isotopy and triple-point moves."
+   },
+   {
+    "symbol": "q",
+    "id": "6-5",
+    "meaning": "The grading in which a dot has degree $1$ and a crossing of equal labels degree $-1$."
+   },
+   {
+    "symbol": "q_i",
+    "id": "6-5",
+    "meaning": "The grading by the number of turns of the strands labelled $i$."
+   },
+   {
+    "symbol": "\\mathrm{cross}_j(D)",
+    "id": "4.4-1",
+    "meaning": "The number of crossings between black strands labelled $j$."
+   },
+   {
+    "symbol": "D'",
+    "id": "8.2-3",
+    "meaning": "A diagram that is compared with $D$. The lemma requires that none satisfies both conditions."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the root divisor."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   }
+  ],
+  "uses": [
+   {
+    "id": "6-13",
+    "why": "Proposition 6.0c says that continuation maps preserve all degrees."
+   },
+   {
+    "id": "8.1-9",
+    "why": "Proposition 8.2 says that no vertex can gain crossings of its strands."
+   }
+  ]
+ },
+ "8.2-4": {
+  "topic": "counts",
+  "points": [
+   {
+    "lead": "No diagram of equal degrees with fewer crossings.",
+    "words": "no inequality is strict",
+    "text": "Continuation maps preserve all degrees, so they can be studied separately on the diagrams with the degrees of $D$. Among these the hypothesis excludes every diagram that has fewer crossings of equal labels at some vertex and more at none. The authors say that $D$ lies in the lowest step of the filtration for its degrees. An output that has lost a crossing would lie in a lower step, so there is none.",
+    "lean": {
+     "name": "Coulomb.VertexRootCount.filtered",
+     "says": "Suppose that Lemma 8.1b holds at each vertex, for all transverse triangles. Then an output with nonzero coefficient has, at each vertex, at most as many crossings of strands with this label as the two factors together.",
+     "differs": "Here one factor is the identity diagram, which has no crossings, so this is the bound used in the passage. The comparison with the hypothesis of Lemma 8.6 is not part of the theorem."
+    },
+    "originalWords": {
+     "o8.2-4": "$D$ is in the lowest filtrand of one of the summand"
+    }
+   },
+   {
+    "lead": "The degrees of an extra term.",
+    "words": "$D'$ satisfies (1)",
+    "text": "The degrees of an output are the sums of the degrees of the two factors. One factor is the identity diagram, which has no dots, crossings or turns, so all its degrees are $0$. The powers of $\\hbar$ and $\\eta$ in the weight of a triangle also have degree $0$. So every output has the degrees of $D$, also an output with a factor $\\hbar$ for a lost crossing.",
+    "lean": {
+     "name": "Coulomb.TriangleDegrees.of_muCoeff",
+     "says": "Suppose that for each triangle the degrees of the output are the sums of the degrees of the two factors. Then the same holds for each output with a nonzero coefficient in the product.",
+     "differs": "The hypothesis is the part of Proposition 6.0c about products, for transverse triangles. The passage applies it with the identity diagram as one factor."
+    }
+   },
+   {
+    "lead": "The product with the identity diagram.",
+    "words": "gives only $D$ with coefficient $1$",
+    "text": "A stacked diagram is taut if no two strands bound a bigon, a region between two crossings of the same strands. The identity diagram has no crossings, so stacking it on $D$ or under $D$ creates no bigon. For a taut stack <a class=\"ref\" href=\"#/7.1-6\">Proposition 7.2</a> says that the triangles in $\\ycal_o$ have one output, the stacked diagram. Here the stacked diagram is $D$ itself.",
+    "lean": {
+     "name": "Coulomb.stage2Coeff_one_right",
+     "says": "In the product of diagrams at $\\hbar=0$ and $\\eta=1$, the diagram $D$ times the identity diagram at its upper end has the coefficient $1$ at $D$ and $0$ at all other diagrams.",
+     "differs": "This is the calculation with diagrams for one of the two sides. The text needs the same result for triangles, and obtains it from Proposition 7.2."
+    }
+   }
+  ],
+  "rows": [],
+  "symbols": [
+   {
+    "symbol": "D'",
+    "id": "8.2-4",
+    "meaning": "A diagram that appears in the composition of $D$ with a continuation element."
+   },
+   {
+    "symbol": "e_1",
+    "id": "8.2-2",
+    "meaning": "The continuation element from the further wrapped version of the first Lagrangian to the earlier one."
+   },
+   {
+    "symbol": "e_2",
+    "id": "8.2-2",
+    "meaning": "The continuation element from the wrapped version $\\tcal^w_{c_2}$ to the version of the second Lagrangian that is wrapped less."
+   },
+   {
+    "symbol": "\\mathrm{cross}_j(D)",
+    "id": "4.4-1",
+    "meaning": "The number of crossings between black strands labelled $j$."
+   },
+   {
+    "symbol": "\\ycal_o",
+    "id": "7-1",
+    "meaning": "The part of the Coulomb branch where no two black points of one vertex coincide."
+   },
+   {
+    "symbol": "q",
+    "id": "6-5",
+    "meaning": "The grading in which a dot has degree $1$ and a crossing of equal labels degree $-1$."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the root divisor."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   }
+  ],
+  "uses": [
+   {
+    "id": "8.1-12",
+    "why": "Lemma 8.2a says that the continuation elements are identity diagrams."
+   },
+   {
+    "id": "6-13",
+    "why": "Proposition 6.0c says that degrees add under composition."
+   },
+   {
+    "id": "8.1-6",
+    "why": "Lemma 8.1b shows that a triangle without lost crossings avoids the root divisor."
+   },
+   {
+    "id": "7.1-6",
+    "why": "Proposition 7.2 computes products whose stacked diagram is taut."
+   }
+  ]
+ },
+ "8.2-5": {
+  "topic": "strands",
+  "points": [
+   {
+    "lead": "Why chains of elementary diagrams are used.",
+    "words": "are robust diagrams",
+    "text": "The proposition does not extend to products. A crossing $s$ of two strands of one label and a dot $t_1$ are elementary, so their classes in $HW$ do not depend on the wrapping. The diagram with both the crossing and the dot does not satisfy Definition 8.5, as the example at the start of <a class=\"ref\" href=\"#/8.2-1\">Section 8.2</a> shows. So the <a class=\"ref\" href=\"#/8.4-1\">functor to $\\acal$</a> is first defined on chains of elementary diagrams, as a product of classes.",
+    "lean": {
+     "name": "Coulomb.RobustnessCriterion.elementary",
+     "says": "If Lemma 8.6 holds, then every elementary diagram satisfies Definition 8.5: its products with the identity diagram on either side are the diagram itself with coefficient $1$.",
+     "differs": "Lean proves the step from Lemma 8.6 to the proposition, by comparing degrees. Lemma 8.6, which is about triangles, is a hypothesis."
+    },
+    "originalWords": {
+     "o8.2-5": "are robust diagrams"
+    }
+   },
+   {
+    "lead": "Any number of turns is allowed.",
+    "words": "Elementary weighted taut diagrams",
+    "text": "A diagram is elementary if it has one dot on vertical strands, or no dots and at most one crossing of any type. The number of turns is not limited. For example, one black strand without red strands may go around the cylinder any number of times. With one red strand, two full turns cross it twice, so that diagram is not elementary. It is a product of two elementary diagrams with one turn each.",
+    "lean": {
+     "name": "Coulomb.IsElementary",
+     "says": "A weighted diagram that is vertical with exactly one dot, or that has no dots and at most one crossing, where crossings with red strands are counted too.",
+     "differs": "This is Definition 4.6. The number of turns does not appear in the condition, in Lean or in the text."
+    }
+   }
+  ],
+  "rows": [],
+  "symbols": [
+   {
+    "symbol": "s",
+    "id": "8.1-3",
+    "meaning": "The diagram with one crossing of two black strands of equal label."
+   },
+   {
+    "symbol": "t_1",
+    "id": "8.1-3",
+    "meaning": "A dot on the left strand."
+   },
+   {
+    "symbol": "HW",
+    "id": "5.3-7",
+    "meaning": "The space of morphisms: the limit of the spaces $CF$ when the first Lagrangian is wrapped further and further."
+   },
+   {
+    "symbol": "\\acal",
+    "id": "8-4",
+    "meaning": "The category with the objects $\\mathcal T_c$ whose products count triangles with the factors $\\eta$ and $\\hbar$."
+   }
+  ],
+  "uses": [
+   {
+    "id": "4.3-2",
+    "why": "Definition 4.6 says which diagrams are called elementary."
+   },
+   {
+    "id": "8.2-3",
+    "why": "Lemma 8.6 gives the criterion that is checked for these diagrams."
+   }
+  ]
+ },
+ "8.2-6": {
+  "topic": "gradings",
+  "points": [
+   {
+    "lead": "Only crossings of equal labels count.",
+    "words": "$D$ has one crossing, of equal labels",
+    "text": "Condition (2) requires that $D^{\\prime}$ has fewer crossings than $D$ between strands of some label $i$. If $D$ has no such crossings, $D^{\\prime}$ would need a negative number of them. This settles vertical strands with one dot, diagrams without dots and crossings, and a single crossing of strands with different labels or with a red strand. The remaining elementary diagrams have a single crossing of two strands of equal label.",
+    "lean": {
+     "name": "Coulomb.no_lower_elementary",
+     "says": "For an elementary diagram $D$, no diagram has the same degrees as $D$, at most as many crossings of equal labels at each vertex, and fewer at one vertex.",
+     "differs": "This is the whole argument of the passage, for both cases. The conclusion about continuation maps then needs Lemma 8.6."
+    },
+    "originalWords": {
+     "o8.2-6": "then its crossing numbers are zero"
+    }
+   },
+   {
+    "lead": "Negative degree needs a crossing of equal labels.",
+    "words": "its $q$-grading is $-1$",
+    "text": "In the $q$-degree a dot counts $1$ and a crossing of equal labels $-1$. All other crossings count $\\frac12$ or $0$. So a diagram $D^{\\prime}$ without crossings of equal labels has $q$-degree at least $0$, and it cannot have the degree $-1$ of $D$. If $D$ also had a dot, its degree would be $0$ and this argument would fail, as for the diagram $X$ in <a class=\"ref\" href=\"#/8.2-1\">Section 8.2</a>.",
+    "lean": {
+     "name": "Coulomb.WDiag.twiceQ_lower",
+     "says": "For every weighted diagram, twice the $q$-degree is at least $-2$ times the number of crossings of equal labels.",
+     "differs": "The passage uses the case without such crossings, in which the degree is at least $0$. Lean doubles the degree to avoid the fraction $\\frac12$."
+    },
+    "originalWords": {
+     "o8.2-7": "by $q$-degree and crossing number filtration"
+    }
+   }
+  ],
+  "rows": [],
+  "symbols": [
+   {
+    "symbol": "D",
+    "id": "8.2-6",
+    "meaning": "An elementary diagram: one dot on vertical strands, or no dots and at most one crossing."
+   },
+   {
+    "symbol": "D'",
+    "id": "8.2-3",
+    "meaning": "A diagram that is compared with $D$. Lemma 8.6 requires that none satisfies both conditions."
+   },
+   {
+    "symbol": "q",
+    "id": "6-5",
+    "meaning": "The grading in which a dot has degree $1$ and a crossing of equal labels degree $-1$."
+   }
+  ],
+  "uses": [
+   {
+    "id": "8.2-3",
+    "why": "Lemma 8.6 contains the conditions (1) and (2)."
+   },
+   {
+    "id": "6-5",
+    "why": "The $q$-degrees of dots and crossings are listed there."
+   },
+   {
+    "id": "4.3-2",
+    "why": "By Definition 4.6 an elementary diagram with a crossing has no dots and no other crossing."
+   }
+  ]
+ },
+ "8.2-7": {
+  "topic": "floer",
+  "points": [
+   {
+    "lead": "One element for all wrappings.",
+    "words": "$D$ defines one element",
+    "text": "Let $p$ and $p^{\\prime}$ be the points with the diagram $D$ for two wrappings of the first Lagrangian. Neither has to be wrapped further than the other, so both are compared with a common larger wrapping. There each of them goes to a point with the diagram $D$, by <a class=\"ref\" href=\"#/8.2-2\">Definition 8.5</a>. At most one point has this diagram, so $p$ and $p^{\\prime}$ have the same class in $HW$.",
+    "lean": {
+     "name": "Coulomb.Cochain.eval_eq_of_eqvGen",
+     "says": "Two combinations of intersection points that are joined by finitely many continuation maps, followed in either direction, define the same morphism. It holds in every linear category whose morphisms and products are these counts.",
+     "differs": "In the text there are two continuation maps, one from each of the two points to the common point. That both images are the same point comes from Definition 8.5 and is not part of the theorem."
+    },
+    "originalWords": {
+     "o8.2-8": "they give well-defined element in the wrapped Floer cohomology"
+    }
+   },
+   {
+    "lead": "A change of the middle Lagrangian.",
+    "words": "is the class of $\\mu_2(D_{23},D_{12})$",
+    "text": "Let $\\tcal^{\\prime}_{c_1}>\\tcal^{\\prime}_{c_2}$ be wrapped further, with the continuation elements $e_1$ and $e_2$ to $\\tcal^w_{c_1}$ and $\\tcal^w_{c_2}$. Let $D^{\\prime}_{12}$ be the point of $\\tcal^{\\prime}_{c_1}\\cap\\tcal^{\\prime}_{c_2}$ with the diagram $D_{12}$. By <a class=\"ref\" href=\"#/8.2-2\">Definition 8.5</a> both $D_{12}\\circ e_1$ and $e_2\\circ D^{\\prime}_{12}$ are the point with this diagram. So $(D_{23}\\circ D_{12})\\circ e_1=(D_{23}\\circ e_2)\\circ D^{\\prime}_{12}$ by associativity, and $D_{23}\\circ e_2$ is again the point with the diagram $D_{23}$. Hence both wrappings give the same product.",
+    "lean": {
+     "name": "Coulomb.RobustDiagram",
+     "says": "Whenever the identity diagram and $D$ may be used as inputs, their product is $D$ with coefficient $1$ and nothing else. This is required for the identity diagram as first factor and as second factor, on all triples of wrapped Lagrangians in general position.",
+     "differs": "The text uses the identity diagram as first factor in $D_{12}\\circ e_1$ and $D_{23}\\circ e_2$, and as second factor in $e_2\\circ D^{\\prime}_{12}$. Associativity is a separate assumption, Remark 1.7a(1)."
+    }
+   },
+   {
+    "lead": "Return to the Lagrangian $\\tcal_{c_3}$.",
+    "words": "sent to $CF(\\tcal^w_{c_1},\\tcal_{c_3})$ by a continuation element",
+    "text": "Elements of $HW$ are represented by points on the Lagrangian $\\tcal_{c_3}$ itself, while the triangles have their output on the wrapped version $\\tcal^w_{c_3}$. Composition with the continuation element $e_3$ passes from $\\tcal^w_{c_3}$ to $\\tcal_{c_3}$. It has to be applied to the whole product. The product can contain diagrams that do not satisfy Definition 8.5, such as a crossing with a dot, and for these the composition can add further terms.",
+    "lean": {
+     "name": "Coulomb.IsWrappedModel.comp_eval",
+     "says": "For three wrapped Lagrangians in general position, the composition of the morphisms given by two combinations of intersection points is the morphism given by their product, which counts triangles. It holds in every linear category with these morphisms and products.",
+     "differs": "In Lean points on a wrapped second Lagrangian also define morphisms, so no factor $e_3$ is needed. The text allows only the unwrapped second Lagrangian in the limit."
+    }
+   }
+  ],
+  "rows": [],
+  "symbols": [
+   {
+    "symbol": "[D]",
+    "id": "8.2-7",
+    "meaning": "The element of $HW$ that the intersection points with the diagram $D$ define when $D$ satisfies Definition 8.5."
+   },
+   {
+    "symbol": "HW",
+    "id": "5.3-7",
+    "meaning": "The space of morphisms: the limit of the spaces $CF$ when the first Lagrangian is wrapped further and further."
+   },
+   {
+    "symbol": "CF",
+    "id": "8.1-2",
+    "meaning": "The free $\\C[\\eta,\\hbar]$-module on the intersection points of the two Lagrangians that are used as inputs."
+   },
+   {
+    "symbol": "\\mu_2",
+    "id": "8-4",
+    "meaning": "The product of two intersection points, which counts holomorphic triangles with weights and signs."
+   },
+   {
+    "symbol": "D_{12}",
+    "id": "8.2-7",
+    "meaning": "A diagram from $c_1$ to $c_2$ that satisfies Definition 8.5, the first factor of the product."
+   },
+   {
+    "symbol": "D_{23}",
+    "id": "8.2-7",
+    "meaning": "A diagram from $c_2$ to $c_3$ that satisfies Definition 8.5, the second factor of the product."
+   },
+   {
+    "symbol": "e_1",
+    "id": "8.2-2",
+    "meaning": "The continuation element from the further wrapped version of the first Lagrangian to the earlier one."
+   },
+   {
+    "symbol": "e_2",
+    "id": "8.2-2",
+    "meaning": "The continuation element between two wrapped versions of the second Lagrangian, from the further wrapped one to the other."
+   },
+   {
+    "symbol": "e_3",
+    "id": "8.2-7",
+    "meaning": "The continuation element from the wrapped version $\\tcal^w_{c_3}$ to $\\tcal_{c_3}$."
+   }
+  ],
+  "uses": [
+   {
+    "id": "8.2-2",
+    "why": "Definition 8.5 contains the two conditions on continuation elements."
+   },
+   {
+    "id": "8.1-12",
+    "why": "By Lemma 8.2a the continuation element does not depend on the isotopy between two wrapped versions."
+   },
+   {
+    "id": "5.3-7",
+    "why": "Definition 5.9b describes elements of $HW$ and their product."
+   }
+  ]
+ },
+ "8.2-8": {
+  "topic": "floer",
+  "points": [
+   {
+    "lead": "The derivative of the mean.",
+    "words": "has the $\\xi$-derivative",
+    "text": "On the strip $u$ has no zeros or poles, so $\\log u$ is holomorphic there. By the Cauchy–Riemann equations the $\\xi$-derivative of $\\log|u|$ is the $\\tau$-derivative of $\\arg u$. Integration over $\\tau$ from $0$ to $1$ gives the change of $\\arg u$ from one side of the strip to the other. On the two sides $u$ lies on the curves of the two Lagrangians, so this change is $g-g'$ up to full turns.",
+    "lean": {
+     "name": "Coulomb.strip_mean_slope",
+     "says": "Let $F$ be holomorphic on a rectangle of height $1$, and let $\\operatorname{Im}F$ on the upper side minus $\\operatorname{Im}F$ on the lower side be a constant $\\theta$. Then the mean of $\\operatorname{Re}F$ over the height changes by $(b-a)\\theta$ from $a$ to $b$.",
+     "differs": "Here $F=\\log u$. Lean takes a constant difference of the arguments, as for very small or very large $|u|$, where the curves have constant arguments. The formula of the text also allows a difference that varies along the strip."
+    }
+   },
+   {
+    "lead": "The weight of a sheet.",
+    "words": "the weight of the sheet",
+    "text": "The integer $w$ says how many full turns are added to $g-g'$ when $u$ crosses the strip. For example, let the first curve have made two more clockwise turns than the second at $u=0$, so that $g-g'=-4\\pi$ for small $|u|$. On a sheet with $w=1$ the derivative is $-4\\pi+2\\pi=-2\\pi$, and $|u|$ becomes smaller toward the output. On a sheet with $w=3$ it is $2\\pi$, and $|u|$ grows."
+   },
+   {
+    "lead": "Why long strips occur.",
+    "words": "leave every compact part",
+    "text": "Away from the zeros and poles of $u$ the derivative of $\\log u$ on $S$ has a bound that is the same for all these disks. So along a path of bounded length that avoids them, $|u|$ changes only by a bounded factor. At the output $|u|$ has one of finitely many values. If $|u|$ is extremely small or large at another boundary point, the way to the output is long, and the long parts are strips."
+   }
+  ],
+  "rows": [],
+  "symbols": [
+   {
+    "symbol": "w",
+    "id": "8.2-8",
+    "meaning": "The weight of a sheet over a strip: the number of full turns added to $g-g^{\\prime}$. At an intersection point it is the number of dots."
+   },
+   {
+    "symbol": "g,g'",
+    "id": "8.2-8",
+    "meaning": "The arguments along the curves of the first and the second Lagrangian in the cylinder of $u$."
+   },
+   {
+    "symbol": "\\xi",
+    "id": "8.2-8",
+    "meaning": "The coordinate along the strip, which increases toward the output."
+   },
+   {
+    "symbol": "\\tau",
+    "id": "8.2-8",
+    "meaning": "The coordinate across the strip, from $0$ on the second to $1$ on the first Lagrangian."
+   },
+   {
+    "symbol": "S",
+    "id": "1.1.2-3",
+    "meaning": "The covering of the disk whose points over $z$ are the black points of all vertices at $z$."
+   },
+   {
+    "symbol": "\\D",
+    "id": "5.2-2",
+    "meaning": "The closed unit disk with marked points on its boundary."
+   }
+  ],
+  "uses": [
+   {
+    "id": "7.2.2-6",
+    "why": "The same formula for the mean over a strip is derived there for the difference of two solutions."
+   },
+   {
+    "id": "5.3-12",
+    "why": "The weight of a strand at an intersection point is defined there as a number of clockwise turns."
+   }
+  ]
+ },
+ "8.2-9": {
+  "topic": "floer",
+  "points": [
+   {
+    "lead": "Decrease until the output.",
+    "words": "falls until the output",
+    "text": "For small $|u|$ both curves have constant arguments, so the derivative keeps the value $2\\pi(w-t)$ while $|u|$ becomes smaller. Over a long strip the mean falls so far that the bounded change on the part of the disk after it cannot make up for this. So the next strip toward the output begins with an even smaller value on some sheet. The last strip is infinitely long and ends at the output corner, so $\\log|u|$ would tend to $-\\infty$ there.",
+    "lean": {
+     "name": "Coulomb.strip_mean_bound",
+     "says": "Let a differentiable real function have absolute value at most $C$ at the right end of an interval. If its derivative is positive where the function is above $C$ and negative where it is below $-C$, then its absolute value at the left end is at most $C$.",
+     "differs": "In the text the function is the mean of $\\log|u|$ along one strip, and the right end lies toward the output. The signs of the derivative are hypotheses in Lean. The passage from one strip to the next is not in Lean."
+    }
+   },
+   {
+    "lead": "No cancellation in the sum.",
+    "words": "the sum $\\sum_\\alpha u_{i,\\alpha}$",
+    "text": "A single $u_{i,\\alpha}$ can have a pole where two black points of vertex $i$ meet. The sum is a function on the whole Coulomb branch (<a class=\"ref\" href=\"#/3.3-5\">Proposition 3.7</a>), so it has no poles on the disk. On the boundary all large values $u_{i,\\alpha}$ have arguments in the small interval $[0,\\epsilon)$. They point in almost the same direction, so the sum is large as soon as one term is large."
+   },
+   {
+    "lead": "Growth of a large sum.",
+    "words": "in absolute value up to the output",
+    "text": "At $u=\\infty$ the curves of the first Lagrangian have larger arguments than those of the second, by <a class=\"ref\" href=\"#/8-6\">Definition 8.0a</a>(2). A large sum has almost the argument of its large terms, so its argument is larger on the first side of the strip than on the second. By the <a class=\"ref\" href=\"#/8.2-8\">formula for the derivative</a> the mean of the logarithm of its absolute value then increases toward the output."
+   }
+  ],
+  "rows": [],
+  "symbols": [
+   {
+    "symbol": "t",
+    "id": "8.2-9",
+    "meaning": "The number of clockwise turns by which the first curve is ahead of the second at $u=0$."
+   },
+   {
+    "symbol": "w",
+    "id": "8.2-8",
+    "meaning": "The weight of a sheet over a strip: the number of full turns added to $g-g^{\\prime}$. At an intersection point it is the number of dots."
+   },
+   {
+    "symbol": "u_{i,\\alpha}",
+    "id": "1.1.1-5",
+    "meaning": "The coordinate on the fibre of the Coulomb branch that belongs to black point number $\\alpha$ of vertex $i$."
+   },
+   {
+    "symbol": "\\epsilon",
+    "id": "5.3-1",
+    "meaning": "The angle of the stop, a small positive number. Curves in $\\C^*_u$ may not turn past it at $u=\\infty$."
+   }
+  ],
+  "uses": [
+   {
+    "id": "8.2-8",
+    "why": "The formula for the derivative of the mean of $\\log|u|$ is derived there."
+   },
+   {
+    "id": "3.3-5",
+    "why": "Proposition 3.7 says that the sum of the $u$ of one vertex is a function on the whole Coulomb branch."
+   },
+   {
+    "id": "5.3-2",
+    "why": "The arguments of all $u$-curves at $u=\\infty$ are less than $\\epsilon$ by definition."
+   }
+  ]
+ },
+ "8.2-10": {
+  "topic": "floer",
+  "points": [
+   {
+    "lead": "From the sum to one sheet.",
+    "words": "The weights over a strip",
+    "text": "Zeros and poles of $u$ determine only the sum of the weights. At a branch point two sheets meet, and beyond it the sum can be divided differently. For example, two sheets with the weights $2$ and $2$ have the sum $3$ after a crossing of equal labels is lost, and one sheet could have the weight $3$. If no weight is negative, each is at most the sum, so bounding the sum is enough."
+   },
+   {
+    "lead": "A lost crossing costs one dot.",
+    "words": "the number of crossings of equal labels lost there",
+    "text": "The sum of the weights over the strip is the sum for the inputs behind it, plus the number of zeros and minus the number of poles of $u$ there. Where a crossing of equal labels is lost, two black points of one vertex meet at a branch point of $S$, and $u$ has a simple pole. So each lost crossing lowers the sum by one.",
+    "lean": {
+     "name": "Coulomb.BranchPole",
+     "says": "For one vertex with two black points: near a point where they meet, the double cover has a parameter $v$ with $z+v^2$ as its projection. The position $y$ has a nonzero derivative in $v$, and $1/u$ has a simple zero at $v=0$.",
+     "differs": "The simple zero of $1/u$ is the pole of $u$ that lowers the sum of the weights. The sum of the weights over a strip is not in Lean."
+    }
+   },
+   {
+    "lead": "Why no weight need be negative.",
+    "words": "which may be assumed nonnegative",
+    "text": "If a sheet has $w<0$, the derivative $g-g'+2\\pi w$ is negative for small and for large $|u|$. It has no zero between, because at a zero it would increase with $|u|$. So $|u|$ becomes very small along this sheet, and the next strip also begins with a very small $|u|$ on some sheet. Hence the last strip with such a beginning has no negative weight. At the output all weights are numbers of dots."
+   }
+  ],
+  "rows": [
+   {
+    "q": "Why does $M(p)$ also count crossings of $q$-degree $\\frac12$?",
+    "html": "Because their loss can add dots. Where a black point meets a red point of its vertex, or a black point across an arrow, one coordinate $u$ has a zero, and this raises the sum of the weights by one. Each such meeting removes two crossings of $q$-degree $\\frac12$. So every one of these crossings is counted as half a dot in <a class=\"ref\" href=\"#/8-6\">Definition 8.0a</a>."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "M(p)",
+    "id": "8-6",
+    "meaning": "The number of dots of $p$ plus half the number of its crossings of $q$-degree $\\frac12$, the kinds of crossing in relations (b) and (c)."
+   },
+   {
+    "symbol": "w",
+    "id": "8.2-8",
+    "meaning": "The weight of a sheet over a strip: the number of full turns added to $g-g^{\\prime}$. At an intersection point it is the number of dots."
+   },
+   {
+    "symbol": "t",
+    "id": "8.2-9",
+    "meaning": "The number of clockwise turns by which the first curve is ahead of the second at $u=0$."
+   },
+   {
+    "symbol": "g,g'",
+    "id": "8.2-8",
+    "meaning": "The arguments along the curves of the first and the second Lagrangian in the cylinder of $u$."
+   },
+   {
+    "symbol": "S",
+    "id": "1.1.2-3",
+    "meaning": "The covering of the disk whose points over $z$ are the black points of all vertices at $z$."
+   },
+   {
+    "symbol": "q",
+    "id": "6-5",
+    "meaning": "The grading in which a dot has degree $1$ and a crossing of equal labels degree $-1$."
+   }
+  ],
+  "uses": [
+   {
+    "id": "8-6",
+    "why": "Definition 8.0a contains the two bounds on the number of turns."
+   },
+   {
+    "id": "8.2-9",
+    "why": "It is shown there that a sheet with $w\\lt t$ cannot begin with very small $|u|$."
+   },
+   {
+    "id": "3.5-2",
+    "why": "Theorem 3.11 says where $u$ has zeros and poles on the covering."
+   },
+   {
+    "id": "5.2-4",
+    "why": "At an intersection point the difference of the arguments increases with $|u|$ by Definition 5.2."
+   }
+  ]
+ }
+}

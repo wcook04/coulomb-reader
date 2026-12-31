@@ -1,0 +1,718 @@
+{
+ "2-1": {
+  "from": [
+   "o2-1",
+   "o2-2"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The two opening paragraphs are joined. The map of the multiplicative version is written $\\mu$, as in the rest of the section; the paper writes $\\mu^\\times$ here, next to $\\mu^+$."
+ },
+ "2-2": {
+  "from": [
+   "o2-3"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Says for each group of statements where the article uses it."
+ },
+ "2-3": {
+  "from": [],
+  "kinds": [
+   "added step",
+   "example added"
+  ],
+  "why": "Says that the cited articles work in homology and that K-theory replaces the factor $\\xi$ by $1-y^{-\\xi}$, and names the example that is used throughout."
+ },
+ "2.1-1": {
+  "from": [
+   "o2.1-1"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Adds the weight lattice, the pairing, and the meaning of $t^\\lambda$."
+ },
+ "2.1-2": {
+  "from": [
+   "o2.1-2"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The bubble is described in words, with the spelling `ravioli'."
+ },
+ "2.1-3": {
+  "from": [
+   "o2.1-3"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Adds the reason why the stacks of bundles are quotients of a point."
+ },
+ "2.1-4": {
+  "from": [
+   "o2.1-4",
+   "o2.1-5"
+  ],
+  "kinds": [
+   "correction",
+   "added step"
+  ],
+  "why": "The printed index range $1=i<j=3$ is a misprint for $1\\le i<j\\le3$: the product uses $p_{12}$, $p_{23}$ and $p_{13}$. The formula for the product, for which the maps are introduced, is written out."
+ },
+ "2.1-5": {
+  "from": [
+   "o2.1-5"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The chain of isomorphisms is replaced by its description on points: the action of $G(\\mathcal O)$, the map $[g,s]\\mapsto gs$, and the points of $R_{G,N}$. The definitions of $T_{G,N}$ and $R_{G,N}$ are unchanged."
+ },
+ "2.1-6": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The fibers of both spaces over a point of the affine Grassmannian. Every formula of Section 2.3 uses them."
+ },
+ "2.1-7": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The fibers in the smallest case."
+ },
+ "2.1-8": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "The coefficients of K-theory are stated. With integral coefficients $\\mathrm{Spec}\\,K^{G(\\mathcal O)}(\\mathrm{pt})$ would not be the complex variety $T/W$. The paragraph also says what a class on the infinite dimensional space $R_{G,N}$ is."
+ },
+ "2.1-9": {
+  "from": [
+   "o2.1-6"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact"
+  ],
+  "why": "The theorems of [10] are for Borel--Moore homology; the statements in K-theory are its Remarks 3.9(3) and 3.14. The unit is named, because the map to $T/W$ uses it."
+ },
+ "2.1-10": {
+  "from": [
+   "o2.1-7"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The names of the algebra and of the space are given separately."
+ },
+ "2.1-11": {
+  "from": [],
+  "kinds": [
+   "added step",
+   "reference made exact"
+  ],
+  "why": "The dimension and the holomorphic symplectic form, which a symplectic geometer needs before Floer theory. The hypersurfaces are named, and the reason holds without a condition on roots and weights."
+ },
+ "2.1-12": {
+  "from": [
+   "o2.1-8"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Adds the reason, and the same statement for the torus."
+ },
+ "2.1-13": {
+  "from": [
+   "o2.1-9"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The algebra homomorphism is written as $a\\mapsto a\\cdot r_0$, where $r_0$ is the unit. The paper calls it the pull-back along $R_{G,N}\\to\\mathrm{pt}$. The formula is given because the structure sheaf of all of $R_{G,N}$, the literal pull-back of $1$, is not supported over finitely many orbits. The map $\\mu$ is the same."
+ },
+ "2.1-14": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "Defines $\\chi_T$ before its first use. The authors define it in Proposition 2.8."
+ },
+ "2.1-15": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Two rules for structure sheaves of linear subspaces. All factors in this section come from them."
+ },
+ "2.1-16": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the two rules by the Koszul complex."
+ },
+ "2.1-17": {
+  "from": [
+   "o2.1-10"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Defines minuscule coweights, and says why the preimage of the orbit is a vector bundle."
+ },
+ "2.1-18": {
+  "from": [
+   "o2.1-11"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The term monopole operator, which later sections use with a reference to this definition, is added."
+ },
+ "2.1-19": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Describes the points of the triple space for a torus in one coordinate. The product formula of the next passage is read off from it."
+ },
+ "2.1-20": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The three maps $p_{12},p_{23},p_{13}$ over one point of the triple space, and the convolution product for a torus in explicit form. The proof of Proposition 2.4 uses it."
+ },
+ "2.1-21": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The relation $r_1r_{-1}=1-y^{-1}$ is computed from the definition."
+ },
+ "2.1-22": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The other products of the example, and the equation of the surface."
+ },
+ "2.1-23": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The surface, its fibers over $T$ and its symplectic form."
+ },
+ "2.2-1": {
+  "from": [
+   "o2.2-1"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Gives the reason for $T^\\vee\\times T$ and introduces $x^\\lambda$ as the class of a point."
+ },
+ "2.2-2": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Connects the proposition with the example."
+ },
+ "2.2-3": {
+  "from": [
+   "o2.2-2"
+  ],
+  "kinds": [
+   "correction"
+  ],
+  "why": "The printed definition of $d_\\xi(\\lambda,\\mu)$ has $\\langle\\xi,\\lambda\\rangle$ in both places, a misprint. The second entry is $\\langle\\xi,\\mu\\rangle$, as in Section 2.5 and in [10, (4.2)]. The relation $r_0=1$ holds because $r_0$ is the unit. It is written out, since the other relations also hold when all $r_\\lambda$ are zero. The case in which $k$ or $l$ is $0$ is named; there both lines of the definition of $d(k,l)$ give $0$."
+ },
+ "2.2-4": {
+  "from": [
+   "o2.2-2"
+  ],
+  "kinds": [
+   "reference made exact"
+  ],
+  "why": "The item in [10] is Theorem 4.1. It is stated in homology."
+ },
+ "2.2-5": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The first step of a proof in K-theory: a basis."
+ },
+ "2.2-6": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The product is reduced to two dimensions for each weight of $N$."
+ },
+ "2.2-7": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The two dimensions are computed. Their sum is the exponent $d(a,b)$."
+ },
+ "2.2-8": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The stated relations are all relations."
+ },
+ "2.2-9": {
+  "from": [
+   "o2.2-3"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Introduces the functions $y^\\alpha$ and $x^{\\alpha^\\vee}$, which the printed text writes $e^\\alpha$ and $e^{\\alpha^\\vee}$ here and $y^\\alpha$, $x^{\\alpha^\\vee}$ from Definition 2.7 on. Explains the notation for adjoining fractions."
+ },
+ "2.2-10": {
+  "from": [
+   "o2.2-4"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact"
+  ],
+  "why": "The hypothesis of Section 2.1 on the fundamental group is repeated, the space is named, and the fractions are written in the notation of Definition 2.7."
+ },
+ "2.2-11": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "States what is proved: the equality before $W$-invariants are taken, as submodules of the localization."
+ },
+ "2.2-12": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "[6] treats almost simple groups. The simply connected groups are products of these, and both sides of the equality are tensor products over the factors."
+ },
+ "2.2-13": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The derived group is simply connected, by the hypothesis on the fundamental group."
+ },
+ "2.2-14": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The torus that acts can be changed, by flat base change, on both sides of the equality."
+ },
+ "2.2-15": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The equality for the adjoint torus follows by faithfully flat descent, and the one for $T$ by base change."
+ },
+ "2.2-16": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The other components of the affine Grassmannian are translates of the neutral one, and translation by $t^\\lambda$ is multiplication by $x^\\lambda$."
+ },
+ "2.2-17": {
+  "from": [],
+  "kinds": [
+   "added step",
+   "reference made exact"
+  ],
+  "why": "The passage to $W$-invariants, with its reference, and the reason why the equality respects products."
+ },
+ "2.2-18": {
+  "from": [
+   "o2.2-5"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Names the roots and coroots, and describes the space for $d=2$ as a chart of a blow-up."
+ },
+ "2.3-1": {
+  "from": [
+   "o2.3-1"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact"
+  ],
+  "why": "Says what the embedding gives and in which order it is built."
+ },
+ "2.3-2": {
+  "from": [
+   "o2.3-2"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Each map is described on fibers. The injectivity of $h_*$ is now part of Proposition 2.6a."
+ },
+ "2.3-3": {
+  "from": [
+   "o2.3-3"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The root hyperplane in $T$ is written $\\widetilde H_\\alpha$, as in Definition 2.13, where $H_\\alpha$ is its image in $T/W$. The character is written $y^\\alpha$ throughout."
+ },
+ "2.3-4": {
+  "from": [
+   "o2.3-2",
+   "o2.3-3"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "States the two facts used in the construction: $z^*h_*$ is injective, with its formula, and $\\iota_*$ is an isomorphism after localization."
+ },
+ "2.3-5": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The formula in the smallest case."
+ },
+ "2.3-6": {
+  "from": [
+   "o2.3-2"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof that $z^*h_*$ is injective and respects products. The printed text refers to [10, Section 4(vi)], which treats homology."
+ },
+ "2.3-7": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The orbits of an Iwahori subgroup are affine spaces whose weights are roots."
+ },
+ "2.3-8": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "These orbits give a basis of the K-theory, by the localization sequence."
+ },
+ "2.3-9": {
+  "from": [
+   "o2.3-3"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof that it suffices to invert the root factors. The weights of $N$ need not be inverted."
+ },
+ "2.3-10": {
+  "from": [
+   "o2.3-3"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact"
+  ],
+  "why": "The passage to $W$-invariants gets its references and its reason. It is the place where the assumption on $\\pi_1(G)$ is used."
+ },
+ "2.3-11": {
+  "from": [
+   "o2.3-3"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The definition of the abelianization map stands in a passage of its own. A sentence says what the map is on spectra."
+ },
+ "2.3-12": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "That the abelianization map respects products is stated, because later sections use it."
+ },
+ "2.3-13": {
+  "from": [],
+  "kinds": [
+   "added step",
+   "reference made exact"
+  ],
+  "why": "The two module structures of [10, Section 5(iii)], which are stated there in homology. Remarks 3.9(3) and 3.14 of [10] are the source for K-theory. For $N=0$ the two actions are in [6, Section 6.3]. The text says that the proof for general $N$ is not written out there."
+ },
+ "2.3-14": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The product rule follows from associativity. The left action is linear over $\\mathcal O(T)$ because $T$ commutes with $t^\\lambda$."
+ },
+ "2.3-15": {
+  "from": [
+   "o2.3-4"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "One sentence before the definition."
+ },
+ "2.3-16": {
+  "from": [
+   "o2.3-5"
+  ],
+  "kinds": [
+   "same"
+  ],
+  "why": ""
+ },
+ "2.3-17": {
+  "from": [
+   "o2.3-6"
+  ],
+  "kinds": [
+   "same"
+  ],
+  "why": ""
+ },
+ "2.3-18": {
+  "from": [
+   "o2.3-7"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Says what the terms of the formula correspond to."
+ },
+ "2.3-19": {
+  "from": [
+   "o2.3-8"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "$\\chi_T$ is given by its product formula. The notation $\\wedge^*(V^\\vee[1])$ depends on a sign convention and is not needed. Parentheses are added in the quotients."
+ },
+ "2.3-20": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The numerator and the denominator as explicit products over weights and roots."
+ },
+ "2.3-21": {
+  "from": [
+   "o2.3-8"
+  ],
+  "kinds": [
+   "reference made exact"
+  ],
+  "why": "[11, Proposition A.2] is stated in quantized homology with Euler classes."
+ },
+ "2.3-22": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The localization formula on the orbit, which gives the denominator."
+ },
+ "2.3-23": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The pullback to $R_{G,N}$ and the map $z^*h_*$, which gives the numerator."
+ },
+ "2.3-24": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The formula for $\\mathbb C^*$ and for $GL_2$. The first case is the coordinate $u$ of the introduction."
+ },
+ "2.3-25": {
+  "from": [
+   "o2.3-9"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The weight of $T$ on each basis vector is stated. It fixes the characters in Proposition 2.9."
+ },
+ "2.3-26": {
+  "from": [
+   "o2.3-10"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The identification of points with lattices is added."
+ },
+ "2.3-27": {
+  "from": [
+   "o2.3-11"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact"
+  ],
+  "why": "$e_p$ is defined without the letters $x_1,\\dots,x_r$, which are coordinates on $T^\\vee$ in the same formulas. The indices are $j\\in J$ and $k\\notin J$, because $\\alpha$ is a root in this section. The group, $N=0$ and the range of $r$ are named, and the place in [15] is given."
+ },
+ "2.3-28": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the first formula from Proposition 2.8."
+ },
+ "2.3-29": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the second formula, and the case $r=d$."
+ },
+ "2.3-30": {
+  "from": [
+   "o2.3-12"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Announces both propositions."
+ },
+ "2.3-31": {
+  "from": [
+   "o2.3-13"
+  ],
+  "kinds": [
+   "correction"
+  ],
+  "why": "A misprint: the printed formula has one closing parenthesis too many. The range $i=1,\\dots,m$ of the product is also written in $N/N'=\\bigoplus_{i=1}^m\\mathbb C_{\\xi_i}$."
+ },
+ "2.3-32": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The map $q^*$ is defined, with the reason why the tensor product is finite, and compared with $z^*h_*$."
+ },
+ "2.3-33": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The formula follows from Proposition 2.6a. [10, (4.10)] is its form in homology."
+ },
+ "2.3-34": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "A map that is an open embedding and one that is not an embedding, to explain the parenthesis in the proposition."
+ },
+ "2.3-35": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says that $\\xi$ is a coweight in Proposition 2.11. It is a weight before."
+ },
+ "2.3-36": {
+  "from": [
+   "o2.3-14"
+  ],
+  "kinds": [
+   "correction"
+  ],
+  "why": "The word `of' is supplied in `a central cocharacter of $G$', and its meaning is given. The map between the two algebras is defined."
+ },
+ "2.3-37": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The geometric meaning of the proposition, and the smallest case."
+ },
+ "2.3-38": {
+  "from": [
+   "o2.3-14"
+  ],
+  "kinds": [
+   "reference made exact"
+  ],
+  "why": "[25, Theorem 2.9] is stated for the additive algebra. The article uses the multiplicative case in Proposition 3.6."
+ },
+ "2.3-39": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Defines the restriction maps for $G$ and for $T$ that the proof of injectivity compares."
+ },
+ "2.3-40": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The restriction $\\rho$ commutes with $\\iota_*$ by the projection formula, so the two abelianization maps differ by $\\rho$. This gives injectivity."
+ },
+ "2.3-41": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "$r_\\xi$ becomes invertible."
+ },
+ "2.3-42": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The proof of [25, Theorem 2.9], written in K-theory."
+ },
+ "2.3-43": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Restriction to the zero section of a vector bundle is an isomorphism in K-theory."
+ }
+}

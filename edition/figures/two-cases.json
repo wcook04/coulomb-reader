@@ -1,0 +1,40 @@
+{
+ "name": "two-cases",
+ "alt": "Two hexagons with the same end points on the upper left and upper right sides and the two end points on the bottom side exchanged: in the first only the two lines for s t_2 cross each other, in the second only the two lines for t_1 s cross each other.",
+ "steps": [
+  {
+   "text": "In both panels the solid red line $(t_1s)_y$ joins the side $(36)$ to the side $(14)$, and the dashed red line $(t_1s)_u$ joins $(36)$ to $(25)$. A disk that contributes $\\hbar\\cdot\\mathrm{id}$ to $t_1s$ is a point on both red lines.",
+   "light": [
+    "red"
+   ]
+  },
+  {
+   "text": "For $st_2$ the upper ends are exchanged: the solid blue line goes to $(25)$ and the dashed one to $(14)$. As in the original figure, the blue lines start on the side $(36)$ at the same two points as the red ones; the comparison in the last step uses that the order of these two points is the same for both compositions.",
+   "light": [
+    "lagthree"
+   ]
+  },
+  {
+   "text": "In (a) the point $(36)_y$ lies to the left of $(36)_u$. The two blue lines then have to cross, and the two red lines can be drawn without a crossing.",
+   "light": [
+    "lagthree",
+    "mark"
+   ]
+  },
+  {
+   "text": "In (b) the two points on the side $(36)$ have changed places. Now the two red lines cross and the two blue lines do not.",
+   "light": [
+    "red",
+    "mark"
+   ]
+  },
+  {
+   "text": "In either case exactly one of the two compositions has a non-zero intersection number, $\\pm1$ with a sign that depends on orientations. The text concludes that the two numbers differ by $1$, which is the coefficient in the relation $t_1s-st_2=\\hbar\\cdot\\mathrm{id}$, with the orientations chosen accordingly.",
+   "light": [
+    "mark",
+    "red",
+    "lagthree"
+   ]
+  }
+ ]
+}

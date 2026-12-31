@@ -1,0 +1,28 @@
+% Relation (d) of Figure 1: a strand (j) moved across the crossing of two strands (i), arrow (j) -> (i).
+% Adapted from the authors' TikZ code, main.tex:401-424. First diagram: (j) to the left of the crossing; second: to the right.
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{figstyle}
+% every sign is centred as if it were an eta, so that = and - stand at the same height in all panels and in rel-c.tex
+\newcommand\evensign[2]{\sign{#1}{\smash{#2}\vphantom{\eta}}}
+\begin{document}
+\begin{tikzpicture}
+  % the strands (i) are the lines x = h/2 and x = 1 - h/2, which cross at (0.5,1)
+  % (j) is at x = 0.5 at both ends and at x = 0 at height 1; it meets x = h/2 at (0.25,0.5) and x = 1 - h/2 at (0.25,1.5)
+  \draw[strand j] (0.5,0) to[up] (0,1) to[up] (0.5,2);
+  \crossing{strand i}{strand i}{1}{2}
+  \foot[nodei]{(0,0)}{i} \foot[nodej]{(0.5,0)}{j} \foot[nodei]{(1,0)}{i}
+  \evensign{(1.5,1)}{-}
+  \begin{scope}[shift={(2,0)}]
+    % mirror image: (j) meets the strands (i) at (0.75,0.5) and (0.75,1.5)
+    \draw[strand j] (0.5,0) to[up] (1,1) to[up] (0.5,2);
+    \crossing{strand i}{strand i}{1}{2}
+    \foot[nodei]{(0,0)}{i} \foot[nodej]{(0.5,0)}{j} \foot[nodei]{(1,0)}{i}
+  \end{scope}
+  \evensign{(3.75,1)}{=\,\eta\hbar}
+  \begin{scope}[shift={(4.5,0)}]
+    \draw[strand i] (0,0) -- (0,2) (1,0) -- (1,2);
+    \draw[strand j] (0.5,0) -- (0.5,2);
+    \foot[nodei]{(0,0)}{i} \foot[nodej]{(0.5,0)}{j} \foot[nodei]{(1,0)}{i}
+  \end{scope}
+\end{tikzpicture}
+\end{document}

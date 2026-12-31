@@ -1,0 +1,38 @@
+{
+ "name": "associahedron",
+ "alt": "Front and back views of a solid with six pentagonal and three square faces, each face labelled by a splitting of the points 1 to 6, beside the two types of degenerate disk.",
+ "steps": [
+  {
+   "text": "A generic disk in $\\mathcal M_{\\mathcal S_{6,0}}$ has six marked points on its boundary, and three parameters remain after automorphisms. The boundary of the space consists of disks that have split in two at a node, as in (c).",
+   "light": [
+    "ink",
+    "mark"
+   ]
+  },
+  {
+   "text": "The front square in (a) is the splitting $123|456$, the lower disk of (c). The two other squares are visible in (b), $345|612$ at the left and $234|561$ at the right.",
+   "light": [
+    "ink"
+   ]
+  },
+  {
+   "text": "Three pentagons, $12|3456$, $34|5612$ and $56|1234$, meet at the top vertex. The other three, $23|4561$, $45|6123$ and $61|2345$, meet at the bottom vertex. The map $k\\mapsto k+3$ exchanges the two groups.",
+   "light": [
+    "ink"
+   ]
+  },
+  {
+   "text": "Two faces share an edge when both nodes can occur on one disk. For example $12|3456$ and $45|6123$ meet in an edge, and $12|3456$ and $23|4561$ do not meet.",
+   "light": [
+    "ink",
+    "faint"
+   ]
+  },
+  {
+   "text": "The figure identifies every boundary face of $\\mathcal M_{\\mathcal S_{6,0}}$ with a splitting. The images of $\\mathcal M_{\\mathcal S\\to\\mathcal D}$ and $\\mathcal M_{\\mathcal S_{(6,0)}\\to\\mathbb C^*_y}$ are then placed in it by matching their boundary degenerations with these faces.",
+   "light": [
+    "ink"
+   ]
+  }
+ ]
+}

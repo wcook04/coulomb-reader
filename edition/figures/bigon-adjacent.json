@@ -1,0 +1,44 @@
+{
+ "name": "bigon-adjacent",
+ "alt": "Three panels: a bigon of strands i and j equals eta times a dot on i minus eta times a dot on j; two nested triangles on the y cylinder with one marked common point; and, on the u cylinder, a region with corners 1, 2, 3 that contains the end u = 0 together with a triangle 4, 5, 6 that does not.",
+ "steps": [
+  {
+   "text": "In (a) the strand $(i)$ passes through $1$ and then $2$, and the strand $(j)$ through $4$ and then $5$. The first term on the right has $3$ on $(i)$, with one dot, and $6$ on $(j)$. Panels (b) and (c) show the disk for this first term.",
+   "light": [
+    "nodei",
+    "nodej",
+    "dot"
+   ]
+  },
+  {
+   "text": "In (b) the filled triangle $123$ is the image of the sheet $\\mathcal S_i$ and the hatched triangle $456$ is the image of $\\mathcal S_j$; it contains $123$, so both sheets cover $123$. Their sides are parallel in pairs, because the two vertices have lines of the same three slopes.",
+   "light": [
+    "disk",
+    "diskedge",
+    "nodej"
+   ]
+  },
+  {
+   "text": "Both sheets are identified with the same disk $\\mathcal D$, corner to corner. In (b) this identification of the two triangles is a contraction of the larger one onto the smaller one, and its only fixed point is $y_0$. Only there do the two sheets have the same $y$ coordinate.",
+   "light": [
+    "mark"
+   ]
+  },
+  {
+   "text": "In (c) the sheet $\\mathcal S_i$ covers the end $u=0$, and its boundary goes once round the cylinder: from $1$ to $2$ to $3$, then along $\\mathcal T_1$ across the dashed side to $1$. The path along $\\mathcal T_1$ to $3$ and then back along $\\mathcal T_3$ goes once clockwise round $u=0$, so $3$ has winding number $1$, which is the dot on $(i)$. The hatched triangle $456$ of $\\mathcal S_j$ does not contain $u=0$, and $6$ has winding number $0$.",
+   "light": [
+    "disk",
+    "diskedge",
+    "nodej"
+   ]
+  },
+  {
+   "text": "By the cylindrical model, $u$ has a simple zero on exactly one of the two sheets over $y_0$. Here the zero is on $\\mathcal S_i$, and the text argues that there is exactly one such disk, which gives the term with the dot on $(i)$. If the zero is on $\\mathcal S_j$ instead, the output has the dot on $(j)$; that disk is not drawn.",
+   "light": [
+    "mark",
+    "disk",
+    "dot"
+   ]
+  }
+ ]
+}

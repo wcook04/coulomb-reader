@@ -1,0 +1,98 @@
+% Derivation of relation (e) of Figure 1 from relations (c) and (g). Replaces braid-with-red-proof.png (main.tex:1751-1756).
+% One equation per line; the reason for each step stands between the two lines that it connects.
+% Every line, and every single replacement of a diagram, was checked in the polynomial representation
+%   (black over red to the left: 1; to the right: eta x; crossing of two black strands: hbar times the divided difference).
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{figstyle}
+% every sign is centred as if it were an eta, so that = and - stand at the same height (as in rel-d.tex to rel-g.tex)
+\newcommand\evensign[2]{\sign{#1}{\smash{#2}\vphantom{\eta}}}
+% number of a line, and the reason between two lines
+\newcommand\lineno[2]{\node[tag, anchor=east] at (-0.45,#1) {#2};}
+\newcommand\reason[2]{\node[tag] at (8.15,#1) {$\Updownarrow$};
+  \node[tag, anchor=west, align=left, text width=4.4cm] at (8.4,#1) {\raggedright #2\par};}
+\newcommand\feet{\redfoot{(0.5,0)}{i} \foot{(1,0)}{i} \foot{(1.5,0)}{i}}
+% The red strand is x = 0.5 in every diagram. In lines 2 to 4 strand a starts at x = 1 and strand b at x = 1.5;
+% a ends at x = 1 and b at x = 0. Total height 2; the crossing D that is composed below fills heights 0 to 0.7.
+\newcommand\redline{\draw[red strand] (0.5,0) -- (0.5,2);}
+\newcommand\crossingD{% the right side of lines 2 to 4
+  \redline
+  \draw[strand] (1,0) to[up] (0,0.9) -- (0,2);
+  \draw[strand] (1.5,0) to[up] (1,0.9) -- (1,2);
+  \feet}
+\newcommand\firstdiagram{% a: 1 -> 0 -> 1, b: 1.5 -> 1 -> 0; a and b cross at (0.8,1.35), right of the red strand
+  \redline
+  \draw[strand] (1,0) to[up] (0,0.7) to[out=90, in=240] (0.8,1.35) to[out=60, in=-90] (1,2);
+  \draw[strand] (1.5,0) to[up] (1,0.7) to[out=90, in=-60] (0.8,1.35) to[out=120, in=-90] (0,2);
+  \feet}
+\begin{document}
+\begin{tikzpicture}
+% ---------------------------------------------------------------- line 1: relation (e), diagrams of height 1.3
+\begin{scope}[shift={(0,9)}]
+  \lineno{0.65}{1}
+  \draw[red strand] (0.5,0) -- (0.5,1.3);
+  \draw[strand] (0,0) to[out=90, in=240] (0.8,0.65) to[out=60, in=-90] (1,1.3);
+  \draw[strand] (1,0) to[out=90, in=-60] (0.8,0.65) to[out=120, in=-90] (0,1.3);
+  \foot{(0,0)}{i} \redfoot{(0.5,0)}{i} \foot{(1,0)}{i}
+  \evensign{(2.1,0.65)}{-}
+  \begin{scope}[shift={(2.8,0)}]
+    \draw[red strand] (0.5,0) -- (0.5,1.3);
+    \draw[strand] (1,0) to[out=90, in=-60] (0.2,0.65) to[out=120, in=-90] (0,1.3);
+    \draw[strand] (0,0) to[out=90, in=240] (0.2,0.65) to[out=60, in=-90] (1,1.3);
+    \foot{(0,0)}{i} \redfoot{(0.5,0)}{i} \foot{(1,0)}{i}
+  \end{scope}
+  \evensign{(5.0,0.65)}{=\,\eta\hbar}
+  \begin{scope}[shift={(5.75,0)}]
+    \draw[red strand] (0.5,0) -- (0.5,1.3);
+    \draw[strand] (0,0) -- (0,1.3) (1,0) -- (1,1.3);
+    \foot{(0,0)}{i} \redfoot{(0.5,0)}{i} \foot{(1,0)}{i}
+  \end{scope}
+\end{scope}
+\reason{8.47}{compose below with the crossing of $(i)$ and $[i]$, which is not a zero divisor}
+% ---------------------------------------------------------------- line 2: relation (e) composed with D
+\begin{scope}[shift={(0,6)}]
+  \lineno{1}{2}
+  \firstdiagram
+  \evensign{(2.1,1)}{-}
+  \begin{scope}[shift={(2.8,0)}]
+    % a and b both pass to the left of the red strand and cross at (0.2,1.35)
+    \redline
+    \draw[strand] (1.5,0) to[up] (1,0.7) to[out=90, in=-60] (0.2,1.35) to[out=120, in=-90] (0,2);
+    \draw[strand] (1,0) to[up] (0,0.7) to[out=90, in=240] (0.2,1.35) to[out=60, in=-90] (1,2);
+    \feet
+  \end{scope}
+  \evensign{(5.0,1)}{=\,\eta\hbar}
+  \begin{scope}[shift={(5.75,0)}] \crossingD \end{scope}
+\end{scope}
+\reason{5.47}{triple-point move, without correction term: the black crossing in the second diagram moves to the right of the red strand}
+% ---------------------------------------------------------------- line 3: the bigon in the second diagram is visible
+\begin{scope}[shift={(0,3)}]
+  \lineno{1}{3}
+  \firstdiagram
+  \evensign{(2.1,1)}{-}
+  \begin{scope}[shift={(2.8,0)}]
+    % a and b cross once, near h = 0.45; then b crosses the red strand once and a twice, with b always to the left of a
+    \redline
+    \draw[strand] (1.5,0) to[up] (0,1.45) -- (0,2);
+    \draw[strand] (1,0) to[up] (1.4,0.75) to[up] (0.24,1.45) to[up] (1,2);
+    \feet
+  \end{scope}
+  \evensign{(5.0,1)}{=\,\eta\hbar}
+  \begin{scope}[shift={(5.75,0)}] \crossingD \end{scope}
+\end{scope}
+\reason{2.47}{relation (c) for the bigon in each diagram on the left}
+% ---------------------------------------------------------------- line 4: eta times relation (g), composed with a crossing
+\begin{scope}[shift={(0,0)}]
+  \lineno{1}{4}
+  % a is x = 1; b is x = 1.5 - 0.75 h, which meets a at h = 2/3 and the red strand at h = 4/3; dots on a at h = 0.3 and 1.7
+  \evensign{(-0.1,1)}{\eta}
+  \redline \draw[strand] (1,0) -- (1,2) (1.5,0) -- (0,2); \sdot{(1,0.3)} \feet
+  \evensign{(2.1,1)}{{}-\eta}
+  \begin{scope}[shift={(2.8,0)}]
+    \redline \draw[strand] (1,0) -- (1,2) (1.5,0) -- (0,2); \sdot{(1,1.7)} \feet
+  \end{scope}
+  \evensign{(5.0,1)}{=\,\eta\hbar}
+  \begin{scope}[shift={(5.75,0)}] \crossingD \end{scope}
+\end{scope}
+\node[tag, anchor=west, align=left, text width=4.4cm] at (8.4,0.8) {\raggedright holds by relation (g), multiplied by $\eta$ and composed above with a crossing of $(i)$ and $[i]$\par};
+\end{tikzpicture}
+\end{document}

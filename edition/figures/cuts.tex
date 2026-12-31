@@ -1,0 +1,88 @@
+% The two cuts in the proof of Lemma l:middle-fiber (Section 8.3, parts/8b.tex, passages 8.3-81 to 8.3-86). New in this edition.
+% LINES as in degenerations-one.tex, panel (d), third drawing: T_1 is x = x0 - M t, T_3 is x = x0 + N t, with x in turns and t a height
+% in which every line is straight. Page height = -ln(1 - t/\s), increasing in t, so all lines tend to vertical lines at u = infinity.
+%   3: t = 0, x = e.   6: t = 0, x = 0.   a: t = (e-1)/(M+N), x = N t.   b: t = -e/(M+N), x = -M t.
+%   Cut at 3: along T_1 x = e - M t, along T_3 x = e + N t.  Cut at 6: along T_1 x = -M t, along T_3 x = N t   (t > 0).
+%   The cut at 3 along T_1 meets the cut at 6 along T_3 at t = e/(M+N), above b. No other two meet.
+% (b) The plane of the signed lengths l_3, l_6, drawn as a square whose sides are at infinity. If the two cuts of the lower right quadrant
+%   meet at the lengths L_3, L_6, the part l_3 > L_3, l_6 < -L_6 is missing. Its two edges are the pairs where one cut ends on the other.
+% (c) |F_1| + |F_2| <= 1. Arc 4 has F = (w_3a, -w_a6) with w_3a + w_a6 = 1, a straight segment; arc 2 is close to a segment.
+%   Arcs 1 and 3 pass close to 0. Their distance from 0 is enlarged in the drawing; the sides on which they pass it are exact.
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{figstyle}
+\def\M{1} \def\N{0.8}
+\tikzset{cut one/.style={draw=lagone, line width=2.8pt, line cap=butt}, cut three/.style={draw=lagthree, line width=2.8pt, line cap=butt},
+  path of F/.style={draw=mark, line width=1.4pt},
+  way/.style={draw=none, postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow[draw=mark, fill=mark, line width=0.8pt]{Stealth[length=7pt, width=6pt, inset=1.2pt]}}}}}
+\newcommand\Hof[1]{(-ln(1-(#1)/\s))}
+\newcommand\Tof[1]{(\s-\s*exp(-(#1)))}
+% a line drawn with the page height as parameter: x0, slope, first t, last t
+\newcommand\curve[4]{\pgfextra{\pgfmathsetmacro\hA{\Hof{#3}}\pgfmathsetmacro\hB{\Hof{#4}}} plot[domain=\hA:\hB, samples=25] ({(#1)+(#2)*\Tof{\x}},{\x})}
+\newcommand\nextcurve[4]{\pgfextra{\pgfmathsetmacro\hA{\Hof{#3}}\pgfmathsetmacro\hB{\Hof{#4}}} -- plot[domain=\hA:\hB, samples=25] ({(#1)+(#2)*\Tof{\x}},{\x})}
+\newcommand\setup[3]{\def\e{#1}\def\s{#2}\def\tT{#3}\pgfmathsetmacro\tA{(\e-1)/(\M+\N)}\pgfmathsetmacro\tB{-\e/(\M+\N)}\pgfmathsetmacro\tX{-\tB}%
+  \pgfmathsetmacro\uT{\Hof{\tT}}}
+% the region above 3-a-6-b in the strip L < x < L+1; the curve is run through from left to right: a, 6, b, 3, a
+\newcommand\region{\begin{scope}\clip (\fcL,\fcB) rectangle (\fcL+1,\uT);
+  \fill[disk] ({\e-1},\uT) \nextcurve{\e-1}{-\M}{0}{\tA} \nextcurve{0}{\N}{\tA}{0} \nextcurve{0}{-\M}{0}{\tB} \nextcurve{\e}{\N}{\tB}{0} \nextcurve{\e}{-\M}{0}{\tA} -- ({\e-\M*\tA},\uT) -- cycle;\end{scope}}
+\newcommand\zigzag[2]{\begin{scope}\clip (\fcL,\fcB) rectangle (\fcL+1,\uT);
+  \draw[#1] \curve{\e-1}{-\M}{0}{\tA}; \draw[#2] \curve{0}{\N}{\tA}{0}; \draw[#1] \curve{0}{-\M}{0}{\tB};
+  \draw[#2] \curve{\e}{\N}{\tB}{0}; \draw[#1] \curve{\e}{-\M}{0}{\tA};\end{scope}}
+\newcommand\num[2]{\path #1 node[circle, draw=mark, fill=paper, text=mark, line width=0.8pt, inner sep=1.1pt, font=\normalsize] {#2};}
+% small sketch: centre, style/x0/slope of the cut at 3, the same for the cut at 6, last t of both cuts
+\newcommand\sketch[4]{\begin{scope}[shift={#1}, x=1.36cm, y=0.38cm] \setup{0.27}{0.19}{0.172} \flatset{-0.5}{-1.3}{\uT}
+  \begin{scope}[shift={(0,-0.53)}] \region \zigzag{outline}{outline}
+  \begin{scope}\clip (\fcL,\fcB) rectangle (\fcL+1,\uT); #2{#4} #3{#4}\end{scope}\end{scope}\end{scope}}
+\newcommand\threeone[1]{\draw[cut one] \curve{\e}{-\M}{0}{#1};}   \newcommand\threethree[1]{\draw[cut three] \curve{\e}{\N}{0}{#1};}
+\newcommand\sixone[1]{\draw[cut one] \curve{0}{-\M}{0}{#1};}      \newcommand\sixthree[1]{\draw[cut three] \curve{0}{\N}{0}{#1};}
+\begin{document}
+\begin{tikzpicture}
+% ---------------------------------------------------------------------- (a) the image of u
+\begin{scope}[shift={(2.38,0)}, x=3.5cm, y=1cm]
+  \setup{0.19}{0.15}{0.13} \flatset{-0.68}{-1.85}{\uT}
+  \region
+  \draw[lag one, line width=0.7pt, behind] \curve{\e}{-\M}{0}{\tT} \curve{0}{-\M}{0}{\tT};
+  \draw[lag three, line width=0.7pt, behind] \curve{\e}{\N}{0}{\tT} \curve{0}{\N}{0}{\tT};
+  \flatcyl{-0.68}{-1.85}{\uT} \flatends{u}
+  \zigzag{lag one}{lag three}
+  \def\tS{0.072} \threeone{\tS}\threethree{\tS}\sixone{\tS}\sixthree{\tS}
+  \lagpoint{\e,0}{}{270} \lagpoint{0,0}{}{270} \node[tag, inner sep=0pt] at (0.002,-0.36) {$6$}; \node[tag, inner sep=0pt] at ({\e+0.004},-0.36) {$3$};
+  \lagpoint{{\N*\tA},{\Hof{\tA}}}{a}{270} \lagpoint{{-\M*\tB},{\Hof{\tB}}}{b}{270}
+  \node[text=lagone, inner sep=0pt] at (-0.095,0.27) {$\boldsymbol{+}$}; \node[text=lagthree, inner sep=0pt] at (0.058,0.07) {$\boldsymbol{-}$};
+  \node[text=lagone, inner sep=0pt] at (0.132,0.07) {$\boldsymbol{+}$};  \node[text=lagthree, inner sep=0pt] at (0.284,0.27) {$\boldsymbol{-}$};
+  \node[tag, text=lagthree] at (-0.06,-0.95) {$\mathcal T_3$}; \node[tag, text=lagone] at (0.2,-0.95) {$\mathcal T_1$};
+  \draw[guide, <->, >={Stealth[length=4pt, width=4pt]}] ({-\M*\tT},{\uT+0.13}) -- ({\e+\N*\tT},{\uT+0.13});
+  \draw[guide, <->, >={Stealth[length=4pt, width=4pt]}] (-0.68,{\uT+0.13}) -- ({-\M*\tT-0.01},{\uT+0.13});
+  \node[tag, anchor=south] at ({(\e+(\N-\M)*\tT)/2},{\uT+0.13}) {$<\epsilon$};
+  \node[tag, anchor=south] at (-0.41,{\uT+0.13}) {$>2\pi-\epsilon$};
+\end{scope}
+\panel{(-0.85,2.32)}{a}
+% ---------------------------------------------------------------------- (b) the signed lengths of the cuts
+\begin{scope}[shift={(6.35,0.08)}] \def\S{1.85} \def\K{0.36}
+  \draw[guide, ->, >={Stealth[length=5pt, width=4pt]}] (-\S,0) -- (\S-0.08,0);
+  \draw[guide, ->, >={Stealth[length=5pt, width=4pt]}] (0,-\S) -- (0,\S-0.08);
+  \sketch{(1.09,1.05)}{\threeone}{\sixone}{\tT} \sketch{(-1.03,1.05)}{\threethree}{\sixone}{\tT}
+  \sketch{(-1.03,-1.0)}{\threethree}{\sixthree}{\tT} \sketch{(1.17,-1.14)}{\threeone}{\sixthree}{\tX}
+  \draw[path of F] (\S,-\K) -- (\S,\S) -- (-\S,\S) -- (-\S,-\S) -- (\K,-\S) -- (\K,-\K) -- cycle;
+  \draw[way=0.6] (\S,-\K) -- (\S,\S); \draw[way=0.6] (\S,\S) -- (-\S,\S); \draw[way=0.6] (-\S,\S) -- (-\S,-\S); \draw[way=0.4] (-\S,-\S) -- (\K,-\S);
+  \num{(\S,\S)}{1} \num{(-\S,\S)}{2} \num{(-\S,-\S)}{3} \num{(\K,-\K)}{4}
+  \node[tag] at (1.55,0.2) {$\ell_3$}; \node[tag] at (0.235,1.6) {$\ell_6$};
+  \node[tag, inner sep=4pt, anchor=south] at (0,\S) {$F=(-1,0)$}; \node[tag, inner sep=4pt, anchor=north] at (-0.7,-\S) {$F=(0,-1)$};
+  \node[tag, anchor=west, align=center] at (\S,1.1) {$F=$\\$(1,0)$}; \node[tag, anchor=east, align=center] at (-\S,1.1) {$F=$\\$(0,1)$};
+\end{scope}
+\panel{(3.95,2.32)}{b}
+% ---------------------------------------------------------------------- (c) the path of F
+\begin{scope}[shift={(11.3,0.08)}, x=1.4cm, y=1.4cm]
+  \draw[guide] (-1.2,0) -- (1.2,0) (0,-1.15) -- (0,1.15);
+  \newcommand\arcone{(1,0) .. controls (0.5,-0.37) and (-0.5,-0.37) .. (-1,0)}
+  \newcommand\arcthree{(0,1) .. controls (0.37,0.5) and (0.37,-0.5) .. (0,-1)}
+  \draw[path of F] \arcone -- (0,1) \arcthree -- (1,0);
+  \draw[way=0.62] \arcone; \draw[way=0.7] (-1,0) -- (0,1); \draw[way=0.42] \arcthree; \draw[way=0.8] (0,-1) -- (1,0);
+  \num{(-0.56,-0.215)}{1} \num{(-0.5,0.5)}{2} \num{(0.215,0.56)}{3} \num{(0.5,-0.5)}{4}
+  \foreach \p in {(1,0),(-1,0),(0,1),(0,-1)} \fill[fill=mark] \p circle[radius=2pt];
+  \fill[ink] (0,0) circle[radius=2.4pt]; \node[tag, inner sep=4pt, anchor=south east] at (0,0) {$0$};
+  \node[tag, anchor=south] at (1.02,0.03) {$(1,0)$}; \node[tag, anchor=south east] at (-0.93,0.03) {$(-1,0)$};
+  \node[tag, anchor=south west] at (0.03,1) {$(0,1)$}; \node[tag, anchor=north west] at (0.03,-1) {$(0,-1)$};
+\end{scope}
+\panel{(9.55,2.32)}{c}
+\end{tikzpicture}
+\end{document}

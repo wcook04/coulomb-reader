@@ -1,0 +1,121 @@
+/* The site's colours, type and spacing, from the readers before it. The ground, surfaces, rules and inks are the ones Will Cook's websites share
+   (https://github.com/wcook04/wcook04.github.io/blob/main/docs/family.md): warm paper and violet ink by day, violet
+   ground and bone ink at night. */
+
+/* The first screen paints before its typefaces arrive. These system faces, scaled to the same line
+   widths, keep nearly every line break when they do. */
+@font-face {
+  font-family: "STIX fallback";
+  src: local("Times New Roman"), local("Times");
+  size-adjust: 105%;
+}
+
+@font-face {
+  font-family: "Source Sans fallback";
+  src: local("Arial"), local("Helvetica");
+  size-adjust: 93.2%;
+}
+
+:root {
+  color-scheme: light;
+
+  /* The serif is for the words of the paper. The sans is for captions, notes and controls. */
+  --font-serif: "STIX Two Text", "STIX fallback", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Source Sans 3 Variable", "Source Sans 3", "Source Sans fallback", -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Sizes of type. Nothing that is read is smaller than 0.8125rem. */
+  --fs-ui: 0.875rem; /* 14px: controls */
+  --fs-base: 1rem; /* 16px */
+  --lh-ui: 1.45;
+
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+
+  --radius-s: 4px;
+  --radius-card: 7px;
+  --radius-m: 8px;
+
+  /* Motion: each change says where something came from, then stops. */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-move: cubic-bezier(0.45, 0, 0.2, 1);
+  --t-press: 120ms; /* press and hover feedback */
+  --t-hover: 120ms;
+
+  --topbar-h: 3.5rem;
+
+  /* Day. */
+  --ground: #f8f0e2;
+  --surface: #fffdf7;
+  --raised: #fffefa;
+  --rule: #eaddc9;
+  --rule-strong: #d9c7ae;
+  --ink: #191520;
+  --ink-2: #544d5d;
+  --ink-3: #6d6473;
+  /* The line round a control that has no fill (a button, a field): 3:1 or more against every surface
+     it sits on (WCAG 1.4.11). Decorative rules are --rule and --rule-strong. */
+  --rule-control: #938067;
+
+  /* Violet marks what the reader has chosen. */
+  --lit: #4c3f8a;
+  --lit-wash: #e4def4;
+  --lit-line: #6a5bb0;
+
+  /* Amber belongs to the guided tour: its button, its rings and its line. */
+  --tour-line: #c9761a;
+  --tour-ink: #8f4f0c;
+
+  --shadow-sheet: 0 1px 0 rgb(25 21 32 / 0.04), 0 8px 28px -12px rgb(25 21 32 / 0.22);
+
+  /* A framing point or a red strand, in the figures, in the mark of the site and in the moving pictures. No topic has this colour. */
+  --red-point: #cf1f2c;
+}
+
+/* Night, chosen with the switch, then night because the reader's system asks for it. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #1c1526;
+  --surface: #272132;
+  --raised: #2f2839;
+  --rule: #363040;
+  --rule-strong: #484251;
+  --ink: #f2e6d4;
+  --ink-2: #bcb8c6;
+  --ink-3: #a6a2b1;
+  --rule-control: #787383;
+  --lit: #c9bdf5;
+  --lit-wash: #3b3260;
+  --lit-line: #a898ea;
+  --tour-line: #f3a43a;
+  --tour-ink: #f3a43a;
+
+  --shadow-sheet: 0 1px 0 rgb(0 0 0 / 0.3), 0 12px 32px -14px rgb(0 0 0 / 0.7);
+
+  --red-point: #ff6f69;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground: #1c1526;
+    --surface: #272132;
+    --raised: #2f2839;
+    --rule: #363040;
+    --rule-strong: #484251;
+    --ink: #f2e6d4;
+    --ink-2: #bcb8c6;
+    --ink-3: #a6a2b1;
+    --rule-control: #787383;
+    --lit: #c9bdf5;
+    --lit-wash: #3b3260;
+    --lit-line: #a898ea;
+    --tour-line: #f3a43a;
+    --tour-ink: #f3a43a;
+
+    --shadow-sheet: 0 1px 0 rgb(0 0 0 / 0.3), 0 12px 32px -14px rgb(0 0 0 / 0.7);
+
+    --red-point: #ff6f69;
+  }
+}

@@ -1,0 +1,33 @@
+{
+ "name": "cuts",
+ "alt": "A region on the u cylinder above a zigzag curve with peaks 3 and 6 and valleys a and b, where cuts go up from 3 and 6 along T_1 or T_3; the square of the two signed cut lengths, whose lower right corner is missing; and the closed path of F, which goes once clockwise around the origin.",
+ "steps": [
+  {
+   "text": "In (a) the shaded region lies above the curve through $3$, $a$, $6$, $b$. From each of the points $3$ and $6$ one cut goes upward, along $\\mathcal T_1$ (sign $+$) or along $\\mathcal T_3$ (sign $-$). The two cuts leave a narrow sector above $b$ and a wide sector above $a$.",
+   "light": [
+    "disk",
+    "lagone",
+    "lagthree"
+   ]
+  },
+  {
+   "text": "Each corner of (b) has a sketch with two long cuts. At corner $4$ the cut at $3$ along $\\mathcal T_1$ meets the cut at $6$ along $\\mathcal T_3$ above $b$. Longer cuts of this kind would cross, so this part of the plane is missing.",
+   "light": [
+    "lagone",
+    "lagthree"
+   ]
+  },
+  {
+   "text": "Follow the boundary in (b) counterclockwise from the right side. On each of the four labeled sides one cut is infinitely long, and this fixes the value of $F$. At each numbered corner $F$ moves from one of these values to the next.",
+   "light": [
+    "mark"
+   ]
+  },
+  {
+   "text": "The arcs in (c) have the numbers of the corners. Arc $1$ passes below $0$ and arc $3$ passes to the right of $0$. The angles are $-\\pi$, $-\\frac\\pi2$, $-\\pi$ and $+\\frac\\pi2$, so the path goes once clockwise around $0$.",
+   "light": [
+    "mark"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Quiver Hecke algebras from Floer homology in Coulomb branches, in Lean"
+  description: >-
+    The main theorem of arXiv:2406.04258 embeds the cylindrical KLRW category of a quiver in the Fukaya–Seidel category of a multiplicative
+    Coulomb branch. It is stated here with its definitions: the KLRW category by generators and relations, the Lagrangians with their wrapped
+    copies, and the holomorphic triangles, counted with their intersection numbers with two divisors. The theorem is not proved. About 800
+    theorems are proved, most of them about these definitions.
+  authors: ["Will Cook"]
+  responsible_maintainers: ["Will Cook"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Quiver Hecke algebras from Floer homology in Coulomb branches"
+    authors: ["Mina Aganagic", "Ivan Danilenko", "Yixuan Li", "Vivek Shende", "Peng Zhou"]
+    id: "arXiv:2406.04258v1"
+    type: "article"
+    location: "Theorem 1.7"
+    relationship: "formalizes"
+    license: "CC BY 4.0"
+    author_endorsement: "not-contacted"
+    note: "The authors have not reviewed or endorsed the formalization."
+
+related_formalizations:
+  - id: "https://github.com/FormalCommons/symplectic-geometry"
+    relationship: "builds-on"
+    note: "Lemmas on Lagrangian immersions and on the symplectic form along pseudoholomorphic maps."
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+    note: "The definitions of Lagrangian embeddings, pseudoholomorphic maps and A∞-categories."
+
+classification:
+  arxiv: ["math.SG", "math.RT"]
+  msc2020: ["53D37", "53D40", "20C08", "18N25"]
+
+status:
+  scope: "The statement of Theorem 1.7 and of the two counts of triangles that the paper uses for Theorems 5.12 and 7.1 (Proposition 5.11 and Section 7.2), with about 800 theorems, most of them about the definitions in these statements."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Coulomb.linearIndependent_taut"
+      file: "lean/CoulombFloer/Basis.lean"
+    - declaration: "Coulomb.isInter_unique"
+      file: "lean/CoulombFloer/Intersections.lean"
+    - declaration: "Coulomb.exists_isGenerator"
+      file: "lean/CoulombFloer/Generators.lean"
+    - declaration: "Coulomb.Wrapped.isLagrangianEmbedding_lift"
+      file: "lean/CoulombFloer/LibraryLagrangians.lean"
+    - declaration: "Coulomb.mainTheorem_embeds"
+      file: "lean/CoulombFloer/Embedding.lean"
+      literature_dependencies:
+        - statement: "Theorem 1.7, which is a hypothesis of this declaration (`Coulomb.MainTheorem`)"
+          source: "arXiv:2406.04258v1"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-6", "claude-sonnet-5-6"]
+      framework: "Claude Code"
+    - method: "agent"
+      models: ["gpt-6.3-astra"]
+      framework: "Codex"
+
+fidelity:
+  divergences: >-
+    (1) An intersection point is an input of a product only if its two Lagrangians are wrapped far enough (`Coulomb.IsGenerator`). The paper
+    mentions sufficient wrapping for single diagrams. (2) The statement says that suitable signs exist for the triangles that meet the root divisor. The
+    paper takes them from a choice of orientations. (3) The functions on the Coulomb branch are defined by abelianization, and in the paper by
+    equivariant K-theory. That the two agree is not proved. (4) Triangles are pairs of families of polynomials. That these are the holomorphic maps
+    to the Coulomb branch is Theorem 3.11. It is stated without the claim that every such map comes from polynomials, and it is not proved. (5) Partially wrapped Fukaya categories are not defined. That the one of
+    the Coulomb branch has these morphisms and this composition is not stated in Lean. (6) The gradings and the conjecture on generation are left
+    out. (7) A quiver may not have a pair of opposite arrows. The paper excludes loops and multiple edges. (8) The stop may be any angle between
+    0 and 2π. The paper takes a small positive one. (9) The statements on leading terms and on linear independence are additional conclusions of
+    `Coulomb.MainTheorem`. (10) The conclusion is a property of the KLRW category, and the fully faithful functor is derived from it in
+    `Coulomb.mainTheorem_embeds`.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The definitions and statements were compared with the paper in separate runs for algebra, geometry and logic, and the faults found were
+    corrected. No mathematician has reviewed them yet.
+
+alignment:
+  namespace: "Coulomb"
+  literature_links: "literature-links/coulomb.jsonl"
+  statements:
+    - source: "Theorem 1.7"
+      lean: "Coulomb.MainTheorem"
+      module: "CoulombFloer.Statement"
+      status: "stated, not proved"
+    - source: "Proposition 5.11"
+      lean: "Coulomb.Stage1"
+      module: "CoulombFloer.Statement"
+      status: "stated, not proved"
+    - source: "Section 7.2, the counts used for Theorem 7.1"
+      lean: "Coulomb.Stage2"
+      module: "CoulombFloer.Statement"
+      status: "stated, not proved"
+    - source: "Theorem 3.11"
+      lean: "Coulomb.DiskTheorem"
+      module: "CoulombFloer.Disk"
+      status: "stated for disks given by polynomials, not proved"

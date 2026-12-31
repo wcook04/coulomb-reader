@@ -1,0 +1,551 @@
+\section{Floer homologies with only root divisor removed}\label{s:stage2}
+
+\psg{7-1}
+This section puts the matter divisor back. We count disks that may meet it, with a factor $\eta$ for each intersection, and we prove that the Lagrangians $\T_c$ then
+form the category $\mathrm{KLRW}$ at $\hbar=0$ (Theorem~\ref{thm:stage2}). Section 7.1 computes the morphism spaces, and the products of diagrams whose concatenation is taut. Section 7.2
+computes the products of two crossings that form a bigon. Section 7.3 combines them. Section 8 uses the result for the graded pieces of a filtration.
+
+\psg{7-2}
+We use the terms of Section~\ref{s:strand-diagrams}. The diagram $\mathrm{concat}(D_{23},D_{12})$ is $D_{23}$ stacked on top of $D_{12}$. A bigon is an embedded disk in the cylinder bounded by one arc of each of two strands, and a diagram is \emph{taut} if it has no bigon.
+The set $\pcal(c_1,c_2)$ consists of the classes of taut diagrams from $c_1$ to $c_2$ with a \emph{weight}, an integer $\ge0$, on each black strand. A weight $w$ stands for $w$ dots. The \emph{straightening} of a concatenation is the taut diagram whose strands have the same ends and the
+same winding, with the weights added. If the concatenation is taut, it is its own straightening.
+
+\psg{7-3}
+Consider the complement of the root hyperplanes in $T=\prod_{i,\alpha}\C^*_{y_{i,\alpha}}$,
+\begin{equation*}
+T_o=\{(y_{i,\alpha})\in T\mid y_{i,\alpha}\ne y_{i,\beta}\text{ for all }i\text{ and all }\alpha\ne\beta\}.
+\end{equation*}
+The small letter $o$ means that only the root hyperplanes are removed. The set $T_O\subset T_o$ of Definition~\ref{def:1.1}, with the capital letter, is the complement of the root hyperplanes and of the matter hyperplanes. The Weyl group $W$ acts freely on $T_o$. We define $\ycal_o$ by base change:
+\begin{equation*}
+\begin{tikzcd}
+\ycal_o\ar[d]\ar[r]&\MCB(\Gamma,\vec d)\ar[d]\\
+T_o/W\ar[r]&T/W
+\end{tikzcd}
+\end{equation*}
+So $\ycal_o$ is the open subset of $\MCB(\Gamma,\vec d)$ that remains when the root divisor is removed. Its part over $T_O/W$ is $(T^\vee\times T_O)/W$, the space of Section 5.
+
+\psg{7-4}
+Let $\overline H_{matter}=(T_o\setminus T_O)/W$, and let $H_{matter}$ be its preimage in $\ycal_o$. The $W$-invariant function
+\begin{equation*}
+\delta_{matter}(y)=\prod_{(j)\to(i)}\prod_{\alpha,\beta}\Bigl(1-\frac{y_{j,\beta}}{y_{i,\alpha}}\Bigr)\cdot\prod_{i,\alpha,\beta}\Bigl(1-\frac{a_{i,\beta}}{y_{i,\alpha}}\Bigr)
+\end{equation*}
+vanishes exactly on $\overline H_{matter}$. For a holomorphic disk $\D\to\ycal_o$ whose boundary does not meet $H_{matter}$, let $\D\cdot H_{matter}$ be the number of zeros of $\delta_{matter}$ on $\D$, counted with multiplicity.
+
+\psg{7-5}
+Let $\Fuk_\eta(\ycal_o,\wcal|_{\ycal_o};H_{matter})$ be the Fukaya category over $\C[\eta]$ on the objects $\T_c$ in which a disk $\D$ is counted with the weight $\eta^{\D\cdot H_{matter}}$. The Lagrangians that we use lie over $T_O/W$, so they do not meet $H_{matter}$. By the
+argument principle $\D\cdot H_{matter}$ is the winding number of $\delta_{matter}$ along $\partial\D$. Hence it is an integer $\ge0$, it depends only on the homotopy class of $\D$ with its boundary conditions, and it is additive when disks are glued. So these weights are compatible with the $A_\infty$ relations, and Section~\ref{s:compactness} shows that the products are associative. For $\eta=1$ this is the usual count. The signs of disks that meet $H_{matter}$ depend on a choice of orientation data, which is made in Section~\ref{s:bigon-adjacent}. The disks of Section 7.1 do not meet $H_{matter}$.
+
+\psg{7-6}
+Limits of disks stay away from the removed root divisor $H_{root}$ as well. It is cut out in $\MCB(\Gamma,\vec d)$ by the functions $h_i=\prod_{\alpha\ne\beta}(1-y_{i,\alpha}/y_{i,\beta})$, which Section 8 uses again. For a disk in $\MCB(\Gamma,\vec d)$ with boundary on wrapped versions of the $\T_c$ the number of zeros of $h_i$ is a winding number along the boundary, it is $\ge0$, and it is additive under gluing. For disks in $\ycal_o$ it is $0$. A limit of such disks in $\MCB(\Gamma,\vec d)$ consists of disks with boundary on the same Lagrangians, and of no spheres, since $\MCB(\Gamma,\vec d)$ is affine. The numbers of its components are $\ge0$ and add up to $0$. So each is $0$, and no component meets $H_{root}$.
+
+\psg{7-7}
+The objects are the Lagrangians $\T_c$ of Definition~\ref{def:Tc}. We compute morphisms with the wrapped versions $\T_c^w$ of Section 5.3. These are symmetric products of curves in cylinders $\C^*_y$ and $\C^*_u$, and they lie over $T_O/W$. The relation $\T^w_{c_1}>\T^w_{c_2}$ is a condition on every two $y$-curves and every two
+$u$-curves with the same label: they are transverse, and at each intersection point the argument of the first minus that of the second has positive derivative in $\log|y|$ or $\log|u|$. Then every point of $\T^w_{c_1}\cap\T^w_{c_2}$ has degree $0$ and is labeled by an element of $\pcal(c_1,c_2)$
+(Proposition~\ref{p:intersection as diagram}). The arguments of the coordinates $y$ give the strands. The weight of a strand is the number of clockwise turns around $u=0$ of a loop that runs along the first $u$-curve to the point and back along the second.
+
+\psg{7-8}
+The morphism spaces are the colimits of the Floer complexes over these wrappings, as in Definition~\ref{def:colimit}. Theorem~\ref{thm:stage2} is a statement about the category defined in this way, and Section 8 proves Theorem~\ref{main theorem} with the same wrappings. It is not proved here that this is the partially wrapped
+category of \cite{GPS1, GPS2} (Remark~\ref{rem:scope}(2)). For that one would have to show that the wrappings of Section 5.3 are cofinal among all positive isotopies of $\T_c$ in $\ycal_o$. The result on products \cite[Proposition 7.5]{GPS2}, quoted in Section 5.3, does not apply, because $\ycal_o$ is not a product of the cylinders. Corollary~\ref{cofinality-comparison} applies only to a family along which $|\delta_{matter}|$ has a positive lower bound. By the end of
+Section~\ref{s:liouville} the standard sequence has no such bound if $\Gamma$ has an arrow between vertices with $d_i,d_j\ge1$.
+
+\psg{7-9}
+It is not proved here that the $\T^w_c$ are Lagrangian for a K\"ahler form on all of $\ycal_o$. The compactness that Floer theory needs is proved. Disks with boundary on the $\T^w_c$ and with given inputs stay in a compact part of $\ycal_o$ if the Lagrangians are wrapped far enough apart (Lemma~\ref{l:compactness}). For a triangle this is a condition on the first Lagrangian. For the coordinates $y$ this holds because the number of preimages under $S\to\C^*_y$ is constant on each
+component of the complement of the $y$-curves and is $0$ on the components on which $\log|y|$ is unbounded. The same argument bounds $|u|$ from above. A lower bound for $|u|$ along the boundary follows in Section~\ref{s:compactness}, where Example~\ref{ex:more-wrapping} also shows how a triangle is lost if the first Lagrangian is not wrapped far enough.
+
+\psg{7-10}
+Our main result in this section is the following embedding. As in Theorem~\ref{main theorem}, $\MCB(\Gamma,\vec d)$ is assumed to be smooth. Then its open subset $\ycal_o$ is smooth. The cohomological degrees of Section 5 are defined by the volume form $\Omega$ of \eqref{hol vol T}. This form extends over $H_{matter}$ without zeros or
+poles (Step 2 of the proof in Section~\ref{s:proof-stage2}), so the degrees are defined in $\ycal_o$ as well. The wrapped Floer cohomology of any two objects $\T_{c_1}$, $\T_{c_2}$ lies in degree $0$, and on these objects the Fukaya category is an ordinary category. Fully faithful means that the functor is an isomorphism of
+$\C[\eta]$-modules on each morphism space.
+
+\psg{7-11}
+\begin{theorem}[KLRW at $\hbar=0$]\label{thm:stage2}
+Assume that $\MCB(\Gamma,\vec d)$ is smooth. With the wrappings of Section 5.3 and the orientation data of Section~\ref{s:bigon-adjacent} there is a fully faithful functor of $\C[\eta]$-linear categories
+\begin{equation*}
+\mathrm{KLRW}_{\hbar=0}\to\Fuk_\eta(\ycal_o,\wcal|_{\ycal_o};H_{matter}),\qquad c\mapsto\T_c .
+\end{equation*}
+\end{theorem}
+
+\subsection{Hom spaces and taut diagrams}
+
+\psg{7.1-1}
+We begin with one black strand, where a triangle can be described with coordinates. The same three curves serve for two products: one whose triangle avoids the red point, and in Section 7.2.2 one whose triangle covers it. Figure~\ref{fig:smallest} shows such triangles, for curves with other slopes.
+
+\psg{7.1-2}
+\begin{xexample}[Three curves for one black point and one red point]\label{ex:three-curves}
+Let $\Gamma$ be one vertex, $d=m=1$ and $a=1$, as in Example~\ref{smallest case}. There are no root hyperplanes, so $\ycal_o=\MCB(\Gamma,\vec d)=\C^*_x\times\C^*_y$, with $u=x^{-1}(1-1/y)$ and $H_{matter}=\{y=1\}$. Let $c$ be the point at the angle $-1$. We write
+$\log y=\rho+\sqrt{-1}\,\theta$ and $\log u=\sigma+\sqrt{-1}\,\psi$. Fix a small number $r>0$. Let $\T_1>\T_2>\T_3$ be wrapped versions of $\T_c$ given by
+\begin{center}
+\begin{tabular}{lccc}
+&$\T_1$&$\T_2$&$\T_3$\\\hline
+curve in $\C^*_y$, for $|\rho|\le1$&$\theta=-1+6\pi\rho$&$\theta=-1+2\pi\rho$&$\theta=-1$\\
+curve in $\C^*_u$, for $-4\le\sigma\le r$&$\psi=2\sigma-r$&$\psi=\sigma$&$\psi=0$
+\end{tabular}
+\end{center}
+The slopes decrease from $\T_1$ to $\T_3$ in both rows, as the order requires.
+\end{xexample}
+
+\psg{7.1-3}
+Outside these intervals the curves bend and become constant. The stop in $\C^*_u$ lies at the angle $\epsilon$ (Section 5.3). The curves of $\T_1$ and $\T_2$ have the angle $r$ at $\sigma=r$. For $r<\epsilon$ they can bend at $\sigma>r$ so that their angles stay between $r$ and $\epsilon$. The curve of $\T_3$ stays at the angle $0$. So no curve crosses the stop.
+All curves in $\C^*_y$ pass through the angle $-1$ at $\rho=0$, during the whole isotopy, so they never meet the point $y=1$. Its logarithms are the points $\rho=0$, $\theta\in2\pi\Z$.
+
+\psg{7.1-4}
+Let $v_+$ be the strand from $c$ to $c$ that winds once in the direction of increasing angle, without dots. We compute $v_+\circ v_+$. The first factor is a point of $\T_1\cap\T_2$ and the second a point of $\T_2\cap\T_3$. The strand starts at the angle $-1$, the first factor takes it to $-1+2\pi$, and the second one to
+$-1+4\pi$. For each of the three curves in $\C^*_y$ we take the lift that passes through the corresponding angle at $\rho=0$:
+\begin{equation*}
+\wt T_1:\theta=-1+6\pi\rho,\qquad\wt T_2:\theta=-1+2\pi+2\pi\rho,\qquad\wt T_3:\theta=-1+4\pi .
+\end{equation*}
+They meet at $\rho_{12}=\frac12$, $\rho_{23}=1$ and $\rho_{13}=\frac23$. The triangle lies in $\frac12\le\rho\le1$. It contains no logarithm of $1$, since these have $\rho=0$.
+
+\psg{7.1-5}
+So $1-1/y$ has no zero on this triangle, and $u$ is a map to $\C^*_u$. Its boundary lies on the three curves in $\C^*_u$. The points of weight $0$ are $\sigma=r$ on $\T_1\cap\T_2$, $\sigma=0$ on $\T_2\cap\T_3$ and $\sigma=\frac r2$ on $\T_1\cap\T_3$. For the inputs of weight $0$,
+Lemma~\ref{lm: obvious-disk-1} gives exactly one triangle, and its output has weight $0$. Hence $v_+\circ v_+$ is the strand that winds twice around the cylinder without dots, with coefficient $1$. The concatenation is taut, because the strand crosses the red strand twice in the same
+direction. Section 7.2.2 computes $v_-\circ v_+$ with the same three curves, and there the triangle covers $y=1$.
+
+\psg{7.1-6}
+In general a triangle in $\ycal_o$ is determined in two steps, as in the example. First its projection to $T_o/W$ follows from the inputs. Then the functions $u$ depend on whether this projection meets $\overline H_{matter}$. As in Section 5.2, $\D$ is the closed unit disk with marked points
+$\zeta_{12},\zeta_{23},\zeta_{13}$ in counterclockwise order on its boundary. Arc $1$ runs from $\zeta_{13}$ to $\zeta_{12}$, arc $2$ from $\zeta_{12}$ to $\zeta_{23}$, and arc $3$ from $\zeta_{23}$ to $\zeta_{13}$. A triangle sends arc $k$ to $\T_k$ and $\zeta_{kl}$ to a point of $\T_k\cap\T_l$. In the cylindrical
+model of Theorem~\ref{cylindrical model}, a disk $v:\D\to\ycal_o$ has a covering $S\to\D$ with maps $y:S\to\C^*_y$ and $\Phi_u:S\to\P^1_u$.
+
+\psg{7.1-7}
+\begin{xlemma}[Holomorphic triangles in $\ycal_o$]\label{l:triangles-stage2}
+Let $\T_1>\T_2>\T_3$ be wrapped versions of $\T_{c_1},\T_{c_2},\T_{c_3}$. Let $v:\D\to\ycal_o$ be a holomorphic triangle with inputs $p_{12}\in\T_1\cap\T_2$ and $p_{23}\in\T_2\cap\T_3$, whose diagrams are $D_{12}$ and $D_{23}$.
+\begin{enumerate}
+\item The covering $S$ is a disjoint union of copies of $\D$, one for each black strand of $\mathrm{concat}(D_{23},D_{12})$. On each copy, $y$ is the triangle of Lemma~\ref{lm: obvious-disk-1}. So $p_{12}$ and $p_{23}$ determine the projection of $v$ to $T_o/W$.
+\item The number $\D\cdot H_{matter}$ is the number of pairs of lifted strands that cross twice in $\mathrm{concat}(D_{23},D_{12})$, up to common translation. Only pairs of strands of the following kinds count: black with labels joined by an arrow, and black $(i)$ with red $[i]$.
+\item Suppose that $\D\cdot H_{matter}\le1$. The output has the strands of the concatenation, straightened. Its weight on a strand is the sum of the two input weights plus the number of zeros of $\Phi_u$ on this copy of $\D$.
+\end{enumerate}
+\end{xlemma}
+
+\psg{7.1-8}
+Triangles with $\D\cdot H_{matter}\ge2$ exist, but we do not have to count them. By Proposition~\ref{p: KLRW h=0 recog} the products with a taut concatenation and the products of two elementary diagrams determine all others, by associativity. In the first case $\D\cdot H_{matter}=0$, and in the second case it is at most $1$.
+
+\psg{7.1-9}
+\begin{proof}
+\step{The projection to $T_o/W$}
+The map $T_o\to T_o/W$ is a covering, because $W$ acts freely, and $\D$ is simply connected. So the projection of $v$ lifts to a map $(y_{i,\alpha}):\D\to T_o$, and $S$ is the disjoint union of the graphs of its components. Choose the lift so that arc $1$ of $\partial\D$ goes to a
+chosen lift of $\T_1$. The point $p_{12}$ then determines the lift of $\T_2$, and $p_{23}$ determines the lift of $\T_3$. So each $y_{i,\alpha}$ is a holomorphic triangle in $\C^*$ with given inputs, on three curves that satisfy $T_1>T_2>T_3$. By
+Lemma~\ref{lm: obvious-disk-1} there is exactly one. This proves (1), and the strands of the output are as claimed in (3).
+
+\psg{7.1-10}
+\step{The intersections with $H_{matter}$}
+Each factor of $\delta_{matter}$ belongs to one pair of strands. Consider the factor $1-y_{j,\beta}/y_{i,\alpha}$. Let $f_1,f_2:\D\to\C$ be lifts of the triangles $y_{i,\alpha}$, $y_{j,\beta}$ to the universal cover, and let $h=f_1-f_2$. The factor vanishes at a point if and only if $h$ vanishes there for some choice of the lifts.
+A common translation of both lifts does not change $h$. The two $y$-curves of $\T_k$ are disjoint at every time of the isotopy, because the labels are joined by an arrow (Definition~\ref{def:wrapped}(3)). So on their lifts the angle of the first curve minus that of the second, at equal $|y|$, has a constant sign
+$\varepsilon_k$. The two lifted strands cross twice in the concatenation if and only if $\varepsilon_1=\varepsilon_3\ne\varepsilon_2$.
+
+\psg{7.1-11}
+In this case $h$ has winding number $1$ around $0$ along $\partial\D$, and in all other cases the winding number is $0$. This is proved in Steps 2 to 6 of the proof of Lemma~\ref{lm: bigon-and-diagonal}, which use the order $T_1>T_2>T_3$ only for the three curves of one strand. By the argument principle $h$ has exactly one
+zero, a simple one, if the two lifted strands cross twice, and no zero otherwise. For the factor $1-a_{i,\beta}/y_{i,\alpha}$ the same holds with a logarithm of $a_{i,\beta}$ in place of $f_2$, by the proof of Lemma~\ref{lm:bigon-with-red}. This proves (2).
+
+\psg{7.1-12}
+\step{The weights}
+Suppose that $\D\cdot H_{matter}\le1$. Then the projection of $v$ is transverse to the hyperplanes, and Theorem~\ref{cylindrical model} applies. The function $\Phi_u$ has no poles, because $S\to\D$ has no ramification points. Consider the copy of $\D$ for one strand, and let
+$w_{12},w_{23},w_{13}$ be the weights of the inputs and of the output on this strand. The weight $w_{kl}$ is the number of clockwise turns around $u=0$ of a loop $\gamma_{kl}$. This loop starts at $u=1$ and follows the isotopy to the curve of $\T_k$. It runs along this curve to the intersection point and back along the curve of $\T_l$, and it follows the isotopy of $\T_l$ back to $u=1$ (Section 5.3).
+
+\psg{7.1-13}
+In $\gamma_{12}$ followed by $\gamma_{23}$ and by the inverse of $\gamma_{13}$, the pieces along the isotopies cancel. Each curve is a line. So the boundary of the copy of $\D$, mapped by $\Phi_u$, is homotopic in $\C^*_u$ to this composite loop. It makes $w_{13}-w_{12}-w_{23}$ counterclockwise turns around $0$. By the argument principle this is the number of
+zeros of $\Phi_u$ on this copy.
+\end{proof}
+
+\psg{7.1-14}
+\begin{proposition}[Products with a taut concatenation]\label{p:stage2, taut composition}
+Let $c_1,c_2,c_3\in\ccal$, and consider wrappings $\T^w_{c_1}>\T^w_{c_2}>\T^w_{c_3}$. Let $D_{12}\in\pcal(c_1,c_2)$ and $D_{23}\in\pcal(c_2,c_3)$ be weighted taut strand diagrams that represent intersection points, and hence morphisms
+\begin{equation*}
+\T^w_{c_1}\xto{D_{12}}\T^w_{c_2}\xto{D_{23}}\T^w_{c_3}.
+\end{equation*}
+Suppose that the concatenation $D_{13}:=\mathrm{concat}(D_{23},D_{12})$, with the weights on each strand added, is taut. Then $D_{13}$ represents an intersection point in $CF(\T^w_{c_1},\T^w_{c_3})$, and the output of the composition in the Fukaya category is
+\begin{equation*}
+\mu_2(D_{23},D_{12})=D_{13}.
+\end{equation*}
+\end{proposition}
+
+\psg{7.1-15}
+\begin{proof}
+\step{Every triangle avoids $H_{matter}$}
+Let $v:\D\to\ycal_o$ be a holomorphic triangle with inputs $D_{12}$ and $D_{23}$, and with any output. The concatenation is taut, so any two lifted strands cross at most once (Lemma~\ref{l:crossing-numbers}). By Lemma~\ref{l:triangles-stage2}(2), $\D\cdot H_{matter}=0$. So $v$ is a triangle in
+$(T^\vee\times T_O)/W$, the space of Section 5.
+
+\psg{7.1-16}
+\step{There is exactly one triangle}
+Conditions (2), (3) and (4) of Proposition~\ref{disk calculation in maximally punctured case} say that the straightening removes no bigon between strands with equal labels, between strands whose labels are joined by an arrow, or between a black strand $(i)$ and a red strand $[i]$. They hold, because a taut concatenation has no bigons. By this proposition and its proof there is exactly one triangle in $(T^\vee\times T_O)/W$ with inputs $D_{12}$ and $D_{23}$. Its output is the point with the
+diagram $D_{13}$, and it is counted with the sign $+1$. In $\ycal_o$ it has the weight $\eta^{\D\cdot H_{matter}}=\eta^0=1$. By Step 1 there are no other triangles in $\ycal_o$.
+\end{proof}
+
+\psg{7.1-17}
+We apply this to the maps between Floer complexes for different wrappings.
+
+\psg{7.1-18}
+\begin{corollary}[Products with the identity diagram]\label{stage2:continuation map}
+Let $\T^{w}_{c_1}>\T^{w'}_{c_1}>\T^{w}_{c_2}$. Let $e_{11'}\in\T^{w}_{c_1}\cap\T^{w'}_{c_1}$ correspond to the identity diagram, with vertical strands and weights $0$, and let $p_{1'2}\in\T^{w'}_{c_1}\cap\T^{w}_{c_2}$ correspond to a diagram $D_{12}$. Then there is an intersection point
+$p_{12}\in\T^{w}_{c_1}\cap\T^{w}_{c_2}$ corresponding to $D_{12}$, and
+\begin{equation*}
+\mu_2(p_{1'2},e_{11'})=p_{12}.
+\end{equation*}
+\end{corollary}
+
+\psg{7.1-19}
+\begin{proof}
+The concatenation of the identity diagram with $D_{12}$ is isotopic to $D_{12}$, with the same weights. So it is taut, and Proposition~\ref{p:stage2, taut composition} applies.
+\end{proof}
+
+\psg{7.1-20}
+When $\T_{c_1}$ is wrapped further, from $\T^{w'}_{c_1}$ to $\T^{w}_{c_1}$, the continuation map $CF(\T^{w'}_{c_1},\T_{c_2})\to CF(\T^{w}_{c_1},\T_{c_2})$ is the product with the continuation element in $CF(\T^{w}_{c_1},\T^{w'}_{c_1})$. This element counts holomorphic disks with one marked point $p$ on
+the boundary, whose boundary condition moves along the isotopy.
+
+\psg{7.1-21}
+\begin{xlemma}[The continuation element]\label{l:continuation-stage2}
+Let $\T^{w}_{c}>\T^{w'}_{c}$, where $\T^{w}_{c}$ is obtained from $\T^{w'}_{c}$ by a positive isotopy as in Section 5.3. In $\ycal_o$ the continuation element in $CF(\T^{w}_{c},\T^{w'}_{c})$ is the point $e$ of the identity diagram.
+\end{xlemma}
+
+\psg{7.1-22}
+\begin{proof}
+\step{Degrees}
+Let $p\in\T^{w}_{c}\cap\T^{w'}_{c}$ contribute to the continuation element. The boundary of the disk is homotopic to the path $\gamma_p$ of Section~\ref{s:grading}, closed up inside $\T_c$. The disk lies in $\ycal_o$, so every function without zeros on $\ycal_o$ has degree $0$ on $\gamma_p$. We use the functions
+$f_0$ and $f_i$ of Section~\ref{s:grading} and
+\begin{equation*}
+\Delta_i=\prod_{\alpha\ne\beta}\Bigl(1-\frac{y_{i,\alpha}}{y_{i,\beta}}\Bigr)=\prod_{\alpha<\beta}\bigl(-s(Y_{i,\beta}-Y_{i,\alpha})^2\bigr),
+\end{equation*}
+where $Y=\log y$ and $s(Z)=2\sinh(Z/2)$. The function $\Delta_i$ has no zeros on $T_o$.
+
+\psg{7.1-23}
+\step{The diagram of $p$ is the identity diagram}
+By Lemma~\ref{l:one-factor} the degree of $\Delta_i$ on $\gamma_p$ is the number of crossings between strands labeled $i$ in $D(p)$. So there are no such crossings. By Proposition~\ref{p:degrees}(3) the $q$-degree of $p$ is the degree of $f_0$ plus a linear combination of the degrees of the $f_i$. All of these are $0$, so the $q$-degree is $0$. By the rules of Section~\ref{s:grading} it is also the sum of the weights and of $\frac12$ for
+each crossing of a black strand with a red strand of its label or with a black strand whose label is joined to its own. All these terms are $\ge0$, so they vanish.
+
+\psg{7.1-24}
+Since the $d_i$ strands labeled $i$ do not cross, their lifts keep the order of the points of $c$ with this label. So there is one integer $k$ such that each lifted strand ends $k$ places after the place where it starts. The sum of the changes of angle over the $d_i$ strands is $2\pi k$, so $k$ is the degree of $f_i$, which is
+$0$. Hence each strand has the homotopy class of a vertical strand, and all weights are $0$. A taut diagram is determined up to equivalence by these classes (Lemma~\ref{l:exchange}). So $D(p)$ is the identity diagram.
+
+\psg{7.1-25}
+The identity diagram belongs to exactly one intersection point $e$. In each factor $\C^*$ let $g$ and $g'$ be the angle functions of the curves of $\T^w_c$ and $\T^{w'}_c$, followed along the isotopies from the same ray. The isotopy from $\T^{w'}_c$ to $\T^w_c$ is positive, and the ends of the two curves are disjoint. So
+$g-g'$ is positive near $+\infty$ and negative near $-\infty$. It has a zero, and only one, because its derivative is positive at every zero. These zeros are the coordinates of a point whose diagram has vertical strands and weights $0$. This is $e$, and $p=e$ by the injectivity in Proposition~\ref{p:intersection as diagram}.
+
+\psg{7.1-26}
+\step{No power of $\eta$ occurs}
+Let $\D$ be a disk that contributes to the continuation element. Then $\D\cdot H_{matter}$ is the winding number of $\delta_{matter}$ along $\gamma_e$, closed up inside $\T_c$. For an arrow $(j)\to(i)$ we have
+\begin{equation*}
+1-\frac{y_{j,\beta}}{y_{i,\alpha}}=e^{(Y_{j,\beta}-Y_{i,\alpha})/2}\,s(Y_{i,\alpha}-Y_{j,\beta}).
+\end{equation*}
+The strands of $D(e)$ are vertical. So the argument of the exponential returns to its initial value along the closed path. The argument of $s$ returns to its initial value by Lemma~\ref{l:one-factor} with $m=0$, because the angle $\kappa$ in this lemma measures the change of $\arg s$ inside $\T_c$. The same holds for the factors of the red points. Hence
+$\D\cdot H_{matter}=0$, and the continuation element is $\lambda e$ with $\lambda\in\C$.
+
+\psg{7.1-27}
+\step{The coefficient is $1$}
+The conditions of Definition~\ref{def:wrapped} are convex in the lifted angle functions of the curves. So we can deform the isotopy, with fixed ends, to the linear interpolation of these functions, and the continuation element does not change. Let $L_t$, $0\le t\le1$, be the linear family, with $L_0=\T^{w'}_c$ and
+$L_1=\T^w_c$. In each factor the angle functions of $L_t$ and $L_{t'}$ differ by $(t-t')(g-g')$. This function vanishes exactly at the coordinate of $e$. So all $L_t$ contain $e$. By convexity the $y$-curves of each $L_t$ with the same label are disjoint, also at the ends, so their distance has a positive lower bound that does not depend on $t$.
+Hence, if $|t-t'|$ is small, two $y$-curves of $L_t$ and $L_{t'}$ meet only if they belong to the same strand, and $L_t\cap L_{t'}=\{e\}$.
+
+\psg{7.1-28}
+Choose $0=t_0<t_1<\dots<t_m=1$ with steps so small that $L_{t_k}\cap L_{t_{k-1}}=\{e\}$ for all $k$. For almost all such choices every $L_{t_k}$ with $k\ge1$ is transverse to $L_0$. By the argument in Step 2 of the proof of Theorem~\ref{thm:stage1} the continuation element of each step is $e$. The continuation element of the whole isotopy is the product of those of the
+steps. We compute this product one step at a time, with triangles on $L_{t_k}$, $L_{t_{k-1}}$, $L_0$ whose two inputs are $e$. In each factor the three lifted curves pass through one point, the coordinate of $e$. So the only such triangle is constant, by the proof of Lemma~\ref{lm: obvious-disk-1}, and $e\circ e=e$. For $k<m$ the order $L_{t_k}>L_0$ can fail at other points of the intersection. But every point has degree $0$ or $1$ in each factor, so $CF(L_{t_k},L_0)$ is zero in negative degrees,
+and a class of degree $0$ has only one representative. Hence the product is $e$, and $\lambda=1$.
+\end{proof}
+
+\psg{7.1-29}
+\begin{corollary}[Basis of the morphism spaces]\label{c: stage2, Fuk has basis}
+For any $c_1,c_2\in\ccal$ we have a canonical isomorphism of $\C[\eta]$-modules
+\begin{equation*}
+HW(\T_{c_1},\T_{c_2})\cong\C[\eta]\cdot\pcal(c_1,c_2),
+\end{equation*}
+where $HW$ is wrapped Floer cohomology in $\ycal_o$ and the right-hand side is the free module on the set $\pcal(c_1,c_2)$.
+\end{corollary}
+
+\psg{7.1-30}
+\begin{proof}
+Let $\T^w_{c_1}>\T_{c_2}$. All intersection points have degree $0$, so the differential on $CF(\T^w_{c_1},\T_{c_2})$ vanishes, and this complex is the free $\C[\eta]$-module on $\T^w_{c_1}\cap\T_{c_2}$. By Proposition~\ref{p:intersection as diagram} the intersection points form a finite subset of $\pcal(c_1,c_2)$. By
+Lemma~\ref{l:continuation-stage2} and Corollary~\ref{stage2:continuation map} a continuation map sends the point with diagram $D$ to the point with diagram $D$. So the continuation maps are induced by the inclusions of these subsets. By Proposition~\ref{p:intersection as diagram} every element of $\pcal(c_1,c_2)$ occurs
+after sufficient wrapping. Hence the direct limit is $\C[\eta]\cdot\pcal(c_1,c_2)$.
+\end{proof}
+
+\subsection{KLRW relations from disk counts, I: matter divisor}\label{s: bigon relation}
+
+\psg{7.2-1}
+Here we count the disks that give the bigon relations (a), (b) and (c) of Figure~\ref{fig:KLRW} at $\hbar=0$. Let $X\in\pcal(c_1,c_2)$ and $X'\in\pcal(c_2,c_3)$ be elementary diagrams (Definition~\ref{def:elementary}) with one crossing each, such that $\mathrm{concat}(X',X)$ has a bigon. Then the same two strands cross in $X$
+and in $X'$, and no other strands cross. Let $E\in\pcal(c_1,c_3)$ be the straightening. It has no crossings and no weights. We compute $X'\circ X=\mu_2(X',X)$ in three cases.
+
+\psg{7.2-2}
+\begin{itemize}
+\item Two black strands with the same label: the product is $0$ (Section 7.2.1).
+\item A black strand $(i)$ and a red strand $[i]$: the product is $\eta$ times $E$ with one dot on the black strand (Section 7.2.2).
+\item Black strands $(i)$ and $(j)$ for an arrow $(j)\to(i)$: the product is $\eta$ times the difference of $E$ with one dot on $(i)$ and $E$ with one dot on $(j)$ (Section 7.2.3).
+\end{itemize}
+
+\subsubsection{Bigon of the same vertex}\label{s:bigon-same}
+
+\psg{7.2.1-1}
+Let the bigon lie between two black strands with the same label $(i)$. Then
+\begin{equation*}
+X'\circ X=0
+\end{equation*}
+in $\ycal_o$. Suppose that $v:\D\to\ycal_o$ is a holomorphic triangle with inputs $X$ and $X'$ and with any output. By Lemma~\ref{l:triangles-stage2}(1) its coordinates $y_{i,\alpha}$ and $y_{i,\beta}$ on the two strands are the triangles of Lemma~\ref{lm: obvious-disk-1}. The two strands form a bigon, so by
+Lemma~\ref{lm: bigon-and-diagonal} there is a point of $\D$ at which $y_{i,\alpha}=y_{i,\beta}$. This point is not mapped to $T_o/W$, because the root divisor has been removed. So there is no triangle, and the product is $0$.
+
+\psg{7.2.1-2}
+The first two rows of Example~\ref{ex:two-triangles} are the smallest case. There $d_i=2$, both triangles are written down, and the point with $y_{i,1}=y_{i,2}$ is computed. In $\MCB(\Gamma,\vec d)$ the root divisor is put back. Triangles
+can then meet it, and Section 8 counts them with powers of $\hbar$.
+
+\subsubsection{Bigon between red and black}\label{s:bigon-red}
+
+\psg{7.2.2-1}
+Let now the bigon lie between a black strand $\ell$ with label $(i)$ and the red strand of $[i,\beta]$. The triangle of $\ell$ in $\C^*_y$ covers the point $a_{i,\beta}$ once, and $u$ has one zero there. The zero raises the weight by one. We first compute the smallest case.
+
+\psg{7.2.2-2}
+\begin{xexample}[The triangle that covers the red point]\label{ex:red-triangle}
+We continue Example~\ref{ex:three-curves}, with the red point $y=1$ and the same curves $\T_1>\T_2>\T_3$. Let $v_-$ be the strand from $c$ to $c$ that winds once in the direction of decreasing angle, without dots. We compute $v_-\circ v_+$. The first factor $v_+$ takes the angle $-1$ to $-1+2\pi$, and $v_-$ takes it back to $-1$. So the lifts of the curves in $\C^*_y$ are
+\begin{equation*}
+\wt T_1:\theta=-1+6\pi\rho,\qquad\wt T_2:\theta=-1+2\pi+2\pi\rho,\qquad\wt T_3:\theta=-1 .
+\end{equation*}
+In the coordinate $\log y=\rho+\sqrt{-1}\,\theta$ the corners of the triangle are
+\begin{equation*}
+\tfrac12+(3\pi-1)\sqrt{-1}\in\wt T_1\cap\wt T_2,\qquad-1-\sqrt{-1}\in\wt T_2\cap\wt T_3,\qquad-\sqrt{-1}\in\wt T_1\cap\wt T_3 .
+\end{equation*}
+\end{xexample}
+
+\psg{7.2.2-3}
+\emph{The point over $y=1$.} The logarithms of $1$ have $\rho=0$ and $\theta\in2\pi\Z$. The triangle meets the line $\rho=0$ in the segment from $\theta=-1$, on $\wt T_1$ and $\wt T_3$, to $\theta=2\pi-1$, on $\wt T_2$. This segment contains exactly one multiple of $2\pi$, namely $0$. So the triangle covers $y=1$ exactly
+once. Let $f$ be the biholomorphic map from $\D$ to the triangle that sends the marked points to the corners, and let $s=f^{-1}(0)$. Then $y=e^f$, and $1-1/y$ has a simple zero at $s$ and no other zero.
+
+\psg{7.2.2-4}
+\emph{The output.} Since $u=x^{-1}(1-1/y)$ and $x$ is invertible on $\ycal_o$, the function $u$ has a simple zero at $s$ and no other zero on $\D$. The inputs have weight $0$. So the output has weight $1$, by Lemma~\ref{l:triangles-stage2}(3). It is the vertical strand with one dot, which we call $\delta$. We find this point on the
+curves in $\C^*_u$. One clockwise turn means that $\psi=2\sigma-r$ on $\T_1$ takes the value $-2\pi$ where $\T_3$ has $\psi=0$. This gives $\sigma=\frac r2-\pi$ and
+\begin{equation*}
+u=e^{r/2-\pi}.
+\end{equation*}
+
+\psg{7.2.2-5}
+\emph{A disk in $\C_u$.} Let $\C_u=\C^*_u\cup\{0\}$. The boundary of the disk in $\C_u$ runs through the following three arcs, in the coordinates $(\sigma,\psi)$:
+\begin{itemize}
+\item on $\T_1$ from $(\frac r2-\pi,-2\pi)$ to $(r,r)$, a spiral on which $\psi$ increases by $2\pi+r$;
+\item on $\T_2$ from $(r,r)$ to $(0,0)$;
+\item on $\T_3$ from $(0,0)$ to $(\frac r2-\pi,0)$, along the positive real axis.
+\end{itemize}
+The spiral meets the positive real axis at its first point and at $\sigma=\frac r2$. The second point is not on the arc of $\T_3$, where $\sigma\le0$. The arc of $\T_2$ meets the spiral only at $(r,r)$. So the three arcs form a simple closed curve. The total change of $\psi$ along it is $(2\pi+r)-r=2\pi$, so it bounds a region that contains $u=0$.
+
+\psg{7.2.2-6}
+\emph{The count.} The Riemann map from $\D$ to this region, with the marked points at the corners, has one simple zero. Its position in $\D$ is some point, and we need a map whose zero is the given point $s$. At the corners on $\T_2\cap\T_3$ and $\T_1\cap\T_3$ the boundary turns to the right, so the interior angle is greater
+than $\pi$. Such a corner allows a slit: the boundary runs past the corner along one of the two curves, into the region, and comes back to the corner. The lengths of the two slits are two real parameters, and the position of the zero depends on them. Lemma~\ref{l:fiber} shows that
+each position of the zero occurs exactly once. Its proof uses a continuity argument in place of the slits.
+
+\psg{7.2.2-7}
+So there is exactly one triangle with inputs $v_+$ and $v_-$. It meets $H_{matter}=\{y=1\}$ once. Hence
+\begin{equation*}
+v_-\circ v_+=\eta\,\delta ,
+\end{equation*}
+with the orientation data that are fixed at the end of Section~\ref{s:bigon-adjacent}. This is relation (c) of Figure~\ref{fig:KLRW} in the smallest case. The product $v_+\circ v_-$ is computed in the same way. Its triangle meets the line $\rho=0$ in the segment from $\theta=-1-2\pi$ to $\theta=-1$, which contains the
+multiple $-2\pi$ and no other.
+
+\psg{7.2.2-8}
+We turn to the general case. Figure~\ref{fig:bigon-red-black-proof} shows it for a strand that crosses the red strand and crosses back. The curves are not those of Example~\ref{ex:red-triangle}: here $\T_2$ has constant argument. In (b) look at the height of the red point, which is marked $a$. There $\T_2$ is on one side of $a$, and
+$\T_1$ and $\T_3$ are on the other side, so the triangle covers $a$. In (c) follow the boundary of the disk from $1$ to $2$ to $3$ and back to $1$. It goes once around the cylinder, so the disk covers the end $u=0$. The crossing of $\T_1$ and $\T_3$ without a number is not a corner of the disk. It has weight $0$.
+
+\psg{7.2.2-9}
+\begin{figure}
+\drawing{bigon-red}
+\caption{The relation for a bigon between a black strand and a red strand, and the holomorphic triangle that gives it. (a) The relation; the bars mark the objects $\mathcal T_1$, $\mathcal T_2$, $\mathcal T_3$ from bottom to top. (b) The projection of the triangle to $\mathbb C^*_y$, which covers the framing point $a$. (c) Its projection to $\mathbb C^*_u$, which covers the end $u=0$. Each cylinder is cut open along a vertical line: the two dashed sides are identified, $\log|y|$ or $\log|u|$ increases upwards, and the argument increases to the left. The wrapped Lagrangians are straight lines in these coordinates. The block at $u=\infty$ in (c) is the stop, which no Lagrangian crosses at that end. The points are $1\in\mathcal T_1\cap\mathcal T_2$, $2\in\mathcal T_2\cap\mathcal T_3$ and $3\in\mathcal T_1\cap\mathcal T_3$, and the arrows give the orientation of the boundary of the disk.}
+\label{fig:bigon-red-black-proof}
+\end{figure}
+
+\psg{7.2.2-10}
+Consider three Lagrangians $\T_1>\T_2>\T_3$, drawn in brown, green and blue in Figure~\ref{fig:bigon-red-black-proof}. In the base direction $\C^*_y$ take the lifts of their curves to the universal cover that belong to $X$ and $X'$, and the lift of $a_{i,\beta}$ on the lifted red strand of the bigon. At the height
+$|y|=|a_{i,\beta}|$ the lifts of $\T_1$ and $\T_3$ are on the same side of this point, and the lift of $\T_2$ is on the other side. In the fiber direction $\C^*_u$ we take the intersection points of weight $0$ in $\T_1\cap\T_2$ and $\T_2\cap\T_3$, marked $1$ and $2$. The output is the point of weight $1$ in $\T_1\cap\T_3$, marked
+$3$. By Proposition~\ref{p:intersection as diagram} it exists once $\T_1$ is wrapped far enough.
+
+\psg{7.2.2-11}
+The count uses the following statement about one function $u$ on the disk. The marked points and the arcs of $\D$ are those of Section 7.1.
+
+\psg{7.2.2-12}
+\begin{xlemma}[Disks in $\C_u$ with one zero]\label{l:fiber}
+Let $T_1>T_2>T_3$ be sections of $\log|u|:\C^*_u\to\R$ with conical ends, and let $p_{12}\in T_1\cap T_2$ and $p_{23}\in T_2\cap T_3$. Choose lifts $\psi=g_k(\sigma)$ of the $T_k$ to the universal cover, with $\log u=\sigma+\sqrt{-1}\,\psi$, such that those of $T_1,T_2$ meet over $p_{12}$ and those of $T_2,T_3$ meet over $p_{23}$. Let $s$
+be an interior point of $\D$. We consider continuous maps $u:\D\to\C_u$, holomorphic in the interior, that send arc $k$ to $T_k$, $\zeta_{12}$ to $p_{12}$ and $\zeta_{23}$ to $p_{23}$, and that have a simple zero at $s$ and no other zero.
+\begin{enumerate}
+\item If $g_1-g_3$ takes the value $-2\pi$, it does so at exactly one $\sigma_{13}$, and there is exactly one such map. It sends $\zeta_{13}$ to the point $p_{13}\in T_1\cap T_3$ with $\log|u|=\sigma_{13}$.
+\item If $g_1-g_3$ does not take the value $-2\pi$, there is no such map.
+\end{enumerate}
+\end{xlemma}
+
+\psg{7.2.2-13}
+\begin{proof}
+Steps 1 to 3 write $\log u$ in terms of a function $\varphi$ that solves a boundary problem, and show that there is at most one solution. Steps 4 to 7 show that solutions persist under small changes of $s$ and of the curves, and that limits of solutions are solutions. So if a solution exists for one choice of $s$ and of the curves,
+it exists for all choices that can be joined to it (Step 8). Step 9 joins the given curves to those of Example~\ref{ex:three-curves}, for which the Riemann map of Example~\ref{ex:red-triangle} is a solution.
+
+\psg{7.2.2-14}
+\step{The boundary problem for a logarithm}
+Follow $\log u$ along $\partial\D$ from $\zeta_{13}$ through arcs $1$, $2$, $3$ back to $\zeta_{13}$, starting on the chosen lift of $T_1$. It passes to the lift of $T_2$ at $\zeta_{12}$ and to that of $T_3$ at $\zeta_{23}$. Since $u$ has one zero, $\psi$ increases by $2\pi$ in total. So $g_3(\sigma)=g_1(\sigma)+2\pi$ at
+$\sigma=\log|u(\zeta_{13})|$. This proves (2) and the last sentence of (1). Since $T_1>T_3$, the function $g_1-g_3+2\pi$ has positive derivative at each zero, so it has at most one.
+
+\psg{7.2.2-15}
+Assume from now on that $\sigma_{13}$ exists. Let $B(\zeta)=(\zeta-s)/(1-\bar s\zeta)$. Then $|B|=1$ on $\partial\D$. Let $\chi$ be a continuous branch of $\arg B$ along $\partial\D$, started at $\zeta_{13}$; it increases by $2\pi$. Write $u=Be^{\varphi}$. The maps $u$ of the lemma correspond to the continuous functions $\varphi$ on $\D$,
+holomorphic in the interior, with
+\begin{equation*}
+\operatorname{Im}\varphi=g_k(\operatorname{Re}\varphi)-\chi\ \text{ on arc }k,\qquad\operatorname{Re}\varphi(\zeta_{kl})=\sigma_{kl}.
+\end{equation*}
+Here $\sigma_{12}$ and $\sigma_{23}$ are the values of $\log|u|$ at $p_{12}$ and $p_{23}$. We call $\varphi$ a \emph{solution}. It is smooth up to the open arcs, by elliptic regularity.
+
+\psg{7.2.2-16}
+\step{A maximum principle}
+This step is applied to the difference of two solutions in Step 3 and to a limit of rescaled solutions in Step 5. Choose $K$ with $K>|g_k'(\sigma)|$ for all $k$ and $\sigma$, and let $Q=\{w\in\C\mid|\operatorname{Im}w|\le K|\operatorname{Re}w|\}$. Let $f$ be a bounded holomorphic function on the interior of $\D$, on a half-plane or on a strip, continuous up to the boundary except at finitely many points. We claim: if $f$ has values in $Q$ on the boundary, then $f$ has values in $Q$
+everywhere. If moreover $f$ is not constant, then $\operatorname{Re}f$ has no zero in the interior.
+
+\psg{7.2.2-17}
+The set $\C\setminus Q$ consists of two open sectors of angle $\pi/\kappa$, with $\kappa=\pi/(\pi-2\arctan K)$. Let $h=\operatorname{Re}((w/\sqrt{-1})^\kappa)$ on the upper sector, $h(w)=h(-w)$ on the lower one, and $h=0$ on $Q$.
+
+\psg{7.2.2-18}
+The function $h$ is continuous, positive exactly outside $Q$, and harmonic there. So $h$ is subharmonic, and so is $h\circ f$. It is bounded, and it is $0$ on the boundary except at finitely many points. By the maximum principle for bounded subharmonic functions $h\circ f\le0$, so $f$ has values in $Q$. If $f$ is not constant, its image is open, so
+it lies in the interior of $Q$, where $\operatorname{Re}w\ne0$.
+
+\psg{7.2.2-19}
+\step{There is at most one solution}
+Let $\varphi_1\ne\varphi_2$ be solutions and $f=\varphi_1-\varphi_2$. On arc $k$ the mean value theorem gives $|\operatorname{Im}f|\le K|\operatorname{Re}f|$, and $f$ vanishes at the marked points. So $f$ is not constant, and by Step 2 we may assume $\operatorname{Re}f>0$ in the interior. If $f$ had a zero on an open arc, the derivative of $f$ there
+would not vanish, by the Hopf lemma for $\operatorname{Re}f$. Then $f$ would map a small half-disk to a region with angle $\pi$ at $0$, which does not fit into $Q\cap\{\operatorname{Re}w\ge0\}$. So $\log f$ is defined on $\D$ without the marked points, and $|\operatorname{Im}\log f|\le\arctan K$.
+
+\psg{7.2.2-20}
+Near a marked point use a holomorphic coordinate $\xi+\sqrt{-1}\,\tau$ with $\xi\ge0$ and $0\le\tau\le1$. The marked point is $\xi=+\infty$, and the arc that follows it in counterclockwise order is $\tau=1$. For a holomorphic function $F$ on this half-strip the Cauchy--Riemann equations give
+\begin{equation*}
+\frac{d}{d\xi}\int_0^1\operatorname{Re}F\,d\tau=\operatorname{Im}F(\xi,1)-\operatorname{Im}F(\xi,0).
+\end{equation*}
+We call this the \emph{strip formula}.
+
+\psg{7.2.2-21}
+Apply it to $F=\log f$ at $\zeta_{13}$. The arc after $\zeta_{13}$ is arc $1$ and the arc before it is arc $3$. As $\xi\to\infty$, both solutions tend to the same corner value, so $\operatorname{Im}f/\operatorname{Re}f$ tends to $g_1'(\sigma_{13})$ on $\tau=1$ and to $g_3'(\sigma_{13})$ on $\tau=0$. The right side of the strip formula tends to
+\begin{equation*}
+\arctan g_1'(\sigma_{13})-\arctan g_3'(\sigma_{13})>0 .
+\end{equation*}
+So the integral of $\log|f|$ over $\tau$ is bounded below. But $f\to0$ at $\zeta_{13}$, so this integral tends to $-\infty$. This is a contradiction.
+
+\psg{7.2.2-22}
+\step{Solutions persist under small changes}
+The linearized problem at a solution $\varphi$ asks for a holomorphic $f$ that vanishes at the marked points, with $\operatorname{Im}f=g_k'(\operatorname{Re}\varphi)\operatorname{Re}f$ on arc $k$. The argument of Step 3 applies to it, so $f=0$. The index is $0$, as for the triangles in Remark~\ref{rk:signs}, because the slopes at the marked points satisfy the same
+inequalities. So the linearized problem is an isomorphism. By the implicit function theorem, a solution moves continuously, and in exactly one way, when $s$ and the functions $g_k$ vary in a small neighborhood.
+
+\psg{7.2.2-23}
+\step{The derivatives of solutions are bounded}
+Let $(s_n)$ be a sequence that converges in the interior of $\D$, and let $g_{k,n}$ converge to $g_k$ with all derivatives, all constant for $|\sigma|\ge R$ and all satisfying the assumptions. Choose $K$ larger than all $|g_{k,n}'|$ and $|g_k'|$. Let $\varphi_n$ be solutions for these data. We measure derivatives in the coordinates $\xi+\sqrt{-1}\,\tau$ near the marked points, and elsewhere in finitely many holomorphic coordinates in which the boundary is straight. By the maximum principle
+$|\operatorname{Im}\varphi_n|$ is bounded by a constant that does not depend on $n$.
+
+\psg{7.2.2-24}
+Suppose that $M_n=\sup|\varphi_n'|$ is not bounded. After passing to a subsequence, $M_n\to\infty$. Choose $z_n$ with $|\varphi_n'(z_n)|\ge\frac12M_n$, and put
+\begin{equation*}
+w_n(z)=\varphi_n\Bigl(z_n+\frac z{M_n}\Bigr)-\operatorname{Re}\varphi_n(z_n),
+\end{equation*}
+in one of the coordinates of the previous paragraph. Then $|w_n'(0)|\ge\frac12$, and $|w_n'|$ and $|\operatorname{Im}w_n|$ are bounded independently of $n$. A subsequence converges with derivatives on compact sets to a function $w$. It is not constant, and $w'$ and $\operatorname{Im}w$ are bounded. The domains of
+the $w_n$ are enlarged by the factor $M_n$. So the domain of $w$ is $\C$ or, if the distance of $z_n$ from the boundary is at most a constant times $1/M_n$, a half-plane. We may take the upper half-plane.
+
+\psg{7.2.2-25}
+A function on $\C$ with bounded imaginary part is constant. So the domain is the half-plane. Let $\chi_n$ be the branch $\chi$ for $s_n$. It is nearly constant on the small part of the boundary near $z_n$. So $w$ maps the real axis to a curve $\psi=g(\sigma)$, where $g$ is a limit of the functions $g_{k,n}(\sigma+\operatorname{Re}\varphi_n(z_n))-\chi_n(z_n')$ for one $k$, with a point $z_n'$ of arc $k$ near $z_n$. In particular $|g'|\le K$.
+
+\psg{7.2.2-26}
+For real $t$ the function $w(z+t)-w(z)$ is bounded and has boundary values in $Q$. By Step 2 its values are in $Q$. Divide by $t$ and let $t\to0$: the values of $w'$ are in $Q$. By Step 2 the sign of
+$\operatorname{Re}w'$ is constant, say positive, so $|\arg w'|\le\alpha$ with $\alpha=\arctan K<\frac\pi2$.
+
+\psg{7.2.2-27}
+Then $P=(w')^{\pi/2\alpha}$ has real part $\ge0$, and so has $1/P$. By Harnack's inequality $|1/P(\sqrt{-1}\,t)|\le Ct$ for $t\ge1$, with a constant $C$. Hence
+\begin{equation*}
+\frac{d}{dt}\operatorname{Im}w(\sqrt{-1}\,t)=\operatorname{Re}w'(\sqrt{-1}\,t)\ge\cos\alpha\,|w'(\sqrt{-1}\,t)|\ge C'\,t^{-2\alpha/\pi}
+\end{equation*}
+with $C'>0$. Since $2\alpha/\pi<1$, the integral over $t\ge1$ diverges, and $\operatorname{Im}w$ is not bounded. This is a contradiction. So there is a constant $C_0$ with $|\varphi_n'|\le C_0$ for all $n$.
+
+\psg{7.2.2-28}
+\step{The solutions are bounded}
+Let $m_n(\xi)=\int_0^1\operatorname{Re}\varphi_n\,d\tau$ near a marked point. By Step 5, $\operatorname{Re}\varphi_n$ differs from $m_n(\xi)$ by at most $C_0$ on the segment at $\xi$. If $|m_n(\xi)|\ge R+C_0$, both ends of the segment are mapped to parts where the functions $g_{k,n}$ are constant. The strip formula then gives $m_n'(\xi)$, up to an
+error that tends to $0$ as $\xi\to\infty$, uniformly in $n$, and that comes from the change of $\chi$. At $\zeta_{13}$ the branch $\chi$ is larger by $2\pi$ on arc $3$ than on arc $1$. So $m_n'(\xi)$ is close to the value at $+\infty$, if $m_n(\xi)>0$, or at $-\infty$, if $m_n(\xi)<0$, of the function
+\begin{equation*}
+g_{1,n}-g_{3,n}+2\pi\ \text{ at }\zeta_{13},\qquad g_{2,n}-g_{1,n}\ \text{ at }\zeta_{12},\qquad g_{3,n}-g_{2,n}\ \text{ at }\zeta_{23}.
+\end{equation*}
+
+\psg{7.2.2-29}
+The first function is positive at $+\infty$ and negative at $-\infty$. The other two are negative at $+\infty$ and positive at $-\infty$. Choose $\xi_0$ so large that for $\xi\ge\xi_0$ the error does not change these signs. If $|m_n|$ is at least $R+C_0$ at some $\xi\ge\xi_0$ near $\zeta_{13}$, it increases from there on. Then it could not
+converge to its limit at $\zeta_{13}$, the number $\sigma_{13}$ for the data $g_{k,n}$, whose absolute value is less than $R$. So $|m_n(\xi)|<R+C_0$ for all $\xi\ge\xi_0$ near $\zeta_{13}$. With the bound on the derivative, $\operatorname{Re}\varphi_n$ is bounded on every compact subset of $\D$ without the marked points, by a constant that does not
+depend on $n$.
+
+\psg{7.2.2-30}
+Near $\zeta_{12}$ and $\zeta_{23}$ the function $|m_n|$ decreases for $\xi\ge\xi_0$ wherever it is at least $R+C_0$. At $\xi=\xi_0$ it is bounded by a constant $C_1\ge R+C_0$ that does not depend on $n$, by the previous paragraph. So $|m_n(\xi)|\le C_1$ for all $\xi\ge\xi_0$. Together these bounds show that $\operatorname{Re}\varphi_n$ is bounded on
+$\D$, by a constant that does not depend on $n$.
+
+\psg{7.2.2-31}
+\step{A subsequence converges to a solution}
+By Steps 5 and 6 a subsequence of $\varphi_n$ converges, with derivatives, on compact subsets of $\D$ without the marked points. The convergence is uniform near a marked point $\zeta_{kl}$, and the limit has the right value there. Otherwise translations in $\xi$ would give a bounded holomorphic function $w$ on $\R\times[0,1]$, not constantly equal to the corner value, whose two boundary
+lines are mapped to the two lifted curves of the corner.
+
+\psg{7.2.2-32}
+These curves meet in one point. The integral of $w^*(d\sigma\wedge d\psi)$ is a difference of primitives of $\psi\,d\sigma$ on the curves, so it is finite. Hence $w'\to0$ at both ends, and $w$ tends to the common point at both ends. Then the integral is $0$, and $w$ is constantly equal to the corner value, a contradiction.
+
+\psg{7.2.2-33}
+\step{It is enough to find one solution for one choice of curves}
+Let $A=g_1-g_2$ and $B=g_2-g_3$. Steps 1 to 7 use the order $T_1>T_2>T_3$ only in this form: each of $A$, $B$ and $A+B+2\pi$ has exactly one zero, namely $\sigma_{12}$, $\sigma_{23}$ and $\sigma_{13}$, with positive derivative there. Consider a continuous family of functions $g_{k,t}$, $0\le t\le1$, that satisfy these
+conditions and are constant for $|\sigma|\ge R$. Let $\mathcal N$ be the space of triples $(t,s,\varphi)$ with $\varphi$ a solution for $g_{k,t}$ and $s$. By Step 4 the map from $\mathcal N$ to the set of pairs $(t,s)$ is open, and by Step 7 its image is closed. The set of
+pairs is connected. So if there is a solution for one pair, there is one for every pair. By Step 3 it is unique.
+
+\psg{7.2.2-34}
+\step{Deformation to the curves of Example~\ref{ex:three-curves}}
+For fixed zeros $\sigma_{12},\sigma_{23},\sigma_{13}$ the conditions of Step 8 on $(A,B)$ are convex. At $\sigma_{13}$ we have $A+B=-2\pi$, so $A$ or $B$ is negative there, and
+$\sigma_{13}<\max(\sigma_{12},\sigma_{23})$. Hence there are $\lambda,\mu>0$ with
+\begin{equation*}
+\sigma_{13}=\frac{\lambda\sigma_{12}+\mu\sigma_{23}-2\pi}{\lambda+\mu}.
+\end{equation*}
+
+\psg{7.2.2-35}
+Let $h:\R\to\R$ be smooth and nondecreasing, with $h(\sigma)=\sigma$ on an open interval $J$ that contains the three zeros, and constant outside a larger interval. The pair
+\begin{equation*}
+\bigl(\lambda(h-\sigma_{12}),\ \mu(h-\sigma_{23})\bigr)
+\end{equation*}
+satisfies the conditions of Step 8 with the same three zeros, by the choice of $\lambda$ and $\mu$. By convexity $(A,B)$ can be deformed to it along a segment. Then we move $(\sigma_{12},\sigma_{23},\lambda,\mu)$ to $(r,0,1,1)$ with $\lambda,\mu>0$. The third zero moves by the formula for $\sigma_{13}$, and we choose $J$ so large that it contains all
+zeros that occur. Finally we move $g_3$ to $0$ with $A$ and $B$ fixed. The conditions of Step 8 hold during the whole deformation.
+
+\psg{7.2.2-36}
+At the end $g_1=2h-r$, $g_2=h$ and $g_3=0$. If $J$ is large, these are the curves $\psi=2\sigma-r$, $\psi=\sigma$, $\psi=0$ of Example~\ref{ex:three-curves} near the region of Example~\ref{ex:red-triangle}. The Riemann map of this region is a solution for one position of $s$. By Step 8 there is exactly one solution for every $s$ and for the given curves. This
+proves (1).
+\end{proof}
+
+\psg{7.2.2-37}
+\begin{xproposition}[The disk for a bigon with a red strand]\label{p:bigon-red}
+Let $X\in\pcal(c_1,c_2)$ and $X'\in\pcal(c_2,c_3)$ be elementary diagrams with one crossing each, such that $\mathrm{concat}(X',X)$ has a bigon between a black strand $\ell$ with label $(i)$ and the red strand of $[i,\beta]$. Let $E$ be the straightening, and let $y_\ell E$ be $E$ with one dot on $\ell$. Let $\T_1>\T_2>\T_3$ be wrappings of $\T_{c_1},\T_{c_2},\T_{c_3}$ for which
+$X$, $X'$ and $y_\ell E$ are intersection points.
+
+Then exactly one disk contributes to $\mu_2(X',X)$ in $\ycal_o$. Its output is $y_\ell E$, and it has the weight $\eta$.
+\end{xproposition}
+
+\psg{7.2.2-38}
+\begin{proof}
+\step{The base direction}
+Let $\D\to\ycal_o$ be a holomorphic triangle with inputs $X$ and $X'$. By Lemma~\ref{l:triangles-stage2}(1) its projection to $T_o/W$ is determined, and $S$ is a union of copies of $\D$, one for each black strand. The only bigon is that of $\ell$ and the red strand. So $\D\cdot H_{matter}=1$ by Lemma~\ref{l:triangles-stage2}(2), and the weight is $\eta$. On the copy of $\D$
+for $\ell$ there is exactly one point $s$ with $y(s)=a_{i,\beta}$, and $1-a_{i,\beta}/y$ has a simple zero at $s$. No other sheet meets a matter hyperplane, and no two sheets have a common point that belongs to a hyperplane.
+
+\psg{7.2.2-39}
+Conversely, the triangles of Lemma~\ref{lm: obvious-disk-1} for all strands together define a map $\D\to T_o/W$ with these properties. It avoids the root hyperplanes by Lemma~\ref{lm: bigon-and-diagonal}, because no two strands with the same label form a bigon. Its intersections with the matter hyperplanes are counted as in
+Lemma~\ref{l:triangles-stage2}(2), whose proof uses only the coordinates $y$.
+
+\psg{7.2.2-40}
+\step{The fiber direction}
+By Theorem~\ref{cylindrical model} the triangles over this projection correspond to the maps $\Phi_u:S\to\P^1_u$ that have a simple zero at $s$ and no other zeros and no poles. On the copies of $\D$ for the other strands, $\Phi_u$ is a map to $\C^*_u$, and it is the unique triangle of Lemma~\ref{lm: obvious-disk-1}. On the copy for $\ell$ there is exactly one map by
+Lemma~\ref{l:fiber}(1). Its assumption holds because $y_\ell E$ is an intersection point. By Lemma~\ref{l:triangles-stage2}(3) the output has weight $1$ on $\ell$ and weight $0$ on all other strands. So it is $y_\ell E$.
+
+\psg{7.2.2-41}
+\step{The disk is regular}
+We use the complex structure of $\ycal_o$. Let $y_\ell$ and $u_\ell$ be the coordinates of the strand $\ell$. Near the disk, holomorphic coordinates of $\ycal_o$ are given by all $y$, by the $u$ of the other strands, and by the invertible function $x_\ell=u_\ell^{-1}(1-a_{i,\beta}/y_\ell)$. Consider an element of the kernel of the linearized problem. Its
+components in the $y$-directions solve the linearized problems of the triangles in $\C^*_y$, which have no kernel, so they are $0$. Then $\delta\log u_\ell=-\delta\log x_\ell$ is holomorphic on $\D$ and solves the linearized problem in Step 4 of the proof of Lemma~\ref{l:fiber}. So it is $0$. The components in the directions of the other $u$ are $0$ by Lemma~\ref{lm: obvious-disk-1}. The index is $0$,
+because all corners have degree $0$. So the cokernel is $0$ as well.
+\end{proof}
+
+\psg{7.2.2-42}
+The count can also be stated with moduli spaces. This adds no step to the proof, and Section 7.2.3 uses the same notation. Let $\D_{3,1}$ denote a disk with three marked points on the boundary and one in the interior. The moduli space $\mcal_{\D_{3,1}}$ of such disks has real dimension $2$: the three boundary points can be fixed, and the
+interior point $s$ is then free. For a target $X$ let $\mcal_{\D_{3,1}\to X}$ be the space of such disks with a holomorphic map to $X$ that has the boundary conditions and the inputs of the strand $\ell$. By Theorem~\ref{cylindrical model} we require that the interior point is the only point mapped to $a_{i,\beta}\in\C^*_y$ in the base direction, and that it is the only zero of $u$ and a simple one in the fiber direction.
+
+\psg{7.2.2-43}
+So the triangles on the sheet of $\ell$ are the points of the fiber product
+\begin{equation*}
+\begin{tikzcd}
+&\mcal_{\D_{3,1}\to\C^*_y\times\P^1_u}\ (\dim_\R=0)\ar[ld]\ar[rd]&\\
+\mcal_{\D_{3,1}\to\C^*_y}\ (\dim_\R=0)\ar[rd]&&\mcal_{\D_{3,1}\to\P^1_u}\ (\dim_\R=2)\ar[ld]\\
+&\mcal_{\D_{3,1}}\ (\dim_\R=2)&
+\end{tikzcd}
+\end{equation*}
+
+\psg{7.2.2-44}
+The map in the base direction has no moduli, and $\mcal_{\D_{3,1}\to\C^*_y}$ consists of one point. The map in the fiber direction has two degrees of freedom, which come from the corners $2$ and $3$ in Figure~\ref{fig:bigon-red-black-proof}(c), where the interior angle is greater than $\pi$. By Lemma~\ref{l:fiber} the map $\mcal_{\D_{3,1}\to\P^1_u}\to\mcal_{\D_{3,1}}$ is a bijection.
+Hence the fiber product $\mcal_{\D_{3,1}\to\C^*_y\times\P^1_u}$ consists of a single point.
+
+\psg{7.2.2-45}
+Proposition~\ref{p:bigon-red} gives $X'\circ X=\pm\eta\,y_\ell E$. By Lemma~\ref{l:signs-constant} the sign is the same for all such pairs $X$, $X'$ with a given red point $[i,\beta]$. The orientation data leave one choice for each red point: every disk $\D$ may be counted with the additional sign $(-1)^{\D\cdot H'}$, where $H'$ is the part of $H_{matter}$ on which some $y_{i,\alpha}$ equals $a_{i,\beta}$ (end of Section~\ref{s:bigon-adjacent}). This does not change the signs of the disks in Section 7.1, which do not meet $H_{matter}$. We choose it so that the sign of the bigon is $+$. Then
+\begin{equation*}
+X'\circ X=\eta\,y_\ell E,
+\end{equation*}
+which is relation (c) of Figure~\ref{fig:KLRW}. The degrees agree with Section~\ref{s:grading}: the two crossings have $q$-degree $\frac12$ each, and the dot has $q$-degree $1$.

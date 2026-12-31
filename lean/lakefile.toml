@@ -1,0 +1,24 @@
+name = "CoulombFloer"
+defaultTargets = ["CoulombFloer"]
+
+# The options of FormalCommons/symplectic-geometry and of Tau Ceti: Mathlib's
+# standard linters, a 1500-line limit per file, and every warning an error.
+[leanOptions]
+autoImplicit = false
+weak.linter.mathlibStandardSet = true
+weak.linter.unusedVariables.analyzeTactics = true
+weak.linter.style.longFile = 1500
+weak.linter.style.longFileDefValue = 1500
+weak.linter.style.header = true
+warningAsError = true
+
+# The symplectic geometry library, at a fixed commit. It brings Tau Ceti and
+# Mathlib at the commits that its own lake-manifest.json records.
+[[require]]
+name = "SymplecticGeometry"
+git = "https://github.com/FormalCommons/symplectic-geometry"
+rev = "42d715e9eaf72b47aa9e0d380dd53d0c45993977"
+
+[[lean_lib]]
+name = "CoulombFloer"
+globs = ["CoulombFloer.+"]

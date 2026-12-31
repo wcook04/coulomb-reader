@@ -1,0 +1,3583 @@
+{
+ "7-1": {
+  "topic": "space",
+  "points": [
+   {
+    "lead": "Disks through the matter divisor.",
+    "words": "We put the matter divisor back",
+    "text": "In <a class=\"ref\" href=\"#/1.2-4\">Section 1.2</a> a disk gets the factor $\\eta$ for each point where a black point meets a red point of its vertex, or a black point across an arrow. Section 5 removed these positions. If stacking gives a bigon between the strands of two such points, every disk for the product passes through such a position, so the product was $0$. Now these disks count. For $\\eta=0$ only the disks of Section 5 remain.",
+    "lean": {
+     "name": "Coulomb.muCoeff",
+     "says": "The coefficient of an output is a sum over the triangles with the given corners. A triangle that meets the matter divisor in $m$ points and the root divisor in $r$ points contributes its sign times $\\eta^m\\hbar^r$.",
+     "differs": "Lean writes both factors at once. For $\\hbar=0$ only the triangles with $r=0$ remain, and these are the triangles of Section 7. The triangles in Lean are transverse to the divisors, so points are counted without multiplicity."
+    }
+   },
+   {
+    "lead": "The root divisor stays removed.",
+    "words": "$\\mathrm{KLRW}$ at $\\hbar=0$",
+    "text": "Every meeting of a disk with the root divisor gives a factor $\\hbar$. So for $\\hbar=0$ the disks that meet this divisor do not count, and one can remove it from the space. On the side of diagrams, $\\hbar=0$ deletes the correction terms in the relations (d) to (g) of <a class=\"ref\" href=\"#/1-4\">Figure 1</a>. The relations (b) and (c), which contain $\\eta$, keep their full form."
+   },
+   {
+    "lead": "Only points of one vertex stay apart.",
+    "words": "the complement of the root hyperplanes",
+    "text": "In $T_o$, with a small letter, black points of one vertex are distinct. A black point may meet red points and black points of other vertices. The set $T_O$ of <a class=\"ref\" href=\"#/1.1.1-2\">Definition 1.1</a>, with a capital letter, is smaller, because it also excludes the matter hyperplanes. The matter hyperplanes are the positions where a black point meets a red point of its vertex or a black point across an arrow.",
+    "originalWords": {
+     "o7-1": "punctured torus"
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "When is the root divisor empty?",
+    "html": "It is empty if each vertex has at most one black point. Then $\\ycal_o$ is the whole Coulomb branch, and no disk gets a factor $\\hbar$. The relations with $\\hbar$ do not occur either, because they need two strands of one vertex. So if the Coulomb branch is smooth, <a class=\"ref\" href=\"#/7-6\">Theorem 7.1</a> already describes all products in this case. The example with one black and one red point in <a class=\"ref\" href=\"#/1.2-9\">Section 1.2</a> is of this kind."
+   },
+   {
+    "q": "Why is $\\eta$ a variable and not the number $1$?",
+    "html": "As a variable it covers the value $\\eta=0$ of Section 5 and all other values at once. At $\\hbar=0$ all nonzero numbers $\\eta$ give isomorphic categories. To pass from $1$ to $\\eta$, multiply each diagram with $n$ dots by $\\eta^n$. This respects products, because each bigon that is removed with a factor $\\eta$ also adds one dot. The passage can be reversed if $\\eta\\ne0$, because then one can divide by $\\eta^n$."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "T_o",
+    "id": "7-1",
+    "meaning": "The positions in which no two black points of one vertex coincide."
+   },
+   {
+    "symbol": "T_O",
+    "id": "1.1.1-2",
+    "meaning": "The positions in which no black point meets a point that it interacts with."
+   },
+   {
+    "symbol": "y_{i,\\alpha}",
+    "id": "1.1.1-1",
+    "meaning": "The position in $\\C^*$ of black point number $\\alpha$ of vertex $i$."
+   },
+   {
+    "symbol": "T",
+    "id": "1.1.1-1",
+    "meaning": "The torus of all positions, with one nonzero complex number $y_{i,\\alpha}$ for each black point."
+   },
+   {
+    "symbol": "W",
+    "id": "5.1-1",
+    "meaning": "The group that permutes the numbers of the black points of each vertex."
+   },
+   {
+    "symbol": "\\ycal_o",
+    "id": "7-1",
+    "meaning": "The part of the Coulomb branch where no two black points of one vertex coincide."
+   },
+   {
+    "symbol": "\\MCB(\\Gamma,\\vec d)",
+    "id": "1-11",
+    "meaning": "The multiplicative Coulomb branch, the space that contains the Lagrangians $\\mathcal T_c$."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the root divisor."
+   },
+   {
+    "symbol": "\\mathrm{KLRW}",
+    "id": "1-6",
+    "meaning": "The cylindrical category of strand diagrams. Morphisms are combinations of diagrams modulo the relations of Figure 1."
+   }
+  ],
+  "uses": [
+   {
+    "id": "1.2-4",
+    "why": "The weights $\\eta$ and $\\hbar$ of a disk are defined there."
+   },
+   {
+    "id": "1.1.1-2",
+    "why": "The root hyperplanes, the matter hyperplanes and the set $T_O$ are defined there."
+   },
+   {
+    "id": "5.1-1",
+    "why": "The space of Section 5, from which both divisors are removed, is described there."
+   }
+  ]
+ },
+ "7-2": {
+  "topic": "counts",
+  "points": [
+   {
+    "lead": "A number fixed by the boundary.",
+    "words": "As a winding number along $\\partial\\D$",
+    "text": "By the argument principle the number of zeros of $\\delta_{matter}$ on the disk is the number of times that $\\delta_{matter}$ goes around $0$ along the boundary. The boundary lies on wrapped Lagrangians, where $\\delta_{matter}$ is not zero. So the number stays the same when the disk is deformed with its boundary on these Lagrangians. All disks in one connected family therefore get the same power of $\\eta$.",
+    "lean": {
+     "name": "Coulomb.turns_of_simple_zeros",
+     "says": "A function that is holomorphic in the open disk and continuous on the closed disk, with simple zeros and none on the boundary, goes around $0$ along the boundary as often as it has zeros.",
+     "differs": "The passage counts zeros with multiplicity. Lean treats simple zeros, in which case the disk meets the divisor transversely."
+    },
+    "originalWords": {
+     "o7-2": "weight the count of a disk"
+    }
+   },
+   {
+    "lead": "One new dot for each meeting.",
+    "words": "the number of zeros of $\\delta_{matter}$ on $\\D$",
+    "text": "By <a class=\"ref\" href=\"#/6-3\">formula (22)</a> $\\delta_{matter}$ is the product of $f_0$, which has no zeros, of functions $h_i$ that vanish only on the root divisor, and of all $u_{i,\\alpha}$. So on $\\ycal_o$ its zeros are those of the $u_{i,\\alpha}$. These are counted by the counterclockwise turns of $u$ along the boundary, which follows the inputs forwards and the output backwards. Dots are clockwise turns. So each zero gives the output one dot more than the inputs have.",
+    "lean": {
+     "name": "Coulomb.wt_eq_add_matterNo",
+     "says": "For one vertex with one black point and any number of red points, the weight of the output of a transverse holomorphic triangle is the sum of the input weights plus the number of points where the triangle meets the matter divisor.",
+     "differs": "With several black points the same holds for the total number of dots on all strands. Lean proves the case of one strand, where only red points contribute to the matter divisor."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Why are the zeros counted with multiplicity?",
+    "html": "The weight must not change when the disk is deformed. A double zero of $\\delta_{matter}$ can split into two simple zeros under a small deformation, while the winding number along the boundary stays $2$. If the double zero counted only once, the weight would jump from $\\eta$ to $\\eta^2$ inside one family of disks."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\delta_{matter}",
+    "id": "7-2",
+    "meaning": "The product of one factor for each pair of points that can meet on the matter divisor. It is zero exactly there."
+   },
+   {
+    "symbol": "H_{matter}",
+    "id": "7-2",
+    "meaning": "The matter divisor, where a black point meets a red point of its vertex or a black point across an arrow."
+   },
+   {
+    "symbol": "T_o",
+    "id": "7-1",
+    "meaning": "The positions in which no two black points of one vertex coincide."
+   },
+   {
+    "symbol": "T_O",
+    "id": "1.1.1-2",
+    "meaning": "The positions in which no black point meets a point that it interacts with."
+   },
+   {
+    "symbol": "\\ycal_o",
+    "id": "7-1",
+    "meaning": "The part of the Coulomb branch where no two black points of one vertex coincide."
+   },
+   {
+    "symbol": "\\D",
+    "id": "7-2",
+    "meaning": "A holomorphic disk in $\\ycal_o$, that is, a map from the closed unit disk to $\\ycal_o$ that is holomorphic in the interior."
+   },
+   {
+    "symbol": "y_{i,\\alpha}",
+    "id": "1.1.1-1",
+    "meaning": "The position in $\\C^*$ of black point number $\\alpha$ of vertex $i$."
+   },
+   {
+    "symbol": "u_{i,\\alpha}",
+    "id": "1.1.1-5",
+    "meaning": "The coordinate on the fibre of the Coulomb branch that belongs to black point number $\\alpha$ of vertex $i$."
+   },
+   {
+    "symbol": "f_0",
+    "id": "6-2",
+    "meaning": "The product of all $x_{i,\\alpha}$, a function without zeros on the Coulomb branch. Up to a correction it gives the grading by $q$."
+   },
+   {
+    "symbol": "h_i",
+    "id": "7-3",
+    "meaning": "The function that vanishes where two black points of vertex $i$ coincide."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   }
+  ],
+  "uses": [
+   {
+    "id": "6-3",
+    "why": "Formula (22) writes $f_0$ as a product. Solved for $\\delta_{matter}$, it shows that the zeros of $\\delta_{matter}$ are those of the coordinates $u$."
+   }
+  ]
+ },
+ "7-3": {
+  "topic": "counts",
+  "points": [
+   {
+    "lead": "Limits cannot escape into the removed divisor.",
+    "words": "every component of the limit",
+    "text": "The space $\\ycal_o$ is an open part of the Coulomb branch, so a limit of disks in $\\ycal_o$ might touch the removed root divisor. The limit can consist of several disks. The numbers of zeros of $h_i$ on them add up to $0$, the number for the original disks. None is negative, because $h_i$ is holomorphic. So all are $0$. The proof of <a class=\"ref\" href=\"#/7-5\">associativity</a> uses such limits, and they lie in $\\ycal_o$.",
+    "lean": {
+     "name": "Coulomb.DiskData.On.rootFn_ne_zero",
+     "says": "At a point of the disk that is mapped to a wrapped Lagrangian, the product of the discriminants over all vertices is not zero. So no two black points of one vertex coincide there.",
+     "differs": "This is the fact about the boundary that makes the number of zeros a winding number. The conclusion about limits is not in Lean."
+    }
+   },
+   {
+    "lead": "Why both orders of a pair occur.",
+    "words": "cut out by the functions",
+    "text": "The black points of one vertex have no order in the Coulomb branch, so a function on it must be symmetric in them. The two factors for a pair multiply to $-(y_1-y_2)^2/(y_1y_2)$, which is symmetric. In the coordinates $e_1=y_1+y_2$ and $e_2=y_1y_2$ of the quotient this is $(4e_2-e_1^2)/e_2$. The numerator has derivative $4$ in $e_2$, so its zero is simple, although $(y_1-y_2)^2$ is a square.",
+    "lean": {
+     "name": "Coulomb.DiskData.AtPoint.rootFn_eq_zero_iff",
+     "says": "At a point of a disk with coordinates $(u,y)$, the product of the discriminants is zero if and only if two different black points of one vertex have the same position.",
+     "differs": "Lean uses the discriminant, the product of the squares $(y_{i,\\alpha}-y_{i,\\beta})^2$ over pairs. The function $h_i$ differs from it by a factor without zeros. Lean multiplies over all vertices, and the passage has one function for each vertex."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Why does a limit contain no spheres?",
+    "html": "The Coulomb branch is an affine variety, so it is a closed subset of some $\\C^n$. A holomorphic map from a sphere to $\\C^n$ is constant by the maximum principle. So a limit of disks consists only of disks with boundary on the same Lagrangians, and the numbers of zeros of $h_i$ on these disks add up to $0$."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "h_i",
+    "id": "7-3",
+    "meaning": "The function that vanishes where two black points of vertex $i$ coincide."
+   },
+   {
+    "symbol": "\\ycal_o",
+    "id": "7-1",
+    "meaning": "The part of the Coulomb branch where no two black points of one vertex coincide."
+   },
+   {
+    "symbol": "y_{i,\\alpha}",
+    "id": "1.1.1-1",
+    "meaning": "The position in $\\C^*$ of black point number $\\alpha$ of vertex $i$."
+   },
+   {
+    "symbol": "\\MCB(\\Gamma,\\vec d)",
+    "id": "1-11",
+    "meaning": "The multiplicative Coulomb branch, the space that contains the Lagrangians $\\mathcal T_c$."
+   }
+  ],
+  "uses": [
+   {
+    "id": "7-1",
+    "why": "The space $\\ycal_o$, from which the root divisor is removed, is defined there."
+   }
+  ]
+ },
+ "7-4": {
+  "topic": "floer",
+  "points": [
+   {
+    "lead": "An output that needs more wrapping.",
+    "words": "a point with many dots",
+    "text": "Between stages $N'>N\\ge1$ of the <a class=\"ref\" href=\"#/5.3-5\">standard sequence</a> strands have at most $N'-N$ dots, the difference of the turns at $u=0$. Let the first factor, from stage $N'$ to $N$, turn once across a red strand, with $N'-N$ dots, and the second, from $N$ to $0$, turn back, with $N$ dots. The removed bigon adds one, so the product has $N'+1$ dots. No point at stage $N'$ has so many, and the count gives $0$.",
+    "lean": {
+     "name": "Coulomb.stage2Coeff_oneRed",
+     "says": "One black and one red strand, $\\hbar=0$, $\\eta=1$. If the strand turns $k$ times and then $l$ times, the product is one diagram with $k+l$ turns. It has $(|k|+|l|-|k+l|)/2$ more dots than the two factors together.",
+     "differs": "For $k=1$ and $l=-1$ this is the one new dot of the example. Lean computes with diagrams, where every number of dots is allowed. The limit $N'$ on the weights belongs to the intersection points and does not appear."
+    }
+   },
+   {
+    "lead": "A category defined by its counts.",
+    "words": "category with objects $\\T_c$",
+    "text": "The word Lagrangian refers to a Kähler form, and it is not proved that the $\\T_c$ are Lagrangian for such a form on all of $\\ycal_o$. The count of disks uses only the complex structure and the given products of curves, so the category is defined without a Kähler form. Usually this form gives the bounds that keep disks in a compact region. The longer version proves these bounds directly.",
+    "lean": {
+     "name": "Coulomb.IsWrappedModel",
+     "says": "What it means that a linear category with objects $\\mathcal T_c$ has these morphisms and products: every morphism is a combination of intersection points for some wrapping, and products are the weighted, signed counts of triangles.",
+     "differs": "This is the definition in the passage, written with both weights $\\eta$ and $\\hbar$. The passage is the case $\\hbar=0$. Lean does not prove in general that such a category exists."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "How far is far enough for a product of two morphisms?",
+    "html": "Let the three Lagrangians of the product have the stages $N'$, $N$ and $0$ of the standard sequence. Let $M$ be the sum of the weights and the numbers of crossings of the two input diagrams. Then every $N'\\ge N+M$ is enough: the disks stay in a compact region, and further wrapping does not change the product. Every removed bigon uses two crossings and adds at most one dot, so the output has weights at most $M$. At stage $N'$ all weights up to $N'$ occur."
+   },
+   {
+    "q": "Why are polynomials in $\\eta$ enough?",
+    "html": "The two inputs determine how often a triangle meets the matter divisor. By <a class=\"ref\" href=\"#/7.1-2\">Lemma 7.1a</a> this is the number $m$ of bigons across an arrow, or between a black strand and a red strand of its label, that are removed when the diagrams are stacked and straightened. All these triangles, finitely many, have the weight $\\eta^m$. So the product of two diagrams is $\\eta^m$ times a combination with integer coefficients, and no infinite series in $\\eta$ occurs."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\ycal_o",
+    "id": "7-1",
+    "meaning": "The part of the Coulomb branch where no two black points of one vertex coincide."
+   },
+   {
+    "symbol": "\\T_c",
+    "id": "1.2-1",
+    "meaning": "The Lagrangian of the configuration $c$: a product of rays, with each $y$ at the angle of its black point and each $u$ positive."
+   },
+   {
+    "symbol": "H_{matter}",
+    "id": "7-2",
+    "meaning": "The matter divisor, where a black point meets a red point of its vertex or a black point across an arrow."
+   },
+   {
+    "symbol": "\\D",
+    "id": "7-2",
+    "meaning": "A holomorphic disk in $\\ycal_o$ with boundary on wrapped Lagrangians. For a product it has three marked points on its boundary."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   },
+   {
+    "symbol": "\\wcal",
+    "id": "1.1.1-4",
+    "meaning": "The superpotential, which is the sum of the coordinates $u$."
+   },
+   {
+    "symbol": "N",
+    "id": "5.3-5",
+    "meaning": "The stage of the wrapping: in the standard sequence every end except $u=\\infty$ has made about $N$ turns."
+   }
+  ],
+  "uses": [
+   {
+    "id": "5.3-7",
+    "why": "Morphisms and composition are defined there for the space without both divisors. The same definition is used here."
+   },
+   {
+    "id": "7-2",
+    "why": "The matter divisor and the number $\\D\\cdot H_{matter}$ are defined there."
+   },
+   {
+    "id": "5.3-10",
+    "why": "The intersection points for one black point are listed there. At stage $N'$ the weights go from $0$ to $N'$."
+   }
+  ]
+ },
+ "7-5": {
+  "topic": "floer",
+  "points": [
+   {
+    "lead": "One disk for each conformal shape.",
+    "words": "They form open intervals",
+    "text": "The conformal shapes of a disk with four marked points form an open interval. Where a disk passes a position in which two black points joined by an arrow meet, one of their two coordinates $u$ is zero. Fix the three inputs and choose this coordinate for each such meeting. Then there is exactly one disk of each shape, if the inputs allow disks in $\\ycal_o$ at all. So each choice gives one interval of disks.",
+    "lean": {
+     "name": "Coulomb.stage2_assoc",
+     "says": "The product of weighted taut diagrams given by the relations at $\\hbar=0$ and $\\eta=1$ is associative. This holds for every quiver and any number of strands.",
+     "differs": "Lean proves this for the coefficients of the diagrams. The passage proves it for counts of disks, by listing the disks with four marked points. That argument is not in Lean."
+    }
+   },
+   {
+    "lead": "Equal terms at the two ends.",
+    "words": "are pairs of triangles",
+    "text": "Along an interval the number $\\D\\cdot H_{matter}$ does not change, and at an end it is the sum of the numbers for the two triangles. So both ends have the same power of $\\eta$. The sign is constant too, and at an end it is the product of the signs of the two triangles. Hence each interval matches a term of $p_3\\circ(p_2\\circ p_1)$ with an equal term of $(p_3\\circ p_2)\\circ p_1$, and the two products agree.",
+    "lean": {
+     "name": "Coulomb.bigonRed_cocycle",
+     "says": "For three stacked diagrams, one black strand and one red strand: the total number of bigons removed is the same whether the lower two or the upper two diagrams are stacked and straightened first.",
+     "differs": "A disk meets the matter divisor once for each removed bigon between a black strand and a red strand of its vertex. So this is the additivity of the weights, expressed for diagrams. `Coulomb.bigon_cocycle` treats two black strands. Families of disks do not occur."
+    }
+   },
+   {
+    "lead": "Why no gluing theorem is needed.",
+    "words": "an end of exactly one interval",
+    "text": "A broken disk is a pair of triangles with a common corner. A gluing theorem would say that each is the end of exactly one family. Here the list of all disks shows this. For generic curves the zeros of $\\delta_{matter}$ are simple and never meet, also in the limit. So the choice of the coordinate $u$ at each zero passes from a family to its broken disks. Inputs and choice determine both the family and the broken disks."
+   }
+  ],
+  "rows": [
+   {
+    "q": "Why is there exactly one disk for each shape and each choice?",
+    "html": "Fix the shape, and let the curves be wrapped far enough apart. Then exactly one holomorphic function from the disk to a cylinder has given inputs, given zeros and its boundary on the given curves. The coordinates $y$ have no zeros, so the inputs determine them. The coordinates $y$ determine where $\\delta_{matter}$ is zero, and the choice says which coordinate $u$ vanishes at each of these zeros. So the zeros of every $u$ are known, and with them $u$ itself."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\ycal_o",
+    "id": "7-1",
+    "meaning": "The part of the Coulomb branch where no two black points of one vertex coincide."
+   },
+   {
+    "symbol": "\\delta_{matter}",
+    "id": "7-2",
+    "meaning": "The product of one factor for each pair of points that can meet on the matter divisor. It is zero exactly there."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   },
+   {
+    "symbol": "p_1,p_2,p_3",
+    "id": "7-5",
+    "meaning": "Three intersection points with the product $p_3\\circ p_2\\circ p_1$, in which $p_1$ is applied first."
+   }
+  ],
+  "uses": [
+   {
+    "id": "7-4",
+    "why": "The products and the weights $\\eta^{\\D\\cdot H_{matter}}$ are defined there."
+   }
+  ]
+ },
+ "7-6": {
+  "topic": "floer",
+  "points": [
+   {
+    "lead": "What the functor compares.",
+    "words": "there is a fully faithful functor",
+    "text": "The functor sends each weighted taut diagram to its intersection point. These sets are bases, so it is full and faithful. By associativity it is enough to compare products with at most one bigon (<a class=\"ref\" href=\"#/7.3-3\">Section 7.3</a>). In both categories the bigon gives $0$ for two strands of one vertex, $\\eta\\,y_a$ for a black strand $a$ and a matching red strand, and $\\eta\\,(y_a-y_b)$ for an arrow from the vertex of $b$ to that of $a$.",
+    "lean": {
+     "name": "Coulomb.RootComplementEmbedding",
+     "says": "Given are a $\\C[\\eta]$-linear category with objects $\\mathcal T_c$ and a morphism for each intersection point. The statement says that a full and faithful linear functor from KLRW at $\\hbar=0$ exists and sends taut diagrams to the morphisms of their intersection points.",
+     "differs": "The category and the morphisms are arbitrary in Lean, so the statement can fail for some of them. The text takes the category defined by the counts of disks in $\\ycal_o$. Smoothness of the Coulomb branch does not occur in Lean."
+    },
+    "originalWords": {
+     "o7-3": "the following embedding",
+     "o7-4": "fully faithful functor"
+    }
+   },
+   {
+    "lead": "The only hypothesis is smoothness.",
+    "words": "Assume that $\\MCB(\\Gamma,\\vec d)$ is smooth",
+    "text": "Smoothness is known for quivers of type A, D and E (<a class=\"ref\" href=\"#/1.2-7\">Section 1.2</a>). The main theorem also assumes transversality and gluing for disks that meet the root divisor (<a class=\"ref\" href=\"#/1.2-8\">Remark 1.7a</a>). Theorem 7.1 does not need this assumption, because the root divisor is removed in $\\ycal_o$. For the remaining disks Section 7 proves what is needed by listing them one by one."
+   },
+   {
+    "lead": "The choice of signs.",
+    "words": "the orientation data of Section 7.2.3",
+    "text": "Every disk counts with a sign, which depends on orientation data. The data can be changed so that a disk gets an additional factor $-1$ for each meeting with a chosen part of the matter divisor. Section 7.2.3 chooses these parts so that the products are $\\eta\\,y_a$ for a red strand and $\\eta\\,(y_a-y_b)$ for an arrow, exactly as in the relations.",
+    "lean": {
+     "name": "Coulomb.Stage2",
+     "says": "Assume that all triangles that avoid the root divisor are transverse to the matter divisor. Then only finitely many of them have given corners. Their signed number is the coefficient of the output in KLRW at $\\hbar=0$, $\\eta=1$, if the output is an intersection point.",
+     "differs": "Lean gives the signs by a rule: $-1$ for each meeting across an arrow where the coordinate $u$ of the tail vanishes. The text obtains them from orientation data. The power of $\\eta$ is left out in Lean."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "What remains to be done for $\\hbar\\ne0$?",
+    "html": "The root divisor has to be put back. Section 8 orders the diagrams by the number of crossings of black strands of one vertex. A disk that meets the root divisor has an output with fewer such crossings than its inputs together. So up to diagrams with fewer crossings the products are those of Theorem 7.1. The remaining terms are found with the gradings of Section 6 and with the disks for relations (f) and (g)."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\MCB(\\Gamma,\\vec d)",
+    "id": "1-11",
+    "meaning": "The multiplicative Coulomb branch, the space that contains the Lagrangians $\\mathcal T_c$."
+   },
+   {
+    "symbol": "\\ycal_o",
+    "id": "7-1",
+    "meaning": "The part of the Coulomb branch where no two black points of one vertex coincide."
+   },
+   {
+    "symbol": "\\mathrm{KLRW}",
+    "id": "1-6",
+    "meaning": "The cylindrical category of strand diagrams. Morphisms are combinations of diagrams modulo the relations of Figure 1."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the root divisor."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   },
+   {
+    "symbol": "\\T_c",
+    "id": "1.2-1",
+    "meaning": "The Lagrangian of the configuration $c$: a product of rays, with each $y$ at the angle of its black point and each $u$ positive."
+   },
+   {
+    "symbol": "H_{matter}",
+    "id": "7-2",
+    "meaning": "The matter divisor, where a black point meets a red point of its vertex or a black point across an arrow."
+   },
+   {
+    "symbol": "y_a",
+    "id": "4.1-10",
+    "meaning": "A dot on the black strand $a$."
+   }
+  ],
+  "uses": [
+   {
+    "id": "7-4",
+    "why": "The category on the right-hand side is defined there."
+   },
+   {
+    "id": "unstated:compactness",
+    "why": "For fixed inputs the disks stay in a compact region if the Lagrangians are wrapped far enough apart. Associativity uses this."
+   }
+  ],
+  "spine": "The theorem identifies strand diagrams at $\\hbar=0$ with intersection points, and stacking with the count of disks that avoid the root divisor. It is the second of three stages: Section 5 treats $\\hbar=\\eta=0$, and Section 8 puts the root divisor back. It does not need the assumption of Remark 1.7a."
+ },
+ "7.1-1": {
+  "topic": "gradings",
+  "points": [
+   {
+    "lead": "Two kinds of products determine all.",
+    "words": "all products with a taut concatenation",
+    "text": "Proposition 4.8 says that an associative product on the same spaces of morphisms agrees with that of $\\mathrm{KLRW}_{\\hbar=0}$ if it does so in two cases. In the first the stacked diagram is taut. Then it has no bigon, and the triangle does not meet $H_{matter}$. In the second both diagrams are elementary, with at most one crossing each. Then there is at most one bigon, so $\\D\\cdot H_{matter}\\le1$.",
+    "lean": {
+     "name": "Coulomb.TestedComposition.unique",
+     "says": "Two associative products over $\\C[\\eta]$ on the combinations of weighted diagrams are equal if both have the values of $\\mathrm{KLRW}_{\\hbar=0}$ on elementary pairs and on pairs with a taut concatenation.",
+     "differs": "This is the uniqueness behind Proposition 4.8. Lean does not show here that the counts of triangles define such an associative product."
+    }
+   },
+   {
+    "lead": "The intersection points of Section 5.",
+    "words": "weighted taut diagrams",
+    "text": "The Lagrangians lie over $T_O$, where no black point meets a point that it interacts with. So they do not touch the matter divisor, and putting it back creates no new intersection points. What changes is the set of holomorphic triangles, because a triangle may now cross $H_{matter}$ in its interior. <a class=\"ref\" href=\"#/7.1-2\">Lemma 7.1a</a> describes these triangles.",
+    "lean": {
+     "name": "Coulomb.isInter_unique",
+     "says": "If $\\T^w_{c_1}>\\T^w_{c_2}$, then two intersection points with the same matching, turns and weights have the same radii $|y|$ and $|u|$ for every strand.",
+     "differs": "This is the part of Proposition 5.10 which says that different intersection points have different diagrams. That every diagram occurs after enough wrapping is a separate theorem, `Coulomb.exists_positive_straight`."
+    }
+   },
+   {
+    "lead": "The volume form at the matter divisor.",
+    "words": "without zeros or poles",
+    "text": "For disks that cross $H_{matter}$ the form $\\Omega$ has to be regular and nonzero there. It contains $du/u$, which has a pole at $u=0$. With one black point and one red point $a$, the coordinates are $u$ and $x$, and $y=a/(1-xu)$. So $d\\log y=(x\\,du+u\\,dx)/(1-xu)$. In the product with $du/u$ only $u\\,dx$ remains, and its factor $u$ cancels the pole. The result $\\Omega=(y/a)\\,du\\wedge dx$ has no zeros, because $y\\ne0$.",
+    "lean": {
+     "name": "Coulomb.superW_oneRed",
+     "says": "With one vertex, one black point and one red point $a$, the superpotential, which is the coordinate $u$, equals $x^{-1}(1-a/y)$.",
+     "differs": "Solving this formula for $y$ gives $y=a/(1-xu)$, the relation used in the example. The volume form and its extension over $H_{matter}$ are not in Lean."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "How is the pole cancelled where two black points joined by an arrow meet?",
+    "html": "By the relation between the two positions, as for a red point. For an arrow $(j)\\to(i)$ we have $y_j=y_i(1-t\\,u_iu_j)$ with an invertible function $t$, and $u_i,u_j,y_i,t$ are coordinates. In $\\Omega$ the factor $d\\log y_j$ contributes only its term with $dt$. This term contains $u_iu_j$, which cancels the poles of $du_i/u_i$ and $du_j/u_j$."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\T^w_{c_1}",
+    "id": "5.3-2",
+    "meaning": "A wrapped version of $\\T_{c_1}$: a product of curves whose ends have been turned."
+   },
+   {
+    "symbol": "\\T^w_{c_1}>\\T^w_{c_2}",
+    "id": "5.3-3",
+    "meaning": "The first Lagrangian is wrapped further than the second."
+   },
+   {
+    "symbol": "\\Omega",
+    "id": "5.1-2",
+    "meaning": "The holomorphic volume form, the product of all $d\\log u\\wedge d\\log y$. It gives the degrees of intersection points."
+   },
+   {
+    "symbol": "H_{matter}",
+    "id": "7-2",
+    "meaning": "The matter divisor, where a black point meets a red point of its vertex or a black point across an arrow."
+   },
+   {
+    "symbol": "T_O",
+    "id": "1.1.1-2",
+    "meaning": "The positions in which no black point meets a point that it interacts with."
+   },
+   {
+    "symbol": "x",
+    "id": "1.1.1-5",
+    "meaning": "The coordinate on the dual torus. In the example $u=x^{-1}(1-a/y)$."
+   },
+   {
+    "symbol": "a",
+    "id": "1.1.1-2",
+    "meaning": "The nonzero complex number whose argument is the red point."
+   },
+   {
+    "symbol": "\\D\\cdot H_{matter}",
+    "id": "7-2",
+    "meaning": "The number of points where the disk meets the matter divisor, counted with multiplicity."
+   },
+   {
+    "symbol": "\\D",
+    "id": "5.2-2",
+    "meaning": "The closed unit disk with marked points on its boundary, three of them for a triangle."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   }
+  ],
+  "uses": [
+   {
+    "id": "5.3-14",
+    "why": "Proposition 5.10 identifies the intersection points with weighted taut diagrams."
+   },
+   {
+    "id": "5.1-2",
+    "why": "The volume form $\\Omega$ is defined there."
+   },
+   {
+    "id": "4.3-5",
+    "why": "Proposition 4.8 reduces all products to those with a taut concatenation and those of two elementary diagrams."
+   },
+   {
+    "id": "7-5",
+    "why": "The products are associative, which Proposition 4.8 needs."
+   }
+  ]
+ },
+ "7.1-2": {
+  "topic": "disks",
+  "points": [
+   {
+    "lead": "Bigons are meetings with the divisor.",
+    "words": "the number of bigons removed",
+    "text": "Part (2) matches the two sides of the main theorem. Each meeting of a triangle with $H_{matter}$ gives the factor $\\eta$. In the diagrams, relations (b) and (c) of <a class=\"ref\" href=\"#/1-4\">Figure 1</a> give one factor $\\eta$ for each bigon between black strands whose labels are joined by an arrow, or between a black strand and a red strand of its label. So a triangle has the same power of $\\eta$ as the product of the two diagrams.",
+    "lean": {
+     "name": "Coulomb.UnbranchedTriangleLaw",
+     "says": "Take a transverse triangle that misses the root divisor. Its output has the strands of the straightening. It meets $H_{matter}$ once for each removed bigon between black strands joined by an arrow, or between a black strand and a red strand of its label.",
+     "differs": "This is part (2) for triangles that cross the divisors transversely. The text counts meetings with multiplicity and does not assume transversality. The Lean statement also contains parts (1) and (3)."
+    }
+   },
+   {
+    "lead": "New dots come from zeros.",
+    "words": "the number of zeros of $\\Phi_u$",
+    "text": "Dots count clockwise turns around $u=0$. By the argument principle each zero of $u$ on the disk of a strand gives the output one clockwise turn more than the two inputs have together. A zero can occur only where the disk meets $H_{matter}$. At a red point the black strand gets the dot. At an arrow the zero lies on one of the two strands, so there are two possible outputs.",
+    "lean": {
+     "name": "Coulomb.wt_eq_add_matterNo",
+     "says": "For one vertex with one black point and any number of red points, the weight of the output of a transverse triangle is the sum of the input weights and the number of meetings with the matter divisor.",
+     "differs": "With one black point every meeting is a zero of $u$ on the only strand. In this case Lean needs no bound on the number of meetings. The text treats any number of strands."
+    }
+   },
+   {
+    "lead": "Triangles that meet the divisor twice.",
+    "words": "If $\\D\\cdot H_{matter}\\le1$",
+    "text": "Triangles that meet $H_{matter}$ more than once exist, but associativity gives their count. With one black and one red point, let $v_+$ and $v_-$ be the strands with one turn and $\\delta$ the dot. The triangle for $v_-^2\\circ v_+^2$ meets $H_{matter}$ twice. The inner factors can be multiplied first, and $v_-\\circ v_+=\\eta\\,\\delta$. The dot can be moved along the strand past $v_+$, so the outer factors give $\\eta\\,\\delta$ again. The product is $\\eta^2\\delta^2$.",
+    "lean": {
+     "name": "Coulomb.hbarZeroCoeff_oppositeTurns",
+     "says": "For one black and one red point at $\\hbar=0$, the product of $k$ turns and $\\ell$ opposite turns has $k-\\ell$ turns, the dots of both factors and $\\min(k,\\ell)$ more dots. Its coefficient is $\\eta^{\\min(k,\\ell)}$.",
+     "differs": "The case $k=\\ell=2$ without dots is the example. Lean computes with diagrams, so it confirms the value $\\eta^2\\delta^2$ and does not count the triangle."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Does a triangle exist for any two inputs?",
+    "html": "No. In each cylinder of $y$ there is a triangle, but together they may leave $T_o$. If two strands of one label form a bigon, their positions $y$ agree at some point of the disk. This point would lie on the root divisor, which is removed in $\\ycal_o$. So there is no triangle, and the product is zero, as in relation (a) (<a class=\"ref\" href=\"#/7.2.1-1\">Section 7.2.1</a>)."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\ycal_o",
+    "id": "7-1",
+    "meaning": "The part of the Coulomb branch where no two black points of one vertex coincide."
+   },
+   {
+    "symbol": "S",
+    "id": "1.1.2-3",
+    "meaning": "The covering of the disk whose points over $z$ are the black points of all vertices at $z$."
+   },
+   {
+    "symbol": "\\Phi_u",
+    "id": "1.1.2-6",
+    "meaning": "The function on the covering whose value at a black point is its coordinate $u$."
+   },
+   {
+    "symbol": "H_{matter}",
+    "id": "7-2",
+    "meaning": "The matter divisor, where a black point meets a red point of its vertex or a black point across an arrow."
+   },
+   {
+    "symbol": "\\D\\cdot H_{matter}",
+    "id": "7-2",
+    "meaning": "The number of points where the disk meets the matter divisor, counted with multiplicity."
+   },
+   {
+    "symbol": "\\D",
+    "id": "5.2-2",
+    "meaning": "The closed unit disk with marked points on its boundary, three of them for a triangle."
+   },
+   {
+    "symbol": "T_o",
+    "id": "7-1",
+    "meaning": "The positions in which no two black points of one vertex coincide."
+   },
+   {
+    "symbol": "W",
+    "id": "5.1-1",
+    "meaning": "The group that permutes the numbers of the black points of each vertex."
+   },
+   {
+    "symbol": "\\mathrm{concat}(D_{23},D_{12})",
+    "id": "4.1-2",
+    "meaning": "The diagram $D_{23}$ stacked on top of $D_{12}$."
+   },
+   {
+    "symbol": "D_{12}",
+    "id": "5.4-2",
+    "meaning": "The diagram of the first factor, from $c_1$ to $c_2$. It is the lower part of the stacked diagram."
+   },
+   {
+    "symbol": "D_{23}",
+    "id": "5.4-2",
+    "meaning": "The diagram of the second factor, from $c_2$ to $c_3$. It is the upper part of the stacked diagram."
+   },
+   {
+    "symbol": "\\T_1>\\T_2",
+    "id": "5.3-3",
+    "meaning": "The Lagrangian $\\T_1$ is wrapped further than $\\T_2$."
+   },
+   {
+    "symbol": "y",
+    "id": "1.1.1-1",
+    "meaning": "The positions of the black points, one nonzero complex number for each."
+   }
+  ],
+  "uses": [
+   {
+    "id": "3.5-2",
+    "why": "Theorem 3.11 says where $\\Phi_u$ has zeros and poles."
+   },
+   {
+    "id": "5.2-5",
+    "why": "Lemma 5.3 says that in one cylinder two inputs determine exactly one triangle."
+   }
+  ]
+ },
+ "7.1-3": {
+  "topic": "space",
+  "points": [
+   {
+    "lead": "Numbering the black points on the disk.",
+    "words": "The projection lifts to $T_o$",
+    "text": "In $T_o/W$ the black points of one vertex have no numbers. No two of them coincide in $T_o$, so only the identity of $W$ fixes a point of $T_o$. Hence $T_o\\to T_o/W$ is a covering. Loops in the disk are contractible, so each map from the disk to $T_o/W$ lifts to $T_o$. A lift numbers the black points over the whole disk, and each number gives one copy of $\\D$ in $S$.",
+    "lean": {
+     "name": "Coulomb.weyl_free_off_roots",
+     "says": "If the coordinates $y$ of the black points of each vertex are pairwise distinct, then only the identity of $W$ fixes them. Black points of different vertices may coincide.",
+     "differs": "This is the free action in the passage. The lifting of the disk is not part of this theorem."
+    }
+   },
+   {
+    "lead": "One triangle for each black point.",
+    "words": "applies to each coordinate",
+    "text": "After the numbering, each coordinate $y_{i,\\alpha}$ is a holomorphic map from the disk to one cylinder. The numbering on the first arc says which curve of $\\T_1$ belongs to $y_{i,\\alpha}$, and the two inputs then select its curves of $\\T_2$ and $\\T_3$. So $y_{i,\\alpha}$ is a triangle with given inputs in one cylinder, and by <a class=\"ref\" href=\"#/5.2-5\">Lemma 5.3</a> there is exactly one.",
+    "lean": {
+     "name": "Coulomb.Positive.unique_base",
+     "says": "Let the first curve be wrapped further than the third. Two holomorphic maps on the disk are equal if they have the same three boundary curves, the same values at the two inputs, and the same zeros with the same orders.",
+     "differs": "The functions $y_{i,\\alpha}$ have no zeros, so the last condition holds. The theorem gives uniqueness. The existence of the triangle is also part of Lemma 5.3."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Why does the same argument not determine the coordinates $u$?",
+    "html": "Lemma 5.3 is about maps to $\\C^*$, and $u$ may be zero. The function $u$ of a strand vanishes where the disk meets $H_{matter}$ at a red point of its label, and it may vanish at an arrow. If the disk avoids $H_{matter}$, all $u$ lie in $\\C^*$ and are determined in the same way. Otherwise one also has to prescribe the zeros. <a class=\"ref\" href=\"#/7.2.2-3\">Lemma 7.4a</a> does this for one simple zero."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "W",
+    "id": "5.1-1",
+    "meaning": "The group that permutes the numbers of the black points of each vertex."
+   },
+   {
+    "symbol": "T_o",
+    "id": "7-1",
+    "meaning": "The positions in which no two black points of one vertex coincide."
+   },
+   {
+    "symbol": "\\D",
+    "id": "5.2-2",
+    "meaning": "The closed unit disk with marked points on its boundary, three of them for a triangle."
+   },
+   {
+    "symbol": "y_{i,\\alpha}",
+    "id": "1.1.1-1",
+    "meaning": "The position in $\\C^*$ of black point number $\\alpha$ of vertex $i$."
+   },
+   {
+    "symbol": "S",
+    "id": "1.1.2-3",
+    "meaning": "The covering of the disk whose points over $z$ are the black points of all vertices at $z$."
+   },
+   {
+    "symbol": "\\T_1",
+    "id": "7.1-2",
+    "meaning": "The wrapped version of $\\T_{c_1}$, on which the first arc of the boundary lies."
+   }
+  ],
+  "uses": [
+   {
+    "id": "5.2-5",
+    "why": "Lemma 5.3 gives exactly one triangle with two given inputs in one cylinder."
+   },
+   {
+    "id": "5.4-2",
+    "why": "The strands of the output are found as in the proof of Proposition 5.11: the turns of the inputs add."
+   }
+  ]
+ },
+ "7.1-4": {
+  "topic": "counts",
+  "points": [
+   {
+    "lead": "One bigon, one simple zero.",
+    "words": "the difference has one zero, a simple one",
+    "text": "Let $h$ be the difference of the two lifted logarithms. Along $\\partial\\D$ it goes around $0$ once if the lifted strands cross twice (<a class=\"ref\" href=\"#/5.2-25\">proof of Lemma 5.7</a>), and otherwise <a class=\"ref\" href=\"#/5.2-26\">not at all</a>. So each pair of lifts that forms a bigon contributes $1$ to $\\D\\cdot H_{matter}$. Pairs that differ by a common translation count once.",
+    "lean": {
+     "name": "Coulomb.turns_of_simple_zeros",
+     "says": "A function that is holomorphic in the open disk and continuous on the closed disk, with simple zeros and none on the boundary, goes around $0$ along the boundary as often as it has zeros.",
+     "differs": "In Lean simple zeros are a hypothesis, and the theorem counts them. The text goes the other way: from winding number $1$ it concludes that there is one zero and that it is simple. The Lean theorem does not give this conclusion."
+    }
+   },
+   {
+    "lead": "Why lifts are compared.",
+    "words": "lifts of the two logarithms",
+    "text": "Two points of the cylinder are equal if their logarithms differ by a multiple of $2\\pi\\sqrt{-1}$. So for one choice of the logarithms the difference may never be $0$ although the points coincide. After adding a suitable multiple of $2\\pi\\sqrt{-1}$ to one of them it is $0$ at that point. In the same way bigons are found by comparing all lifts of the two strands.",
+    "lean": {
+     "name": "Coulomb.matterFn_eq_zero_iff",
+     "says": "For a family of configurations, given by polynomials whose roots are the black points, the matter function is zero exactly where a black point equals a red point of its label or a black point across an arrow.",
+     "differs": "This describes the zeros of $\\delta_{matter}$ in the cylinder itself. The lifts and the function $h$ do not occur in it."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Why does $h$ go around $0$ if the strands cross twice?",
+    "html": "Where $\\operatorname{Re}h=0$ the radii agree, and the sign of $\\operatorname{Im}h$ says which lifted curve has the larger argument. If the strands cross in both inputs, this sign on arc $2$, the arc between the two inputs, is opposite to that on the other arcs. Also, $\\operatorname{Re}h$ has opposite signs at the two inputs. So $h$ passes $0$ on one side along arc $2$ and returns on the other side, which is one turn (<a class=\"ref\" href=\"#/5.2-25\">proof of Lemma 5.7</a>)."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\delta_{matter}",
+    "id": "7-2",
+    "meaning": "The function on $\\ycal_o$ whose zeros are the matter divisor."
+   },
+   {
+    "symbol": "h",
+    "id": "5.2-21",
+    "meaning": "The difference of the logarithms of the two coordinates, for a chosen pair of lifts."
+   },
+   {
+    "symbol": "y_{i,\\alpha}",
+    "id": "1.1.1-1",
+    "meaning": "The position in $\\C^*$ of black point number $\\alpha$ of vertex $i$."
+   },
+   {
+    "symbol": "\\D",
+    "id": "5.2-2",
+    "meaning": "The closed unit disk with marked points on its boundary, three of them for a triangle."
+   },
+   {
+    "symbol": "\\D\\cdot H_{matter}",
+    "id": "7-2",
+    "meaning": "The number of points where the disk meets the matter divisor, counted with multiplicity."
+   }
+  ],
+  "uses": [
+   {
+    "id": "5.2-27",
+    "why": "Lemma 5.8 is the corresponding statement for a red point."
+   },
+   {
+    "id": "5.2-25",
+    "why": "The winding number of $h$ is computed there for two strands that cross twice."
+   }
+  ]
+ },
+ "7.1-5": {
+  "topic": "gradings",
+  "points": [
+   {
+    "lead": "Zeros add dots to the output.",
+    "words": "number of zeros on a copy",
+    "text": "By the argument principle the number of zeros of $\\Phi_u$ on a copy of $\\D$ is its number of counterclockwise turns around $0$ along the boundary. A dot of an input is a clockwise turn, so it counts $-1$. The loop of the output is followed backwards, so each of its dots counts $+1$. Hence the output has all dots of the two inputs and one more for each zero.",
+    "lean": {
+     "name": "Coulomb.turns_eq_of_corners",
+     "says": "A continuous map from the disk sends the three arcs to three curves. If the weights at the corners are $w_{12}$, $w_{23}$ and $w_{13}$, and the map makes $n$ turns around $0$ along the boundary, then $w_{13}=w_{12}+w_{23}+n$.",
+     "differs": "This is the count of turns in the passage. That $n$ is the number of zeros is the argument principle, a separate theorem, `Coulomb.turns_of_simple_zeros`."
+    }
+   },
+   {
+    "lead": "Transversality from the intersection number.",
+    "words": "the projection is transverse",
+    "text": "<a class=\"ref\" href=\"#/3.5-2\">Theorem 3.11</a> describes the zeros of $\\Phi_u$ only for a map that crosses the hyperplanes transversely, one at a time. The number $\\D\\cdot H_{matter}$ counts zeros of $\\delta_{matter}$ with multiplicity. A point where the disk is tangent to a hyperplane counts at least twice, and so does a point where it meets two hyperplanes. If the total is at most $1$, neither can happen.",
+    "lean": {
+     "name": "Coulomb.IsTransverse",
+     "says": "A disk is called transverse if the product of the equations of the matter and root divisors has only simple zeros in the open disk.",
+     "differs": "This is the hypothesis of Theorem 3.11, expressed by the zeros of one function on the disk. If $\\D\\cdot H_{matter}\\le1$, the disk satisfies it, because the equation of the root divisor has no zeros on a disk in $\\ycal_o$."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Why would a ramified covering allow poles?",
+    "html": "By Theorem 3.11 the function $\\Phi_u$ has its poles where two black points of one vertex coincide. There two sheets of $S\\to\\D$ meet, and the covering is ramified. In $\\ycal_o$ these positions are removed, so there are no poles. This matters because the argument principle counts zeros minus poles. In Section 8, where the root divisor is put back, poles occur, and a pole removes a dot."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\Phi_u",
+    "id": "1.1.2-6",
+    "meaning": "The function on the covering whose value at a black point is its coordinate $u$."
+   },
+   {
+    "symbol": "S",
+    "id": "1.1.2-3",
+    "meaning": "The covering of the disk whose points over $z$ are the black points of all vertices at $z$."
+   },
+   {
+    "symbol": "\\D\\cdot H_{matter}",
+    "id": "7-2",
+    "meaning": "The number of points where the disk meets the matter divisor, counted with multiplicity."
+   },
+   {
+    "symbol": "\\D",
+    "id": "5.2-2",
+    "meaning": "The closed unit disk with marked points on its boundary, three of them for a triangle."
+   },
+   {
+    "symbol": "\\delta_{matter}",
+    "id": "7-2",
+    "meaning": "The function on $\\ycal_o$ whose zeros are the matter divisor."
+   },
+   {
+    "symbol": "w_{12}",
+    "id": "5.3-12",
+    "meaning": "The number of dots of the first input on the strand, that is, of clockwise turns around $u=0$."
+   },
+   {
+    "symbol": "w_{13}",
+    "id": "5.3-12",
+    "meaning": "The number of dots of the output on the strand."
+   },
+   {
+    "symbol": "\\ycal_o",
+    "id": "7-1",
+    "meaning": "The part of the Coulomb branch where no two black points of one vertex coincide."
+   }
+  ],
+  "uses": [
+   {
+    "id": "5.3-12",
+    "why": "The weight of a strand is defined there as a number of clockwise turns around $u=0$."
+   },
+   {
+    "id": "3.5-2",
+    "why": "Theorem 3.11 says where $\\Phi_u$ has zeros and poles if the map is transverse."
+   }
+  ]
+ },
+ "7.1-6": {
+  "topic": "floer",
+  "points": [
+   {
+    "lead": "No relation is needed.",
+    "words": "with the weights added on each strand is taut",
+    "text": "A taut diagram has no bigons, so none of the bigon relations applies to the stacked diagram. In $\\mathrm{KLRW}_{\\hbar=0}$ the product is then the stacked diagram itself, with the dots of both factors. The proposition says that the count of triangles gives the same result. This is one of the two cases to which <a class=\"ref\" href=\"#/4.3-5\">Proposition 4.8</a> reduces Theorem 7.1.",
+    "lean": {
+     "name": "Coulomb.stage2Coeff_taut",
+     "says": "For diagrams at $\\hbar=0$ and $\\eta=1$: if no crossings are lost in the product, the stacked diagram with added weights has coefficient $1$, and every other diagram has coefficient $0$.",
+     "differs": "This is the corresponding product in $\\mathrm{KLRW}_{\\hbar=0}$, computed with diagrams and without triangles. The proposition itself, about triangles, is `Coulomb.TautTriangleProduct`."
+    },
+    "originalWords": {
+     "o7.1-1": "is taut, denoted as $D_{13}$"
+    }
+   },
+   {
+    "lead": "The output needs no further wrapping.",
+    "words": "it represents a point of $\\T^w_{c_1}\\cap\\T^w_{c_3}$",
+    "text": "For a fixed wrapping only finitely many diagrams are intersection points, so one has to show that $D_{13}$ is one of them. At the third corners of the triangles in the cylinders the turns and the weights of the inputs add. So these corners form the point with the diagram $D_{13}$. If the product has a new dot, $\\T_{c_1}$ may have to be wrapped further (<a class=\"ref\" href=\"#/7-4\">Section 7</a>).",
+    "lean": {
+     "name": "Coulomb.TautTriangleProduct",
+     "says": "If both inputs are intersection points and no crossings are lost, $D_{13}$ is an intersection point of $\\T^w_{c_1}$ and $\\T^w_{c_3}$. Exactly one triangle that misses the root divisor has these inputs. Its output is $D_{13}$, and it misses the matter divisor.",
+     "differs": "Lean counts the triangle without a sign. The text also says that its coefficient is $+1$."
+    },
+    "originalWords": {
+     "o7.1-1": "represent an intersection point in"
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Can a concatenation be taut if a strand turns back?",
+    "html": "Yes, if the strand has nothing to cross. With one black strand and no red strand, two turns followed by one turn back form a taut concatenation, because a bigon needs two strands. The product has one turn. With a red strand the black strand crosses it twice and then once in the other direction. One bigon appears, and the concatenation is not taut."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "D_{13}",
+    "id": "7.1-6",
+    "meaning": "The stacked diagram, with the weights of the two factors added on each strand."
+   },
+   {
+    "symbol": "D_{12}",
+    "id": "5.4-2",
+    "meaning": "The diagram of the first factor, from $c_1$ to $c_2$. It is the lower part of the stacked diagram."
+   },
+   {
+    "symbol": "D_{23}",
+    "id": "5.4-2",
+    "meaning": "The diagram of the second factor, from $c_2$ to $c_3$. It is the upper part of the stacked diagram."
+   },
+   {
+    "symbol": "\\mathrm{concat}(D_{23},D_{12})",
+    "id": "4.1-2",
+    "meaning": "The diagram $D_{23}$ stacked on top of $D_{12}$."
+   },
+   {
+    "symbol": "\\pcal(c_1,c_2)",
+    "id": "4.1-4",
+    "meaning": "The set of weighted taut diagrams from $c_1$ to $c_2$, up to isotopy and triple-point moves."
+   },
+   {
+    "symbol": "\\mu_2",
+    "id": "5.4-1",
+    "meaning": "The product of two morphisms, which counts holomorphic triangles. The first factor stands on the right."
+   },
+   {
+    "symbol": "\\T^w_{c_1}",
+    "id": "5.3-2",
+    "meaning": "A wrapped version of $\\T_{c_1}$: a product of curves whose ends have been turned."
+   },
+   {
+    "symbol": "\\T^w_{c_1}>\\T^w_{c_2}",
+    "id": "5.3-3",
+    "meaning": "The first Lagrangian is wrapped further than the second."
+   }
+  ],
+  "uses": [
+   {
+    "id": "7.1-2",
+    "why": "For a taut concatenation Lemma 7.1a gives no meeting with the matter divisor."
+   },
+   {
+    "id": "5.4-2",
+    "why": "Proposition 5.11 is the same count with both divisors removed."
+   }
+  ]
+ },
+ "7.1-7": {
+  "topic": "disks",
+  "points": [
+   {
+    "lead": "No triangle crosses the divisor.",
+    "words": "all triangles lie in $(T^\\vee\\times T_O)/W$",
+    "text": "After the matter divisor is put back, there could be triangles that cross it, in addition to those counted in Section 5. Each of them would add a term with a power of $\\eta$ to the product. Lemma 7.1a excludes them, whatever the output is, because the inputs fix the positions $y$ on the triangle, and with them all meetings with $H_{matter}$. For a taut concatenation there are none.",
+    "lean": {
+     "name": "Coulomb.UnbranchedTriangleLaw.taut",
+     "says": "Assume the count of triangles with both divisors removed (Proposition 5.11) and the description of triangles by their strands and bigons (Lemma 7.1a). Then the statement on products with a taut concatenation follows.",
+     "differs": "This is the argument of the passage. Both assumptions are stated in Lean without proof, so only the implication is proved. Signs are not included."
+    },
+    "originalWords": {
+     "o7.1-2": "hence this is the only disk contributing to"
+    }
+   },
+   {
+    "lead": "The coefficient is $+1$.",
+    "words": "there is exactly one, with output $D_{13}$",
+    "text": "A triangle counts with a sign and with $\\eta$ to the power of its number of meetings with $H_{matter}$. Here this number is $0$. The sign is $+1$ by the <a class=\"ref\" href=\"#/5.4-6\">proof of Proposition 5.11</a>. In <a class=\"ref\" href=\"#/7.2.3-5\">Section 7.2.3</a> the orientation data are changed so that relation (b) gets its signs, but this affects only disks that meet $H_{matter}$. So the product is $D_{13}$ with coefficient $1$.",
+    "lean": {
+     "name": "Coulomb.muCoeff",
+     "says": "The coefficient of an output is the sum over all triangles of a sign times $\\eta^m\\hbar^r$, where $m$ and $r$ are the numbers of meetings with the matter divisor and the root divisor.",
+     "differs": "For the triangle of the passage $m=r=0$. In Lean the sign of such a triangle is $+1$ by definition. In the text it comes from the orientations in the cylinders."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Could a triangle meet $H_{matter}$ although $\\D\\cdot H_{matter}=0$?",
+    "html": "No. The number $\\D\\cdot H_{matter}$ counts the zeros of $\\delta_{matter}$ on the disk with multiplicity. Along a holomorphic disk $\\delta_{matter}$ is a holomorphic function, so every zero has a positive multiplicity, and two zeros cannot cancel. If the sum is $0$, there is no zero, and the disk does not meet $H_{matter}$ at all."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "H_{matter}",
+    "id": "7-2",
+    "meaning": "The matter divisor, where a black point meets a red point of its vertex or a black point across an arrow."
+   },
+   {
+    "symbol": "(T^\\vee\\times T_O)/W",
+    "id": "5.1-1",
+    "meaning": "The part of the Coulomb branch over the positions without collisions, with both divisors removed."
+   },
+   {
+    "symbol": "D_{13}",
+    "id": "7.1-6",
+    "meaning": "The stacked diagram, with the weights of the two factors added on each strand."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the root divisor."
+   },
+   {
+    "symbol": "\\delta_{matter}",
+    "id": "7-2",
+    "meaning": "The function on $\\ycal_o$ whose zeros are the matter divisor."
+   },
+   {
+    "symbol": "\\D\\cdot H_{matter}",
+    "id": "7-2",
+    "meaning": "The number of points where the disk meets the matter divisor, counted with multiplicity."
+   }
+  ],
+  "uses": [
+   {
+    "id": "7.1-2",
+    "why": "Lemma 7.1a says that the number of meetings with the matter divisor is the number of removed bigons."
+   },
+   {
+    "id": "5.4-2",
+    "why": "Proposition 5.11 gives exactly one triangle for a taut concatenation when both divisors are removed."
+   }
+  ]
+ },
+ "7.1-8": {
+  "topic": "floer",
+  "points": [
+   {
+    "lead": "Further wrapping keeps the diagram.",
+    "words": "$\\mu_2(p_{1'2},e_{11'})=p_{12}.$",
+    "text": "Morphisms are defined in a limit in which the first Lagrangian is wrapped further and further. The step from $\\T^{w'}_{c_1}$ to $\\T^{w}_{c_1}$ is the product with the continuation element, which is the point $e_{11'}$ by <a class=\"ref\" href=\"#/7.1-10\">Lemma 7.3a</a>. So the corollary says that this step sends each intersection point to the one with the same diagram, with coefficient $1$.",
+    "lean": {
+     "name": "Coulomb.TautTriangleProduct.one_left",
+     "says": "Assume the statement on products with a taut concatenation. For the identity diagram and a diagram $D$ as inputs, $D$ is an intersection point of $\\T^{w}_{c_1}$ and $\\T^{w}_{c_2}$. Exactly one triangle with these inputs misses the root divisor. Its output is $D$.",
+     "differs": "Lean derives the corollary from Proposition 7.2, and Proposition 7.2 is an assumption there. The triangle is counted without a sign."
+    },
+    "originalWords": {
+     "o7.1-3": "$\\mu_2(p_{1'2}, e_{11'}) = p_{12}.$"
+    }
+   },
+   {
+    "lead": "Two points with one diagram.",
+    "words": "is also the diagram of a point",
+    "text": "The points $p_{12}$ and $p_{1'2}$ are in general different points of the Coulomb branch, because wrapping moves the curves. They have the same diagram, since it records only which points are joined, the turns in the cylinders of $y$ and the turns around $u=0$. So the diagrams that occur before the further wrapping still occur after it.",
+    "lean": {
+     "name": "Coulomb.MeetsAt",
+     "says": "A point where two wrapped Lagrangians meet, with its diagram: the arguments of $y$ on the two curves differ by $2\\pi$ times the number of turns, and those of $u$ by $-2\\pi$ times the number of dots.",
+     "differs": "The radii of the point are separate data in Lean. So two points of different pairs of Lagrangians can have the same diagram, as in the corollary."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Why is $e_{11'}$ the first factor?",
+    "html": "Products are read from right to left. The element $e_{11'}$ is a morphism from the copy that is wrapped further to the other copy of $\\T_{c_1}$, and $p_{1'2}$ is a morphism from this other copy to $\\T^{w}_{c_2}$. So $e_{11'}$ comes first, and the product is a morphism that starts at the copy that is wrapped further."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "e_{11'}",
+    "id": "7.1-8",
+    "meaning": "The intersection point of the two wrapped versions of $\\T_{c_1}$ that has the identity diagram."
+   },
+   {
+    "symbol": "p_{1'2}",
+    "id": "7.1-8",
+    "meaning": "The given intersection point with $\\T^{w}_{c_2}$, before $\\T_{c_1}$ is wrapped further."
+   },
+   {
+    "symbol": "p_{12}",
+    "id": "7.1-8",
+    "meaning": "The intersection point with the same diagram after $\\T_{c_1}$ is wrapped further."
+   },
+   {
+    "symbol": "D_{12}",
+    "id": "7.1-8",
+    "meaning": "The common diagram of $p_{1'2}$ and $p_{12}$."
+   },
+   {
+    "symbol": "\\mu_2",
+    "id": "5.4-1",
+    "meaning": "The product of two morphisms, which counts holomorphic triangles. The first factor stands on the right."
+   }
+  ],
+  "uses": [
+   {
+    "id": "7.1-6",
+    "why": "Proposition 7.2 gives the product because the concatenation with vertical strands is taut."
+   },
+   {
+    "id": "5.3-7",
+    "why": "The limit that defines the morphisms uses the products with continuation elements."
+   }
+  ]
+ },
+ "7.1-9": {
+  "topic": "strands",
+  "points": [
+   {
+    "lead": "Vertical strands create no bigon.",
+    "words": "creates no crossing",
+    "text": "In a bigon the same two lifted strands cross twice. The identity diagram has no crossings, so both crossings would have to lie in the other diagram, which is taut and has no bigon. Hence the concatenation is taut, as <a class=\"ref\" href=\"#/7.1-6\">Proposition 7.2</a> requires. The output is the stacked diagram, and shortening the vertical pieces gives the other diagram again.",
+    "lean": {
+     "name": "Coulomb.Diag.one_comp",
+     "says": "A diagram stacked on the identity diagram is the diagram itself: it joins the same points, and each strand has the same number of turns.",
+     "differs": "A concatenation is taut if the product has as many crossings as the two factors together. The identity diagram has none, and the product is the other diagram, so this concatenation is taut. Weights are not part of the Lean statement."
+    },
+    "originalWords": {
+     "o7.1-4": "is still taut"
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Where is it used that the identity diagram has no dots?",
+    "html": "In the value of the product. Dots do not affect tautness, so Proposition 7.2 also applies to vertical strands with dots. But the weights of the two factors are added. With one dot on a vertical strand the product would be the other diagram with one more dot. With weights $0$ the product is the diagram itself."
+   }
+  ],
+  "symbols": [],
+  "uses": [
+   {
+    "id": "7.1-6",
+    "why": "Proposition 7.2 gives the product when the concatenation is taut."
+   }
+  ]
+ },
+ "7.1-10": {
+  "topic": "floer",
+  "points": [
+   {
+    "lead": "What the continuation element does.",
+    "words": "the continuation element in",
+    "text": "When $\\T_c$ is wrapped further, from $\\T^{w'}_c$ to $\\T^w_c$, its morphisms are compared by the product with the continuation element. To find this element one counts holomorphic disks with one corner, along whose boundary the Lagrangian moves from one version to the other. Each disk contributes the intersection point at its corner, with a sign and a power of $\\eta$. The lemma says that the sum is the single point $e$.",
+    "lean": {
+     "name": "Coulomb.RootFreeContinuation",
+     "says": "A positive isotopy and a sign for each disk are given. The identity diagram is an intersection point. The signed, weighted count of the disks with one corner that miss the root divisor is $1$ for this diagram and $0$ for every other.",
+     "differs": "This is the lemma for disks that are transverse to the divisors. In the text the signs come from orientations. In Lean they are given."
+    }
+   },
+   {
+    "lead": "There is exactly one such point.",
+    "words": "the point $e$ of the identity diagram",
+    "text": "In each cylinder both curves arise from one ray by turning its ends. This motion gives their arguments as real functions $g$ for $\\T^w_c$ and $g'$ for $\\T^{w'}_c$ of the logarithmic radius. A point with vertical strands and no dots is a radius with $g=g'$. The further wrapping makes $g-g'$ positive at the outer end and negative at the inner end. Since $\\T^w_c>\\T^{w'}_c$, the derivative of $g-g'$ is positive at every zero, so there is exactly one.",
+    "lean": {
+     "name": "Coulomb.existsUnique_of_ends",
+     "says": "A differentiable function on the real line that is $\\le0$ at one point and $\\ge0$ at a later point, and whose derivative is positive at every zero, has exactly one zero.",
+     "differs": "Applied to $g-g'$ in each cylinder, this gives the coordinates of $e$. The signs of $g-g'$ at the ends come from the positive isotopy and are hypotheses here."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "What is new compared with the proof of Theorem 5.12?",
+    "html": "<a class=\"ref\" href=\"#/5.4-9\">Step 2 of the proof of Theorem 5.12</a> shows the same with both divisors removed. In $\\ycal_o$ there may be more disks, because a disk may cross $H_{matter}$. So the element could contain other intersection points or powers of $\\eta$. The proof excludes both by counting how often functions without zeros turn along the boundary."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\ycal_o",
+    "id": "7-1",
+    "meaning": "The part of the Coulomb branch where no two black points of one vertex coincide."
+   },
+   {
+    "symbol": "e",
+    "id": "5.3-6",
+    "meaning": "The intersection point with the identity diagram: vertical strands without dots."
+   },
+   {
+    "symbol": "CF",
+    "id": "5.2-2",
+    "meaning": "The module over $\\C[\\eta]$ that has the intersection points of the two Lagrangians as a basis."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   },
+   {
+    "symbol": "\\T^{w}_{c}>\\T^{w'}_{c}",
+    "id": "5.3-3",
+    "meaning": "The first version of $\\T_c$ is wrapped further than the second."
+   }
+  ],
+  "uses": [
+   {
+    "id": "5.3-6",
+    "why": "The continuation element of a positive isotopy is introduced there."
+   },
+   {
+    "id": "5.4-9",
+    "why": "The same statement with both divisors removed is shown there."
+   }
+  ]
+ },
+ "7.1-11": {
+  "topic": "gradings",
+  "points": [
+   {
+    "lead": "Functions without zeros have winding number zero.",
+    "words": "their winding numbers along the boundary are $0$",
+    "text": "A function without zeros on $\\ycal_o$ is nonzero on the whole disk. The boundary can be contracted through the disk, so the function makes no turns along it. The turns of $h_i$ count the crossings of strands labelled $i$. Those of $f_i$, the product of the positions, count the turns of these strands. Those of $f_0$ times suitable powers of the $f_i$ give the $q$-degree. So all three numbers are $0$.",
+    "lean": {
+     "name": "Coulomb.ContinuationDegrees",
+     "says": "If there is a disk with one corner for the diagram $D$, then the $q$-degree of $D$ is $0$, and for every vertex the total number of turns of its strands is $0$.",
+     "differs": "This is the consequence for the degrees. That strands with equal labels do not cross needs in addition that the disk misses the root divisor."
+    }
+   },
+   {
+    "lead": "Why there are no dots.",
+    "words": "every term of the $q$-degree is $\\ge0$",
+    "text": "In the $q$-degree a dot counts $1$, a crossing with a red strand of the same label, or of black strands whose labels are joined by an arrow, counts $\\frac12$, and a crossing of equal labels counts $-1$. Crossings of equal labels are already excluded, so no negative terms are left. The sum is $0$, and therefore each term is $0$. So there are no dots and no crossings between strands that interact.",
+    "lean": {
+     "name": "Coulomb.WDiag.eq_one_of_degrees",
+     "says": "A weighted diagram from a configuration to itself is the identity diagram without dots if no strands of equal label cross, its $q$-degree is $0$, and the total number of turns is $0$ for every vertex.",
+     "differs": "This gives $p=e$ in terms of diagrams. The passage derives the first two hypotheses from the disk. The third holds because the functions $f_i$ do not turn along the boundary."
+    }
+   },
+   {
+    "lead": "No power of $\\eta$ occurs.",
+    "words": "Hence $\\prod u_{i,\\alpha}$ has winding number $0$",
+    "text": "Up to sign, the weight of a strand is the number of turns of its coordinate $u$. All weights are $0$, so the product of the coordinates $u$ makes no turns, and neither does $\\delta_{matter}$. By the argument principle $\\delta_{matter}$ then has no zeros on the disk. So the disk does not meet $H_{matter}$, it counts with the weight $\\eta^0=1$, and it is one of the disks that were already counted in Section 5.",
+    "lean": {
+     "name": "Coulomb.turns_of_simple_zeros",
+     "says": "A function that is holomorphic in the open disk and continuous on the closed disk, with simple zeros and none on the boundary, goes around $0$ along the boundary as often as it has zeros.",
+     "differs": "The passage uses the case of $0$ turns, in which there are no zeros. Lean covers it only for functions whose zeros are simple. The argument principle in the text needs no such assumption. Formula (22) is not part of this theorem."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Why are crossings of equal labels excluded before the dots?",
+    "html": "Such a crossing can hide a dot in the $q$-degree. Let two strands labelled $i$ exchange places by one crossing, with a dot on one of them. The dot counts $1$ and the crossing $-1$, so the $q$-degree is $0$. The strands turn by opposite angles, so the $q_i$-degree is $0$ too. Only $h_i$ excludes this diagram: by <a class=\"ref\" href=\"#/6-9\">Lemma 6.0b</a> it turns once around $0$, which is impossible for a disk in $\\ycal_o$."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "p",
+    "id": "7.1-11",
+    "meaning": "The corner of a disk that contributes to the continuation element."
+   },
+   {
+    "symbol": "h_i",
+    "id": "7-3",
+    "meaning": "The function that vanishes where two black points of vertex $i$ coincide."
+   },
+   {
+    "symbol": "D(p)",
+    "id": "5.3-12",
+    "meaning": "The strand diagram of the intersection point $p$: turns are read in the cylinders of $y$, weights in those of $u$."
+   },
+   {
+    "symbol": "q",
+    "id": "6-5",
+    "meaning": "The grading in which a dot has degree $1$ and a crossing of equal labels degree $-1$."
+   },
+   {
+    "symbol": "q_i",
+    "id": "6-5",
+    "meaning": "The grading by the number of turns of the strands labelled $i$."
+   },
+   {
+    "symbol": "f_0",
+    "id": "6-2",
+    "meaning": "The product of all $x_{i,\\alpha}$, a function without zeros on the Coulomb branch. Up to a correction it gives the grading by $q$."
+   },
+   {
+    "symbol": "f_i",
+    "id": "6-2",
+    "meaning": "The product of the positions $y_{i,\\alpha}$ of the black points of vertex $i$."
+   },
+   {
+    "symbol": "e",
+    "id": "5.3-6",
+    "meaning": "The intersection point with the identity diagram: vertical strands without dots."
+   },
+   {
+    "symbol": "\\ycal_o",
+    "id": "7-1",
+    "meaning": "The part of the Coulomb branch where no two black points of one vertex coincide."
+   },
+   {
+    "symbol": "\\delta_{matter}",
+    "id": "7-2",
+    "meaning": "The function on $\\ycal_o$ whose zeros are the matter divisor."
+   },
+   {
+    "symbol": "u_{i,\\alpha}",
+    "id": "1.1.1-5",
+    "meaning": "The coordinate on the fibre of the Coulomb branch that belongs to black point number $\\alpha$ of vertex $i$."
+   },
+   {
+    "symbol": "H_{matter}",
+    "id": "7-2",
+    "meaning": "The matter divisor, where a black point meets a red point of its vertex or a black point across an arrow."
+   }
+  ],
+  "uses": [
+   {
+    "id": "6-9",
+    "why": "Lemma 6.0b computes how far the argument of each factor of $h_i$ turns when two strands cross."
+   },
+   {
+    "id": "6-15",
+    "why": "The proof of Proposition 6.0c shows that the corner of a disk in the continuation element has degree $0$."
+   },
+   {
+    "id": "6-5",
+    "why": "The contributions of dots and crossings to the degrees are listed there."
+   },
+   {
+    "id": "6-3",
+    "why": "Formula (22) expresses $\\delta_{matter}$ by $f_0$, the $h_i$ and the coordinates $u$."
+   },
+   {
+    "id": "5.4-9",
+    "why": "Step 2 of the proof of Theorem 5.12 finds the continuation element when both divisors are removed."
+   }
+  ]
+ },
+ "7.1-12": {
+  "topic": "strands",
+  "points": [
+   {
+    "lead": "A basis that does not depend on choices.",
+    "words": "canonical isomorphism",
+    "text": "Once $\\T_{c_1}$ is wrapped far enough, a given diagram $D$ is the diagram of exactly one intersection point. The isomorphism sends the class of this point to $D$. Further wrapping replaces the point by the one with the same diagram, so the result is the same for every sufficient wrapping. For $\\hbar\\ne0$ this holds only up to diagrams with fewer crossings of equal labels (<a class=\"ref\" href=\"#/8.1-14\">Corollary 8.3</a>).",
+    "lean": {
+     "name": "Coulomb.RootComplementBasis",
+     "says": "The data are a category with one object for each configuration and a morphism for each intersection point. Every space of morphisms is the free $\\C[\\eta]$-module on the weighted diagrams, and each intersection point is the basis vector of its diagram.",
+     "differs": "Lean takes the category as given and does not construct the Fukaya category. That the points are the basis vectors is claimed only for wrapped versions that are far enough apart at $u=0$ and between which every holomorphic disk with two corners is constant."
+    },
+    "originalWords": {
+     "o7.1-5": "canonical isomorphism"
+    }
+   },
+   {
+    "lead": "The same basis as in KLRW.",
+    "words": "$HW(\\T_{c_1},\\T_{c_2}):=\\Hom_{\\Fuk_\\eta}(\\T_{c_1},\\T_{c_2})\\cong\\C[\\eta]\\cdot\\pcal(c_1,c_2).$",
+    "text": "By <a class=\"ref\" href=\"#/4.2-7\">Proposition 4.5</a> the morphisms $c_1\\to c_2$ in $\\mathrm{KLRW}_{\\hbar=0}$ also form the free $\\C[\\eta]$-module on $\\pcal(c_1,c_2)$. The functor of <a class=\"ref\" href=\"#/7-6\">Theorem 7.1</a> sends each diagram to its intersection point. By the corollary this is a bijection on morphisms, so the functor is full and faithful once it is known to respect products. This is done with Proposition 7.2 and the counts of Section 7.2.",
+    "lean": {
+     "name": "Coulomb.HbarZeroBasis",
+     "says": "At $\\hbar=0$ the morphisms of the KLRW category between two configurations form the free $\\C[\\eta]$-module on the weighted taut diagrams, and each diagram is a basis vector.",
+     "differs": "This is Proposition 4.5, the side of the diagrams. The corollary is the corresponding statement for intersection points."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Are infinite sums of diagrams allowed?",
+    "html": "No. An element of the limit comes from some finite stage of the wrapping, and there the Lagrangians have only finitely many intersection points. For one black strand without red strands, let $v_k$ be the strand with $k$ turns. Each $v_k$ is a morphism, but the sum over all integers $k$ is not, because no single wrapping contains all these points."
+   },
+   {
+    "q": "Why are the coefficients $\\C[\\eta]$ and not $\\C$?",
+    "html": "In this section a disk has the weight $\\eta^{\\D\\cdot H_{matter}}$, so products contain powers of $\\eta$ and the category is defined over $\\C[\\eta]$. The authors write $\\C\\pcal(c_1,c_2)$ in the corollary. This edition writes the coefficients $\\C[\\eta]$, with which the statement is used in the proof of Theorem 7.1."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "HW",
+    "id": "5.3-7",
+    "meaning": "The space of morphisms: the limit of the spaces $CF$ when the first Lagrangian is wrapped further and further."
+   },
+   {
+    "symbol": "\\pcal(c_1,c_2)",
+    "id": "4.1-4",
+    "meaning": "The set of weighted taut diagrams from $c_1$ to $c_2$, up to isotopy and triple-point moves."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   },
+   {
+    "symbol": "\\mathrm{KLRW}",
+    "id": "1-6",
+    "meaning": "The cylindrical category of strand diagrams. Morphisms are combinations of diagrams modulo the relations of Figure 1."
+   }
+  ],
+  "uses": [
+   {
+    "id": "7.1-8",
+    "why": "Corollary 7.3 says that further wrapping sends each point to the point with the same diagram."
+   },
+   {
+    "id": "5.3-7",
+    "why": "The space $HW$ is defined there as a limit over wrappings."
+   }
+  ]
+ },
+ "7.1-13": {
+  "topic": "floer",
+  "points": [
+   {
+    "lead": "The limit is a union.",
+    "words": "continuation maps send each point",
+    "text": "At each stage of the wrapping a finite set of diagrams is a basis. The map to the next stage sends each point to the point with the same diagram, with coefficient $1$. So different basis elements stay different, and no combination of them becomes zero later. The limit is therefore the free module on the union of these finite sets.",
+    "lean": {
+     "name": "Coulomb.ContStep",
+     "says": "One step of the limit multiplies a combination of intersection points by the point of the identity diagram, and replaces the first Lagrangian by one wrapped further. A second kind of step replaces the second Lagrangian by one wrapped less.",
+     "differs": "Lean defines these steps for all $\\hbar$. The passage says what the first kind does for $\\hbar=0$: the coefficient of each diagram stays the same. The passage does not use the second kind."
+    },
+    "originalWords": {
+     "o7.1-6": "the continuation map identifies these basis"
+    }
+   },
+   {
+    "lead": "Every diagram occurs at some stage.",
+    "words": "every element of $\\pcal(c_1,c_2)$ occurs",
+    "text": "A diagram has a number of turns and a number of dots on each strand. In each cylinder of $y$ one end can be turned any number of times counterclockwise and the other any number of times clockwise, so every number of turns occurs, in either direction. The end at $u=0$ can be turned clockwise any number of times, so every number of dots occurs. Hence the union of the finite sets is $\\pcal(c_1,c_2)$.",
+    "lean": {
+     "name": "Coulomb.exists_positive_straight",
+     "says": "For every $N$ some wrapped version of $\\T_{c_1}$ is wrapped further than $\\T_{c_2}$ and meets it in all diagrams whose strands have at most $N$ turns in either direction and at most $N$ dots.",
+     "differs": "This gives one wrapping for each bound $N$. The text uses a sequence of wrappings, each continuing the one before, in which the sets of diagrams increase."
+    },
+    "originalWords": {
+     "o7.1-6": "can be realized in wrapped Floer cohomology"
+    }
+   },
+   {
+    "lead": "No cohomology has to be computed.",
+    "words": "has no differential",
+    "text": "In general the space of morphisms is the cohomology of the complex $CF$, and different intersection points may cancel in it. The differential raises the degree by $1$. Here all points have degree $0$, so the differential is zero and every intersection point gives a basis element of the cohomology.",
+    "originalWords": {
+     "o7.1-6": "natural basis (intersection points)"
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Does degree $0$ alone make the continuation maps injective?",
+    "html": "No. A linear map between two spaces in degree $0$ can have a kernel. For example, if it sends two basis vectors $p$ and $q$ to the same vector $r$, then it sends $p-q$ to $0$. For the continuation maps this is excluded by <a class=\"ref\" href=\"#/7.1-8\">Corollary 7.3</a>, because two points with different diagrams are sent to two points with different diagrams."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "CF",
+    "id": "5.2-2",
+    "meaning": "The module over $\\C[\\eta]$ that has the intersection points of the two Lagrangians as a basis."
+   },
+   {
+    "symbol": "\\pcal(c_1,c_2)",
+    "id": "4.1-4",
+    "meaning": "The set of weighted taut diagrams from $c_1$ to $c_2$, up to isotopy and triple-point moves."
+   },
+   {
+    "symbol": "\\T^w_{c_1}",
+    "id": "5.3-2",
+    "meaning": "A wrapped version of $\\T_{c_1}$: a product of curves whose ends have been turned."
+   }
+  ],
+  "uses": [
+   {
+    "id": "5.3-14",
+    "why": "Proposition 5.10 identifies intersection points with diagrams and shows that every diagram occurs."
+   },
+   {
+    "id": "7.1-10",
+    "why": "Lemma 7.3a says that the continuation element is the point of the identity diagram."
+   },
+   {
+    "id": "7.1-8",
+    "why": "Corollary 7.3 gives the product with this point."
+   }
+  ]
+ },
+ "7.2-1": {
+  "topic": "strands",
+  "points": [
+   {
+    "lead": "The product for the three kinds of bigon.",
+    "words": "We prove (a), (b) and (c)",
+    "text": "For two black strands of one label the triangle would have to meet the root divisor, which is removed, so the product is $0$. For a black strand $\\ell$ and a red strand of its label the product is $\\eta\\,y_\\ell E$. For an arrow $(j)\\to(i)$ the dot can be on either strand. The product is $\\eta$ times a difference: $E$ with a dot on $(i)$ minus $E$ with a dot on $(j)$.",
+    "lean": {
+     "name": "Coulomb.bigonPoly",
+     "says": "A product with one factor for each removed bigon. With a red strand of the same label the factor is the variable of the black strand. For an arrow it is the variable of the head minus that of the tail.",
+     "differs": "A variable stands for a dot, and $\\eta=1$. The factors are defined as in Figure 1. The case of equal labels is separate: `Coulomb.NoRootBigon` says that no such bigon is removed, and otherwise the product is $0$."
+    },
+    "originalWords": {
+     "o7.2-1": "the bigon-dot relations"
+    }
+   },
+   {
+    "lead": "Which products are already known.",
+    "words": "only products with a single bigon remain",
+    "text": "<a class=\"ref\" href=\"#/4.3-5\">Proposition 4.8</a> asks for two kinds of products. Those with a taut concatenation are given by <a class=\"ref\" href=\"#/7.1-6\">Proposition 7.2</a>. The others are products of two elementary diagrams. Such a diagram has one dot and no crossing, or at most one crossing and no dots. If one factor has no crossing, stacking creates no bigon. So each factor has one crossing, and two crossings give at most one bigon."
+   },
+   {
+    "lead": "The smallest products with a bigon.",
+    "words": "form a bigon",
+    "text": "In a bigon the same two strands cross twice. Each of the two factors has only one crossing, so these strands cross once in $X$ and once in $X'$, and no other strands cross. After the straightening $E$ has no crossings and no dots. If the strands are joined by an arrow, or one is red with the label of the other, every triangle meets $H_{matter}$ exactly once by <a class=\"ref\" href=\"#/7.1-2\">Lemma 7.1a</a>.",
+    "lean": {
+     "name": "Coulomb.two_mul_bigon",
+     "says": "For two black strands, the crossings in the two factors are together as many as the crossings in the product plus twice the number of removed bigons.",
+     "differs": "In the passage each factor has one crossing and the product has none, so one bigon is removed. A second theorem, `Coulomb.two_mul_bigonRed`, says the same for one black and one red strand."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "What happens if the two strands do not interact?",
+    "html": "The product is $E$ with coefficient $1$. Examples are black strands of two vertices that are not joined by an arrow, or a black strand and a red strand of another label. Such a bigon does not make the triangle meet a divisor, so Proposition 5.11 gives the result. The proof of Theorem 7.1 treats this case in <a class=\"ref\" href=\"#/7.3-3\">Section 7.3</a>."
+   },
+   {
+    "q": "Why are no disks counted for relations (d) to (g)?",
+    "html": "At $\\hbar=0$ these relations have no correction terms. They say that a morphism does not change when a strand moves over a crossing or a dot moves through a crossing. The diagrams before and after such a move are the same element of $\\pcal(c_1,c_2)$, because a weight belongs to a whole strand and triple-point moves are allowed there. So these relations already hold for the intersection points."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "E",
+    "id": "7.2-1",
+    "meaning": "The straightening of $X'$ stacked on $X$, a diagram without crossings and dots."
+   },
+   {
+    "symbol": "y_\\ell E",
+    "id": "7.2-1",
+    "meaning": "The diagram $E$ with one dot on the strand $\\ell$."
+   },
+   {
+    "symbol": "\\pcal(c_1,c_2)",
+    "id": "4.1-4",
+    "meaning": "The set of weighted taut diagrams from $c_1$ to $c_2$, up to isotopy and triple-point moves."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the root divisor."
+   },
+   {
+    "symbol": "H_{matter}",
+    "id": "7-2",
+    "meaning": "The matter divisor, where a black point meets a red point of its vertex or a black point across an arrow."
+   }
+  ],
+  "uses": [
+   {
+    "id": "7.1-2",
+    "why": "Lemma 7.1a says that a bigon at an arrow, or at a red strand of the same label, gives one meeting with the matter divisor and one new dot."
+   },
+   {
+    "id": "4.3-5",
+    "why": "Proposition 4.8 says that products of elementary diagrams have to be computed."
+   },
+   {
+    "id": "7.1-6",
+    "why": "Proposition 7.2 computes all products whose concatenation is taut."
+   }
+  ]
+ },
+ "7.2.1-1": {
+  "topic": "disks",
+  "points": [
+   {
+    "lead": "Why the two coordinates coincide somewhere.",
+    "words": "would agree at one of its points",
+    "text": "Let $h$ be the difference of the logarithms of the two $y$. Where $\\operatorname{Re}h=0$ on the boundary, $\\operatorname{Im}h$ has one sign on arcs $1$ and $3$ and the other on arc $2$, because the strands cross twice. By the proof of <a class=\"ref\" href=\"#/5.2-25\">Lemma 5.7</a>, $\\operatorname{Re}h$ changes sign along arc $2$. So $h$ passes $0$ on one side there and returns on the other. This is one turn around $0$, so $h$ has a zero.",
+    "lean": {
+     "name": "Coulomb.DiskData.AtPoint.rootFn_eq_zero_iff",
+     "says": "At a point of the disk with coordinates $u$ and $y$, the function that defines the root divisor is zero if and only if two different black points of one vertex have the same coordinate $y$.",
+     "differs": "The theorem translates “the coordinates $y$ of two strands agree” into “the disk meets the root divisor”. That a bigon of two strands with equal labels forces such a point is Lemma 5.7, which is not part of the theorem."
+    },
+    "originalWords": {
+     "o7.2.1-1": "This follows from Lemma 5.7"
+    }
+   },
+   {
+    "lead": "No triangle for any output.",
+    "words": "There is no triangle",
+    "text": "The product at $\\hbar=0$ is computed in $\\ycal_o$, the space without the root divisor. A triangle there would have coordinates $y$ that never coincide for two strands of one label. The two factors already determine these coordinates, and they do coincide at one point. So no output has a triangle, and the product is zero without any cancellation of signs. This is relation (a) of <a class=\"ref\" href=\"#/1-4\">Figure 1</a>.",
+    "lean": {
+     "name": "Coulomb.hbarZeroCoeff_root_bigon",
+     "says": "At $\\hbar=0$, if stacking two diagrams gives a bigon between two different strands of equal label, then every coefficient of their product is zero, whatever the dots and the other strands are.",
+     "differs": "In Lean the product at $\\hbar=0$ is defined by a rule for stacked diagrams, without triangles: straighten the stack, with one factor for each bigon. For equal labels this factor is $0$. The passage derives the same factor from the count of triangles."
+    },
+    "originalWords": {
+     "o7.2.1-1": "we removed root divisor"
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Is the product still zero for $\\hbar\\ne0$?",
+    "html": "Yes, if transversality and gluing hold as in <a class=\"ref\" href=\"#/1.2-8\">Remark 1.7a</a>. Then disks that meet the root divisor are counted too. By <a class=\"ref\" href=\"#/8.3-2\">Lemma 8.7a</a> and the case $\\hbar=0$, the product is a combination of diagrams with at most one crossing of equal labels. Such a crossing has $q$-degree $-1$, and nothing else in a diagram has negative degree. But the product of two crossings has $q$-degree $-2$. So the product is zero."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "X",
+    "id": "7.2-1",
+    "meaning": "The first factor of the product, a strand diagram with one crossing and no dots."
+   },
+   {
+    "symbol": "X'",
+    "id": "7.2-1",
+    "meaning": "The second factor of the product, a strand diagram with one crossing and no dots."
+   },
+   {
+    "symbol": "y",
+    "id": "1.1.1-1",
+    "meaning": "The positions of the black points, one nonzero complex number for each."
+   },
+   {
+    "symbol": "\\ycal_o",
+    "id": "7-1",
+    "meaning": "The part of the Coulomb branch where no two black points of one vertex coincide."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the root divisor."
+   },
+   {
+    "symbol": "q",
+    "id": "6-5",
+    "meaning": "The grading in which a dot has degree $1$ and a crossing of equal labels degree $-1$."
+   }
+  ],
+  "uses": [
+   {
+    "id": "7.1-2",
+    "why": "Lemma 7.1a says that the two inputs determine the coordinates $y$ of a triangle on every strand."
+   },
+   {
+    "id": "5.2-20",
+    "why": "Lemma 5.7 says that the coordinates of two strands coincide at some point of the disk if the strands form a bigon."
+   },
+   {
+    "id": "7.1-4",
+    "why": "The proof of Lemma 7.1a uses the same count of turns for the difference of two coordinates."
+   }
+  ],
+  "scene": "same"
+ },
+ "7.2.2-1": {
+  "topic": "disks",
+  "points": [
+   {
+    "lead": "What the equal dimensions do not show.",
+    "words": "The dimensions agree",
+    "text": "Each map $u_\\ell$ has its zero at one interior point $s$ of the disk. This assigns a point of the disk to each member of a family with two real parameters. Such an assignment can miss points or take a value several times, as $z\\mapsto z^2$ does on $\\C$. <a class=\"ref\" href=\"#/7.2.2-3\">Lemma 7.4a</a> proves that every position of the zero occurs exactly once.",
+    "lean": {
+     "name": "Coulomb.IsWeakTriangle",
+     "says": "Positions $y$ and coordinates $u$ over the disk, given by polynomials with holomorphic coefficients, where $u$ may have poles where two $y$ of one vertex meet. The marked points are the cube roots of unity, and the arcs are mapped to the three wrapped Lagrangians.",
+     "differs": "Fixing the marked points leaves no automorphism of the disk, so two positions of an interior point are really different. The definition has no marked point in the interior. It allows zeros of $u$ only over matter hyperplanes, and does not require one."
+    },
+    "originalWords": {
+     "o7.2.2-5": "A more careful analysis"
+    }
+   },
+   {
+    "lead": "The bigon seen in the cylinder.",
+    "words": "at exactly one point $s\\in\\D$",
+    "text": "The strand $\\ell$ starts on one side of the red strand, is on the other side in the middle, and returns. The curves of $\\T_1$, $\\T_2$ and $\\T_3$ belong to its start, middle and end. Wrapping never moves a curve across the red point. So at the radius $|a_{i,\\beta}|$ the red point still separates $\\T_2$ from $\\T_1$ and $\\T_3$. By <a class=\"ref\" href=\"#/5.2-27\">Lemma 5.8</a> the triangle then covers $a_{i,\\beta}$.",
+    "lean": {
+     "name": "Coulomb.RedComposition",
+     "says": "Take three curves in $\\C^*$ in positive order whose wrapping avoids a point $a$. A triangle with given inputs takes the value $a$ if and only if the strand of the inputs, lifted to the real line, crosses a lift of $\\arg a$ and crosses back.",
+     "differs": "This is Lemma 5.8, applied here to the strand $\\ell$. It says whether the triangle covers $a_{i,\\beta}$. That it does so at exactly one point comes from the count of turns in the proof and is not in this statement."
+    },
+    "originalWords": {
+     "o7.2.2-2": "on the same side of the marked point"
+    }
+   },
+   {
+    "lead": "Two parameters from two corners.",
+    "words": "the maps $u_\\ell$ have two parameters",
+    "text": "When the boundary runs past a corner and returns, the image of the disk gets a slit. The slit can lie along either of the two curves, so its length, counted positive along one curve and negative along the other, is one real parameter. The corners $2$ and $3$ give two parameters. The corner $1$ gives none, because its angle is less than $\\pi$. Changing the slits moves the zero of $u_\\ell$ in the disk.",
+    "originalWords": {
+     "o7.2.2-5": "two degrees of freedom"
+    }
+   }
+  ],
+  "rows": [],
+  "symbols": [
+   {
+    "symbol": "\\ell",
+    "id": "7.2.2-1",
+    "meaning": "The black strand that forms the bigon with the red strand."
+   },
+   {
+    "symbol": "a_{i,\\beta}",
+    "id": "1.1.1-2",
+    "meaning": "The nonzero complex number whose argument is red point number $\\beta$ of vertex $i$."
+   },
+   {
+    "symbol": "[i,\\beta]",
+    "id": "1.1.1-1",
+    "meaning": "Red point number $\\beta$ of vertex $i$."
+   },
+   {
+    "symbol": "\\T_1",
+    "id": "7.1-2",
+    "meaning": "The Lagrangian that is wrapped furthest. $\\T_2$ is wrapped less, and $\\T_3$ least."
+   },
+   {
+    "symbol": "\\D",
+    "id": "5.2-2",
+    "meaning": "The closed unit disk with marked points on its boundary, three of them for a triangle."
+   },
+   {
+    "symbol": "s",
+    "id": "7.2.2-1",
+    "meaning": "The point of the disk at which the coordinate $y$ of the strand $\\ell$ equals $a_{i,\\beta}$."
+   },
+   {
+    "symbol": "y_\\ell",
+    "id": "1.1.1-1",
+    "meaning": "The position in $\\C^*$ of the black point of the strand $\\ell$."
+   },
+   {
+    "symbol": "u_\\ell",
+    "id": "1.1.1-5",
+    "meaning": "The coordinate on the fibre of the Coulomb branch for the strand $\\ell$."
+   }
+  ],
+  "uses": [
+   {
+    "id": "7.2.2-2",
+    "why": "The curves, the corners $1$, $2$, $3$ and the angles at the corners are those of Figure 8."
+   },
+   {
+    "id": "5.2-27",
+    "why": "Lemma 5.8 says that the triangle covers the red point if the strand forms a bigon with the red strand."
+   },
+   {
+    "id": "5.2-29",
+    "why": "Figure 5 shows the positions of the three curves relative to the red point."
+   },
+   {
+    "id": "7.1-2",
+    "why": "Lemma 7.1a(2) says that a bigon with a red strand of the same label gives exactly one meeting with the matter divisor."
+   },
+   {
+    "id": "1.1.2-6",
+    "why": "Theorem 1.5 says that $u$ has a simple zero where a black point meets a red point of its vertex."
+   }
+  ]
+ },
+ "7.2.2-2": {
+  "topic": "disks",
+  "points": [
+   {
+    "lead": "From the red point to the dot.",
+    "words": "covers $u=0$",
+    "text": "The triangle in (b) covers $a$ once, so $y=a$ at exactly one point of the disk. There $u$, which is $1-a/y$ times an invertible function, has a simple zero. This zero is the reason why the region in (c) contains the end $u=0$ and its boundary goes once around the cylinder. In (a) the meeting with $y=a$ gives the factor $\\eta$, and the turn around $u=0$ gives the dot.",
+    "lean": {
+     "name": "Coulomb.wt_eq_add_matterNo",
+     "says": "For one black strand and any number of red points: the number of dots of the output is the sum of the dots of the two inputs and the number of points where the disk meets the matter divisor.",
+     "differs": "The figure shows the case of one meeting and no dots on the inputs. Lean starts from a given triangle, so the existence of the disk in the figure is not part of the theorem."
+    },
+    "originalWords": {
+     "o7.2.2-1": "bigon between a black strand and a red strand"
+    }
+   },
+   {
+    "lead": "The crossing without a number.",
+    "words": "the output $3\\in\\mathcal T_1\\cap\\mathcal T_3$",
+    "text": "In (c) $\\mathcal T_1$ and $\\mathcal T_3$ also cross at a point without a number. There their arguments agree, so this output would have no dot. The boundary of the disk would not go around the cylinder, and $u$ would have no zero. But the triangle in (b) covers $a$, which forces a zero of $u$. So the output is the point $3$, where the arguments differ by one full turn.",
+    "lean": {
+     "name": "Coulomb.turns_eq_of_corners",
+     "says": "Let a continuous function on the disk map the three arcs to three curves that run from $0$ to $\\infty$, and let its boundary go $n$ times around $0$. Then the clockwise turns at the corners satisfy $w_{13}=w_{12}+w_{23}+n$.",
+     "differs": "In the figure the inputs have $w_{12}=w_{23}=0$. The crossing without a number would need $n=0$, and the point $3$ needs $n=1$. That one zero gives $n=1$ is a separate theorem in Lean."
+    }
+   }
+  ],
+  "rows": [],
+  "symbols": [
+   {
+    "symbol": "\\mathcal T_1",
+    "id": "7.1-2",
+    "meaning": "The Lagrangian that is wrapped furthest. $\\mathcal T_2$ is wrapped less, and $\\mathcal T_3$ least."
+   },
+   {
+    "symbol": "a",
+    "id": "1.1.1-2",
+    "meaning": "The nonzero complex number whose argument is the red point."
+   },
+   {
+    "symbol": "u",
+    "id": "1.1.1-5",
+    "meaning": "The coordinate on the fibre of the Coulomb branch that belongs to the black strand."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   }
+  ],
+  "uses": [
+   {
+    "id": "1.2-10",
+    "why": "The paragraph computes this product for one black and one red point and explains the factor and the dot."
+   },
+   {
+    "id": "5.2-29",
+    "why": "Figure 5 shows the triangle in the cylinder of $y$ for the same bigon."
+   }
+  ],
+  "guide": [
+   {
+    "text": "Panel (a), from bottom to top. On the left the black strand crosses the red strand and comes back. On the right it is straight and has one dot, and the factor is $\\eta$.",
+    "light": [
+     "ink",
+     "red",
+     "dot"
+    ]
+   },
+   {
+    "text": "Panel (b), the cylinder of $y$. At the height of the red point $a$, the curve $\\mathcal T_2$ passes to its left, and $\\mathcal T_1$ and $\\mathcal T_3$ pass to its right. At this height the triangle lies between them, so it contains $a$.",
+    "light": [
+     "red",
+     "disk",
+     "lagone",
+     "lagtwo",
+     "lagthree"
+    ]
+   },
+   {
+    "text": "Panel (c), the cylinder of $u$. The boundary runs from $1$ down to $2$ and $3$. Then it leaves through the left dashed side, returns through the right one and rises to $1$.",
+    "light": [
+     "diskedge"
+    ]
+   },
+   {
+    "text": "This path goes once around the cylinder. The disk is the whole region under it, so it contains the lower end $u=0$.",
+    "light": [
+     "disk"
+    ]
+   },
+   {
+    "text": "At the upper end of (c) all three curves pass to the right of the stop. The curve $\\mathcal T_1$ is wrapped furthest and comes closest to it.",
+    "light": [
+     "stop",
+     "lagone"
+    ]
+   }
+  ]
+ },
+ "7.2.2-3": {
+  "topic": "disks",
+  "points": [
+   {
+    "lead": "The zero fixes the weight of the output.",
+    "words": "has a point of weight $w_{12}+w_{23}+1$",
+    "text": "One simple zero of $u$ gives the output one clockwise turn more than the inputs have together. <a class=\"ref\" href=\"#/7.2.2-2\">Figure 8</a> shows this for inputs without dots, and <a class=\"ref\" href=\"#/7.2.2-4\">Step 1</a> of the proof in general. So if $T_1$ and $T_3$ do not meet with the weight $w_{12}+w_{23}+1$, no map can exist. By <a class=\"ref\" href=\"#/5.3-14\">Proposition 5.10</a> they have a point of this weight as soon as $T_1$ is wrapped far enough.",
+    "lean": {
+     "name": "Coulomb.FibreTriangleOneZero",
+     "says": "For three wrapped Lagrangians in positive order, two inputs and an interior point $s$: a map with one simple zero at $s$ exists if and only if the outer curves meet with weight $w_{12}+w_{23}+1$. It is unique and has this output.",
+     "differs": "This is the lemma, for the curves of one strand in each of the three Lagrangians. Of its claims Lean proves the uniqueness, as `Coulomb.unique_of_zeros`. The existence remains a claim in Lean. The text proves it by deforming the curves."
+    }
+   },
+   {
+    "lead": "The difference from Lemma 5.3.",
+    "words": "there is exactly one such map",
+    "text": "In <a class=\"ref\" href=\"#/5.2-5\">Lemma 5.3</a> the function has no zero, so its logarithm maps the disk to a region of the plane, and the Riemann mapping theorem applies. Here $\\log u$ is not defined at $s$. A Riemann map onto a region around $u=0$ has its zero at a point that we cannot choose. The proof removes the zero by a division, solves a boundary value problem, and reaches every $s$ by a deformation.",
+    "lean": {
+     "name": "Coulomb.unique_of_zeros",
+     "says": "Let two holomorphic functions on the disk map the arcs to the same three curves, where the first curve is steeper than the third wherever they meet. If they have the same two inputs and the same zeros with orders, they are equal.",
+     "differs": "This is the uniqueness in the lemma. Lean allows any zeros, while the lemma has one simple zero, and Lean does not assume that the two outputs agree."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Is this a known kind of boundary value problem?",
+    "html": "Yes, it is a nonlinear Riemann–Hilbert problem: on each arc only a curve is given, and the function may take any value on that curve. For smooth families of closed curves around $0$, results for the disk go back to Shnirelman and Forstnerič, and Černe treats more general surfaces. Here the curves run from $0$ to $\\infty$ and change at three corners, so the text gives its own proof.",
+    "source": {
+     "title": "Nonlinear Riemann-Hilbert problem for bordered Riemann surfaces",
+     "who": "M. Černe",
+     "where": "Theorem 1.1, Corollary 1.2 and the remarks after it",
+     "to": "https://arxiv.org/abs/math/0209320v1"
+    }
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "T_k",
+    "id": "7.2.2-3",
+    "meaning": "The curve of $\\T_k$ in one cylinder $\\C^*_u$."
+   },
+   {
+    "symbol": "w_{12}",
+    "id": "7.2.2-3",
+    "meaning": "The number of clockwise turns, that is, of dots, at the first input."
+   },
+   {
+    "symbol": "w_{23}",
+    "id": "7.2.2-3",
+    "meaning": "The number of clockwise turns, that is, of dots, at the second input."
+   },
+   {
+    "symbol": "s",
+    "id": "7.2.2-3",
+    "meaning": "The interior point of the disk at which $u$ has its zero."
+   },
+   {
+    "symbol": "u",
+    "id": "1.1.1-5",
+    "meaning": "Here the fibre coordinate of a single black point, a function on the disk."
+   },
+   {
+    "symbol": "p_{12}",
+    "id": "5.2-2",
+    "meaning": "The first input, an intersection point of $T_1$ and $T_2$."
+   },
+   {
+    "symbol": "p_{23}",
+    "id": "5.2-2",
+    "meaning": "The second input, an intersection point of $T_2$ and $T_3$."
+   },
+   {
+    "symbol": "\\zeta_{12}",
+    "id": "5.2-2",
+    "meaning": "The marked point of the disk that is mapped to $p_{12}$."
+   },
+   {
+    "symbol": "\\zeta_{23}",
+    "id": "5.2-2",
+    "meaning": "The marked point of the disk that is mapped to $p_{23}$."
+   },
+   {
+    "symbol": "\\zeta_{13}",
+    "id": "5.2-2",
+    "meaning": "The marked point of the disk that is mapped to the output corner."
+   }
+  ],
+  "uses": [
+   {
+    "id": "7.1-5",
+    "why": "The proof of Lemma 7.1a(3) shows that the number of zeros is the weight of the output minus the weights of the inputs."
+   },
+   {
+    "id": "5.2-4",
+    "why": "Definition 5.2 gives the order of the curves, which means that the slopes decrease where two curves meet."
+   }
+  ]
+ },
+ "7.2.2-4": {
+  "topic": "disks",
+  "points": [
+   {
+    "lead": "Removing the zero by a division.",
+    "words": "Write $u=Be^\\varphi$ with",
+    "text": "The function $B$ has a simple zero at $s$ and no other zero, as $u$ does. So $u/B$ has no zero, and since the disk has no holes, it has a holomorphic logarithm $\\varphi$. On the boundary $|B|=1$, so $u$ and $u/B$ differ only in their arguments there. Division by $\\zeta-s$ would also remove the zero, but it would change the absolute values on the boundary.",
+    "lean": {
+     "name": "Coulomb.turns_of_ne_zero",
+     "says": "A continuous function without zeros on the closed disk goes $0$ times around $0$ along the boundary.",
+     "differs": "Applied to $u/B$, this says that its argument returns to its starting value along the boundary, as it must if $u/B$ has a logarithm. The text gets the logarithm directly, because every loop in the disk can be contracted."
+    }
+   },
+   {
+    "lead": "One full turn between the outer curves.",
+    "words": "so $g_1-g_3=-2\\pi$ there",
+    "text": "We follow $\\log u$ along the boundary, starting at the output corner on the lift of $T_1$. At the two input corners the path passes to the lifts of $T_2$ and $T_3$, which were chosen to meet there. Since $u$ has one zero, its argument has grown by $2\\pi$ when the path returns to the output corner. The argument is $g_1(\\sigma_{13})$ at the start and $g_3(\\sigma_{13})$ at the end, so $g_3-g_1=2\\pi$ there.",
+    "lean": {
+     "name": "Coulomb.turns_sub",
+     "says": "For a point $s$ in the open disk, the function $\\zeta-s$ goes once counterclockwise around $0$ along the unit circle.",
+     "differs": "This is the turn of the numerator of $B$. The denominator $1-\\bar s\\zeta$ has positive real part and does not turn, so $B$ turns once. The quotient $u/B$ has no zero and does not turn either. So $u$ also turns once."
+    }
+   },
+   {
+    "lead": "The boundary condition for $\\varphi$.",
+    "words": "the condition is",
+    "text": "On arc $k$ the value of $u$ lies on the curve $T_k$, which means that $\\arg u=g_k(\\log|u|)$. There $\\log|u|=\\operatorname{Re}\\varphi$, because $|B|=1$, and $\\arg u=\\operatorname{Im}\\varphi+\\chi$, because $\\chi$ is the argument of $B$. Together these give the displayed condition. That $u$ vanishes only at $s$ needs no further condition, because $e^\\varphi$ is never zero. The position of $s$ enters only through $\\chi$.",
+    "lean": {
+     "name": "Coulomb.OneZeroMap",
+     "says": "The boundary value problem: $u$ is holomorphic, has one simple zero at $s$ and no other, maps the three arcs to the three curves, and has the two given values at the input corners.",
+     "differs": "Lean keeps the function $u$ and requires the simple zero as a condition. The passage writes $u=Be^\\varphi$, so that the zero comes from $B$, and it asks for $\\varphi$."
+    }
+   }
+  ],
+  "rows": [],
+  "symbols": [
+   {
+    "symbol": "B",
+    "id": "7.2.2-4",
+    "meaning": "The holomorphic automorphism of the disk that sends $s$ to $0$."
+   },
+   {
+    "symbol": "\\chi",
+    "id": "7.2.2-4",
+    "meaning": "The argument of $B$ along the boundary of the disk, followed continuously from the output corner."
+   },
+   {
+    "symbol": "\\varphi",
+    "id": "7.2.2-4",
+    "meaning": "The logarithm of $u/B$, a holomorphic function on the disk."
+   },
+   {
+    "symbol": "s",
+    "id": "7.2.2-3",
+    "meaning": "The interior point of the disk at which $u$ has its zero."
+   },
+   {
+    "symbol": "g_k",
+    "id": "7.2.2-4",
+    "meaning": "The argument along the lifted curve $T_k$, as a real function of $\\sigma=\\log|u|$."
+   },
+   {
+    "symbol": "\\sigma",
+    "id": "7.2.2-4",
+    "meaning": "The logarithm of $|u|$."
+   },
+   {
+    "symbol": "\\sigma_{13}",
+    "id": "7.2.2-4",
+    "meaning": "The value of $\\log|u|$ at the output corner."
+   },
+   {
+    "symbol": "T_k",
+    "id": "7.2.2-3",
+    "meaning": "The curve of $\\T_k$ in one cylinder $\\C^*_u$."
+   },
+   {
+    "symbol": "w_{12}",
+    "id": "7.2.2-3",
+    "meaning": "The number of clockwise turns, that is, of dots, at the first input."
+   },
+   {
+    "symbol": "w_{23}",
+    "id": "7.2.2-3",
+    "meaning": "The number of clockwise turns, that is, of dots, at the second input."
+   },
+   {
+    "symbol": "u",
+    "id": "1.1.1-5",
+    "meaning": "Here the fibre coordinate of a single black point, a function on the disk."
+   },
+   {
+    "symbol": "\\zeta_{13}",
+    "id": "5.2-2",
+    "meaning": "The marked point of the disk that is mapped to the output corner."
+   },
+   {
+    "symbol": "\\zeta",
+    "id": "7.2.2-4",
+    "meaning": "The variable in the unit disk."
+   },
+   {
+    "symbol": "\\psi",
+    "id": "7.2.2-4",
+    "meaning": "The argument of $u$."
+   }
+  ],
+  "uses": [
+   {
+    "id": "7.2.2-3",
+    "why": "This is the first step of the proof of Lemma 7.4a, which fixes the curves, the inputs and the point $s$."
+   },
+   {
+    "id": "7.1-2",
+    "why": "Lemma 7.1a(3) gives the weight of the output from the number of zeros."
+   }
+  ]
+ },
+ "7.2.2-5": {
+  "topic": "disks",
+  "points": [
+   {
+    "lead": "Why the inequality holds inside the disk.",
+    "words": "by a maximum principle also on",
+    "text": "On arc $k$ the number $\\operatorname{Im}f$ is a difference of two values of $g_k$, so the mean value theorem gives the inequality there. The numbers that violate it form two open sectors. Suppose that $f$ takes values in one of them. These values form an open set, by the open mapping theorem. They are also closed in the sector, since no boundary value lies there. So they fill the unbounded sector, but $f$ is bounded."
+   },
+   {
+    "lead": "Where $f$ could have zeros.",
+    "words": "has no zeros except at the marked points",
+    "text": "Inside the disk the values of $f$ satisfy the inequality and form an open set. So they avoid the two lines where equality holds, which contain $0$. If $f=0$ at a point of an open arc, the derivative of $f$ is not zero there, by the Hopf lemma for $\\operatorname{Re}f$. So the values near this point fill an angle $\\pi$ at $0$. But the inequality allows two sectors, each with an angle less than $\\pi$.",
+    "lean": {
+     "name": "Coulomb.const_or_re_ne_zero",
+     "says": "Let $f$ be continuous on the closed disk and holomorphic inside, and let $f$ be zero at every boundary point where its real part is zero. Then $f$ is constant, or its real part has no zero in the open disk.",
+     "differs": "If $\\operatorname{Re}f=0$ at a boundary point, the inequality with $K$ gives $\\operatorname{Im}f=0$ too, so the hypothesis of Lean holds. The conclusion excludes zeros of $f$ inside the disk. Zeros on the open arcs are treated in the text by the Hopf lemma."
+    }
+   },
+   {
+    "lead": "What the bound for the argument is for.",
+    "words": "After a choice of sign",
+    "text": "Inside the disk $\\operatorname{Re}f$ has no zero, so it has one sign, and we may replace $f$ by $-f$ to make it positive. Then $\\log f$ is holomorphic, and $\\arg f$ is the arctangent of $\\operatorname{Im}f/\\operatorname{Re}f$, which the slopes of the curves determine near a corner. At the marked points $f=0$, because both solutions have the same values there, so $\\log|f|$ tends to $-\\infty$. The rest of the step <a class=\"ref\" href=\"#/7.2.2-6\">compares these two facts</a> at the output corner."
+   }
+  ],
+  "rows": [],
+  "symbols": [
+   {
+    "symbol": "f",
+    "id": "7.2.2-5",
+    "meaning": "The difference of two solutions $\\varphi$ of the boundary problem for the same $s$ and the same curves."
+   },
+   {
+    "symbol": "K",
+    "id": "7.2.2-5",
+    "meaning": "A number larger than all slopes $|g_k'|$."
+   },
+   {
+    "symbol": "g_k",
+    "id": "7.2.2-4",
+    "meaning": "The argument along the lifted curve $T_k$, as a real function of $\\sigma=\\log|u|$."
+   },
+   {
+    "symbol": "\\D",
+    "id": "5.2-2",
+    "meaning": "The closed unit disk with marked points on its boundary, three of them for a triangle."
+   }
+  ],
+  "uses": [
+   {
+    "id": "7.2.2-4",
+    "why": "Two solutions satisfy the boundary condition of Step 1 with the same function $\\chi$ and have the same corner values."
+   }
+  ]
+ },
+ "7.2.2-6": {
+  "topic": "disks",
+  "points": [
+   {
+    "lead": "Why the slopes of the curves appear.",
+    "words": "The limit is positive because",
+    "text": "At a point of arc $1$ the two solutions give two points on the graph of $g_1$, both shifted by the same $\\chi$. So $\\operatorname{Im}f/\\operatorname{Re}f$ is the slope of a secant of this graph. Near $\\zeta_{13}$ both points tend to the output corner, and the secant slope tends to $g_1^\\prime(\\sigma_{13})$. On arc $3$ it tends to $g_3^\\prime(\\sigma_{13})$. The order $T_1>T_3$ means that the first slope is larger where the curves meet.",
+    "lean": {
+     "name": "Coulomb.eq_zero_of_boundary",
+     "says": "Let $f$ be holomorphic on the disk with $f(1)=0$, and zero at every boundary point where its real part is zero. If near $1$ the quotient $\\operatorname{Im}f/\\operatorname{Re}f$ is at least $m$ on one side and at most $m$ on the other, then $f=0$.",
+     "differs": "The point $1$ is the output corner, with arc $1$ on the side where the quotient is at least $m$. A number $m$ between the two slopes exists because $T_1>T_3$. Lean does not use strip coordinates."
+    }
+   },
+   {
+    "lead": "The derivative of a mean value.",
+    "words": "By the Cauchy–Riemann equations",
+    "text": "The function $\\log f=\\log|f|+\\sqrt{-1}\\,\\arg f$ is holomorphic in $\\xi+\\sqrt{-1}\\,\\tau$. So the derivative of $\\log|f|$ in $\\xi$ equals the derivative of $\\arg f$ in $\\tau$. Its integral over $\\tau$ from $0$ to $1$ is the difference of $\\arg f$ at the two edges. In this way the growth of the mean of $\\log|f|$ is known from the boundary values alone.",
+    "lean": {
+     "name": "Coulomb.strip_mean_slope",
+     "says": "For a holomorphic function on a rectangle of height $1$ whose imaginary part on the upper edge exceeds that on the lower edge by a constant $\\theta$, the mean of the real part grows by $\\theta$ for each unit of length.",
+     "differs": "This is the formula for $\\log f$ in integrated form. Lean assumes that the difference of the arguments is constant. In the passage it only tends to a limit."
+    }
+   },
+   {
+    "lead": "A strip near the marked point.",
+    "words": "take a coordinate",
+    "text": "Near $\\zeta_{13}$ the disk has a coordinate $w$ with $\\operatorname{Im}w\\ge0$ in which $\\zeta_{13}$ is $w=0$. One can take $\\xi+\\sqrt{-1}\\,\\tau=\\sqrt{-1}-\\frac1\\pi\\log w$. Then $\\xi=-\\frac1\\pi\\log|w|$ tends to $\\infty$ at the marked point. The half-line $w>0$ has $\\tau=1$. It is arc $1$, which follows $\\zeta_{13}$ counterclockwise. The half-line $w<0$ is arc $3$ and has $\\tau=0$."
+   }
+  ],
+  "rows": [
+   {
+    "q": "Why does the same argument not give a contradiction at an input corner?",
+    "html": "There the sign is the opposite one. At $\\zeta_{12}$ arc $2$ follows arc $1$, so the derivative of the mean tends to $\\arctan g_2^\\prime-\\arctan g_1^\\prime$ at this corner. This is negative because $T_1>T_2$. So the mean of $\\log|f|$ decreases, as it must if $f\\to0$. At $\\zeta_{23}$ the same holds because $T_2>T_3$."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "f",
+    "id": "7.2.2-5",
+    "meaning": "The difference of two solutions $\\varphi$ of the boundary problem for the same $s$ and the same curves."
+   },
+   {
+    "symbol": "\\xi",
+    "id": "7.2.2-6",
+    "meaning": "The coordinate along the strip. It tends to infinity at the marked point."
+   },
+   {
+    "symbol": "\\tau",
+    "id": "7.2.2-6",
+    "meaning": "The coordinate across the strip, from $0$ to $1$."
+   },
+   {
+    "symbol": "g_k",
+    "id": "7.2.2-4",
+    "meaning": "The argument along the lifted curve $T_k$, as a real function of $\\sigma=\\log|u|$."
+   },
+   {
+    "symbol": "\\chi",
+    "id": "7.2.2-4",
+    "meaning": "The argument of $B$ along the boundary of the disk, followed continuously from the output corner."
+   },
+   {
+    "symbol": "\\sigma_{13}",
+    "id": "7.2.2-4",
+    "meaning": "The value of $\\log|u|$ at the output corner."
+   },
+   {
+    "symbol": "\\zeta_{13}",
+    "id": "5.2-2",
+    "meaning": "The marked point of the disk that is mapped to the output corner."
+   },
+   {
+    "symbol": "\\zeta_{12}",
+    "id": "5.2-2",
+    "meaning": "The marked point of the disk that is mapped to the first input."
+   },
+   {
+    "symbol": "\\zeta_{23}",
+    "id": "5.2-2",
+    "meaning": "The marked point of the disk that is mapped to the second input."
+   }
+  ],
+  "uses": [
+   {
+    "id": "7.2.2-5",
+    "why": "The function $f$ has no zeros except at the marked points, so $\\log f$ is defined, and $\\arg f$ is bounded."
+   },
+   {
+    "id": "7.2.2-4",
+    "why": "The boundary condition of Step 1 puts the values of both solutions on arc $k$ on the graph of $g_k$, shifted by $\\chi$."
+   },
+   {
+    "id": "5.2-4",
+    "why": "The order $T_1>T_3$ means that the slope of $g_1$ is larger than that of $g_3$ where the curves meet."
+   }
+  ]
+ },
+ "7.2.2-7": {
+  "topic": "disks",
+  "points": [
+   {
+    "lead": "What the linearized problem asks.",
+    "words": "The linearized problem has kernel $0$",
+    "text": "Let a solution $\\varphi$ vary in a family, with $s$ and the curves fixed, and let $f$ be its derivative in the family. Differentiating the boundary condition of Step 1 gives $\\operatorname{Im}f=g_k'\\operatorname{Re}f$ on arc $k$, and $f=0$ at the marked points because the corners do not move. In Step 2 the quotient $\\operatorname{Im}f/\\operatorname{Re}f$ was the slope of a secant, and here it is the slope of a tangent. The same argument gives $f=0$.",
+    "lean": {
+     "name": "Coulomb.regular_triangle_kernel",
+     "says": "Let $f$ be holomorphic on the disk with $f=0$ at the output corner and $\\operatorname{Im}f=a_k\\operatorname{Re}f$ on arc $k$. If $a_1$ and $a_3$ are continuous at this corner and $a_1>a_3$ there, then $f=0$.",
+     "differs": "The passage requires $f=0$ at all three marked points, and Lean only at the output corner. In the passage $a_k=g_k'(\\operatorname{Re}\\varphi)$. The index and the implicit function theorem are not part of this theorem."
+    }
+   },
+   {
+    "lead": "From no kernel to nearby solutions.",
+    "words": "solutions continue uniquely",
+    "text": "The index is the dimension of the kernel minus that of the cokernel. By <a class=\"ref\" href=\"#/5.2-8\">Remark 5.3a</a> it is $0$ because all corners have degree $0$: at each corner the curve that is wrapped further has the larger slope. The kernel is $0$, so the cokernel is $0$ too, and the linearized problem is invertible. The implicit function theorem then gives one nearby solution for each small change of $s$ and the curves."
+   },
+   {
+    "lead": "Enlarging where the derivative is large.",
+    "words": "Rescaling bounds the derivatives",
+    "text": "Suppose that for a sequence of solutions the largest derivative $M_n$ tends to infinity. We enlarge the disk $M_n$ times around a point with derivative at least $\\frac12M_n$. The new functions have derivatives at most $1$, and at least $\\frac12$ at the centre. After subtracting real constants, a subsequence converges to a nonconstant $w$. Its domain is a half-plane if the boundary stays at bounded distance from the centre, and $\\C$ otherwise."
+   },
+   {
+    "lead": "Why the derivative is close to $g_1-g_3+2\\pi$.",
+    "words": "has a $\\xi$-derivative close to $g_1-g_3+2\\pi$",
+    "text": "As in Step 2, the derivative of the mean is $\\operatorname{Im}\\varphi$ on arc $1$ minus $\\operatorname{Im}\\varphi$ on arc $3$. These are values of $g_1-\\chi$ and $g_3-\\chi$, and $\\chi$ is larger by $2\\pi$ on arc $3$. As the derivatives of $\\varphi$ are bounded, $\\operatorname{Re}\\varphi$ differs from its mean by a bounded amount. So if the mean is large in absolute value, $g_1$ and $g_3$ are constant at all values that occur.",
+    "lean": {
+     "name": "Coulomb.strip_mean_bound",
+     "says": "Let $m$ be differentiable with $|m(b)|\\le C$. If before $b$ the derivative is positive wherever $m>C$ and negative wherever $m<-C$, then $|m(x)|\\le C$ for all earlier $x$.",
+     "differs": "This is the conclusion near the output, with $b$ so close to the corner that $m(b)$ is near $\\sigma_{13}$. The signs of the derivative, which follow from the order of the curves, are hypotheses in Lean."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Why can the rescaled limit $w$ not exist?",
+    "html": "Its imaginary part would be bounded, because $g_k$ and $\\chi$ are. If $w$ is defined on $\\C$, then $e^{\\sqrt{-1}\\,w}$ is bounded, hence constant. On the edge of a half-plane $w^\\prime$ is tangent to a graph of bounded slope. So up to sign $|\\arg w^\\prime|\\le\\alpha<\\frac\\pi2$ there, and also inside. By Harnack’s inequality the derivative of $\\operatorname{Im}w(\\sqrt{-1}\\,t)$ is then at least a positive constant times $t^{-2\\alpha/\\pi}$ for $t\\ge1$. As $2\\alpha/\\pi<1$, $\\operatorname{Im}w$ is unbounded, a contradiction."
+   },
+   {
+    "q": "Do limits of solutions still have the right values at the corners?",
+    "html": "Yes. A limit with a wrong corner value would give a bounded holomorphic map $v$ of an infinite strip, not constantly equal to the corner, with its edges on the two lifted curves. By Stokes' theorem its area is a difference of terms at the two ends. So it is finite, and $v$ tends to an intersection point at each end. The curves meet only at the corner, so the area is $0$ and $v$ is constant, a contradiction."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "f",
+    "id": "7.2.2-7",
+    "meaning": "A first-order change of the solution $\\varphi$, with $s$ and the curves fixed."
+   },
+   {
+    "symbol": "\\varphi",
+    "id": "7.2.2-4",
+    "meaning": "The logarithm of $u/B$, a holomorphic function on the disk."
+   },
+   {
+    "symbol": "g_k",
+    "id": "7.2.2-4",
+    "meaning": "The argument along the lifted curve $T_k$, as a real function of $\\sigma=\\log|u|$."
+   },
+   {
+    "symbol": "s",
+    "id": "7.2.2-3",
+    "meaning": "The interior point of the disk at which $u$ has its zero."
+   },
+   {
+    "symbol": "\\chi",
+    "id": "7.2.2-4",
+    "meaning": "The argument of $B$ along the boundary of the disk, followed continuously from the output corner."
+   },
+   {
+    "symbol": "w",
+    "id": "7.2.2-7",
+    "meaning": "The limit of the enlarged solutions, a holomorphic function on the plane or on a half-plane. Here $w$ is not a weight."
+   },
+   {
+    "symbol": "\\alpha",
+    "id": "7.2.2-7",
+    "meaning": "A bound less than $\\pi/2$ for the angle of $w'$. It comes from the bound for the slopes of the curves."
+   },
+   {
+    "symbol": "\\xi",
+    "id": "7.2.2-6",
+    "meaning": "The coordinate along the strip. It tends to infinity at the marked point."
+   },
+   {
+    "symbol": "\\tau",
+    "id": "7.2.2-6",
+    "meaning": "The coordinate across the strip, from $0$ to $1$."
+   },
+   {
+    "symbol": "\\sigma_{13}",
+    "id": "7.2.2-4",
+    "meaning": "The value of $\\log|u|$ at the output corner."
+   },
+   {
+    "symbol": "\\zeta_{13}",
+    "id": "5.2-2",
+    "meaning": "The marked point of the disk that is mapped to the output corner."
+   },
+   {
+    "symbol": "v",
+    "id": "7.2.2-7",
+    "meaning": "A limit of solutions that are shifted along the strip, a bounded holomorphic map of an infinite strip."
+   }
+  ],
+  "uses": [
+   {
+    "id": "7.2.2-5",
+    "why": "The argument that two solutions are equal is applied again, with tangent slopes in place of secant slopes."
+   },
+   {
+    "id": "5.2-8",
+    "why": "Remark 5.3a says that this kind of linear problem has index $0$ when all corners have degree $0$."
+   },
+   {
+    "id": "7.2.2-4",
+    "why": "The boundary condition of Step 1 bounds the imaginary part of every solution."
+   },
+   {
+    "id": "7.2.2-6",
+    "why": "The derivative of a mean over $\\tau$ is computed there from the boundary values."
+   }
+  ]
+ },
+ "7.2.2-8": {
+  "topic": "disks",
+  "points": [
+   {
+    "lead": "From one solution to all.",
+    "words": "there is one for all $s$ and curves",
+    "text": "A path joins the given curves and the given $s$ to the case with the Riemann map. The points of the path that have a solution form an open set, because solutions continue under small changes, and a closed set, because limits of solutions are solutions (<a class=\"ref\" href=\"#/7.2.2-7\">Step 3</a>). The path is connected and one of its points has a solution, so all its points have one."
+   },
+   {
+    "lead": "Deforming to straight lines.",
+    "words": "the curves can be deformed",
+    "text": "First keep the three zeros fixed. Each of the three functions only has to be negative to the left of its zero and positive to the right of it, with positive derivative at the zero. A weighted average of two such functions is again such a function. So a straight segment joins the given curves to curves that are linear near the zeros. Then the zeros, the slopes and $g_3$ are moved to those of the three lines."
+   },
+   {
+    "lead": "Which zeros are possible.",
+    "words": "each have one zero",
+    "text": "Let $\\sigma_{12}$, $\\sigma_{23}$ and $\\sigma_{13}$ be the zeros of the three functions, in the order in which they are written. At $\\sigma_{13}$ the first two functions add up to $-2\\pi$, so one of them is negative there. Each is negative only to the left of its zero, so $\\sigma_{13}<\\max(\\sigma_{12},\\sigma_{23})$. Conversely, under this condition there are linear functions with positive slopes and these zeros.",
+    "lean": {
+     "name": "Coulomb.slopeTriple_iff",
+     "says": "For real numbers $x,y,z$: positive slopes $\\lambda,\\mu$ with $\\lambda(x-z)+\\mu(y-z)=2\\pi$ exist if and only if $z<\\max(x,y)$.",
+     "differs": "With $x=\\sigma_{12}$, $y=\\sigma_{23}$ and $z=\\sigma_{13}$ this is the claim about linear functions. In the proof they are then made constant far out, as the curves have to be. The deformation to the known solution is not in Lean."
+    }
+   },
+   {
+    "lead": "The curve through the three corners.",
+    "words": "form a simple closed curve around $u=0$",
+    "text": "The corners have $\\sigma=1,0,\\frac12-\\pi$. Along the spiral $T_1$ the argument $\\psi$ grows from $-2\\pi$ to $1$. Along $T_2$ it falls to $0$, and $T_3$ is the positive real axis. In total $\\psi$ grows by $2\\pi$, one turn around $u=0$. The spiral meets the axis again at $\\sigma=\\frac12$, but the arc on $T_3$ has $\\sigma\\le0$. The spiral meets the arc on $T_2$ only at $\\sigma=1$. So the curve is simple."
+   }
+  ],
+  "rows": [
+   {
+    "q": "Why do the possible triples of zeros form a connected set?",
+    "html": "They form the union of two half-spaces, given by $\\sigma_{13}<\\sigma_{12}$ and $\\sigma_{13}<\\sigma_{23}$. Each half-space is convex, hence connected. The two have common points, for example all triples in which $\\sigma_{13}$ is the smallest of the three numbers. So any two triples can be joined by a path, if necessary through such a common point."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "g_k",
+    "id": "7.2.2-4",
+    "meaning": "The argument along the lifted curve $T_k$, as a real function of $\\sigma=\\log|u|$."
+   },
+   {
+    "symbol": "\\sigma_{12}",
+    "id": "7.2.2-8",
+    "meaning": "The value of $\\log|u|$ at the first input, where $g_1=g_2$."
+   },
+   {
+    "symbol": "\\sigma_{23}",
+    "id": "7.2.2-8",
+    "meaning": "The value of $\\log|u|$ at the second input, where $g_2=g_3$."
+   },
+   {
+    "symbol": "\\sigma_{13}",
+    "id": "7.2.2-4",
+    "meaning": "The value of $\\log|u|$ at the output, where $g_1-g_3=-2\\pi$."
+   },
+   {
+    "symbol": "s",
+    "id": "7.2.2-3",
+    "meaning": "The interior point of the disk at which $u$ has its zero."
+   },
+   {
+    "symbol": "\\sigma",
+    "id": "7.2.2-4",
+    "meaning": "The logarithm of $|u|$."
+   },
+   {
+    "symbol": "\\psi",
+    "id": "7.2.2-4",
+    "meaning": "The argument of $u$."
+   },
+   {
+    "symbol": "u",
+    "id": "1.1.1-5",
+    "meaning": "Here the fibre coordinate of a single black point, a function on the disk."
+   },
+   {
+    "symbol": "T_k",
+    "id": "7.2.2-3",
+    "meaning": "The curve of $\\T_k$ in one cylinder $\\C^*_u$."
+   }
+  ],
+  "uses": [
+   {
+    "id": "7.2.2-5",
+    "why": "Step 2 gives at most one solution for each $s$ and each choice of curves."
+   },
+   {
+    "id": "7.2.2-7",
+    "why": "Step 3 shows that solutions persist under small changes and in limits."
+   },
+   {
+    "id": "5.2-4",
+    "why": "Definition 5.2 explains the order of the curves by comparing their slopes where they meet."
+   },
+   {
+    "id": "7.2.2-2",
+    "why": "Figure 8(c) shows the region bounded by the three arcs."
+   }
+  ]
+ },
+ "7.2.2-9": {
+  "topic": "counts",
+  "points": [
+   {
+    "lead": "Where $u$ must vanish.",
+    "words": "The resulting triangle",
+    "text": "The triangle is given by its projection and the function $\\Phi_u$, the coordinate $u$ of every strand. By <a class=\"ref\" href=\"#/1.1.2-6\">Theorem 1.5</a>, $\\Phi_u$ has zeros exactly where the projection meets matter hyperplanes, and poles where it meets root hyperplanes. Here it meets no root hyperplane and one matter hyperplane, at $s$ on the strand $\\ell$. Every such function with the right boundary values comes from exactly one triangle. So we count these functions.",
+    "lean": {
+     "name": "Coulomb.Lifts",
+     "says": "Conditions on $u$ over a disk of positions $y$. Where a black point meets a red point of its vertex, its $u$ is zero. Where black points of two vertices joined by an arrow meet, exactly one $u$ is zero. All zeros are simple.",
+     "differs": "In the passage only the condition for red points occurs, once. Lean does not use the covering. At each point of the disk one polynomial has the positions $y$ as its roots, and a second one gives the coordinates $u$ at these roots."
+    },
+    "originalWords": {
+     "o7.2.2-4": "the interior marked point maps to $u=0$"
+    }
+   },
+   {
+    "lead": "The dimensions of the moduli spaces.",
+    "words": "points of a fiber product of moduli spaces",
+    "text": "For the strand $\\ell$ the map to $\\C^*_y$ has no parameters, and it determines one interior point of the disk, where $y=a_{i,\\beta}$. The maps $u$ have two real parameters, and each has its zero at an interior point. A point of the fibre product is a pair in which these two interior points agree. These are two real conditions, so the dimension is $0+2-2=0$. By Lemma 7.4a exactly one map $u$ has its zero there.",
+    "originalWords": {
+     "o7.2.2-3": "real 2 dimensional moduli space"
+    }
+   },
+   {
+    "lead": "What regular means for the count.",
+    "words": "is regular and meets",
+    "text": "A triangle is regular if its linearized problem has no cokernel. With index $0$ this means that it has no first-order variation. Such a triangle is isolated and contributes $\\pm\\eta$ here. By <a class=\"ref\" href=\"#/5.2-8\">Remark 5.3a</a> the $y$ and the other $u$ have no variation. So the zero of $u_\\ell$ stays at $s$, the variation of $\\log u_\\ell$ is holomorphic, and it is $0$ by <a class=\"ref\" href=\"#/7.2.2-7\">Step 3</a> for Lemma 7.4a.",
+    "lean": {
+     "name": "Coulomb.IsDeformation",
+     "says": "A first-order variation of a triangle: holomorphic changes of $y$ and $u$ that are tangent to the Lagrangians on the boundary, and that keep the zeros of $u$ at the points where the positions $y$ meet the matter hyperplanes.",
+     "differs": "A triangle of index $0$ is regular if its only variation is zero. The longer version proves this for the triangle of the passage, and Lean does not. The moduli spaces of the passage are not defined in Lean."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Why is enough wrapping needed?",
+    "html": "It makes the output exist. Lemma 7.4a gives a map only if the curves of $\\T_1$ and $\\T_3$ on the strand $\\ell$ meet in a point of weight $1$. This is the point that carries the new dot. By <a class=\"ref\" href=\"#/5.3-14\">Proposition 5.10</a> such a point appears once $\\T_1$ is wrapped far enough. If it is missing, no triangle has these inputs."
+   },
+   {
+    "q": "Which sign does the product have?",
+    "html": "The sign depends on the orientation data. <a class=\"ref\" href=\"#/7.2.3-4\">Section 7.2.3</a> shows that the sign is the same for all bigons with a given red point. The orientation data can be changed so that every disk gets the factor $-1$ for each meeting with the part of the matter divisor that belongs to this red point. If the sign is $-$, this change makes it $+$. The product is then $\\eta\\,y_\\ell E$, relation (c) of <a class=\"ref\" href=\"#/1-4\">Figure 1</a>."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\Phi_u",
+    "id": "1.1.2-6",
+    "meaning": "The function on the covering whose value at a black point is its coordinate $u$."
+   },
+   {
+    "symbol": "T_o",
+    "id": "7-1",
+    "meaning": "The positions in which no two black points of one vertex coincide."
+   },
+   {
+    "symbol": "W",
+    "id": "5.1-1",
+    "meaning": "The group that permutes the numbers of the black points of each vertex."
+   },
+   {
+    "symbol": "\\ell",
+    "id": "7.2.2-1",
+    "meaning": "The black strand that forms the bigon with the red strand."
+   },
+   {
+    "symbol": "a_{i,\\beta}",
+    "id": "1.1.1-2",
+    "meaning": "The nonzero complex number whose argument is red point number $\\beta$ of vertex $i$."
+   },
+   {
+    "symbol": "s",
+    "id": "7.2.2-1",
+    "meaning": "The point of the disk at which the coordinate $y$ of the strand $\\ell$ equals $a_{i,\\beta}$."
+   },
+   {
+    "symbol": "X",
+    "id": "7.2-1",
+    "meaning": "The first factor of the product, a strand diagram with one crossing and no dots."
+   },
+   {
+    "symbol": "X'",
+    "id": "7.2-1",
+    "meaning": "The second factor of the product, a strand diagram with one crossing and no dots."
+   },
+   {
+    "symbol": "u_\\ell",
+    "id": "1.1.1-5",
+    "meaning": "The coordinate on the fibre of the Coulomb branch for the strand $\\ell$."
+   },
+   {
+    "symbol": "y_\\ell E",
+    "id": "7.2-1",
+    "meaning": "The diagram without the bigon, with one dot on the strand $\\ell$."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   },
+   {
+    "symbol": "H_{matter}",
+    "id": "7-2",
+    "meaning": "The matter divisor, where a black point meets a red point of its vertex or a black point across an arrow."
+   }
+  ],
+  "uses": [
+   {
+    "id": "7.1-2",
+    "why": "Lemma 7.1a says that the inputs determine the coordinates $y$ and that the covering has one copy of the disk for each strand."
+   },
+   {
+    "id": "7.2.2-3",
+    "why": "Lemma 7.4a counts the functions $u$ on the strand $\\ell$, whose zero is prescribed."
+   },
+   {
+    "id": "5.2-5",
+    "why": "Lemma 5.3 counts the triangles in one cylinder and is used for every other strand."
+   },
+   {
+    "id": "1.1.2-6",
+    "why": "Theorem 1.5 describes the lifts of a map to the Coulomb branch by the zeros and poles of $u$."
+   },
+   {
+    "id": "7.2.2-7",
+    "why": "Step 3 shows that the linearized problem for $\\log u_\\ell$ has only the solution $0$."
+   },
+   {
+    "id": "5.2-8",
+    "why": "Remark 5.3a says that the triangles in one cylinder have index $0$ and no first-order variation."
+   },
+   {
+    "id": "3.5-2",
+    "why": "Theorem 3.11 gives the triangle in the Coulomb branch from its projection and the function $\\Phi_u$."
+   }
+  ],
+  "scene": "red"
+ },
+ "7.2.3-1": {
+  "topic": "space",
+  "points": [
+   {
+    "lead": "Two terms for one bigon.",
+    "words": "form the bigon",
+    "text": "A zero of $u$ puts a dot on its strand. In a bigon with a red strand only the black strand has a coordinate $u$, so there is one term. Here both strands have one, and either can have the zero. The two cases are two triangles, with a dot on $a$ or on $b$, and they give the two terms of relation (b) in <a class=\"ref\" href=\"#/1-4\">Figure 1</a>.",
+    "lean": {
+     "name": "Coulomb.lifts_arrowDisk",
+     "says": "On the disk with $y_j=1+z/2$ and $y_i=1$ the two positions meet at $z=0$. Theorem 3.11 asks that exactly one of the coordinates $u_i$, $u_j$ vanishes there, with a simple zero. This holds for $u_i=z$, $u_j=1$ and for $u_i=1$, $u_j=z$.",
+     "differs": "This shows both choices for one explicit disk without boundary conditions. The text looks for triangles with boundary on the Lagrangians, and their count is not contained in this example."
+    },
+    "originalWords": {
+     "o7.2.3-2": "two adjacent nodes in the quiver"
+    }
+   },
+   {
+    "lead": "Why exactly one coordinate vanishes.",
+    "words": "with $t$ invertible",
+    "text": "Both $u_i$ and $u_j$ are holomorphic along the disk, because no two black points of one vertex meet here. As $t$ has no zero, their orders of vanishing add up to the order of $1-y_j/y_i$. This order is $1$ where the strands of a bigon meet (proof of <a class=\"ref\" href=\"#/7.1-4\">Lemma 7.1a</a>). Hence one of the two coordinates has a simple zero and the other is not zero.",
+    "lean": {
+     "name": "Coulomb.lifts_arrowDisk_iff",
+     "says": "For the disk with $y_j=1+z/2$ and $y_i=1$, the conditions of Theorem 3.11 on $u$ hold if and only if exactly one of the two coordinates $u$ vanishes at $z=0$ and every zero of either coordinate in the open disk is simple.",
+     "differs": "The code treats one disk with one black point at each end of the arrow. The text applies the same count of orders near any simple meeting of two such points."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Can a disk pass through a point where both $u_i$ and $u_j$ vanish?",
+    "html": "Yes, but then $1-y_j/y_i$ has a zero of order at least two. An example is $y_i=1$, $y_j=1+z^2/2$ and $u_i=u_j=z$, where the equation holds with $t=-\\frac12$. For the triangles of this section the function $1-y_j/y_i$ has only a simple zero, by the proof of <a class=\"ref\" href=\"#/7.1-4\">Lemma 7.1a</a>, so they avoid such points."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "a",
+    "id": "7.2.3-1",
+    "meaning": "The black strand of the bigon with label $(i)$, at the head of the arrow."
+   },
+   {
+    "symbol": "b",
+    "id": "7.2.3-1",
+    "meaning": "The black strand of the bigon with label $(j)$, at the tail of the arrow."
+   },
+   {
+    "symbol": "t",
+    "id": "7.2.3-1",
+    "meaning": "A function without zeros near the points with $y_i=y_j$, with $1-y_j/y_i=tu_iu_j$."
+   },
+   {
+    "symbol": "u_i",
+    "id": "1.1.1-5",
+    "meaning": "The coordinate on the fibre of the Coulomb branch that belongs to the black point of the strand $a$."
+   },
+   {
+    "symbol": "u_j",
+    "id": "1.1.1-5",
+    "meaning": "The coordinate on the fibre of the Coulomb branch that belongs to the black point of the strand $b$."
+   },
+   {
+    "symbol": "y_i",
+    "id": "1.1.1-1",
+    "meaning": "The position in $\\C^*$ of the black point of the strand $a$."
+   },
+   {
+    "symbol": "y_j",
+    "id": "1.1.1-1",
+    "meaning": "The position in $\\C^*$ of the black point of the strand $b$."
+   }
+  ],
+  "uses": [
+   {
+    "id": "3.2-4",
+    "why": "Example 3.2 gives the equation that joins $u_iu_j$ to $1-y_j/y_i$."
+   },
+   {
+    "id": "7.1-4",
+    "why": "The proof of Lemma 7.1a shows that the positions of the two strands agree once, to first order."
+   }
+  ]
+ },
+ "7.2.3-2": {
+  "topic": "disks",
+  "points": [
+   {
+    "lead": "Why the dot lies on the strand $(i)$.",
+    "words": "only the image of $\\mathcal S_i$ contains $u=0$",
+    "text": "Dots count the clockwise turns around $u=0$ of a path, which runs to the intersection point along one curve and returns along the other. The boundary of $\\mathcal S_i$ follows the paths of $1$ and $2$ and then the path of $3$ backwards. It turns once counterclockwise, because $u$ has one zero on $\\mathcal S_i$. The inputs $1$ and $2$ have no dots, so the path of $3$ turns once clockwise, which is one dot.",
+    "lean": {
+     "name": "Coulomb.turns_of_simple_zeros",
+     "says": "Let $f$ be continuous on the closed disk, holomorphic inside and without zeros on the boundary circle, and let all its zeros be simple. Then $f$ turns around $0$ along the circle, counterclockwise, as often as it has zeros.",
+     "differs": "This is the argument principle, which the note applies to $u$ on $\\mathcal S_i$ with one zero. The step from the turns of the boundary to the dots of the output is not in this theorem."
+    },
+    "originalWords": {
+     "o7.2.3-1": "the first composition output term"
+    }
+   },
+   {
+    "lead": "A common point of the two sheets.",
+    "words": "both have the value $y_0$",
+    "text": "Every point of the triangle $123$ is covered by both sheets $\\mathcal S_i$ and $\\mathcal S_j$, but in general the two sheets reach it from different points of the disk. The two black points meet only if both sheets have the same value of $y$ at the same point of the disk. This happens for one point, and $y_0$ is its image. So the overlap of the two triangles alone does not give a meeting with the matter divisor.",
+    "lean": {
+     "name": "Coulomb.DiskData.AtPoint.matterFn_eq_zero_iff",
+     "says": "At a point of a disk, the function that defines the matter divisor is zero if and only if a black point equals a red point of its vertex or two black points joined by an arrow are equal.",
+     "differs": "Lean evaluates both positions at the same point of the disk, as the text does. The Lean statement holds for every quiver. That there is exactly one common point is not part of this code."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "How do the authors' caption and labels of Figure 9 differ from the funnel edition?",
+    "html": "The authors' caption speaks of a black and a red strand, but the relation is the one for two black strands of adjacent vertices. Their text also gives the triangle $123$ to $\\mathcal S_j$ and the triangle $456$ to $\\mathcal S_i$. In the funnel edition $\\mathcal S_i$ has the triangle $123$, so that the sheet with the zero of $u$ belongs to the strand $(i)$, which has the dot in the first term."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\mathcal S_i",
+    "id": "7.2.3-2",
+    "meaning": "The copy of the disk that belongs to the strand labelled $(i)$."
+   },
+   {
+    "symbol": "\\mathcal S_j",
+    "id": "7.2.3-2",
+    "meaning": "The copy of the disk that belongs to the strand labelled $(j)$."
+   },
+   {
+    "symbol": "y_0",
+    "id": "7.2.3-2",
+    "meaning": "The position at which the two black points meet, for one point of the disk."
+   },
+   {
+    "symbol": "\\mathcal T_1",
+    "id": "7.2.2-2",
+    "meaning": "The wrapped Lagrangian of the lowest configuration. It is wrapped furthest."
+   },
+   {
+    "symbol": "\\mathcal T_2",
+    "id": "7.2.2-2",
+    "meaning": "The wrapped Lagrangian of the middle configuration."
+   },
+   {
+    "symbol": "\\mathcal T_3",
+    "id": "7.2.2-2",
+    "meaning": "The wrapped Lagrangian of the highest configuration. It is wrapped least."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   }
+  ],
+  "uses": [
+   {
+    "id": "7.2.3-1",
+    "why": "At the point where the two positions $y$ agree, exactly one of the two coordinates $u$ vanishes."
+   }
+  ],
+  "guide": [
+   {
+    "text": "Panel (a), left. The strand $(i)$ passes through the points $1$ and $2$, and the strand $(j)$ through $4$ and $5$. They cross twice and form a bigon.",
+    "light": [
+     "nodei",
+     "nodej",
+     "ink"
+    ]
+   },
+   {
+    "text": "Panel (a), right. The product has two terms, with the dot on $(i)$ or on $(j)$. Panels (b) and (c) show the triangle of the first term, whose output has the points $3$ and $6$.",
+    "light": [
+     "dot",
+     "nodei",
+     "nodej"
+    ]
+   },
+   {
+    "text": "Panel (b). The two strands give two triangles in the cylinder of $y$. The filled triangle $123$ is the image of $\\mathcal S_i$, and the hatched triangle $456$ is the image of $\\mathcal S_j$.",
+    "light": [
+     "disk",
+     "diskedge",
+     "nodej"
+    ]
+   },
+   {
+    "text": "The point $y_0$ in panel (b) is the common position of the two black points at one point of the disk. There the disk meets the matter divisor, which gives the factor $\\eta$.",
+    "light": [
+     "mark"
+    ]
+   },
+   {
+    "text": "Panel (c). The filled region is the image of $\\mathcal S_i$ under $u$. It contains the lower end $u=0$, so the strand $(i)$ gets the dot. The hatched triangle of $\\mathcal S_j$ does not reach this end.",
+    "light": [
+     "disk",
+     "diskedge",
+     "nodej"
+    ]
+   }
+  ]
+ },
+ "7.2.3-3": {
+  "topic": "disks",
+  "points": [
+   {
+    "lead": "Why the sheets agree exactly once.",
+    "words": "agree at exactly one point",
+    "text": "Let $h$ be the difference of $\\log y$ on the sheets $\\S_i$ and $\\S_j$, for the lifts of the bigon. Where $\\operatorname{Re}h=0$ on the boundary, the sign of $\\operatorname{Im}h$ gives the side of $b$ on which $a$ lies. The side changes at both crossings, and $\\operatorname{Re}h$ has opposite signs there. So $h$ goes once around $0$ (<a class=\"ref\" href=\"#/7.1-4\">proof of Lemma 7.1a</a>) and, by the argument principle, has exactly one zero, a simple one.",
+    "lean": {
+     "name": "Coulomb.DiagonalTurns",
+     "says": "On each of three boundary arcs $\\operatorname{Im}h$ has one sign wherever $\\operatorname{Re}h=0$, and at corners where it changes $\\operatorname{Re}h$ has a prescribed sign. Then $h$ goes once around $0$ if only the second arc has a different sign, and otherwise not at all.",
+     "differs": "This is the winding number behind Lemma 7.1a, for a single function $h$. In the text the signs come from the order of the two strands at the three configurations. The step from the winding number to the zero is not in this code."
+    },
+    "originalWords": {
+     "o7.2.3-5": "By contraction mapping argument"
+    }
+   },
+   {
+    "lead": "What is still unknown is the map $u$.",
+    "words": "So either $u_i$ vanishes there",
+    "text": "A disk in the Coulomb branch consists of the positions $y$ and the coordinate $u$ on every sheet. The inputs already fix the positions. Theorem 3.11 says which functions $u$ are allowed over them: $u$ has no pole, and its only zero is a simple one over the point $z_0$ of the disk where $a$ and $b$ meet, on one of the two sheets. So it remains to count such functions, separately on each sheet.",
+    "lean": {
+     "name": "Coulomb.Lifts",
+     "says": "The conditions on $u$ over given positions. Where a black point meets a red point of its vertex, $u$ is zero. Where two black points joined by an arrow meet, exactly one of their two values is zero. These zeros are simple.",
+     "differs": "These are conditions (2) and (3) of Theorem 3.11, for every quiver. Condition (1), a simple pole of $u$ where two black points of one vertex meet, follows in Lean from other conditions. In the passage no such points meet."
+    },
+    "originalWords": {
+     "o7.2.3-3": "maps to the same point"
+    }
+   },
+   {
+    "lead": "Why both triangles are regular.",
+    "words": "each case gives one regular triangle",
+    "text": "Regular means that the linearized equation is surjective. Its index is $0$, so it is enough that $0$ is its only solution. Let $u_i$ have the zero. The positions $y$ and the function $u_j$ come from triangles without deformations, so they do not vary. Differentiating $1-y_j/y_i=tu_iu_j$ gives $\\delta u_i/u_i=-\\delta t/t$, which is holomorphic because $t$ has no zero. The boundary condition then forces it to be $0$ (<a class=\"ref\" href=\"#/7.2.2-7\">Step 3 for Lemma 7.4a</a>).",
+    "lean": {
+     "name": "Coulomb.IsDeformation",
+     "says": "What an infinitesimal deformation of a triangle is: holomorphic velocities of the positions and the coordinates $u$, tangent to the Lagrangians on the boundary, that preserve to first order the zeros of $u$ over the matter divisor.",
+     "differs": "The longer version shows that the two triangles have no such deformations except $0$, and Lean does not. The code includes the zero of $u$ at the meeting of two points as a condition."
+    }
+   },
+   {
+    "lead": "Counting dimensions.",
+    "words": "the count of dimensions is similar",
+    "text": "The pairs of interior points of $\\S_i$ and $\\S_j$ form a space of dimension $4$. The pairs that are the same point of the disk have dimension $2$, and so do the pairs with the same position $y$. By <a class=\"ref\" href=\"#/7.2.2-3\">Lemma 7.4a</a> and Lemma 5.3 every pair has exactly one choice of the maps $u$. This leaves dimension $2+2-4=0$, the point where $a$ and $b$ meet.",
+    "originalWords": {
+     "o7.2.3-4": "is the diagonal in"
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Can the common point of the two sheets be found without winding numbers?",
+    "html": "Yes, by the contraction argument of the authors, if one triangle lies inside the other, as in <a class=\"ref\" href=\"#/7.2.3-2\">Figure 9</a>. Let $F$ and $G$ map the disk onto the inner triangle $123$ and the outer triangle $456$, lifted to the universal cover. Then $G^{-1}\\circ F$ sends the disk into a compact part of its interior. Such a map contracts the hyperbolic metric by a factor less than $1$, so it has exactly one fixed point. There $F(z)=G(z)$, so this point is $z_0$."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\S_i",
+    "id": "7.2.3-2",
+    "meaning": "The copy of the disk that belongs to the strand labelled $(i)$."
+   },
+   {
+    "symbol": "\\S_j",
+    "id": "7.2.3-2",
+    "meaning": "The copy of the disk that belongs to the strand labelled $(j)$."
+   },
+   {
+    "symbol": "z_0",
+    "id": "7.2.3-3",
+    "meaning": "The point of the disk at which the two black points of the bigon have the same position $y$."
+   },
+   {
+    "symbol": "\\D",
+    "id": "5.2-2",
+    "meaning": "The closed unit disk with marked points on its boundary, three of them for a triangle."
+   },
+   {
+    "symbol": "X",
+    "id": "7.2-1",
+    "meaning": "The first factor, a diagram with one crossing and no dots."
+   },
+   {
+    "symbol": "X'",
+    "id": "7.2-1",
+    "meaning": "The second factor, a diagram with one crossing and no dots, stacked on top of $X$."
+   },
+   {
+    "symbol": "a",
+    "id": "7.2.3-1",
+    "meaning": "The black strand of the bigon with label $(i)$, at the head of the arrow."
+   },
+   {
+    "symbol": "b",
+    "id": "7.2.3-1",
+    "meaning": "The black strand of the bigon with label $(j)$, at the tail of the arrow."
+   },
+   {
+    "symbol": "E",
+    "id": "7.2-1",
+    "meaning": "The diagram without crossings and dots that is left when the bigon is straightened."
+   },
+   {
+    "symbol": "y_a",
+    "id": "4.1-10",
+    "meaning": "A dot on the black strand $a$."
+   },
+   {
+    "symbol": "y_b",
+    "id": "4.1-10",
+    "meaning": "A dot on the black strand $b$."
+   },
+   {
+    "symbol": "t",
+    "id": "7.2.3-1",
+    "meaning": "A function without zeros near the points with $y_i=y_j$, with $1-y_j/y_i=tu_iu_j$."
+   },
+   {
+    "symbol": "\\varepsilon",
+    "id": "7.2.3-3",
+    "meaning": "The sign of the triangle whose output has the dot on $a$."
+   },
+   {
+    "symbol": "\\varepsilon'",
+    "id": "7.2.3-3",
+    "meaning": "The sign of the triangle whose output has the dot on $b$."
+   },
+   {
+    "symbol": "\\delta",
+    "id": "7.2.3-3",
+    "meaning": "Here the first-order change of a function when the triangle varies."
+   },
+   {
+    "symbol": "u_i",
+    "id": "1.1.1-5",
+    "meaning": "The coordinate on the fibre of the Coulomb branch that belongs to the black point of the strand $a$."
+   },
+   {
+    "symbol": "u_j",
+    "id": "1.1.1-5",
+    "meaning": "The coordinate on the fibre of the Coulomb branch that belongs to the black point of the strand $b$."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   }
+  ],
+  "uses": [
+   {
+    "id": "7.1-4",
+    "why": "Lemma 7.1a(2) counts the zeros of the difference of two sheets by the bigons that are removed."
+   },
+   {
+    "id": "3.5-2",
+    "why": "Theorem 3.11 describes the disks over given positions $y$ by the zeros and poles of $u$."
+   },
+   {
+    "id": "7.2.2-3",
+    "why": "Lemma 7.4a gives exactly one map $u$ with one prescribed zero, if the output with one more dot exists."
+   },
+   {
+    "id": "7.2.2-7",
+    "why": "Step 3 shows that the linearized problem for the function with the zero has only the solution $0$."
+   }
+  ],
+  "scene": "adjacent"
+ },
+ "7.2.3-4": {
+  "topic": "counts",
+  "points": [
+   {
+    "lead": "The signs must be the same for all bigons.",
+    "words": "depend only on the arrow",
+    "text": "Relation (b) of <a class=\"ref\" href=\"#/1-4\">Figure 1</a> has the same coefficients for all bigons between $(i)$ and $(j)$, but the sign of a triangle might depend on all strands. The proof joins two bigons by $K$, $K'$ and $K''$. If one of these diagrams is stacked with one crossing of $a$ and $b$, there is no bigon and the product has coefficient $1$. Associativity then relates the signs of the two bigons.",
+    "lean": {
+     "name": "Coulomb.bigonPoly",
+     "says": "A polynomial in the dots with one factor for each removed bigon, at $\\eta=1$. For a matching red strand the factor is the dot on the black strand. For an arrow it is the dot at the head minus the one at the tail.",
+     "differs": "In Lean the signs in each factor are fixed by the definition, so they are the same for all diagrams. The text proves this property for the signs of the triangles."
+    }
+   },
+   {
+    "lead": "How $K'$ is found.",
+    "words": "there are diagrams $K,K',K''$",
+    "text": "The class of a diagram consists of the homotopy classes of its strands, which can be followed backwards. Let $X_1^{-1}$ be the class of $X_1$ followed backwards, and let $K'$ have the class $X_2\\circ K\\circ X_1^{-1}$. Then $K'\\circ X_1$ has the class of $X_2\\circ K$, because $X_1^{-1}\\circ X_1$ is contractible. One finds $K''$ in the same way. This inverse exists for classes only. In KLRW a crossing followed by its reverse is not the identity in general.",
+    "lean": {
+     "name": "Coulomb.Diag.comp_turnOver",
+     "says": "If a diagram without dots is followed by its reverse and the result is straightened, one gets the identity diagram: every strand returns to its starting point with no turns.",
+     "differs": "The reverse is the inverse that the text uses for classes. The code does not construct $K'$ and $K''$. In the text each of them is the class of two given diagrams stacked with the reverse of a third."
+    }
+   },
+   {
+    "lead": "Why the four stacks are taut.",
+    "words": "with taut concatenations",
+    "text": "Each stack consists of one crossing of $a$ and $b$ and of $K$, $K'$ or $K''$. In these taut diagrams two lifts cross at most once, and the lifts of $a$ and $b$ from the bigon do not cross. So no two lifts cross twice in a stack. The stacks for $K'\\circ X_1$ and $X_2\\circ K$ have the same class, so by Proposition 7.2 these products are equal. In the same way $K''\\circ X_1'=X_2'\\circ K'$.",
+    "lean": {
+     "name": "Coulomb.Diag.totalCross_comp_eq_iff",
+     "says": "When two diagrams are stacked and straightened, the numbers of crossings add up if and only if no bigon is removed, neither between two black strands nor between a black and a red strand.",
+     "differs": "This is the criterion for a taut stack that the passage uses. It is for any two diagrams. That the four stacks here satisfy it is shown only in the text."
+    }
+   },
+   {
+    "lead": "The other starting order.",
+    "words": "For the other side",
+    "text": "In $(X',X)$ the strand $a$ starts on one side of $b$, in $(X,X')$ on the other. The product $X\\circ X'\\circ X$ contains both pairs. If $X'\\circ X$ is computed first, the upper crossing $X$ remains, with the dots below it. If $X\\circ X'$ is computed first, the lower crossing $X$ remains, with the dots above it. Dots move freely through $X$, so both results combine the basis elements $y_aX$ and $y_bX$. Hence the signs agree.",
+    "lean": {
+     "name": "Coulomb.stage2Coeff_taut",
+     "says": "For $\\hbar=0$ and $\\eta=1$: if the stack of two weighted diagrams is taut, their product is the stacked diagram with coefficient $1$. The dots of the second diagram are added to the strands that they lie on.",
+     "differs": "Applied to a dot below or above the crossing $X$, this gives the same diagram, which is the step in the passage. Lean shows it for the product of diagrams, the text also for the count of triangles."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Why must the two lifts start in the same order in both pairs?",
+    "html": "Because then the lifts of $a$ and $b$ do not have to cross in $K$. If their order at the bottom were different for the two pairs, they would have to cross in $K$. They would cross again in $X_2$, so $K$ followed by $X_2$ would contain a bigon, and its product would involve the unknown signs. The two starting orders are compared separately, with the product $X\\circ X'\\circ X$."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\varepsilon",
+    "id": "7.2.3-3",
+    "meaning": "The sign of the triangle whose output has the dot on $a$."
+   },
+   {
+    "symbol": "\\varepsilon'",
+    "id": "7.2.3-3",
+    "meaning": "The sign of the triangle whose output has the dot on $b$."
+   },
+   {
+    "symbol": "a",
+    "id": "7.2.3-1",
+    "meaning": "The black strand of the bigon with label $(i)$, at the head of the arrow."
+   },
+   {
+    "symbol": "b",
+    "id": "7.2.3-1",
+    "meaning": "The black strand of the bigon with label $(j)$, at the tail of the arrow."
+   },
+   {
+    "symbol": "y_a",
+    "id": "4.1-10",
+    "meaning": "A dot on the black strand $a$."
+   },
+   {
+    "symbol": "y_b",
+    "id": "4.1-10",
+    "meaning": "A dot on the black strand $b$."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   },
+   {
+    "symbol": "X",
+    "id": "7.2-1",
+    "meaning": "The first factor, a diagram with one crossing and no dots."
+   },
+   {
+    "symbol": "X'",
+    "id": "7.2-1",
+    "meaning": "The second factor, a diagram with one crossing and no dots, stacked on top of $X$."
+   },
+   {
+    "symbol": "K",
+    "id": "7.2.3-4",
+    "meaning": "A taut diagram without dots from the bottom of $X_1$ to the bottom of $X_2$."
+   },
+   {
+    "symbol": "K'",
+    "id": "7.2.3-4",
+    "meaning": "A taut diagram without dots from the top of $X_1$ to the top of $X_2$."
+   },
+   {
+    "symbol": "K''",
+    "id": "7.2.3-4",
+    "meaning": "A taut diagram without dots from the top of $X_1'$ to the top of $X_2'$."
+   },
+   {
+    "symbol": "M",
+    "id": "7.2.3-4",
+    "meaning": "The diagram without dots that is left on both sides when the bigon is straightened."
+   }
+  ],
+  "uses": [
+   {
+    "id": "4.1-5",
+    "why": "The class of a diagram is defined there by the homotopy classes of its strands."
+   },
+   {
+    "id": "7.2.3-3",
+    "why": "There is one triangle with the dot on $a$ and one with the dot on $b$, each with an unknown sign."
+   },
+   {
+    "id": "7.1-12",
+    "why": "Corollary 7.4 says that the weighted taut diagrams are a basis, so coefficients can be compared."
+   },
+   {
+    "id": "7.1-6",
+    "why": "Proposition 7.2 gives coefficient $1$ for products whose stack is taut."
+   },
+   {
+    "id": "4.1-6",
+    "why": "Lemma 4.2a(3) says that taut diagrams of the same class are equal in $\\pcal$."
+   }
+  ]
+ },
+ "7.2.3-5": {
+  "topic": "counts",
+  "points": [
+   {
+    "lead": "Changing one sign at a time.",
+    "words": "has two parts",
+    "text": "Relation (b) needs the sign $+$ for the dot on $a$ and $-$ for the dot on $b$. If $H$ contains the whole divisor, both signs change together. Because each triangle meets only one of the two parts, each sign can be changed alone. One puts $u_{j,\\beta}=0$ into $H$ exactly if the term with $y_b$ has the sign $+$, and $u_{i,\\alpha}=0$ exactly if the term with $y_a$ has the sign $-$.",
+    "lean": {
+     "name": "Coulomb.tailNo",
+     "says": "For a disk, this counts the points of its interior at which the two black points of an arrow have the same position and the one at the tail has $u=0$.",
+     "differs": "This is the number of times the disk meets the part $u_{j,\\beta}=0$, over all arrows. Lean uses it to give the terms with the dot at the tail their minus sign."
+    }
+   },
+   {
+    "lead": "Why the products stay associative.",
+    "words": "respects gluing",
+    "text": "Associativity compares the two ends of a one-parameter family of disks. At each end the disk breaks into two disks. The Lagrangians do not meet $H$, so $\\D\\cdot H$ is constant in the family, and at an end it is the sum for the two pieces. So both ends get the same additional sign, and their terms still cancel. Disks outside $H_{matter}$ keep their sign.",
+    "lean": {
+     "name": "Coulomb.muCoeff",
+     "says": "The sum over all triangles of a sign times $\\eta^m\\hbar^r$, where $m$ counts meetings with the matter divisor and $r$ with the root divisor. The sign contains $-1$ for each point where black points joined by an arrow meet and $u=0$ at the tail.",
+     "differs": "Lean writes the final signs into the definition. The text starts from signs given by orientations and changes them by a twist along $H$."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "What happens if the arrow points the other way?",
+    "html": "Then both signs change. For an arrow $(j)\\to(i)$ the strand $a$ is at the head and its dot has the sign $+$. For $(i)\\to(j)$ the strand $b$ is at the head, and the product is $\\eta\\,(y_bE-y_aE)$. This agrees with the remark in the caption of <a class=\"ref\" href=\"#/1-4\">Figure 1</a>."
+   },
+   {
+    "q": "Would other signs give a different category?",
+    "html": "Not if the graph of the quiver has no cycles, as for type A, D, E. Negating the dots of one label changes one of the two signs at every arrow of its vertex. So one can make the two signs of every arrow opposite, going from vertex to vertex. If the head then has the sign $-$, one negates every crossing in which its strand passes the other from left to right. Each bigon contains one such crossing. On a cycle the first step may be impossible."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "H",
+    "id": "7.2.3-5",
+    "meaning": "The chosen sum of parts of the matter divisor along which the signs are changed."
+   },
+   {
+    "symbol": "\\D",
+    "id": "5.2-2",
+    "meaning": "The closed unit disk with marked points on its boundary, three of them for a triangle."
+   },
+   {
+    "symbol": "H_{matter}",
+    "id": "7-2",
+    "meaning": "The matter divisor, where a black point meets a red point of its vertex or a black point across an arrow."
+   },
+   {
+    "symbol": "E",
+    "id": "7.2-1",
+    "meaning": "The diagram without crossings and dots that is left when the bigon is straightened."
+   },
+   {
+    "symbol": "y_a",
+    "id": "4.1-10",
+    "meaning": "A dot on the black strand $a$."
+   },
+   {
+    "symbol": "y_b",
+    "id": "4.1-10",
+    "meaning": "A dot on the black strand $b$."
+   },
+   {
+    "symbol": "y_{i,\\alpha}",
+    "id": "1.1.1-1",
+    "meaning": "The position in $\\C^*$ of black point number $\\alpha$ of vertex $i$."
+   },
+   {
+    "symbol": "u_{i,\\alpha}",
+    "id": "1.1.1-5",
+    "meaning": "The coordinate on the fibre of the Coulomb branch that belongs to black point number $\\alpha$ of vertex $i$."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   },
+   {
+    "symbol": "\\ell",
+    "id": "7.2.2-1",
+    "meaning": "The black strand that forms a bigon with a red strand of its label."
+   },
+   {
+    "symbol": "a",
+    "id": "7.2.3-1",
+    "meaning": "The black strand of the bigon with label $(i)$, at the head of the arrow."
+   },
+   {
+    "symbol": "b",
+    "id": "7.2.3-1",
+    "meaning": "The black strand of the bigon with label $(j)$, at the tail of the arrow."
+   }
+  ],
+  "uses": [
+   {
+    "id": "7.2.3-4",
+    "why": "The two signs are the same for all bigons of one arrow, so one twist corrects all of them."
+   },
+   {
+    "id": "7-2",
+    "why": "The number $\\D\\cdot H_{matter}$ depends only on the homotopy class of the disk and adds up under gluing."
+   }
+  ]
+ },
+ "7.3-1": {
+  "topic": "floer",
+  "points": [
+   {
+    "lead": "The same basis on both sides.",
+    "words": "Let $\\Phi$ be the composite",
+    "text": "By Proposition 4.5 the weighted taut diagrams are a basis of the morphisms in KLRW at $\\hbar=0$. By Corollary 7.4 the morphisms between the Lagrangians have a basis of intersection points, one for each weighted taut diagram. The map $\\Phi$ sends each diagram to its intersection point. It is a bijection by construction, so the rest of the proof has to show only that $\\Phi$ respects products.",
+    "lean": {
+     "name": "Coulomb.HbarZeroBasis",
+     "says": "For every quiver and two configurations, the morphisms of KLRW over $\\C[\\eta]$ at $\\hbar=0$ are a free module with the weighted taut diagrams as a basis. It does not matter how a diagram is cut into single dots and pieces with at most one crossing.",
+     "differs": "This is the isomorphism on the left, Proposition 4.5. The isomorphism with the morphisms of the Fukaya category is not part of this code."
+    },
+    "originalWords": {
+     "o7.3-1": "there is a vector space isomorphism"
+    }
+   },
+   {
+    "lead": "What is left to compare.",
+    "words": "isomorphisms of $\\C[\\eta]$-modules",
+    "text": "These isomorphisms compare only the spaces of morphisms. A Fukaya category also has operations $\\mu_k$ with $k$ inputs, and $\\mu_k$ changes the total degree by $2-k$. All intersection points have degree $0$, so an output different from zero is possible only for $k=2$. Hence there is no differential $\\mu_1$, and the product $\\mu_2$ is associative without a correction by $\\mu_3$. It remains to compare this product with the stacking of diagrams.",
+    "lean": {
+     "name": "Coulomb.operation_zero_of_degree",
+     "says": "In a graded complex vector space whose only nonzero part has degree $0$, every element of degree $2-k$ with $k\\ne2$ is zero.",
+     "differs": "This is the argument for one output. That the intersection points have degree $0$ and that $\\mu_k$ has degree $2-k$ are not in the code."
+    },
+    "originalWords": {
+     "o7.3-2": "denote composition in the two categories"
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Why does the bijection $\\Phi$ not finish the proof?",
+    "html": "Because a linear bijection need not respect products. For example, the map $f\\mapsto2f$ on all morphisms is a bijection, but it sends $g\\circ f$ to $2\\,g\\circ f$, while the product of the images is $4\\,g\\circ f$. For $\\Phi$ one has to show that the relations of KLRW and the count of triangles give the same coefficients. This is <a class=\"ref\" href=\"#/7.3-2\">equation (23)</a>."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\Phi",
+    "id": "7.3-1",
+    "meaning": "The linear map that sends a weighted taut diagram to the intersection point with this diagram."
+   },
+   {
+    "symbol": "\\pcal(c_1,c_2)",
+    "id": "4.1-4",
+    "meaning": "The set of weighted taut diagrams from $c_1$ to $c_2$, up to isotopy and triple-point moves."
+   },
+   {
+    "symbol": "\\Fuk_\\eta",
+    "id": "7-4",
+    "meaning": "The category with the objects $\\T_c$ in which each triangle has a factor $\\eta$ for every meeting with the matter divisor."
+   },
+   {
+    "symbol": "\\mu_k",
+    "id": "5.2-2",
+    "meaning": "The operation with $k$ inputs that counts disks with $k+1$ marked points on the boundary."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   }
+  ],
+  "uses": [
+   {
+    "id": "7.1-12",
+    "why": "Corollary 7.4 gives the basis of the morphisms between the Lagrangians."
+   },
+   {
+    "id": "4.2-7",
+    "why": "Proposition 4.5 gives the basis of the morphisms in KLRW at $\\hbar=0$."
+   }
+  ]
+ },
+ "7.3-2": {
+  "topic": "counts",
+  "points": [
+   {
+    "lead": "Why two cases are enough.",
+    "words": "Two cases are enough",
+    "text": "The cases are a taut stack and two elementary diagrams, with one dot or at most one crossing each. By associativity the lower diagram can be multiplied by the elementary factors of the upper one, one at a time. If a stack is not taut, the new crossing forms a bigon with a crossing that can be moved to the top of the lower diagram. Their product has no crossings, so stacking it on the rest is taut.",
+    "lean": {
+     "name": "Coulomb.TestedComposition.unique",
+     "says": "Suppose that two associative products on the free $\\C[\\eta]$-modules of weighted taut diagrams both have the KLRW coefficients for elementary pairs and for taut stacks. Then they agree on all pairs of diagrams.",
+     "differs": "This is the uniqueness in Proposition 4.8. In the text one of the two products is the count of triangles. That this count has the KLRW coefficients for elementary pairs and for taut stacks is shown in Section 7 and is not in this code."
+    },
+    "originalWords": {
+     "o7.3-7": "to the full subcategory"
+    }
+   },
+   {
+    "lead": "The product for a taut stack.",
+    "words": "both sides are equal to it",
+    "text": "A taut stack has no bigon, so in KLRW the product is the stacked diagram with coefficient $1$. A triangle meets the matter divisor once for every removed bigon between black strands joined by an arrow or between a black strand and a red strand of its label (<a class=\"ref\" href=\"#/7.1-2\">Lemma 7.1a</a>). Here there is none, so Proposition 7.2 gives the same diagram without a factor $\\eta$.",
+    "lean": {
+     "name": "Coulomb.TestedComposition.taut",
+     "says": "Suppose that an associative product on the free $\\C[\\eta]$-modules of weighted taut diagrams has the KLRW coefficients for elementary pairs and for taut stacks. Then the product of two diagrams with a taut stack is the stacked diagram, with the dots added.",
+     "differs": "Lean allows any such product and derives the formula from its coefficients. The passage uses the formula for KLRW and for the count of triangles. For the triangles it is Proposition 7.2, which is not in this code."
+    },
+    "originalWords": {
+     "o7.3-3": "is itself taut"
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "How does Proposition 4.8 apply to the Fukaya category?",
+    "html": "Through the bijection $\\Phi$. The proposition compares two products on the same modules, which are spanned by diagrams. The product of the Fukaya category becomes such a product if one sends two diagrams to their intersection points, counts triangles, and reads the outputs again as diagrams. Equation (23) says that this product agrees with the product of KLRW."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\Phi",
+    "id": "7.3-1",
+    "meaning": "The linear map that sends a weighted taut diagram to the intersection point with this diagram."
+   },
+   {
+    "symbol": "D_{12}",
+    "id": "5.4-2",
+    "meaning": "The diagram of the first factor, from $c_1$ to $c_2$. It is the lower part of the stacked diagram."
+   },
+   {
+    "symbol": "D_{23}",
+    "id": "5.4-2",
+    "meaning": "The diagram of the second factor, from $c_2$ to $c_3$. It is the upper part of the stacked diagram."
+   },
+   {
+    "symbol": "\\mathrm{concat}(D_{23},D_{12})",
+    "id": "4.1-2",
+    "meaning": "The diagram $D_{23}$ stacked on top of $D_{12}$."
+   },
+   {
+    "symbol": "\\circ_{KLRW}",
+    "id": "7.3-2",
+    "meaning": "The composition in KLRW at $\\hbar=0$: diagrams are stacked and simplified by the relations."
+   },
+   {
+    "symbol": "\\circ_{Fuk}",
+    "id": "7.3-2",
+    "meaning": "The composition in the Fukaya category, given by the count of triangles."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   }
+  ],
+  "uses": [
+   {
+    "id": "4.3-5",
+    "why": "Proposition 4.8 says that a product is determined by elementary pairs and taut stacks."
+   },
+   {
+    "id": "7.1-6",
+    "why": "Proposition 7.2 computes the product in the Fukaya category for a taut stack."
+   }
+  ]
+ },
+ "7.3-3": {
+  "topic": "gradings",
+  "points": [
+   {
+    "lead": "Why there is exactly one bigon.",
+    "words": "each has one crossing, of the same strands $a$ and $b$",
+    "text": "An elementary diagram is either a single dot on vertical strands or a diagram without dots with at most one crossing. If one of the two diagrams has no crossing, their stack is taut, and for a taut stack equation (23) already holds. If the stack is not taut, two lifts cross twice. There are only two crossings in total, one in each diagram, so both belong to these two strands, and the strands form one bigon.",
+    "lean": {
+     "name": "Coulomb.Gen",
+     "says": "The elementary diagrams: vertical strands with one dot on one black strand, or a diagram without dots that has at most one crossing of any type.",
+     "differs": "The definition agrees with that of the text. Lean uses these diagrams as the generators of KLRW. The conclusion about the bigon is drawn only in the text."
+    },
+    "originalWords": {
+     "o7.3-4": "are elementary weighted strands diagram",
+     "o7.3-5": "has all vertical strands"
+    }
+   },
+   {
+    "lead": "The three products in the Fukaya category.",
+    "words": "so is the right side",
+    "text": "For equal labels the two black points would meet at a point of the triangle. This would lie on the root divisor, which is removed, so the product is $0$. For a red strand of the same label one triangle exists, with a zero of $u$ on $a$. For an arrow there are two, with the zero on $a$ or on $b$. Each meets the matter divisor once, which gives $\\eta$.",
+    "lean": {
+     "name": "Coulomb.stage2Coeff",
+     "says": "The coefficients of a product of weighted diagrams at $\\hbar=0$ and $\\eta=1$. They are zero if a bigon between equal labels is removed. Otherwise a bigon with a red strand of the same label gives a dot, and one across an arrow a difference.",
+     "differs": "For one bigon these are the values $q_{ab}$ in the text. Lean defines the coefficients for any number of bigons. That the triangles have these counts is the separate statement `Coulomb.Stage2`, which has no proof in Lean."
+    },
+    "originalWords": {
+     "o7.3-6": "shows that the KLRW composition coincide"
+    }
+   },
+   {
+    "lead": "Pairs of strands that do not interact.",
+    "words": "If not, $q_{ab}=1$",
+    "text": "These are two black strands whose labels are different and not joined by an arrow, and a black strand with a red strand of a different label. The two positions do coincide at a point of the triangle. But such coincidences are not among the hyperplanes of <a class=\"ref\" href=\"#/1.1.1-2\">Definition 1.1</a>, so no coordinate $u$ has a zero or a pole there. The product therefore gets no dot and no factor $\\eta$.",
+    "lean": {
+     "name": "Coulomb.DiskData.AtPoint.matterFn_eq_zero_iff",
+     "says": "Take a point of a disk where no black point equals a red point of its vertex and no two black points joined by an arrow are equal. There the function that defines the matter divisor is not zero. The converse also holds.",
+     "differs": "So a meeting of two points that do not interact does not count, as in the passage. The code is about this function only and not about the number of triangles."
+    }
+   },
+   {
+    "lead": "From diagrams to all morphisms.",
+    "words": "Hence $c\\mapsto\\T_c$ is a functor",
+    "text": "Equation (23) now holds for all pairs of weighted taut diagrams. These are bases, and both products are bilinear over $\\C[\\eta]$, so $\\Phi$ respects the product of any two morphisms. It also preserves identities. Since $\\Phi$ is surjective, every endomorphism of $\\T_c$ is $\\Phi(f)$ for some $f$. Its product with $\\Phi(\\mathrm{id}_c)$ is $\\Phi(f\\circ\\mathrm{id}_c)=\\Phi(f)$, so $\\Phi(\\mathrm{id}_c)$ is the identity of $\\T_c$.",
+    "lean": {
+     "name": "Coulomb.IsWrappedModel.homEquiv_id",
+     "says": "Let two categories have morphisms and products given by the same intersection points and the same signed counts of triangles. Then the bijection between their morphisms sends identities to identities.",
+     "differs": "The proof in Lean also uses that a surjective map that respects products sends identities to identities. Lean assumes that both categories are described by triangles. In the text one of them is KLRW, and this description is what the proof has shown."
+    }
+   }
+  ],
+  "rows": [
+   {
+    "q": "Does this proof use Remark 1.7a?",
+    "html": "No. <a class=\"ref\" href=\"#/1.2-8\">Remark 1.7a</a>(1) concerns disks that meet the root divisor, and at $\\hbar=0$ these are not counted. Remark 1.7a(2) compares the category of the Lagrangians $\\T_c$ with the usual partially wrapped Fukaya category. Theorem 7.1 is about the category that is defined by the counts, so it does not need this comparison."
+   },
+   {
+    "q": "Is a crossing of two strands that do not interact invertible?",
+    "html": "Yes. Let $X$ be a diagram whose only crossing is of two strands that do not interact, and let $X^{-1}$ be its reverse. Both ways of stacking them give one bigon with the value $1$, and straightening leaves the vertical strands. So the two products are identities, and the two configurations are isomorphic objects. For two labels joined by an arrow the same products are $\\eta$ times a difference of dots, so the reverse is not an inverse."
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "q_{ab}",
+    "id": "4.1-10",
+    "meaning": "The value that replaces a bigon between the strands $a$ and $b$ when $\\hbar=0$."
+   },
+   {
+    "symbol": "a",
+    "id": "7.3-3",
+    "meaning": "One of the two strands that form the bigon. For an arrow it is the strand at the head."
+   },
+   {
+    "symbol": "b",
+    "id": "7.3-3",
+    "meaning": "The other strand of the bigon, black or red. For an arrow it is the strand at the tail."
+   },
+   {
+    "symbol": "E",
+    "id": "7.2-1",
+    "meaning": "The diagram without crossings and dots that is left when the bigon is straightened."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1.2-4",
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
+   },
+   {
+    "symbol": "H_{matter}",
+    "id": "7-2",
+    "meaning": "The matter divisor, where a black point meets a red point of its vertex or a black point across an arrow."
+   },
+   {
+    "symbol": "c",
+    "id": "1-3",
+    "meaning": "A configuration of black points: distinct points on the circle, away from the red points, $d_i$ of them labelled $i$."
+   },
+   {
+    "symbol": "\\T_c",
+    "id": "1.2-1",
+    "meaning": "The Lagrangian of the configuration $c$: a product of rays, with each $y$ at the angle of its black point and each $u$ positive."
+   },
+   {
+    "symbol": "\\Phi",
+    "id": "7.3-1",
+    "meaning": "The linear map that sends a weighted taut diagram to the intersection point with this diagram."
+   }
+  ],
+  "uses": [
+   {
+    "id": "4.1-10",
+    "why": "The value $q_{ab}$ of a bigon is defined there for all pairs of labels."
+   },
+   {
+    "id": "7.2-1",
+    "why": "Section 7.2 computes the products of two crossings that form a bigon in the Fukaya category."
+   },
+   {
+    "id": "5.4-2",
+    "why": "Proposition 5.11 counts the triangles that avoid both divisors."
+   },
+   {
+    "id": "7.1-2",
+    "why": "Lemma 7.1a(2) says how often a triangle meets the matter divisor."
+   },
+   {
+    "id": "7.3-1",
+    "why": "The maps $\\Phi$ are bijections on the spaces of morphisms."
+   },
+   {
+    "id": "7.3-2",
+    "why": "The comparison of products is reduced to taut stacks and pairs of elementary diagrams."
+   }
+  ]
+ }
+}

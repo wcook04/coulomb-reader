@@ -1,0 +1,30 @@
+{
+ "name": "crossing-to-top",
+ "alt": "Two diagrams of the same three strands. On the left the circled crossing of a and b is the lowest of three crossings; on the right, after a triple-point move, it is the highest.",
+ "steps": [
+  {
+   "text": "The labels $a$ and $b$ stand at both ends of two strands. At the top $a$ and $b$ are next to each other, and the third strand, without a label, ends to their left.",
+   "light": [
+    "ink"
+   ]
+  },
+  {
+   "text": "The circle marks the crossing of $a$ and $b$. In the diagram on the left it is the lowest of the three crossings, and the third strand crosses $b$ and then $a$ above it.",
+   "light": [
+    "mark"
+   ]
+  },
+  {
+   "text": "The three strands bound a triangle that no other strand meets. A triple-point move takes $a$ across the crossing of $b$ and the third strand, and the ends of the strands stay fixed.",
+   "light": [
+    "ink"
+   ]
+  },
+  {
+   "text": "On the right the circled crossing is the highest one. Part (2) of the lemma states that this can be reached in every taut diagram when no lift of a strand ends between the lifts of $a$ and $b$ at the top. The proof of part (3) uses it to remove one crossing at a time.",
+   "light": [
+    "mark"
+   ]
+  }
+ ]
+}

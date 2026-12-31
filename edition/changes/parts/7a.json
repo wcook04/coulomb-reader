@@ -1,0 +1,705 @@
+{
+ "7-1": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "An opening that says what the section proves, from what, and where it is used."
+ },
+ "7-2": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "Recalls the terms of Section 4.1 that every statement of this section uses."
+ },
+ "7-3": {
+  "from": [
+   "o7-1"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The condition $j\\ne j'$, which the paper leaves to the reader, is written out. $T_o$ is the complement of the root hyperplanes only. The set that Section 2.4 of the paper calls $T_o$ is written $T_{\\le1}$ in this edition. The difference between $T_o$ and $T_O$ is stated in words."
+ },
+ "7-4": {
+  "from": [
+   "o7-2"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The number $\\mathcal D\\cdot H_{matter}$ is defined, by the function that cuts out the matter divisor."
+ },
+ "7-5": {
+  "from": [
+   "o7-2"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The reason why the weights $\\eta^{\\mathcal D\\cdot H_{matter}}$ are non-negative powers and are compatible with the $A_\\infty$ relations. The passage also says where the signs of the disks are chosen."
+ },
+ "7-6": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Shows that limits of disks do not meet the removed root divisor. This step is added."
+ },
+ "7-7": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "Recalls the Lagrangians, their order, and how an intersection point gives a diagram with weights."
+ },
+ "7-8": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Added: which category the theorem is about, with the wrappings of Section 5.3, and which bound the comparison with the category of Ganatra, Pardon and Shende would need. The known result on products is named, with the reason why it does not apply."
+ },
+ "7-9": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Added: disks stay in a compact part of $\\mathcal Y_o$ if the Lagrangians are wrapped far enough apart. The passage also says what is not proved here about the Lagrangian condition."
+ },
+ "7-10": {
+  "from": [
+   "o7-3"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "States the smoothness assumption, says why degrees are defined on $\\mathcal Y_o$, and says what fully faithful means here."
+ },
+ "7-11": {
+  "from": [
+   "o7-4"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The assumption of Theorem 1.7 that $\\mathcal M^\\times(\\Gamma,\\vec d)$ is smooth is repeated in the statement. It is a condition: for an oriented cycle of three vertices with $\\vec d=(1,1,1)$ the space is not smooth. The subscript $Q$, which stands for the quiver, is omitted, and the ring $\\mathbb C[\\eta]$ is named."
+ },
+ "7.1-1": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "Introduces the example."
+ },
+ "7.1-2": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "Three explicit curves for one black point and one red point. They are used for one product here and for one in Section 7.2.2."
+ },
+ "7.1-3": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "Checks that the curves of the example are allowed wrappings."
+ },
+ "7.1-4": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The triangle of a taut concatenation, with its corners. It does not cover the red point."
+ },
+ "7.1-5": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The output of this triangle."
+ },
+ "7.1-6": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "Explains the order of the argument, first the base direction and then the fiber direction, and names the marked points and arcs of the disk as in Section 5.2."
+ },
+ "7.1-7": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Collects what is known about every holomorphic triangle in $\\mathcal Y_o$. Proposition 7.2 and Sections 7.2.1 and 7.2.2 use it."
+ },
+ "7.1-8": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says why products whose disks meet the matter divisor more than once need no separate count."
+ },
+ "7.1-9": {
+  "from": [
+   "o7.1-2"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The argument of Lemma 5.3, to which the paper refers, determines the base map only. It is written out for this part."
+ },
+ "7.1-10": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Bigons and intersections with the matter divisor, first half: one pair of lifts and the three signs that decide whether they cross twice."
+ },
+ "7.1-11": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Second half: the winding number gives one simple zero or none, by the proofs of Lemmas 5.7 and 5.8."
+ },
+ "7.1-12": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The weight of the output, first half: the loops that define the weights."
+ },
+ "7.1-13": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The weight of the output, second half: the argument principle."
+ },
+ "7.1-14": {
+  "from": [
+   "o7.1-1"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The set of each diagram is named, and the weights of $D_{13}$ are stated."
+ },
+ "7.1-15": {
+  "from": [
+   "o7.1-2"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "In $\\mathcal Y_o$ a disk may meet $H_{matter}$, so Lemma 5.3 does not apply to the functions $u$ directly. This step shows that a taut concatenation excludes such disks."
+ },
+ "7.1-16": {
+  "from": [
+   "o7.1-2"
+  ],
+  "kinds": [
+   "reworded",
+   "added step",
+   "reference made exact"
+  ],
+  "why": "Uniqueness of the disk now follows from Proposition 5.11 in the smaller space. The coefficient is $\\eta^0=1$. The printed reference `the argument in 5.3' is to Lemma 5.3, which is used in Lemma 7.1b. The conditions of Proposition 5.11 are stated in words."
+ },
+ "7.1-17": {
+  "from": [],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "A connecting sentence."
+ },
+ "7.1-18": {
+  "from": [
+   "o7.1-3"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The identity diagram is described."
+ },
+ "7.1-19": {
+  "from": [
+   "o7.1-4"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The proposition that is applied is named."
+ },
+ "7.1-20": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "Defines the continuation map and the continuation element."
+ },
+ "7.1-21": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Added: the continuation element is the point of the identity diagram. Corollary 7.4 uses this."
+ },
+ "7.1-22": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Functions without zeros on $\\mathcal Y_o$ give degrees that vanish on the continuation element."
+ },
+ "7.1-23": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The degrees exclude crossings and weights."
+ },
+ "7.1-24": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The degrees exclude a cyclic shift of the strands, so only the identity diagram remains."
+ },
+ "7.1-25": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The point of the identity diagram exists for every positive isotopy, and the output is this point."
+ },
+ "7.1-26": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The continuation element carries no power of $\\eta$, because the function that cuts out the matter divisor does not turn along the path of the identity diagram."
+ },
+ "7.1-27": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The coefficient of the continuation element, first half: the isotopy is deformed to a linear one."
+ },
+ "7.1-28": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The coefficient of the continuation element, second half: the linear isotopy is cut into short parts, whose continuation elements are multiplied. The intermediate complexes can have points of degree $1$, and the passage says why this does no harm."
+ },
+ "7.1-29": {
+  "from": [
+   "o7.1-5"
+  ],
+  "kinds": [
+   "correction"
+  ],
+  "why": "The paper prints $\\mathbb C\\mathcal P(c_1,c_2)$, a misprint for $\\mathbb C[\\eta]\\cdot\\mathcal P(c_1,c_2)$: the category is defined over $\\mathbb C[\\eta]$, and Proposition 4.5 gives this module for KLRW."
+ },
+ "7.1-30": {
+  "from": [
+   "o7.1-6"
+  ],
+  "kinds": [
+   "reworded",
+   "correction",
+   "added step"
+  ],
+  "why": "The coefficients are $\\mathbb C[\\eta]$, as in the corollary; the paper prints $\\mathbb C$. The reason why the differential vanishes is added. As in the paper, one wrapping gives some of the diagrams, and all of them occur after enough wrapping."
+ },
+ "7.2-1": {
+  "from": [
+   "o7.2-1"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Names the two diagrams and the straightened diagram that all three cases use."
+ },
+ "7.2-2": {
+  "from": [
+   "o7.2-1"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The three results at one place."
+ },
+ "7.2.1-1": {
+  "from": [
+   "o7.2.1-1"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The printed drawing of the relation is replaced by a formula. The proof says which triangle is the only candidate and why it does not lie in the space."
+ },
+ "7.2.1-2": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "Points to the smallest case, which is computed in Section 5.2."
+ },
+ "7.2.2-1": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "Says what is computed and how the dot arises."
+ },
+ "7.2.2-2": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The triangle that covers the red point once, with its corners."
+ },
+ "7.2.2-3": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The triangle covers the red point exactly once."
+ },
+ "7.2.2-4": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The output of the triangle and its position on the curves in $\\mathbb C^*_u$."
+ },
+ "7.2.2-5": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The boundary of the disk in $\\mathbb C_u$, written out. It is used at the end of the proof of Lemma 7.4b."
+ },
+ "7.2.2-6": {
+  "from": [
+   "o7.2.2-5"
+  ],
+  "kinds": [
+   "example added",
+   "added step"
+  ],
+  "why": "Explains how the two corners give two parameters. The angles are greater than $\\pi$; they are the `obtuse' angles of the paper. The passage says that the slits are a picture and that the proof is that of Lemma 7.4b."
+ },
+ "7.2.2-7": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The relation in the smallest case."
+ },
+ "7.2.2-8": {
+  "from": [],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Says what to look at in the figure and what it shows. Its curves differ from those of the example."
+ },
+ "7.2.2-9": {
+  "from": [
+   "o7.2.2-1"
+  ],
+  "kinds": [
+   "figure redrawn",
+   "correction"
+  ],
+  "why": "In the printed panel (b) the labels $2$ and $3$ are exchanged with respect to the text and to panel (c). The printed panel (a) shows relation (c) of Figure 1 without its factor $\\eta$, which is added here."
+ },
+ "7.2.2-10": {
+  "from": [
+   "o7.2.2-2"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The paper gives the point $3$ the winding number $1$; here this is its weight, which counts clockwise turns as in Section 5.3 of this edition. The sides of the marked point are described on the lifts to the universal cover."
+ },
+ "7.2.2-11": {
+  "from": [
+   "o7.2.2-3"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Introduces the lemma."
+ },
+ "7.2.2-12": {
+  "from": [
+   "o7.2.2-5"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The paper says that a more careful analysis gives a bijection. This lemma states the bijection. Section 7.2.3 uses it as well."
+ },
+ "7.2.2-13": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. The plan of its nine steps."
+ },
+ "7.2.2-14": {
+  "from": [
+   "o7.2.2-5"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. The total change of the argument of $u$ along the boundary fixes the output."
+ },
+ "7.2.2-15": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. The zero is divided out, and a boundary problem for a function $\\varphi$ remains."
+ },
+ "7.2.2-16": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. A maximum principle for functions with boundary values in a double cone. Steps 3, 4 and 5 use it."
+ },
+ "7.2.2-17": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. The function that proves this maximum principle."
+ },
+ "7.2.2-18": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. The conclusion of the maximum principle."
+ },
+ "7.2.2-19": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. Uniqueness, first half: the logarithm of the difference of two solutions is defined."
+ },
+ "7.2.2-20": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. A formula for functions on a half-strip, used in Steps 3 and 6."
+ },
+ "7.2.2-21": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. Uniqueness, second half: the behavior at the output corner gives a contradiction."
+ },
+ "7.2.2-22": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. The linearized problem is an isomorphism, so solutions persist under small changes."
+ },
+ "7.2.2-23": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. Compactness: the setting and the bound on the imaginary parts."
+ },
+ "7.2.2-24": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. Compactness: rescaling where the derivatives are large."
+ },
+ "7.2.2-25": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. Compactness: the limit is defined on the half-plane, with its boundary on one curve."
+ },
+ "7.2.2-26": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. Compactness: the derivative of the limit has values in a cone."
+ },
+ "7.2.2-27": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. Compactness: such a limit does not exist, so the derivatives are bounded."
+ },
+ "7.2.2-28": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. Compactness: the strip formula at the three corners."
+ },
+ "7.2.2-29": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. Compactness: the solutions are bounded at the output corner and away from the corners."
+ },
+ "7.2.2-30": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. Compactness: the solutions are bounded at the two input corners, where the signs are opposite."
+ },
+ "7.2.2-31": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. Compactness: a subsequence converges away from the corners."
+ },
+ "7.2.2-32": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. Compactness: the limit has the right corners."
+ },
+ "7.2.2-33": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. Openness and closedness reduce existence to one case."
+ },
+ "7.2.2-34": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. The conditions on the three curves are convex for fixed corners."
+ },
+ "7.2.2-35": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. The deformation, with the function that keeps the curves constant at the ends."
+ },
+ "7.2.2-36": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. The deformation ends at the curves of the smallest case, where the solution is a Riemann map."
+ },
+ "7.2.2-37": {
+  "from": [
+   "o7.2.2-2",
+   "o7.2.2-5"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The result of the section as a statement, for any number of strands. The weight $\\eta$ is part of it."
+ },
+ "7.2.2-38": {
+  "from": [
+   "o7.2.2-4"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The base direction. It is added that the other strands contribute no zeros."
+ },
+ "7.2.2-39": {
+  "from": [
+   "o7.2.2-4"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The map to the base exists: no root hyperplane is met, and the matter hyperplanes are met as claimed."
+ },
+ "7.2.2-40": {
+  "from": [
+   "o7.2.2-4",
+   "o7.2.2-5"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The fiber direction. It shows that no other output occurs."
+ },
+ "7.2.2-41": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The disk is regular: the linearized problem splits into the problems in the base and in the fiber."
+ },
+ "7.2.2-42": {
+  "from": [
+   "o7.2.2-3",
+   "o7.2.2-4"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The moduli space of the paper, with the reason for its dimension. The spaces of maps are defined, and the passage says that they restate the proposition."
+ },
+ "7.2.2-43": {
+  "from": [
+   "o7.2.2-4"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The fiber product of the paper."
+ },
+ "7.2.2-44": {
+  "from": [
+   "o7.2.2-5"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The two degrees of freedom come from the corners $2$ and $3$. Their interior angles, the `obtuse' angles of the paper, are greater than $\\pi$, and the text says so. The bijection is Lemma 7.4b."
+ },
+ "7.2.2-45": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The count determines the product up to a sign. The passage names the choice that fixes the sign for each red point; the proof is in Section 7.2.3."
+ }
+}

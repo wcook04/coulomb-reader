@@ -1,0 +1,720 @@
+{
+ "4-1": {
+  "from": [
+   "o4-1",
+   "o4-9"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Announces the three cases at the start and names the statement by which each later section recognizes the category. The printed text announces the cases at three places.",
+  "full": [
+   "4-1"
+  ]
+ },
+ "4.1-1": {
+  "from": [
+   "o4-4"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The configurations are written $F$ and $c$, as in Section 1 and in the rest of the paper, in place of $R$ and $B$.",
+  "full": [
+   "4.1-2"
+  ]
+ },
+ "4.1-2": {
+  "from": [
+   "o4-2",
+   "o4-3",
+   "o4-5",
+   "o4-6",
+   "o4-7",
+   "o4-8"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The configurations are written $F$ and $c$ in place of $R$ and $B$, and $\\Gamma$ is the quiver without framing, as in Section 1. The category is called $\\mathbb C[\\hbar,\\eta]$-linear, since it is defined over this ring; the paper calls the morphism spaces vector spaces. The stacked diagram and the morphism that it represents have two notations.",
+  "full": [
+   "4.1-1",
+   "4.1-3",
+   "4.1-4",
+   "4.1-5"
+  ]
+ },
+ "4.1-3": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "Defines a bigon, its removal and the triple-point move. The definitions of taut diagrams and of the straightening use them.",
+  "full": [
+   "4.1-6"
+  ]
+ },
+ "4.1-4": {
+  "from": [
+   "o4-10"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "A weight is an integer and is given to black strands only, since it is a number of dots. $\\mathcal P(c_1,c_2)$ is the set of all equivalence classes. `Isotopic modulo braid relation' is written as isotopies and triple-point moves, and `taut strands diagram' is shortened to `taut diagram', the term of the later sections.",
+  "full": [
+   "4.1-7",
+   "4.1-8"
+  ]
+ },
+ "4.1-5": {
+  "from": [],
+  "kinds": [
+   "definition added",
+   "example added"
+  ],
+  "why": "Defines the number of crossings $n_{ab}$, the number $m_{ab}$ that the ends of the lifts force, and the class of a diagram, on which $m_{ab}$ depends. On a cylinder two strands can cross twice without a bigon.",
+  "full": [
+   "4.1-9",
+   "4.1-10",
+   "4.1-11",
+   "4.1-12"
+  ]
+ },
+ "4.1-6": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "States the facts that the printed proofs use: a taut diagram has the least number of crossings for every pair of strands, every diagram can be straightened, a crossing can be moved to the top, and a taut diagram is determined by its class.",
+  "full": [
+   "4.1-13",
+   "4.1-23"
+  ]
+ },
+ "4.1-7": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The reason for the criterion in Lemma~\\ref{l:exchange}.",
+  "full": [
+   "4.1-14",
+   "4.1-15"
+  ]
+ },
+ "4.1-8": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The reasons for Lemma~\\ref{l:exchange}(1) to (3). The printed proof of Proposition~\\ref{p: KLRW h=0 recog} uses part (2) as `by braid isotopy, we may move the bigon to the top'.",
+  "full": [
+   "4.1-16",
+   "4.1-17",
+   "4.1-18",
+   "4.1-19",
+   "4.1-20",
+   "4.1-21",
+   "4.1-22",
+   "4.1-24",
+   "4.1-25",
+   "4.1-26",
+   "4.1-27",
+   "4.1-28",
+   "4.1-29"
+  ]
+ },
+ "4.1-9": {
+  "from": [
+   "o4-11"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Defines the straightening, which Lemma~\\ref{lm: KLRW composition hbar eta all zero} uses, and the taut concatenation as the case in which nothing is removed. The term `taut decomposition' is not used later. The number $k_{ab}$ counts the bigons that are removed.",
+  "full": [
+   "4.1-30",
+   "4.2-10",
+   "4.2-19"
+  ]
+ },
+ "4.1-10": {
+  "from": [
+   "o4-9"
+  ],
+  "kinds": [
+   "definition added",
+   "reworded",
+   "added step"
+  ],
+  "why": "Defines $\\mathrm{KLRW}_{\\hbar=0}$ and says why an equivalence class of weighted taut diagrams gives one morphism. Collects the values of the bigons in relations (a), (b) and (c), and the value $1$ for the pairs that Figure~\\ref{fig:KLRW} does not list.",
+  "full": [
+   "4.1-31",
+   "4.1-32",
+   "4.2-1"
+  ]
+ },
+ "4.2-1": {
+  "from": [
+   "o4-12"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The isomorphism is described in words.",
+  "full": [
+   "4.2-15"
+  ]
+ },
+ "4.2-2": {
+  "from": [
+   "o4-13"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The printed argument, with the reason why the straightening ends. It is written over $\\mathbb C[\\eta]$, so that Proposition~\\ref{stage2:KRLW has basis} follows from the same proof.",
+  "full": [
+   "4.2-16"
+  ]
+ },
+ "4.2-3": {
+  "from": [
+   "o4-13"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The printed proof shows that the weighted taut diagrams span. Their linear independence is added, by a map that is checked on the relations.",
+  "full": [
+   "4.2-8",
+   "4.2-9",
+   "4.2-12",
+   "4.2-13",
+   "4.2-14",
+   "4.2-17"
+  ]
+ },
+ "4.2-4": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "States the composition for $\\hbar=0$ as a formula. Lemma~\\ref{lm: KLRW composition hbar eta all zero} and the proof of Proposition~\\ref{p: KLRW h=0 recog} use it.",
+  "full": [
+   "4.2-2",
+   "4.2-3",
+   "4.2-4",
+   "4.2-5",
+   "4.2-6",
+   "4.2-7",
+   "4.2-11",
+   "4.2-23"
+  ]
+ },
+ "4.2-5": {
+  "from": [
+   "o4-14"
+  ],
+  "kinds": [
+   "correction",
+   "reworded"
+  ],
+  "why": "The three conditions have to hold together. The printed text says `if and only if one of the following happens'. For two black strands of one label and $D_{12}=D_{23}$ a single crossing, conditions (2) and (3) hold and the product is $0$ by relation (a). Condition (2) is stated for both directions of the arrow.",
+  "full": [
+   "4.2-18",
+   "4.2-19"
+  ]
+ },
+ "4.2-6": {
+  "from": [
+   "o4-15"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The printed proof refers to the relations. The proof now uses the composition formula, and Proposition~\\ref{taut strands at zero} for $D_{13}\\neq0$.",
+  "full": [
+   "4.2-20"
+  ]
+ },
+ "4.2-7": {
+  "from": [
+   "o4-16",
+   "o4-17"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The isomorphism is one of $\\mathbb C[\\eta]$-modules; the paper states it as one of vector spaces. The printed proof shows that the diagrams span and that equivalent diagrams are equal. Linear independence over $\\mathbb C[\\eta]$ is contained in the proof of Proposition~\\ref{taut strands at zero}.",
+  "full": [
+   "4.2-21",
+   "4.2-22"
+  ]
+ },
+ "4.3-1": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says what the elementary diagrams are for: with the taut concatenations, their products determine the category for $\\hbar=0$.",
+  "full": [
+   "4.3-1"
+  ]
+ },
+ "4.3-2": {
+  "from": [
+   "o4-18"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "`At most one crossing of any type' is written as at most one crossing. The proof of Proposition~\\ref{p: KLRW h=0 recog} uses this meaning.",
+  "full": [
+   "4.3-1",
+   "4.3-2"
+  ]
+ },
+ "4.3-3": {
+  "from": [
+   "o4-19",
+   "o4-20",
+   "o4-21"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Elementary diagrams are elements of $\\mathcal P(c,c')$, which identifies the two kinds of elementary diagrams of the paper. The morphism spaces are free modules. The index $i$ in the product is written $l$, because $i$ is a vertex.",
+  "full": [
+   "4.3-3",
+   "4.3-4",
+   "4.3-5"
+  ]
+ },
+ "4.3-4": {
+  "from": [
+   "o4-20",
+   "o4-22"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The surjectivity is a statement of the paper. The reason and the place where the functor is used are added.",
+  "full": [
+   "4.3-6"
+  ]
+ },
+ "4.3-5": {
+  "from": [
+   "o4-23"
+  ],
+  "kinds": [
+   "correction",
+   "reworded"
+  ],
+  "why": "$\\mathcal A$ is stated to be $\\mathbb C[\\eta]$-linear, because the proof takes coefficients out of its composition. In (2), $\\mathrm{concat}(D_{12},D_{23})$ is printed; here it is $\\mathrm{concat}(D_{23},D_{12})$, with the upper diagram first, as in the rest of the section. The conclusion is stated as the isomorphism that the proof gives.",
+  "full": [
+   "4.3-7"
+  ]
+ },
+ "4.3-6": {
+  "from": [
+   "o4-24",
+   "o4-25"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Shows that the two strands of the bigon already cross in $D_{12}$, and moves this crossing to the top by Lemma~\\ref{l:exchange}(2). The weights are placed in the lower part, so that $D_{42}$ is elementary. The coefficients are written $r_\\nu$, because $c_1,c_2,\\dots$ are configurations. The case in which $D_{12}$ is elementary is omitted, because the induction does not use it.",
+  "full": [
+   "4.3-8",
+   "4.3-9",
+   "4.3-10",
+   "4.3-11",
+   "4.3-12"
+  ]
+ },
+ "4.3-7": {
+  "from": [
+   "o4-26"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The base of the induction is added. A diagram without crossings can have any weights and need not be elementary, so Step 1 does not cover it. All weights are placed in the upper part, so that $D_{24}$ is elementary.",
+  "full": [
+   "4.3-13",
+   "4.3-14",
+   "4.3-15"
+  ]
+ },
+ "4.4-1": {
+  "from": [
+   "o4-27",
+   "o4-28"
+  ],
+  "kinds": [
+   "reworded",
+   "added step",
+   "definition added"
+  ],
+  "why": "Says at the start that the filtration reduces the general case to $\\hbar=0$. Adds the reason for the definition of $\\mathrm{cross}(D)$: every term with $\\hbar$ in Figure~\\ref{fig:KLRW} has one crossing of equal labels fewer than the other terms of its relation. The notation $\\tau_k$, $y_k$ for crossings and dots by position is added, with relations (a), (f) and (g) as formulas; the proofs of Proposition~\\ref{p:basis-hbar} and Lemma~\\ref{lm: short-cut} use it.",
+  "full": [
+   "4.4-1",
+   "4.4-2",
+   "4.4-3",
+   "4.4-4",
+   "4.4-5"
+  ]
+ },
+ "4.4-2": {
+  "from": [
+   "o4-29"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The span is stated to be over $\\mathbb C[\\hbar,\\eta]$, the ring over which the category is defined; the paper says subspace. The ring matters: with the span over $\\mathbb C$ the element $\\hbar\\cdot 1_c$ would lie in no $\\mathcal F_k$ when there is one black strand and no red point.",
+  "full": [
+   "4.4-10"
+  ]
+ },
+ "4.4-3": {
+  "from": [
+   "o4-30",
+   "o4-31"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The reason, which is the printed proof, stands in the statement.",
+  "full": [
+   "4.4-11",
+   "4.4-12"
+  ]
+ },
+ "4.4-4": {
+  "from": [
+   "o4-32"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Since $\\mathcal P(c_1,c_2)$ is a set, $\\mathcal P_k$ is written as a subset; the paper writes it as a subspace. When $\\hbar$ is not set to $0$, equivalent taut diagrams can be different morphisms, so one diagram is chosen in each class.",
+  "full": [
+   "4.4-13",
+   "4.4-14"
+  ]
+ },
+ "4.4-5": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The basis theorem over $\\mathbb C[\\hbar,\\eta]$. The printed proof of Lemma~\\ref{lm:GrKLRW} uses it in the sentence that begins with `One can check'.",
+  "full": [
+   "4.4-15"
+  ]
+ },
+ "4.4-6": {
+  "from": [
+   "o4-34"
+  ],
+  "kinds": [
+   "added step",
+   "reworded"
+  ],
+  "why": "The first sentence of the printed proof of Lemma~\\ref{lm:GrKLRW}, that every diagram is a combination of taut diagrams, with the induction.",
+  "full": [
+   "4.4-16",
+   "4.4-17"
+  ]
+ },
+ "4.4-7": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Defines a category in which the classes of diagrams are independent by definition, so that the taut diagrams will be seen to be linearly independent.",
+  "full": [
+   "4.4-18",
+   "4.4-19"
+  ]
+ },
+ "4.4-8": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Gives the images of the dots and crossings under the functor, and the formula behind the correction terms in (d) and (e).",
+  "full": [
+   "4.4-6",
+   "4.4-7",
+   "4.4-8",
+   "4.4-9",
+   "4.4-20",
+   "4.4-21",
+   "4.4-22",
+   "4.4-23",
+   "4.4-24",
+   "4.4-25",
+   "4.4-26",
+   "4.4-27",
+   "4.4-28",
+   "4.4-29",
+   "4.4-30",
+   "4.4-31",
+   "4.4-32",
+   "4.4-33",
+   "4.4-34"
+  ]
+ },
+ "4.4-9": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Deduces linear independence from the terms with the most crossings of equal labels.",
+  "full": [
+   "4.4-35",
+   "4.4-36",
+   "4.4-37"
+  ]
+ },
+ "4.4-10": {
+  "from": [
+   "o4-33"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Defines the graded piece, and says what the isomorphism does to a diagram.",
+  "full": [
+   "4.4-38"
+  ]
+ },
+ "4.4-11": {
+  "from": [
+   "o4-34"
+  ],
+  "kinds": [
+   "added step",
+   "reworded"
+  ],
+  "why": "The printed proof leaves to the reader that $\\Phi_k$ is well defined. This follows from the basis over $\\mathbb C[\\hbar,\\eta]$.",
+  "full": [
+   "4.4-39",
+   "4.4-40"
+  ]
+ },
+ "4.4-12": {
+  "from": [
+   "o4-35"
+  ],
+  "kinds": [
+   "definition added",
+   "added step"
+  ],
+  "why": "Defines the associated graded category, which hypothesis (3) of Proposition~\\ref{p: KLRW recog} refers to, and identifies it. Part (2) is the statement on zero-divisors that the proof of the main theorem uses.",
+  "full": [
+   "4.4-41",
+   "4.4-42",
+   "4.4-43"
+  ]
+ },
+ "4.4-13": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of part (1).",
+  "full": [
+   "4.4-44"
+  ]
+ },
+ "4.4-14": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of part (2) for the associated graded category.",
+  "full": [
+   "4.4-46",
+   "4.4-47"
+  ]
+ },
+ "4.4-15": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of part (2) for KLRW, by comparison of leading terms. It is written for every filtered category, because the proof of the main theorem uses the same fact for the category to which Lemma~\\ref{lm: short-cut} is applied.",
+  "full": [
+   "4.4-45",
+   "4.5-4",
+   "4.5-5",
+   "4.5-27"
+  ]
+ },
+ "4.5-1": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says what the section compares, before the lemma that makes it possible.",
+  "full": [
+   "4.5-1"
+  ]
+ },
+ "4.5-2": {
+  "from": [
+   "o4-36"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Says that $R$ is a commutative ring, that the functor is $R$-linear, that the filtration consists of submodules, and that identities lie in $\\mathcal F_0$, which makes the associated graded a category.",
+  "full": [
+   "4.5-1",
+   "4.5-2"
+  ]
+ },
+ "4.5-3": {
+  "from": [
+   "o4-37"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The induction with the five lemma and the bijection on objects are added to the printed argument on filtered modules.",
+  "full": [
+   "4.5-3"
+  ]
+ },
+ "4.5-4": {
+  "from": [],
+  "kinds": [
+   "definition added",
+   "added step"
+  ],
+  "why": "Figure~\\ref{fig:KLRW} shows only the relations with $\\eta$, $\\hbar$ or zero. Condition (1) of Lemma~\\ref{lm: short-cut} refers to all relations, so they are listed. A functor from KLRW is defined on chains and checked relation by relation, because these relations generate all relations between chains.",
+  "full": [
+   "4.5-6",
+   "4.5-7",
+   "4.5-8",
+   "4.5-9",
+   "4.5-10",
+   "4.5-11",
+   "4.5-12"
+  ]
+ },
+ "4.5-5": {
+  "from": [
+   "o4-38"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Condition (1) refers to the list of relations. The proof uses that $\\psi$ is linear over $\\mathbb C[\\hbar,\\eta]$ and the identity on objects, so both are stated. The meaning of `not a zero-divisor' is the printed one.",
+  "full": [
+   "4.5-13"
+  ]
+ },
+ "4.5-6": {
+  "from": [
+   "o4-39",
+   "o4-40"
+  ],
+  "kinds": [
+   "reworded",
+   "correction",
+   "added step"
+  ],
+  "why": "The printed proof is a drawing without the factor $\\eta$, as for $\\eta=1$. Relations (c) and (e) of Figure 1 contain $\\eta$, and with it the two sides agree by relation (g). The crossing that is added and the relation used in each step are named.",
+  "full": [
+   "4.5-14",
+   "4.5-15",
+   "4.5-16",
+   "4.5-17"
+  ]
+ },
+ "4.5-7": {
+  "from": [
+   "o4-41"
+  ],
+  "kinds": [
+   "correction",
+   "figure redrawn"
+  ],
+  "why": "The factors $\\eta$ of relations (c) and (e) are added in every line, and the strands have labels.",
+  "full": [
+   "4.5-18"
+  ]
+ },
+ "4.5-8": {
+  "from": [
+   "o4-42"
+  ],
+  "kinds": [
+   "correction",
+   "added step"
+  ],
+  "why": "The drawing of the paper shows the computation without the factors $\\eta$ of relations (b) and (d), as for $\\eta=1$, and for the arrow $(j)\\to(i)$. The text names what changes against relation (e), and the sign for the other direction of the arrow.",
+  "full": [
+   "4.5-19",
+   "4.5-20",
+   "4.5-22",
+   "4.5-23"
+  ]
+ },
+ "4.5-9": {
+  "from": [
+   "o4-43"
+  ],
+  "kinds": [
+   "correction",
+   "figure redrawn"
+  ],
+  "why": "The factors $\\eta$ of relations (b) and (d) are added in every line.",
+  "full": [
+   "4.5-21"
+  ]
+ },
+ "4.5-10": {
+  "from": [
+   "o4-44"
+  ],
+  "kinds": [
+   "correction",
+   "reworded"
+  ],
+  "why": "The printed condition (4) is $Gr\\psi=\\Psi$. Since $\\psi$ goes from KLRW to $\\mathcal A$ and $\\Psi$ from $Gr(\\mathcal A)$ to $Gr(KLRW)$, it is written $Gr\\psi=\\Psi^{-1}$. By condition (1) the filtration is exhausting and indexed by $\\mathbb Z_{\\ge0}$, as Lemma~\\ref{lm: filtered isom} requires. The inclusion of KLRW into KLRW$\\,\\otimes\\,\\mathbb C[\\varepsilon]/\\varepsilon^2$, filtered by the first summand, shows why this is needed. In (2) the isomorphisms are part of the data.",
+  "full": [
+   "4.5-24"
+  ]
+ },
+ "4.5-11": {
+  "from": [
+   "o4-45"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Checks the hypothesis of Lemma~\\ref{lm: filtered isom} on $Gr\\psi$. The freeness of the morphism spaces is not used and follows from (1) and (2).",
+  "full": [
+   "4.5-25",
+   "4.5-26"
+  ]
+ }
+}

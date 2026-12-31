@@ -1,0 +1,30 @@
+Quiver Hecke Algebras from Floer Homology in Coulomb Branches: funnel edition
+Copyright 2026 Will Cook
+
+The two texts and the drawings in edition/ are adapted from
+  Mina Aganagic, Ivan Danilenko, Yixuan Li, Vivek Shende and Peng Zhou,
+  "Quiver Hecke algebras from Floer homology in Couloumb branches",
+  arXiv:2406.04258v1, 6 June 2024, https://arxiv.org/abs/2406.04258v1,
+licensed under the Creative Commons Attribution 4.0 International License,
+https://creativecommons.org/licenses/by/4.0/. The adapted texts and drawings,
+the files in web/content/, web/public/link-preview.png and the records in
+literature-links/ are under the same licence. Every passage that differs from
+the paper is listed in edition/short/changes/ and edition/changes/, and under
+"Changes" on the website. The rewording, the added steps, the explanations and
+the code were written with AI assistance. The authors have not reviewed or
+endorsed this edition.
+
+The other files in tools/, web/ and lean/ are licensed under the Apache License
+2.0 (LICENSE). The Lean statements import
+  FormalCommons/symplectic-geometry, https://github.com/FormalCommons/symplectic-geometry,
+  Tau Ceti and Mathlib,
+each under the Apache License 2.0. No file of these libraries is copied here.
+tools/schema/companion.schema.json is the schema of Literature Links 1.1.1,
+https://github.com/mathlib-initiative/literature-links, under the Apache
+License 2.0. literature-links/coulomb.jsonl follows it.
+
+The website uses React (MIT), KaTeX (MIT, its fonts under the SIL Open Font
+License 1.1), STIX Two Text and Source Sans 3 (SIL Open Font License 1.1).
+The Lean code is set in "Lean Reader Mono", a smaller copy of JuliaMono under
+the same font licence, which is in web/src/lean/fonts/OFL.txt. The build of the
+website writes this notice and the full texts of these licences to licences.txt.

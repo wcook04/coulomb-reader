@@ -1,0 +1,525 @@
+{
+ "5-1": {
+  "from": [
+   "o5-1",
+   "o5-2"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact"
+  ],
+  "why": "The paragraph keeps the plan of the paper and names the results. The punctured space is named with the theorem that identifies it, and the case $\\hbar=\\eta=0$ of the main theorem is Theorem~\\ref{thm:stage1}. The divisors are put back in Sections 7 and 8, which are now named.",
+  "full": [
+   "5-1",
+   "5-2"
+  ]
+ },
+ "5.1-1": {
+  "from": [
+   "o5.1-1"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "One pair of symbols, $T$ and $T^\\vee$, replaces $\\mathbf T_y,\\mathbf T$ and $\\mathbf T^\\vee_u,\\mathbf T^\\vee$. The set $T_O$ is that of Definition~\\ref{def:1.1}.",
+  "full": [
+   "5.1-1",
+   "5.1-2"
+  ]
+ },
+ "5.1-2": {
+  "from": [
+   "o5.1-2"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Names the symplectic form, and gives the reason why $\\Omega$ descends to the quotient. The stops at $u=\\infty$ are part of our choice of wrappings. Their argument $\\epsilon$ is stated here, because the paper mentions it only in a footnote of Section 5.3.",
+  "full": [
+   "5.1-3",
+   "5.1-4"
+  ]
+ },
+ "5.1-3": {
+  "from": [
+   "o5.1-3",
+   "o5.1-4",
+   "o5.1-5",
+   "o5.1-6"
+  ],
+  "kinds": [
+   "correction",
+   "reworded",
+   "added step"
+  ],
+  "why": "The printed product is indexed by $(i,\\alpha)$ and its factors by $(i,j)$; one index is used now. In the printed formula for the intersection $\\sigma$ is a subscript of $u$ with $(i,j)$ beside it. The index is $\\sigma(i,\\alpha)$, as in the other factor. The closed submanifolds of the paper are closed subsets, such as rays, and are called properly embedded curves. The reason for the disjoint union is added: the $y$-curves with the same label are disjoint.",
+  "full": [
+   "5.1-5",
+   "5.1-6",
+   "5.1-7",
+   "5.1-8"
+  ]
+ },
+ "5.1-4": {
+  "from": [
+   "o5.1-7"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The product Lagrangian in $T^\\vee\\times T_O$ has its own symbol $\\widetilde{\\mathcal T}_c$.",
+  "full": [
+   "5.1-9",
+   "5.1-10"
+  ]
+ },
+ "5.2-1": {
+  "from": [
+   "o5.2-1"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact"
+  ],
+  "why": "The model cases are listed, with the place where they are used and the reason why they are enough: the conditions on a triangle concern two strands at a time.",
+  "full": [
+   "5.2-1"
+  ]
+ },
+ "5.2-2": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "The complex and the composition are written down. All generators have degree $0$, so only triangles are counted. The marked disk and the order of its boundary arcs are fixed, because the proof of Lemma~\\ref{lm: bigon-and-diagonal} uses them.",
+  "full": [
+   "5.2-2",
+   "5.2-3"
+  ]
+ },
+ "5.2-3": {
+  "from": [
+   "o5.2-2"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The degree is written in terms of slopes, with the grading that vanishes on the conical ends. The formula shows which of the two orders of the curves has degree $0$.",
+  "full": [
+   "5.2-4",
+   "5.2-5"
+  ]
+ },
+ "5.2-4": {
+  "from": [
+   "o5.2-2"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The paper speaks of graded Lagrangians. The grading is now named in the definition, because Lemma~\\ref{lm: obvious-disk-1} uses it: for sections with shifted gradings $p_{12}$ and $p_{23}$ can exist while $T_1\\cap T_3$ is empty.",
+  "full": [
+   "5.2-6",
+   "5.2-7"
+  ]
+ },
+ "5.2-5": {
+  "from": [
+   "o5.2-3"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The uniqueness of the triangle is part of the statement, because Lemma~\\ref{lm:baby comparison 2} and Proposition~\\ref{disk calculation in maximally punctured case} use it.",
+  "full": [
+   "5.2-10"
+  ]
+ },
+ "5.2-6": {
+  "from": [
+   "o5.2-4"
+  ],
+  "kinds": [
+   "added step",
+   "reworded"
+  ],
+  "why": "The reason why two lifts meet at most once is added: $g_i-g_j$ has positive derivative at each zero. The order of the three curves at both ends then gives the third intersection point.",
+  "full": [
+   "5.2-11",
+   "5.2-12"
+  ]
+ },
+ "5.2-7": {
+  "from": [
+   "o5.2-4"
+  ],
+  "kinds": [
+   "example added",
+   "added step"
+  ],
+  "why": "The region that the paper calls an obvious disk is written down in all cases. The argument principle shows that every triangle with the given inputs maps onto it, and the Riemann mapping theorem that there is exactly one.",
+  "full": [
+   "5.2-8",
+   "5.2-9",
+   "5.2-24",
+   "5.2-13",
+   "5.2-14",
+   "5.2-15",
+   "5.2-16"
+  ]
+ },
+ "5.2-8": {
+  "from": [],
+  "kinds": [
+   "added step",
+   "reference made exact"
+  ],
+  "why": "The paper counts each triangle with $+1$. The choice of generators that gives these signs is stated, also for products. The linearized problem has index $0$ and no kernel, also at a constant triangle, so the sign is the same for all triangles. The reason for the zero kernel is given. In a quotient by permutations spin or pin structures make the sign independent of the order of the factors.",
+  "full": [
+   "5.2-17",
+   "7.2.2-19",
+   "7.2.2-21"
+  ]
+ },
+ "5.2-9": {
+  "from": [
+   "o5.2-5",
+   "o5.2-6"
+  ],
+  "kinds": [
+   "reworded",
+   "added step",
+   "definition added"
+  ],
+  "why": "Classes of strands are described by lifts of their ends, which the proof of Lemma~\\ref{lm:baby-comparison-1} uses. A single strand has no bigon, so the word taut is omitted. The meaning of a wrapped version is written out. The isotopy belongs to the data, because the map $D$ depends on it.",
+  "full": [
+   "5.2-18",
+   "5.2-19",
+   "5.2-25",
+   "5.2-26"
+  ]
+ },
+ "5.2-10": {
+  "from": [
+   "o5.2-7"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The injection, which the paper calls $\\Phi$, is written $D$, as in Section 5.3, because $\\Phi$ has other meanings in Sections 3 and 4. It is defined on points and is applied to a Floer product in part (2), so its linear extension is introduced.",
+  "full": [
+   "5.2-20"
+  ]
+ },
+ "5.2-11": {
+  "from": [
+   "o5.2-8",
+   "o5.2-9"
+  ],
+  "kinds": [
+   "correction",
+   "reworded",
+   "added step"
+  ],
+  "why": "The strand lies in $\\mathcal P_1(c_1,c_2)$. The paper prints $\\mathcal P(c_1,c_2)$, without the subscript; in Section 4 this is the set of weighted diagrams. The path is that of the paper. The paper distinguishes the points by their winding numbers after unwrapping $T^w_{c_2}$. The argument here uses that two lifts meet at most once. It also gives the compatibility with products, which the paper calls easy to check.",
+  "full": [
+   "5.2-21",
+   "5.2-22",
+   "5.2-23"
+  ]
+ },
+ "5.2-12": {
+  "from": [
+   "o5.2-10"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "$T_c$, $T^w_c$ and the relation $>$ are written out for $(\\mathbb C^*)^2$, factor by factor.",
+  "full": [
+   "5.2-27"
+  ]
+ },
+ "5.2-13": {
+  "from": [
+   "o5.2-11"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The uniqueness of the triangle is added to part (2), because the proof of Lemma~\\ref{lm:baby comparison 2} uses it.",
+  "full": [
+   "5.2-28"
+  ]
+ },
+ "5.2-14": {
+  "from": [
+   "o5.2-12"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The paper takes the product of the lemma for one strand. The reason is added: a triangle in $(\\mathbb C^*)^2$ is a pair of triangles in $\\mathbb C^*$.",
+  "full": [
+   "5.2-29"
+  ]
+ },
+ "5.2-15": {
+  "from": [
+   "o5.2-13"
+  ],
+  "kinds": [
+   "definition added",
+   "reference made exact"
+  ],
+  "why": "The points of $\\mathcal C_2$ are ordered pairs, and strand $k$ joins $c_{1,k}$ to $c_{2,k}$. The paper uses this in $\\mathcal P_2\\cong\\mathcal P_1^2$, and it is now part of the definition. The corresponding statement of Section 4 is named.",
+  "full": [
+   "5.2-30",
+   "5.2-31"
+  ]
+ },
+ "5.2-16": {
+  "from": [
+   "o5.2-14"
+  ],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "A wrapped version in the complement of $\\Delta$ has disjoint factors at every time of the isotopy. Lemma~\\ref{lm: bigon-and-diagonal} needs this, because otherwise the order of the curves could differ from the order of the points of $c$.",
+  "full": [
+   "5.2-32",
+   "5.2-33",
+   "5.2-34"
+  ]
+ },
+ "5.2-17": {
+  "from": [
+   "o5.2-15"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The statement of the paper, with a reference to the formula for the composition of diagrams.",
+  "full": [
+   "5.2-35"
+  ]
+ },
+ "5.2-18": {
+  "from": [
+   "o5.2-16",
+   "o5.2-17",
+   "o5.2-18"
+  ],
+  "kinds": [
+   "added step",
+   "reference made exact"
+  ],
+  "why": "The bijection between $\\mathcal P_2$ and $\\mathcal P_1^2$ has a reason and a reference. The vanishing uses that the triangle in $(\\mathbb C^*)^2$ is the only one with these inputs.",
+  "full": [
+   "5.2-36",
+   "5.2-37"
+  ]
+ },
+ "5.2-19": {
+  "from": [
+   "o5.2-19"
+  ],
+  "kinds": [
+   "figure redrawn",
+   "correction"
+  ],
+  "why": "The caption of the whole figure is printed as the word Caption. The two drawings are recomputed, and the caption names the triangles of the two strands and states the conclusion of each panel.",
+  "full": [
+   "5.2-38",
+   "5.2-39",
+   "5.2-40",
+   "5.2-41"
+  ]
+ },
+ "5.2-20": {
+  "from": [
+   "o5.2-20"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The statement and the triangle of Lagrangians and points of the paper, with wrapped versions as defined before Lemma~\\ref{lm:baby comparison 2}. The points are defined in the text.",
+  "full": [
+   "5.2-42"
+  ]
+ },
+ "5.2-21": {
+  "from": [
+   "o5.2-21",
+   "o5.2-22",
+   "o5.2-23"
+  ],
+  "kinds": [
+   "added step",
+   "reworded",
+   "reference made exact"
+  ],
+  "why": "The proof counts the zeros of the difference of the two lifted components. The equivalence for diagrams, which the paper calls clear, follows from the count of crossings in Section 4.1.",
+  "full": [
+   "5.2-43",
+   "5.2-44"
+  ]
+ },
+ "5.2-22": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Expresses both conditions of the lemma by the order of the two strands at $c_1,c_2,c_3$.",
+  "full": [
+   "5.2-45"
+  ]
+ },
+ "5.2-23": {
+  "from": [
+   "o5.2-25"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The paper uses that $f_1-f_2$ has no zero on the boundary. The reason is given, and it shows on which side of $0$ the loop passes along each arc.",
+  "full": [
+   "5.2-46"
+  ]
+ },
+ "5.2-24": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Gives the direction in which the loop passes $0$ at the corners where the order of the strands changes.",
+  "full": [
+   "5.2-47"
+  ]
+ },
+ "5.2-25": {
+  "from": [
+   "o5.2-24",
+   "o5.2-25"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The paper finds the common point with the contraction mapping theorem, for the triangles of its figure, where one lies inside the other. The winding number, which is $1$ in all cases with a bigon, also covers triangles that are not nested.",
+  "full": [
+   "5.2-50",
+   "5.2-51",
+   "5.2-52",
+   "5.2-39"
+  ]
+ },
+ "5.2-26": {
+  "from": [
+   "o5.2-25"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The paper states that the winding number is $0$ and shows strands that do not cross. It is computed here also when they cross once.",
+  "full": [
+   "5.2-48",
+   "5.2-49"
+  ]
+ },
+ "5.2-27": {
+  "from": [
+   "o5.2-26",
+   "o5.2-27"
+  ],
+  "kinds": [
+   "definition added",
+   "reworded"
+  ],
+  "why": "The diagrams $D_{12}$ and $D_{23}$ are drawn without bigons with the red line, since otherwise the condition would depend on the drawing. The hypothesis on the isotopy states the meaning of a wrapping in $\\mathbb C^*\\setminus\\{a\\}$.",
+  "full": [
+   "5.2-53",
+   "5.2-54"
+  ]
+ },
+ "5.2-28": {
+  "from": [
+   "o5.2-28"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The paper reads both directions from the figure. Here they are derived from the proof of Lemma~\\ref{lm: bigon-and-diagonal}, with a constant second function.",
+  "full": [
+   "5.2-55",
+   "5.2-56",
+   "5.2-57",
+   "5.2-58"
+  ]
+ },
+ "5.2-29": {
+  "from": [
+   "o5.2-29"
+  ],
+  "kinds": [
+   "figure redrawn",
+   "correction"
+  ],
+  "why": "In the printed drawing the labels $b$ and $c$ on the right are interchanged with those on the left. The points are now named $p_{12},p_{23},p_{13}$. The labels $(n),(n')$ are omitted, because the strands of Section 5.2 carry no weights.",
+  "full": [
+   "5.2-59"
+  ]
+ },
+ "5.2-30": {
+  "from": [
+   "o5.2-30"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The complement of the diagonal is written $\\mathrm{Sym}^2(\\mathbb C^*)\\setminus\\Delta$, as in the heading of the section; the paper prints a slash here. The relation $>$ is required for all four pairs of factors, because the proof uses both orderings of $c_2$. The product form changes sign under $S_2$, so its square gives the grading.",
+  "full": [
+   "5.2-60",
+   "5.2-61",
+   "5.2-62"
+  ]
+ },
+ "5.2-31": {
+  "from": [
+   "o5.2-31"
+  ],
+  "kinds": [
+   "correction"
+  ],
+  "why": "Part (2) concerns $c_1,c_2,c_3\\in\\mathcal C_{[2]}$, as part (1) and the conclusion do. The printed $\\mathcal C_2$ is a misprint.",
+  "full": [
+   "5.2-63"
+  ]
+ },
+ "5.2-32": {
+  "from": [
+   "o5.2-32",
+   "o5.2-33"
+  ],
+  "kinds": [
+   "added step",
+   "reworded"
+  ],
+  "why": "The reasons for the two decompositions are given. Triangles lift because the disk is simply connected and the quotient map is a double cover.",
+  "full": [
+   "5.2-64",
+   "5.2-65",
+   "5.2-66"
+  ]
+ }
+}

@@ -1,0 +1,102 @@
+% The moduli space of holomorphic maps from S to C^*_y: ms60toCy.png (main.tex:2949-2954; text at main.tex:2956-2967).
+% Panel (a): one disk from the interior of each of the six regions. Panel (b): the pentagon with the disks on its boundary.
+%
+% THE SIX LINES, in units of the small pictures. Horizontal = -arg y, vertical = log|y|, slopes -0.7 (T_1), vertical (T_2),
+% 0.7 (T_3), as in t1-s=id.png(b), main.tex:3047.
+%   T_2:  A x = 0,  B x = 0.42          T_1:  A h = 2.38 - 0.7x,  B h = 1.834 - 0.7x     T_3:  A h = 0.546 + 0.7x,  B h = 0.7x
+%   4 = T_1A T_2A = (0,2.38)    5 = T_3A T_2A = (0,0.546)    1 = T_1B T_2B = (0.42,1.54)    2 = T_3B T_2B = (0.42,0.294)
+%   3 = T_1A T_3B: x = 2.38/1.4 = 1.7, h = 1.19              6 = T_1B T_3A: x = 1.288/1.4 = 0.92, h = 1.19
+% Ends of the slits, where a fold meets another side:
+%   X = (12)(56) = T_2B T_3A = (0.42,0.84)     P = (56)(34) = T_3A T_1A: x = 1.834/1.4 = 1.31, h = 1.463
+%   Q = (12)(34) = T_2B T_1A = (0.42,2.086)    R = (61)(23) = T_1B T_3B: x = 1.31, h = 0.917    L = (61)(45) = T_1B T_2A = (0,1.834)
+%
+% THE SIX REGIONS. Every disk has the interior on the left of its boundary. A fold is a boundary point of angle 2 pi.
+%   (1) no fold, branch point y_0 in the triangle 1 6 X
+%   (2) 6 > a > b > 1 on T_1B,   a between L and 6, b between 1 and R, a left of b: a pentagon
+%   (3) 1 > r > p > 2 on T_2B,   r between 1 and X, p between r and Q                (4) 5 > p > r > 6 on T_3A, p up to P, r from X
+%   (5) 5 > p > 6 > q > 1,       p between 6 and P, q between 6 and R                (6) 6 > q > 1 > p > 2, q up to L, p up to Q
+% Outer sides: r = X in (3), (4): 61|2345.  p = P in (4), (5): 45|6123.  q = R in (5), b = R in (2): 12|3456.
+%              a = L in (2), q = L in (6): 56|1234.  p = Q in (6), (3): 23|4561.
+% The passes of the boundary along one line are drawn slightly apart (a bend of a few degrees); the folds are on the line.
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{figstyle}
+\begin{document}
+\begin{tikzpicture}[
+    s1/.style={draw=lagone, line width=0.9pt}, s2/.style={draw=lagtwo, line width=0.9pt}, s3/.style={draw=lagthree, line width=0.9pt},
+    small/.style={tag, inner sep=2pt, font=\small}, bl/.style={bend left=#1}, br/.style={bend right=#1}]
+\newcommand\pts{\coordinate (4) at (0,2.38); \coordinate (5) at (0,0.546); \coordinate (1) at (0.42,1.54);
+  \coordinate (2) at (0.42,0.294); \coordinate (3) at (1.7,1.19); \coordinate (6) at (0.92,1.19);
+  \coordinate (X) at (0.42,0.84); \coordinate (P) at (1.31,1.463); \coordinate (Q) at (0.42,2.086);
+  \coordinate (R) at (1.31,0.917); \coordinate (L) at (0,1.834);
+  \fill[disk] (4) -- (5) -- (X) -- (2) -- (3) -- cycle;}
+\newcommand\frameA{\draw[s1] (3) -- (4); \draw[s2] (4) -- (5); \draw[s3] (2) -- (3);}
+\newcommand\plain[3]{\ifnum#1=1 \draw[s2] (1) -- (2);\fi \ifnum#2=1 \draw[s3] (5) -- (6);\fi \ifnum#3=1 \draw[s1] (6) -- (1);\fi}
+\newcommand\corners{\foreach \p in {1,...,6} \fill[ink] (\p) circle[radius=1.3pt];}
+\newcommand\fold[1]{\fill[fill=mark] (#1) circle[radius=1.8pt];}                                  % a fold inside the disk
+\newcommand\touch[1]{\filldraw[draw=mark, fill=paper, line width=1pt] (#1) circle[radius=2.1pt];}  % a fold on another side
+% the six types; #1, #2 are the two folds as TikZ coordinates
+\newcommand\typeone{\pts\frameA\plain111}
+\newcommand\typetwo[2]{\pts\frameA\plain110 \coordinate (a) at #1; \coordinate (b) at #2;
+  \draw[s1] (6) -- (a) (a) to[bl=20] (b) (b) to[bl=14] (1);}
+\newcommand\typethree[2]{\pts\frameA\plain011 \coordinate (r) at #1; \coordinate (p) at #2;
+  \draw[s2] (1) -- (r) (r) to[bl=22] (p) (p) to[bl=16] (X) -- (2);}
+\newcommand\typefour[2]{\pts\frameA\plain101 \coordinate (p) at #1; \coordinate (r) at #2;
+  \draw[s3] (5) -- (X) to[bl=16] (p) (p) to[bl=22] (r) (r) -- (6);}
+\newcommand\typefive[2]{\pts\frameA\plain100 \coordinate (p) at #1; \coordinate (q) at #2;
+  \draw[s3] (5) -- (X) to[bl=18] (p) (p) -- (6); \draw[s1] (6) -- (q) (q) to[bl=18] (1);}
+\newcommand\typesix[2]{\pts\frameA\plain010 \coordinate (q) at #1; \coordinate (p) at #2;
+  \draw[s1] (6) to[bl=18] (q) (q) -- (1); \draw[s2] (1) -- (p) (p) to[bl=18] (X) -- (2);}
+\newcommand\region[2]{\node[draw=ink, circle, line width=0.6pt, inner sep=1.6pt, font=\small] at #1 {$#2$};}
+% the outer points only: 1 and 6 lie among the slits
+\newcommand\outernumbers{\foreach \p/\w in {2/250,3/85,4/130,5/220}
+  \node[tag, inner sep=1pt, font=\footnotesize] at ($(\p)+(\w:6pt)$) {$\p$};}
+\newcommand\numbers{\foreach \p/\w in {1/200,2/250,3/85,4/130,5/220,6/-65} \node[small] at ($(\p)+(\w:7pt)$) {$\p$};}
+% ---------------------------------------------------------------------------------------------------------- (a) six disks
+\begin{scope}[shift={(-6.75,3.7)}]
+\foreach \k in {1,...,6} {\region{(2.28*\k-1.45,3.25)}{\k}}
+\begin{scope}[shift={(0,0)}, scale=1.13] \typeone \corners \numbers
+  \fold{0.56,1.17} \end{scope}
+\begin{scope}[shift={(2.28,0)}, scale=1.13] \typetwo{($(L)!0.45!(1)$)}{($(6)!0.6!(R)$)} \corners \fold{a}\fold{b}
+  \node[small] at ($(a)+(110:7pt)$) {$a$}; \node[small] at ($(b)+(65:7pt)$) {$b$}; \end{scope}
+\begin{scope}[shift={(4.56,0)}, scale=1.13] \typethree{($(1)!0.65!(X)$)}{($(1)!0.55!(Q)$)} \corners \fold{r}\fold{p} \end{scope}
+\begin{scope}[shift={(6.84,0)}, scale=1.13] \typefour{($(6)!0.6!(P)$)}{($(6)!0.6!(X)$)} \corners \fold{r}\fold{p} \end{scope}
+\begin{scope}[shift={(9.12,0)}, scale=1.13] \typefive{($(6)!0.6!(P)$)}{($(6)!0.6!(R)$)} \corners \fold{p}\fold{q} \end{scope}
+\begin{scope}[shift={(11.4,0)}, scale=1.13] \typesix{($(1)!0.55!(L)$)}{($(1)!0.55!(Q)$)} \corners \fold{p}\fold{q} \end{scope}
+\end{scope}
+\panel{(0,2.95)}{a}
+% ------------------------------------------------------------------------------------------------------- (b) the pentagon
+% corners TL, TR, R, B, W; T, M1..M4 divide the sides; I1, I2 are the inner corners (6,6) and (1,1) of the text
+\coordinate (TL) at (-1.9,0); \coordinate (TR) at (1.9,0); \coordinate (E) at (3.3,-3.3); \coordinate (B) at (0,-5.7); \coordinate (W) at (-3.3,-3.3);
+\coordinate (T) at (0,0); \coordinate (M4) at ($(TL)!0.52!(W)$); \coordinate (M3) at ($(TR)!0.52!(E)$);
+\coordinate (M5) at ($(W)!0.5!(B)$); \coordinate (M6) at ($(E)!0.5!(B)$); \coordinate (I1) at (-1,-2.8); \coordinate (I2) at (1,-2.8);
+\draw[outline] (T) -- (I1) -- (I2) -- cycle (I1) -- (M4) (I1) -- (M5) (I2) -- (M3) (I2) -- (M6);
+\draw[draw=ink, line width=1.4pt] (TL) -- (TR) -- (E) -- (B) -- (W) -- cycle;
+\region{(0,-1.95)}{1} \region{(0,-3.9)}{2} \region{(1.35,-1.1)}{3} \region{(-1.35,-1.1)}{4} \region{(-2.05,-3.0)}{5} \region{(2.05,-3.0)}{6}
+% one small picture: [where its guide line starts, clear of the numbers], centre, point of the pentagon, the drawing
+\newcommand\around[4][33pt]{\draw[hidden, shorten >=2pt, shorten <=#1] #2 -- #3;
+  \begin{scope}[shift={($#2+(-0.71,-1.12)$)}, x=0.84cm, y=0.84cm] #4 \corners \outernumbers \end{scope}}
+\around{(-4.2,1.85)}{(TL)}{\typefour{(P)}{(X)} \touch{p}\touch{r}}
+\around{(-1.45,1.85)}{($(TL)!0.5!(T)$)}{\typefour{($(6)!0.55!(P)$)}{(X)} \fold{p}\touch{r}}
+\around[46pt]{(1.45,1.85)}{($(TR)!0.5!(T)$)}{\typethree{(X)}{($(1)!0.5!(Q)$)} \fold{p}\touch{r}}
+\around[46pt]{(4.2,1.85)}{(TR)}{\typethree{(X)}{(Q)} \touch{p}\touch{r}}
+\around{(-5.4,0.15)}{($(TL)!0.5!(M4)$)}{\typefour{(P)}{($(6)!0.55!(X)$)} \touch{p}\fold{r}}
+\around{(-5.95,-2.2)}{($(M4)!0.5!(W)$)}{\typefive{(P)}{($(6)!0.55!(R)$)} \touch{p}\fold{q}}
+\around{(-5.95,-4.6)}{(W)}{\typefive{(P)}{(R)} \touch{p}\touch{q}}
+\around{(-4.6,-6.4)}{($(W)!0.5!(M5)$)}{\typefive{($(6)!0.55!(P)$)}{(R)} \fold{p}\touch{q}}
+\around{(-2.3,-7.3)}{($(M5)!0.5!(B)$)}{\typetwo{($(L)!0.5!(1)$)}{(R)} \fold{a}\touch{b}}
+\around{(0,-7.9)}{(B)}{\typetwo{(L)}{(R)} \touch{a}\touch{b}}
+\around[46pt]{(2.3,-7.3)}{($(M6)!0.5!(B)$)}{\typetwo{(L)}{($(6)!0.5!(R)$)} \touch{a}\fold{b}}
+\around[46pt]{(4.6,-6.4)}{($(E)!0.5!(M6)$)}{\typesix{(L)}{($(1)!0.5!(Q)$)} \touch{q}\fold{p}}
+\around{(5.95,-4.6)}{(E)}{\typesix{(L)}{(Q)} \touch{q}\touch{p}}
+\around{(5.95,-2.2)}{($(M3)!0.5!(E)$)}{\typesix{($(1)!0.5!(L)$)}{(Q)} \fold{q}\touch{p}}
+\around{(5.4,0.15)}{($(TR)!0.5!(M3)$)}{\typethree{($(1)!0.5!(X)$)}{(Q)} \fold{r}\touch{p}}
+% the splitting of the six marked points on each side of the pentagon, written at the point that divides the side
+\node[small, anchor=south] at (T) {$61|2345$};
+\node[small, anchor=south, rotate=67] at (M4) {$45|6123$};
+\node[small, anchor=south, rotate=-67] at (M3) {$23|4561$};
+\node[small, anchor=north, rotate=-36] at (M5) {$12|3456$};
+\node[small, anchor=north, rotate=36] at (M6) {$56|1234$};
+\foreach \p in {TL,TR,E,B,W} \fill[ink] (\p) circle[radius=2.4pt];
+\panel{(0,-9.4)}{b}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,432 @@
+\subsection{Root and Matter divisors}
+
+\psg{2.4-1}
+This section describes the fibers of $\mu:\MCB(G,N)\to T/W$ away from a subset of codimension two in $T/W$. Each root of $G$ and each nonzero weight of $N$
+defines a hypersurface in $T$. Over the complement $T_O$ of these hypersurfaces the branch is the quotient of $T^\vee\times T_O$ by $W$. Near a general point of one
+of them it agrees with the Coulomb branch of a smaller group or a smaller representation (Proposition~\ref{p:local-geom}). Section 3.5 uses this description to
+classify holomorphic curves in $\MCB(\Gamma,\vec d)$.
+
+\psg{2.4-2}
+We use the notation of Section 2.1. The group $G$ is connected, $\pi_1(G)$ has no torsion, and $\mu$ is given by $\O(T)^W=K^{G(\O)}(\pt)$. The letter $\O$ alone denotes $\C[[t]]$, and $\K=\C((t))$. For a variety $X$, $\O(X)$ is its ring
+of functions. Over a point $[g]$ of $Gr_G=G(\K)/G(\O)$, the spaces $T_{G,N}$ and $R_{G,N}$ of \eqref{e:RGN-TGN} have the fibers $gN(\O)$ and $gN(\O)\cap N(\O)$. The letter $T$ without indices is the maximal torus.
+
+\psg{2.4-3}
+We first replace the base $T/W$ by $T$. A $G(\O)$-equivariant sheaf is also $T$-equivariant, and $K^T(R_{G,N})$ is a module over $\O(T)=K^T(\pt)$. This gives a map
+\begin{equation*}
+\O(T)\otimes_{\O(T)^W}K^{G(\O)}(R_{G,N})\longrightarrow K^T(R_{G,N}).
+\end{equation*}
+It is an isomorphism, as the proof of Lemma~\ref{l:unfolding} shows. The left-hand side is a ring, with the convolution product on the second factor. We give $K^T(R_{G,N})$ the corresponding product. For $G=T$ the two sides are equal, and this is the
+product of Section 2.1.
+
+\psg{2.4-4}
+\begin{lemma}[Base change to $T$]\label{l:unfolding}
+Let $\wt\MCB(G,N):=\Spec K^T(R_{G,N})$, with the product on $K^T(R_{G,N})$ just defined, and let $\wt\mu:\wt\MCB(G,N)\to T$ be the map given by $\O(T)=K^T(\pt)\to K^T(R_{G,N})$. Then there is a pullback
+square
+\begin{equation}\label{e:W-unfold}
+\begin{tikzcd}
+\wt\MCB(G,N)\ar[r]\ar[d,"\wt\mu"]&\MCB(G,N)\ar[d,"\mu"]\\
+T\ar[r]&T/W
+\end{tikzcd}
+\end{equation}
+and $\MCB(G,N)$ is the quotient of $\wt\MCB(G,N)$ by $W$.
+\end{lemma}
+
+\psg{2.4-5}
+\begin{proof}
+In equivariant homology this is \cite[Lemma 5.3]{BFN}. In K-theory we need the isomorphism
+\begin{equation*}
+\O(T)\otimes_{\O(T)^W}K^G(X)\cong K^T(X)
+\end{equation*}
+for spaces $X$ with an action of $G$. Let $B\supset T$ be a Borel subgroup. Then $K^T(X)=K^B(X)=K^G(X\times G/B)$, and in particular $\O(T)=K^G(G/B)$. If $G$ is a product of groups $GL_d$, which is the only case that later sections use, then $G/B$ is an iterated
+bundle of projective spaces of $G$-equivariant vector bundles, and the projective bundle theorem gives the isomorphism.
+
+\psg{2.4-6}
+For every $G$ whose fundamental group has no torsion, the isomorphism is \cite[Proposition 4.1]{Merkurjev}. It is proved there for an arbitrary scheme $X$ with an action of $G$, which may be singular, and for the K-groups of equivariant coherent sheaves in all degrees. The proof uses a property of
+these groups: the class of the diagonal in $K^G(G/B\times G/B)$ is a finite sum $\sum_ka_k\boxtimes b_k$ with $a_k,b_k\in K^G(G/B)=\O(T)$. This is \cite[Proposition 2.21]{Merkurjev}, where the $a_k$ are a basis of $\O(T)$ over $\O(T)^W$ and the $b_k$ are the dual basis for the pairing that sends $(a,b)$ to the push-forward of $ab$ from $G/B$ to a point.
+We show how the isomorphism follows. Let $\pi:X\times G/B\to X$ be the projection. We claim that
+\begin{equation*}
+f\longmapsto\sum_kb_k\otimes\pi_*(a_kf)
+\end{equation*}
+is the inverse of the map $c\otimes g\mapsto c\,\pi^*g$. One composition is convolution with the diagonal, which is the identity of $K^G(X\times G/B)$. For the other one, let $n_k\in\O(T)^W$ be the push-forward of $a_kc$ from $G/B$ to a point. Then $\pi_*(a_kc\,\pi^*g)=n_kg$, and
+$\sum_kb_kn_k=c$ by the first composition for $X=\pt$. So $c\otimes g$ goes to $\sum_kb_kn_k\otimes g=c\otimes g$. For $X=Gr_G$ and $G$ simply connected the isomorphism is contained in \cite[Lemma 6.2]{BFM}.
+
+\psg{2.4-7}
+We apply the isomorphism to the finite-dimensional approximations of $R_{G,N}$ by which its K-theory is defined, and use that $G(\O)$-equivariant and $G$-equivariant K-theory agree. So the map before the lemma is an isomorphism, and taking spectra gives the square. The Weyl
+group acts on $\O(T)\otimes_{\O(T)^W}K^{G(\O)}(R_{G,N})$ through $\O(T)$. Taking invariants of a finite group is exact in characteristic $0$, so the ring of invariants is $K^{G(\O)}(R_{G,N})$.
+\end{proof}
+
+\psg{2.4-8}
+\begin{definition}[Hyperplanes and divisors]\label{d:hyperplanes}
+There are two collections of hyperplanes in $T$. Here a hyperplane is the zero locus of $y^\chi-1$ for a character $\chi\neq0$ of $T$. It is a closed subgroup of codimension $1$,
+and it is a subtorus if and only if $\chi$ is primitive, that is, not of the form $k\chi'$ with an integer $k\geq2$ and a character $\chi'$.
+\begin{enumerate}
+\item If $\alpha\in X^*(T)$ is a root of $G$, then $\wt H_\alpha=\{y^\alpha=1\}\In T$ is the \textbf{root hyperplane} of $\alpha$.
+\item If $\xi\in X^*(T)$ is a nonzero weight of $N$, then $\wt H_\xi=\{y^\xi=1\}\In T$ is the \textbf{matter hyperplane} of $\xi$.
+\end{enumerate}
+For $\bullet=\alpha$ or $\xi$, let $H_\bullet\In T/W$ be the image of $\wt H_\bullet$. We call $H_\bullet$ the \textbf{downstairs} root or matter divisor, and $\mu^{-1}(H_\bullet)\In\MCB(G,N)$
+the \textbf{upstairs} root or matter divisor. The preimage $\wt\mu^{-1}(\wt H_\bullet)\In\wt\MCB(G,N)$ is the \textbf{unfolded} upstairs divisor.
+\end{definition}
+
+\psg{2.4-9}
+For the group and the representation of a quiver, all these characters are primitive. The roots are $y_{i,\alpha}/y_{i,\beta}$. An arrow $(i)\to(j)$ gives the weights
+$y_{j,\beta}/y_{i,\alpha}$ of $\Hom(\C^{d_i},\C^{d_j})$. The framing gives the weights $y_{i,\alpha}$. The parameters $a_{i,\beta}$ of Definition~\ref{def:1.1} are absent here. They
+enter in Section 2.5, where the hyperplane $y_{i,\alpha}=1$ is replaced by the hyperplanes $y_{i,\alpha}=a_{i,\beta}$.
+
+\psg{2.4-10}
+The next two examples show what happens over one matter hyperplane and over one root hyperplane. We use the coordinates $x^\lambda$ on $T^\vee$ and $y^\xi$ on $T$ of
+Definition~\ref{ab coordinates xs and ys}, and the monopole operators $r_\lambda$.
+
+\psg{2.4-11}
+\begin{xexample}[One matter hyperplane]\label{ex:one-matter}
+Let $G=\C^*$ act on $N=\C$ with weight $1$. There are no roots, and the only hyperplane is the point $y=1$ of $T=\C^*$. By Example~\ref{smallest coulomb},
+$\MCB(\C^*,\C)$ is the smooth surface
+\begin{equation*}
+r_1r_{-1}=1-\frac1y .
+\end{equation*}
+Over $y\neq1$ the fiber is $T^\vee=\C^*$, with coordinate $x=r_1$, and $r_{-1}=x^{-1}(1-1/y)$. Over $y=1$ the fiber is the union of the two lines $r_1=0$ and $r_{-1}=0$, which meet in one point. Consider a holomorphic curve in the surface along which
+$1-1/y$ has a simple zero. Then exactly one of $r_1$ and $r_{-1}$ vanishes there, to first order, and the other one is not zero. So a curve can cross the hyperplane in two ways.
+\end{xexample}
+
+\psg{2.4-12}
+\begin{xexample}[One root hyperplane]\label{ex:one-root}
+Let $G=GL_2$ and $N=0$. The coordinates are $x_1,x_2$ on $T^\vee$ and $y_1,y_2$ on $T$, and $W=S_2$ exchanges the indices $1$ and $2$ in both. The only hyperplane is $y_1=y_2$. We claim
+that
+\begin{equation*}
+\wt\MCB(GL_2,0)=\{(x_1,x_2,y_1,y_2,q)\in(\C^*)^4\times\C\mid q\,(y_1-y_2)=x_1-x_2\}.
+\end{equation*}
+Over a point with $y_1\neq y_2$ the equation determines $q$, and the fiber is $T^\vee=(\C^*)^2$. Over a point with $y_1=y_2$ it says that $x_1=x_2$, while $q$ is arbitrary, and the fiber is
+$\C^*\times\C$. The space is smooth, because the derivative of the equation with respect to $x_1$ is not zero.
+\end{xexample}
+
+\psg{2.4-13}
+\begin{proof}[Proof of the claim in Example~\ref{ex:one-root}]
+Let $q=(x_1-x_2)/(y_1-y_2)$ and $A=\C[x_1^{\pm1},x_2^{\pm1},y_1^{\pm1},y_2^{\pm1},q]$, a subring of the localization of $\O(T^\vee\times T)$ at $y_1-y_2$. The polynomial
+$q(y_1-y_2)-(x_1-x_2)$ is irreducible, so it generates all relations in $A$. Let $s$ be the reflection. It fixes $q$. The fraction for the root $y_1/y_2$ in Proposition~\ref{pure gauge theory coordinates} is
+\begin{equation*}
+\frac{x_1/x_2-1}{y_1/y_2-1}=\frac{y_2}{x_2}\,q,
+\end{equation*}
+and the fraction for $y_2/y_1$ is its image under $s$. So $\O(\MCB(GL_2,0))=A^s$, the ring of invariants.
+
+\psg{2.4-14}
+By Lemma~\ref{l:unfolding} we have to show that $\O(T)\otimes_{\O(T)^s}A^s\to A$ is an isomorphism. For $b\in A$ put
+\begin{equation*}
+b_1=\frac{b-s(b)}{y_1-y_2},\qquad b_0=b-b_1y_1 .
+\end{equation*}
+Both are fixed by $s$. The element $b_1$ lies in $A$. This holds for the generators, since $x_1-x_2=q(y_1-y_2)$ and $s(q)=q$, and it passes to products by
+$bb'-s(b)s(b')=(b-s(b))b'+s(b)(b'-s(b'))$. So every $b\in A$ is $b_0+b_1y_1$ with $b_0,b_1\in A^s$. The pair is unique, because $b_0+b_1y_1=0$ gives
+$b_1(y_1-y_2)=0$ after subtracting the image under $s$. The same argument shows that $\O(T)$ is free over $\O(T)^s$ with basis $1,y_1$. This proves the claim.
+\end{proof}
+
+\psg{2.4-15}
+The quotient of the space in Example~\ref{ex:one-root} by $S_2$ can also be written down. Put $c=x_1-qy_1$. Then $c=x_2-qy_2$, so $x_1$ and $x_2$ are the values of the polynomial $Q(z)=qz+c$ at $y_1$ and $y_2$. The functions
+$q$ and $c$ are invariant, and with $e_1=y_1+y_2$, $e_2=y_1y_2$ we obtain
+\begin{equation*}
+\MCB(GL_2,0)=\{(e_1,e_2,q,c)\in\C^4\mid e_2\neq0,\ q^2e_2+qc\,e_1+c^2\neq0\}.
+\end{equation*}
+The second expression is $x_1x_2$. A point of this space is a pair of polynomials $z^2-e_1z+e_2$ and $Q(z)$ without a common zero, where the first does not vanish at $0$. Along a curve on which the zeros $y_1$ and $y_2$ of the first polynomial come
+together, $x_1$ and $x_2$ approach the same nonzero value of $Q$.
+
+\psg{2.4-16}
+In the general case the fiber over a root hyperplane has the same form. For a root $\alpha$, let $\alpha^\vee\in X_*(T)$ be its coroot, and let $G_\alpha\In G$ be the connected reductive subgroup that contains $T$ and has
+the roots $\pm\alpha$. For $G=GL_d$ it is conjugate to $GL_2\times(\C^*)^{d-2}$.
+
+\psg{2.4-17}
+\begin{xlemma}[Pure gauge theory with one pair of roots]\label{l:one-root}
+The ring of functions on $\wt\MCB(G_\alpha,0)$ is
+\begin{equation*}
+A_\alpha:=\C[T^\vee\times T,\,q_\alpha],\qquad q_\alpha=\frac{x^{\alpha^\vee}-1}{y^\alpha-1}.
+\end{equation*}
+\end{xlemma}
+
+\psg{2.4-18}
+\begin{proof}
+We first show that $\alpha^\vee$ is primitive in $X_*(T)$. Suppose that $\alpha^\vee=k\lambda$ with $k\geq1$ and $\lambda\in X_*(T)$. The group $\pi_1(G)$ is the quotient of $X_*(T)$ by the coroot lattice and has no torsion, so $\lambda$ lies in the coroot lattice.
+The Weyl group moves $\alpha^\vee$ to a simple coroot, and the simple coroots are a basis of the coroot lattice. So $k=1$. Hence $\pi_1(G_\alpha)=X_*(T)/\Z\alpha^\vee$ has no torsion, and there is a character
+$\varepsilon$ with $\la\varepsilon,\alpha^\vee\ra=1$.
+
+\psg{2.4-19}
+Let $s$ be the reflection of $\alpha$. Then $s(q_\alpha)=x^{-\alpha^\vee}y^\alpha q_\alpha$, so $s$ preserves $A_\alpha$, and
+$\O(\MCB(G_\alpha,0))=A_\alpha^s$ by Proposition~\ref{pure gauge theory coordinates}. We repeat the argument of Example~\ref{ex:one-root} with $y^\varepsilon$ in place of $y_1$. Here
+$y^\varepsilon-s(y^\varepsilon)=y^{\varepsilon-\alpha}(y^\alpha-1)$ is an invertible function times $y^\alpha-1$.
+
+\psg{2.4-20}
+It remains to see that $b-s(b)$ is divisible by $y^\alpha-1$ in $A_\alpha$ for each generator $b$. For $b=y^\xi$ this holds in $\O(T)$. For $b=x^\lambda$ the difference is divisible by
+$x^{\alpha^\vee}-1=q_\alpha(y^\alpha-1)$. For $b=q_\alpha$,
+\begin{equation*}
+s(q_\alpha)-q_\alpha=x^{-\alpha^\vee}q_\alpha(1-q_\alpha)(y^\alpha-1).
+\end{equation*}
+So $\O(T)\otimes_{\O(T)^s}A_\alpha^s\to A_\alpha$ is an isomorphism, and Lemma~\ref{l:unfolding} for $G_\alpha$ gives the statement.
+\end{proof}
+
+\psg{2.4-21}
+We now discuss the geometry near a general point of one hyperplane. The following notation separates these points from the intersections.
+
+\psg{2.4-22}
+\begin{definition}[Punctured divisors]\label{d:punctured}
+Let $X$ be a smooth variety and let $D_1,\dots,D_n$ be distinct divisors in $X$. Let
+$D_i^{sing}$ be the singular locus of $D_i$. We define the punctured divisor $D_i^o$ and its open neighborhood $U(D_i^o)$ by
+\begin{equation*}
+D_i^o=D_i\RM\Bigl(D_i^{sing}\cup\bigcup_{j\neq i}D_j\Bigr),\qquad U(D_i^o)=X\RM\Bigl(D_i^{sing}\cup\bigcup_{j\neq i}D_j\Bigr).
+\end{equation*}
+We also define two open subsets $X_O\In X_{\leq1}\In X$ by
+\begin{equation*}
+X_O:=X\RM\bigcup_iD_i,\qquad X_{\leq1}:=X_O\cup\bigcup_iU(D_i^o).
+\end{equation*}
+\end{definition}
+
+\psg{2.4-23}
+The set $U(D_i^o)$ is the disjoint union of $X_O$ and $D_i^o$. So $X_{\leq1}$ consists of the points that lie on none of the divisors, or on exactly one of them and at a smooth point of it.
+Its complement has codimension at least two.
+
+\psg{2.4-24}
+We apply Definition~\ref{d:punctured} to $X=T$. The divisors $D_1,\dots,D_n$ are the distinct hyperplanes among the $\wt H_\alpha$ and the $\wt H_\xi$ of Definition~\ref{d:hyperplanes}. Each is listed
+once, although $\wt H_\alpha=\wt H_{-\alpha}$ and a weight may occur several times. Hyperplanes are smooth, so $\wt H_\bullet^o$ is $\wt H_\bullet$ minus the other hyperplanes.
+
+\psg{2.4-25}
+Different hyperplanes intersect transversely if their characters are linearly independent. This holds for quivers, where two of the characters $y_{i,\alpha}/y_{j,\beta}$ and $y_{i,\alpha}$ are proportional only
+if they are equal or inverse to each other. In general two hyperplanes can have a common component, as $\{y^2=1\}$ and $\{y=1\}$ in $\C^*$. Then the complement of $T_{\leq1}$ has codimension one. The formulas for $T_O$, $T_{\leq1}$ and $U(\wt H_\bullet^o)$
+still define open sets, and Proposition~\ref{p:local-geom} is still true. Besides the hypothesis of the proposition, its proof uses only that a point of $U(\wt H_\bullet^o)$ lies on no hyperplane other than $\wt H_\bullet$.
+
+\psg{2.4-26}
+To compare Coulomb branches we use the abelianization map $ab=z^*h_*(\iota_*)_{loc}^{-1}$ of \eqref{e:ab-localized}, now on all of $K^T(R_{G,N})$:
+\begin{equation*}
+ab:\O(\wt\MCB(G,N))=K^T(R_{G,N})\longrightarrow\O(T^\vee\times T)_{loc}.
+\end{equation*}
+The subscript $loc$ means that the functions $y^\alpha-1$ are inverted for all roots $\alpha$ of $G$. The map $ab$ is linear over $\O(T)$, and it is a homomorphism of rings on $K^{G(\O)}(R_{G,N})$ by Proposition~\ref{ab is algebra map}. So it is a homomorphism of rings on
+$K^T(R_{G,N})$. It is injective, because $K^T(R_{G,N})$ is a free module over $\O(T)$ (Proposition~\ref{localization iso}) and embeds in its localization, where \eqref{e:ab-localized} is injective.
+
+\psg{2.4-27}
+The map $ab$ becomes an isomorphism when the functions $y^\alpha-1$ for the roots and $1-y^{-\xi}$ for the nonzero weights $\xi$ of $N$ are inverted. Indeed $\iota_*$ is an isomorphism after the first ones are inverted, and $z^*h_*$ sends $r_\lambda^T$ to $x^\lambda$ times a product of the second
+ones (Proposition~\ref{localization iso}). Therefore we may regard $x^\lambda$ and $y^\xi$ as rational functions on every $\wt\MCB(G,N)$.
+
+\psg{2.4-28}
+\begin{proposition}[Local models near one hyperplane; {\cite[Section 5]{BFN}}]\label{p:local-geom}
+Let $T_O\In T_{\leq1}\In T$ be the open subsets defined by the root hyperplanes $\wt H_\alpha$ and the matter hyperplanes $\wt H_\xi$. Assume that no root hyperplane coincides with a matter
+hyperplane. Then $T_{\leq1}$ is the union of the open sets in the following three cases, and there are isomorphisms of varieties over these sets:
+\begin{enumerate}
+\item\label{trivialization on O locus} Over the complement $T_O$ of all hyperplanes,
+\begin{equation*}
+\wt\MCB(G,N)|_{T_O}\cong\wt\MCB(T,0)|_{T_O}=T^\vee\times T_O .
+\end{equation*}
+In particular the fiber over each $t\in T_O$ is $T^\vee$.
+\item Over the neighborhood $U(\wt H_\alpha^o)$ for a root hyperplane,
+\begin{equation*}
+\wt\MCB(G,N)|_{U(\wt H_\alpha^o)}\cong\wt\MCB(G_\alpha,0)|_{U(\wt H_\alpha^o)} .
+\end{equation*}
+Coordinates on the right-hand side are given by Lemma~\ref{l:one-root}.
+\item Over the neighborhood $U(\wt H_\xi^o)$ for a matter hyperplane,
+\begin{equation*}
+\wt\MCB(G,N)|_{U(\wt H_\xi^o)}\cong\wt\MCB(T,N_\xi)|_{U(\wt H_\xi^o)},
+\end{equation*}
+where $N_\xi\In N$ is the sum of the weight spaces of $\xi$ and $-\xi$. Coordinates on the right-hand side are given by Proposition~\ref{prop abelian coulomb branch coordinates}.
+\end{enumerate}
+These isomorphisms commute with the maps $ab$. Over $T_O$ they are the identity in the coordinates $(x,y)$.
+\end{proposition}
+
+\psg{2.4-29}
+For a quiver, $N_\xi$ is the weight space of $\xi$ alone, because $\Gamma$ has no arrow from a vertex to itself and at most one arrow between two vertices. In general both weights are needed. For $G=\C^*$ and
+$N=\C_1\oplus\C_{-1}$, Proposition~\ref{prop abelian coulomb branch coordinates} gives $r_1r_{-1}=(1-y^{-1})(1-y)$. This surface has a singular point over $y=1$, and the surface of Example~\ref{ex:one-matter} has none.
+
+\psg{2.4-30}
+\begin{proof}
+In \cite{BFN} the reduction is carried out in equivariant homology, over a neighborhood of one point at a time \cite[Lemmas 5.1 and 5.13, proof of Theorem 5.26]{BFN}. We give the argument in K-theory. Let $U$ be
+one of the three open sets, and let $(G',N')$ be $(T,0)$, $(G_\alpha,0)$ or $(T,N_\xi)$ respectively. We compare
+\begin{equation*}
+K^T(R_{G,N})\longleftarrow K^T(R_{G',N})\longrightarrow K^T(R_{G',N'}).
+\end{equation*}
+The first map is the push-forward along the closed embedding $R_{G',N}\In R_{G,N}$. The second one removes $N/N'$, and it is described in Steps 3 and 4. We show that both are isomorphisms over $U$.
+
+\psg{2.4-31}
+\step{The fixed points of an element $y\in T$ in $R_{G,N}$}
+Steps 2 and 4 compare K-groups near a point $y$ of $T$, by means of the points fixed by $y$. We need the fixed locus only as a set, because dividing out nilpotent functions does not change the K-theory of coherent sheaves. Let $Z_y\In G$ be generated by $T$ and the root subgroups of the roots $\beta$ with $y^\beta=1$, and let $N^y\In N$ be the fixed subspace, the sum of the weight spaces with $y^\xi=1$. Then
+\begin{equation*}
+(R_{G,N})^y=R_{Z_y,N^y}
+\end{equation*}
+as sets.
+
+\psg{2.4-32}
+Consider first $Gr_G$. Let $V$ be the unipotent radical of $B$. Every point of $Gr_G$ is $n\,t^\lambda G(\O)$ with $n\in V(\K)$, where $\lambda$ is
+unique and $n$ is unique up to right multiplication by $V_\lambda=V(\K)\cap t^\lambda G(\O)t^{-\lambda}$.
+
+\psg{2.4-33}
+If the point is fixed by $y$, then $y$ acts on the coset $nV_\lambda$ by conjugation. The closed subgroup of $T$ generated by $y$ is diagonalizable and $V_\lambda$ is pro-unipotent, so this action has a fixed point, and we may choose $n$ fixed by $y$. Write $n$ as an ordered product of elements of root subgroups. Each factor is then fixed by $y$, so it is trivial or $y^\beta=1$, and $n$ lies in $Z_y(\K)$. This shows $(Gr_G)^y=Gr_{Z_y}$. A point of $R_{G,N}$ is a pair of a point
+$gG(\O)$ of $Gr_G$ and a vector $v\in N(\O)\cap gN(\O)$. If it is fixed by $y$, we may take $g\in Z_y(\K)$. This $g$ commutes with $y$, so the condition on $v$ becomes $v\in N^y(\O)\cap gN^y(\O)$.
+
+\psg{2.4-34}
+\step{From $G$ to $G'$}
+We use the localization theorem in $T$-equivariant K-theory. Let $X$ be a variety with an action of $T$, and let $X^y$ be the set of points fixed by $y\in T$. Then the push-forward $K^T(X^y)\to K^T(X)$ becomes an isomorphism after localization at the point $y$ of $T$, that is, at its maximal
+ideal in $\O(T)$. This is \cite[Theorem 3.3(a)]{Edidin-Graham} for the group $T$. There $X$ is an arbitrary algebraic space with an action of the group, so it may be singular, and the statement is about the K-groups of equivariant coherent sheaves in all degrees, tensored with $\C$. The reason is as follows. The complement $X\RM X^y$ is a finite union of disjoint $T$-stable locally closed subsets $T/T'\times Z$, where $T$ acts on the first factor and $T'\In T$ is a closed subgroup that does not contain $y$. The equivariant K-groups of such a subset are
+modules over $\O(T')$, so their localization at $y$ is zero. The localization sequence gives the theorem.
+
+\psg{2.4-35}
+Let $y\in U$. Two roots define the same hyperplane only if they are equal or opposite, and no root hyperplane is a matter hyperplane. So in cases (1) and (3) no root satisfies $y^\beta=1$, and in case (2) at most the roots
+$\pm\alpha$ do. Therefore $Z_y\In G'$, and Step 1 for $G$ and for $G'$ gives $(R_{G,N})^y=R_{Z_y,N^y}=(R_{G',N})^y$. We apply the localization theorem to the finite-dimensional approximations of both spaces. So $K^T(R_{G',N})\to K^T(R_{G,N})$ is an isomorphism after localization at every $y\in U$, and
+hence over $U$.
+
+\psg{2.4-36}
+\step{From $N$ to $N'$ in cases (1) and (3)}
+Here $G'=T$, and the second map is the one of Proposition~\ref{p:abelian-remove-matter}:
+\begin{equation*}
+r_\lambda\longmapsto r'_\lambda\prod_{\xi'}(1-y^{-\xi'})^{\max(0,-\la\xi',\lambda\ra)},
+\end{equation*}
+where $\xi'$ runs over the weights of $N/N'$. If $\xi'\neq0$, its hyperplane does not meet $U$, so $1-y^{-\xi'}$ is invertible on $U$. In case (3) this uses the definition of $N_\xi$: two characters define the same hyperplane only if they are equal or
+inverse to each other. If $\xi'=0$, the exponent is $0$. The elements $r_\lambda$ and $r'_\lambda$ are bases over $\O(T)$ of the two modules. So the map is an isomorphism over $U$.
+
+\psg{2.4-37}
+\step{From $N$ to $0$ in case (2)}
+Here $G'=G_\alpha$. The second map is $z^*h_*$, where $h:R_{G_\alpha,N}\into T_{G_\alpha,N}$ is the inclusion and $z:Gr_{G_\alpha}\into T_{G_\alpha,N}$ is the zero section. Since $T_{G_\alpha,N}$ is a vector bundle over $Gr_{G_\alpha}$, the map $z^*$ is
+an isomorphism. Let $y\in U$. No matter hyperplane contains $y$, so $N^y$ is the weight space of the weight $0$. The connected group $Z_y$ acts on it with all weights $0$, hence trivially. So $gN^y(\O)=N^y(\O)$ for $g\in Z_y(\K)$, and
+\begin{equation*}
+(R_{G_\alpha,N})^y=Gr_{Z_y}\times N^y(\O)=(T_{G_\alpha,N})^y .
+\end{equation*}
+By the localization theorem $h_*$ is an isomorphism at every $y\in U$.
+
+\psg{2.4-38}
+\step{Products and coordinates}
+All maps commute with $ab$. For the first map this holds because $R_{T,N}\into R_{G,N}$ factors through $R_{G',N}$. For the second map in cases (1) and (3) it is
+the formula for $ab(r_\lambda)$ in Proposition~\ref{localization iso}(1). In case (2) we use that pull-back to the zero section commutes with the push-forward from $Gr_T$ to
+$Gr_{G_\alpha}$. The maps $ab$ are injective ring homomorphisms. So over $U$ the three rings have the same image in the localization of $\O(T^\vee\times T)$, and the isomorphisms are isomorphisms of rings. They send $x^\lambda$ to $x^\lambda$ and
+$y^\xi$ to $y^\xi$.
+\end{proof}
+
+\psg{2.4-39}
+The functions $x^\lambda$ are the same on both sides of these isomorphisms, but the monopole operators $r_\lambda$ are not. For $G=T$ they differ by the factors of Step 3, which are invertible on $U$.
+
+\psg{2.4-40}
+\begin{xremark}[The models for a quiver]\label{r:quiver-models}
+Let $G$ and $N_B$ be as in \eqref{group and rep}. Let $e_{i,\alpha}\in X_*(T)$ be the coweight with the entry $1$ at the place $(i,\alpha)$ and $0$ elsewhere, so that $x_{i,\alpha}=x^{e_{i,\alpha}}$.
+\begin{enumerate}
+\item Near a hyperplane $y_{i,\alpha}=y_{i,\beta}$, the model is the space of Example~\ref{ex:one-root}, in the coordinates with these two indices.
+\item Near a hyperplane $y_{i,\alpha}=y_{j,\beta}$ of an arrow $(i)\to(j)$, let $r_+$ and $r_-$ be the monopole operators of $e_{j,\beta}$ and $-e_{j,\beta}$ in $\acal^\times(T,N_\xi)$, where $y^\xi=y_{j,\beta}/y_{i,\alpha}$. Then
+\begin{equation*}
+r_+r_-=1-\frac{y_{i,\alpha}}{y_{j,\beta}},\qquad r_+=x_{j,\beta},\qquad r_-=x_{j,\beta}^{-1}\Bigl(1-\frac{y_{i,\alpha}}{y_{j,\beta}}\Bigr).
+\end{equation*}
+The model is the surface of Example~\ref{ex:one-matter} with $y=y_{j,\beta}/y_{i,\alpha}$, times $\C^*\times\C^*$ with the coordinates $x_{i,\alpha}x_{j,\beta}$ and $y_{i,\alpha}$.
+\end{enumerate}
+In both cases there is a further factor $\C^*_x\times\C^*_y$ for each other black point.
+\end{xremark}
+
+\psg{2.4-41}
+In case (2) the product $x_{i,\alpha}x_{j,\beta}$ is the monopole operator of $e_{i,\alpha}+e_{j,\beta}$. It is invertible, because this coweight pairs to $0$ with $\xi$. The function $x_{j,\beta}=r_+$ is invertible only outside the hyperplane. Over the hyperplane it is
+regular and vanishes on one of the two lines of Example~\ref{ex:one-matter}. There $x_{i,\alpha}=(x_{i,\alpha}x_{j,\beta})\,r_+^{-1}$ has a pole. So near the hyperplane $r_+$ and $r_-$ are used as coordinates in place of $x_{j,\beta}^{\pm1}$.
+
+\subsection{Deformation}
+
+\psg{2.5-1}
+A torus that acts on $N$ and commutes with $G$ gives a family of Coulomb branches. In Section 3 this torus rescales the framing. The representation is $N=N_B\oplus N_F$, the torus is $T_F=\prod_i(\C^*)^{m_i}$, and the parameter is the element
+$a=(a_{i,\beta})$ of Definition~\ref{def:1.1}. The deformation moves the matter hyperplanes of the framing from $y_{i,\alpha}=1$ to $y_{i,\alpha}=a_{i,\beta}$.
+
+\psg{2.5-2}
+\begin{definition}[Deformed Coulomb branch; {\cite[Section 3(viii)]{BFN}}]\label{d:deformed}
+Suppose that a torus $T_F$ acts on $N$ and that its action commutes with the action of $G$. The $T_F$-family Coulomb branch is
+\begin{equation*}
+\MCB(G,N)_{T_F}:=\Spec K^{G(\O)\times T_F}(R_{G,N}),
+\end{equation*}
+with the map $\mu_F:\MCB(G,N)_{T_F}\to T_F$ given by $\O(T_F)=K^{T_F}(\pt)$. For $a\in T_F$, the deformed multiplicative Coulomb branch is the fiber
+\begin{equation*}
+\MCB(G,N)_a:=\mu_F^{-1}(a).
+\end{equation*}
+\end{definition}
+
+\psg{2.5-3}
+The fiber over $a=1$ is $\MCB(G,N)$. To see this, replace $G(\O)$ by $T$ first. The proof of Proposition~\ref{localization iso}(2) gives a basis of $K^T(R_{G,N})$ with one class $e_\lambda$ for each $\lambda\in X_*(T)$. It is supported over the closure of the Iwahori orbit of $t^\lambda$, and over
+the orbit it is the structure sheaf of $R_{G,N}$. The torus $T_F$ acts trivially on $Gr_G$, so the same construction with $T\times T_F$ in place of $T$ gives a basis of $K^{T\times T_F}(R_{G,N})$ over
+$\O(T)\otimes\O(T_F)$. At $a=1$ it becomes a basis $e_\lambda$ of $K^T(R_{G,N})$. Taking invariants under $W$ gives the statement for $G(\O)$, as in Lemma~\ref{l:unfolding}. We write $\wt\MCB(G,N)_a$ for the pullback of
+$\MCB(G,N)_a$ to $T$.
+
+\psg{2.5-4}
+In abelian gauge theory with matter, we have a deformed version of Proposition~\ref{prop abelian coulomb branch coordinates}. The function $d(k,l)$ is defined there: it is $0$ if $k$ and $l$ have the same sign or one of them is $0$, and $\min(|k|,|l|)$ otherwise.
+
+\psg{2.5-5}
+\begin{proposition}[Deformed abelian Coulomb branch]\label{prop deformed abelian coulomb branch coordinates}
+Let $T$ be a torus and $N=\bigoplus_{i=1}^n\C_{\xi_i}$ its representation with weights $\xi_1,\dots,\xi_n$. Let $T_F$ act on $\C_{\xi_i}$ with weight $\zeta_i\in X^*(T_F)$. Then the ring of functions
+$\acal^\times(T,N)_{T_F}:=K^{T(\O)\times T_F}(R_{T,N})$ of $\MCB(T,N)_{T_F}$ is generated as an algebra over $\O(T)\otimes\O(T_F)$ by the elements $\{r_\lambda\}_{\lambda\in X_*(T)}$, with the relations $r_0=1$ and
+\begin{equation*}
+r_\lambda r_\mu=r_{\lambda+\mu}\cdot\prod_{i=1}^n(1-a^{-\zeta_i}y^{-\xi_i})^{d(\la\xi_i,\lambda\ra,\la\xi_i,\mu\ra)} .
+\end{equation*}
+Here $y^\xi$ and $a^\zeta$ are the characters of $T$ and $T_F$, regarded as functions. The elements $r_\lambda$ form a basis over $\O(T)\otimes\O(T_F)$.
+\end{proposition}
+
+\psg{2.5-6}
+\begin{proof}
+We only enlarge the equivariance group in Proposition~\ref{prop abelian coulomb branch coordinates} from $T$ to $T\times T_F$. Apply that proposition to the torus $T\times T_F$ and the same $N$, whose weights are now $(\xi_i,\zeta_i)$. As a set, $Gr_{T\times T_F}$ is
+$X_*(T)\times X_*(T_F)$. The part of $R_{T\times T_F,N}$ over $X_*(T)\times\{0\}$ is $R_{T,N}$, and the classes supported on it form a subring. So $\acal^\times(T,N)_{T_F}$ is the span over $\O(T)\otimes\O(T_F)$ of the elements $r_\lambda:=r_{(\lambda,0)}$ in
+$\acal^\times(T\times T_F,N)$. The one-dimensional representation of weight $(\xi_i,\zeta_i)$ contributes the factor $1-a^{-\zeta_i}y^{-\xi_i}$ in place of $1-y^{-\xi_i}$. The exponents do not change, because
+$\la(\xi_i,\zeta_i),(\lambda,0)\ra=\la\xi_i,\lambda\ra$.
+
+\psg{2.5-7}
+The part of $R_{T,N}$ over each $\lambda\in X_*(T)$ is a vector space, so $K^{T(\O)\times T_F}(R_{T,N})$ is free over $\O(T)\otimes\O(T_F)$ with basis $r_\lambda$. The relations express every product of generators as a multiple of one $r_\lambda$. So the
+algebra that they define is spanned by the $r_\lambda$, and it has no further relations. The version in equivariant homology is \cite[Section 4(iii)]{BFN}.
+\end{proof}
+
+\psg{2.5-8}
+\begin{example}[One black point and two red points]\label{ex:two-framing}
+Let $G=\C^*$ act diagonally on $N=\C^2$. This is the framing $N_F=\Hom(\C^2,\C)$ of one vertex with one black point and two red points. Both weights are $1$, and the two weights define one hyperplane $y=1$. The undeformed Coulomb branch is
+\begin{equation*}
+\MCB(G,N)=\{r_1r_{-1}=(1-1/y)^2\}\In\C^2\times\C^*_y .
+\end{equation*}
+Let $T_F=(\C^*)^2$ act on $\C^2$ by $(a\cdot v)_i=a_i^{-1}v_i$. This is its action on $\Hom(\C^2,\C)$ through the source $\C^2$. The weights $\zeta_1,\zeta_2$ are the inverses of the two coordinate
+characters, so $a^{-\zeta_i}=a_i$ and
+\begin{equation*}
+\MCB(G,N)_{T_F}=\{r_1r_{-1}=(1-a_1/y)(1-a_2/y)\}\In\C^2\times\C^*_y\times(\C^*)^2_{a_1,a_2}.
+\end{equation*}
+\end{example}
+
+\psg{2.5-9}
+The undeformed surface of Example~\ref{ex:two-framing} has one singular point, $r_1=r_{-1}=0$, $y=1$. For $a_1\neq a_2$ the right-hand side has two simple zeros in $y$, and the fiber over $a$ is a smooth surface. Its projection to $\C^*_y$ has the fiber $\C^*$ over
+$y\neq a_1,a_2$, and two lines that meet in one point over $y=a_1$ and over $y=a_2$. So the deformation has separated the hyperplane $y=1$ into two.
+
+\psg{2.5-10}
+\begin{xproposition}[Local models of the deformed branch]\label{p:local-geom-deformed}
+Fix $a\in T_F$. Replace the matter hyperplanes in Definition~\ref{d:hyperplanes} by
+\begin{equation*}
+\{y\in T\mid a^\zeta y^\xi=1\}
+\end{equation*}
+for the weights $(\xi,\zeta)$ of $T\times T_F$ on $N$ with $\xi\neq0$, and keep the root hyperplanes. Define $T_O$ and the sets $U(\wt H^o)$ by these hyperplanes, and assume that no root hyperplane coincides with a matter hyperplane. Then
+Proposition~\ref{p:local-geom} holds for $\wt\MCB(G,N)_a$. In case (3), the model near a matter hyperplane $\wt H$ is $\wt\MCB(T,N_{\wt H})_a$, where $N_{\wt H}$ is the sum of the weight spaces whose hyperplane is $\wt H$.
+\end{xproposition}
+
+\psg{2.5-11}
+Two matter hyperplanes may now have the same character $\xi$, as $y=a_1$ and $y=a_2$ in Example~\ref{ex:two-framing}. If they are different, they are disjoint. So the intersections are transverse if any two different hyperplanes are disjoint or have linearly independent
+characters. This holds for a quiver with its framing. As in the undeformed case, the proof does not use it.
+
+\psg{2.5-12}
+\begin{proof}
+We repeat the proof of Proposition~\ref{p:local-geom} for the $T\times T_F$-equivariant K-theory, localized at the points $(y,a)$ with $y\in U$. The torus $T_F$ acts trivially on $Gr_G$, so the group $Z_y$ of Step 1 does not change. The fixed subspace of $(y,a)$
+in $N$ is the sum of the weight spaces with $a^\zeta y^\xi=1$. The factors in Step 3 become $1-a^{-\zeta}y^{-\xi}$ by Proposition~\ref{prop deformed abelian coulomb branch coordinates}. They are invertible at $(y,a)$ for the weights of $N/N'$ with $\xi\neq0$. In
+Step 4 the fixed subspace again has only the weight $0$ of $T$.
+
+\psg{2.5-13}
+For Step 5 we need a map $ab$ on $K^{T\times T_F}(R_{G,N})$. As in the proof of Proposition~\ref{prop deformed abelian coulomb branch coordinates}, this is the subring of $K^{T\times T_F}(R_{G\times T_F,N})$ of the classes supported over $Gr_G\times\{0\}$, and we restrict the map $ab$ of the
+group $G\times T_F$ to it. The result is that the three rings
+\begin{equation*}
+K^{T\times T_F}(R_{G,N}),\qquad K^{T\times T_F}(R_{G',N}),\qquad K^{T\times T_F}(R_{G',N'})
+\end{equation*}
+become isomorphic after localization at each point $(y,a)$ with $y\in U$. Restriction to the fiber over $a$ gives the statement.
+\end{proof}
+
+\psg{2.5-14}
+The last example contains all three cases. It is the quiver with one vertex, two black points and one red point.
+
+\psg{2.5-15}
+\begin{xexample}[Three charts for $GL_2$ and $N=\C^2$]\label{ex:three-charts}
+Let $G=GL_2$ and $N=\Hom(\C,\C^2)$, and let $T_F=\C^*$ act by $a^{-1}$. The weights of $N$ are $y_1$ and $y_2$, and the factors $1-a^{-\zeta}y^{-\xi}$ are $1-a/y_1$ and $1-a/y_2$. The hyperplanes in
+$T=(\C^*)^2$ are $y_1=y_2$, $y_1=a$ and $y_2=a$. All three contain the point $(a,a)$ and no two of them meet elsewhere, so $T_{\leq1}=T\RM\{(a,a)\}$. Over $T_{\leq1}$ the space $\wt\MCB(G,N)_a$ has the following charts.
+\begin{enumerate}
+\item Over $T_O$ the coordinates are $x_1,x_2\in\C^*$ and $(y_1,y_2)\in T_O$.
+\item Near $y_1=y_2\neq a$ the coordinates are $x_1,x_2\in\C^*$, $y_1,y_2$ and $q\in\C$, with $q(y_1-y_2)=x_1-x_2$.
+\item Near $y_1=a\neq y_2$ the coordinates are $r_+,r_-\in\C$, $x_2\in\C^*$ and $y_1,y_2$, with $r_+r_-=1-a/y_1$. The chart near $y_2=a\neq y_1$ is obtained by exchanging the indices.
+\end{enumerate}
+On the overlaps $x_1$, $x_2$, $y_1$, $y_2$ are the same functions, $q=(x_1-x_2)/(y_1-y_2)$, $r_+=x_1$ and $r_-=x_1^{-1}(1-a/y_1)$. The charts do not cover the fiber over $(a,a)$.
+\end{xexample}
+
+\psg{2.5-16}
+The coordinates $u$ of Theorem~\ref{trivialization-intro} are in Example~\ref{ex:three-charts}
+\begin{equation*}
+u_1=x_1^{-1}\Bigl(1-\frac a{y_1}\Bigr)\Bigl(1-\frac{y_1}{y_2}\Bigr)^{-1},\qquad u_2=x_2^{-1}\Bigl(1-\frac a{y_2}\Bigr)\Bigl(1-\frac{y_2}{y_1}\Bigr)^{-1}.
+\end{equation*}
+In chart (3), $u_1$ is $r_-$ times an invertible function. In chart (2), $x_1$ and $1-a/y_1$ are invertible, and $u_1$ has a simple pole along $y_1=y_2$. The same holds for $u_2$. The sum has no pole there: it equals
+\begin{equation*}
+u_1+u_2=-\frac{b-s(b)}{y_1-y_2},\qquad b=x_1^{-1}y_2\Bigl(1-\frac a{y_1}\Bigr),
+\end{equation*}
+where $s$ exchanges the indices, and $b-s(b)$ is divisible by $y_1-y_2$ by Example~\ref{ex:one-root}. This is the reason why the superpotential $\mathcal W=u_1+u_2$ extends over the root hyperplane.

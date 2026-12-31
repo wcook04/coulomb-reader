@@ -1,0 +1,56 @@
+% intersection-strands.png (Figure 7(a) of the paper, main.tex:2116-2132; construction of D(p) at main.tex:2083-2096).
+% x = -arg/(2 pi) in turns, h = log|y| or log|u|. T_{c_1}^w has slope -0.40 on the y cylinder and s = -0.68 on the u cylinder; T_{c_2} is not wrapped.
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{figstyle}
+\newcommand\Tonew{\mathcal T^{w}_{c_1}} \newcommand\Ttwo{\mathcal T_{c_2}}
+\begin{document}
+\begin{tikzpicture}
+\def\s{-0.68}
+\def\cOne{-0.08} \def\cTwo{0.10}% the positions of c_1 and c_2 on the circle, in turns
+% ------------------------------------------------------------------------------------------------ the strand diagram
+% The strand runs from x = -0.08 to x = 0.10 + 1, that is 1.18 turns to the right (arg y decreases).
+\begin{scope}[shift={(0,-1.1)}]
+  \pgfmathsetmacro\slope{(\cTwo+1-(\cOne))/2.2}
+  \roundcyl{0.95}{0}{2.2}
+  \roundlag[strand]{\cOne}{\slope}{0}{2.2}
+  \objbar{lagone}{\roundpt{\cOne}{0}}{c_1}{270}
+  \objbar{lagthree}{\roundpt{\cTwo}{2.2}}{}{90}
+  \path \roundpt{0}{2.2} ++(0.4,0.48) node[tag, text=lagthree, anchor=south] {$c_2$};
+  \node[tag] at (-0.30,0.52) {$(2)$};
+  \node[tag] at (0,-1.2) {$D(p)$};
+\end{scope}
+\draw[ink, {Stealth[length=6pt, width=5pt, inset=1.2pt]}-{Stealth[length=6pt, width=5pt, inset=1.2pt]}] (1.4,0) -- (2.2,0);
+% ------------------------------------------------------------------------------------------------ the y cylinder
+% T_{c_1}^w: x = -0.08 - 0.40 (h - 1.9). It starts at c_1 on the end y = infinity and ends at x = 1.44, that is 0.44, on y = 0.
+% It meets T_{c_2} (x = 0.10 + n) at h = 1.9 - (0.18 + n)/0.40: n = 0 gives h = 1.45, n = 1 gives h = -1.05 = p_y; the others
+% lie outside |h| < 1.9. From c_1 down to p_y it makes 1.10 + 0.08 = 1.18 turns, as the strand does.
+\def\sy{-0.40}
+\pgfmathsetmacro\yOne{\cOne-(\sy)*1.9}
+\begin{scope}[shift={(5.0,0)}, flat, x=3.4cm]
+  \flatcyl{-0.5}{-1.9}{1.9} \flatends{y}
+  \flatlag[lag one]{\yOne}{\sy}{\fcB}{\fcT}
+  \flatlag[lag three]{\cTwo}{0}{\fcB}{\fcT}
+  \lagmeet{y0}{\yOne}{\sy}{\cTwo}{0}{0} \lagmeet{y1}{\yOne}{\sy}{\cTwo}{0}{1}
+  \lagpoint{y0}{}{0} \lagpoint[mark]{y1}{p_y}{20}
+  \laglabel{lagone}{({\fcx{\yOne}{\sy}{\fcB}},\fcB)}{\Tonew}{below}
+  \laglabel{lagthree}{(\cTwo,\fcB)}{\Ttwo}{below}
+  \laglabel{lagone}{(\cOne,\fcT)}{c_1}{above} \laglabel{lagthree}{(\cTwo,\fcT)}{c_2}{above}
+\end{scope}
+% ------------------------------------------------------------------------------------------------ the u cylinder
+% The stop covers -0.345 < x < -0.255. T_{c_1}^w: x = -0.17 - 0.68 (h - 1.9) ends at x = -0.17, to the right of it.
+% It meets T_{c_2} (x = 0.05 + n) at h = 1.9 - (0.22 + n)/0.68: n = 0, 1, 2 give h = 1.576, 0.106, -1.365 = p_u. n is the weight.
+\def\uTwo{0.05}
+\pgfmathsetmacro\uOne{-0.17-(\s)*1.9}
+\begin{scope}[shift={(9.9,0)}, flat, x=3.4cm]
+  \flatcyl{-0.5}{-1.9}{1.9} \flatends{u}
+  \flatlag[lag one]{\uOne}{\s}{\fcB}{\fcT}
+  \flatlag[lag three]{\uTwo}{0}{\fcB}{\fcT}
+  \flatstop{-0.30}{0.09}
+  \lagmeet{u0}{\uOne}{\s}{\uTwo}{0}{0} \lagmeet{u1}{\uOne}{\s}{\uTwo}{0}{1} \lagmeet{u2}{\uOne}{\s}{\uTwo}{0}{2}
+  \lagpoint{u0}{(0)}{20} \lagpoint{u1}{(1)}{20}
+  \lagpoint[mark]{u2}{p_u}{200} \weight{(u2)}{2}{20}
+  \laglabel{lagone}{({\fcx{\uOne}{\s}{\fcB}},\fcB)}{\Tonew}{below}
+  \laglabel{lagthree}{(\uTwo,\fcB)}{\Ttwo}{below}
+\end{scope}
+\end{tikzpicture}
+\end{document}

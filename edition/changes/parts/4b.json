@@ -1,0 +1,578 @@
+{
+ "4.4-1": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "States what this section proves and where it is used."
+ },
+ "4.4-2": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "Recalls taut diagrams, weights and classes from Section 4.1, because every statement of this section uses them."
+ },
+ "4.4-3": {
+  "from": [
+   "o4-28"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The definition of $\\mathrm{cross}(D)$, with a sentence that says which crossings are not counted."
+ },
+ "4.4-4": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Gives the reason for the definition: every term with $\\hbar$ in Figure 1 has one crossing of equal labels fewer than the other side of its relation."
+ },
+ "4.4-5": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "Writes relations (a), (f) and (g) as formulas. The proofs of this section and of Lemma 4.12 use this notation."
+ },
+ "4.4-6": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The smallest case of the filtration: two black points with the same label."
+ },
+ "4.4-7": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "Proves the basis in the smallest case. The general proof has the same structure."
+ },
+ "4.4-8": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "Computes the associated graded algebra in the smallest case."
+ },
+ "4.4-9": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "Shows with one product what the associated graded algebra does not contain."
+ },
+ "4.4-10": {
+  "from": [
+   "o4-29"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The span is stated to be over $\\mathbb C[\\hbar,\\eta]$, the ring over which the category is defined; the paper says subspace. The ring matters: with the span over $\\mathbb C$ the element $\\hbar\\cdot 1_c$ would lie in no $\\mathcal F_k$ when there is one black strand and no red point."
+ },
+ "4.4-11": {
+  "from": [
+   "o4-30"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The statement is unchanged."
+ },
+ "4.4-12": {
+  "from": [
+   "o4-31"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Adds that the claim passes from diagrams to linear combinations."
+ },
+ "4.4-13": {
+  "from": [
+   "o4-32"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The paper writes $\\mathcal P_k$ as a subspace and $\\mathcal P$ as a direct sum. Since $\\mathcal P(c_1,c_2)$ is a set in Definition 4.2, $\\mathcal P_k$ is written here as a subset, and the direct sum as that of the free modules over $\\mathbb C[\\hbar,\\eta]$ with these bases."
+ },
+ "4.4-14": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "When $\\hbar$ is not set to $0$, equivalent taut diagrams can be different morphisms, so one diagram is chosen for each element of $\\mathcal P(c_1,c_2)$."
+ },
+ "4.4-15": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The basis theorem over $\\mathbb C[\\hbar,\\eta]$. The printed proof of Lemma 4.10 uses it in the sentence that begins with \"One can check\"."
+ },
+ "4.4-16": {
+  "from": [
+   "o4-34"
+  ],
+  "kinds": [
+   "added step",
+   "reworded"
+  ],
+  "why": "The first sentence of the printed proof of Lemma 4.10, that every diagram is a combination of taut diagrams, with the induction written out."
+ },
+ "4.4-17": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Completes the induction and shows that the number of crossings of equal labels does not increase."
+ },
+ "4.4-18": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "States what remains to be proved after the first step and how the category $\\mathcal L$ is used."
+ },
+ "4.4-19": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Defines the category in which the independence of the taut diagrams is seen. It replaces the action on polynomials of the example."
+ },
+ "4.4-20": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The images of a dot and of the three kinds of crossings."
+ },
+ "4.4-21": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Explains the symbols of the preceding formula and fixes which crossing carries the factor."
+ },
+ "4.4-22": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Shows that the functor is well defined on diagrams up to isotopy."
+ },
+ "4.4-23": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Numbers the positions of the strands and fixes the notation for their variables."
+ },
+ "4.4-24": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The rule by which the classes of crossings pass coefficients, also when one of the two strands is red. The next passages use it in every computation."
+ },
+ "4.4-25": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Checks relations (a), (b), (c), (f), (g) and the free moves of two strands."
+ },
+ "4.4-26": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Checks the triple-point moves in which no two black strands have the same label."
+ },
+ "4.4-27": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Notation for the triple-point moves with two strands of the same label."
+ },
+ "4.4-28": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Checks the triple-point moves in which the third strand starts on the outside."
+ },
+ "4.4-29": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Computes one side of the triple-point move in which the third strand starts in the middle."
+ },
+ "4.4-30": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The same computation for the other side of the triple-point move."
+ },
+ "4.4-31": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "One formula gives relations (d) and (e), both signs in (d), and the moves without correction term."
+ },
+ "4.4-32": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Begins the computation of the product of three divided differences for three strands with the same label, with the first of two terms."
+ },
+ "4.4-33": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Computes the second of the two products."
+ },
+ "4.4-34": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Completes the check of the relations by a symmetry of the formula."
+ },
+ "4.4-35": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The image of a taut diagram is its own class with a non-zero coefficient, plus classes with fewer crossings of equal labels."
+ },
+ "4.4-36": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Deduces linear independence from the leading terms."
+ },
+ "4.4-37": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "Points to the leading term in the example of two black points."
+ },
+ "4.4-38": {
+  "from": [
+   "o4-33"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Defines the graded piece and the right side, and says what the isomorphism does to a diagram."
+ },
+ "4.4-39": {
+  "from": [
+   "o4-34"
+  ],
+  "kinds": [
+   "added step",
+   "reworded"
+  ],
+  "why": "The printed proof leaves to the reader that $\\Phi_k$ is well defined. This follows from the basis over $\\mathbb C[\\hbar,\\eta]$."
+ },
+ "4.4-40": {
+  "from": [
+   "o4-34"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proves that the isomorphism does not depend on the chosen taut diagrams."
+ },
+ "4.4-41": {
+  "from": [
+   "o4-35"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Says what the induced composition is and why it is well defined."
+ },
+ "4.4-42": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Identifies the associated graded category, which hypothesis (3) of Proposition 4.13 refers to. Part (2) is the statement on zero-divisors that the proof of the main theorem uses."
+ },
+ "4.4-43": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "States the composition of two basis elements in the associated graded category."
+ },
+ "4.4-44": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of part (1)."
+ },
+ "4.4-45": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of part (2) for KLRW."
+ },
+ "4.4-46": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of part (2) for the associated graded category, first step."
+ },
+ "4.4-47": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of part (2) for the associated graded category, last step."
+ },
+ "4.5-1": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "States what this section provides for Section 8."
+ },
+ "4.5-2": {
+  "from": [
+   "o4-36"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Says that $R$ is a commutative ring, that the functor is $R$-linear, that the filtration consists of submodules, and that identities lie in $\\mathcal F_0$, which makes the associated graded a category."
+ },
+ "4.5-3": {
+  "from": [
+   "o4-37"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The induction with the five lemma and the bijection on objects are added to the printed argument on filtered modules."
+ },
+ "4.5-4": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Section 8 needs that certain crossings are not zero-divisors in $\\mathcal A$, and deduces this from the associated graded category. The lemma states this step."
+ },
+ "4.5-5": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The proof compares leading terms."
+ },
+ "4.5-6": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "Fixes the notation for chains and says what it means that a functor on FreeElem annihilates a relation."
+ },
+ "4.5-7": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "Figure 1 shows only the relations with $\\eta$, $\\hbar$ or zero. Condition (1) of Lemma 4.12 refers to all relations, so they are listed."
+ },
+ "4.5-8": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Names the two free triple-point moves that the proof of Lemma 4.12 uses, and says that all moves without correction term have to be checked in Section 8."
+ },
+ "4.5-9": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "A functor from KLRW is defined on chains and checked relation by relation. This uses that the listed relations generate all relations between chains."
+ },
+ "4.5-10": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Assigns a chain to each diagram and shows that the positions of the cuts do not matter."
+ },
+ "4.5-11": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Shows that the chain does not depend on the diagram within its isotopy class."
+ },
+ "4.5-12": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Shows that the local relations of KLRW become relations of the list."
+ },
+ "4.5-13": {
+  "from": [
+   "o4-38"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Condition (1) refers to the list of relations. The proof uses that $\\psi$ is linear over $\\mathbb C[\\hbar,\\eta]$ and the identity on objects, so both are stated."
+ },
+ "4.5-14": {
+  "from": [
+   "o4-39"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Says which relations are shown and by which method."
+ },
+ "4.5-15": {
+  "from": [
+   "o4-40"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Relation (e) as a formula."
+ },
+ "4.5-16": {
+  "from": [
+   "o4-40"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The printed proof is a drawing. The crossing that is added and the relation used in each step are now named."
+ },
+ "4.5-17": {
+  "from": [
+   "o4-40"
+  ],
+  "kinds": [
+   "correction",
+   "added step"
+  ],
+  "why": "The printed proof is a drawing without the factor $\\eta$, as for $\\eta=1$. Relations (c) and (e) of Figure 1 contain $\\eta$, and with it the two sides agree by relation (g)."
+ },
+ "4.5-18": {
+  "from": [
+   "o4-41"
+  ],
+  "kinds": [
+   "correction",
+   "figure redrawn"
+  ],
+  "why": "The factors $\\eta$ of relations (c) and (e) are added in every line, and the strands have labels."
+ },
+ "4.5-19": {
+  "from": [
+   "o4-42"
+  ],
+  "kinds": [
+   "correction",
+   "added step"
+  ],
+  "why": "The computation of the drawing as formulas, with the factors $\\eta$ of relations (b) and (d). The drawing is printed without them, as for $\\eta=1$."
+ },
+ "4.5-20": {
+  "from": [
+   "o4-42"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Shows why the terms with a dot on $(j)$ cancel and where condition (3) is used."
+ },
+ "4.5-21": {
+  "from": [
+   "o4-43"
+  ],
+  "kinds": [
+   "correction",
+   "figure redrawn"
+  ],
+  "why": "The factors $\\eta$ of relations (b) and (d) are added in every line."
+ },
+ "4.5-22": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The printed proof treats the arrow $(j)\\to(i)$. For the other direction the bigons and the correction term change sign, as in the caption of Figure 1."
+ },
+ "4.5-23": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Concludes that the functor descends to KLRW."
+ },
+ "4.5-24": {
+  "from": [
+   "o4-44"
+  ],
+  "kinds": [
+   "correction",
+   "reworded"
+  ],
+  "why": "The printed condition (4) is $Gr\\psi=\\Psi$. Since $\\psi$ goes from KLRW to $\\mathcal A$ and $\\Psi$ from $Gr(\\mathcal A)$ to $Gr(KLRW)$, it is written $Gr\\psi=\\Psi^{-1}$. Condition (1) says that the filtration is exhausting and indexed by $\\mathbb Z_{\\ge0}$, as Lemma 4.11 requires. The inclusion of KLRW into KLRW$\\,\\otimes\\,\\mathbb C[\\varepsilon]/\\varepsilon^2$, filtered by the first summand, shows why this is needed. In (2) the isomorphisms are part of the data."
+ },
+ "4.5-25": {
+  "from": [
+   "o4-45"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Checks each hypothesis of Lemma 4.11."
+ },
+ "4.5-26": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Explains how the isomorphism $\\Psi$ is obtained in Section 8 and shows that the assumption on free morphism spaces follows from (1) and (2)."
+ },
+ "4.5-27": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says how Lemma 4.12 and Proposition 4.13 are used in Section 8, and how conditions (2) and (3) of Lemma 4.12 pass from the associated graded category to $\\mathcal A$."
+ }
+}

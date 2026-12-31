@@ -1,0 +1,32 @@
+{
+ "name": "rel-e",
+ "alt": "Two black strands that cross to the right of a red strand of the same label, minus the same strands crossing to the left of it, equals eta times h-bar times three vertical strands.",
+ "steps": [
+  {
+   "text": "The red strand $[i]$ is vertical and stands between the end points of the two black strands $(i)$.",
+   "light": [
+    "red"
+   ]
+  },
+  {
+   "text": "The two black strands cross once in each diagram on the left. Their crossing lies to the right of the red strand in the first diagram, and to the left in the second, which has a minus sign.",
+   "light": [
+    "ink"
+   ]
+  },
+  {
+   "text": "On the right the three strands are vertical and nothing crosses. The coefficient is $\\eta\\hbar$, as in relation (d).",
+   "light": [
+    "ink",
+    "red"
+   ]
+  },
+  {
+   "text": "The relation gives the error made when a crossing of two black strands $(i)$ is moved across a red strand $[i]$. The two diagrams on the left are equal when $\\hbar=0$ or $\\eta=0$.",
+   "light": [
+    "ink",
+    "red"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,446 @@
+{
+ "3-1": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "States what the section proves and where it is used."
+ },
+ "3.1-1": {
+  "from": [
+   "o3.1-1"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Repeats the assumption of Section 1 that there are no loops and no multiple arrows, which Proposition~\\ref{p:Pn-class} needs. A loop would give a factor $1-1=0$ in its formula."
+ },
+ "3.1-2": {
+  "from": [
+   "o3.1-1",
+   "o3.1-2"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "One name, $\\overline\\Gamma$, for the framed quiver, which was also written $\\bar Q$. Says that $N$ in this section includes the framing and that the space of Section 1 is $\\mathcal M^\\times(G,N_B)$."
+ },
+ "3.1-3": {
+  "from": [
+   "o3.1-2"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The point of $T_F$ is called $a$ throughout. The printed text calls it $\\beta$ and its coordinates $a_{i,\\alpha}$."
+ },
+ "3.1-4": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "States the actions and the weights of $T\\times T_F$. The factors $1-a_{i,\\beta}/y_{i,\\alpha}$ and the hyperplanes $y_{i,\\alpha}=a_{i,\\beta}$ require that $T_F$ acts on $N_F$ with the weights $a_{i,\\beta}^{-1}$."
+ },
+ "3.2-1": {
+  "from": [
+   "o3.2-1"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The small quivers that the paper draws at the head of each example, with circles for the vertices $(i)$ and boxes for the framing vertices $[i]$, are not numbered figures. Each has at most two vertices and is given in words, with its dimensions and the weights of $N$. The letter $u$ is kept for Definition~\\ref{d:u-variable}; in Examples~\\ref{ex:(1)-(1)} and~\\ref{ex:[1]-(1)} it was also used for operators of positive coweight."
+ },
+ "3.2-2": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "Says which hyperplanes each example has and what the functions $u_{i,\\alpha}$ do there."
+ },
+ "3.2-3": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "Recalls the symbols of Section~\\ref{s:general-CB} that the examples use."
+ },
+ "3.2-4": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The formula from which all images under $ab$ in the abelian examples are read off. It is Proposition~\\ref{localization iso}(1)."
+ },
+ "3.2-5": {
+  "from": [
+   "o3.2-2"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Names the product $r_\\lambda r_\\mu=r_{\\lambda+\\mu}$ and adds the function $u$ of this example."
+ },
+ "3.2-6": {
+  "from": [
+   "o3.2-3"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The operators $r_{1,0}$ and $r_{0,1}$ are called $p$ and $q$ in place of $u$ and $v$, because $u$ in Definition~\\ref{d:u-variable} comes from negative coweights. $N=C$ is printed for $N=\\mathbb C$."
+ },
+ "3.2-7": {
+  "from": [
+   "o3.2-3"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Replaces ``One can see'' by the reason why these operators generate the ring with the single relation."
+ },
+ "3.2-8": {
+  "from": [
+   "o3.2-3"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The images under $ab$ are unchanged. The sign $=$ in the image of $r_{0,1}$ is now $\\mapsto$, as in the other five."
+ },
+ "3.2-9": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The functions $u_1,u_2$ of Definition~\\ref{d:u-variable} for this quiver. The proof of Theorem~\\ref{cylindrical model} uses them. Adds that a curve with a simple zero of $1-y_2/y_1$ avoids the locus where both functions vanish."
+ },
+ "3.2-10": {
+  "from": [
+   "o3.2-4"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The operators $r_1$ and $r_{-1}$ are called $p$ and $q$ in place of $u$ and $v$. By Definition~\\ref{d:u-variable} the function $u$ of this quiver is $r_{-1}$, which was called $v$."
+ },
+ "3.2-11": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "Introduces the added example."
+ },
+ "3.2-12": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "One black point and one red point with the parameter $a$, carried through the steps of Section~\\ref{ss:quiver-local-geom}: deformation, removal of $r_{\\mathbf 1}=0$, the function $u$ and the superpotential."
+ },
+ "3.2-13": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "Says what depends on $a$ in the added example: the embedding and the superpotential. The space does not."
+ },
+ "3.2-14": {
+  "from": [
+   "o3.2-5"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact"
+  ],
+  "why": "The coordinate ring is the case $d=2$ of Proposition~\\ref{pure gauge theory coordinates}, which is now the reference. Section 3.8 of \\cite{BFM}, to which the paper refers, treats the related groups $SL_2$ and $PGL_2$ in the arXiv version."
+ },
+ "3.2-15": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Compares the generator of the ring in this example with that of Proposition~\\ref{pure gauge theory coordinates}. They differ by an invertible function."
+ },
+ "3.2-16": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The denominators in the four formulas are computed from the tangent spaces of a projective line."
+ },
+ "3.2-17": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The functions $u_1,u_2$ of Definition~\\ref{d:u-variable} for this quiver. Each has a pole along $y_1=y_2$, and their sum lies in the coordinate ring."
+ },
+ "3.2-18": {
+  "from": [
+   "o3.2-6"
+  ],
+  "kinds": [
+   "correction",
+   "reworded"
+  ],
+  "why": "The image of $r_{[-1,0],0}$ has $x_{1,1}^{-1}$ and $x_{1,2}^{-1}$, where $x_{1,1}$ and $x_{1,2}$ are printed. The coweight is $(-1,0)$, and Proposition~\\ref{p:Pn-class} for $i=1$ and Example~\\ref{ex:gl2} have the inverses. The other five formulas are unchanged. The weights of $N$ replace ``of weight $(-1,-1)$ under $GL_1$''."
+ },
+ "3.2-19": {
+  "from": [
+   "o3.2-6"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The corrected formula is computed in full from Proposition~\\ref{p:abelianize}. This is the smallest case that shows all factors of Proposition~\\ref{p:Pn-class} except the framing."
+ },
+ "3.2-20": {
+  "from": [],
+  "kinds": [
+   "example added",
+   "added step"
+  ],
+  "why": "Reasons for the other five formulas, and the functions of Definition~\\ref{d:u-variable} for this quiver."
+ },
+ "3.3-1": {
+  "from": [
+   "o3.3-1"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The quiver is $\\Gamma$, printed as $Q$ here, and the parameter is $a$, printed as $\\beta$. Says what the section does."
+ },
+ "3.3-2": {
+  "from": [
+   "o3.3-6",
+   "o3.3-8"
+  ],
+  "kinds": [
+   "moved",
+   "definition added"
+  ],
+  "why": "The cocharacter $\\mathbf 1=(\\vec 1,\\dots,\\vec 1)$ and the notation for cocharacters are defined before Proposition~\\ref{removing framing}, which uses them."
+ },
+ "3.3-3": {
+  "from": [
+   "o3.3-5"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Gives the form of Proposition~\\ref{p:abelianize} with the parameter $a$. Proposition~\\ref{prop deformed abelian coulomb branch coordinates} states it only for a torus. The weights of $T_F$ are written $\\zeta$, as there."
+ },
+ "3.3-4": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Defines $ab$ for a fixed parameter $a$, which Proposition~\\ref{removing framing} uses."
+ },
+ "3.3-5": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Shows that $ab$ stays injective for each single value $a$. For the family over $T_F$ this is Proposition~\\ref{ab is algebra map} for the group $G\\times T_F$."
+ },
+ "3.3-6": {
+  "from": [
+   "o3.3-2"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Adds that the isomorphism commutes with the maps to $T/W$ and with $ab$, which the later computations use."
+ },
+ "3.3-7": {
+  "from": [
+   "o3.3-3"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact"
+  ],
+  "why": "\\cite[Theorem 2.9]{KWWY22} is stated for equivariant Borel--Moore homology. Proposition~\\ref{p:invert} is its form in K-theory, without a parameter."
+ },
+ "3.3-8": {
+  "from": [
+   "o3.3-3"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The weights of $\\mathbf 1$ on $N_B$ and $N_F$ are those of the printed proof. The parameter is added by applying Proposition~\\ref{p:invert} to $G\\times T_F$ and taking the classes supported over $Gr_G$."
+ },
+ "3.3-9": {
+  "from": [
+   "o3.3-3"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The printed proof ends with the remark that $T_F$ acts trivially on $N_B$. The step says how this gives the statement for each value $a$: inverting $r_{\\mathbf 1}$ commutes with taking the fiber over $a$."
+ },
+ "3.3-10": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proves the two compatibilities that were added to the statement."
+ },
+ "3.3-11": {
+  "from": [
+   "o3.3-4"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Printed is ``we obtain from (a $T_F$ family of) restrictions'', with a second ``from''. The sentence is written out: the operators on $\\mathcal M^\\times(G,N)_a$ restrict to functions on $\\mathcal M^\\times(G,N_B)$. These depend on $a$ and differ in general from the monopole operators of $(G,N_B)$."
+ },
+ "3.3-12": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "Section 3.3 uses the set $T_O$ of Definition~\\ref{def:1.1}, with the hyperplanes $y_{i,\\alpha}=a_{i,\\beta}$. Section~\\ref{s:general-CB} defines $T_O$ for the undeformed space."
+ },
+ "3.3-13": {
+  "from": [
+   "o3.3-5"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Defines the coordinates $x_{i,\\alpha}$ and says why a function on the Coulomb branch can be written in $x$ and $y$ over $T_O$. The set $T_O$ used here is contained in the one of Proposition~\\ref{p:local-geom} for $(G,N_B)$, because the framing hyperplanes are removed as well."
+ },
+ "3.3-14": {
+  "from": [
+   "o3.3-6"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The range of $l$ includes $d$, so that $\\omega^\\vee_{i,1}$ is also defined at a vertex with $d_i=1$, where Proposition~\\ref{p:Pn-class} uses it. The paper takes $l\\le d-1$ and writes $\\vec 1$ for the case $l=d$. The sign $\\subset$ between the coweight and $\\mathbb Z^d$ is $\\in$."
+ },
+ "3.3-15": {
+  "from": [
+   "o3.3-7"
+  ],
+  "kinds": [
+   "correction",
+   "reworded"
+  ],
+  "why": "The last factor is $\\mathbb Z^{d_r}$, where $\\mathbb Z^{d_n}$ is a misprint. The second index is $l$, since $j$ denotes a vertex."
+ },
+ "3.3-16": {
+  "from": [
+   "o3.3-9"
+  ],
+  "kinds": [
+   "correction",
+   "reworded"
+  ],
+  "why": "The framing factor is $1-a_{i,\\beta}/y_{i,\\alpha}$ with the index $\\alpha$ of the sum. Printed is $y_{i,\\alpha}$ where the index of the sum is $\\alpha_i$, and $\\beta_i$ has two ranges. The ranges of the sum and of the three products are written out."
+ },
+ "3.3-17": {
+  "from": [
+   "o3.3-10"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Names the terms of the sum in Proposition~\\ref{p:abelianize}."
+ },
+ "3.3-18": {
+  "from": [
+   "o3.3-10"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Lists the weights that give a factor, including the framing weights with the parameter $a$."
+ },
+ "3.3-19": {
+  "from": [
+   "o3.3-10"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says why the other weights give no factor and why each of the listed ones gives exactly one."
+ },
+ "3.3-20": {
+  "from": [
+   "o3.3-10"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Computes the denominator from the tangent space of a projective space. The case $d_i=1$, which Proposition~\\ref{p:gln-monopole} does not contain, is included."
+ },
+ "3.3-21": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says why these operators are considered, and what changes if the entry $-1$ is replaced by $1$."
+ },
+ "3.3-22": {
+  "from": [
+   "o3.3-11"
+  ],
+  "kinds": [
+   "correction",
+   "reworded"
+  ],
+  "why": "The indices are written as in Proposition~\\ref{p:Pn-class}. The printed framing factor has $y_{i,\\alpha}$ for $y_{i,\\alpha_i}$."
+ },
+ "3.3-23": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The reason why the $u_{i,\\alpha}$ are coordinates: every factor is invertible on $T_O$."
+ },
+ "3.3-24": {
+  "from": [
+   "o3.3-12"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Adds the relation to the superpotential $\\mathcal W$ of Theorem~\\ref{trivialization-intro}, and the reason why $\\mathcal W$ is regular. The operator exists only for $d_i\\geq1$."
+ },
+ "3.3-25": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says where the next operator is used."
+ },
+ "3.3-26": {
+  "from": [
+   "o3.3-13"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The operator is written $r_{\\mathbf 1}$."
+ },
+ "3.3-27": {
+  "from": [
+   "o3.3-14"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The printed proof consists of the statement that the orbit is a point, which gives one term with denominator $1$. The reason why the numerator is $1$ is added."
+ }
+}

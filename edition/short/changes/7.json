@@ -1,0 +1,592 @@
+{
+ "7-1": {
+  "from": [
+   "o7-1"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Says what the section proves. The condition $j\\ne j'$, which the paper leaves to the reader, is written out as $\\alpha\\ne\\beta$. $T_o$ is the complement of the root hyperplanes only. The set that Section 2.4 of the paper calls $T_o$ is written $T_{\\le1}$ in this edition.",
+  "full": [
+   "7-1",
+   "7-2",
+   "7-3"
+  ]
+ },
+ "7-2": {
+  "from": [
+   "o7-2"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The number $\\mathcal D\\cdot H_{matter}$ is defined, by the function that cuts out the matter divisor.",
+  "full": [
+   "7-4"
+  ]
+ },
+ "7-3": {
+  "from": [],
+  "kinds": [
+   "definition added",
+   "added step"
+  ],
+  "why": "Introduces the functions $h_i$ that cut out the root divisor, and shows that limits of disks do not meet it. This step is added.",
+  "full": [
+   "7-6"
+  ]
+ },
+ "7-4": {
+  "from": [
+   "o7-2"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Defines the category by the morphisms and the composition of Section 5.3, for disk counts in $\\mathcal Y_o$. It is added that the Lagrangians must be wrapped far enough apart for each product, and why an output can need more wrapping than its inputs.",
+  "full": [
+   "7-5",
+   "7-7",
+   "7-8",
+   "7-9",
+   "7.2.4-1",
+   "7.2.4-2",
+   "7.2.4-4"
+  ]
+ },
+ "7-5": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Added: the products are associative. The disks with four marked points can be listed, and the ends of their families are the pairs of triangles that the two products count, so no gluing theorem is needed.",
+  "full": [
+   "7-9",
+   "7.2.4-1",
+   "7.2.4-2",
+   "7.2.4-3",
+   "7.2.4-4",
+   "7.2.4-5",
+   "7.2.4-6",
+   "7.2.4-7",
+   "7.2.4-8",
+   "7.2.4-9",
+   "7.2.4-10",
+   "7.2.4-11",
+   "7.2.4-12",
+   "7.2.4-13",
+   "7.2.4-14",
+   "7.2.4-15",
+   "7.2.4-16",
+   "7.2.4-17",
+   "7.2.4-18",
+   "7.2.4-19",
+   "7.2.4-20"
+  ]
+ },
+ "7-6": {
+  "from": [
+   "o7-3",
+   "o7-4"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The assumption of Theorem 1.7 that $\\mathcal M^\\times(\\Gamma,\\vec d)$ is smooth is repeated in the statement. It is a condition: for an oriented cycle of three vertices with $\\vec d=(1,1,1)$ the space is not smooth. The subscript $Q$, which stands for the quiver, is omitted, and the ring $\\mathbb C[\\eta]$ is named.",
+  "full": [
+   "7-10",
+   "7-11"
+  ]
+ },
+ "7.1-1": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "All intersection points must have degree $0$ in $\\mathcal Y_o$ too. This needs the volume form on $\\mathcal Y_o$, and Section 5 gives it only outside the matter divisor.",
+  "full": [
+   "7-7",
+   "7.3-3",
+   "7.3-4",
+   "7.1-6",
+   "7.1-8"
+  ]
+ },
+ "7.1-2": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Collects what is known about every holomorphic triangle in $\\mathcal Y_o$. Proposition 7.2 and all of Section 7.2 use it.",
+  "full": [
+   "7.1-7"
+  ]
+ },
+ "7.1-3": {
+  "from": [
+   "o7.1-2"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The argument of Lemma 5.3, to which the paper refers, determines the base map only.",
+  "full": [
+   "7.1-9"
+  ]
+ },
+ "7.1-4": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The intersections with the matter divisor are counted by winding numbers, as in the proofs of Lemmas 5.7 and 5.8.",
+  "full": [
+   "7.1-10",
+   "7.1-11"
+  ]
+ },
+ "7.1-5": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The weight of the output, by the argument principle.",
+  "full": [
+   "7.1-12",
+   "7.1-13"
+  ]
+ },
+ "7.1-6": {
+  "from": [
+   "o7.1-1"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The set of each diagram is named, and the weights of $D_{13}$ are stated.",
+  "full": [
+   "7.1-14"
+  ]
+ },
+ "7.1-7": {
+  "from": [
+   "o7.1-2"
+  ],
+  "kinds": [
+   "reworded",
+   "added step",
+   "reference made exact"
+  ],
+  "why": "In $\\mathcal Y_o$ a disk may meet $H_{matter}$, so Lemma 5.3 does not apply to the functions $u$ directly. A taut concatenation excludes such disks, and uniqueness then follows from Proposition 5.11 in the smaller space.",
+  "full": [
+   "7.1-15",
+   "7.1-16"
+  ]
+ },
+ "7.1-8": {
+  "from": [
+   "o7.1-3"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The wrapped Lagrangians and their order are written out.",
+  "full": [
+   "7.1-17",
+   "7.1-18"
+  ]
+ },
+ "7.1-9": {
+  "from": [
+   "o7.1-4"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Says why the concatenation is taut.",
+  "full": [
+   "7.1-19"
+  ]
+ },
+ "7.1-10": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Added: the continuation element is the point of the identity diagram. Corollary 7.4 uses this, and Section 8 uses it again.",
+  "full": [
+   "7.1-20",
+   "7.1-21"
+  ]
+ },
+ "7.1-11": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Functions without zeros on $\\mathcal Y_o$ give degrees that vanish on the continuation element. This excludes crossings of equal labels, weights and powers of $\\eta$. The coefficient is then $1$ as in Section 5.",
+  "full": [
+   "7.1-22",
+   "7.1-23",
+   "7.1-24",
+   "7.1-25",
+   "7.1-26",
+   "7.1-27",
+   "7.1-28"
+  ]
+ },
+ "7.1-12": {
+  "from": [
+   "o7.1-5"
+  ],
+  "kinds": [
+   "correction"
+  ],
+  "why": "The paper prints $\\mathbb C\\mathcal P(c_1,c_2)$, a misprint for $\\mathbb C[\\eta]\\cdot\\mathcal P(c_1,c_2)$: the category is defined over $\\mathbb C[\\eta]$, and Proposition 4.5 gives this module for KLRW.",
+  "full": [
+   "7.1-29"
+  ]
+ },
+ "7.1-13": {
+  "from": [
+   "o7.1-6"
+  ],
+  "kinds": [
+   "reworded",
+   "correction",
+   "added step"
+  ],
+  "why": "The coefficients are $\\mathbb C[\\eta]$, as in the corollary; the paper prints $\\mathbb C$. The reason why the differential vanishes is added. As in the paper, one wrapping gives some of the diagrams, and all of them occur after enough wrapping.",
+  "full": [
+   "7.1-30"
+  ]
+ },
+ "7.2-1": {
+  "from": [
+   "o7.2-1"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Names the two diagrams and the straightened diagram that all three cases use.",
+  "full": [
+   "7.2-1",
+   "7.2-2"
+  ]
+ },
+ "7.2.1-1": {
+  "from": [
+   "o7.2.1-1"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The printed drawing of the relation is replaced by a formula. The proof says which triangle is the only candidate and why it does not lie in the space.",
+  "full": [
+   "7.2.1-1",
+   "7.2.1-2"
+  ]
+ },
+ "7.2.2-1": {
+  "from": [
+   "o7.2.2-2",
+   "o7.2.2-5"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The paper gives the plan of the count here: the triangle in $\\mathbb C^*_y$ fixes the interior point, and the image under $u$ has two degrees of freedom from the angles greater than $\\pi$ at $2$ and $3$. The paper gives the point $3$ the winding number $1$; here this is its weight, which counts clockwise turns as in Section 5.3 of this edition.",
+  "full": [
+   "7.2.2-10",
+   "7.2.2-44",
+   "7.2.2-6"
+  ]
+ },
+ "7.2.2-2": {
+  "from": [
+   "o7.2.2-1"
+  ],
+  "kinds": [
+   "figure redrawn",
+   "correction"
+  ],
+  "why": "In the printed panel (b) the labels $2$ and $3$ are exchanged with respect to the text and to panel (c). The printed panel (a) shows relation (c) of Figure 1 without its factor $\\eta$, which is added here.",
+  "full": [
+   "7.2.2-8",
+   "7.2.2-9"
+  ]
+ },
+ "7.2.2-3": {
+  "from": [
+   "o7.2.2-5"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The paper says that a more careful analysis gives a bijection. This lemma states the bijection. Section 7.2.3 uses it as well.",
+  "full": [
+   "7.2.2-11",
+   "7.2.2-12"
+  ]
+ },
+ "7.2.2-4": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. The total change of the argument of $u$ along the boundary fixes the output. The zero is divided out, and a boundary problem for a function $\\varphi$ remains.",
+  "full": [
+   "7.2.2-13",
+   "7.2.2-14",
+   "7.2.2-15"
+  ]
+ },
+ "7.2.2-5": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. Uniqueness: the behavior of the difference of two solutions at the output corner gives a contradiction.",
+  "full": [
+   "7.2.2-16",
+   "7.2.2-17",
+   "7.2.2-18",
+   "7.2.2-19",
+   "7.2.2-20",
+   "7.2.2-21"
+  ]
+ },
+ "7.2.2-6": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. The behavior of the difference of two solutions at the output corner gives the contradiction.",
+  "full": [
+   "7.2.2-20",
+   "7.2.2-21"
+  ]
+ },
+ "7.2.2-7": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma. The linearized problem is an isomorphism, so solutions persist under small changes. Bounds on the derivatives and on the real part show that limits of solutions are solutions.",
+  "full": [
+   "7.2.2-22",
+   "7.2.2-23",
+   "7.2.2-24",
+   "7.2.2-25",
+   "7.2.2-26",
+   "7.2.2-27",
+   "7.2.2-28",
+   "7.2.2-29",
+   "7.2.2-30",
+   "7.2.2-31",
+   "7.2.2-32"
+  ]
+ },
+ "7.2.2-8": {
+  "from": [],
+  "kinds": [
+   "example added",
+   "added step"
+  ],
+  "why": "Proof of the lemma. Existence is reduced to explicit curves, for which the solution is a Riemann map. Its image contains $u=0$, as in Figure 8(c).",
+  "full": [
+   "7.1-1",
+   "7.1-2",
+   "7.1-3",
+   "7.2.2-1",
+   "7.2.2-2",
+   "7.1-4",
+   "7.1-5",
+   "7.2.2-3",
+   "7.2.2-4",
+   "7.2.2-5",
+   "7.2.2-6",
+   "7.2.2-7",
+   "7.2.2-33",
+   "7.2.2-34",
+   "7.2.2-35",
+   "7.2.2-36"
+  ]
+ },
+ "7.2.2-9": {
+  "from": [
+   "o7.2.2-4",
+   "o7.2.2-5",
+   "o7.2.2-3"
+  ],
+  "kinds": [
+   "added step",
+   "reworded"
+  ],
+  "why": "The result for any number of strands. It is added why the projection exists, that the other strands contribute no zeros and that the triangle is regular. The paper writes the count as a fiber product of moduli spaces. The bijection of moduli spaces in it is Lemma 7.4a. The sign is fixed in Section 7.2.3.",
+  "full": [
+   "7.2.2-37",
+   "7.2.2-38",
+   "7.2.2-39",
+   "7.2.2-40",
+   "7.2.2-41",
+   "7.2.2-45",
+   "7.2.2-42",
+   "7.2.2-43",
+   "7.2.2-44",
+   "7.2.2-6"
+  ]
+ },
+ "7.2.3-1": {
+  "from": [
+   "o7.2.3-2"
+  ],
+  "kinds": [
+   "reworded",
+   "added step",
+   "correction"
+  ],
+  "why": "Says that the two terms come from the two cases of condition (3) of the cylindrical model. The printed section title has the word `nodes' twice, a misprint.",
+  "full": [
+   "7.2.3-1",
+   "7.2.3-2",
+   "7.2.3-3",
+   "7.2.3-4",
+   "7.2.3-5",
+   "7.2.3-6",
+   "7.2.3-7"
+  ]
+ },
+ "7.2.3-2": {
+  "from": [
+   "o7.2.3-1"
+  ],
+  "kinds": [
+   "figure redrawn",
+   "correction"
+  ],
+  "why": "The printed caption begins like that of Figure 8 and names a red strand. In the figure both strands are black, and the caption here says so. The factor $\\eta$ of Figure 1(b) is added in panel (a).",
+  "full": [
+   "7.2.3-8",
+   "7.2.3-9",
+   "7.2.3-10"
+  ]
+ },
+ "7.2.3-3": {
+  "from": [
+   "o7.2.3-3",
+   "o7.2.3-5",
+   "o7.2.3-4"
+  ],
+  "kinds": [
+   "added step",
+   "reworded",
+   "correction"
+  ],
+  "why": "The point where the two coordinates agree is found by the winding number of Lemma 7.1a, which covers all positions of the triangles; the paper contracts one triangle inside the other. The second output, which the paper describes as similar and omits, is treated as well. The printed lists give the triangle $123$ to $\\mathcal S_j$. They put the zero of $u$ at $s_j$ in one place and on $\\mathcal S_i$, with the corners $4,5,6$, in another. In Figure 9 the points $1,2,3$ are on the strand $(i)$, and the dot on $(i)$ requires the zero at $s_i$. So here the zero is on $\\mathcal S_i$, which has the corners $1,2,3$.",
+  "full": [
+   "7.2.3-11",
+   "7.2.3-12",
+   "7.2.3-13",
+   "7.2.3-14",
+   "7.2.3-15",
+   "7.2.3-16",
+   "7.2.3-17",
+   "7.2.3-18",
+   "7.2.3-19",
+   "7.2.3-20",
+   "7.2.3-21",
+   "7.2.3-22",
+   "7.2.3-23",
+   "7.2.3-24"
+  ]
+ },
+ "7.2.3-4": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The count gives the coefficients up to sign. The products of taut concatenations have coefficient $1$, so associativity compares the signs of any two pairs. The signs depend only on the type of the bigon, and one choice fixes them for the whole category.",
+  "full": [
+   "7.2.3-25",
+   "7.2.3-26",
+   "7.2.3-27",
+   "7.2.3-28",
+   "7.2.3-29",
+   "7.2.3-30"
+  ]
+ },
+ "7.2.3-5": {
+  "from": [],
+  "kinds": [
+   "added step",
+   "definition added"
+  ],
+  "why": "Added: the orientation data for which the relations hold with the signs of Figure 1. For a graph without cycles the choice makes no difference up to isomorphism.",
+  "full": [
+   "7.2.3-31",
+   "7.2.3-32",
+   "7.2.3-33",
+   "7.2.3-34",
+   "7.2.2-45"
+  ]
+ },
+ "7.3-1": {
+  "from": [
+   "o7.3-1",
+   "o7.3-2"
+  ],
+  "kinds": [
+   "reworded",
+   "correction",
+   "added step"
+  ],
+  "why": "The isomorphisms are of $\\mathbb C[\\eta]$-modules; the paper prints $\\mathbb C\\mathcal P(c_1,c_2)$, as in Corollary 7.4. The map $\\Phi$ of formula (23) is defined as their composite.",
+  "full": [
+   "7.3-1",
+   "7.3-2",
+   "7.3-5"
+  ]
+ },
+ "7.3-2": {
+  "from": [
+   "o7.3-2",
+   "o7.3-3",
+   "o7.3-7"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "In (23) the paper uses the same symbol for a diagram and for the morphism that it represents. Here the morphisms in the Fukaya category are written $\\Phi(D_{23})$ and $\\Phi(D_{12})$. Proposition 4.8 is quoted here, where its two assumptions become the two cases of the proof.",
+  "full": [
+   "7.3-6",
+   "7.3-7"
+  ]
+ },
+ "7.3-3": {
+  "from": [
+   "o7.3-4",
+   "o7.3-5",
+   "o7.3-6",
+   "o7.3-7"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The reason why there is exactly one bigon is added. All pairs of strands that do not interact are covered, also a black strand $(i)$ with a red strand $[j]$ for $j\\ne i$, which the paper's list does not name. Proposition 5.11, which includes the coordinates $u$ and the other strands, takes the place of Lemma 5.5. It is said why the functor is fully faithful.",
+  "full": [
+   "7.3-8",
+   "7.3-9",
+   "7.3-10",
+   "7.3-11",
+   "7.3-12"
+  ]
+ }
+}

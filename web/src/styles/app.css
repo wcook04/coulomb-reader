@@ -1,0 +1,107 @@
+/* The top bar, from the Pairwise Accuracy Reader. Colours: tokens.css. The page: ../read/read.css. */
+
+html {
+  /* Type grows with the window, so that a wide monitor is not a narrow strip of small text. */
+  font-size: clamp(100%, calc(62.5% + 0.42vw), 130%);
+}
+
+:root { --bar-over: var(--topbar-h); }
+.app { min-height: 100%; }
+main:focus { outline: none; }
+.app-state { min-height: calc(100dvh - var(--topbar-h)); margin: 0 auto; max-width: 30rem; padding: 20vh var(--space-5) 0; color: var(--ink-2); text-align: center; }
+
+.topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 1.25rem; height: var(--topbar-h); padding: 0 var(--side); border-bottom: 1px solid var(--rule); background: var(--ground); font-size: 0.9375rem; }
+.sitemark { flex: none; display: block; width: 1.375rem; height: 1.375rem; }
+
+.topbar__scheme svg { width: 1rem; height: 1rem; }
+.topbar__tour svg { width: 1.3rem; height: 1.3rem; }
+.topbar__back svg { flex: none; width: 0.875rem; height: 0.875rem; }
+.where__arrow { flex: none; width: 0.7rem; height: 0.7rem; }
+
+/* The bar starts with the family lockup (wcook04.github.io docs/family.md): Will Cook's plait and name, which open his home page,
+   a short upright rule, then this site's mark and name. */
+.fam-lockup { flex: none; display: inline-flex; align-items: center; gap: 0.65rem; min-width: 0; }
+.topbar__rule { flex: none; width: 1px; height: 1.35rem; background: var(--rule-strong); }
+.topbar__owner { flex: none; display: inline-flex; align-items: center; gap: 0.45rem; height: 2.1rem; margin-left: -0.25rem; padding: 0 0.35rem 0 0.25rem; border-radius: 9px; color: var(--ink); font-size: 0.9375rem; font-weight: 650; letter-spacing: 0.005em; line-height: 1; text-decoration: none; white-space: nowrap; }
+.topbar__owner:hover { background: color-mix(in oklab, var(--ink) 7%, transparent); }
+.topbar__owner img { display: block; width: 1.5rem; height: 1.5rem; }
+.topbar__mark { flex: none; display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-serif); font-size: 1.125rem; font-weight: 500; letter-spacing: -0.005em; text-decoration: none; white-space: nowrap; }
+
+.topbar__views { order: 2; flex: none; display: flex; align-items: center; gap: 0.35rem; margin-left: auto; }
+.topbar__view { display: inline-flex; align-items: center; min-height: 2.1rem; padding: 0 0.55rem; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+.topbar__view:hover { color: var(--ink); text-decoration: underline; text-decoration-color: currentColor; }
+.topbar__scheme { width: 2.1rem; min-height: 2.1rem; justify-content: center; padding: 0; margin-right: -0.55rem; color: var(--ink-2); }
+/* The "?" that starts the tour, in the amber of the tour itself. Until the tour has been taken it also has an amber edge. */
+.topbar__tour { width: 2.1rem; min-height: 2.1rem; justify-content: center; padding: 0; color: var(--tour-ink); }
+.topbar__tour:hover { background: color-mix(in oklab, var(--tour-line) 14%, transparent); color: var(--tour-ink); }
+.topbar__tour[data-new] { border-color: var(--tour-line); }
+
+/* The switch between the two texts, as in the Navier–Stokes reader: plain words, and the open one in full ink. */
+.versions { flex: none; display: inline-flex; align-items: center; gap: 0.15rem; padding-left: 1.1rem; border-left: 1px solid var(--rule-strong); }
+.versions__one { min-height: 2.1rem; padding: 0 0.55rem; border: 0; border-radius: var(--radius-m); background: none; color: var(--ink-2); font-size: 0.9375rem; line-height: 1; white-space: nowrap; cursor: pointer; }
+.versions__one:hover:not([aria-pressed="true"], :disabled) { background: color-mix(in oklab, var(--ink) 6%, transparent); color: var(--ink); }
+.versions__one[aria-pressed="true"] { background: color-mix(in oklab, var(--ink) 10%, transparent); color: var(--ink); font-weight: 600; cursor: default; }
+.versions__one:disabled { opacity: 0.55; cursor: default; }
+/* The words take the room of their bold form at all times, so that nothing beside them moves. */
+.versions__one span { display: inline-grid; justify-items: center; }
+.versions__one span::after { content: attr(data-words) / ""; height: 0; overflow: hidden; visibility: hidden; font-weight: 600; }
+
+/* The section in sight, and the list of them. */
+.where { position: relative; flex: 0 1 auto; min-width: 0; padding-left: 1.25rem; border-left: 1px solid var(--rule-strong); }
+.where__now { display: flex; max-width: 100%; align-items: center; gap: 0.5rem; min-height: 2.1rem; padding: 0; border: 0; background: none; color: var(--ink-2); line-height: 1.25; text-align: left; white-space: nowrap; cursor: pointer; }
+.where__now:hover { color: var(--ink); }
+/* A name that has no room is cut at its end and never runs below the buttons beside it. */
+.where__now > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.where i { font-style: normal; font-variant-numeric: tabular-nums; }
+.where__list { position: absolute; top: calc(100% + 0.5rem); left: 0.5rem; z-index: 30; display: grid; width: max-content; max-width: min(32rem, calc(100vw - 2rem)); max-height: calc(100dvh - var(--topbar-h) - 1rem); overflow-y: auto; padding: 0.4rem; border: 1px solid var(--rule-strong); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-sheet); animation: where-in 140ms var(--ease-out); }
+.where__list a { display: grid; grid-template-columns: 1.9rem 1fr; padding: 0.38rem 0.65rem; border-radius: var(--radius-s); color: var(--ink); line-height: 1.35; text-decoration: none; }
+.where__list a[data-level="3"] { padding-left: 2.55rem; grid-template-columns: 2.2rem 1fr; color: var(--ink-2); }
+.where__list a[data-level="4"] { padding-left: 4.75rem; grid-template-columns: 2.8rem 1fr; color: var(--ink-2); }
+.where__list a:is(:hover, :focus-visible) { background: color-mix(in oklab, var(--ink) 7%, transparent); }
+.where__list a[aria-current] { font-weight: 650; }
+.where__files { display: none; }
+@keyframes where-in { from { opacity: 0; translate: 0 -5px; } }
+
+/* The way back from a link inside the page. */
+.topbar__back { order: 1; flex: none; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2rem; padding: 0 0.75rem; border: 1px solid var(--rule-control); border-radius: 99px; background: none; color: var(--ink); white-space: nowrap; cursor: pointer; }
+.topbar__back:hover { background: color-mix(in oklab, var(--ink) 6%, transparent); }
+
+.versions__short { display: none !important; }
+/* A wide window has the sections in the left column. */
+@media (min-width: 87.41em) { .where { display: none; } }
+@media (max-width: 87.4em) { .topbar__name { display: none; } }
+@media (max-width: 56em) {
+  .topbar { gap: 0.8rem; }
+  .where, .versions { padding-left: 0.8rem; }
+}
+/* On a phone the list of sections has the PDF and arXiv at its foot, and the names of the texts are one word each. */
+@media (max-width: 47em) {
+  .topbar { gap: 0.55rem; }
+  .topbar :is(.topbar__mark, .topbar__rule, .fam-lockup__owner, .topbar__view, .versions__long) { display: none; }
+  .versions__short { display: inline-grid !important; }
+  .where, .versions { padding-left: 0; border-left: 0; }
+  .versions__one { padding: 0 0.5rem; }
+  .where__list { position: fixed; top: calc(var(--topbar-h) + 0.25rem); left: 0.5rem; right: 0.5rem; width: auto; }
+  .where__list a { padding-block: 0.42rem; }
+  .where__files { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; margin-top: 0.4rem; padding-top: 0.4rem; border-top: 1px solid var(--rule); }
+  .where__files a { grid-template-columns: 0 1fr; }
+}
+/* The way back takes the place of the words of the section, and on a phone of the owner's mark. A long name of a place is cut at its
+   end. */
+@media (max-width: 34em) { .topbar[data-back] .fam-lockup { display: none; } }
+/* On most phones the section is named by its number alone. The smallest have less room between the parts, and at last no switch for
+   light and dark, which follows the device there. */
+@media (max-width: 25.4em) {
+  .topbar:not([data-back]) .where__now[data-n] > span { display: none; }
+  .topbar:not([data-back]) .where__now[data-n]::before { content: "§ " attr(data-n); }
+}
+@media (max-width: 23.9em) {
+  .topbar { gap: 0.35rem; padding-inline: 0.9rem; }
+  .topbar .versions__one { padding-inline: 0.4rem; }
+  .topbar .where__now { gap: 0.3rem; }
+  .topbar__views { gap: 0.2rem; }
+}
+@media (max-width: 21.4em) { .topbar__scheme { display: none; } }
+@media (max-width: 68em) { .where__list { position: fixed; top: calc(var(--topbar-h) + 0.25rem); left: auto; right: 0.5rem; }
+  .topbar[data-back] .where { flex: none; } .topbar[data-back] .where__now > span { display: none; } .topbar[data-back] .where__now { justify-content: center; width: 2rem; } .topbar[data-back] .where__now::before { content: "§"; } .topbar[data-back] .topbar__back { flex: 0 1 auto; order: 0; min-width: 0; padding: 0 0.6rem; } .topbar[data-back] .topbar__back span { min-width: 0; overflow: hidden; text-overflow: ellipsis; } }
+@media (forced-colors: active) { .topbar__rule { background: CanvasText; } }

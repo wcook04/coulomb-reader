@@ -1,0 +1,42 @@
+% The path of zeta = log y_a - log y_b along the boundary of the triangle in Example ex:root-two-points (sections/parts/8a.tex, 8.1-6 to 8.1-9).
+% New drawing; it replaces nothing in the paper. The horizontal axis is Re zeta, the vertical axis Im zeta, with the same scale on both.
+% T_1: theta_a = 2 rho_a,            theta_b = alpha + 2 rho_b   so Im zeta = 2 Re zeta - alpha
+% T_2: theta_a = alpha + rho_a + t,  theta_b = rho_b + t         so Im zeta =   Re zeta + alpha
+% The lines meet at Re zeta = 2 alpha, Im zeta = 3 alpha, which is s. T_1 meets the real axis at alpha/2 > 0, to the right of 0.
+% On T_3, and on T_2 below rho_a = rho_b, zeta = i alpha is constant, so nothing more is drawn there.
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{figstyle}
+\begin{document}
+\begin{tikzpicture}
+  \def\turn{3.2}                                  % 2 pi in cm
+  \pgfmathsetmacro\al{0.4*\turn}                  % alpha = 0.4 * 2 pi; any 0 < alpha < 2 pi gives the same picture round 0
+  \pgfmathsetmacro\sx{(\al+\al)/(2-1)}            % 2 x - alpha = x + alpha
+  \pgfmathsetmacro\sy{\sx+\al}
+  \def\r{0.36}                                    % radius of the half circle, smaller than the distance alpha/sqrt(5) from 0 to T_1
+  \tikzset{along/.style={postaction={decorate}, decoration={markings,
+    mark=at position #1 with {\arrow[ink, solid, line width=0.8pt]{Stealth[length=6pt, width=5pt, inset=1.2pt]}}}}}
+  % axes
+  \draw[guide, -{Stealth[length=5pt, width=4.5pt]}] (-0.7,0) -- (4,0);
+  \draw[guide, -{Stealth[length=5pt, width=4.5pt]}] (0,-\turn-0.4) -- (0,\sy+0.6);
+  \node[tag, anchor=west] at (4,0) {$\mathrm{Re}\,\zeta$};
+  \node[tag, anchor=south] at (0,\sy+0.6) {$\mathrm{Im}\,\zeta$};
+  % the deformed path: the segment from -i alpha to i alpha with a half circle on the right of 0;
+  % the arrowhead is at the middle of the upper straight part
+  \draw[marked, behind, along=0.845] (0,-\al) -- (0,-\r) arc[start angle=-90, end angle=90, radius=\r] -- (0,\al);
+  \node[tag, text=mark, anchor=east, inner sep=4pt] at (0,-0.5*\al) {deformed path};
+  % the path
+  \draw[lag one, along=0.62] (0,-\al) -- (\sx,\sy);
+  \draw[lag two, along=0.5] (\sx,\sy) -- (0,\al);
+  \path (0,-\al) -- (\sx,\sy) node[pos=0.62, tag, text=lagone, anchor=north west] {$\mathcal T_1$};
+  \path (\sx,\sy) -- (0,\al) node[pos=0.5, tag, text=lagtwo, anchor=south east] {$\mathcal T_2$};
+  % zeros of h: the multiples of 2 pi i
+  \hole{(0,\turn)}{2\pi\sqrt{-1}}{180}
+  \hole{(0,0)}{0}{145}
+  \hole{(0,-\turn)}{-2\pi\sqrt{-1}}{180}
+  % ends and corner
+  \coordinate (A) at (0,-\al); \coordinate (B) at (0,\al); \coordinate (S) at (\sx,\sy);
+  \lagpoint{A}{-\sqrt{-1}\,\alpha}{180}
+  \lagpoint{B}{\sqrt{-1}\,\alpha}{180}
+  \lagpoint{S}{s=(2+3\sqrt{-1})\,\alpha}{0}
+\end{tikzpicture}
+\end{document}

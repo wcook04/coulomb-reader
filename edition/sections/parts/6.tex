@@ -1,0 +1,273 @@
+\section{Gradings}\label{s:grading}
+
+\psg{6-1}
+This section defines the gradings by $q$ and by $q_i$ on the morphisms between the Lagrangians $\mathcal T_c$, and proves that the table of Section~\ref{intro gradings} computes them. The
+degrees are computed from winding numbers of functions without zeros on $\MCB(\Gamma,\vec d)$. Sections~7 and 8 use them to exclude possible outputs of holomorphic disks.
+
+\psg{6-2}
+\textbf{Degrees of paths.} Let $L$ be a contractible Lagrangian in a Weinstein manifold $M$, and let $\lambda\in H^1(M;\Z)$. The restriction $H^0(M;\Z)\to H^0(L;\Z)$ is surjective and $H^1(L;\Z)=0$, so
+$H^1(M,L;\Z)\to H^1(M;\Z)$ is an isomorphism, and we regard $\lambda$ as a class on $(M,L)$. A path $\gamma$ in $M$ from $L$ to $L$ defines a class in $H_1(M,L;\Z)$. The pairing
+\begin{equation*}
+H^1(M,L;\Z)\times H_1(M,L;\Z)\to\Z
+\end{equation*}
+gives an integer $\langle\lambda,\gamma\rangle$. It depends only on the homotopy class of $\gamma$ among paths from $L$ to $L$.
+
+\psg{6-3}
+A generator of $\End(L)$ is an intersection point $p\in L^w\cap L$, where $L^w$ is a wrapped copy of $L$. Let $\gamma_p$ be the path that runs from $L$ along the isotopy to $L^w$, then along $L^w$ to $p$, and back along $L$.
+The degree of $p$ is $\langle\lambda,\gamma_p\rangle$. If both Lagrangians are wrapped copies of $L$, the path returns along the second copy and then along its isotopy to $L$.
+
+\psg{6-4}
+With this degree $\End(L)$ is a $\Z$-graded algebra. Consider a holomorphic triangle in $M$ with inputs $p_{12}$, $p_{23}$ and output $p_{13}$. The path $\gamma_{12}$ followed by $\gamma_{23}$ and by the inverse of $\gamma_{13}$ is
+homotopic to the boundary of the triangle, which is contractible in $M$. So the degree of the output is the sum of the degrees of the inputs. The maps between the morphism spaces for different wrappings of $L$ preserve
+the degree as well. For the Lagrangians $\mathcal T_c$ this is shown after Proposition~\ref{p:degrees}. The grading by $\lambda$ exists in addition to the cohomological one.
+
+\psg{6-5}
+\textbf{Two kinds of functions.} A continuous map $f:M\to\C^*$ gives the integral class $\lambda=f^*[(2\pi\sqrt{-1})^{-1}d\log z]$. Then $\langle\lambda,\gamma\rangle$ is the number of counter-clockwise turns of $f$ around $0$ along
+$\gamma$, after the ends of $\gamma$ have been joined inside $L$. We denote it by $\deg_f(\gamma)$. We use two kinds of functions on $M=\MCB(\Gamma,\vec d)$.
+\begin{enumerate}
+\item For each vertex $i$ let
+\begin{equation*}
+f_i(u,y)=\prod_{\alpha=1}^{d_i}y_{i,\alpha}.
+\end{equation*}
+It gives the \emph{equivariant $q_i$-grading}.
+\item Let $f_0=r_{\mathbf 1}$ be the monopole operator of the diagonal cocharacter $\mathbf 1=(\vec 1,\dots,\vec 1):\C^*\to G=\prod_iGL(d_i)$. It gives the \emph{$q$-grading}, after a correction by the $f_i$ (Definition~\ref{d:q-degree}).
+\end{enumerate}
+These are the functions whose logarithms occur in the equivariant potential \eqref{equivariant superpotential}.
+
+\psg{6-6}
+These functions have no zeros on $\MCB(\Gamma,\vec d)$. For $f_i$ this holds because it is the pull-back of an invertible function on $T/W$. For $f_0$ it is part of Proposition~\ref{removing framing}. On the part
+$(T^\vee\times T_O)/W$, Proposition~\ref{p:111} gives $f_0=\prod_{i,\alpha}x_{i,\alpha}$. We solve \eqref{def u coord} for $x_{i,\alpha}$ and multiply:
+\begin{equation}\label{eq:f0}
+f_0(u,y)=\prod_{i,\alpha}u_{i,\alpha}^{-1}\cdot\prod_{(j)\to(i)}\prod_{\alpha,\beta}\Bigl(1-\frac{y_{j,\beta}}{y_{i,\alpha}}\Bigr)\cdot\prod_{i,\alpha,\beta}\Bigl(1-\frac{a_{i,\beta}}{y_{i,\alpha}}\Bigr)
+\cdot\prod_i\prod_{\alpha\ne\beta}\Bigl(1-\frac{y_{i,\alpha}}{y_{i,\beta}}\Bigr)^{-1}.
+\end{equation}
+In the last product $(\alpha,\beta)$ runs over ordered pairs. The factors in $y$ have zeros and poles along the hyperplanes. The coordinates $u_{i,\alpha}$ have zeros and poles there too (Theorem~\ref{cylindrical model intro}),
+and in the product they cancel, because $f_0$ is regular and has no zeros on all of $\MCB(\Gamma,\vec d)$.
+
+\psg{6-7}
+\begin{xexample}[Degrees for one black point and one red point]\label{ex:grading-smallest}
+We continue Example~\ref{smallest case}. Here $f_0=x=u^{-1}(1-a/y)$ and $f_1=y$. We intersect a wrapped copy of $\mathcal T_c=\{\arg y=\theta,\ u>0\}$ with $\mathcal T_c$ itself. Compare Figure~\ref{fig:wrap-T}, with the
+one removed point $a$ in place of $a_1$ and $a_2$. In $\C^*_y$ the argument on the wrapped curve increases with $|y|$ and is constant near both ends. We choose the isotopy such that this argument stays equal to $\theta$ at $|y|=|a|$. Then the
+curve never passes through $a$. In $\C^*_u$ the wrapped curve turns clockwise as $|u|$ decreases. The point $p=(k,n)$ is reached after $k\in\Z$ turns in $\C^*_y$ and $n\ge0$ clockwise turns in $\C^*_u$. It has $|y|>|a|$ for $k>0$,
+$|y|<|a|$ for $k<0$, and $|y|=|a|$ for $k=0$.
+\end{xexample}
+
+\psg{6-8}
+We compute the turns along $\gamma_p$ for $p=(k,n)$ in Example~\ref{ex:grading-smallest}. We start the path at $|y|=|a|$.
+\begin{itemize}
+\item The function $y$ turns $k$ times, and $u^{-1}$ turns $n$ times.
+\item If $k\ge0$, then $|y|\ge|a|$ and $y\ne a$ on the path. So $1-a/y$ has positive real part and does not turn.
+\item If $k<0$, then $|y|\le|a|$ and $y\ne a$ on the path. Write $1-a/y=-(a/y)(1-y/a)$. The last factor has positive real part, and $a/y$ turns $-k=|k|$ times.
+\end{itemize}
+Hence $\deg_{f_1}(p)=k$ and $\deg_{f_0}(p)=n+\max(0,-k)$.
+
+\psg{6-9}
+The strand $D(p)$ carries $n$ dots and crosses the red strand $|k|$ times. The table of Section~\ref{intro gradings} gives it the degree $n+\frac12|k|$. Since $\max(0,-k)+\frac12k=\frac12|k|$, this is $\deg_{f_0}+\frac12\deg_{f_1}$:
+\begin{center}
+\begin{tabular}{lcccc}
+Strand & $(k,n)$ & $\deg_{f_0}$ & $\deg_{f_1}$ & Table\\\hline
+$v_+$ & $(1,0)$ & $0$ & $1$ & $\frac12$\\
+$v_-$ & $(-1,0)$ & $1$ & $-1$ & $\frac12$\\
+$\delta$ & $(0,1)$ & $1$ & $0$ & $1$
+\end{tabular}
+\end{center}
+
+\psg{6-10}
+So the table differs from the degree of $f_0$ by half the degree of $f_1$. For each of the three degrees, the values of $v_+$ and $v_-$ add up to the value of $\delta$, as the relation $v_-\circ v_+=\eta\,\delta$ requires with $\eta$ in degree $0$.
+
+\psg{6-11}
+\textbf{Two different Lagrangians.} For each $c\in\mathcal C$ the Lagrangian $\mathcal T_c\cong\R^{2d}$, $d=\sum_id_i$, is contractible. So $\End(\mathcal T_c)$ has a well-defined degree for each function $f_0$, $f_i$. For $c\ne c'$ and $f:\MCB(\Gamma,\vec d)\to\C^*$, a
+path $\gamma$ from $\mathcal T_c$ to $\mathcal T_{c'}$ has a degree once a continuous branch $A_c:\mathcal T_c\to\R$ of $\arg f$ is chosen on every $\mathcal T_c$:
+\begin{equation}\label{eq:degree-branch}
+\deg_f(\gamma)=\frac1{2\pi}\bigl(\Delta_\gamma\arg f-A_{c'}(\gamma(1))+A_c(\gamma(0))\bigr)\in\Z .
+\end{equation}
+Here $\Delta_\gamma$ is the total change along $\gamma$. Another choice of branches adds one integer to all degrees in $\Hom(\mathcal T_c,\mathcal T_{c'})$. So these degrees are
+defined up to a common integer, and they form a torsor over $\Z$. For $c=c'$ the branch does not matter.
+
+\psg{6-12}
+\textbf{The rules.} The rules below attach a $q$-degree and $q_i$-degrees to every weighted diagram. This is a strand diagram in which each black strand carries an integer $\ge0$, its weight, which is its number of
+dots (Section~\ref{s:KLRW}). Proposition~\ref{p:degrees} shows that the $q_i$-degree is the degree of $f_i$, and that the $q$-degree is the degree of $f_0$ corrected by the $f_i$, for the branches chosen below.
+
+\psg{6-13}
+The degrees of a weighted diagram are the sums of the following contributions.
+\begin{enumerate}
+\item A weight $w$ on a black strand has $q$-degree $w$.
+\item A crossing of two black strands with the same label has $q$-degree $-1$.
+\item A crossing of a black strand $(i)$ with a red strand $[i]$ has $q$-degree $\frac12$.
+\item A crossing of black strands $(i)$ and $(j)$ has $q$-degree $\frac12$ if there is an arrow $(i)\to(j)$ or $(j)\to(i)$.
+\item All other crossings have $q$-degree $0$.
+\item Fix $\theta_0\in S^1$ away from the red points. Each passage of a black strand $(i)$ through $\theta_0$ has $q_i$-degree $+1$ if the argument increases, and $-1$ if it decreases. A black point of $c$ or $c'$ that lies at $\theta_0$ is first moved slightly in the direction of
+increasing argument.
+\end{enumerate}
+
+\psg{6-14}
+\textbf{A symmetric form of $f_0$.} The factors in \eqref{eq:f0} treat the head and the tail of an arrow differently, and the rules do not. We make them symmetric. Let $Y=\log y$ for each coordinate $y$, fix a value of $\log a_{i,\beta}$ for each red point, and let
+$s(Z)=e^{Z/2}-e^{-Z/2}=2\sinh(Z/2)$. Then
+\begin{align*}
+1-\frac{y_{j,\beta}}{y_{i,\alpha}}&=e^{(Y_{j,\beta}-Y_{i,\alpha})/2}\,s(Y_{i,\alpha}-Y_{j,\beta}),\\
+1-\frac{a_{i,\beta}}{y_{i,\alpha}}&=e^{(\log a_{i,\beta}-Y_{i,\alpha})/2}\,s(Y_{i,\alpha}-\log a_{i,\beta}),\\
+\Bigl(1-\frac{y_{i,\alpha}}{y_{i,\beta}}\Bigr)\Bigl(1-\frac{y_{i,\beta}}{y_{i,\alpha}}\Bigr)&=-s(Y_{i,\beta}-Y_{i,\alpha})^2 .
+\end{align*}
+In the third line the exponential factors cancel.
+
+\psg{6-15}
+We collect the exponential factors of the first two lines. A coordinate $Y_{i,\alpha}$ occurs with $-\frac12$ for each red point $[i,\beta]$ and for each black point at the tail of an arrow into $(i)$, and with $+\frac12$ for each black point at the head of an arrow
+out of $(i)$. Put
+\begin{equation*}
+e_i=m_i+\sum_{(k)\to(i)}d_k-\sum_{(i)\to(k)}d_k .
+\end{equation*}
+Since $\sum_\alpha Y_{i,\alpha}=\log f_i$, formula \eqref{eq:f0} becomes
+\begin{equation}\label{eq:f0-symmetric}
+f_0\prod_if_i^{e_i/2}=C\prod_{i,\alpha}u_{i,\alpha}^{-1}\prod_{(j)\to(i)}\prod_{\alpha,\beta}s(Y_{i,\alpha}-Y_{j,\beta})\prod_{i,\alpha,\beta}s(Y_{i,\alpha}-\log a_{i,\beta})\prod_i\prod_{\alpha<\beta}\bigl(-s(Y_{i,\beta}-Y_{i,\alpha})^2\bigr)^{-1}
+\end{equation}
+with a constant $C$. Both sides are multivalued, and their arguments change by the same amount along every path in $T^\vee\times T_O$.
+
+\psg{6-16}
+\textbf{The branches.} On every $\mathcal T_c$ we now choose a function $A_c$ that is the argument of \eqref{eq:f0-symmetric} up to a constant. The arguments of $u$ and $y$ are constant on $\mathcal T_c$, so only the factors $s(Z)$ matter. We measure the argument of each of
+them. On $\widetilde{\mathcal T}_c$ the number $\operatorname{Im}Z$ is constant and not in $2\pi\Z$, because the points of $c$ and the red points are distinct. The imaginary part of $s(Z)$ is
+$2\cosh(\frac12\operatorname{Re}Z)\sin(\frac12\operatorname{Im}Z)$, so $s(Z)$ stays in the upper or in the lower half plane. Let $\kappa(Z)\in(-\frac\pi2,\frac\pi2)$ be the oriented angle from the imaginary half axis in this half plane to $s(Z)$.
+It is $0$ where $\operatorname{Re}Z=0$. Since $s(Z+2\pi\sqrt{-1})=-s(Z)$ and $s(-Z)=-s(Z)$, it depends neither on the choice of logarithms nor on the order of the two points in $Z$.
+
+\psg{6-17}
+\begin{xdefinition}[The $q$-degree and the $q_i$-degrees]\label{d:q-degree}
+Let $\gamma$ be a path in $\MCB(\Gamma,\vec d)$ from $\mathcal T_c$ to $\mathcal T_{c'}$.
+\begin{enumerate}
+\item Let $\mathcal Z_{matter}$ be the set of the differences $Z$ in the factors $s(Z)$ of \eqref{eq:f0-symmetric} for arrows and red points, and let $\mathcal Z_{root}$ be the set of those for pairs $\alpha<\beta$ of one label. On $\mathcal T_c$ put
+\begin{equation*}
+A_c=\sum_{Z\in\mathcal Z_{matter}}\kappa(Z)-2\sum_{Z\in\mathcal Z_{root}}\kappa(Z).
+\end{equation*}
+Then
+\begin{equation*}
+\deg_q(\gamma)=\frac1{2\pi}\Bigl(\Delta_\gamma\arg f_0+\frac12\sum_ie_i\,\Delta_\gamma\arg f_i-A_{c'}(\gamma(1))+A_c(\gamma(0))\Bigr).
+\end{equation*}
+\item The number $\deg_{q_i}(\gamma)$ is \eqref{eq:degree-branch} for $f=f_i$ with the constant branch $\sum_\alpha\theta_{i,\alpha}$ on $\mathcal T_c$, where the angles of the black points $(i,\alpha)$ of $c$ are taken in $[\theta_0,\theta_0+2\pi)$.
+\end{enumerate}
+\end{xdefinition}
+
+\psg{6-18}
+The number $\deg_q(\gamma)$ does not change when an end of $\gamma$ moves inside its Lagrangian. Indeed, by \eqref{eq:f0-symmetric} the change of $\arg f_0+\frac12\sum_ie_i\arg f_i$ along a path inside $\mathcal T_c$ is the change of $A_c$. The number lies
+in $\frac12\Z$ for the following reason. The function $f_0^2\prod_if_i^{e_i}$ has no zeros on $\MCB(\Gamma,\vec d)$, and by \eqref{eq:f0-symmetric} each $s(Z)$ occurs in it with the exponent $2$ or $-4$. We have $\arg s(Z)=\pm\frac\pi2+\kappa(Z)$ modulo
+$2\pi$. The sign depends on $c$, but it has no effect modulo $2\pi$ after multiplication by an even number. So the argument of $f_0^2\prod_if_i^{e_i}$ on $\mathcal T_c$ is $2A_c$ plus a constant modulo $2\pi$, and the constant is the same for all $c$. Hence
+$2\deg_q(\gamma)$ is an integer.
+
+\psg{6-19}
+\textbf{The path of an intersection point.} Let $\mathcal T^w_{c_1}>\mathcal T^w_{c_2}$. By the definition of this order in Section~5.3, a $y$-curve of $\mathcal T^w_{c_1}$ and one of $\mathcal T^w_{c_2}$ with the same label meet only where the argument
+on the first minus the argument on the second has positive derivative in $\log|y|$. For $p\in\mathcal T^w_{c_1}\cap\mathcal T^w_{c_2}$ let $\gamma_p$ be the path from $\mathcal T_{c_1}$ along the isotopy to $\mathcal T^w_{c_1}$, along
+$\mathcal T^w_{c_1}$ to $p$, along $\mathcal T^w_{c_2}$, and back along the isotopy to $\mathcal T_{c_2}$. It lies in $(T^\vee\times T_O)/W$ and lifts to $T^\vee\times T_O$. The arguments of its coordinates $y$ give, up to homotopy, the strands of the
+diagram $D(p)$ of Proposition~\ref{p:intersection as diagram}. The next lemma computes the change of one factor $s(Z)$ along $\gamma_p$. The result is the same whether $\operatorname{Im}Z$ increases or decreases at a crossing.
+
+\psg{6-20}
+\begin{xlemma}[The change at the crossings of two strands]\label{l:one-factor}
+Let $p$ and $\gamma_p$ be as above, and let $s(Z)$ be a factor in \eqref{eq:f0-symmetric}. It belongs to two strands of $D(p)$, either both black or one black and one red. Let $m$ be the number of their crossings in a taut representative. Then
+\begin{equation*}
+\Delta_{\gamma_p}\arg s(Z)-\kappa(Z(\gamma_p(1)))+\kappa(Z(\gamma_p(0)))=\pi m .
+\end{equation*}
+\end{xlemma}
+
+\psg{6-21}
+\begin{proof}
+Lift $\gamma_p$ to the logarithms $Y$, and let $Z=Y_b-Y_a$ for two black strands $a$, $b$. If $a$ is the red strand of $[i,\beta]$, then $Y_a$ is the constant $\log a_{i,\beta}$.
+\step{The number of crossings in terms of $\operatorname{Im}Z$}
+Consider the points with $\operatorname{Re}Z=0$ on the Lagrangians of the isotopy from $\mathcal T_{c_1}$ to $\mathcal T^w_{c_1}$. These Lagrangians are products of curves with one point over each value of $\log|y|$ or $\log|u|$. So the points are parametrized by the time and
+by the values of $\log|y|$ and $\log|u|$ with $\operatorname{Re}Y_a=\operatorname{Re}Y_b$, and they form a connected set. They lie over $T_O$, so $\operatorname{Im}Z\notin2\pi\Z$. Hence there is one $k\in\Z$ with $\operatorname{Im}Z\in(2\pi k,2\pi k+2\pi)$ at all of them.
+
+\psg{6-22}
+In the same way there is one $k'\in\Z$ with $\operatorname{Im}Z\in(2\pi k',2\pi k'+2\pi)$ where $\operatorname{Re}Z=0$ on the isotopy from $\mathcal T_{c_2}$ to $\mathcal T^w_{c_2}$. If the strands are drawn as straight lines, $\operatorname{Im}Z$ runs
+linearly from the first interval to the second and passes $|k'-k|$ multiples of $2\pi$. So $m=|k'-k|$.
+
+\psg{6-23}
+\step{If $k'>k$, then $\operatorname{Re}Z>0$ at $p$; if $k'<k$, then $\operatorname{Re}Z<0$ at $p$}
+Let $\rho_a$, $\rho_b$ be the values of $\log|y|$ at $p$ on the two strands, so that $\operatorname{Re}Z=\rho_b-\rho_a$ at $p$. Let $g_a(\rho)$, $g_b(\rho)$ be the arguments at $\log|y|=\rho$ on the lifted curves of $\mathcal T^w_{c_1}$ through $p$, and let
+$g'_a(\rho)$, $g'_b(\rho)$ be those for $\mathcal T^w_{c_2}$. For a red strand $a$ put $g_a=g'_a=\operatorname{Im}Y_a$ and $\rho_a=\operatorname{Re}Y_a$. We compare $\operatorname{Im}Z$ on the two Lagrangians at $\rho=\rho_a$, where $\operatorname{Re}Z=0$. By
+Step 1, $g_b(\rho_a)-g_a(\rho_a)$ lies in the interval of $k$, and $g'_b(\rho_a)-g'_a(\rho_a)$ lies in the interval of $k'$. Here $g_a(\rho_a)=g'_a(\rho_a)$, because the two curves for $a$ meet at $p$.
+
+\psg{6-24}
+The curves for $b$ meet at $\rho_b$ and at no other place (Section~5.2), and $g_b-g'_b$ has positive derivative there. So $g_b>g'_b$ for $\rho>\rho_b$, and $g_b<g'_b$ for $\rho<\rho_b$.
+\begin{itemize}
+\item If $\operatorname{Re}Z\le0$ at $p$, then $\rho_a\ge\rho_b$. So $g_b(\rho_a)\ge g'_b(\rho_a)$, and $k\ge k'$.
+\item If $\operatorname{Re}Z\ge0$ at $p$, then $\rho_a\le\rho_b$. So $g_b(\rho_a)\le g'_b(\rho_a)$, and $k\le k'$.
+\end{itemize}
+The first line shows that $k'>k$ implies $\operatorname{Re}Z>0$, and the second one that $k'<k$ implies $\operatorname{Re}Z<0$.
+
+\psg{6-25}
+\step{The change of the argument}
+Moving an end of $\gamma_p$ inside $\mathcal T_{c_1}$ or $\mathcal T_{c_2}$ does not change the left side of the formula. So let $\operatorname{Re}Z=0$ at both ends, where $\kappa=0$. Let first $\operatorname{Re}Z\ge0$ at $p$. The Lagrangians $\mathcal T^w_{c_1}$ and
+$\mathcal T^w_{c_2}$ are simply connected, and their parts with $\operatorname{Re}Z\ge0$ are connected. So we can deform $\gamma_p$ such that $\operatorname{Re}Z=0$ along the isotopies and $\operatorname{Re}Z\ge0$ everywhere. We follow the argument of
+\begin{equation*}
+s(Z)=e^{Z/2}(1-e^{-Z}).
+\end{equation*}
+The second factor has positive real part, since $|e^{-Z}|\le1$ and $e^{-Z}\ne1$. At $Z=\sqrt{-1}\,t$ with $t\in(2\pi l,2\pi l+2\pi)$ its argument in $(-\frac\pi2,\frac\pi2)$ is $\frac\pi2+\pi l-\frac t2$. The argument of $e^{Z/2}$ is $\frac t2$. The sum is $\frac\pi2+\pi l$.
+At the start of $\gamma_p$ we have $l=k$, and at its end $l=k'$. So $\arg s(Z)$ changes by $\pi(k'-k)$.
+
+\psg{6-26}
+Now let $\operatorname{Re}Z\le0$ at $p$. Since $s(-Z)=-s(Z)$, we can apply the same computation to $-Z$. The imaginary part of $-Z$ runs from the interval with $l=-k-1$ to the one with $l=-k'-1$, so the change is $\pi(k-k')$. By Step 2,
+$k'\ge k$ if $\operatorname{Re}Z\ge0$ at $p$, and $k'\le k$ if $\operatorname{Re}Z\le0$ at $p$. So the change is $\pi|k'-k|=\pi m$ in both cases.
+\end{proof}
+
+\psg{6-27}
+\begin{xexample}[One crossing of two strands with the same label]\label{ex:grading-crossing}
+Let $\Gamma$ be one vertex with $d=2$, without red points. Then $e_1=0$ and
+\begin{equation*}
+f_0=u_1^{-1}u_2^{-1}\Bigl(1-\frac{y_1}{y_2}\Bigr)^{-1}\Bigl(1-\frac{y_2}{y_1}\Bigr)^{-1}=-u_1^{-1}u_2^{-1}s(Y_2-Y_1)^{-2}.
+\end{equation*}
+Let $c=\{\theta_1,\theta_2\}$ with $\theta_1<\theta_2<\theta_1+2\pi$, and let $p\in\mathcal T^w_c\cap\mathcal T_c$ be the intersection point whose diagram $D(p)$ has no dots and one crossing, at which the two strands exchange their places on the arc from
+$\theta_1$ to $\theta_2$. Then $\operatorname{Im}(Y_2-Y_1)$ runs from $\theta_2-\theta_1\in(0,2\pi)$ to $\theta_1-\theta_2\in(-2\pi,0)$. It passes one multiple of $2\pi$. By Lemma~\ref{l:one-factor} the factor $s(Y_2-Y_1)$ contributes half a turn in the positive
+direction, so $s(Y_2-Y_1)^{-2}$ contributes $-1$ turn. The coordinates $u_1$, $u_2$ do not turn. So $p$ has $q$-degree $-1$, as in rule 2.
+\end{xexample}
+
+\psg{6-28}
+\begin{xproposition}[Degrees of intersection points]\label{p:degrees}
+The degrees of Definition~\ref{d:q-degree} have the following properties.
+\begin{enumerate}
+\item Let $\mathcal T^w_{c_1}>\mathcal T^w_{c_2}$ and $p\in\mathcal T^w_{c_1}\cap\mathcal T^w_{c_2}$. Then $\deg_q(\gamma_p)$ and $\deg_{q_i}(\gamma_p)$ are the degrees that rules 1 to 6 give to the diagram $D(p)$.
+\item If a holomorphic disk in $\MCB(\Gamma,\vec d)$ contributes to a product, the degree of its output is the sum of the degrees of its inputs, for $q$ and for each $q_i$. So products over $\C[\hbar,\eta]$ are homogeneous with $\hbar$ and $\eta$ in degree $0$.
+\item On $\End(\mathcal T_c)$ we have $\deg_q=\deg_{f_0}+\frac12\sum_ie_i\deg_{q_i}$.
+\end{enumerate}
+The $q$-degree takes values in $\frac12\Z$, and the $q_i$-degrees take values in $\Z$.
+\end{xproposition}
+
+\psg{6-29}
+\begin{proof}
+\step{The $q$-degree in (1)}
+By \eqref{eq:f0-symmetric}, $\deg_q(\gamma_p)$ is a sum of one contribution for each factor.
+\begin{itemize}
+\item The coordinate $u$ of a strand starts and ends with argument $0$. If the strand has weight $w$, then $u$ makes $w$ clockwise turns, by the definition of the weight in Section~5.3. So $u^{-1}$ contributes $w$, which is rule 1.
+\item A factor $s(Z)$ for an arrow or a red point contributes $\frac1{2\pi}\pi m=\frac m2$ by Lemma~\ref{l:one-factor}. These are rules 3 and 4.
+\item A factor $(-s(Z)^2)^{-1}$ for two strands of the same label contributes $-2\cdot\frac m2=-m$. This is rule 2.
+\end{itemize}
+Other pairs of strands have no factor in \eqref{eq:f0-symmetric}. This is rule 5.
+
+\psg{6-30}
+\step{The $q_i$-degree in (1)}
+Let a strand labeled $i$ start at the angle $\theta$ and end at the angle $\theta'$, both taken in $[\theta_0,\theta_0+2\pi)$. Along the strand the argument changes by $\theta'-\theta+2\pi k$ for some $k\in\Z$. Then $k$ is the number of passages through $\theta_0$, counted with the
+signs of rule 6. The sum of these changes over all strands labeled $i$ is $\Delta_{\gamma_p}\arg f_i$. In \eqref{eq:degree-branch} the branches cancel the terms $\theta'-\theta$, and the sum of the integers $k$ remains.
+
+\psg{6-31}
+\step{Parts (2) and (3)}
+The functions $f_0$ and $f_i$ have no zeros on $\MCB(\Gamma,\vec d)$, so the numbers in Definition~\ref{d:q-degree} depend only on the homotopy class of $\gamma$. They add up when paths are composed, because the terms $A_c$ at the common Lagrangian cancel and a path inside $\mathcal T_c$ has degree $0$.
+As in the case of $\End(L)$ above, the paths of the inputs, composed in their order, are homotopic to the path of the output. This holds also for a disk that meets $H_{root}$ or $H_{matter}$. This proves (2).
+For (3), join the ends of $\gamma$ inside $\mathcal T_c$. For a closed path the terms with $A_c$ cancel, and $\frac1{2\pi}\Delta_\gamma\arg f$ is the number of turns of $f$.
+The $q$-degree lies in $\frac12\Z$ by the paragraph after Definition~\ref{d:q-degree}, and the $q_i$-degrees are integers by \eqref{eq:degree-branch}.
+\end{proof}
+
+\psg{6-32}
+In Example~\ref{ex:grading-smallest} we have $e_1=1$, and part (3) is the relation between the columns of the table there. So the grading by the rules is not the grading by $f_0$ alone. It is the grading by $f_0\prod_if_i^{e_i/2}$. The $q$-degree and all
+$q_i$-degrees of an endomorphism together determine its degree for $f_0$.
+
+\psg{6-33}
+The degrees are also compatible with a change of the wrapping. When $\mathcal T_c$ is wrapped further, the morphism spaces for the two wrappings are compared by the product with a continuation element (Section~5.4). It is a combination of intersection points $p$, whose coefficients count
+disks with one corner $p$ and with a boundary that moves along the isotopy between the two wrappings. The boundary is homotopic to $\gamma_p$, closed up inside $\mathcal T_c$, and it bounds the disk. So $f_0$ and the $f_i$ do not turn along it, and by part (3) every such $p$ has
+$q$-degree $0$ and all $q_i$-degrees $0$. By part (2) the product with the continuation element preserves all degrees. Sections~7 and 8 use this.
+
+\psg{6-34}
+\textbf{The relations are homogeneous.} The rules also define degrees for diagrams that are not taut. We check the relations of Figure~\ref{fig:KLRW} with $\hbar$ and $\eta$ in degree $0$.
+\begin{itemize}
+\item In (a) the right-hand side is $0$.
+\item In (b) and (c) the two crossings have degree $\frac12+\frac12=1$, the degree of one dot.
+\item In (d) and (e) the three crossings have degree $-1+\frac12+\frac12=0$, the degree of three vertical strands.
+\item In (f) and (g) the dot and the crossing have degree $1-1=0$, the degree of two vertical strands.
+\end{itemize}
+
+\psg{6-35}
+The other moves preserve the number of dots and of crossings of each kind, or remove two crossings of degree $0$. In each relation the total change of the argument over all strands labeled $i$ is the same in all terms, so the $q_i$-degrees agree as well. Hence
+$\mathrm{KLRW}$ is graded by $q$ and by the $q_i$, and by Proposition~\ref{p:degrees} the point $p$ and the diagram $D(p)$ have the same degrees.

@@ -1,0 +1,198 @@
+{
+ "1.1.1-1": {
+  "from": [
+   "o1.1.1-1"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Takes the torus of diagonal matrices, so that the Weyl group permutes the coordinates of $T$ and of $T^\\vee$ together. Introduces the indices $(i,\\alpha)$ and $[i,\\beta]$."
+ },
+ "1.1.1-2": {
+  "from": [
+   "o1.1.1-2"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Each hyperplane is described in words. Loci in $T$ carry a tilde, as in Section 3.4; without it the letter $H$ stands for their images in $T/W$. The union $H_R$ is not used and is omitted."
+ },
+ "1.1.1-3": {
+  "from": [
+   "o1.1.1-3"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The names root hyperplane and matter hyperplane are defined here, where the hyperplanes are listed."
+ },
+ "1.1.1-4": {
+  "from": [
+   "o1.1.1-4"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "One sentence on what the theorem gives."
+ },
+ "1.1.1-5": {
+  "from": [
+   "o1.1.1-5"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The space on which $\\mathcal W$ becomes a regular function is named."
+ },
+ "1.1.1-6": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "The formula for the coordinates $u$ from Definition 3.8, with the reason why they have zeros on matter hyperplanes and poles on root hyperplanes."
+ },
+ "1.1.1-7": {
+  "from": [
+   "o1.1.1-6"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The proof in steps: the change from $x$ to $u$ multiplies by an invertible function on $T_O$, and the products are invariant under renumbering."
+ },
+ "1.1.1-8": {
+  "from": [
+   "o1.1.1-6"
+  ],
+  "kinds": [
+   "added step",
+   "reference made exact",
+   "definition added"
+  ],
+  "why": "The extension of $\\mathcal W$ is proved: at each vertex the sum of the $u$ is one monopole operator, which is regular on the deformed space. The reference states the formula for quivers of type ADE. The cocharacter of the monopole operator is described in words."
+ },
+ "1.1.1-9": {
+  "from": [
+   "o1.1.1-7"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Says what changes with $a$ and what does not, and why."
+ },
+ "1.1.1-10": {
+  "from": [
+   "o1.1.1-8"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact"
+  ],
+  "why": "The sections of the two physics references are given. The fiber coordinates in the appendix that introduces the superpotential differ from $x$ by square roots of functions of $y$. One sentence is added to say so."
+ },
+ "1.1.2-1": {
+  "from": [
+   "o1.1.2-1",
+   "o1.1.2-2"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact"
+  ],
+  "why": "Announces the two steps of the description of holomorphic curves. The section of the reference is given."
+ },
+ "1.1.2-2": {
+  "from": [
+   "o1.1.2-3"
+  ],
+  "kinds": [
+   "correction"
+  ],
+  "why": "The paper asks in (b) that $S\\to C$ is a cover with simple ramification. The passage adds that $S$ is embedded in $C\\times X$: two sheets of $S$ that cross give a map that is not transverse to the double point locus. It also writes out that at most one ramification point lies over each point of $C$."
+ },
+ "1.1.2-3": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "A proof in coordinates. The reference treats maps from a disk."
+ },
+ "1.1.2-4": {
+  "from": [
+   "o1.1.2-4"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Says what the points of $S_i$ over a point of $C$ are. States that at most one ramification point of $S$ lies over each point of $C$. This follows from transversality, and the paper says it after the next lemma, for the points over all hyperplanes."
+ },
+ "1.1.2-5": {
+  "from": [
+   "o1.1.2-5",
+   "o1.1.2-6"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The part of the curve over $T_O$ gets its names here."
+ },
+ "1.1.2-6": {
+  "from": [
+   "o1.1.2-7"
+  ],
+  "kinds": [
+   "correction"
+  ],
+  "why": "The printed statement (b) ends in an unfinished clause, `where the subscript $u$ in $T_u^\\vee$'. In its place stands the value of the map at a point, which says what $u$ is."
+ },
+ "1.1.2-7": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The proof: lifts are equivariant maps from a principal $W$-bundle."
+ },
+ "1.1.2-8": {
+  "from": [
+   "o1.1.2-8",
+   "o1.1.2-9"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The three sets of marked points are defined by formulas."
+ },
+ "1.1.2-9": {
+  "from": [
+   "o1.1.2-10",
+   "o1.1.2-11"
+  ],
+  "kinds": [
+   "correction"
+  ],
+  "why": "Condition (3) is stated as in the paper's Theorem 3.11. The form printed here, that the product of the two values has a simple zero, also allows a double zero at one point and a pole at the other. Condition (0) covers every point of $S$ that takes no part in a collision, also over the points of $C$ outside $C_O$."
+ },
+ "1.1.2-10": {
+  "from": [
+   "o1.1.2-12"
+  ],
+  "kinds": [
+   "added step",
+   "reference made exact"
+  ],
+  "why": "The three local computations that prove the theorem. The local reduction is Section 5 of the reference; the paper cites Section 6. The reference treats the additive branch, and Section 2.4 gives the argument for the multiplicative one. Each case names its local ring, which shows why the coordinate $x$, or the product of two of them, has no zeros on a lift."
+ },
+ "1.1.2-11": {
+  "from": [
+   "o1.1.2-13"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Same content."
+ }
+}

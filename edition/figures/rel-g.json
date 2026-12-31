@@ -1,0 +1,31 @@
+{
+ "name": "rel-g",
+ "alt": "Two crossing strands of the same label with a dot below the crossing on the strand that starts at the left, minus the same with the dot above the crossing, equals h-bar times two vertical strands.",
+ "steps": [
+  {
+   "text": "Both strands are labelled $(i)$ and cross once in each diagram on the left, as in relation (f).",
+   "light": [
+    "ink"
+   ]
+  },
+  {
+   "text": "The dot is now on the strand that starts at the left and ends at the right. It lies below the crossing in the first diagram and above it in the second, which has a minus sign.",
+   "light": [
+    "dot"
+   ]
+  },
+  {
+   "text": "On the right the strands are vertical, without a crossing or a dot. The coefficient is $\\hbar$, with the same sign as in relation (f).",
+   "light": [
+    "ink"
+   ]
+  },
+  {
+   "text": "Relations (f) and (g) together move a dot through a crossing of two strands $(i)$ on either strand. In both, the positive diagram has its dot on the left and the negative one has it on the right.",
+   "light": [
+    "ink",
+    "dot"
+   ]
+  }
+ ]
+}

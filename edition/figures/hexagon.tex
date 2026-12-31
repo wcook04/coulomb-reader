@@ -1,0 +1,52 @@
+% The compactified moduli space of branched double covers S -> D (Figure 13 of the paper, main.tex:2986-3038).
+% Adapted from the authors' TikZ code. The sides stand in the same order as in the original.
+% Check of the side labels: the covering involution is k -> k+3, so D has the marked points {1,4}, {2,5}, {3,6}.
+%   Branch point -> {1,4}: a bubble with 1, 4 and two nodes; the rest of S is two disks with {2,3} and {5,6}. Same for {2,5}, {3,6}.
+%   Branch point -> segment between {1,4} and {2,5}: the arcs 12 and 45 of S are pinched, so S splits into 234 and 561.
+%   Between {2,5} and {3,6}: 345 and 612. Between {3,6} and {1,4}: 456 and 123.
+%   Each of these three sides must lie between the two sides of its marked points, which holds below (30, 150, 270 degrees).
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{figstyle}
+% #1 centre of a component of S, #2 angle, #3 label outside the circle
+\newcommand\bpt[3]{\fill[ink] #1 ++(#2:\r) circle[radius=2pt]; \path #1 ++(#2:\r) node[tag, inner sep=4pt, anchor=#2+180] {$#3$};}
+% the branch point: a filled diamond, so that it differs from the marked points in shape as well as in colour
+\newcommand\branch[1]{\fill[fill=mark] #1 ++(0,3.4pt) -- ++(3.4pt,-3.4pt) -- ++(-3.4pt,-3.4pt) -- ++(-3.4pt,3.4pt) -- cycle;}
+\begin{document}
+\begin{tikzpicture}
+\def\R{2} \def\r{0.62}
+% ------------------------------------------------------------------------------------------ the hexagon, side = \R
+\draw[outline] (0:\R) \foreach \k in {1,...,5} { -- (60*\k:\R)} -- cycle;
+\foreach \k in {0,...,5} \fill[ink] (60*\k:\R) circle[radius=2pt];
+\node[tag] at (0,0) {$\mathcal M_{\mathcal S\to\mathcal D}$};
+\pgfmathsetmacro\ap{\R*cos(30)} % distance of the middle of a side from the centre
+\node[tag, inner sep=5pt, anchor=west]  at (30:\ap)  {$(25)=(61b)(2a5b)(a34)$};
+\node[tag, inner sep=7.5pt, anchor=south] at (90:\ap)  {$(234q)(q561)$};
+\node[tag, inner sep=5pt, anchor=east]  at (150:\ap) {$(14)=(56b)(1a4b)(a23)$};
+\node[tag, inner sep=5pt, anchor=east]  at (210:\ap) {$(456q)(q123)$};
+\node[tag, inner sep=7.5pt, anchor=north] at (270:\ap) {$(36)=(12b)(3a6b)(a45)$};
+\node[tag, inner sep=5pt, anchor=west]  at (330:\ap) {$(345q)(q612)$};
+% ------------------------------------------------------------------------------- the curve S on the side (456q)(q123)
+\begin{scope}[shift={(-3.9,-2.35)}]
+  \colorlet{ink}{ink-b} \colorlet{disk}{disk-b} \colorlet{mark}{mark-b}
+  \coordinate (L) at (-\r,0); \coordinate (M) at (\r,0);
+  \foreach \c in {L,M} \filldraw[draw=ink, fill=disk] (\c) circle[radius=\r];
+  \bpt{(L)}{90}{1} \bpt{(L)}{180}{2} \bpt{(L)}{270}{3}
+  \bpt{(M)}{270}{4} \bpt{(M)}{0}{5} \bpt{(M)}{90}{6}
+  \branch{(0,0)} \node[tag, text=mark, inner sep=5pt, anchor=west] at (0,0) {$q$};
+  \node[tag] at (0,-1.4) {$(456q)(q123)$}; % names the side of the hexagon to which the drawing belongs
+\end{scope}
+% -------------------------------------------------------------------------- the curve S on the side (12b)(3a6b)(a45)
+\begin{scope}[shift={(0,-3.9)}]
+  \colorlet{ink}{ink-c} \colorlet{disk}{disk-c} \colorlet{mark}{mark-c}
+  \coordinate (L) at (-2*\r,0); \coordinate (C) at (0,0); \coordinate (M) at (2*\r,0);
+  \foreach \c in {L,C,M} \filldraw[draw=ink, fill=disk] (\c) circle[radius=\r];
+  \bpt{(L)}{120}{1} \bpt{(L)}{240}{2}
+  \bpt{(C)}{270}{3} \bpt{(C)}{90}{6}
+  \bpt{(M)}{300}{4} \bpt{(M)}{60}{5}
+  \fill[ink] (-\r,0) circle[radius=2pt] (\r,0) circle[radius=2pt];
+  \node[tag, inner sep=4pt, anchor=east] at (-\r,0) {$b$}; \node[tag, inner sep=4pt, anchor=west] at (\r,0) {$a$};
+  \branch{(0,0)} \node[tag, text=mark, inner sep=4.5pt, anchor=south] at (0,0) {$q$};
+  \node[tag] at (0,-1.4) {$(12b)(3a6b)(a45)$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

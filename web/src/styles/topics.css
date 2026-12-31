@@ -1,0 +1,11 @@
+/* Written by scripts/topic-colours.ts. */
+:root { --topic-strands: #044a7f; --topic-space: #b86b02; --topic-disks: #078a9d; --topic-floer: #916bc7; --topic-counts: #4a4b00; --topic-gradings: #7a1b53; --topic-mirror: #089053; }
+:root[data-theme="dark"] { --topic-strands: #57b3ff; --topic-space: #ca7f16; --topic-disks: #1be5ed; --topic-floer: #997fde; --topic-counts: #dbc74f; --topic-gradings: #feaedb; --topic-mirror: #84e498; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --topic-strands: #57b3ff; --topic-space: #ca7f16; --topic-disks: #1be5ed; --topic-floer: #997fde; --topic-counts: #dbc74f; --topic-gradings: #feaedb; --topic-mirror: #84e498; } }
+[data-topic="strands"] { --topic: var(--topic-strands); }
+[data-topic="space"] { --topic: var(--topic-space); }
+[data-topic="disks"] { --topic: var(--topic-disks); }
+[data-topic="floer"] { --topic: var(--topic-floer); }
+[data-topic="counts"] { --topic: var(--topic-counts); }
+[data-topic="gradings"] { --topic: var(--topic-gradings); }
+[data-topic="mirror"] { --topic: var(--topic-mirror); }

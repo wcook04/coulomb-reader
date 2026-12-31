@@ -1,0 +1,44 @@
+{
+ "name": "dot-crossing-one",
+ "alt": "Three panels: a crossing followed by a dot on the left strand, with two vertical strands as output; a hexagon with corners 1 to 6 on the y cylinder; and its image on the u cylinder, which contains the whole end u = infinity.",
+ "steps": [
+  {
+   "text": "Read (a) from bottom to top. The crossing $s$ consists of the strands $1$ and $4$, and $t_1$ consists of the strands $5$ and $2$, with the dot on $5$. The output is the identity, with strands $6$ and $3$.",
+   "light": [
+    "ink",
+    "dot"
+   ]
+  },
+  {
+   "text": "Each object is a pair of points in (a) and a pair of parallel lines in (b) and (c). A strand from $\\mathcal T_1$ to $\\mathcal T_2$ is an intersection point of a line of $\\mathcal T_1$ with a line of $\\mathcal T_2$, and similarly for the other strands.",
+   "light": [
+    "lagone",
+    "lagtwo",
+    "lagthree"
+   ]
+  },
+  {
+   "text": "In (b) follow the arrows through $1,2,3,4,5,6$ and back to $1$. The boundary goes round twice before it closes, so the small triangle in the middle is covered twice.",
+   "light": [
+    "disk",
+    "diskedge"
+   ]
+  },
+  {
+   "text": "In (c) the edge from $4$ to $5$ is long, because $5$ carries the dot and lies one turn lower on $\\mathcal T_3$. The edge from $5$ to $6$ crosses the dashed side, and the region above the boundary contains the whole end $u=\\infty$.",
+   "light": [
+    "disk",
+    "diskedge",
+    "lagthree"
+   ]
+  },
+  {
+   "text": "The branch point of the double cover $\\mathcal S\\to\\mathcal D$ is sent to $u=\\infty$. The signed number of disks that satisfy this condition and have the projections (b) and (c) is the coefficient of $\\hbar\\cdot id$ in $t_1\\circ s$. This number minus the number for $s\\circ t_2$ is $1$, which gives the term $\\hbar\\cdot id$ in the relation between a dot and a crossing.",
+   "light": [
+    "disk",
+    "diskedge",
+    "dot"
+   ]
+  }
+ ]
+}

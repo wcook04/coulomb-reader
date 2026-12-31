@@ -1,0 +1,341 @@
+/* The page: sections and topics, the text, the pane. The text scrolls with the window, and the two columns beside it stay under the
+   bar. After the Frontier Essay Reader, whose measures these are. A topic has one colour everywhere: --topic (styles/topics.css). */
+:root {
+  --side: 1.5rem;
+  --measure: 37rem;
+  --col-contents: 13.5rem;
+  --col-gap: 4.4rem;
+}
+.read { display: grid; grid-template-columns: var(--col-contents) minmax(24rem, var(--measure)) minmax(22rem, 1fr); column-gap: var(--col-gap); align-items: start; max-width: calc(var(--col-contents) + var(--measure) + 72rem + 2 * var(--col-gap) + var(--side)); margin: 0 auto; padding-left: var(--side); }
+
+/* ---- The text ---- */
+.paper { min-width: 0; padding: 2.6rem 0 40vh; font: 400 1.125rem/1.6 var(--font-serif); font-variant-numeric: lining-nums; }
+.top { margin-bottom: 1.7rem; }
+.top h1 { font-size: 2.1rem; line-height: 1.16; letter-spacing: -0.015em; text-wrap: balance; }
+.top__by { margin-top: 0.9rem; font: 500 1.0625rem/1.5 var(--font-sans); text-wrap: pretty; }
+.top__by span { white-space: nowrap; }
+.top .blk, .top :is(.top__credit, .top__how) { margin-top: 0.45rem; color: var(--ink-3); font: 1rem/1.5 var(--font-sans); text-wrap: pretty; }
+.sec > :is(h2, h3, h4) { display: flex; gap: 0.6em; margin: 2.9rem 0 0.9rem; font-size: 1.5rem; line-height: 1.22; letter-spacing: -0.008em; text-wrap: balance; }
+.sec > h3 { margin-top: 2.3rem; font-size: 1.25rem; }
+.sec > h4 { margin-top: 1.9rem; font-size: 1.125rem; font-weight: 600; }
+.sec__n { flex: none; color: var(--ink-3); }
+.sec--abstract h2 { margin: 1.6rem 0 0.35rem; font: 600 1rem/1.5 var(--font-sans); letter-spacing: 0; }
+
+/* A passage. Its bar and its wash are there while the pane is about it. The bars of all passages show with the list of topics. */
+.blk { position: relative; isolation: isolate; margin: 0 0 1.05em; cursor: pointer; }
+.blk:focus, .sec :is(h2, h3, h4):focus { outline: none; }
+.blk::before { content: ""; position: absolute; left: -1.05rem; top: 0.3em; bottom: 0.3em; width: 3px; border-radius: 2px; background: var(--topic, var(--ink-3)); opacity: 0; transition: opacity 180ms var(--ease-out); }
+.blk::after { content: ""; position: absolute; inset: -0.35em -0.6rem; z-index: -1; border-radius: 5px; background: var(--topic, var(--ink-3)); opacity: 0; transition: opacity 140ms var(--ease-out); }
+.read:has(.contents[data-passing]) .blk::before { opacity: 0.45; }
+.blk[data-lit]::before { opacity: 1 !important; }
+.blk[data-lit]::after { opacity: 0.07; }
+/* A figure keeps the plain ground, so that its own colours stay true. */
+.blk:not([data-topic], [data-lit])::before { display: none; }
+.blk.fig::after { display: none; }
+@media (hover: hover) { .blk:not([data-lit]):hover::after { opacity: 0.045; } }
+.blk__n { position: absolute; top: 0.05em; right: calc(100% + 1.45rem); min-width: 1.6rem; padding: 0.2rem 0; border: 0; background: none; color: var(--ink-3); font: 400 0.8125rem/1.4 var(--font-sans); font-variant-numeric: tabular-nums; text-align: right; cursor: pointer; user-select: none; }
+.blk[data-lit] .blk__n { color: color-mix(in oklab, var(--topic, var(--ink-3)) 85%, var(--ink)); }
+
+.psg > * { margin-block: 0; }
+.psg > * + * { margin-top: 0.7em; }
+.psg p { text-wrap: pretty; }
+.psg :is(i, em) { font-style: italic; }
+.psg :is(b, strong) { font-weight: 600; }
+.psg sup { line-height: 0; }
+.psg :is(ul, ol) { padding-left: 1.5em; }
+.psg li + li { margin-top: 0.35em; }
+.psg li::marker { color: var(--ink-3); }
+
+/* A display in a note, which KaTeX sets while the page is built. */
+.katex-display { margin: 0.9em 0; }
+
+/* A statement stands on a ground of its own, with its kind, number and name on its first line. A proof ends with a square. */
+.blk--statement { margin-block: 1.6em; }
+.blk--statement + .blk--statement { margin-top: 2em; }
+.blk--statement::after { inset: -0.6em -0.85rem; background: var(--topic, var(--ink)); opacity: 0.05; }
+.blk--statement:not([data-topic])::after { background: var(--ink); }
+.blk--statement[data-lit]::after { opacity: 0.12; }
+.blk--statement[data-lit]:not([data-topic])::after { opacity: 0.09; }
+@media (hover: hover) { .blk--statement:not([data-lit]):hover::after { opacity: 0.08; } }
+.blk--statement::before { top: -0.35em; bottom: -0.35em; }
+.st-head { font-weight: 600; }
+.st-name { font-weight: 500; }
+.st-proof { margin-right: 0.1em; }
+.psg .step { font-weight: 600; }
+.psg--ref { font-size: 1.0625rem; line-height: 1.5; overflow-wrap: anywhere; }
+.blk--ref { margin-bottom: 0.7em; }
+.psg--ref p { padding-left: 2.4em; }
+.refno { float: left; margin-left: -2.4em; color: var(--ink-2); }
+
+/* A link is plain words with a thin line. */
+.paper .ref { padding-block: 0.2em; color: inherit; text-decoration: underline 1px color-mix(in oklab, currentColor 38%, transparent); text-underline-offset: 0.18em; }
+/* A symbol leads to its definition. Its line shows while the pointer is on the paragraph, and on a touch screen while the passage is lit. */
+:is(.paper, .note, .ln) .rd-def { border-bottom: 1px solid transparent; color: inherit; text-decoration: none; padding: 0; }
+.rd-symbols { cursor: pointer; border-bottom: 1px dotted transparent; }
+@media (hover: hover) { :is(.psg, .bullets li, .ask__a, .ln-notes li):is(:hover, :focus-within) :is(.rd-def, .rd-symbols) { border-bottom-color: color-mix(in oklab, var(--topic) 55%, transparent); } }
+@media (hover: none) { :is(.blk[data-lit], .bullets, .ask__a, .ln-notes) :is(.rd-def, .rd-symbols) { border-bottom-color: color-mix(in oklab, var(--topic) 45%, transparent); } }
+:is(.paper, .note, .ln) .rd-def:is(:hover, :focus-visible) { border-color: currentColor; }
+.paper .ref:hover { text-decoration-color: currentColor; }
+/* Set at all times: a line can break elsewhere when it changes. */
+/* Navier reader, phrases.css. Leave the gap between adjacent phrases even if they share a topic. */
+.rd-words {
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background: linear-gradient(color-mix(in oklab, var(--topic) 42%, transparent) 0 0) 0 100% / calc(100% - 3px) 1px no-repeat;
+  background-color: color-mix(in oklab, var(--topic) 4%, transparent);
+  padding-bottom: 3px; cursor: pointer;
+}
+.rd-words:has(.katex-display), .paper .ref .rd-words { background-image: none; }
+/* The words of the passage that a point is about have a ground while the pointer is on the point, or on them. */
+.eq-m > .rd-symbols { border: 0; }
+.rd-symbols:is(:hover, :focus-visible), .rd-words:is([data-on], [data-picked], :focus-visible) { border-radius: 2px; background: color-mix(in oklab, var(--topic) 24%, transparent); }
+/* The other text comes in where this one stood. */
+.paper > * { animation: turn 160ms var(--ease-out); }
+@keyframes turn { from { opacity: 0.35; } }
+
+/* The browser lays out and draws only the passages near the window. The others keep the size that they had when they were laid out, each
+   section once, soon after the page opens (Read.tsx), and until then a height of about their own. */
+.paper .psg { content-visibility: auto; contain-intrinsic-size: auto 9rem; overflow-clip-margin: 1.2rem; }
+.paper[data-later] .sec[data-now] .psg { content-visibility: visible; }
+
+/* ---- Figures (their colours: ../styles/figures.css) ---- */
+.fig { margin: 2.1rem 0; }
+.fig__caption { margin-top: 0.9rem; color: var(--ink-2); font: 1rem/1.45 var(--font-sans); text-wrap: pretty; }
+.fig__caption :is(b, strong) { color: var(--ink); font-weight: 600; }
+.enlarge { display: block; margin: 0.6rem 0 0; font-family: var(--font-sans); padding: 0.3rem 0; border: 0; background: none; color: var(--ink-2); font-size: 1rem; text-decoration: underline 1px color-mix(in oklab, currentColor 45%, transparent); text-underline-offset: 0.18em; cursor: pointer; }
+.enlarge:hover { color: var(--ink); text-decoration-color: currentColor; }
+
+/* ---- The left column ---- */
+.contents { position: sticky; top: var(--bar-over); height: calc(100dvh - var(--bar-over)); min-width: 0; padding: 2.8rem 0.5rem 1.5rem 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; font-size: 0.875rem; }
+.contents::-webkit-scrollbar { display: none; }
+.contents__hold { position: relative; min-height: 8.4rem; }
+.here { display: grid; align-content: start; gap: 0.25rem; width: calc(100% - 30px); padding: 0.15rem 0.5rem 0.2rem 0.85rem; border: 0; border-left: 3px solid var(--topic, var(--rule-strong)); border-radius: 0 4px 4px 0; background: none; color: var(--ink); text-align: left; cursor: pointer; }
+.here:is(:hover, [aria-expanded="true"]) { background: color-mix(in oklab, var(--ink) 5%, transparent); }
+.here__name { font-size: 1rem; font-weight: 600; line-height: 1.3; text-wrap: balance; }
+.here__topic { color: color-mix(in oklab, var(--topic) 80%, var(--ink)); font-size: 0.9375rem; font-weight: 600; line-height: 1.3; }
+.column-keep { position: absolute; top: -2px; right: -2px; display: grid; place-items: center; width: 30px; height: 32px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--ink-2); cursor: pointer; }
+.column-keep:hover { background: color-mix(in oklab, var(--ink) 6%, transparent); color: var(--ink); }
+.column-keep__bar { transition: stroke-width 260ms var(--ease-out); }
+.column-keep[aria-pressed="true"] .column-keep__bar { stroke-width: 3; }
+.contents__list { opacity: 0; visibility: hidden; transform: translateX(-14px); transition: opacity 200ms ease-in, transform 240ms cubic-bezier(0.5, 0, 0.75, 0.4), visibility 0s linear 240ms; }
+.contents[data-reveal] .contents__list { opacity: 1; visibility: visible; transform: none; transition: opacity 280ms ease-out, transform 420ms cubic-bezier(0.22, 1, 0.36, 1); }
+.toc { margin: 0; padding: 0; list-style: none; }
+.toc a { display: grid; grid-template-columns: 1.4rem 1fr; padding: 0.28rem 0.4rem 0.28rem 0.7rem; border-left: 2px solid var(--rule); color: var(--ink-2); line-height: 1.3; text-decoration: none; }
+.toc a span:only-child { grid-column: 1 / -1; }
+.toc [data-level="3"] a { grid-template-columns: 1.9rem 1fr; padding-left: 1.4rem; }
+.toc [data-level="4"] a { grid-template-columns: 2.5rem 1fr; padding-left: 2.2rem; }
+.toc a:hover { color: var(--ink); }
+.toc [data-current] a { border-left-color: var(--ink); color: var(--ink); font-weight: 600; }
+.toc i { font-style: normal; font-variant-numeric: tabular-nums; }
+.contents__h { margin: 1.4rem 0 0.4rem; font: 600 0.875rem/1.4 var(--font-sans); }
+.topics { margin-left: -0.3rem; }
+.topics__row { display: flex; align-items: baseline; gap: 0.5em; width: 100%; padding: 0.24rem 0.3rem; border: 0; border-radius: 4px; background: none; color: var(--ink-2); line-height: 1.3; text-align: left; cursor: pointer; }
+.topics__row:hover { background: color-mix(in oklab, var(--topic) 12%, transparent); color: var(--ink); }
+.topics__row[data-now] { color: var(--ink); font-weight: 600; }
+.topic__dot { flex: none; align-self: center; width: 0.7em; height: 0.7em; border-radius: 2px; background: var(--topic); }
+.topics__label { flex: 1; min-width: 0; }
+.topics__n { flex: none; color: var(--ink-3); font-weight: 400; font-variant-numeric: tabular-nums; }
+
+/* ---- The pane ---- */
+.pane { --pane-inset: 1.75rem; container: pane / inline-size; position: sticky; top: var(--bar-over); display: flex; flex-direction: column; height: calc(100dvh - var(--bar-over)); min-width: 0; border-left: 1px solid var(--rule); background: var(--surface); }
+.pane__top { flex: none; display: flex; align-items: stretch; border-bottom: 1px solid var(--rule-strong); }
+.tabs { flex: 1; display: flex; gap: 4px; min-width: 0; padding-left: calc(var(--pane-inset) - 0.8rem); }
+.tabs__tab { margin-bottom: -1px; padding: 0.75rem 0.8rem 0.7rem; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--ink-2); font-size: 1rem; line-height: 1.2; white-space: nowrap; cursor: pointer; }
+.tabs__tab:hover { color: var(--ink); }
+.tabs__tab[aria-selected="true"] { border-bottom-color: var(--ink); color: var(--ink); font-weight: 600; }
+.tabs__tab:focus-visible { outline-offset: -3px; }
+.pane__close { flex: none; display: grid; place-items: center; align-self: center; width: 2.25rem; height: 2.25rem; margin-right: 0.6rem; border: 0; border-radius: var(--radius-m); background: none; color: var(--ink-2); cursor: pointer; }
+.pane__close:hover { background: color-mix(in oklab, var(--ink) 7%, transparent); color: var(--ink); }
+/* Where there is more below or above, a soft shade lies along that edge. */
+.pane__body { --shade: color-mix(in oklab, var(--ink) 16%, transparent); flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: linear-gradient(var(--surface) 40%, transparent) top / 100% 22px no-repeat local, linear-gradient(transparent, var(--surface) 60%) bottom / 100% 22px no-repeat local, linear-gradient(var(--shade), transparent) top / 100% 12px no-repeat scroll, linear-gradient(transparent, var(--shade)) bottom / 100% 12px no-repeat scroll; }
+/* The Explanation pane restores its own scroll position when its open answers return. */
+.pane[data-tab="note"] .pane__body { overflow-anchor: none; }
+.pane__body:focus { outline: none; }
+.pane__bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.9rem; padding: 0.3rem var(--pane-inset); border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 1rem; }
+.pane__place { display: inline-flex; align-items: baseline; gap: 0.7rem; min-width: 0; padding: 0; border: 0; background: none; color: var(--ink); line-height: 1.3; text-align: left; cursor: pointer; }
+.pane__place::before { content: ""; flex: none; align-self: center; width: 3px; height: 1.15em; margin-right: -0.15rem; border-radius: 2px; background: var(--topic, var(--ink-3)); }
+.pane__place > span:first-child { min-width: 0; }
+.pane__place:hover > span:first-child { text-decoration: underline; text-underline-offset: 0.18em; }
+.pane__away { margin-left: 0.4em; vertical-align: -0.08em; color: var(--ink-2); }
+.pane__topic { color: color-mix(in oklab, var(--topic) 80%, var(--ink)); font-weight: 600; line-height: 1.3; white-space: nowrap; }
+.mode-switch { flex: none; display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--rule-strong); border-radius: var(--radius-m); }
+.mode-switch__side { min-height: 1.6rem; padding: 0 0.6rem; border: 0; border-radius: 5px; background: none; color: var(--ink-2); font-size: 1rem; line-height: 1; white-space: nowrap; cursor: pointer; }
+.mode-switch__side:hover:not([aria-pressed="true"]) { background: color-mix(in oklab, var(--ink) 6%, transparent); color: var(--ink); }
+.mode-switch__side[aria-pressed="true"] { background: color-mix(in oklab, var(--ink) 10%, transparent); color: var(--ink); font-weight: 600; cursor: default; }
+.pane__level { position: absolute; left: -1px; z-index: 3; width: 3px; border-radius: 0 2px 2px 0; background: var(--topic, var(--ink-3)); pointer-events: none; }
+.pane__level[hidden] { display: none; }
+/* The pane put away: the paper is alone, and one button brings the notes back. */
+.read[data-alone] { grid-template-columns: var(--col-contents) minmax(24rem, var(--measure)) var(--col-contents); justify-content: center; }
+.pane-open { position: sticky; top: calc(var(--bar-over) + 1rem); justify-self: end; min-height: 2.4rem; margin: 1rem 1.5rem 0 0; padding: 0 0.95rem; border: 1px solid var(--rule-control); border-radius: var(--radius-m); background: var(--surface); color: var(--ink); cursor: pointer; }
+.pane-open:hover { background: color-mix(in oklab, var(--ink) 6%, var(--surface)); }
+
+/* ---- What is in it ---- */
+/* The type grows with the pane, so that a wide one is not a narrow strip beside a blank. */
+.view { min-width: 0; overflow-wrap: break-word; --fs-main: clamp(1.125rem, 0.72rem + 1.25cqi, 1.4375rem); --fs-side: max(1.0625rem, calc(var(--fs-main) * 0.86)); --fs-label: max(1rem, calc(var(--fs-main) * 0.68)); padding: 1.4rem var(--pane-inset) 1.5rem; font-size: var(--fs-side); line-height: 1.5; }
+.bullets { margin: 0; padding-left: 1.15em; list-style: disc; font-size: var(--fs-main); line-height: 1.48; }
+.bullets[data-one] { padding-left: 0; list-style: none; }
+.bullets li { text-wrap: pretty; border-radius: 3px; }
+.bullets li + li { margin-top: 0.6em; }
+.bullets li::marker { color: var(--topic); }
+.bullets b { font-weight: 650; }
+.note__locate { cursor: pointer; }
+.note .bullets li:is([data-on], [data-picked], :focus-within) > .note__locate b { text-decoration: underline 2px var(--topic); text-underline-offset: 0.2em; }
+.cite-n { font-size: 0.64em; line-height: 0; vertical-align: 0.6em; }
+.cite-n button { padding: 0.4em 0.18em; margin-right: -0.1em; border: 0; background: none; color: var(--ink-2); font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; }
+.cite-n button:hover { color: var(--ink); text-decoration: underline; }
+/* The steps of a guide. The number has the colour of the topic, and the step whose marks are lit has a wash. */
+.steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.35rem; font-size: var(--fs-main); line-height: 1.45; }
+.steps .step { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 0.65rem; margin-inline: -0.5rem; padding: 0.32rem 0.5rem; border-radius: 6px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.step p { margin: 0; text-wrap: pretty; }
+.step b { font-weight: 650; }
+.step__n { align-self: start; width: 1.55em; height: 1.55em; margin-top: 0.08em; padding: 0; border: 1.5px solid var(--topic); border-radius: 50%; background: none; color: var(--ink); font: 650 0.8em/1 var(--font-sans); font-variant-numeric: tabular-nums lining-nums; cursor: pointer; }
+.step[data-on] { background: color-mix(in oklab, var(--topic) 13%, transparent); }
+.step[data-on] .step__n { background: var(--topic); color: var(--surface); }
+.steps + .bullets { margin-top: 1rem; }
+.asks { margin-top: 1.3rem; border-bottom: 1px solid var(--rule); }
+.ask { border-top: 1px solid var(--rule); }
+.ask__q { display: grid; grid-template-columns: 0.9rem minmax(0, 1fr); align-items: baseline; gap: 0 0.55rem; width: 100%; padding: 0.62rem 0.1rem; border: 0; background: none; color: var(--ink); font-size: var(--fs-side); line-height: 1.35; text-align: left; cursor: pointer; }
+.ask__mark { position: relative; align-self: center; width: 0.7rem; height: 0.7rem; color: var(--ink-3); }
+.ask__mark::before, .ask__mark::after { content: ""; position: absolute; inset: calc(50% - 0.75px) 0 auto; height: 1.5px; border-radius: 1px; background: currentColor; transition: transform var(--t-hover) var(--ease-out); }
+.ask__mark::after { transform: rotate(90deg); }
+.ask[data-open] .ask__mark::after { transform: none; }
+.ask__q:hover .ask__text { text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 35%, transparent); text-underline-offset: 0.18em; }
+.ask[data-open] .ask__text { font-weight: 650; }
+.ask__a { display: grid; gap: 0.6rem; padding: 0 0.1rem 1rem 1.45rem; text-wrap: pretty; }
+
+.view__label { display: flex; flex-wrap: wrap; gap: 0 0.8em; margin: 0 0 0.5rem; color: var(--ink-2); font: 600 var(--fs-label)/1.35 var(--font-sans); }
+.view__label a { font-weight: 400; }
+.note__scene { margin: 0 0 0.4rem; }
+.note__redrawn { margin: 0 0 1.4rem; }
+.note__lean { border: 0; padding: 0.15em 0.25em; background: transparent; color: var(--ink-2); font: 600 var(--fs-label)/1.3 var(--font-sans); text-decoration: underline 1px var(--topic); text-underline-offset: 0.2em; cursor: pointer; }
+.note__lean:hover { color: var(--ink); }
+.note__symbols { margin-top: 1.1rem; }
+.note__symbols .places { margin-bottom: 0; }
+.note__symbols [data-match] > * { background: color-mix(in oklab, var(--topic) 15%, transparent); }
+.note__symbols li > * > span:first-child { margin-right: 0.5em; color: var(--ink); }
+/* The sources of the notes, under them, by the numbers in the text. */
+.sources { margin-top: 1.4rem; color: var(--ink-2); font-size: var(--fs-label); }
+.asks + .sources { margin-top: 1.1rem; }
+.src { margin: 0; padding: 0; list-style: none; }
+.src li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); padding: 0.2rem 0.4rem; margin: 0 -0.4rem; border-radius: 4px; line-height: 1.4; }
+.src li[data-lit] { background: color-mix(in oklab, var(--topic) 13%, transparent); }
+.src__n { font-variant-numeric: tabular-nums; }
+.src a { color: var(--ink); text-decoration: none; }
+.src a:hover { text-decoration: underline; }
+.src__out { width: 0.6em; height: 0.6em; margin-left: 0.35em; color: var(--ink-3); }
+
+/* A passage without a note: the places that it names, and those that name it. */
+.places { margin: 0 0 1.4rem; padding: 0; list-style: none; }
+.places :is(a, p) { display: block; margin: 0 -0.5rem; padding: 0.4rem 0.5rem; border-radius: 5px; line-height: 1.4; text-decoration: none; }
+.places a:hover { background: color-mix(in oklab, var(--ink) 6%, transparent); }
+.places b { margin-right: 0.45em; font-weight: 600; }
+.places :is(a, p) > span { color: var(--ink-2); }
+
+/* ---- Changes ---- */
+.kinds { display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; font-size: var(--fs-main); font-weight: 650; line-height: 1.35; }
+.kinds__one + .kinds__one::before { content: ""; display: inline-block; width: 0.3em; height: 0.3em; margin: 0 1.1rem 0.18em 0; margin-left: 0; border-radius: 50%; background: var(--ink-3); }
+.changes__why { margin-top: 0.45rem; font-size: var(--fs-main); line-height: 1.48; }
+.changes section { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.changes__text { font: 400 clamp(1.0625rem, calc(var(--fs-main) * 0.9), 1.3125rem)/1.55 var(--font-serif); font-variant-numeric: lining-nums; }
+/* A marked display keeps the size that the column gives it, as in math.css, and what is wide in a narrow pane is made for the pane. */
+.eq-m > :is(.ch, .ch-else) { display: block; }
+.eq-m > :is(.ch, .ch-else) > .katex { display: block; line-height: 1.75; font-size: min(1.05em, max(min(0.9em, 99cqw / var(--b)), 99cqw / var(--w))); }
+.pane .katex.wide { font-size: min(1.05em, 80cqw / var(--b)); }
+.changes .drawings { margin-bottom: 1rem; }
+.changes__none { color: var(--ink-2); }
+.changes__most { margin-top: 0.45rem; color: var(--ink-2); font-size: var(--fs-label); }
+.ch { padding-block: 0.06em; border-radius: 2px; background: color-mix(in oklab, var(--topic, var(--lit-line)) 26%, transparent); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ch-else { color: var(--ink-3); }
+
+/* Five tabs and the button that closes the pane share one line. */
+.tabs__short { display: none; }
+@container pane (max-width: 32rem) { .tabs { gap: 0; padding-left: calc(var(--pane-inset) - 0.55rem); } .tabs__tab { padding-inline: 0.55rem; } }
+@container pane (max-width: 28.4rem) { .tabs__long { display: none; } .tabs__short { display: inline; } }
+@container pane (max-width: 26rem) { .tabs { padding-left: 0.6rem; } .tabs__tab { padding-inline: 0.36rem; font-size: 0.9375rem; } .pane__close { width: 2.1rem; margin-right: 0.2rem; } }
+@container pane (min-width: 46rem) { .view { padding-top: 1.8rem; } }
+@container pane (max-width: 40rem) {
+  .tbl { font-size: 0.86em; line-height: 1.45; }
+  .tbl--many { font-size: max(0.8125rem, 0.74em); }
+  .tbl :is(th, td) { padding-right: 0.5em; }
+  .tbl--many :is(th, td) { padding-right: 0.35em; }
+  .tbl .nb { white-space: normal; }
+}
+@container pane (max-width: 36rem) { .pane__topic { display: none; } }
+@container pane (max-width: 27rem) { .pane__bar { padding-inline: 1rem; } }
+
+/* ---- Narrower windows: the bar has the sections, and there are two columns ---- */
+@media (max-width: 87.4em) {
+  .read { grid-template-columns: minmax(24rem, var(--measure)) minmax(22rem, 1fr); max-width: none; padding-left: calc(var(--side) + 2.4rem); column-gap: 2.6rem; }
+  .read[data-alone] { grid-template-columns: minmax(0, 1fr) minmax(24rem, var(--measure)) minmax(9rem, 1fr); }
+  .read[data-alone] .paper { grid-column: 2; }
+}
+@media (min-width: 87.41em) { .pane__topic { display: none; } }
+
+/* ---- One column: the pane is a sheet over the lower part of the window ---- */
+@media print, (max-width: 56em) {
+  .read, .read[data-alone] { display: block; max-width: 42rem; padding: 0 1.25rem 0 1.6rem; }
+  .paper { padding: 1.6rem 0 6rem; }
+  .read:has(.pane) .paper { padding-bottom: 75dvh; }
+  .top h1 { font-size: clamp(1.5rem, 7vw, 1.95rem); }
+  .blk::before { left: -0.8rem; }
+  .blk::after { inset: -0.35em -0.4rem; }
+  .blk__n { position: absolute !important; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); right: auto; left: 0; }
+  .pane { --pane-inset: 1.25rem; position: fixed; inset: auto 0 0; z-index: 10; height: auto; max-height: 50dvh; max-width: 48rem; margin: 0 auto; border-top: 1px solid var(--rule-strong); border-left: 0; border-radius: 12px 12px 0 0; box-shadow: 0 -10px 30px -18px rgb(25 21 32 / 0.45); animation: up 220ms var(--ease-out); }
+  .pane:is([data-tab="graph"], [data-tab="changes"]) { height: 66dvh; max-height: none; }
+  .pane:not([data-tab="graph"], [data-tab="changes"]) .pane__body { flex: 0 1 auto; }
+  .pane__top { position: relative; padding-top: 0.35rem; touch-action: none; }
+  .pane__top::before { content: ""; position: absolute; top: 0.4rem; left: 50%; width: 2.6rem; height: 4px; margin-left: -1.3rem; border-radius: 2px; background: var(--rule-control); }
+  .tabs__tab { padding-block: 0.85rem 0.75rem; }
+  .pane__close { width: 2.75rem; height: 2.75rem; margin-right: 0.35rem; }
+  .pane__bar { min-height: 2.6rem; padding-bottom: max(0.3rem, env(safe-area-inset-bottom)); }
+  .pane__topic { display: block !important; }
+  @media (max-width: 24em) { .pane__topic { display: none !important; } }
+  /* A phone on its side has room for a few lines only. */
+  @media (max-height: 30em) { .pane__bar { display: none; } .pane { max-height: 58dvh; } .pane .tabs__tab { padding-block: 0.6rem 0.5rem; } }
+  .mode-switch { display: none; }
+}
+@keyframes up { from { translate: 0 25%; opacity: 0.4; } }
+
+/* Give displays a little more room than the surrounding prose on a phone. */
+@media screen and (max-width: 26em) {
+  .read, .read[data-alone] { padding-inline: 1.125rem 0.875rem; }
+  .paper .psg .eq { margin-inline: -0.3125rem; }
+
+  /* At 360px a wide aligned calculation needs some of the space between
+     signs and columns. Leave the original spacing whenever the display fits. */
+  .paper .eq-m .katex:has(.mtable) {
+    --minimum: min(0.725rem, 3.22vw);
+    font-size: clamp(var(--minimum), max(min(0.9em, 99cqw / var(--b)), 99cqw / var(--w)), 1.05em);
+    --excess: max(0px, var(--minimum) * var(--b) - 99cqw);
+  }
+  .paper .eq-m .mtable .mspace { margin-left: max(-0.10em, var(--excess) / -12); }
+  .paper .eq-m .mtable .arraycolsep { max-width: max(0.16em, 0.5em - var(--excess) / 8); }
+}
+
+@media print {
+  @page { margin: 16mm; }
+  :root:root:root { color-scheme: light; --ground: #fff; --surface: #fff; --rule: #d9d3dd; --rule-strong: #bdb5c3; --rule-control: #8d8594; --ink: #191520; --ink-2: #453e4e; --ink-3: #5d5565; font-size: 13.5px; background: #fff; }
+  .topbar, .skip-link, .top__how, .pane, .pane-open, .contents, .tour, .tour-dim, .tour-ring, .tour-edge-label, .tour-cursor { display: none !important; }
+  .read { max-width: none; padding: 0; }
+  .paper { padding: 0 !important; }
+  .paper .psg { content-visibility: visible !important; }
+  .blk::before, .blk::after { display: none; }
+  .fig { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .fig { break-inside: avoid; }
+  .blk__n, .enlarge { display: none; }
+  .sec > :is(h2, h3, h4) { break-after: avoid; }
+}
+
+/* ---- The Longer version tab, and the words in the text that open it ---- */
+.full__psg { font: 400 clamp(1.0625rem, calc(var(--fs-main) * 0.9), 1.3125rem)/1.55 var(--font-serif); font-variant-numeric: lining-nums; }
+.full__one + .full__one { margin-top: 1.05rem; }
+/* The passage that carries out the words that were pressed. */
+.full__one[data-lit] { border-radius: 3px; background: color-mix(in oklab, var(--topic) 10%, transparent); box-shadow: 0 0 0 0.5rem color-mix(in oklab, var(--topic) 10%, transparent); }
+/* The words of the funnel edition which this passage carries out. */
+.full__step { display: block; max-width: 100%; margin: 0 0 0.3rem; padding: 0; border: 0; background: none; color: var(--ink-2); font: 600 var(--fs-label)/1.4 var(--font-sans); text-align: left; text-decoration: underline dotted 1.5px color-mix(in oklab, currentColor 55%, transparent); text-underline-offset: 0.22em; cursor: pointer; }
+.full__step:hover { color: var(--ink); text-decoration-color: currentColor; }
+.full__fig { margin: 0; }
+.full__fig figcaption { margin-top: 0.7rem; color: var(--ink-2); font: 1rem/1.45 var(--font-sans); text-wrap: pretty; }
+.full__pdf { margin-top: 1.4rem; font: var(--fs-label)/1.4 var(--font-sans); }
+.paper a.full { padding-block: 0.2em; color: inherit; text-decoration: underline dotted 1.5px color-mix(in oklab, currentColor 55%, transparent); text-underline-offset: 0.18em; }
+.paper a.full:hover { text-decoration-color: currentColor; }
+.paper a.full[data-picked] { border-radius: 2px; background: color-mix(in oklab, var(--topic) 24%, transparent); }

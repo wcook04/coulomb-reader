@@ -1,0 +1,327 @@
+\section{Review of 3d N=4 Coulomb branches} \label{s:general-CB}
+
+\psg{2-1}
+Our Floer theory takes place in multiplicative Coulomb branches, which this section recalls from \cite{BFN} and later articles. Later the formula for monopole operators (Proposition~\ref{p:abelianize}) gives $\mathcal W$, Proposition~\ref{p:invert} removes the framing, and the models near one hyperplane (Proposition~\ref{p:local-geom}) give the cylindrical model. A complex reductive group $G$ with a finite dimensional representation $N$ defines a 3d N=4 gauge theory. Its additive and multiplicative Coulomb branches are affine varieties with maps
+\begin{equation*}
+\mu^+: \ACB(G,N) \to \tfrak/W, \qquad  \mu: \MCB(G,N) \to T/W.
+\end{equation*}
+Here $T$ is a maximal torus with Lie algebra $\tfrak$ and Weyl group $W$.
+
+\subsection{Definition}
+
+\psg{2.1-1}
+Throughout, $G$ is connected and $\pi_1(G)$ has no torsion. Let $\K=\C((t))$ and $\O=\C[[t]]$, while $\O(X)$ is the ring of functions on $X$. Weights $\xi\in X^*(T)$ and coweights $\lambda\in X_*(T)$ have the pairing $\la\xi,\lambda\ra\in\Z$. The affine Grassmannian $Gr_G=\GK/\GO$ contains the points $t^\lambda$ and their orbits $Gr_G^\lambda=\GO\,t^\lambda\,\GO/\GO$.
+
+\psg{2.1-2}
+Coulomb branches come from bundles on the `bubble', two formal disks glued along the punctured disk. A $G$-bundle on it with a section of its $N$-bundle is given by a gluing $g\in\GK$ and sections $s'$ on the first and $s$ on the second disk, both in $N(\O)$, such that $gs=s'$. Up to isomorphism these data form $R_{G,N}/\GO$ with
+\begin{equation}
+    \label{e:RGN-TGN}
+    T_{G,N} :=  \frac{\GK\times N(\O)}{\GO}, \qquad R_{G,N} := N(\O) \times_{N(\K)}  T_{G,N}.
+\end{equation}
+The vector bundle $T_{G,N}$ of infinite rank over $Gr_G$ and its closed subspace $R_{G,N}$ have the fibers $gN(\O)$ and $gN(\O)\cap N(\O)$ at $[g]$. The letter $T$ in $T_{G,N}$ is that of \cite{BFN} and does not mean the torus.
+
+\psg{2.1-3}
+For the product we glue three disks along one common punctured disk. For $1\le i<j\le3$ let $p_{ij}$ restrict a bundle with a section on all three to the bubble of the disks $i$ and $j$. The spaces of such bundles with sections are infinite dimensional, but by \full[2.1-8]{finite dimensional approximations} of $R_{G,N}$ the convolution product
+\begin{equation*}
+a*b=(p_{13})_*\bigl(p_{12}^*a\otimes p_{23}^*b\bigr)
+\end{equation*}
+makes $K^{\GO}(R_{G,N})$ with complex coefficients a commutative algebra \cite[Theorem 3.10, Remarks 3.9(3) and 3.14]{BFN}. Its unit $r_0$ is the structure sheaf of the fiber over $t^0$. A weight $\xi$ has the class $y^\xi\in K^T(\pt)=\O(T)$.
+
+\psg{2.1-4}
+\begin{definition}[Multiplicative Coulomb branch, {\cite{BFN}}]\label{d:coulomb}
+The affine multiplicative Coulomb branch algebra and the affine multiplicative Coulomb branch are
+\begin{equation*}
+\acal^\times(G,N) := K^{\GO}(R_{G,N}), \qquad \MCB(G, N) := \Spec  K^{\GO}(R_{G,N}).
+\end{equation*}
+\end{definition}
+
+\psg{2.1-5}
+\begin{remark}
+In equivariant K-theory and Borel--Moore homology we can replace $\GO$ by $G$ \cite[Lemma 6.2]{BFM}.
+\end{remark}
+
+\psg{2.1-6}
+Hence $K^{\GO}(\pt)=\O(T)^W$, and the algebra homomorphism $K^{\GO}(\pt)\to K^{\GO}(R_{G,N})$ with $a\mapsto a\cdot r_0$ gives the map $\mu: \MCB(G,N) \to T/W$.
+
+\psg{2.1-7}
+A coweight $\lambda$ is \emph{minuscule} if every root $\alpha$ satisfies $\la\alpha,\lambda\ra\in\{-1,0,1\}$. Then the orbit $Gr_G^\lambda$ is closed and its preimage $R^\lambda_{G,N}$ under $\pi_R:R_{G,N}\to Gr_G$ is a vector bundle over it.
+
+\psg{2.1-8}
+\begin{definition}[Monopole operators]\label{monopole operators}
+For a minuscule coweight $\lambda$ the \emph{monopole operator} $r_\lambda \in  \acal^\times(G,N)$ is the class of the structure sheaf of $R^\lambda_{G,N}$. For a $\GO$-equivariant vector bundle $\cal V$ over $Gr_G^\lambda$ let $r_{\lambda, \cal V}$ be the class of $\pi_R^* \cal V$ on $R^\lambda_{G,N}$.
+\end{definition}
+
+\subsection{Abelian case and ``pure gauge theory'' case}
+
+\psg{2.2-1}
+The cases of a torus and of $N=0$ are the models near a hyperplane. First let $G=T=(\C^*)^k$ and $N=0$. Up to nilpotents, $R_{T,0}=Gr_T$ is the discrete set $X_*(T)$, so the $r_\lambda$ form a basis over $\O(T)$ with $r_\lambda r_\mu=r_{\lambda+\mu}$. As characters $x^\lambda$ of the dual torus $T^\vee$ they give
+\begin{equation*}
+\MCB(T, 0) = T^\vee \times T,\qquad \mu: T^\vee \times T \to T\ \text{ the projection}.
+\end{equation*}
+
+\psg{2.2-2}
+\begin{proposition}[Coulomb branch of a torus, {K-theoretic form of \cite[Theorem 4.1]{BFN}}]\label{prop abelian coulomb branch coordinates}
+Let $N$ be a representation of a torus $T$ with weights $\xi_1, \cdots, \xi_n$. For integers $k,l$ let
+\begin{equation*}
+d(k,l) = \begin{cases}
+  0 & \text{if $k$ and $l$ have the same sign or one of them is $0$,} \\
+  \min(|k|, |l|) & \text{otherwise,}
+\end{cases}
+\end{equation*}
+and let $d_\xi(\lambda, \mu) := d(\la \xi, \lambda \ra, \la \xi, \mu \ra)$ for $\xi \in X^*(T)$ and $\lambda, \mu \in X_*(T)$.
+The $\O(T)$-algebra $\acal^\times (T,N)$ is generated by $\{r_\lambda\}_{\lambda \in X_*(T)}$, with the relations $r_0=1$ and
+\begin{equation*}
+r_\lambda r_\mu = r_{\lambda+\mu} \cdot \prod_{i=1}^n (1 - y^{-\xi_i})^{d_{\xi_i}(\lambda, \mu)}.
+\end{equation*}
+\end{proposition}
+
+\psg{2.2-3}
+For $N=\C$ of weight $1$ the product $r_1r_{-1}$ glues three disks by $t$ and $t^{-1}$. The first gluing says $v=tv'$ for the sections $v$ on the first and $v'$ on the second disk. Hence $v\in\O$ extends over the second exactly when $v(0)=0$, and then over the third. The Koszul resolution of this equation (Section~\ref{localization section}) gives
+\begin{equation*}
+r_1r_{-1}=[\O_{t\O}]=(1-y^{-1})\,[\O_{\O}]=1-y^{-1}.
+\end{equation*}
+In general the exponent \full[2.2-7]{counts such equations}, and those that both outer disks impose on the middle section.
+
+\psg{2.2-4}
+\begin{proposition}[Pure gauge theory, $N=0$, {\cite[Theorem 2.15 and Section 6.5]{BFM}}]\label{pure gauge theory coordinates}
+Let $R \In X^*(T)$ be the set of roots of $G$ and $\alpha^\vee$ the coroot of $\alpha$. Then
+\begin{equation*}
+\O(\MCB(G,0))=K^{\GO}(Gr_G) \cong \C\Bigl[T^\vee \times T, \Bigl\{\frac{x^{\alpha^\vee} -1 }{y^\alpha - 1}\Bigr\}_{\alpha \in R} \Bigr]^W,
+\end{equation*}
+the $W$-invariants in a ring of rational functions on $T^\vee\times T$.
+\end{proposition}
+
+\psg{2.2-5}
+The source treats almost simple groups. Products of these, \full[2.2-14]{flat base change} from the maximal torus of the derived group to $T$, and translations between the components of $Gr_G$ give the general case.
+
+\psg{2.2-6}
+\begin{example}[The group $GL(d)$]\label{gl ring}
+For $G=GL(d)$ with dual coordinates $y_i$ on the diagonal torus $T$ and $x_i$ on $T^\vee$,
+\begin{equation*}
+K^{\GO}(Gr_G) \cong \C\Bigl[x_1^{\pm1}, \cdots, x_d^{\pm1}, y_1^{\pm1}, \cdots, y_d^{\pm1}, \Bigl\{\frac{x_i/x_j -1 }{y_i/y_j -1 }\Bigr\}_{i \neq j} \Bigr]^{S_d}.
+\end{equation*}
+\end{example}
+
+\subsection{Localization, abelianization, and formulas for monopole operators} \label{localization section}
+
+\psg{2.3-1}
+To write functions on $\MCB(G,N)$ in the elements $x^\lambda$ of $\O(T^\vee)$ and $y^\xi$ of $\O(T)$ (Definition~\ref{ab coordinates xs and ys}), we embed them into a localization of $\O(\MCB(T,0))$ \cite[Section 5]{BFN}, \cite[Appendix A]{BFN-slice}. The closed embeddings
+\begin{equation*}
+\iota: R_{T, N} \into R_{G,N},\qquad  h: R_{T, N} \into T_{T, N},\qquad z: Gr_T \into T_{T,N},
+\end{equation*}
+with the zero section $z$, give push-forwards $\iota_*$ and $h_*$ in $T$-equivariant K-theory and an isomorphism $z^*: K^T(T_{T,N}) \congto K^T(Gr_T)=\O(T^\vee\times T)$.
+
+\psg{2.3-2}
+The push-forwards are computed with the Koszul resolution. For representations $U\In V$ of $T$ with $\dim V/U<\infty$ it gives
+\begin{equation*}
+[\O_U]=\chi_T(V/U)\,[\O_V],\qquad\text{where}\quad\chi_T\bigl(\textstyle\bigoplus_i\C_{\xi_i}\bigr):=\prod_i(1-y^{-\xi_i}).
+\end{equation*}
+In the additive version $\xi$ replaces $1-y^{-\xi}$.
+
+\psg{2.3-3}
+Let $\xi_1,\dots,\xi_n$ be the weights of $N$, and let $r^T_\lambda$ be the monopole operators of $(T,N)$. Over the point $t^\lambda$ of $Gr_T$ the map $h$ is the inclusion of $t^\lambda N(\O)\cap N(\O)$ in $t^\lambda N(\O)$, so
+\begin{equation}\label{eq:zh}
+z^*h_*(r^T_\lambda)=x^\lambda\,\chi_T\Bigl(\frac{t^\lambda N(\O)}{t^\lambda N(\O)\cap N(\O)}\Bigr)=x^\lambda\prod_{i=1}^n(1-y^{-\xi_i})^{\max(0,-\la\xi_i,\lambda\ra)}.
+\end{equation}
+In the $\O(T)$-bases $r^T_\lambda$ and $x^\lambda$ this map is diagonal. Its entries are nonzero, because a weight $\xi_i=0$ has exponent $0$. Hence $z^*h_*$ is injective. It \full[2.3-6]{respects products} by Proposition~\ref{prop abelian coulomb branch coordinates}.
+
+\psg{2.3-4}
+For $\lambda\in X_*(T)$ let $X_\lambda\In Gr_G$ be the Iwahori orbit of $t^\lambda$. The structure sheaves of $R_{G,N}$ over these orbits extend to \full[2.3-8]{a basis} $e_\lambda$ of $K^T(R_{G,N})$ over $\O(T)$, with $e_\lambda$ supported over the closure $\overline{X_\lambda}$. The class $\iota_*(r^T_\lambda)$ is the structure sheaf of the fiber over the point $t^\lambda$ of $X_\lambda$, and the Koszul resolution gives
+\begin{equation*}
+\iota_*(r^T_\lambda)=\chi_T(T_{t^\lambda}X_\lambda)\,e_\lambda+\text{terms }c_\nu e_\nu\text{ with }X_\nu\In\overline{X_\lambda},\ \nu\ne\lambda .
+\end{equation*}
+So $\iota_*$ is triangular. The weights of $T_{t^\lambda}X_\lambda$ are roots, so the diagonal entries are products of factors $1-y^{-\alpha}$ with roots $\alpha$. Hence $(\iota_*)_{loc}$ is an isomorphism, where $loc$ means that $y^\alpha-1$ is inverted for all roots $\alpha$.
+
+\psg{2.3-5}
+These maps determine an injective morphism
+\begin{equation}\label{e:ab-localized}
+z^* h_* (\iota_*)_{loc}^{-1} :  K^T(R_{G,N})_{loc} \into  K^T(Gr_T)_{loc}.
+\end{equation}
+Its restriction to $\O(\MCB(G,N))=K^T(R_{G,N})^W$ (Lemma~\ref{l:unfolding}) is the `abelianization' map
+\begin{equation*}
+ab:=z^* h_* (\iota_*)_{loc}^{-1} \quad :  \O(\MCB(G,N))  \into  \O(\MCB(T,0))_{loc}.
+\end{equation*}
+It \full[2.3-14]{respects products} (\cite[Section 5(iii)]{BFN} in homology, \cite[Remark 3.14]{BFN} for K-theory).
+
+\psg{2.3-6}
+\begin{definition}[The functions $x^\lambda$ and $y^\xi$]\label{ab coordinates xs and ys}
+For $\lambda \in X_*(T)$ and $\xi \in X^*(T)$ let $x^\lambda\in\C[X_*(T)] = \O(T^\vee)$ and $y^\xi\in\C[X^*(T)] = \O(T)$ denote the corresponding elements. With them we write images under $ab$.
+\end{definition}
+
+\psg{2.3-7}
+\begin{proposition}[Abelianized monopole operators, {\cite[Proposition A.2]{BFN-slice}}]\label{p:abelianize}
+For a minuscule coweight $\lambda$ of $G$,
+\begin{equation} \label{abelianized coordinates} ab (r_\lambda) = \sum_{\lambda' \in W \lambda} x^{\lambda'} \cdot \frac{\chi_T\bigl(t^{\lambda'} N(\O)/ (t^{\lambda'} N(\O)\cap N(\O))\bigr) }{\chi_T(T_{\lambda'} Gr^\lambda_G )},
+\end{equation}
+where $T_{\lambda'} Gr^\lambda_G$ is the tangent space at the $T$-fixed point $t^{\lambda'}$.
+More generally, for a $\GO$-equivariant vector bundle $\cal V$ over $Gr^\lambda_G$ with pullback class $r_{\lambda,\cal V}$,
+\begin{equation} \label{more abelianized coordinates} ab (r_{\lambda, \cal V}) = \sum_{\lambda' \in W \lambda} x^{\lambda'} \cdot  [\cal V|_{t^{\lambda'}}]\cdot \frac{ \chi_T\bigl(t^{\lambda'} N(\O)/ (t^{\lambda'} N(\O)\cap N(\O))\bigr) }{\chi_T(T_{\lambda'} Gr^\lambda_G )}.
+\end{equation}
+\end{proposition}
+
+\psg{2.3-8}
+\full[2.3-22]{Localization to the fixed points} gives $[\cal V]=\sum_{\lambda'}\chi_T(T_{\lambda'}Gr^\lambda_G)^{-1}[\cal V|_{t^{\lambda'}}]\,[\O_{t^{\lambda'}}]$. Under the \full[2.3-23]{pullback to $R_{G,N}$} the class $[\O_{t^{\lambda'}}]$ becomes $\iota_*(r^T_{\lambda'})$, so \eqref{eq:zh} gives \eqref{more abelianized coordinates}. The numerator and the \full[2.3-20]{denominator} are
+\begin{equation*}
+\prod_{i}(1-y^{-\xi_i})^{\max(0,-\la\xi_i,\lambda'\ra)}\qquad\text{and}\qquad\prod_{\alpha\in R,\ \la\alpha,\lambda'\ra=1}(1-y^{-\alpha}).
+\end{equation*}
+
+\psg{2.3-9}
+Let the diagonal torus $T\In GL_d$ act on the basis vector $e_j$ of $\C^d$ with weight $y_j$. Let $\varpi_r=(1,\cdots, 1, 0, \cdots, 0)$ be the $r$-th fundamental coweight and let $w_0$ reverse the entries, so $-w_0 \varpi_r = (0, \cdots, 0, -1, \cdots, -1)$. Their orbits consist of lattices $L=gL_0$ with $L_0=\O^d$ and are Grassmannians of subspaces of $L_0/tL_0$ and $t^{-1}L_0/L_0$:
+\begin{equation*}
+Gr^{\varpi_r}=\{t L_0 \In L \In L_0 \mid \dim (L_0/L) = r \}, \qquad
+Gr^{-w_0 \varpi_r}=\{ L_0 \In L \In t^{-1} L_0 \mid \dim (L/L_0) = r \}.
+\end{equation*}
+
+\psg{2.3-10}
+\begin{proposition}[Monopole operators for $GL_d$, {\cite[Section 8(i), (8.1) and (8.2)]{Finkelberg-Tsymbaliuk}}]\label{p:gln-monopole}
+Let $G=GL_d$, $N=0$ and $1\le r\le d-1$. Let $Q_r=L_0/L$ be the tautological quotient bundle on $Gr^{\varpi_r}$ and $S_r=L/L_0$ the tautological subbundle on $Gr^{-w_0\varpi_r}$.
+For $0\le p\le r$ let $e_p$ be the $p$-th elementary symmetric function in $r$ variables. Then
+    \begin{equation} \label{FT eq1}
+    ab ([\wedge^p(Q_r) \otimes \O_{Gr^{\varpi_r}}]) = \sum_{J \In \{1, \cdots, d\}, \#J = r } \frac{e_p(\{y_j\}_{j \in J}) }{\prod_{j \in J, k \notin J} (1 - y_k/y_j) } \cdot \prod_{j \in J} x_j,
+\end{equation}
+\begin{equation} \label{FT eq2}
+   ab([\wedge^p(S_r) \otimes \O_{Gr^{-w_0 \varpi_r}}]) = \sum_{J \In \{1, \cdots, d\}, \#J = r } \frac{e_p(\{y_j\}_{j \in J}) }{\prod_{j \in J, k \notin J} (1 - y_j/y_k) } \cdot \prod_{j \in J} x^{-1}_j.
+\end{equation}
+\end{proposition}
+
+\psg{2.3-11}
+Proposition~\ref{p:Pn-class} treats the case $r=1$, $p=0$ of \eqref{FT eq2} with matter. The next two results remove summands of $N$, such as the framing.
+
+\psg{2.3-12}
+\begin{proposition}[Removing matter for a torus, {\cite[Section 4(vi)]{BFN}}]\label{p:abelian-remove-matter}
+Let $G=T$ be a torus and $N' \In N$ a subrepresentation with $N/N' = \bigoplus_{i=1}^m \C_{\xi_i}$. Then there is a canonical morphism $q: \MCB(T,N') \to \MCB(T,N)$ over $T$ (not necessarily an embedding).
+For the monopole operators $r_\lambda$ on $\MCB(T,N)$ and $r_\lambda'$ on $\MCB(T,N')$,
+\begin{equation}\label{eq:remove-matter}  q^* (r_\lambda) = r'_\lambda  \prod_{i=1}^m (1 - y^{-\xi_i})^{\max(0, - \langle \xi_i, \lambda \rangle)}.
+\end{equation}
+\end{proposition}
+
+\psg{2.3-13}
+Here $q^*$ is the \full[2.3-32]{restriction of classes} to $T_{T,N'}\In T_{T,N}$, and \eqref{eq:zh} for $N$ and $N'$ gives the formula.
+
+\psg{2.3-14}
+\begin{proposition}[Inverting a central monopole operator, {\cite[Theorem 2.9]{KWWY22}}]\label{p:invert}
+Let $\acal(G,N)$ be the (additive or multiplicative) Coulomb branch algebra. Let $\xi: \C^* \to T$ be a cocharacter with central image in $G$ and only non-negative weights on $N$ and let $N^\xi\In N$ be the fixed subspace.
+Then restriction to $T_{G,N^\xi}\In T_{G,N}$ defines an injective homomorphism of algebras $\acal(G,N) \into \acal(G, N^\xi)$ and induces an isomorphism
+\begin{equation*}
+\acal(G,N)[r_\xi^{-1}] \congto \acal(G,N^\xi).
+\end{equation*}
+\end{proposition}
+
+\psg{2.3-15}
+The cited theorem treats the additive case. In K-theory restriction \full[2.3-40]{commutes with $ab$}, so it is injective. It sends $r_\xi$ to an invertible operator, the translation by the central element $t^\xi$, which acts trivially on $N^\xi$. For surjectivity let $b\in\acal(G,N^\xi)$. Since $\xi$ has positive weights on $N/N^\xi$, for \full[2.3-42]{large $m$} the space $R_{G,N}$ over the support of $r_\xi^mb$ is a vector bundle over $R_{G,N^\xi}$, and restriction is an isomorphism there. So $r_\xi^mb$ is in the image.
+
+\subsection{Root and Matter divisors}
+
+\psg{2.4-1}
+This section describes the fibers of $\mu:\MCB(G,N)\to T/W$. Near a general point of one root or matter hyperplane (Definition~\ref{d:hyperplanes}) $\MCB(G,N)$ agrees with the Coulomb branch of a smaller group or representation. We first unfold $T/W$ to $T$, where the hyperplanes can be treated one at a time. Since $\pi_1(G)$ has no torsion, there is an isomorphism \cite[Proposition 4.1]{Merkurjev}
+\begin{equation*}
+\O(T)\otimes_{\O(T)^W}K^{\GO}(R_{G,N})\congto K^T(R_{G,N}).
+\end{equation*}
+The left side is a ring, and so $K^T(R_{G,N})$ becomes one. On it the map \eqref{e:ab-localized} is an injective homomorphism, which we also call $ab$. The isomorphism \full[2.4-7]{proves the next lemma}.
+
+\psg{2.4-2}
+\begin{lemma}[Base change, {\cite[Lemma 5.3]{BFN}}]\label{l:unfolding}
+Let $\wt\MCB(G,N):=\Spec K^T(R_{G,N})$ and let $\wt\mu:\wt\MCB(G,N)\to T$ be given by $\O(T)\to K^T(R_{G,N})$. Then there is a pullback square
+\begin{equation}\label{e:W-unfold}
+\begin{tikzcd}
+\wt\MCB(G,N)\ar[r]\ar[d,"\wt\mu"]&\MCB(G,N)\ar[d,"\mu"]\\
+T\ar[r]&T/W
+\end{tikzcd}
+\end{equation}
+and $\MCB(G,N)$ is the quotient of $\wt\MCB(G,N)$ by $W$.
+\end{lemma}
+
+\psg{2.4-3}
+\begin{definition}[Hyperplanes and divisors]\label{d:hyperplanes}
+A root $\alpha$ has the \textbf{root hyperplane} $\wt H_\alpha=\{y^\alpha=1\}\In T$. A nonzero weight $\xi$ of $N$ has the \textbf{matter hyperplane} $\wt H_\xi=\{y^\xi=1\}\In T$.
+For $\bullet=\alpha$ or $\xi$ let $H_\bullet\In T/W$ be the image of $\wt H_\bullet$. We call $H_\bullet$ the \textbf{downstairs} root or matter divisor, $\mu^{-1}(H_\bullet)$ the \textbf{upstairs} divisor and $\wt\mu^{-1}(\wt H_\bullet)$ the \textbf{unfolded upstairs} divisor.
+\end{definition}
+
+\psg{2.4-4}
+For a root $\alpha$ let $G_\alpha\In G$ be the connected reductive subgroup containing $T$ with the roots $\pm\alpha$. Near a general point of $\wt H_\alpha$ the unfolded branch of $(G,N)$ will agree with that of $(G_\alpha,0)$ (Proposition~\ref{p:local-geom}), which is given by
+\begin{equation}\label{eq:root-model}
+\O(\wt\MCB(G_\alpha,0))=\C[T^\vee\times T,\,g_\alpha],\qquad g_\alpha\,(y^\alpha-1)=x^{\alpha^\vee}-1 .
+\end{equation}
+By Proposition~\ref{pure gauge theory coordinates}, whose fraction for $-\alpha$ is $x^{-\alpha^\vee}y^\alpha g_\alpha$, the functions on $\MCB(G_\alpha,0)$ are the elements of this ring that the reflection $s_\alpha$ fixes. They \full[2.4-19]{generate the ring} over $\O(T)$, and Lemma~\ref{l:unfolding} gives \eqref{eq:root-model}.
+
+\psg{2.4-5}
+\begin{definition}[Punctured divisors]\label{d:punctured}
+Let $D_1,\dots,D_n$ be distinct divisors in a smooth variety $X$ with singular loci $D_i^{sing}$. The punctured divisor $D_i^o$ with its open neighborhood $U(D_i^o)$ and the open subsets $X_O\In X_{\leq1}\In X$ are
+\begin{gather*}
+D_i^o=D_i\RM\Bigl(D_i^{sing}\cup\bigcup_{j\neq i}D_j\Bigr),\qquad U(D_i^o)=X\RM\Bigl(D_i^{sing}\cup\bigcup_{j\neq i}D_j\Bigr),\\
+X_O:=X\RM\bigcup_iD_i,\qquad X_{\leq1}:=X_O\cup\bigcup_iU(D_i^o).
+\end{gather*}
+\end{definition}
+
+\psg{2.4-6}
+\begin{proposition}[Local models near one hyperplane, {\cite[Section 5]{BFN}}]\label{p:local-geom}
+Let $T_O\In T_{\leq1}\In T$ be as in Definition~\ref{d:punctured} for the distinct root and matter hyperplanes. Assume that no root hyperplane is a matter hyperplane. Then $T_{\leq1}$ is the union of the following open sets, with isomorphisms of varieties over them:
+\begin{enumerate}
+\item\label{trivialization on O locus} away from all hyperplanes, over $T_O$,
+\begin{equation*}
+\wt\MCB(G,N)|_{T_O}\cong\wt\MCB(T,0)|_{T_O}=T^\vee\times T_O ;
+\end{equation*}
+\item near one root hyperplane, for each root $\alpha$ of $G$,
+\begin{equation*}
+\wt\MCB(G,N)|_{U(\wt H_\alpha^o)}\cong\wt\MCB(G_\alpha,0)|_{U(\wt H_\alpha^o)},
+\end{equation*}
+where \eqref{eq:root-model} describes the right side;
+\item near one matter hyperplane, for each nonzero weight $\xi$ of $N$ and the sum $N_\xi\In N$ of the weight spaces of $\pm\xi$,
+\begin{equation*}
+\wt\MCB(G,N)|_{U(\wt H_\xi^o)}\cong\wt\MCB(T,N_\xi)|_{U(\wt H_\xi^o)},
+\end{equation*}
+where Proposition~\ref{prop abelian coulomb branch coordinates} describes the right side.
+\end{enumerate}
+The isomorphisms commute with $ab$ and over $T_O$ are the identity in the coordinates $(x,y)$.
+\end{proposition}
+
+\psg{2.4-7}
+\begin{proof}
+Let $(G',N')$ be the pair on the right and $U$ the open set. We compare the two rings through $R_{G',N}$, by push-forward to $R_{G,N}$ and restriction to $T_{G',N'}$:
+\begin{equation*}
+K^T(R_{G,N})\longleftarrow K^T(R_{G',N})\longrightarrow K^T(R_{G',N'}).
+\end{equation*}
+Both maps \full[2.4-38]{commute with the injective homomorphisms $ab$} and hence respect products. We show that they are isomorphisms over $U$. The points of $R_{G,N}$ fixed by $y\in T$ are \full[2.4-31]{those of $R_{Z_y,N^y}$}, where $N^y\In N$ is the fixed subspace and $Z_y\In G$ is generated by $T$ and the root subgroups with $y^\beta=1$. If $y\in U$, then $Z_y\In G'$, so these points lie in $R_{G',N}$. By the \full[2.4-34]{localization theorem} \cite[Theorem 3.3(a)]{Edidin-Graham} the push-forward is an isomorphism over $U$. In cases (1) and (3) the restriction multiplies each $r_\lambda$ by powers of $1-y^{-\xi'}$ for the nonzero weights $\xi'$ of $N/N'$ (Proposition~\ref{p:abelian-remove-matter}), which are \full[2.4-36]{invertible over $U$}. In case (2), where $N'=0$, the restriction is $z^*h_*$ for $G'$. There $N^y$ has only the weight $0$, so $Z_y$ acts trivially on it, and $h:R_{G',N}\into T_{G',N}$ is a bijection on the points fixed by $y\in U$. So $h_*$ is an isomorphism over $U$, and so is $z^*$.
+\end{proof}
+
+\subsection{Deformation}
+
+\psg{2.5-1}
+The parameters $a_{i,\beta}$ come from a second torus, which acts on $N$ and commutes with $G$.
+
+\psg{2.5-2}
+\begin{definition}[Deformed Coulomb branch, {\cite[Section 3(viii)]{BFN}}]\label{d:deformed}
+Let a torus $T_F$ act on $N$ and commute with $G$. The $T_F$-family Coulomb branch is
+\begin{equation*}
+\MCB(G,N)_{T_F}:=\Spec K^{G(\O)\times T_F}(R_{G,N}),\qquad \mu_F:\MCB(G,N)_{T_F}\to T_F,
+\end{equation*}
+with $\mu_F$ given by $\O(T_F)=K^{T_F}(\pt)$. The deformed multiplicative Coulomb branch for $a\in T_F$ is $\MCB(G,N)_a:=\mu_F^{-1}(a)$.
+\end{definition}
+
+\psg{2.5-3}
+\begin{proposition}[Deformed abelian Coulomb branch, {\cite[Section 4(iii)]{BFN}}]\label{prop deformed abelian coulomb branch coordinates}
+Let $T$ be a torus with the representation $N=\bigoplus_{i=1}^n\C_{\xi_i}$ and let $T_F$ act on $\C_{\xi_i}$ with weight $\zeta_i\in X^*(T_F)$. Then the ring of functions on $\MCB(T,N)_{T_F}$ is generated over $\O(T)\otimes\O(T_F)$ by $\{r_\lambda\}_{\lambda\in X_*(T)}$ with the relations $r_0=1$ and
+\begin{equation*}
+r_\lambda r_\mu=r_{\lambda+\mu}\cdot\prod_{i=1}^n(1-a^{-\zeta_i}y^{-\xi_i})^{d(\la\xi_i,\lambda\ra,\la\xi_i,\mu\ra)},
+\end{equation*}
+with the characters $a^\zeta$ of $T_F$ and $d(k,l)$ as in Proposition~\ref{prop abelian coulomb branch coordinates}.
+\end{proposition}
+
+\psg{2.5-4}
+This is Proposition~\ref{prop abelian coulomb branch coordinates} for the coweights of $T$ in $T\times T_F$. The factor changes because $\C_{\xi_i}$ has the weight $(\xi_i,\zeta_i)$. For general $G$ let $\wt\MCB(G,N)_a$ be the pullback of $\MCB(G,N)_a$ to $T$. Its functions still have \full[2.5-3]{a basis} over $\O(T)$ indexed by the coweights.
+
+\psg{2.5-5}
+\begin{example}[One black point and two red points]\label{ex:two-framing}
+Let $G=\C^*$ act diagonally on $N=\C^2$. The undeformed Coulomb branch
+\begin{equation*}
+\MCB(G,N)=\{r_1r_{-1}=(1-1/y)^2\}\In\C^2\times\C^*_y
+\end{equation*}
+is singular over $y=1$. Let $T_F=(\C^*)^2$ act by $(a\cdot v)_i=a_i^{-1}v_i$. Then
+\begin{equation*}
+\MCB(G,N)_{T_F}=\{r_1r_{-1}=(1-a_1/y)(1-a_2/y)\}\In\C^2\times\C^*_y\times(\C^*)^2_{a_1,a_2}.
+\end{equation*}
+For $a_1\neq a_2$ the fiber over $a$ is smooth.
+\end{example}
+
+\psg{2.5-6}
+Proposition~\ref{p:local-geom} holds for $\wt\MCB(G,N)_a$ by \full[2.5-12]{the same proof}. Matter hyperplanes are $\{a^\zeta y^\xi=1\}$ for the weights $(\xi,\zeta)$ of $N$ with $\xi\ne0$, and none may be a root hyperplane. In case (3) the model at a hyperplane $\wt H$ is $\wt\MCB(T,N_{\wt H})_a$, where $N_{\wt H}$ is the sum of the weight spaces with this hyperplane.

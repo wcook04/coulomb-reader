@@ -1,0 +1,42 @@
+{
+ "name": "strands-points-one",
+ "alt": "A strand that winds a little more than once round a cylinder and has weight 2, beside the y cylinder and the u cylinder, where a wrapped line meets a vertical line in two and in three points; the lowest point on each is marked as p.",
+ "steps": [
+  {
+   "text": "The strand starts at $c_1$ at the bottom, goes a little more than once round the cylinder to the right and ends at $c_2$ at the top. It carries the weight $(2)$.",
+   "light": [
+    "ink"
+   ]
+  },
+  {
+   "text": "On the $y$ cylinder $\\mathcal T^w_{c_1}$ meets $\\mathcal T_{c_2}$ twice. At the upper point the strand would go straight from $c_1$ to $c_2$; at $p_y$ it makes one more turn, as in $D(p)$.",
+   "light": [
+    "lagone",
+    "lagthree",
+    "mark"
+   ]
+  },
+  {
+   "text": "On the $u$ cylinder start next to the stop and follow $\\mathcal T^w_{c_1}$ downwards. It meets $\\mathcal T_{c_2}$ first after no full turn, then after one, then after two, and the third point is $p_u$.",
+   "light": [
+    "lagone",
+    "mark",
+    "stop"
+   ]
+  },
+  {
+   "text": "The number of turns in $u$ is the weight of the strand. The stop bounds $\\mathcal T^w_{c_1}$ on one side, so the weights are $0,1,2,\\dots$ and never negative.",
+   "light": [
+    "ink",
+    "stop"
+   ]
+  },
+  {
+   "text": "The figure is an example of Proposition 5.10: the winding in $y$ and the winding in $u$ determine a weighted taut strands diagram, and different intersection points give different diagrams.",
+   "light": [
+    "ink",
+    "mark"
+   ]
+  }
+ ]
+}

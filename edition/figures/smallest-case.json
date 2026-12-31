@@ -1,0 +1,44 @@
+{
+ "name": "smallest-case",
+ "alt": "Two columns: on the left a strand crosses the red strand and returns, its triangle in the y plane contains the red point a, and its disk in the u cylinder contains the end u = 0; on the right the strand winds twice in one direction, and neither of its two small triangles contains such a point.",
+ "steps": [
+  {
+   "text": "In (a) the strand goes one turn to the left and comes back, so it crosses the red strand twice. In (b) it goes two turns to the left and never crosses a red strand back.",
+   "light": [
+    "ink",
+    "red"
+   ]
+  },
+  {
+   "text": "In the middle, the lifts of $\\mathcal T_1$, $\\mathcal T_2$ and $\\mathcal T_3$ have, at the height of $a$, the same arguments as the bars above them. Any two of these straight lines meet in one point, and the three points are the corners of the triangle.",
+   "light": [
+    "lagone",
+    "lagtwo",
+    "lagthree"
+   ]
+  },
+  {
+   "text": "In (a) the triangle contains one lift of $a$. In (b) all lifts of $a$ lie outside the triangle. So the first disk meets the matter divisor $\\{y=a\\}$ once and the second does not meet it.",
+   "light": [
+    "red",
+    "disk",
+    "diskedge"
+   ]
+  },
+  {
+   "text": "At the bottom of (a) the boundary goes once around the cylinder, counterclockwise around $u=0$, and the disk covers the end $u=0$: the function $u$ has a zero where $y=a$. In (b) the disk is a triangle, and $3$ has winding number $0$. The same crossing of $\\mathcal T_1$ and $\\mathcal T_3$ has no number in (a), because it is not a corner of that disk. The path from it down $\\mathcal T_1$ to the point $3$ of (a) and back up $\\mathcal T_3$ turns once clockwise around $u=0$, which is counted as winding number $1$.",
+   "light": [
+    "disk",
+    "diskedge"
+   ]
+  },
+  {
+   "text": "The first disk gives $v_-\\circ v_+=\\eta\\,\\delta$, where $\\delta$ is the vertical strand with one dot. This is relation (c) of Figure 1. The second gives the strand without dots that winds twice, with coefficient $1$.",
+   "light": [
+    "ink",
+    "disk",
+    "red"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "name": "double-covers",
+ "alt": "A pentagon divided into six numbered regions, surrounded by fifteen small pictures of the disks on its boundary, with a row of six pictures above it, one for each region.",
+ "steps": [
+  {
+   "text": "In the first picture of (a) follow the boundary $1,2,\\dots,6$. It goes twice round the small triangle with corners $1$, $6$ and the intersection of the sides $(12)$ and $(56)$. The disk covers this triangle twice, and the image $y_0$ of the ramification point lies in it. Its position gives region (1).",
+   "light": [
+    "mark",
+    "disk"
+   ]
+  },
+  {
+   "text": "When $y_0$ reaches the side $(61)$, two slits open on $\\mathcal T_1$, which the text calls a boundary double cusp. Their ends $a$ and $b$, with $a$ to the left of $b$, are the two parameters of region (2). Regions (3) and (4) arise in the same way from the sides $(12)$ and $(56)$.",
+   "light": [
+    "mark",
+    "lagone",
+    "lagtwo",
+    "lagthree"
+   ]
+  },
+  {
+   "text": "In region (5) the slits start at the corner $6$, one on $\\mathcal T_3$ and one on $\\mathcal T_1$. In region (6) they start at the corner $1$, on $\\mathcal T_1$ and $\\mathcal T_2$.",
+   "light": [
+    "mark",
+    "lagone",
+    "lagtwo",
+    "lagthree"
+   ]
+  },
+  {
+   "text": "On a side of the pentagon one slit has reached another side of the disk, at the open mark. At a corner both slits have. On the upper side, for example, the disk splits where $(12)$ meets $(56)$, which separates $6,1$ from $2,3,4,5$.",
+   "light": [
+    "mark"
+   ]
+  },
+  {
+   "text": "All five sides are splittings $6=2+4$. The boundary of $\\mathcal M_{\\mathcal S_{(6,0)}\\to\\mathbb C^*_y}$ therefore maps to pentagonal faces of the associahedron, which determines the position of its image in $\\mathcal M_{\\mathcal S_{(6,0)}}$.",
+   "light": [
+    "ink"
+   ]
+  }
+ ]
+}

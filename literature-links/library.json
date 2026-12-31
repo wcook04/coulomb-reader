@@ -1,0 +1,753 @@
+[
+ {
+  "subject": [
+   {
+    "type": "latex",
+    "uri": "../../paper/original/main.tex",
+    "version": "2406.04258v1",
+    "sha256": "dee3a4f64a8561fb1dc2bda3e22716c19faf86b2c21becfe35ab57eb43c29dd3",
+    "identifiers": {
+     "arxiv": "2406.04258v1"
+    },
+    "citation": {
+     "id": "arxiv:2406.04258v1",
+     "type": "article",
+     "title": "Quiver Hecke algebras from Floer homology in Couloumb branches",
+     "author": [
+      {
+       "family": "Aganagic",
+       "given": "Mina"
+      },
+      {
+       "family": "Danilenko",
+       "given": "Ivan"
+      },
+      {
+       "family": "Li",
+       "given": "Yixuan"
+      },
+      {
+       "family": "Shende",
+       "given": "Vivek"
+      },
+      {
+       "family": "Zhou",
+       "given": "Peng"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2024,
+        6,
+        6
+       ]
+      ]
+     },
+     "URL": "https://arxiv.org/abs/2406.04258v1",
+     "license": "CC BY 4.0"
+    },
+    "location": {
+     "lines": [
+      1566,
+      1569
+     ]
+    },
+    "title": "Definition of red and black points configurations on $S^1$"
+   }
+  ],
+  "object": [
+   {
+    "type": "lean",
+    "uri": "https://github.com/leanprover-community/mathlib4",
+    "version": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+    "location": {
+     "declaration": "Sym",
+     "module": "Mathlib.Data.Sym.Basic",
+     "lines": [
+      42
+     ]
+    }
+   }
+  ],
+  "relation": "relatedMatch",
+  "kind": "definition",
+  "id": "black-points-configuration",
+  "note": "Sym is the type of multisets of a given size. The paper takes, for each vertex, a subset of $S^1$ of size $d_i$, disjoint from the red points. The disjointness conditions are not part of the declaration."
+ },
+ {
+  "subject": [
+   {
+    "type": "latex",
+    "uri": "../../paper/original/main.tex",
+    "version": "2406.04258v1",
+    "sha256": "dee3a4f64a8561fb1dc2bda3e22716c19faf86b2c21becfe35ab57eb43c29dd3",
+    "identifiers": {
+     "arxiv": "2406.04258v1"
+    },
+    "citation": {
+     "id": "arxiv:2406.04258v1",
+     "type": "article",
+     "title": "Quiver Hecke algebras from Floer homology in Couloumb branches",
+     "author": [
+      {
+       "family": "Aganagic",
+       "given": "Mina"
+      },
+      {
+       "family": "Danilenko",
+       "given": "Ivan"
+      },
+      {
+       "family": "Li",
+       "given": "Yixuan"
+      },
+      {
+       "family": "Shende",
+       "given": "Vivek"
+      },
+      {
+       "family": "Zhou",
+       "given": "Peng"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2024,
+        6,
+        6
+       ]
+      ]
+     },
+     "URL": "https://arxiv.org/abs/2406.04258v1",
+     "license": "CC BY 4.0"
+    },
+    "location": {
+     "lines": [
+      1575,
+      1575
+     ]
+    },
+    "title": "The KLRW category for a fixed red points configuration"
+   }
+  ],
+  "object": [
+   {
+    "type": "lean",
+    "uri": "https://github.com/TauCetiProject/TauCeti",
+    "version": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212",
+    "location": {
+     "declaration": "TauCeti.KLR.QuiverHeckeAlgebra",
+     "module": "TauCeti.RepresentationTheory.KLR.Presentation",
+     "lines": [
+      167
+     ]
+    }
+   }
+  ],
+  "relation": "relatedMatch",
+  "kind": "definition",
+  "id": "cylindrical-klrw-category",
+  "note": "The declaration is the quiver Hecke algebra on sequences of colours. It has no red strands and its strands are not drawn on a cylinder."
+ },
+ {
+  "subject": [
+   {
+    "type": "latex",
+    "uri": "../../paper/original/main.tex",
+    "version": "2406.04258v1",
+    "sha256": "dee3a4f64a8561fb1dc2bda3e22716c19faf86b2c21becfe35ab57eb43c29dd3",
+    "identifiers": {
+     "arxiv": "2406.04258v1"
+    },
+    "citation": {
+     "id": "arxiv:2406.04258v1",
+     "type": "article",
+     "title": "Quiver Hecke algebras from Floer homology in Couloumb branches",
+     "author": [
+      {
+       "family": "Aganagic",
+       "given": "Mina"
+      },
+      {
+       "family": "Danilenko",
+       "given": "Ivan"
+      },
+      {
+       "family": "Li",
+       "given": "Yixuan"
+      },
+      {
+       "family": "Shende",
+       "given": "Vivek"
+      },
+      {
+       "family": "Zhou",
+       "given": "Peng"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2024,
+        6,
+        6
+       ]
+      ]
+     },
+     "URL": "https://arxiv.org/abs/2406.04258v1",
+     "license": "CC BY 4.0"
+    },
+    "location": {
+     "label": "taut strands at zero"
+    },
+    "title": "Proposition on taut strand diagrams as a basis at $\\hbar=\\eta=0$"
+   }
+  ],
+  "object": [
+   {
+    "type": "lean",
+    "uri": "https://github.com/TauCetiProject/TauCeti",
+    "version": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212",
+    "location": {
+     "declaration": "TauCeti.KLR.QuiverHeckeAlgebra.basisOfReducedWords",
+     "module": "TauCeti.RepresentationTheory.KLR.Basis",
+     "lines": [
+      121
+     ]
+    }
+   }
+  ],
+  "relation": "relatedMatch",
+  "kind": "proposition",
+  "id": "taut-basis-hbar-eta-zero",
+  "note": "Both give a basis indexed by permutation data and numbers of dots. The declaration is for the quiver Hecke algebra, with no red strands and no cylinder."
+ },
+ {
+  "subject": [
+   {
+    "type": "latex",
+    "uri": "../../paper/original/main.tex",
+    "version": "2406.04258v1",
+    "sha256": "dee3a4f64a8561fb1dc2bda3e22716c19faf86b2c21becfe35ab57eb43c29dd3",
+    "identifiers": {
+     "arxiv": "2406.04258v1"
+    },
+    "citation": {
+     "id": "arxiv:2406.04258v1",
+     "type": "article",
+     "title": "Quiver Hecke algebras from Floer homology in Couloumb branches",
+     "author": [
+      {
+       "family": "Aganagic",
+       "given": "Mina"
+      },
+      {
+       "family": "Danilenko",
+       "given": "Ivan"
+      },
+      {
+       "family": "Li",
+       "given": "Yixuan"
+      },
+      {
+       "family": "Shende",
+       "given": "Vivek"
+      },
+      {
+       "family": "Zhou",
+       "given": "Peng"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2024,
+        6,
+        6
+       ]
+      ]
+     },
+     "URL": "https://arxiv.org/abs/2406.04258v1",
+     "license": "CC BY 4.0"
+    },
+    "location": {
+     "lines": [
+      941,
+      943
+     ]
+    },
+    "title": "$\\mathcal M^\\times(T,0)=T^\\vee\\times T$"
+   }
+  ],
+  "object": [
+   {
+    "type": "lean",
+    "uri": "https://github.com/leanprover-community/mathlib4",
+    "version": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+    "location": {
+     "declaration": "LaurentPolynomial",
+     "module": "Mathlib.Algebra.Polynomial.Laurent",
+     "lines": [
+      86
+     ]
+    }
+   }
+  ],
+  "relation": "relatedMatch",
+  "kind": "remark",
+  "id": "torus-coulomb-branch",
+  "note": "LaurentPolynomial is the ring of Laurent polynomials in one variable. The paper's space is for a torus of any rank."
+ },
+ {
+  "subject": [
+   {
+    "type": "latex",
+    "uri": "../../paper/original/main.tex",
+    "version": "2406.04258v1",
+    "sha256": "dee3a4f64a8561fb1dc2bda3e22716c19faf86b2c21becfe35ab57eb43c29dd3",
+    "identifiers": {
+     "arxiv": "2406.04258v1"
+    },
+    "citation": {
+     "id": "arxiv:2406.04258v1",
+     "type": "article",
+     "title": "Quiver Hecke algebras from Floer homology in Couloumb branches",
+     "author": [
+      {
+       "family": "Aganagic",
+       "given": "Mina"
+      },
+      {
+       "family": "Danilenko",
+       "given": "Ivan"
+      },
+      {
+       "family": "Li",
+       "given": "Yixuan"
+      },
+      {
+       "family": "Shende",
+       "given": "Vivek"
+      },
+      {
+       "family": "Zhou",
+       "given": "Peng"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2024,
+        6,
+        6
+       ]
+      ]
+     },
+     "URL": "https://arxiv.org/abs/2406.04258v1",
+     "license": "CC BY 4.0"
+    },
+    "location": {
+     "label": "main theorem"
+    },
+    "title": "Main theorem: smoothness hypothesis"
+   }
+  ],
+  "object": [
+   {
+    "type": "lean",
+    "uri": "https://github.com/leanprover-community/mathlib4",
+    "version": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+    "location": {
+     "declaration": "Algebra.Smooth",
+     "module": "Mathlib.RingTheory.Smooth.Basic",
+     "lines": [
+      539
+     ]
+    }
+   }
+  ],
+  "relation": "relatedMatch",
+  "kind": "theorem",
+  "id": "main-theorem-smoothness",
+  "note": "The link concerns only the hypothesis that $\\mathcal M^\\times(\\Gamma,\\vec d)$ is smooth. The Lean statement of the theorem, Coulomb.MainTheorem, states this hypothesis with Algebra.Smooth, for the ring of functions over $\\mathbb C$."
+ },
+ {
+  "subject": [
+   {
+    "type": "latex",
+    "uri": "../../paper/original/main.tex",
+    "version": "2406.04258v1",
+    "sha256": "dee3a4f64a8561fb1dc2bda3e22716c19faf86b2c21becfe35ab57eb43c29dd3",
+    "identifiers": {
+     "arxiv": "2406.04258v1"
+    },
+    "citation": {
+     "id": "arxiv:2406.04258v1",
+     "type": "article",
+     "title": "Quiver Hecke algebras from Floer homology in Couloumb branches",
+     "author": [
+      {
+       "family": "Aganagic",
+       "given": "Mina"
+      },
+      {
+       "family": "Danilenko",
+       "given": "Ivan"
+      },
+      {
+       "family": "Li",
+       "given": "Yixuan"
+      },
+      {
+       "family": "Shende",
+       "given": "Vivek"
+      },
+      {
+       "family": "Zhou",
+       "given": "Peng"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2024,
+        6,
+        6
+       ]
+      ]
+     },
+     "URL": "https://arxiv.org/abs/2406.04258v1",
+     "license": "CC BY 4.0"
+    },
+    "location": {
+     "lines": [
+      1798,
+      1798
+     ]
+    },
+    "title": "Holomorphic disks define the $A_\\infty$ structure"
+   }
+  ],
+  "object": [
+   {
+    "type": "lean",
+    "uri": "https://github.com/TauCetiProject/TauCeti",
+    "version": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212",
+    "location": {
+     "declaration": "TauCeti.AInfinityCategory",
+     "module": "TauCeti.CategoryTheory.AInfinity.Basic",
+     "lines": [
+      83
+     ]
+    }
+   }
+  ],
+  "relation": "relatedMatch",
+  "kind": "remark",
+  "id": "a-infinity-structure",
+  "note": "The declaration is the algebraic notion of an $A_\\infty$ category. It does not construct one from holomorphic disks."
+ },
+ {
+  "subject": [
+   {
+    "type": "latex",
+    "uri": "../../paper/original/main.tex",
+    "version": "2406.04258v1",
+    "sha256": "dee3a4f64a8561fb1dc2bda3e22716c19faf86b2c21becfe35ab57eb43c29dd3",
+    "identifiers": {
+     "arxiv": "2406.04258v1"
+    },
+    "citation": {
+     "id": "arxiv:2406.04258v1",
+     "type": "article",
+     "title": "Quiver Hecke algebras from Floer homology in Couloumb branches",
+     "author": [
+      {
+       "family": "Aganagic",
+       "given": "Mina"
+      },
+      {
+       "family": "Danilenko",
+       "given": "Ivan"
+      },
+      {
+       "family": "Li",
+       "given": "Yixuan"
+      },
+      {
+       "family": "Shende",
+       "given": "Vivek"
+      },
+      {
+       "family": "Zhou",
+       "given": "Peng"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2024,
+        6,
+        6
+       ]
+      ]
+     },
+     "URL": "https://arxiv.org/abs/2406.04258v1",
+     "license": "CC BY 4.0"
+    },
+    "location": {
+     "label": "thm:stage1"
+    },
+    "title": "Theorem: fully faithful functor at $\\hbar=\\eta=0$"
+   }
+  ],
+  "object": [
+   {
+    "type": "lean",
+    "uri": "https://github.com/TauCetiProject/TauCeti",
+    "version": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212",
+    "location": {
+     "declaration": "TauCeti.AInfinityFunctor.IsQuasiFullyFaithful",
+     "module": "TauCeti.CategoryTheory.AInfinity.Functor.QuasiEquivalence",
+     "lines": [
+      135
+     ]
+    }
+   }
+  ],
+  "relation": "relatedMatch",
+  "kind": "theorem",
+  "id": "stage-one-full-faithfulness",
+  "note": "The declaration is the property that an $A_\\infty$ functor induces bijections on the cohomology of Hom modules. Tau Ceti does not contain the functor of the theorem."
+ },
+ {
+  "subject": [
+   {
+    "type": "latex",
+    "uri": "../../paper/original/main.tex",
+    "version": "2406.04258v1",
+    "sha256": "dee3a4f64a8561fb1dc2bda3e22716c19faf86b2c21becfe35ab57eb43c29dd3",
+    "identifiers": {
+     "arxiv": "2406.04258v1"
+    },
+    "citation": {
+     "id": "arxiv:2406.04258v1",
+     "type": "article",
+     "title": "Quiver Hecke algebras from Floer homology in Couloumb branches",
+     "author": [
+      {
+       "family": "Aganagic",
+       "given": "Mina"
+      },
+      {
+       "family": "Danilenko",
+       "given": "Ivan"
+      },
+      {
+       "family": "Li",
+       "given": "Yixuan"
+      },
+      {
+       "family": "Shende",
+       "given": "Vivek"
+      },
+      {
+       "family": "Zhou",
+       "given": "Peng"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2024,
+        6,
+        6
+       ]
+      ]
+     },
+     "URL": "https://arxiv.org/abs/2406.04258v1",
+     "license": "CC BY 4.0"
+    },
+    "location": {
+     "lines": [
+      732,
+      744
+     ]
+    },
+    "title": "The Lagrangians $\\mathcal T_\\theta$"
+   }
+  ],
+  "object": [
+   {
+    "type": "lean",
+    "uri": "https://github.com/TauCetiProject/TauCeti",
+    "version": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212",
+    "location": {
+     "declaration": "TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianMap",
+     "module": "TauCeti.Geometry.Symplectic.Lagrangian.Manifold",
+     "lines": [
+      162
+     ]
+    }
+   }
+  ],
+  "relation": "relatedMatch",
+  "kind": "definition",
+  "id": "lagrangians-T-theta",
+  "note": "The declaration is the property of a map that the image of each differential is Lagrangian. Tau Ceti does not contain the submanifolds $\\mathcal T_\\theta$."
+ },
+ {
+  "subject": [
+   {
+    "type": "latex",
+    "uri": "../../paper/original/main.tex",
+    "version": "2406.04258v1",
+    "sha256": "dee3a4f64a8561fb1dc2bda3e22716c19faf86b2c21becfe35ab57eb43c29dd3",
+    "identifiers": {
+     "arxiv": "2406.04258v1"
+    },
+    "citation": {
+     "id": "arxiv:2406.04258v1",
+     "type": "article",
+     "title": "Quiver Hecke algebras from Floer homology in Couloumb branches",
+     "author": [
+      {
+       "family": "Aganagic",
+       "given": "Mina"
+      },
+      {
+       "family": "Danilenko",
+       "given": "Ivan"
+      },
+      {
+       "family": "Li",
+       "given": "Yixuan"
+      },
+      {
+       "family": "Shende",
+       "given": "Vivek"
+      },
+      {
+       "family": "Zhou",
+       "given": "Peng"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2024,
+        6,
+        6
+       ]
+      ]
+     },
+     "URL": "https://arxiv.org/abs/2406.04258v1",
+     "license": "CC BY 4.0"
+    },
+    "location": {
+     "lines": [
+      2209,
+      2209
+     ]
+    },
+    "title": "Weinstein structure on $(\\mathbf T_O\\times\\mathbf T^\\vee)/\\mathbf W$"
+   }
+  ],
+  "object": [
+   {
+    "type": "lean",
+    "uri": "https://github.com/FormalCommons/symplectic-geometry",
+    "version": "42d715e9eaf72b47aa9e0d380dd53d0c45993977",
+    "location": {
+     "declaration": "SymplecticGeometry.IsSteinFunction.exists_isWeinsteinStructure",
+     "module": "SymplecticGeometry.Geometry.Symplectic.Weinstein.OfStein",
+     "lines": [
+      650
+     ]
+    }
+   }
+  ],
+  "relation": "relatedMatch",
+  "kind": "remark",
+  "id": "weinstein-structure",
+  "note": "The declaration starts from a Stein function on a complex manifold. The paper starts from a Kähler form given by the structure of an affine variety."
+ },
+ {
+  "subject": [
+   {
+    "type": "latex",
+    "uri": "../../paper/original/main.tex",
+    "version": "2406.04258v1",
+    "sha256": "dee3a4f64a8561fb1dc2bda3e22716c19faf86b2c21becfe35ab57eb43c29dd3",
+    "identifiers": {
+     "arxiv": "2406.04258v1"
+    },
+    "citation": {
+     "id": "arxiv:2406.04258v1",
+     "type": "article",
+     "title": "Quiver Hecke algebras from Floer homology in Couloumb branches",
+     "author": [
+      {
+       "family": "Aganagic",
+       "given": "Mina"
+      },
+      {
+       "family": "Danilenko",
+       "given": "Ivan"
+      },
+      {
+       "family": "Li",
+       "given": "Yixuan"
+      },
+      {
+       "family": "Shende",
+       "given": "Vivek"
+      },
+      {
+       "family": "Zhou",
+       "given": "Peng"
+      }
+     ],
+     "issued": {
+      "date-parts": [
+       [
+        2024,
+        6,
+        6
+       ]
+      ]
+     },
+     "URL": "https://arxiv.org/abs/2406.04258v1",
+     "license": "CC BY 4.0"
+    },
+    "location": {
+     "lines": [
+      2212,
+      2217
+     ]
+    },
+    "title": "Lemma comparing Kähler Liouville structures on $Z$ and $Z\\setminus f^{-1}(0)$"
+   }
+  ],
+  "object": [
+   {
+    "type": "lean",
+    "uri": "https://github.com/TauCetiProject/TauCeti",
+    "version": "cfcbe3fbcc2f79cbc65825f61a23f7f969c61212",
+    "location": {
+     "declaration": "TauCeti.IsLiouvilleDomain",
+     "module": "TauCeti.Geometry.Symplectic.Liouville.Domain",
+     "lines": [
+      94
+     ]
+    }
+   }
+  ],
+  "relation": "relatedMatch",
+  "kind": "lemma",
+  "id": "liouville-domain-comparison",
+  "note": "The declaration defines a Liouville domain. It does not state the existence of the domain or the isotopy in the lemma."
+ }
+]

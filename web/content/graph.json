@@ -1,0 +1,2001 @@
+{
+ "nodes": [
+  {
+   "id": "fig:KLRW",
+   "name": "Figure 1",
+   "title": "Relations of the KLRW category",
+   "section": "1",
+   "kind": "figure",
+   "topic": "strands"
+  },
+  {
+   "id": "def:1.1",
+   "name": "Definition 1.1",
+   "title": "Framing parameters and the torus <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi mathvariant=\"bold\">T</mi><mi>O</mi></msub></mrow><annotation encoding=\"application/x-tex\">\\mathbf T_O</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.8361em;vertical-align:-0.15em;\"></span><span class=\"mord\"><span class=\"mord mathbf\">T</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3283em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\" style=\"margin-right:0.0278em;\">O</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span></span></span></span></span>",
+   "section": "1.1",
+   "kind": "definition",
+   "topic": "space"
+  },
+  {
+   "id": "trivialization-intro",
+   "name": "Theorem 1.2",
+   "title": "Coordinates <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mi>u</mi><mo separator=\"true\">,</mo><mi>y</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">(u,y)</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">u</span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.0359em;\">y</span><span class=\"mclose\">)</span></span></span></span></span> trivialise the unfolded Coulomb branch",
+   "section": "1.1",
+   "kind": "theorem",
+   "topic": "space"
+  },
+  {
+   "id": "cylindrical-correspondence",
+   "name": "Lemma 1.3",
+   "title": "Maps to <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">y</mi><mi mathvariant=\"normal\">m</mi></mrow><mi>d</mi></msup><mi>X</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Sym}^d X</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:1.1168em;vertical-align:-0.1944em;\"></span><span class=\"mord\"><span class=\"mord\"><span class=\"mord mathrm\">Sym</span></span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.9223em;\"><span style=\"top:-3.1362em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\">d</span></span></span></span></span></span></span></span><span class=\"mord mathnormal\" style=\"margin-right:0.0785em;\">X</span></span></span></span></span> as branched covers",
+   "section": "1.1",
+   "kind": "lemma",
+   "topic": "disks"
+  },
+  {
+   "id": "lifts-over-TO",
+   "name": "Lemma 1.4",
+   "title": "Lifts over <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi mathvariant=\"bold\">T</mi><mi>O</mi></msub></mrow><annotation encoding=\"application/x-tex\">\\mathbf T_O</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.8361em;vertical-align:-0.15em;\"></span><span class=\"mord\"><span class=\"mord mathbf\">T</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3283em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\" style=\"margin-right:0.0278em;\">O</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span></span></span></span></span> as functions <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>u</mi></mrow><annotation encoding=\"application/x-tex\">u</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.4306em;\"></span><span class=\"mord mathnormal\">u</span></span></span></span></span>",
+   "section": "1.1",
+   "kind": "lemma",
+   "topic": "disks"
+  },
+  {
+   "id": "cylindrical model intro",
+   "name": "Theorem 1.5",
+   "title": "Cylindrical model, stated in the introduction",
+   "section": "1.1",
+   "kind": "theorem",
+   "topic": "disks"
+  },
+  {
+   "id": "main theorem",
+   "name": "Theorem 1.7",
+   "title": "Embedding in the category of disk counts, assuming Remark 1.7a(1)",
+   "section": "1.2",
+   "kind": "theorem",
+   "topic": "floer"
+  },
+  {
+   "id": "generation",
+   "name": "Conjecture 1.8",
+   "title": "The Lagrangians <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi mathvariant=\"script\">T</mi><mi>θ</mi></msub></mrow><annotation encoding=\"application/x-tex\">\\mathcal T_\\theta</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.8333em;vertical-align:-0.15em;\"></span><span class=\"mord\"><span class=\"mord mathcal\" style=\"margin-right:0.2542em;\">T</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3361em;\"><span style=\"top:-2.55em;margin-left:-0.2542em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\" style=\"margin-right:0.0278em;\">θ</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span></span></span></span></span> generate the category",
+   "section": "1.2",
+   "kind": "conjecture",
+   "topic": "floer"
+  },
+  {
+   "id": "HMS",
+   "name": "Equation (2)",
+   "title": "Conditional embedding of coherent sheaves on an ADE symplectic resolution",
+   "section": "1.4",
+   "kind": "equation",
+   "topic": "mirror"
+  },
+  {
+   "id": "d:coulomb",
+   "name": "Definition 2.1",
+   "title": "Multiplicative Coulomb branch",
+   "section": "2.1",
+   "kind": "definition",
+   "topic": "space"
+  },
+  {
+   "id": "monopole operators",
+   "name": "Definition 2.3",
+   "title": "Monopole operators for minuscule coweights",
+   "section": "2.1",
+   "kind": "definition",
+   "topic": "space"
+  },
+  {
+   "id": "prop abelian coulomb branch coordinates",
+   "name": "Proposition 2.4",
+   "title": "Abelian Coulomb branch: generators and relations",
+   "section": "2.2",
+   "kind": "proposition",
+   "topic": "space"
+  },
+  {
+   "id": "pure gauge theory coordinates",
+   "name": "Proposition 2.5",
+   "title": "Coulomb branch with <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>N</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">N=0</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.109em;\">N</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">0</span></span></span></span></span>",
+   "section": "2.2",
+   "kind": "proposition",
+   "topic": "space"
+  },
+  {
+   "id": "localization section",
+   "name": "Section 2.3",
+   "title": "Abelianisation map",
+   "section": "2.3",
+   "kind": "unnumbered result",
+   "topic": "space"
+  },
+  {
+   "id": "ab coordinates xs and ys",
+   "name": "Definition 2.7",
+   "title": "Abelianised coordinates <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi></mrow><annotation encoding=\"application/x-tex\">x</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.4306em;\"></span><span class=\"mord mathnormal\">x</span></span></span></span></span> and <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>y</mi></mrow><annotation encoding=\"application/x-tex\">y</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.625em;vertical-align:-0.1944em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.0359em;\">y</span></span></span></span></span>",
+   "section": "2.3",
+   "kind": "definition",
+   "topic": "space"
+  },
+  {
+   "id": "p:abelianize",
+   "name": "Proposition 2.8",
+   "title": "Abelianised formula for minuscule monopole operators",
+   "section": "2.3",
+   "kind": "proposition",
+   "topic": "space"
+  },
+  {
+   "id": "p:gln-monopole",
+   "name": "Proposition 2.9",
+   "title": "Monopole operators for <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>G</mi><msub><mi>L</mi><mi>d</mi></msub></mrow><annotation encoding=\"application/x-tex\">GL_d</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.8333em;vertical-align:-0.15em;\"></span><span class=\"mord mathnormal\">G</span><span class=\"mord\"><span class=\"mord mathnormal\">L</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3361em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\">d</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span></span></span></span></span>",
+   "section": "2.3",
+   "kind": "proposition",
+   "topic": "space"
+  },
+  {
+   "id": "p:abelian-remove-matter",
+   "name": "Proposition 2.10",
+   "title": "Removing matter in the abelian case",
+   "section": "2.3",
+   "kind": "proposition",
+   "topic": "space"
+  },
+  {
+   "id": "p:invert",
+   "name": "Proposition 2.11",
+   "title": "Inverting a central monopole operator",
+   "section": "2.3",
+   "kind": "proposition",
+   "topic": "space"
+  },
+  {
+   "id": "weyl-unfolding",
+   "name": "Lemma 2.12",
+   "title": "Pullback square from <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"bold\">T</mi><mi mathvariant=\"normal\">/</mi><mi>W</mi></mrow><annotation encoding=\"application/x-tex\">\\mathbf T/W</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathbf\">T</span><span class=\"mord\">/</span><span class=\"mord mathnormal\" style=\"margin-right:0.1389em;\">W</span></span></span></span></span> to <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"bold\">T</mi></mrow><annotation encoding=\"application/x-tex\">\\mathbf T</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6861em;\"></span><span class=\"mord mathbf\">T</span></span></span></span></span>",
+   "section": "2.4",
+   "kind": "lemma",
+   "topic": "space"
+  },
+  {
+   "id": "d:hyperplanes",
+   "name": "Definition 2.13",
+   "title": "Root and matter hyperplanes",
+   "section": "2.4",
+   "kind": "definition",
+   "topic": "space"
+  },
+  {
+   "id": "punctured-divisors",
+   "name": "Definition 2.14",
+   "title": "Punctured divisors and their neighbourhoods",
+   "section": "2.4",
+   "kind": "definition",
+   "topic": "space"
+  },
+  {
+   "id": "p:local-geom",
+   "name": "Proposition 2.15",
+   "title": "Local models near one hyperplane",
+   "section": "2.4",
+   "kind": "proposition",
+   "topic": "space"
+  },
+  {
+   "id": "deformed-coulomb",
+   "name": "Definition 2.16",
+   "title": "Deformed Coulomb branch",
+   "section": "2.5",
+   "kind": "definition",
+   "topic": "space"
+  },
+  {
+   "id": "prop deformed abelian coulomb branch coordinates",
+   "name": "Proposition 2.17",
+   "title": "Deformed abelian Coulomb branch relations",
+   "section": "2.5",
+   "kind": "proposition",
+   "topic": "space"
+  },
+  {
+   "id": "ex:pure-abelian",
+   "name": "Example 3.1",
+   "title": "One node, dimension 1, no matter",
+   "section": "3.2",
+   "kind": "example",
+   "topic": "disks"
+  },
+  {
+   "id": "ex:(1)-(1)",
+   "name": "Example 3.2",
+   "title": "Two nodes of dimension 1, one arrow",
+   "section": "3.2",
+   "kind": "example",
+   "topic": "disks"
+  },
+  {
+   "id": "ex:[1]-(1)",
+   "name": "Example 3.3",
+   "title": "One node with one framing arrow",
+   "section": "3.2",
+   "kind": "example",
+   "topic": "disks"
+  },
+  {
+   "id": "ex:gl2",
+   "name": "Example 3.4",
+   "title": "One node of dimension 2, no matter",
+   "section": "3.2",
+   "kind": "example",
+   "topic": "disks"
+  },
+  {
+   "id": "removing framing",
+   "name": "Proposition 3.6",
+   "title": "Removing a divisor removes the framing",
+   "section": "3.3",
+   "kind": "proposition",
+   "topic": "disks"
+  },
+  {
+   "id": "p:Pn-class",
+   "name": "Proposition 3.7",
+   "title": "Formula for the superpotential’s monopole operators",
+   "section": "3.3",
+   "kind": "proposition",
+   "topic": "disks"
+  },
+  {
+   "id": "d:u-variable",
+   "name": "Definition 3.8",
+   "title": "Fibre coordinates <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>u</mi></mrow><annotation encoding=\"application/x-tex\">u</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.4306em;\"></span><span class=\"mord mathnormal\">u</span></span></span></span></span>",
+   "section": "3.3",
+   "kind": "definition",
+   "topic": "disks"
+  },
+  {
+   "id": "p:111",
+   "name": "Proposition 3.9",
+   "title": "The operator <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>r</mi><mrow><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mn>1</mn><mo>⃗</mo></mover><mo separator=\"true\">,</mo><mo>…</mo><mo separator=\"true\">,</mo><mover accent=\"true\"><mn>1</mn><mo>⃗</mo></mover><mo stretchy=\"false\">)</mo></mrow></msub></mrow><annotation encoding=\"application/x-tex\">r_{(\\vec 1,\\ldots,\\vec 1)}</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.91em;vertical-align:-0.4794em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.0278em;\">r</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3448em;\"><span style=\"top:-2.3956em;margin-left:-0.0278em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mopen mtight\">(</span><span class=\"mord katex-accent mtight\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.9274em;\"><span style=\"top:-2.714em;\"><span class=\"pstrut\" style=\"height:2.714em;\"></span><span class=\"mord mtight\">1</span></span><span style=\"top:-2.9274em;\"><span class=\"pstrut\" style=\"height:2.714em;\"></span><span class=\"accent-body\" style=\"left:-0.2355em;\"><span class=\"katex-overlay mtight\" style=\"height:0.714em;width:0.471em;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"0.471em\" height=\"0.714em\" style=\"width:0.471em\" viewBox=\"0 0 471 714\" preserveAspectRatio=\"xMinYMin\"><path d=\"M377 20c0-5.333 1.833-10 5.5-14S391 0 397 0c4.667 0 8.667 1.667 12 5\n3.333 2.667 6.667 9 10 19 6.667 24.667 20.333 43.667 41 57 7.333 4.667 11\n10.667 11 18 0 6-1 10-3 12s-6.667 5-14 9c-28.667 14.667-53.667 35.667-75 63\n-1.333 1.333-3.167 3.5-5.5 6.5s-4 4.833-5 5.5c-1 .667-2.5 1.333-4.5 2s-4.333 1\n-7 1c-4.667 0-9.167-1.833-13.5-5.5S337 184 337 178c0-12.667 15.667-32.333 47-59\nH213l-171-1c-8.667-6-13-12.333-13-19 0-4.667 4.333-11.333 13-20h359\nc-16-25.333-24-45-24-59z\"/></svg></span></span></span></span></span></span></span><span class=\"mpunct mtight\">,</span><span class=\"minner mtight\">…</span><span class=\"mpunct mtight\">,</span><span class=\"mord katex-accent mtight\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.9274em;\"><span style=\"top:-2.714em;\"><span class=\"pstrut\" style=\"height:2.714em;\"></span><span class=\"mord mtight\">1</span></span><span style=\"top:-2.9274em;\"><span class=\"pstrut\" style=\"height:2.714em;\"></span><span class=\"accent-body\" style=\"left:-0.2355em;\"><span class=\"katex-overlay mtight\" style=\"height:0.714em;width:0.471em;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"0.471em\" height=\"0.714em\" style=\"width:0.471em\" viewBox=\"0 0 471 714\" preserveAspectRatio=\"xMinYMin\"><path d=\"M377 20c0-5.333 1.833-10 5.5-14S391 0 397 0c4.667 0 8.667 1.667 12 5\n3.333 2.667 6.667 9 10 19 6.667 24.667 20.333 43.667 41 57 7.333 4.667 11\n10.667 11 18 0 6-1 10-3 12s-6.667 5-14 9c-28.667 14.667-53.667 35.667-75 63\n-1.333 1.333-3.167 3.5-5.5 6.5s-4 4.833-5 5.5c-1 .667-2.5 1.333-4.5 2s-4.333 1\n-7 1c-4.667 0-9.167-1.833-13.5-5.5S337 184 337 178c0-12.667 15.667-32.333 47-59\nH213l-171-1c-8.667-6-13-12.333-13-19 0-4.667 4.333-11.333 13-20h359\nc-16-25.333-24-45-24-59z\"/></svg></span></span></span></span></span></span></span><span class=\"mclose mtight\">)</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.4794em;\"><span></span></span></span></span></span></span></span></span></span></span> in abelianised coordinates",
+   "section": "3.3",
+   "kind": "proposition",
+   "topic": "disks"
+  },
+  {
+   "id": "p:u-coord",
+   "name": "Proposition 3.10",
+   "title": "Functions on the fully punctured Coulomb branch",
+   "section": "3.4",
+   "kind": "proposition",
+   "topic": "disks"
+  },
+  {
+   "id": "cylindrical model",
+   "name": "Theorem 3.11",
+   "title": "Cylindrical model: lifts as maps to <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msubsup><mi mathvariant=\"bold\">P</mi><mi>u</mi><mn>1</mn></msubsup></mrow><annotation encoding=\"application/x-tex\">\\mathbf P^1_u</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:1.0611em;vertical-align:-0.247em;\"></span><span class=\"mord\"><span class=\"mord mathbf\">P</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8141em;\"><span style=\"top:-2.453em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\">u</span></span></span><span style=\"top:-3.063em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">1</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.247em;\"><span></span></span></span></span></span></span></span></span></span></span>",
+   "section": "3.5",
+   "kind": "theorem",
+   "topic": "disks"
+  },
+  {
+   "id": "points-configurations",
+   "name": "Definition 4.1",
+   "title": "Red and black point configurations",
+   "section": "4",
+   "kind": "definition",
+   "topic": "strands"
+  },
+  {
+   "id": "taut strands diagram",
+   "name": "Definition 4.2",
+   "title": "Weighted taut strand diagrams",
+   "section": "4",
+   "kind": "definition",
+   "topic": "strands"
+  },
+  {
+   "id": "taut strands at zero",
+   "name": "Proposition 4.3",
+   "title": "Taut basis at <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">ℏ</mi><mo>=</mo><mi>η</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\hbar=\\eta=0</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6889em;\"></span><span class=\"mord\">ℏ</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.625em;vertical-align:-0.1944em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.0359em;\">η</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">0</span></span></span></span></span>",
+   "section": "4",
+   "kind": "proposition",
+   "topic": "strands"
+  },
+  {
+   "id": "lm: KLRW composition hbar eta all zero",
+   "name": "Lemma 4.4",
+   "title": "Composition at <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">ℏ</mi><mo>=</mo><mi>η</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\hbar=\\eta=0</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6889em;\"></span><span class=\"mord\">ℏ</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.625em;vertical-align:-0.1944em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.0359em;\">η</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">0</span></span></span></span></span>",
+   "section": "4",
+   "kind": "lemma",
+   "topic": "strands"
+  },
+  {
+   "id": "stage2:KRLW has basis",
+   "name": "Proposition 4.5",
+   "title": "Taut basis at <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">ℏ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\hbar=0</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6889em;\"></span><span class=\"mord\">ℏ</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">0</span></span></span></span></span>",
+   "section": "4",
+   "kind": "proposition",
+   "topic": "strands"
+  },
+  {
+   "id": "elementary-diagrams",
+   "name": "Definition 4.6",
+   "title": "Elementary diagrams",
+   "section": "4",
+   "kind": "definition",
+   "topic": "strands"
+  },
+  {
+   "id": "free-elementary-category",
+   "name": "Definition 4.7",
+   "title": "Free category on elementary diagrams",
+   "section": "4",
+   "kind": "definition",
+   "topic": "strands"
+  },
+  {
+   "id": "p: KLRW h=0 recog",
+   "name": "Proposition 4.8",
+   "title": "Recognition criterion at <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">ℏ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\hbar=0</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6889em;\"></span><span class=\"mord\">ℏ</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">0</span></span></span></span></span>",
+   "section": "4",
+   "kind": "proposition",
+   "topic": "strands"
+  },
+  {
+   "id": "composition-preserves-filtration",
+   "name": "Lemma 4.9",
+   "title": "KLRW composition preserves the crossing filtration",
+   "section": "4",
+   "kind": "lemma",
+   "topic": "strands"
+  },
+  {
+   "id": "lm:GrKLRW",
+   "name": "Lemma 4.10",
+   "title": "Associated graded of the KLRW Hom spaces",
+   "section": "4",
+   "kind": "lemma",
+   "topic": "strands"
+  },
+  {
+   "id": "lm: filtered isom",
+   "name": "Lemma 4.11",
+   "title": "Graded isomorphism implies filtered equivalence",
+   "section": "4",
+   "kind": "lemma",
+   "topic": "strands"
+  },
+  {
+   "id": "lm: short-cut",
+   "name": "Lemma 4.12",
+   "title": "Braid relations follow from the others",
+   "section": "4",
+   "kind": "lemma",
+   "topic": "strands"
+  },
+  {
+   "id": "fig:braid-with-red-proof",
+   "name": "Figure 2",
+   "title": "Braid relation with a red strand",
+   "section": "4",
+   "kind": "figure",
+   "topic": "strands"
+  },
+  {
+   "id": "fig:braid-iji-proof",
+   "name": "Figure 3",
+   "title": "Braid relation for adjacent nodes",
+   "section": "4",
+   "kind": "figure",
+   "topic": "strands"
+  },
+  {
+   "id": "p: KLRW recog",
+   "name": "Proposition 4.13",
+   "title": "Recognition criterion for the full KLRW category",
+   "section": "4",
+   "kind": "proposition",
+   "topic": "strands"
+  },
+  {
+   "id": "lagrangian-Tc",
+   "name": "Definition 5.1",
+   "title": "The Lagrangian <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi mathvariant=\"script\">T</mi><mi>c</mi></msub></mrow><annotation encoding=\"application/x-tex\">\\mathcal T_c</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.8333em;vertical-align:-0.15em;\"></span><span class=\"mord\"><span class=\"mord mathcal\" style=\"margin-right:0.2542em;\">T</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.1514em;\"><span style=\"top:-2.55em;margin-left:-0.2542em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\">c</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span></span></span></span></span>",
+   "section": "5.1",
+   "kind": "definition",
+   "topic": "floer"
+  },
+  {
+   "id": "positive-intersection",
+   "name": "Definition 5.2",
+   "title": "Positive intersection of graded Lagrangians",
+   "section": "5.2",
+   "kind": "definition",
+   "topic": "floer"
+  },
+  {
+   "id": "lm: obvious-disk-1",
+   "name": "Lemma 5.3",
+   "title": "Unique triangle in the cylinder",
+   "section": "5.2",
+   "kind": "lemma",
+   "topic": "floer"
+  },
+  {
+   "id": "lm:baby-comparison-1",
+   "name": "Lemma 5.4",
+   "title": "One strand: intersections and composition",
+   "section": "5.2",
+   "kind": "lemma",
+   "topic": "floer"
+  },
+  {
+   "id": "lm:baby-comparison-1.5",
+   "name": "Lemma 5.5",
+   "title": "Two independent strands",
+   "section": "5.2",
+   "kind": "lemma",
+   "topic": "floer"
+  },
+  {
+   "id": "lm:baby comparison 2",
+   "name": "Lemma 5.6",
+   "title": "Two ordered strands, diagonal removed",
+   "section": "5.2",
+   "kind": "lemma",
+   "topic": "floer"
+  },
+  {
+   "id": "fig:enter-label",
+   "name": "Figure 4",
+   "title": "Lifted triangles with and without bigons",
+   "section": "5.2",
+   "kind": "figure",
+   "topic": "floer"
+  },
+  {
+   "id": "lm: bigon-and-diagonal",
+   "name": "Lemma 5.7",
+   "title": "Bigons correspond to disks meeting the diagonal",
+   "section": "5.2",
+   "kind": "lemma",
+   "topic": "floer"
+  },
+  {
+   "id": "lm:bigon-with-red",
+   "name": "Lemma 5.8",
+   "title": "Red bigons and disks covering <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a</mi></mrow><annotation encoding=\"application/x-tex\">a</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.4306em;\"></span><span class=\"mord mathnormal\">a</span></span></span></span></span>",
+   "section": "5.2",
+   "kind": "lemma",
+   "topic": "floer"
+  },
+  {
+   "id": "fig:bigon-with-red",
+   "name": "Figure 5",
+   "title": "Triangle covering a red point",
+   "section": "5.2",
+   "kind": "figure",
+   "topic": "floer"
+  },
+  {
+   "id": "lm:baby comparison 2.5",
+   "name": "Lemma 5.9",
+   "title": "Two unordered strands, diagonal removed",
+   "section": "5.2",
+   "kind": "lemma",
+   "topic": "floer"
+  },
+  {
+   "id": "fig:wrap-T",
+   "name": "Figure 6",
+   "title": "Wrapping in base and fibre",
+   "section": "5.3",
+   "kind": "figure",
+   "topic": "floer"
+  },
+  {
+   "id": "p:intersection as diagram",
+   "name": "Proposition 5.10",
+   "title": "Intersection points as weighted taut diagrams",
+   "section": "5.3",
+   "kind": "proposition",
+   "topic": "floer"
+  },
+  {
+   "id": "disk calculation in maximally punctured case",
+   "name": "Proposition 5.11",
+   "title": "Triangles with all divisors removed",
+   "section": "5.4",
+   "kind": "proposition",
+   "topic": "floer"
+  },
+  {
+   "id": "thm:stage1",
+   "name": "Theorem 5.12",
+   "title": "Embedding at <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">ℏ</mi><mo>=</mo><mi>η</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\hbar=\\eta=0</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6889em;\"></span><span class=\"mord\">ℏ</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.625em;vertical-align:-0.1944em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.0359em;\">η</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">0</span></span></span></span></span>",
+   "section": "5.4",
+   "kind": "theorem",
+   "topic": "floer"
+  },
+  {
+   "id": "liouville-comparison",
+   "name": "Lemma 5.13",
+   "title": "Liouville structures on a divisor complement",
+   "section": "5.5",
+   "kind": "lemma",
+   "topic": "floer"
+  },
+  {
+   "id": "cofinality-comparison",
+   "name": "Corollary 5.14",
+   "title": "Cofinal wrappings on a divisor complement",
+   "section": "5.5",
+   "kind": "corollary",
+   "topic": "floer"
+  },
+  {
+   "id": "s:grading",
+   "name": "Section 6",
+   "title": "The <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>q</mi></mrow><annotation encoding=\"application/x-tex\">q</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.625em;vertical-align:-0.1944em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.0359em;\">q</span></span></span></span>-grading</span> and <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>q</mi><mi>i</mi></msub></mrow><annotation encoding=\"application/x-tex\">q_i</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.625em;vertical-align:-0.1944em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.0359em;\">q</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3117em;\"><span style=\"top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\">i</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span></span></span></span>-gradings</span>",
+   "section": "6",
+   "kind": "unnumbered result",
+   "topic": "gradings"
+  },
+  {
+   "id": "thm:stage2",
+   "name": "Theorem 7.1",
+   "title": "Embedding at <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">ℏ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\hbar=0</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6889em;\"></span><span class=\"mord\">ℏ</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">0</span></span></span></span></span>",
+   "section": "7",
+   "kind": "theorem",
+   "topic": "counts"
+  },
+  {
+   "id": "p:stage2, taut composition",
+   "name": "Proposition 7.2",
+   "title": "Composition when the concatenation is taut",
+   "section": "7.1",
+   "kind": "proposition",
+   "topic": "counts"
+  },
+  {
+   "id": "stage2:continuation map",
+   "name": "Corollary 7.3",
+   "title": "Continuation maps preserve diagrams",
+   "section": "7.1",
+   "kind": "corollary",
+   "topic": "counts"
+  },
+  {
+   "id": "c: stage2, Fuk has basis",
+   "name": "Corollary 7.4",
+   "title": "Diagram basis of wrapped Floer cohomology",
+   "section": "7.1",
+   "kind": "corollary",
+   "topic": "counts"
+  },
+  {
+   "id": "s: bigon relation",
+   "name": "Section 7.2",
+   "title": "Disk counts for the bigon relations",
+   "section": "7.2",
+   "kind": "unnumbered result",
+   "topic": "counts"
+  },
+  {
+   "id": "fig:bigon-red-black-proof",
+   "name": "Figure 8",
+   "title": "Disk for the <span class=\"gr-m\">black-red</span> bigon",
+   "section": "7.2.2",
+   "kind": "figure",
+   "topic": "counts"
+  },
+  {
+   "id": "fig:bigon-ij",
+   "name": "Figure 9",
+   "title": "Disks for the <span class=\"gr-m\">adjacent-node</span> bigon",
+   "section": "7.2.3",
+   "kind": "figure",
+   "topic": "counts"
+  },
+  {
+   "id": "crossing-filtration",
+   "name": "Definition 8.1",
+   "title": "Crossing number filtration",
+   "section": "8.1",
+   "kind": "definition",
+   "topic": "counts"
+  },
+  {
+   "id": "p:resolve-crossing",
+   "name": "Proposition 8.2",
+   "title": "Fukaya composition preserves the crossing filtration",
+   "section": "8.1",
+   "kind": "proposition",
+   "topic": "counts"
+  },
+  {
+   "id": "c:GrHW",
+   "name": "Corollary 8.3",
+   "title": "Associated graded of wrapped Floer cohomology",
+   "section": "8.1",
+   "kind": "corollary",
+   "topic": "counts"
+  },
+  {
+   "id": "stage 2: graded level",
+   "name": "Corollary 8.4",
+   "title": "The associated graded categories agree",
+   "section": "8.1",
+   "kind": "corollary",
+   "topic": "counts"
+  },
+  {
+   "id": "robust-diagram",
+   "name": "Definition 8.5",
+   "title": "Robust diagrams",
+   "section": "8.2",
+   "kind": "definition",
+   "topic": "counts"
+  },
+  {
+   "id": "l:lowest-filtrant",
+   "name": "Lemma 8.6",
+   "title": "Criterion for a robust diagram",
+   "section": "8.2",
+   "kind": "lemma",
+   "topic": "counts"
+  },
+  {
+   "id": "elementary-are-robust",
+   "name": "Proposition 8.7",
+   "title": "Elementary diagrams are robust",
+   "section": "8.2",
+   "kind": "proposition",
+   "topic": "counts"
+  },
+  {
+   "id": "s: klrw from disk 2",
+   "name": "Section 8.3",
+   "title": "Disk count for the <span class=\"gr-m\">dot-crossing</span> relation",
+   "section": "8.3",
+   "kind": "unnumbered result",
+   "topic": "counts"
+  },
+  {
+   "id": "fig:associahedron",
+   "name": "Figure 10",
+   "title": "Moduli of disks with six points",
+   "section": "8.3",
+   "kind": "figure",
+   "topic": "counts"
+  },
+  {
+   "id": "fig: embed to ms ",
+   "name": "Figure 11",
+   "title": "Two moduli images in the associahedron",
+   "section": "8.3",
+   "kind": "figure",
+   "topic": "counts"
+  },
+  {
+   "id": "fig:ms60tocy",
+   "name": "Figure 12",
+   "title": "Moduli of maps to the base",
+   "section": "8.3",
+   "kind": "figure",
+   "topic": "counts"
+  },
+  {
+   "id": "fig:MSD",
+   "name": "Figure 13",
+   "title": "Hexagon of branched double covers",
+   "section": "8.3",
+   "kind": "figure",
+   "topic": "counts"
+  },
+  {
+   "id": "fig:ts",
+   "name": "Figure 14",
+   "title": "Disk for <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">ℏ</mi><mo>⋅</mo><mrow><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">d</mi></mrow></mrow><annotation encoding=\"application/x-tex\">\\hbar\\cdot\\mathrm{id}</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6889em;\"></span><span class=\"mord\">ℏ</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">⋅</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6944em;\"></span><span class=\"mord\"><span class=\"mord mathrm\">id</span></span></span></span></span></span> in <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>t</mi><mn>1</mn></msub><mi>s</mi></mrow><annotation encoding=\"application/x-tex\">t_1 s</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.7651em;vertical-align:-0.15em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\">t</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">1</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mord mathnormal\">s</span></span></span></span></span>",
+   "section": "8.3",
+   "kind": "figure",
+   "topic": "counts"
+  },
+  {
+   "id": "fig:st",
+   "name": "Figure 15",
+   "title": "Disk for <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">ℏ</mi><mo>⋅</mo><mrow><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">d</mi></mrow></mrow><annotation encoding=\"application/x-tex\">\\hbar\\cdot\\mathrm{id}</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6889em;\"></span><span class=\"mord\">ℏ</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">⋅</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6944em;\"></span><span class=\"mord\"><span class=\"mord mathrm\">id</span></span></span></span></span></span> in <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>s</mi><msub><mi>t</mi><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">s t_2</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.7651em;vertical-align:-0.15em;\"></span><span class=\"mord mathnormal\">s</span><span class=\"mord\"><span class=\"mord mathnormal\">t</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span></span></span></span></span>",
+   "section": "8.3",
+   "kind": "figure",
+   "topic": "counts"
+  },
+  {
+   "id": "fig:ts-degen",
+   "name": "Figure 16",
+   "title": "Degenerations for <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>t</mi><mn>1</mn></msub><mi>s</mi></mrow><annotation encoding=\"application/x-tex\">t_1 s</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.7651em;vertical-align:-0.15em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\">t</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">1</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mord mathnormal\">s</span></span></span></span></span>",
+   "section": "8.3",
+   "kind": "figure",
+   "topic": "counts"
+  },
+  {
+   "id": "fig:st-degen",
+   "name": "Figure 17",
+   "title": "Degenerations for <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>s</mi><msub><mi>t</mi><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">s t_2</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.7651em;vertical-align:-0.15em;\"></span><span class=\"mord mathnormal\">s</span><span class=\"mord\"><span class=\"mord mathnormal\">t</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span></span></span></span></span>",
+   "section": "8.3",
+   "kind": "figure",
+   "topic": "counts"
+  },
+  {
+   "id": "fig:2-cases",
+   "name": "Figure 18",
+   "title": "Intersection numbers in the two cases",
+   "section": "8.3",
+   "kind": "figure",
+   "topic": "counts"
+  },
+  {
+   "id": "cite:BFN-slice-smooth",
+   "name": "[11]",
+   "title": "Smoothness for ADE quivers",
+   "section": "1.2",
+   "kind": "cited result",
+   "topic": "space",
+   "cited": true
+  },
+  {
+   "id": "cite:BFN-4vi",
+   "name": "[10, Section 4(vi)]",
+   "title": "Injectivity of <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>h</mi><mo>∗</mo></msub></mrow><annotation encoding=\"application/x-tex\">h_*</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.8444em;vertical-align:-0.15em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\">h</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.1757em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mbin mtight\">∗</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span></span></span></span></span> for tori",
+   "section": "2.3",
+   "kind": "cited result",
+   "topic": "space",
+   "cited": true
+  },
+  {
+   "id": "cite:BFN-4iii",
+   "name": "[10, Section 4(iii)]",
+   "title": "Abelian formulas with flavour torus",
+   "section": "2.5",
+   "kind": "cited result",
+   "topic": "space",
+   "cited": true
+  },
+  {
+   "id": "cite:BFM-3.8",
+   "name": "[6, Section 3.8]",
+   "title": "The rank-one calculation for SL₂ and PGL₂",
+   "section": "3.2",
+   "kind": "cited result",
+   "topic": "disks",
+   "cited": true
+  },
+  {
+   "id": "cite:GPS2",
+   "name": "[20]",
+   "title": "Cofinality criterion for wrappings",
+   "section": "5.5",
+   "kind": "cited result",
+   "topic": "floer",
+   "cited": true
+  },
+  {
+   "id": "cite:Webster-coherent",
+   "name": "[43], [44]",
+   "title": "Endomorphism algebra of the tilting bundle",
+   "section": "1.4",
+   "kind": "cited result",
+   "topic": "mirror",
+   "cited": true
+  },
+  {
+   "id": "cite:Bezrukavnikov-Kaledin",
+   "name": "[7], [24]",
+   "title": "Existence of a tilting bundle",
+   "section": "1.4",
+   "kind": "cited result",
+   "topic": "mirror",
+   "cited": true
+  },
+  {
+   "id": "std:contraction-mapping",
+   "name": "Contraction mapping theorem",
+   "title": "Fixed point of a contraction",
+   "section": "5.2",
+   "kind": "standard theorem",
+   "topic": "floer",
+   "cited": true
+  },
+  {
+   "id": "std:argument-principle",
+   "name": "Argument principle",
+   "title": "Zeros counted by boundary winding",
+   "section": "5.2",
+   "kind": "standard theorem",
+   "topic": "floer",
+   "cited": true
+  },
+  {
+   "id": "unstated:klrw-independence",
+   "name": "Linear independence",
+   "title": "Weighted taut diagrams are linearly independent",
+   "section": "4",
+   "kind": "unstated fact",
+   "topic": "strands",
+   "cited": true,
+   "at": "p:basis-hbar"
+  },
+  {
+   "id": "unstated:compactness",
+   "name": "Compactness",
+   "title": "Disks stay in a compact part",
+   "section": "7",
+   "kind": "unstated fact",
+   "topic": "counts",
+   "cited": true,
+   "at": "7-4"
+  },
+  {
+   "id": "unstated:gluing",
+   "name": "Transversality and gluing",
+   "title": "Transversality and gluing for double covers",
+   "section": "8.3",
+   "kind": "unstated fact",
+   "topic": "counts",
+   "cited": true,
+   "at": "rem:scope"
+  }
+ ],
+ "edges": [
+  {
+   "from": "def:1.1",
+   "to": "trivialization-intro",
+   "why": "Removing root, arrow and framing collisions makes every numerator and denominator factor in the formula for $u$ nonzero on $T_O$."
+  },
+  {
+   "from": "localization section",
+   "to": "trivialization-intro",
+   "why": "Abelianization writes monopoles as rational functions of $x,y$ with possible poles only where a root character equals one."
+  },
+  {
+   "from": "p:Pn-class",
+   "to": "trivialization-intro",
+   "why": "At each vertex with $d_i>0$, the monopole formula has one term per black point. Adding all these terms gives $\\mathcal W$."
+  },
+  {
+   "from": "d:u-variable",
+   "to": "trivialization-intro",
+   "why": "For fixed $y\\in T_O$, write $u=c(y)/x$. Since $c(y)\\ne0$, the same rule $x=c(y)/u$ recovers the original fibre coordinate."
+  },
+  {
+   "from": "removing framing",
+   "to": "trivialization-intro",
+   "why": "Restricting the deformed framed branch to $r_{\\mathbf 1}\\ne0$ carries its monopole functions to the unframed branch without changing their formulas."
+  },
+  {
+   "from": "p:u-coord",
+   "to": "trivialization-intro",
+   "why": "After inverting the three products of collision equations, $u,y$ and their inverses generate the same coordinate ring as $x,y$ and their inverses."
+  },
+  {
+   "from": "monopole operators",
+   "to": "trivialization-intro",
+   "why": "At each vertex with $d_i>0$, the sum of its $u$ terms represents a global monopole class, so their individual poles cancel."
+  },
+  {
+   "from": "def:1.1",
+   "to": "lifts-over-TO",
+   "why": "Distinct $y$ values within each label let us number the sheets locally, with changes of numbering permuting $u$ and $y$ together.",
+   "implicit": true
+  },
+  {
+   "from": "trivialization-intro",
+   "to": "lifts-over-TO",
+   "why": "Identifies the part over <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi mathvariant=\"bold\">T</mi><mi>O</mi></msub></mrow><annotation encoding=\"application/x-tex\">\\mathbf T_O</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.8361em;vertical-align:-0.15em;\"></span><span class=\"mord\"><span class=\"mord mathbf\">T</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3283em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\" style=\"margin-right:0.0278em;\">O</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span></span></span></span></span> with <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><msup><mi mathvariant=\"bold\">T</mi><mo>∨</mo></msup><mo>×</mo><msub><mi mathvariant=\"bold\">T</mi><mi>O</mi></msub><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mi>W</mi></mrow><annotation encoding=\"application/x-tex\">(\\mathbf T^\\vee\\times\\mathbf T_O)/W</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:1.0019em;vertical-align:-0.25em;\"></span><span class=\"mopen\">(</span><span class=\"mord\"><span class=\"mord mathbf\">T</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.7519em;\"><span style=\"top:-3.063em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mbin mtight\">∨</span></span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">×</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord\"><span class=\"mord mathbf\">T</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3283em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\" style=\"margin-right:0.0278em;\">O</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mclose\">)</span><span class=\"mord\">/</span><span class=\"mord mathnormal\" style=\"margin-right:0.1389em;\">W</span></span></span></span></span>",
+   "implicit": true
+  },
+  {
+   "from": "cylindrical model",
+   "to": "cylindrical model intro",
+   "why": "Theorem 3.11 proves the lift criterion by checking which sheets acquire simple zeros or poles at each transverse collision."
+  },
+  {
+   "from": "trivialization-intro",
+   "to": "main theorem",
+   "why": "Fixing the $y$ angles prescribed by $c$ and setting every $u$ angle to zero defines the image $\\mathcal T_c$ in the category of disk counts."
+  },
+  {
+   "from": "cite:BFN-slice-smooth",
+   "to": "main theorem",
+   "why": "For ADE quivers the Coulomb branch of the theorem is an open subset of a smooth space of based maps, so the smoothness hypothesis holds."
+  },
+  {
+   "from": "trivialization-intro",
+   "to": "generation",
+   "why": "The conjectured generators are the products of rays in $u,y$ descended through the Weyl quotient. Generation of the partially wrapped category remains open.",
+   "implicit": true
+  },
+  {
+   "from": "d:coulomb",
+   "to": "monopole operators",
+   "why": "Taking the spectrum of the convolution algebra makes the structure sheaf class over a minuscule orbit a function on the branch.",
+   "implicit": true
+  },
+  {
+   "from": "d:coulomb",
+   "to": "prop abelian coulomb branch coordinates",
+   "why": "For a torus each coweight contributes one component of $R_{T,N}$. Its structure sheaf gives a basis element of the convolution algebra.",
+   "implicit": true
+  },
+  {
+   "from": "d:coulomb",
+   "to": "pure gauge theory coordinates",
+   "why": "With $N=0$ the only section is zero, so $R_{G,0}=Gr_G$ and the convolution algebra reduces to equivariant K-theory of the Grassmannian.",
+   "implicit": true
+  },
+  {
+   "from": "cite:BFN-4vi",
+   "to": "localization section",
+   "why": "The torus calculation in homology has a K-theory analogue. Push-forward by $h$ multiplies each basis class by a nonzero Euler factor, preserving independence."
+  },
+  {
+   "from": "d:coulomb",
+   "to": "localization section",
+   "why": "Regular functions on the branch are equivariant K-classes, so restriction of equivariance to the torus starts the abelianization map.",
+   "implicit": true
+  },
+  {
+   "from": "monopole operators",
+   "to": "p:abelianize",
+   "why": "The formula concerns the classes <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>r</mi><mi>λ</mi></msub></mrow><annotation encoding=\"application/x-tex\">r_\\lambda</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.5806em;vertical-align:-0.15em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.0278em;\">r</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3361em;\"><span style=\"top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\">λ</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span></span></span></span></span>"
+  },
+  {
+   "from": "ab coordinates xs and ys",
+   "to": "p:abelianize",
+   "why": "Each fixed point $t^{\\lambda^\\prime}$ gives a monomial $x^{\\lambda^\\prime}$ on the dual torus. The Euler factors use characters $y^\\xi$ on the original torus.",
+   "implicit": true
+  },
+  {
+   "from": "localization section",
+   "to": "p:abelianize",
+   "why": "Inverting $\\iota_*$ gives the tangent denominators at the fixed points. Applying $z^*h_*$ then supplies the matter factors in each numerator.",
+   "implicit": true
+  },
+  {
+   "from": "ab coordinates xs and ys",
+   "to": "p:gln-monopole",
+   "why": "For a subset $J$, shifting each selected lattice direction by $t$ gives $\\prod_{j\\in J}x_j$. Shifting by $t^{-1}$ gives the inverse monomial.",
+   "implicit": true
+  },
+  {
+   "from": "localization section",
+   "to": "p:gln-monopole",
+   "why": "With no matter, abelianization leaves one term per fixed lattice, weighted by the exterior power character divided by the tangent Euler class.",
+   "implicit": true
+  },
+  {
+   "from": "prop abelian coulomb branch coordinates",
+   "to": "p:abelian-remove-matter",
+   "why": "The monopoles generate both torus algebras over $\\mathcal O(T)$, so the images of the generators determine the pullback after removing matter.",
+   "implicit": true
+  },
+  {
+   "from": "d:hyperplanes",
+   "to": "p:local-geom",
+   "why": "A root character equal to one selects a larger centralizer. A matter character equal to one selects the weight spaces to retain.",
+   "implicit": true
+  },
+  {
+   "from": "punctured-divisors",
+   "to": "p:local-geom",
+   "why": "The neighborhood of a punctured hyperplane excludes every other hyperplane, so all their equations become invertible there.",
+   "implicit": true
+  },
+  {
+   "from": "pure gauge theory coordinates",
+   "to": "p:local-geom",
+   "why": "For the group with roots $\\pm\\alpha$ and no matter, the extra fraction $(x^{\\alpha^\\vee}-1)/(y^\\alpha-1)$ supplies the coordinate at a root collision."
+  },
+  {
+   "from": "prop abelian coulomb branch coordinates",
+   "to": "p:local-geom",
+   "why": "Gives coordinates on the matter hyperplane model"
+  },
+  {
+   "from": "prop abelian coulomb branch coordinates",
+   "to": "prop deformed abelian coulomb branch coordinates",
+   "why": "The undeformed relations are modified by the weights of <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi mathvariant=\"bold\">T</mi><mi>F</mi></msub></mrow><annotation encoding=\"application/x-tex\">\\mathbf T_F</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.8361em;vertical-align:-0.15em;\"></span><span class=\"mord\"><span class=\"mord mathbf\">T</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3283em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\" style=\"margin-right:0.1389em;\">F</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span></span></span></span></span>"
+  },
+  {
+   "from": "cite:BFN-4iii",
+   "to": "prop deformed abelian coulomb branch coordinates",
+   "why": "The homology calculation uses the joint gauge and flavor weight. In K-theory the corresponding Euler factor is $1-a^{-\\zeta}y^{-\\xi}$."
+  },
+  {
+   "from": "deformed-coulomb",
+   "to": "prop deformed abelian coulomb branch coordinates",
+   "why": "The flavor torus acts on sections and fixes the Grassmannian. Its characters enlarge the coefficient ring while the gauge coweights still index the generators.",
+   "implicit": true
+  },
+  {
+   "from": "d:coulomb",
+   "to": "ex:pure-abelian",
+   "why": "For $G=GL_1$ and $N=0$, the defining K-theory reduces to that of the affine Grassmannian, with one point per integer.",
+   "implicit": true
+  },
+  {
+   "from": "prop abelian coulomb branch coordinates",
+   "to": "ex:(1)-(1)",
+   "why": "Gives the relations between the <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>r</mi><mrow><mi>i</mi><mo separator=\"true\">,</mo><mi>j</mi></mrow></msub></mrow><annotation encoding=\"application/x-tex\">r_{i,j}</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.7167em;vertical-align:-0.2861em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.0278em;\">r</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3117em;\"><span style=\"top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathnormal mtight\">i</span><span class=\"mpunct mtight\">,</span><span class=\"mord mathnormal mtight\" style=\"margin-right:0.0572em;\">j</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.2861em;\"><span></span></span></span></span></span></span></span></span></span></span>"
+  },
+  {
+   "from": "prop abelian coulomb branch coordinates",
+   "to": "ex:[1]-(1)",
+   "why": "Gives the relations between the <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>r</mi><mi>λ</mi></msub></mrow><annotation encoding=\"application/x-tex\">r_\\lambda</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.5806em;vertical-align:-0.15em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.0278em;\">r</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3361em;\"><span style=\"top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\">λ</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span></span></span></span></span>",
+   "implicit": true
+  },
+  {
+   "from": "cite:BFM-3.8",
+   "to": "ex:gl2",
+   "why": "The cited calculation treats SL₂ and PGL₂. Proposition 2.5 of the paper gives the GL₂ presentation used in this example."
+  },
+  {
+   "from": "p:abelianize",
+   "to": "ex:gl2",
+   "why": "For $GL_2$, placing $-1$ first gives denominator $1-y_1/y_2$ in the fixed point formula. Placing it second gives $1-y_2/y_1$."
+  },
+  {
+   "from": "p:invert",
+   "to": "removing framing",
+   "why": "The central cocharacter has weights zero on internal arrows and one on framing arrows, so inverting $r_{\\mathbf 1}$ retains precisely $N_B$."
+  },
+  {
+   "from": "deformed-coulomb",
+   "to": "removing framing",
+   "why": "The deformed branch is the fibre at $a$. Specializing the localization for the whole flavour family therefore removes the framing at each $a$.",
+   "implicit": true
+  },
+  {
+   "from": "p:abelianize",
+   "to": "p:Pn-class",
+   "why": "The fixed point formula assigns one summand to each possible position of the entry $-1$ at vertex $i$."
+  },
+  {
+   "from": "p:gln-monopole",
+   "to": "p:Pn-class",
+   "why": "For a coordinate line $\\alpha$, the subspace formula puts one factor $1-y_{i,\\alpha}/y_{i,\\beta}$ in the denominator for each $\\beta\\ne\\alpha$."
+  },
+  {
+   "from": "p:abelian-remove-matter",
+   "to": "p:Pn-class",
+   "why": "At each fixed point the torus formula contributes $1-w^{-1}$ to the numerator for every matter weight $w$ pairing to $-1$."
+  },
+  {
+   "from": "prop deformed abelian coulomb branch coordinates",
+   "to": "p:Pn-class",
+   "why": "Including the flavour action changes the framing weight from $y$ to $y/a$, so its Euler factor becomes $1-a/y$."
+  },
+  {
+   "from": "removing framing",
+   "to": "p:Pn-class",
+   "why": "Restricting the framed monopole to the unframed branch preserves its abelianized formula, including the red factors."
+  },
+  {
+   "from": "def:1.1",
+   "to": "d:u-variable",
+   "why": "The three exclusions defining $T_O$ keep every numerator and denominator factor of each $u$ finite and nonzero.",
+   "implicit": true
+  },
+  {
+   "from": "ab coordinates xs and ys",
+   "to": "d:u-variable",
+   "why": "The cocharacter $-e_{i,\\alpha}$ supplies $x_{i,\\alpha}^{-1}$ on the dual torus, while the gauge weights supply the ratios of $y$ coordinates.",
+   "implicit": true
+  },
+  {
+   "from": "p:Pn-class",
+   "to": "d:u-variable",
+   "why": "<span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>u</mi><mrow><mi>i</mi><mo separator=\"true\">,</mo><mi>α</mi></mrow></msub></mrow><annotation encoding=\"application/x-tex\">u_{i,\\alpha}</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.7167em;vertical-align:-0.2861em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\">u</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3117em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathnormal mtight\">i</span><span class=\"mpunct mtight\">,</span><span class=\"mord mathnormal mtight\" style=\"margin-right:0.0037em;\">α</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.2861em;\"><span></span></span></span></span></span></span></span></span></span></span> is defined as one summand of the formula"
+  },
+  {
+   "from": "p:abelianize",
+   "to": "p:111",
+   "why": "The orbit of $\\mathbf 1$ is a point. With no tangent weights or negative matter pairings, the formula leaves only $\\prod_{i,\\alpha}x_{i,\\alpha}$."
+  },
+  {
+   "from": "d:u-variable",
+   "to": "p:u-coord",
+   "why": "Since $ux$ is a unit on the base $T_O$, the Laurent rings in $x$ and in $u$ over that base coincide."
+  },
+  {
+   "from": "p:local-geom",
+   "to": "p:u-coord",
+   "why": "Off the root and arrow hyperplanes the ordered unframed space is a product with $T^\\vee$. Inverting $\\Delta_F$ then restricts it to $T_O$."
+  },
+  {
+   "from": "removing framing",
+   "to": "p:u-coord",
+   "why": "Removing $r_{\\mathbf 1}=0$ identifies the framed space with the unframed branch and deletes no points over $T_O$."
+  },
+  {
+   "from": "weyl-unfolding",
+   "to": "p:u-coord",
+   "why": "Pulling back from $T/W$ to $T$ orders the points, so the functions on the open set include individual coordinates $x_{i,\\alpha},y_{i,\\alpha}$.",
+   "implicit": true
+  },
+  {
+   "from": "def:1.1",
+   "to": "cylindrical model",
+   "why": "The transversality test covers coincidences within one label, across an arrow and between a black point and a matching red parameter.",
+   "implicit": true
+  },
+  {
+   "from": "cylindrical-correspondence",
+   "to": "cylindrical model",
+   "why": "At each vertex the unordered values of $y$ trace a smooth covering curve, simply ramified at transverse collisions within that label.",
+   "implicit": true
+  },
+  {
+   "from": "removing framing",
+   "to": "cylindrical model",
+   "why": "In the one-point model $r_1u=1-a/y$. Removing the framing requires $r_1\\ne0$, so $u$ vanishes at $y=a$."
+  },
+  {
+   "from": "p:u-coord",
+   "to": "cylindrical model",
+   "why": "Over $T_O$ the invertible coordinates $u,y$ determine the lift before any extension across the collision hyperplanes."
+  },
+  {
+   "from": "lifts-over-TO",
+   "to": "cylindrical model",
+   "why": "A nonvanishing holomorphic function on $S_O$ specifies a unique lift over $C_O$, leaving only extension across isolated collisions.",
+   "implicit": true
+  },
+  {
+   "from": "p:local-geom",
+   "to": "cylindrical model",
+   "why": "Near a single collision the local chart separates the one or two affected black points from the remaining torus factors."
+  },
+  {
+   "from": "d:u-variable",
+   "to": "cylindrical model",
+   "why": "Passing to the small quiver omits only factors that stay finite and nonzero near the collision, preserving every zero and pole order."
+  },
+  {
+   "from": "weyl-unfolding",
+   "to": "cylindrical model",
+   "why": "The quotient description lets us order the coordinates on a cover and descend an equivariant lift by forgetting the ordering.",
+   "implicit": true
+  },
+  {
+   "from": "ex:pure-abelian",
+   "to": "cylindrical model",
+   "why": "Each unaffected point allows any nowhere vanishing holomorphic function $x$ on its sheet. The local coordinate $u^\\prime=x^{-1}$ then satisfies condition (0)."
+  },
+  {
+   "from": "ex:(1)-(1)",
+   "to": "cylindrical model",
+   "why": "For an arrow $(j)\\to(i)$ the product $u_iu_j=z(1-y_j/y_i)$ has a simple zero at a transverse collision, so exactly one factor vanishes."
+  },
+  {
+   "from": "ex:[1]-(1)",
+   "to": "cylindrical model",
+   "why": "On the unframed chart $p\\ne0$, the formula $u=q=(1-a/y)/p$ gives a simple zero where the curve crosses $y=a$ transversely."
+  },
+  {
+   "from": "ex:gl2",
+   "to": "cylindrical model",
+   "why": "At a transverse root collision, $y_1-y_2$ vanishes simply on the double cover, giving the individual $u$ coordinates simple poles."
+  },
+  {
+   "from": "fig:KLRW",
+   "to": "taut strands at zero",
+   "why": "With both parameters zero, dots slide freely and every bigon either disappears or makes the whole diagram zero."
+  },
+  {
+   "from": "taut strands diagram",
+   "to": "taut strands at zero",
+   "why": "Each basis vector records a diagram without bigons up to isotopy and triple-point moves, with one dot count per black strand.",
+   "implicit": true
+  },
+  {
+   "from": "unstated:klrw-independence",
+   "to": "taut strands at zero",
+   "why": "Needed for the isomorphism, beside the spanning that the proof shows",
+   "implicit": true
+  },
+  {
+   "from": "fig:KLRW",
+   "to": "lm: KLRW composition hbar eta all zero",
+   "why": "At $\\hbar=\\eta=0$ a bigon kills the product for equal black labels, adjacent black labels or matching black and red labels."
+  },
+  {
+   "from": "taut strands at zero",
+   "to": "lm: KLRW composition hbar eta all zero",
+   "why": "If no removed bigon kills the product, the straightened diagram with the summed weights is a basis vector and hence nonzero.",
+   "implicit": true
+  },
+  {
+   "from": "taut strands diagram",
+   "to": "stage2:KRLW has basis",
+   "why": "The nonnegative weight on each black strand specifies how many dots to place on a representative of the taut class.",
+   "implicit": true
+  },
+  {
+   "from": "fig:KLRW",
+   "to": "stage2:KRLW has basis",
+   "why": "At $\\hbar=0$ braid moves and dot slides preserve the morphism, while the bigon relations still give polynomial coefficients in $\\eta$."
+  },
+  {
+   "from": "unstated:klrw-independence",
+   "to": "stage2:KRLW has basis",
+   "why": "Needed for the isomorphism, beside the spanning that the proof shows",
+   "implicit": true
+  },
+  {
+   "from": "taut strands diagram",
+   "to": "elementary-diagrams",
+   "why": "Elementary diagrams are particular weighted taut diagrams",
+   "implicit": true
+  },
+  {
+   "from": "elementary-diagrams",
+   "to": "free-elementary-category",
+   "why": "Each step of a chain is a vertical diagram with one dot or an undotted diagram with at most one crossing.",
+   "implicit": true
+  },
+  {
+   "from": "points-configurations",
+   "to": "free-elementary-category",
+   "why": "With red points fixed, each intermediate black configuration specifies where one elementary diagram ends and the next begins.",
+   "implicit": true
+  },
+  {
+   "from": "points-configurations",
+   "to": "taut strands diagram",
+   "why": "The two black configurations prescribe the labelled endpoints, and the fixed red points prescribe the vertical strands to include when testing for bigons.",
+   "implicit": true
+  },
+  {
+   "from": "stage2:KRLW has basis",
+   "to": "p: KLRW h=0 recog",
+   "why": "Identifies both Hom spaces with the span of diagrams",
+   "implicit": true
+  },
+  {
+   "from": "elementary-diagrams",
+   "to": "p: KLRW h=0 recog",
+   "why": "The hypothesis is checked on elementary diagrams",
+   "implicit": true
+  },
+  {
+   "from": "taut strands diagram",
+   "to": "p: KLRW h=0 recog",
+   "why": "Cutting a taut diagram leaves a taut stack of two pieces. Hypothesis (2) makes the two products agree when we rejoin them.",
+   "implicit": true
+  },
+  {
+   "from": "fig:KLRW",
+   "to": "composition-preserves-filtration",
+   "why": "Stacking adds the crossing counts of equally labelled black strands, and applying a local relation to straighten the stack never increases that count.",
+   "implicit": true
+  },
+  {
+   "from": "fig:KLRW",
+   "to": "lm:GrKLRW",
+   "why": "Every correction to a dot slide or braid loses one equal-label crossing, so it vanishes in the quotient of the original degree."
+  },
+  {
+   "from": "unstated:klrw-independence",
+   "to": "lm:GrKLRW",
+   "why": "Makes <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi mathvariant=\"normal\">Φ</mi><mi>k</mi></msub></mrow><annotation encoding=\"application/x-tex\">\\Phi_k</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.8333em;vertical-align:-0.15em;\"></span><span class=\"mord\"><span class=\"mord\">Φ</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3361em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\" style=\"margin-right:0.0315em;\">k</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span></span></span></span></span> independent of the chosen decomposition",
+   "implicit": true
+  },
+  {
+   "from": "taut strands diagram",
+   "to": "lm:GrKLRW",
+   "why": "Isotopy and triple-point moves preserve every pair’s crossing count, so each weighted taut class indexes a vector in one definite degree.",
+   "implicit": true
+  },
+  {
+   "from": "fig:KLRW",
+   "to": "lm: short-cut",
+   "why": "After adding a crossing, the bigon relations turn each braid comparison into a dot slide across two equally labelled black strands."
+  },
+  {
+   "from": "free-elementary-category",
+   "to": "lm: short-cut",
+   "why": "The free category lets us assign images to elementary diagrams and compose them before checking the two exceptional braid relations.",
+   "implicit": true
+  },
+  {
+   "from": "fig:braid-with-red-proof",
+   "to": "lm: short-cut",
+   "why": "Replacing the two red bigons by dots gives relation (g) multiplied by $\\eta$, with a common crossing that can be cancelled by hypothesis."
+  },
+  {
+   "from": "fig:braid-iji-proof",
+   "to": "lm: short-cut",
+   "why": "The two dots on $(j)$ cancel after sliding, leaving the dot relation on the two $(i)$ strands and the added cancellable crossing."
+  },
+  {
+   "from": "lm: filtered isom",
+   "to": "p: KLRW recog",
+   "why": "A graded isomorphism of filtered Hom spaces is an isomorphism"
+  },
+  {
+   "from": "composition-preserves-filtration",
+   "to": "p: KLRW recog",
+   "why": "The bound on composition lets products pass to successive quotients, so the graded comparison can respect composition on the diagram side.",
+   "implicit": true
+  },
+  {
+   "from": "lm:GrKLRW",
+   "to": "p: KLRW recog",
+   "why": "Identifies the graded pieces of KLRW with spans of diagrams",
+   "implicit": true
+  },
+  {
+   "from": "points-configurations",
+   "to": "lagrangian-Tc",
+   "why": "Each black point fixes the angle of a $y$ ray. Distinct angles keep these rays apart and away from the red points.",
+   "implicit": true
+  },
+  {
+   "from": "positive-intersection",
+   "to": "lm: obvious-disk-1",
+   "why": "Gives at most one intersection for each pair of lifts",
+   "implicit": true
+  },
+  {
+   "from": "lm: obvious-disk-1",
+   "to": "lm:baby-comparison-1",
+   "why": "Gives the unique triangle for a pair of intersection points"
+  },
+  {
+   "from": "lm:baby-comparison-1",
+   "to": "lm:baby-comparison-1.5",
+   "why": "The statement is the product of two copies"
+  },
+  {
+   "from": "lm:baby-comparison-1.5",
+   "to": "lm:baby comparison 2",
+   "why": "Before deleting the diagonal, the two strand classes distinguish the intersections and each input pair determines just one candidate triangle."
+  },
+  {
+   "from": "lm: bigon-and-diagonal",
+   "to": "lm:baby comparison 2",
+   "why": "The candidate triangle survives deletion of the diagonal exactly when the concatenated strands form no bigon."
+  },
+  {
+   "from": "lm:baby-comparison-1.5",
+   "to": "lm: bigon-and-diagonal",
+   "why": "Assigns the diagrams <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding=\"application/x-tex\">D_{ij}</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.9694em;vertical-align:-0.2861em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.0278em;\">D</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3117em;\"><span style=\"top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathnormal mtight\" style=\"margin-right:0.0572em;\">ij</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.2861em;\"><span></span></span></span></span></span></span></span></span></span></span> to the points <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding=\"application/x-tex\">p_{ij}</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.7167em;vertical-align:-0.2861em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\">p</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3117em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathnormal mtight\" style=\"margin-right:0.0572em;\">ij</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.2861em;\"><span></span></span></span></span></span></span></span></span></span></span>",
+   "implicit": true
+  },
+  {
+   "from": "fig:enter-label",
+   "to": "lm: bigon-and-diagonal",
+   "why": "Both pairs of triangles overlap, but only in panel (a) do the two coordinate maps agree at the same disk point."
+  },
+  {
+   "from": "std:contraction-mapping",
+   "to": "lm: bigon-and-diagonal",
+   "why": "In the authors’ nested example, shrinking the larger triangle onto the smaller fixes a point where the maps agree. The general proof uses winding."
+  },
+  {
+   "from": "std:argument-principle",
+   "to": "lm: bigon-and-diagonal",
+   "why": "The boundary winding of the difference of two lifted maps counts their coincidences inside the disk, with multiplicity."
+  },
+  {
+   "from": "lm: bigon-and-diagonal",
+   "to": "lm:bigon-with-red",
+   "why": "The same lifting argument reduces to the plane"
+  },
+  {
+   "from": "fig:bigon-with-red",
+   "to": "lm:bigon-with-red",
+   "why": "The black strand crosses the red line and returns. The corresponding triangle contains the puncture $a$."
+  },
+  {
+   "from": "lm:baby-comparison-1",
+   "to": "lm:bigon-with-red",
+   "why": "Lift the input strands end to end and straighten each separately. A bigon occurs when both cross the same red lift.",
+   "implicit": true
+  },
+  {
+   "from": "lm:baby comparison 2",
+   "to": "lm:baby comparison 2.5",
+   "why": "Applies after lifting configurations to ordered pairs"
+  },
+  {
+   "from": "lagrangian-Tc",
+   "to": "p:intersection as diagram",
+   "why": "Each black point contributes a pair of rays. Wrapping them gives the base and fibre intersections used to label a strand.",
+   "implicit": true
+  },
+  {
+   "from": "taut strands diagram",
+   "to": "p:intersection as diagram",
+   "why": "Defines the diagrams assigned to intersection points",
+   "implicit": true
+  },
+  {
+   "from": "lm:baby-comparison-1",
+   "to": "p:intersection as diagram",
+   "why": "For positively ordered curves in one cylinder, the winding identifies at most one intersection. Clockwise fibre turns give the dots.",
+   "implicit": true
+  },
+  {
+   "from": "lm:baby comparison 2.5",
+   "to": "p:intersection as diagram",
+   "why": "For two equal labels, following the strands recovers the endpoint matching even after the quotient forgets the ordering.",
+   "implicit": true
+  },
+  {
+   "from": "fig:wrap-T",
+   "to": "p:intersection as diagram",
+   "why": "The marked intersections show how positive wrapping allows turns in both directions in $y$ but only clockwise turns or zero in $u$."
+  },
+  {
+   "from": "cylindrical model",
+   "to": "disk calculation in maximally punctured case",
+   "why": "With both divisors removed, the cover of the disk is unramified and splits into sheets carrying separate $y$ and $u$ maps."
+  },
+  {
+   "from": "trivialization-intro",
+   "to": "disk calculation in maximally punctured case",
+   "why": "The coordinates $(u,y)$ identify the complement of both divisors with a product of cylinders subject to the forbidden equalities, modulo $W$.",
+   "implicit": true
+  },
+  {
+   "from": "p:intersection as diagram",
+   "to": "disk calculation in maximally punctured case",
+   "why": "Once the windings and dot counts have been added along the matched strands, the resulting diagram determines the only possible output point.",
+   "implicit": true
+  },
+  {
+   "from": "lm: obvious-disk-1",
+   "to": "disk calculation in maximally punctured case",
+   "why": "Each cylinder has exactly one triangle for the prescribed inputs. Using the same three marks combines them into one candidate disk."
+  },
+  {
+   "from": "lm: bigon-and-diagonal",
+   "to": "disk calculation in maximally punctured case",
+   "why": "For equal labels or labels joined by an arrow, a bigon forces two base coordinates to coincide on a deleted diagonal."
+  },
+  {
+   "from": "lm:bigon-with-red",
+   "to": "disk calculation in maximally punctured case",
+   "why": "A bigon with a red strand of the same label forces the base triangle through the deleted red point."
+  },
+  {
+   "from": "p:intersection as diagram",
+   "to": "thm:stage1",
+   "why": "Each wrapping in the standard sequence labels distinct intersections by distinct weighted taut diagrams. Every diagram eventually occurs."
+  },
+  {
+   "from": "positive-intersection",
+   "to": "thm:stage1",
+   "why": "Positive intersections have degree zero in each factor, so the differential of degree one must vanish on every generator.",
+   "implicit": true
+  },
+  {
+   "from": "disk calculation in maximally punctured case",
+   "to": "thm:stage1",
+   "why": "Matches continuation maps and composition with diagrams"
+  },
+  {
+   "from": "taut strands at zero",
+   "to": "thm:stage1",
+   "why": "At $\\eta=\\hbar=0$ the weighted taut diagrams form a basis of each KLRW morphism space, matching the basis obtained by wrapping."
+  },
+  {
+   "from": "lm: KLRW composition hbar eta all zero",
+   "to": "thm:stage1",
+   "why": "At $\\eta=\\hbar=0$ the diagram product and the triangle count exclude the same three kinds of bigon and otherwise give the straightened diagram."
+  },
+  {
+   "from": "cofinality-comparison",
+   "to": "thm:stage1",
+   "why": "Allows symmetric product wrappings to compute wrapped Floer cohomology",
+   "implicit": true
+  },
+  {
+   "from": "cite:GPS2",
+   "to": "thm:stage1",
+   "why": "Comparing the prescribed wrappings with the usual wrapped category requires cofinality among positive isotopies and agreement of the separate stops with the stop for $\\mathcal W$.",
+   "implicit": true
+  },
+  {
+   "from": "liouville-comparison",
+   "to": "cofinality-comparison",
+   "why": "The two Liouville structures agree where the Lagrangians lie",
+   "implicit": true
+  },
+  {
+   "from": "cite:GPS2",
+   "to": "cofinality-comparison",
+   "why": "A divergent integral of minimum positive contact speed implies cofinality. Both structures give the same test when $|f|\\ge\\epsilon>0$ throughout the family."
+  },
+  {
+   "from": "p:111",
+   "to": "s:grading",
+   "why": "On the open set the monopole operator $f_0$ is the product of the $x$ coordinates. Its winding, after correction, gives the $q$-grading."
+  },
+  {
+   "from": "d:u-variable",
+   "to": "s:grading",
+   "why": "Solving for each $x$ in terms of $u,y$ separates the contributions of fibre turns and base crossings to the winding of $f_0$.",
+   "implicit": true
+  },
+  {
+   "from": "disk calculation in maximally punctured case",
+   "to": "p:stage2, taut composition",
+   "why": "A taut stack has no forbidden bigons, so the product off both divisors already gives the concatenation with the weights added."
+  },
+  {
+   "from": "lm: obvious-disk-1",
+   "to": "p:stage2, taut composition",
+   "why": "Once both divisors are avoided, the two inputs determine a unique triangle in each base and fibre cylinder."
+  },
+  {
+   "from": "cylindrical model",
+   "to": "p:stage2, taut composition",
+   "why": "With no branch points or matter intersections, the lifting theorem keeps every fibre coordinate finite and nonzero throughout the triangle.",
+   "implicit": true
+  },
+  {
+   "from": "p:stage2, taut composition",
+   "to": "stage2:continuation map",
+   "why": "The identity diagram followed by a taut diagram is taut",
+   "implicit": true
+  },
+  {
+   "from": "p:intersection as diagram",
+   "to": "c: stage2, Fuk has basis",
+   "why": "Each intersection labels a distinct weighted taut diagram, and enough wrapping realises every diagram in the proposed basis."
+  },
+  {
+   "from": "stage2:continuation map",
+   "to": "c: stage2, Fuk has basis",
+   "why": "The continuation maps match these bases"
+  },
+  {
+   "from": "cofinality-comparison",
+   "to": "c: stage2, Fuk has basis",
+   "why": "The chosen wrappings must be cofinal in <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi mathvariant=\"script\">Y</mi><mi>o</mi></msub></mrow><annotation encoding=\"application/x-tex\">\\mathcal Y_o</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.8333em;vertical-align:-0.15em;\"></span><span class=\"mord\"><span class=\"mord mathcal\" style=\"margin-right:0.0822em;\">Y</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.1514em;\"><span style=\"top:-2.55em;margin-left:-0.0822em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\">o</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span></span></span></span></span>",
+   "implicit": true
+  },
+  {
+   "from": "fig:KLRW",
+   "to": "s: bigon relation",
+   "why": "Relations (a) to (c) predict the three bigon products to check by counting triangles, including which strand gets each dot.",
+   "implicit": true
+  },
+  {
+   "from": "lm: bigon-and-diagonal",
+   "to": "s: bigon relation",
+   "why": "A bigon forces the two base coordinates to coincide. For equal labels that point lies on the removed root divisor."
+  },
+  {
+   "from": "cylindrical model intro",
+   "to": "s: bigon relation",
+   "why": "At a transverse meeting with a matching red point, the lifting theorem forces a simple fibre zero on the black strand."
+  },
+  {
+   "from": "fig:bigon-red-black-proof",
+   "to": "s: bigon relation",
+   "why": "The base triangle covers the red point once. The fibre boundary winds once around zero, adding a dot to the output."
+  },
+  {
+   "from": "fig:bigon-ij",
+   "to": "s: bigon relation",
+   "why": "The drawn triangle assigns the fibre zero to the head of the arrow. Choosing the tail instead gives the other dotted output."
+  },
+  {
+   "from": "std:contraction-mapping",
+   "to": "s: bigon relation",
+   "why": "In Figure 9 the larger triangle maps contractively into the smaller. Its unique fixed point locates the collision of the two sheets."
+  },
+  {
+   "from": "p:intersection as diagram",
+   "to": "s: bigon relation",
+   "why": "One extra clockwise turn in the output fibre coordinate means one more dot on that strand.",
+   "implicit": true
+  },
+  {
+   "from": "stage2:KRLW has basis",
+   "to": "thm:stage2",
+   "why": "At ℏ = 0 every KLRW morphism has a unique expansion in weighted taut diagrams with coefficients in ℂ[η]."
+  },
+  {
+   "from": "c: stage2, Fuk has basis",
+   "to": "thm:stage2",
+   "why": "At ℏ = 0 weighted taut diagrams freely generate both Floer and KLRW morphisms over ℂ[η]. Matching the bases gives a linear bijection."
+  },
+  {
+   "from": "p:stage2, taut composition",
+   "to": "thm:stage2",
+   "why": "For a taut stack the unique triangle gives the concatenation with coefficient one, exactly as in KLRW."
+  },
+  {
+   "from": "elementary-diagrams",
+   "to": "thm:stage2",
+   "why": "Each elementary diagram has at most one crossing. If two form a bigon, removing it uses both crossings.",
+   "implicit": true
+  },
+  {
+   "from": "s: bigon relation",
+   "to": "thm:stage2",
+   "why": "The triangle counts reproduce all three bigon relations, including η times the head dot minus η times the tail dot for an arrow."
+  },
+  {
+   "from": "lm:baby-comparison-1.5",
+   "to": "thm:stage2",
+   "why": "For distinct unjoined black labels the diagonal is allowed, so the unique triangle in two cylinders removes the bigon without adding dots."
+  },
+  {
+   "from": "p: KLRW h=0 recog",
+   "to": "thm:stage2",
+   "why": "Once compositions agree on taut stacks and on elementary pairs, associativity forces agreement on all weighted taut diagrams."
+  },
+  {
+   "from": "taut strands diagram",
+   "to": "crossing-filtration",
+   "why": "The filtration groups weighted taut diagrams by how often black strands of the same label cross.",
+   "implicit": true
+  },
+  {
+   "from": "crossing-filtration",
+   "to": "p:resolve-crossing",
+   "why": "The bounds count crossings separately at each vertex, so the product must satisfy one inequality for each label.",
+   "implicit": true
+  },
+  {
+   "from": "p:intersection as diagram",
+   "to": "p:resolve-crossing",
+   "why": "The diagrams of the three intersection points specify which crossings to count at the two inputs and the output.",
+   "implicit": true
+  },
+  {
+   "from": "lm: bigon-and-diagonal",
+   "to": "p:resolve-crossing",
+   "why": "A bigon forces a diagonal intersection for two strands. The general bound counts lost crossings using intersections with each root divisor.",
+   "implicit": true
+  },
+  {
+   "from": "p:resolve-crossing",
+   "to": "c:GrHW",
+   "why": "Continuation multiplies by a diagram with no crossings, so the product bound prevents the crossing count from increasing."
+  },
+  {
+   "from": "p:intersection as diagram",
+   "to": "c:GrHW",
+   "why": "Gives the basis indexed by diagrams"
+  },
+  {
+   "from": "stage2:continuation map",
+   "to": "c:GrHW",
+   "why": "At unchanged crossing number, triangles avoid the root divisor. Composing with the identity then returns the same diagram with coefficient one.",
+   "implicit": true
+  },
+  {
+   "from": "cofinality-comparison",
+   "to": "c:GrHW",
+   "why": "The chosen wrappings must be cofinal in the full space",
+   "implicit": true
+  },
+  {
+   "from": "c:GrHW",
+   "to": "stage 2: graded level",
+   "why": "Gives the graded Hom spaces on the Fukaya side"
+  },
+  {
+   "from": "lm:GrKLRW",
+   "to": "stage 2: graded level",
+   "why": "Gives the graded Hom spaces on the KLRW side"
+  },
+  {
+   "from": "thm:stage2",
+   "to": "stage 2: graded level",
+   "why": "Assuming transversality and gluing at the root divisor, graded products retain only triangles avoiding it. Theorem 7.1 computes their products at ℏ = 0."
+  },
+  {
+   "from": "p:resolve-crossing",
+   "to": "stage 2: graded level",
+   "why": "Only triangles preserving the total count of crossings of equally labelled black strands survive in the graded product. They avoid the root divisor.",
+   "implicit": true
+  },
+  {
+   "from": "composition-preserves-filtration",
+   "to": "stage 2: graded level",
+   "why": "Composing diagrams adds their filtration bounds, so composition passes to the graded quotients that we compare with Floer products.",
+   "implicit": true
+  },
+  {
+   "from": "taut strands diagram",
+   "to": "robust-diagram",
+   "why": "The paths up to isotopy and triple-point moves, together with each black strand’s weight, identify the diagram to follow through continuation.",
+   "implicit": true
+  },
+  {
+   "from": "robust-diagram",
+   "to": "l:lowest-filtrant",
+   "why": "Once all lower terms are excluded, continuation at either end leaves exactly the original diagram with coefficient one, as robustness requires.",
+   "implicit": true
+  },
+  {
+   "from": "s:grading",
+   "to": "l:lowest-filtrant",
+   "why": "Continuation has degree zero, so a possible correction must preserve both the $q$-degree and every vertex degree $q_i$."
+  },
+  {
+   "from": "p:resolve-crossing",
+   "to": "l:lowest-filtrant",
+   "why": "Continuation maps cannot raise the crossing number"
+  },
+  {
+   "from": "elementary-diagrams",
+   "to": "elementary-are-robust",
+   "why": "The statement concerns elementary diagrams",
+   "implicit": true
+  },
+  {
+   "from": "robust-diagram",
+   "to": "elementary-are-robust",
+   "why": "For an elementary diagram, robustness requires that changing either wrapping by continuation produce the same diagram alone, with coefficient one.",
+   "implicit": true
+  },
+  {
+   "from": "l:lowest-filtrant",
+   "to": "elementary-are-robust",
+   "why": "Applies to diagrams with vertical strands"
+  },
+  {
+   "from": "s:grading",
+   "to": "elementary-are-robust",
+   "why": "An elementary crossing of equally labelled black strands has degree $-1$. A continuation term without that crossing has only nonnegative contributions."
+  },
+  {
+   "from": "fig:KLRW",
+   "to": "s: klrw from disk 2",
+   "why": "Relations (f) and (g) specify which two dot placements to subtract on each strand to obtain $\\hbar$ times the resolution.",
+   "implicit": true
+  },
+  {
+   "from": "cylindrical model intro",
+   "to": "s: klrw from disk 2",
+   "why": "At a transverse collision of two roots of one label, the fibre map must have a simple pole at the ramification point.",
+   "implicit": true
+  },
+  {
+   "from": "s:grading",
+   "to": "s: klrw from disk 2",
+   "why": "After the crossing disappears, the vertex degrees force the resolved matching and $q$-degree zero excludes dots."
+  },
+  {
+   "from": "p:resolve-crossing",
+   "to": "s: klrw from disk 2",
+   "why": "The inputs have one crossing of equally labelled black strands and the resolution has none. The lost crossing counts one root intersection.",
+   "implicit": true
+  },
+  {
+   "from": "elementary-are-robust",
+   "to": "s: klrw from disk 2",
+   "why": "Makes compositions of elementary diagrams independent of wrapping",
+   "implicit": true
+  },
+  {
+   "from": "fig:ts",
+   "to": "s: klrw from disk 2",
+   "why": "For $t_1\\circ s$, corners $1,4$ carry the crossing and $5$ carries the dot, fixing the boundary data for the first count."
+  },
+  {
+   "from": "fig:st",
+   "to": "s: klrw from disk 2",
+   "why": "For $s\\circ t_2$, the dot moves to corner $4$ and the crossing to $2,5$, changing the boundary conditions for the second count."
+  },
+  {
+   "from": "fig:MSD",
+   "to": "s: klrw from disk 2",
+   "why": "The hexagon records how the covering disk splits as the branch value approaches a corner or an open boundary arc."
+  },
+  {
+   "from": "fig:associahedron",
+   "to": "s: klrw from disk 2",
+   "why": "The associahedron parametrizes six boundary marks up to disk automorphisms, so the covers and the $y$ maps can be compared there."
+  },
+  {
+   "from": "fig: embed to ms ",
+   "to": "s: klrw from disk 2",
+   "why": "For $t_1\\circ s$, the pentagon of $y$ maps misses the split $34|5612$, excluding an end on side $(25)$ of the hexagon."
+  },
+  {
+   "from": "fig:ms60tocy",
+   "to": "s: klrw from disk 2",
+   "why": "When a slit tip reaches another side, the disk splits at a node. The boundary labels identify which pair of corners splits off."
+  },
+  {
+   "from": "fig:ts-degen",
+   "to": "s: klrw from disk 2",
+   "why": "For $t_1\\circ s$ the $y$ family ends on $(36),(14)$ and the $u$ family on $(36),(25)$, so their order on $(36)$ matters."
+  },
+  {
+   "from": "fig:st-degen",
+   "to": "s: klrw from disk 2",
+   "why": "For $s\\circ t_2$ the families keep the same middle disks on $(36)$ but exchange the roles of $(14)$ and $(25)$.",
+   "implicit": true
+  },
+  {
+   "from": "fig:2-cases",
+   "to": "s: klrw from disk 2",
+   "why": "Moving the $y$ end past all the $u$ ends on $(36)$ exchanges which product has nonzero signed count while preserving their difference."
+  },
+  {
+   "from": "free-elementary-category",
+   "to": "main theorem",
+   "why": "Concatenation of elementary chains lets us define $\\psi$ by composing their Floer images before checking the KLRW relations."
+  },
+  {
+   "from": "elementary-are-robust",
+   "to": "main theorem",
+   "why": "Continuation preserves each elementary diagram without correction, so its intersection points at different wrappings give one class for the functor.",
+   "implicit": true
+  },
+  {
+   "from": "s: bigon relation",
+   "to": "main theorem",
+   "why": "At $\\hbar=0$ a matching red bigon gives $\\eta$ times a dot. For adjacent labels the two possible dots have opposite signs."
+  },
+  {
+   "from": "s: klrw from disk 2",
+   "to": "main theorem",
+   "why": "Assuming transversality and gluing, both dot differences give $\\pm\\hbar$ times the resolution with the same sign, fixing the crossing’s image under $\\psi$."
+  },
+  {
+   "from": "lm:baby-comparison-1.5",
+   "to": "main theorem",
+   "why": "For two noninteracting black labels, the two cylinders contribute independently. The unique triangle removes their bigon with coefficient one.",
+   "implicit": true
+  },
+  {
+   "from": "s:grading",
+   "to": "main theorem",
+   "why": "A bigon of equally labelled black strands has degree $-2$. Any root correction has at most one such crossing and degree at least $-1$.",
+   "implicit": true
+  },
+  {
+   "from": "lm:GrKLRW",
+   "to": "main theorem",
+   "why": "The graded diagram basis lets us compare dot polynomials separately. The nonzero bigon factor cannot kill any nonzero coefficient.",
+   "implicit": true
+  },
+  {
+   "from": "stage 2: graded level",
+   "to": "main theorem",
+   "why": "The graded comparison transfers cancellation of crossings with matching red or adjacent black strands to the leading terms of Floer products."
+  },
+  {
+   "from": "lm: short-cut",
+   "to": "main theorem",
+   "why": "Cancelling the extra crossing proves the two remaining braid relations, so the Floer image of a chain depends only on its KLRW class."
+  },
+  {
+   "from": "p:resolve-crossing",
+   "to": "main theorem",
+   "why": "At each vertex a triangle produces at most the combined input crossing count, giving the filtration bound needed for Floer composition.",
+   "implicit": true
+  },
+  {
+   "from": "c:GrHW",
+   "to": "main theorem",
+   "why": "The $k$th quotient of wrapped Floer cohomology has the required basis of weighted taut diagrams with $k$ crossings of equally labelled black strands."
+  },
+  {
+   "from": "p: KLRW recog",
+   "to": "main theorem",
+   "why": "The isomorphism on graded morphisms makes $\\psi$ an equivalence with the disk-count category $\\acal$ on the chosen Lagrangians, assuming transversality and gluing."
+  },
+  {
+   "from": "fig:KLRW",
+   "to": "main theorem",
+   "why": "The functor must carry the bigon, braid and dot relations of Figure 1 to equalities of Floer products, including their signs.",
+   "implicit": true
+  },
+  {
+   "from": "main theorem",
+   "to": "HMS",
+   "why": "Embeds the KLRW category in the <span class=\"gr-m\">Fukaya-Seidel</span> category"
+  },
+  {
+   "from": "cite:Webster-coherent",
+   "to": "HMS",
+   "why": "Identifies the endomorphism algebra with the KLRW algebra"
+  },
+  {
+   "from": "cite:Bezrukavnikov-Kaledin",
+   "to": "HMS",
+   "why": "On the resolved additive branch a tilting bundle lets one replace bounded coherent complexes by perfect modules over its endomorphism algebra."
+  },
+  {
+   "from": "unstated:compactness",
+   "to": "thm:stage2",
+   "why": "Needed for a composition that is associative, and holds if the first Lagrangian is wrapped far enough",
+   "implicit": true
+  },
+  {
+   "from": "unstated:compactness",
+   "to": "main theorem",
+   "why": "Needed for a composition that is associative, also for disks through the root divisor",
+   "implicit": true
+  },
+  {
+   "from": "unstated:gluing",
+   "to": "s: klrw from disk 2",
+   "why": "The signed count assumes transverse, oriented families and exactly one branch approaching each isolated broken disk, as in Remark 1.7a(1).",
+   "implicit": true
+  }
+ ],
+ "spine": [
+  {
+   "id": "trivialization-intro",
+   "says": "Coordinates <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mi>u</mi><mo separator=\"true\">,</mo><mi>y</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">(u,y)</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">u</span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.0359em;\">y</span><span class=\"mclose\">)</span></span></span></span></span> with <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"script\">W</mi><mo>=</mo><mo>∑</mo><msub><mi>u</mi><mrow><mi>i</mi><mo separator=\"true\">,</mo><mi>α</mi></mrow></msub></mrow><annotation encoding=\"application/x-tex\">\\mathcal W=\\sum u_{i,\\alpha}</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathcal\" style=\"margin-right:0.0822em;\">W</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:1.0361em;vertical-align:-0.2861em;\"></span><span class=\"mop op-symbol small-op\" style=\"position:relative;top:0em;\">∑</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\">u</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3117em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathnormal mtight\">i</span><span class=\"mpunct mtight\">,</span><span class=\"mord mathnormal mtight\" style=\"margin-right:0.0037em;\">α</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.2861em;\"><span></span></span></span></span></span></span></span></span></span></span> define the Lagrangians <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi mathvariant=\"script\">T</mi><mi>θ</mi></msub></mrow><annotation encoding=\"application/x-tex\">\\mathcal T_\\theta</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.8333em;vertical-align:-0.15em;\"></span><span class=\"mord\"><span class=\"mord mathcal\" style=\"margin-right:0.2542em;\">T</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3361em;\"><span style=\"top:-2.55em;margin-left:-0.2542em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\" style=\"margin-right:0.0278em;\">θ</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span></span></span></span>.</span>"
+  },
+  {
+   "id": "cylindrical model",
+   "says": "A disk transverse to the divisors is a branched cover with maps to <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msubsup><mi mathvariant=\"bold\">C</mi><mi>y</mi><mo>∗</mo></msubsup></mrow><annotation encoding=\"application/x-tex\">\\mathbf C^*_y</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:1.0718em;vertical-align:-0.3831em;\"></span><span class=\"mord\"><span class=\"mord mathbf\">C</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.6887em;\"><span style=\"top:-2.453em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\" style=\"margin-right:0.0359em;\">y</span></span></span><span style=\"top:-3.063em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mbin mtight\">∗</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3831em;\"><span></span></span></span></span></span></span></span></span></span> and </span><span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msubsup><mi mathvariant=\"bold\">P</mi><mi>u</mi><mn>1</mn></msubsup></mrow><annotation encoding=\"application/x-tex\">\\mathbf P^1_u</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:1.0611em;vertical-align:-0.247em;\"></span><span class=\"mord\"><span class=\"mord mathbf\">P</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8141em;\"><span style=\"top:-2.453em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\">u</span></span></span><span style=\"top:-3.063em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">1</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.247em;\"><span></span></span></span></span></span></span></span></span></span>.</span>"
+  },
+  {
+   "id": "p:intersection as diagram",
+   "says": "Distinct intersection points have distinct weighted taut diagrams, and each diagram occurs for some wrapping."
+  },
+  {
+   "id": "disk calculation in maximally punctured case",
+   "says": "With all divisors removed, a product is the straightened diagram, or zero if a listed bigon occurs."
+  },
+  {
+   "id": "s: bigon relation",
+   "says": "Triangles that meet the matter divisor once give the <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>η</mi></mrow><annotation encoding=\"application/x-tex\">\\eta</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.625em;vertical-align:-0.1944em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.0359em;\">η</span></span></span></span></span> terms of the bigon relations."
+  },
+  {
+   "id": "p: KLRW h=0 recog",
+   "says": "At <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">ℏ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\hbar=0</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6889em;\"></span><span class=\"mord\">ℏ</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">0</span></span></span></span>,</span> elementary diagrams and taut concatenations determine composition."
+  },
+  {
+   "id": "thm:stage2",
+   "says": "With only the root divisor removed, the KLRW category at <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">ℏ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\hbar=0</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6889em;\"></span><span class=\"mord\">ℏ</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">0</span></span></span></span></span> embeds."
+  },
+  {
+   "id": "p:resolve-crossing",
+   "says": "The crossing number of an output is at most the sum of those of the inputs."
+  },
+  {
+   "id": "c:GrHW",
+   "says": "The <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi></mrow><annotation encoding=\"application/x-tex\">k</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6944em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.0315em;\">k</span></span></span></span>-th</span> graded piece of <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>H</mi><mi>W</mi></mrow><annotation encoding=\"application/x-tex\">HW</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.0813em;\">H</span><span class=\"mord mathnormal\" style=\"margin-right:0.1389em;\">W</span></span></span></span></span> is free on the weighted taut diagrams with <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi></mrow><annotation encoding=\"application/x-tex\">k</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6944em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.0315em;\">k</span></span></span></span></span> crossings."
+  },
+  {
+   "id": "stage 2: graded level",
+   "says": "The associated graded categories of KLRW and of the Fukaya side are equivalent."
+  },
+  {
+   "id": "s: klrw from disk 2",
+   "says": "Disks through the root divisor give the relation <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>t</mi><mn>1</mn></msub><mi>s</mi><mo>−</mo><mi>s</mi><msub><mi>t</mi><mn>2</mn></msub><mo>=</mo><mi mathvariant=\"normal\">ℏ</mi><mo>⋅</mo><mrow><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">d</mi></mrow></mrow><annotation encoding=\"application/x-tex\">t_1s-st_2=\\hbar\\cdot\\mathrm{id}</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.7651em;vertical-align:-0.15em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\">t</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">1</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mord mathnormal\">s</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">−</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.7651em;vertical-align:-0.15em;\"></span><span class=\"mord mathnormal\">s</span><span class=\"mord\"><span class=\"mord mathnormal\">t</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6889em;\"></span><span class=\"mord\">ℏ</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">⋅</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6944em;\"></span><span class=\"mord\"><span class=\"mord mathrm\">id</span></span></span></span></span>.</span>"
+  },
+  {
+   "id": "lm: short-cut",
+   "says": "The braid relations follow from the others when certain crossings are not zero divisors."
+  },
+  {
+   "id": "p: KLRW recog",
+   "says": "A filtered functor from KLRW is an equivalence if it is one on associated graded categories."
+  },
+  {
+   "id": "main theorem",
+   "says": "If <span class=\"gr-m\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi mathvariant=\"script\">M</mi><mo>×</mo></msup><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">Γ</mi><mo separator=\"true\">,</mo><mover accent=\"true\"><mi>d</mi><mo>⃗</mo></mover><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\mathcal M^\\times(\\Gamma,\\vec d)</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:1.2274em;vertical-align:-0.25em;\"></span><span class=\"mord\"><span class=\"mord mathcal\">M</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.7713em;\"><span style=\"top:-3.063em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mbin mtight\">×</span></span></span></span></span></span></span></span><span class=\"mopen\">(</span><span class=\"mord\">Γ</span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord katex-accent\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.9774em;\"><span style=\"top:-3em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"mord mathnormal\">d</span></span><span style=\"top:-3.2634em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"accent-body\" style=\"left:-0.0688em;\"><span class=\"katex-overlay\" style=\"height:0.714em;width:0.471em;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"0.471em\" height=\"0.714em\" style=\"width:0.471em\" viewBox=\"0 0 471 714\" preserveAspectRatio=\"xMinYMin\"><path d=\"M377 20c0-5.333 1.833-10 5.5-14S391 0 397 0c4.667 0 8.667 1.667 12 5\n3.333 2.667 6.667 9 10 19 6.667 24.667 20.333 43.667 41 57 7.333 4.667 11\n10.667 11 18 0 6-1 10-3 12s-6.667 5-14 9c-28.667 14.667-53.667 35.667-75 63\n-1.333 1.333-3.167 3.5-5.5 6.5s-4 4.833-5 5.5c-1 .667-2.5 1.333-4.5 2s-4.333 1\n-7 1c-4.667 0-9.167-1.833-13.5-5.5S337 184 337 178c0-12.667 15.667-32.333 47-59\nH213l-171-1c-8.667-6-13-12.333-13-19 0-4.667 4.333-11.333 13-20h359\nc-16-25.333-24-45-24-59z\"/></svg></span></span></span></span></span></span></span><span class=\"mclose\">)</span></span></span></span></span> is smooth, KLRW embeds in the <span class=\"gr-m\">Fukaya-Seidel</span> category."
+  }
+ ]
+}

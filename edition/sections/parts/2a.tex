@@ -1,0 +1,513 @@
+\section{Review of 3d N=4 Coulomb branches} \label{s:general-CB}
+
+\psg{2-1}
+Let $G$ be a complex reductive group and $N$ a finite dimensional representation of $G$. Physicists associate to these data a 3d N=4 gauge theory, which has
+two moduli spaces called the ``Higgs branch'' and the ``Coulomb branch''. Braverman, Finkelberg and Nakajima \cite{BFN} gave the Coulomb
+branch a mathematical definition, which makes it an affine algebraic variety. There are two versions, the additive one $\ACB(G,N)$ and the multiplicative one $\MCB(G,N)$. Let $T\In G$ be a
+maximal torus, $\tfrak$ its Lie algebra and $W$ the Weyl group. Each version carries a map:
+$$ \mu^+: \ACB(G,N) \to \tfrak/W, \qquad  \mu: \MCB(G,N) \to T/W. $$
+
+\psg{2-2}
+The main results of this article concern Floer theory in multiplicative Coulomb branches. This section recalls their geometry from the literature. The results
+are used in the following places, most of them in Section~\ref{s:MCB-quiver}.
+\begin{itemize}
+\item Propositions~\ref{p:abelianize} and \ref{p:gln-monopole} express monopole operators in coordinates $x,y$ on $T^\vee\times T$. They give the formula for the superpotential
+$\mathcal W$ (Proposition~\ref{p:Pn-class}) and the definition of the coordinates $u$ (Definition~\ref{d:u-variable}).
+\item Proposition~\ref{p:abelian-remove-matter} describes the effect of a summand of $N$ on these formulas. With this, monopole operators of a torus are written in the coordinates $x,y$ in Section 3.2.
+\item Proposition~\ref{p:invert} removes the framing (Proposition~\ref{removing framing}).
+\item Propositions~\ref{prop abelian coulomb branch coordinates} and \ref{pure gauge theory coordinates} describe $\MCB(G,N)$ near a generic point of one hyperplane
+(Proposition~\ref{p:local-geom}).
+\end{itemize}
+
+\psg{2-3}
+The articles \cite{BFN}, \cite{BFN-slice} and \cite{KWWY22} state most of these results for the additive version, in equivariant Borel--Moore homology. In the multiplicative
+version equivariant K-theory replaces homology, and the factor $1-y^{-\xi}$ replaces the Euler class $\xi$ of a weight $\xi$. We give the arguments in K-theory. One case accompanies the whole
+section: the group $\C^*$ with its representation $\C$ of weight $1$. Its Coulomb branch is the surface $\{r_1r_{-1}=1-y^{-1}\}$.
+
+\subsection{Definition}
+
+\psg{2.1-1}
+Fix a connected complex reductive group $G$ and a finite dimensional representation $N$ of $G$. Throughout, $\pi_1(G)$ has no torsion. Let $T\In B \In G$, where $B$ is a Borel
+subgroup and $T$ a maximal torus, and let $W$ be the Weyl group. Let $X_*(T)=\Hom(\C^*,T)$ be the lattice of coweights and $X^*(T)=\Hom(T,\C^*)$ the lattice of weights, with the pairing
+$\la\xi,\lambda\ra\in\Z$ for $\xi\in X^*(T)$ and $\lambda\in X_*(T)$. Let $\K=\C((t))$ and $\O=\C[[t]]$. The affine Grassmannian is $Gr_G=\GK/\GO$. A coweight $\lambda$, applied to
+$t\in\K^*$, gives an element $t^\lambda\in T(\K)$. We denote its class in $Gr_G$ by $t^\lambda$ as well, and we write
+$$ Gr_G^\lambda = \GO\, t^\lambda\, \GO/\GO \In Gr_G $$
+for its orbit under $\GO$.
+
+\psg{2.1-2}
+The definition is motivated by moduli of $G$-bundles. Let $\bD=\Spec\O$ be the formal disk and $\bD^o=\Spec\K$ the punctured formal disk. Let $\B=\bD\cup_{\bD^o}\bD$ be two copies of the disk
+glued along the punctured disk, called the `bubble' or the `ravioli'.
+
+\psg{2.1-3}
+All $G$-bundles on $\bD$ and on $\bD^o$ are trivial, so their moduli stacks are
+$$ \Bun_G(\bD) = \pt/\GO, \quad \Bun_G(\bD^o) = \pt/\GK, \quad \Bun_G(\B) = \Bun_G(\bD) \times_{\Bun_G(\bD^o)} \Bun_G(\bD), $$
+where the maps $\Bun_G(\bD)\to\Bun_G(\bD^o)$ restrict a bundle to $\bD^o$. Let $\Bun_{G,N}$ denote the moduli stack of $G$-bundles together with a section of the associated bundle with fiber $N$. Then
+$$ \Bun_{G,N}(\bD) = N(\O)/\GO, \quad \Bun_{G,N}(\bD^o) = N(\K)/\GK, $$
+$$ \Bun_{G,N}(\B) = \Bun_{G,N}(\bD) \times_{\Bun_{G,N}(\bD^o)} \Bun_{G,N}(\bD). $$
+
+\psg{2.1-4}
+Glue three disks along $\bD^o$ to $\B_{123}:=\bD_1\cup_{\bD^o}\bD_2\cup_{\bD^o}\bD_3$, and let $\B_{ij}=\bD_i\cup_{\bD^o}\bD_j$ for $1\le i<j\le3$. There are restriction maps
+$p_{ij}:\Bun_{G,N}(\B_{123})\to\Bun_{G,N}(\B_{ij})$. In terms of these one would expect that the K-theory of $\Bun_{G,N}(\B)$ is an algebra with the convolution product
+$$ a*b=(p_{13})_*\bigl(p_{12}^*a\otimes p_{23}^*b\bigr). $$
+The stacks involved are infinite dimensional, and this causes problems in a direct definition of their K-theory. Therefore \cite[Section 3]{BFN} first rewrites $\Bun_{G,N}(\B)$ as a quotient by $\GO$.
+
+\psg{2.1-5}
+A point of $\Bun_{G,N}(\B)$ is given by two sections $s_1,s_2\in N(\O)$ and a gluing $g\in\GK$ with $gs_2=s_1$, up to the changes of trivialization
+$(s_1,s_2,g)\mapsto(h_1s_1,h_2s_2,h_1gh_2^{-1})$ with $h_1,h_2\in\GO$. The section $s_1$ is determined by $g$ and $s_2$. We divide first by $h_2$ and then by $h_1$. This uses the spaces
+\begin{equation}
+    \label{e:RGN-TGN}
+    T_{G,N} :=  \frac{\GK\times N(\O)}{\GO}, \qquad R_{G,N} := N(\O) \times_{N(\K)}  T_{G,N}.
+\end{equation}
+Here $h\in\GO$ acts by $(g,s)\mapsto(gh^{-1},hs)$, and the map $T_{G,N}\to N(\K)$ is $[g,s]\mapsto gs$. So
+$$ R_{G,N}=\{[g,s]\in T_{G,N}\mid gs\in N(\O)\},\qquad \Bun_{G,N}(\B)\cong R_{G,N}/\GO\cong\bigl(T_{G,N}\times_{N(\K)}T_{G,N}\bigr)/\GK. $$
+
+\psg{2.1-6}
+Both spaces map to $Gr_G$ by $[g,s]\mapsto[g]$. We use the vector $gs\in N(\K)$ as the coordinate on the fibers. Then the fibers over $[g]$ are
+$$ T_{G,N}|_{[g]}=gN(\O),\qquad R_{G,N}|_{[g]}=gN(\O)\cap N(\O). $$
+So $T_{G,N}$ is a vector bundle over $Gr_G$ of infinite rank, and $R_{G,N}$ is a closed subspace whose fibers are linear subspaces of finite codimension. This codimension depends on
+the orbit of $\GO$ that contains $[g]$. All formulas of Section~\ref{localization section} come from comparing the two fibers.
+
+\psg{2.1-7}
+In the smallest case $G=T=\C^*$ acts on $N=\C$ with weight $1$. The reduced space of $Gr_T$ is the discrete set $\{t^n\mid n\in\Z\}$, and the fibers over $t^n$ are
+$$ T_{T,N}|_{t^n}=t^n\O,\qquad R_{T,N}|_{t^n}=t^n\O\cap\O=t^{\max(0,n)}\O. $$
+For $n\ge0$ the two fibers agree. For $n<0$ the quotient of the first by the second has the basis $t^n,\dots,t^{-1}$. It has dimension $-n$, and $T$ acts on it with weight $1$.
+
+\psg{2.1-8}
+We fix conventions for K-theory. $K^H(X)$ denotes the Grothendieck group of $H$-equivariant coherent sheaves on $X$, tensored with $\C$. For $\xi\in X^*(T)$ let $y^\xi\in K^T(\pt)$ be the class of the
+one-dimensional representation $\C_\xi$ of weight $\xi$. It is also the character $y^\xi:T\to\C^*$, so $K^T(\pt)=\O(T)$ is the ring of functions on $T$. The space $R_{G,N}$ is a union of closed subspaces
+that lie over finitely many orbits of $\GO$. Over such a subspace all fibers contain $t^mN(\O)$ for some $m$, and the quotient by $t^mN(\O)$ is of finite dimension. A class in $K^{\GO}(R_{G,N})$ is a class
+pulled back from such a quotient. In particular it is supported over finitely many orbits.
+
+\psg{2.1-9}
+It is shown in \cite{BFN} that the $\GO$-equivariant Borel--Moore homology of $R_{G,N}$ has a natural structure of convolution algebra with unit \cite[Theorem 3.10]{BFN}, which is moreover commutative.
+The same construction gives a commutative algebra $K^{\GO}(R_{G,N})$ \cite[Remarks 3.9(3) and 3.14]{BFN}. Its product is the formula for $a*b$ above, read on $R_{G,N}$. For a torus we write this product out
+after Definition~\ref{monopole operators}. For general $G$ the abelianization map of Section~\ref{localization section} compares it with the product for a torus. The unit is the class $r_0$ of the structure
+sheaf of the fiber $N(\O)$ of $R_{G,N}$ over the base point $t^0$ of $Gr_G$.
+
+\psg{2.1-10}
+\begin{definition}[Multiplicative Coulomb branch, \cite{BFN}] \label{d:coulomb}
+The affine multiplicative Coulomb branch algebra and the affine multiplicative Coulomb branch are
+    $$ \acal^\times(G,N) := K^{\GO}(R_{G,N}), \qquad \MCB(G, N) := \Spec  K^{\GO}(R_{G,N}).$$
+\end{definition}
+
+\psg{2.1-11}
+The algebra $\acal^\times(G,N)$ is finitely generated and has no zero divisors \cite[Remark 3.14]{BFN}, so $\MCB(G,N)$ is an irreducible affine variety. Let $T_O\In T$ be the complement of
+the hypersurfaces $\{y^\alpha=1\}$ and $\{y^\xi=1\}$, for the roots $\alpha$ of $G$ and the nonzero weights $\xi$ of $N$. Over $T_O$ the variety agrees with $(T^\vee\times T_O)/W$, where $T^\vee$ is the dual torus, because
+the maps of Proposition~\ref{localization iso} become isomorphisms there. Hence its dimension is twice the rank of $G$. If $x_k,y_k$ are dual coordinates on
+$T^\vee$ and $T$, the holomorphic symplectic form is
+$$ \sum_k d\log x_k\wedge d\log y_k $$
+on this open subset. For the additive version, \cite[Proposition 6.15]{BFN} proves that the Poisson structure is symplectic on the whole smooth locus.
+
+\psg{2.1-12}
+\begin{remark}[$G(\mathcal O)$ and $G$]
+In equivariant K-theory and Borel--Moore homology we can replace $\GO$-equivariance by $G$-equivariance, because the kernel of $\GO\to G$, $t\mapsto0$, is pro-unipotent. See \cite[Lemma 6.2]{BFM} and the
+text before it. In the same way $T(\O)$-equivariance can be replaced by $T$-equivariance.
+\end{remark}
+
+\psg{2.1-13}
+In particular $K^{\GO}(\pt)=K^G(\pt)=\O(T)^W$, and its spectrum is $T/W$. The map
+$$ K^{\GO}(\pt)\to K^{\GO}(R_{G,N}),\qquad a\mapsto a\cdot r_0, $$
+is a homomorphism of algebras, because $r_0$ is the unit and the convolution product is linear over $K^{\GO}(\pt)$. On spectra it gives the map
+$$ \mu: \MCB(G,N) \to T/W. $$
+
+\psg{2.1-14}
+The products in this section reduce to two rules about linear subspaces. For a finite dimensional representation $V=\bigoplus_{i=1}^m\C_{\xi_i}$ of $T$ we put
+$$ \chi_T(V):=\sum_{k\ge0}(-1)^k[\wedge^kV^\vee]=\prod_{i=1}^m(1-y^{-\xi_i})\in\O(T). $$
+
+\psg{2.1-15}
+\begin{xlemma}[Linear subspaces]\label{linear subspaces}
+Let $V$ be a representation of $T$, and let $U,U'\In V$ be subrepresentations of finite codimension. Then in $T$-equivariant K-theory
+\begin{enumerate}
+\item $[\O_U]=\chi_T(V/U)\,[\O_V]$ on $V$;
+\item $[\O_U\otimes^L_{\O_V}\O_{U'}]=\chi_T\bigl(V/(U+U')\bigr)\,[\O_{U\cap U'}]$ on $U\cap U'$.
+\end{enumerate}
+\end{xlemma}
+
+\psg{2.1-16}
+\begin{proof}
+The equations of $U$ in $V$ are the linear functions in $(V/U)^\vee$. Their Koszul complex $\wedge^\bullet(V/U)^\vee\otimes\O_V$ resolves $\O_U$, and this gives (1). For (2) restrict the complex to $U'$. The functions in
+$(V/U)^\vee$ that vanish on $U'$ form the subspace $(V/(U+U'))^\vee$. A complement of it consists of independent equations of $U\cap U'$ in $U'$. So the restricted complex is the Koszul resolution of $\O_{U\cap U'}$,
+tensored with the exterior algebra of $(V/(U+U'))^\vee$ with zero differential. The class of this exterior algebra is $\chi_T(V/(U+U'))$.
+\end{proof}
+
+\psg{2.1-17}
+We now name some elements of $\acal^\times(G,N)$. Let $\pi_R:R_{G,N}\to Gr_G$ be the projection. A coweight $\lambda$ is \emph{minuscule} if $\la\alpha,\lambda\ra\in\{-1,0,1\}$ for every root $\alpha$ of $G$. In this case the
+orbit $Gr_G^\lambda$ is closed, and so is its preimage $R^\lambda_{G,N}:=\pi_R^{-1}(Gr_G^\lambda)$. The projection $R^\lambda_{G,N}\to Gr_G^\lambda$ is a vector bundle, because $\GO$ acts transitively on $Gr_G^\lambda$. The orbit depends only on
+the Weyl orbit $W\lambda$. If $G=T$ is a torus, every coweight is minuscule and $Gr_T^\lambda$ is the point $t^\lambda$.
+
+\psg{2.1-18}
+\begin{definition}[Monopole operators] \label{monopole operators}
+    For a minuscule coweight $\lambda$ of $G$ we write $r_\lambda \in  \acal^\times(G,N)$ for the equivariant K-theory class of the structure sheaf of $R^\lambda_{G,N}$, and we call it a \emph{monopole operator}. More generally,
+    if $\cal V$ is a $\GO$-equivariant vector bundle over $Gr_G^\lambda$, we write $r_{\lambda, \cal V} \in \acal^\times(G,N)$ for the K-theory class of the pullback bundle $\pi_R^* \cal V$ on $R^\lambda_{G,N}$.
+\end{definition}
+
+\psg{2.1-19}
+For a torus the product $r_\lambda r_\mu$ can be written down directly. Consider the points of $\Bun_{T,N}(\B_{123})$ whose gluings are $t^\lambda$, between the first two disks, and $t^\mu$, between the last two. Such a point is given by
+sections $s_1,s_2,s_3\in N(\O)$ on the three disks with $s_1=t^\lambda s_2$ and $s_2=t^\mu s_3$. We use the vector $v=s_1=t^\lambda s_2=t^{\lambda+\mu}s_3$ of $N(\K)$ as its coordinate. The three sections lie in $N(\O)$ if and only if $v$ lies in the three subspaces
+$$ L_0=N(\O),\qquad L_1=t^\lambda N(\O),\qquad L_2=t^{\lambda+\mu}N(\O). $$
+So these points form the space $L_0\cap L_1\cap L_2$.
+
+\psg{2.1-20}
+The map $p_{12}$ forgets $s_3$, and $p_{13}$ forgets $s_2$. In the coordinate $v$ they are the inclusions of $L_0\cap L_1\cap L_2$ in $L_0\cap L_1$ and in $L_0\cap L_2$, the fibers of $R_{T,N}$ over $t^\lambda$ and $t^{\lambda+\mu}$. The map $p_{23}$ forgets $s_1$, and in
+the coordinate $v=t^\lambda s_2$ it is the inclusion in $L_1\cap L_2$. A point of the triple space is a pair of points of $L_0\cap L_1$ and $L_1\cap L_2$ with the same section on the second disk, that is, with the same $v\in L_1$. So the tensor product of the two pullbacks is the
+derived tensor product over $\O_{L_1}$, and
+$$ r_\lambda r_\mu=(p_{13})_*\bigl[\O_{L_0\cap L_1}\otimes^L_{\O_{L_1}}\O_{L_1\cap L_2}\bigr]\quad\text{on } L_0\cap L_2=R_{T,N}|_{t^{\lambda+\mu}}. $$
+Lemma~\ref{linear subspaces}(2) computes the tensor product, and Lemma~\ref{linear subspaces}(1) computes the pushforward.
+
+\psg{2.1-21}
+\begin{xexample}[The group $\C^*$ and its representation of weight $1$]\label{smallest coulomb}
+Let $G=T=\C^*$ and $N=\C$ with weight $1$, and write $y$ for the character of weight $1$. By the fibers computed above, $r_n$ is the structure sheaf of $t^{\max(0,n)}\O$ over the point $t^n$. We compute $r_1r_{-1}$. Here $L_0=\O$, $L_1=t\O$ and $L_2=\O$. Both
+subspaces $L_0\cap L_1$ and $L_1\cap L_2$ are all of $L_1$, so the tensor product is the structure sheaf of $t\O$. We push it forward to $L_0\cap L_2=\O$. By Lemma~\ref{linear subspaces}(1) this is $1-y^{-1}$ times the structure sheaf of $\O$, which is $r_0=1$. Hence
+$$ r_1r_{-1}=1-y^{-1}. $$
+\end{xexample}
+
+\psg{2.1-22}
+In the opposite order, for $r_{-1}r_1$, we have $L_1=t^{-1}\O$, and both subspaces are $\O$. Now Lemma~\ref{linear subspaces}(2) gives the same factor $1-y^{-1}$, from the quotient $t^{-1}\O/\O$. For two coweights of the same sign no factor appears, so $r_n=r_1^n$ and $r_{-n}=r_{-1}^n$ for
+$n\ge0$. The space $R_{T,N}$ is the disjoint union of its fibers over the points $t^n$, so the classes $r_n$ form a basis of $K^T(R_{T,N})$ over $\C[y^{\pm1}]$. Therefore
+$$ \MCB(\C^*,\C)=\{(r_1,r_{-1},y)\in\C^2\times\C^*\mid r_1r_{-1}=1-y^{-1}\}. $$
+
+\psg{2.1-23}
+Since $y^{-1}=1-r_1r_{-1}$, this surface is the open subset $\{r_1r_{-1}\ne1\}$ of $\C^2$, so it is smooth. The map $\mu$ is the function $y$. Its fiber over $y\ne1$ is $\C^*$, with coordinate $r_1$. Its fiber over $y=1$ consists of the two lines $r_1=0$ and $r_{-1}=0$,
+which meet in one point. The form $d\log r_1\wedge d\log y=y\,dr_1\wedge dr_{-1}$ is holomorphic and nowhere zero on the whole surface.
+
+\subsection{Abelian case and ``pure gauge theory'' case}
+
+\psg{2.2-1}
+The simplest example is $G=T=(\C^*)^k$ and $N=0$. Then $R_{T,0}=Gr_T$, whose reduced space is the discrete set $X_*(T)$. So $K^T(Gr_T)$ has the basis $r_\lambda$, $\lambda\in X_*(T)$, over $\O(T)$, and $r_\lambda r_\mu=r_{\lambda+\mu}$. We write $x^\lambda$ for $r_\lambda$ in
+this case. The group ring of $X_*(T)$ is the ring of functions on the dual torus $T^\vee$, the torus whose lattice of weights is $X_*(T)$. We get
+$$ \MCB(T, 0) = T^\vee \times T, $$
+and $\mu$ is the projection $T^\vee \times T \to T$.
+
+\psg{2.2-2}
+The next proposition treats a torus with an arbitrary representation. The relation $r_1r_{-1}=1-y^{-1}$ of Example~\ref{smallest coulomb} is its smallest case.
+
+\psg{2.2-3}
+\begin{proposition}[Coulomb branch of a torus] \label{prop abelian coulomb branch coordinates}
+Let $T$ be a torus, and let $N$ be a representation of $T$ with weights $\xi_1, \cdots, \xi_n$. For two integers $k,l$, let
+$$ d(k,l) = \begin{cases}
+  0 & \text{if $k$ and $l$ have the same sign or one of them is $0$,} \\
+  \min(|k|, |l|) & \text{otherwise,}
+\end{cases}
+$$
+and for $\xi \in X^*(T)$ and $\lambda, \mu \in X_*(T)$, let
+$$ d_\xi(\lambda, \mu) := d(\la \xi, \lambda \ra, \la \xi, \mu \ra). $$
+The multiplicative Coulomb branch algebra $\acal^\times (T,N)$ is generated as an algebra over $\O(T)$ by the elements $\{r_\lambda\}_{\lambda \in X_*(T)}$, subject to $r_0=1$ and the relations
+$$ r_\lambda r_\mu = r_{\lambda+\mu} \cdot \prod_{i=1}^n (1 - y^{-\xi_i})^{d_{\xi_i}(\lambda, \mu)}. $$
+\end{proposition}
+
+\psg{2.2-4}
+This is the K-theoretic form of \cite[Theorem 4.1]{BFN}, which has $\xi_i$ in place of $1-y^{-\xi_i}$.
+
+\psg{2.2-5}
+\begin{proof}
+\step{A basis} The space $R_{T,N}$ is the disjoint union of the vector spaces $t^\lambda N(\O)\cap N(\O)$, for $\lambda\in X_*(T)$. The equivariant K-theory of a vector space is free of rank one, generated by the structure sheaf. So the $r_\lambda$ form a basis of
+$K^T(R_{T,N})$ over $\O(T)$, and $r_0$ is the unit.
+
+\psg{2.2-6}
+\step{The product} The spaces $L_0,L_1,L_2$ that compute $r_\lambda r_\mu$ (Section 2.1) are direct sums over the weights of $N$. It suffices to find the factor for one weight $\xi$. Put $a=\la\xi,\lambda\ra$ and $b=\la\xi,\mu\ra$. Then $L_0=\O$, $L_1=t^a\O$ and $L_2=t^{a+b}\O$. By
+Lemma~\ref{linear subspaces}, the derived intersection in $L_1$ contributes $1-y^{-\xi}$ to the power $e_1$, and the passage from $L_0\cap L_1\cap L_2$ to $L_0\cap L_2$ contributes it to the power $e_2$, where
+$$ e_1=\dim\frac{L_1}{(L_0\cap L_1)+(L_1\cap L_2)},\qquad e_2=\dim\frac{L_0\cap L_2}{L_0\cap L_1\cap L_2}. $$
+
+\psg{2.2-7}
+All these spaces have the form $t^k\O$, and $t^k\O\supset t^l\O$ has codimension $l-k$ for $k\le l$. Hence
+$$ e_1=\min\bigl(\max(-a,0),\max(b,0)\bigr),\qquad e_2=\max(0,a,a+b)-\max(0,a+b). $$
+If $a<0<b$, then $e_1=\min(|a|,|b|)$ and $e_2=0$. If $b<0<a$, then $e_1=0$ and $e_2=a-\max(0,a+b)=\min(|a|,|b|)$. In all other cases $e_1=e_2=0$. So $e_1+e_2=d(a,b)$, which is the exponent in the proposition.
+
+\psg{2.2-8}
+\step{No further relations} Consider the algebra over $\O(T)$ with generators $r_\lambda$ and the stated relations. By these relations every product of generators is a multiple of one generator, so the algebra is spanned over $\O(T)$ by the $r_\lambda$. It maps onto
+$\acal^\times(T,N)$, where the $r_\lambda$ are linearly independent. So the map is an isomorphism.
+\end{proof}
+
+\psg{2.2-9}
+In general, when $N = 0$ (`pure gauge theory'), the space $R_{G,0}$ is $Gr_G$, and there is an explicit description of the Coulomb branch. For a root $\alpha$ let $\alpha^\vee\in X_*(T)$ be its coroot. It gives the function $x^{\alpha^\vee}$ on $T^\vee$, and
+$\alpha$ gives the function $y^\alpha$ on $T$. By $\C[T^\vee\times T,\{f_\alpha\}]$ we mean the subring generated by $\O(T^\vee\times T)$ and the functions $f_\alpha$ in the field of rational functions on $T^\vee\times T$.
+
+\psg{2.2-10}
+\begin{proposition}[Coulomb branch for $N=0$] \label{pure gauge theory coordinates}
+\cite[Theorem 2.15 and Section 6.5]{BFM}
+Let $G$ be a connected complex reductive group such that $\pi_1(G)$ has no torsion, $R \In X^*(T)$ the set of roots of $G$, and $W$ the Weyl group. Then
+$$ \O(\MCB(G,0))=K^{\GO}(Gr_G) \cong \C\Bigl[T^\vee \times T, \Bigl\{\frac{x^{\alpha^\vee} -1 }{y^\alpha - 1}\Bigr\}_{\alpha \in R} \Bigr]^W.$$
+\end{proposition}
+
+\psg{2.2-11}
+\begin{proof}
+Let $E(G)$ denote the ring on the right before $W$-invariants are taken. We show first that $K^T(Gr_G)=E(G)$. Here $K^T(Gr_G)$ is regarded as a submodule of the localization of $\O(T^\vee\times T)$ at the functions $y^\alpha-1$, as in
+Proposition~\ref{localization iso} below, whose proof is independent of this one.
+
+\psg{2.2-12}
+\step{Simply connected groups} For $G$ almost simple and simply connected, the equality is shown in \cite[Sections 6.3 to 6.5]{BFM}. Every simply connected group is a product of such groups. Then $Gr_G$ is the product of their affine Grassmannians, each with a decomposition into affine spaces, so
+$K^T(Gr_G)$ is the tensor product over $\C$ of the rings for the factors. The same holds for $E(G)$, because every root belongs to one factor.
+
+\psg{2.2-13}
+\step{The derived group} Let $G$ be as in the proposition, and let $G'$ be its derived group, with maximal torus $T'=T\cap G'$. The finite group $\pi_1(G')$ is a subgroup of $\pi_1(G)$, so it is trivial, and $G'$ is simply connected. Hence $X_*(T')$ is the lattice $Q^\vee$ spanned by the coroots.
+
+\psg{2.2-14}
+We know $K^{T'}(Gr_{G'})$ and need $K^T(Gr_{G'})$. Let $T_{ad}$ be the quotient of $T$ by the center of $G$. It acts on $Gr_{G'}$, and the actions of $T$ and $T'$ factor through it. The orbits of an Iwahori subgroup on $Gr_{G'}$ are affine spaces, so $K^{T_{ad}}(Gr_{G'})$ is free over $\O(T_{ad})$, and
+$$ K^{H}(Gr_{G'})=\O(H)\otimes_{\O(T_{ad})}K^{T_{ad}}(Gr_{G'})\qquad\text{for }H=T',T. $$
+For $H=T_{ad},T',T$ let $A_H$ be the ring generated by $\O(H)$, by $x^\lambda$ with $\lambda\in Q^\vee$, and by the fractions of the proposition. The map $H\to T_{ad}$ is a surjective homomorphism of tori, so $\O(H)$ is faithfully flat over $\O(T_{ad})$. The functions $y^\alpha$ come from $T_{ad}$,
+so the generators $x^\lambda$ and the fractions are the same for all $H$. Hence
+$$ A_H=\O(H)\otimes_{\O(T_{ad})}A_{T_{ad}}. $$
+
+\psg{2.2-15}
+By the first step $K^{T'}(Gr_{G'})=A_{T'}$. So the two submodules $K^{T_{ad}}(Gr_{G'})$ and $A_{T_{ad}}$ of the same localized module become equal after the tensor product with $\O(T')$. Since $\O(T')$ is faithfully flat over $\O(T_{ad})$, they are equal. The tensor product with $\O(T)$ now gives
+$K^T(Gr_{G'})=A_T$.
+
+\psg{2.2-16}
+\step{All components} The components of $Gr_G$ are numbered by $X_*(T)/Q^\vee$. With their reduced structure they are the translates $t^\lambda Gr_{G'}$. Translation by $t^\lambda$ commutes with $T$ and sends the point $t^\mu$ to $t^{\lambda+\mu}$. The class of the point $t^\mu$ is $x^\mu$ in the localization, so
+the translation is multiplication by $x^\lambda$ there. Hence $K^T(Gr_G)$ is the sum of the modules $x^\lambda A_T$ with $\lambda\in X_*(T)$, and this sum is $E(G)$.
+
+\psg{2.2-17}
+\step{Invariants} Finally $K^{\GO}(Gr_G)=K^T(Gr_G)^W$ by \cite[Lemma 6.2]{BFM}. The proof given there applies to $G$, because $\pi_1(G)$ has no torsion. The normalizer of $T$ acts on $Gr_T\In Gr_G$, so the
+embedding in the localization commutes with $W$. On the invariants it respects products by Proposition~\ref{ab is algebra map}, whose proof is also independent of this one. So the equality $K^{\GO}(Gr_G)=E(G)^W$ is an isomorphism of algebras.
+\end{proof}
+
+\psg{2.2-18}
+\begin{example}[The group $GL(d)$]\label{gl ring}
+Let $G=GL(d)$, with coordinates $y_1,\dots,y_d$ on the diagonal torus $T$ and dual coordinates $x_1,\dots,x_d$ on $T^\vee$. The roots are $y_i/y_j$ and the coroots are $x_i/x_j$, for $i\ne j$. So
+$$  K^{\GO}(Gr_G) \cong \C\Bigl[x_1^{\pm1}, \cdots, x_d^{\pm1}, y_1^{\pm1}, \cdots, y_d^{\pm1}, \Bigl\{\frac{x_i/x_j -1 }{y_i/y_j -1 }\Bigr\}_{i \neq j} \Bigr]^{S_d}.$$
+The fraction for $(j,i)$ is $x_jy_i/(x_iy_j)$ times the fraction for $(i,j)$. So for $d=2$ one fraction is adjoined, and the ring before invariants is that of an affine chart of the blow-up of $T^\vee\times T$ along $\{x_1=x_2,\ y_1=y_2\}$: the complement of the proper transform of $\{y_1=y_2\}$.
+\end{example}
+
+\subsection{Localization, abelianization, and formulas for monopole operators} \label{localization section}
+
+\psg{2.3-1}
+We recall from \cite[Section 5]{BFN} and \cite[Appendix A]{BFN-slice} an embedding of the coordinate ring of $\MCB(G,N)$ into a localization of the coordinate ring of $\MCB(T,0)=T^\vee\times T$. It writes every function on $\MCB(G,N)$ as a rational function of $x$ and $y$ whose poles lie on the root
+hyperplanes. The construction goes from $G$ to $T$ first, and then from $N$ to $0$.
+
+\psg{2.3-2}
+We regard $N$ also as a representation of $T$. With the spaces of \eqref{e:RGN-TGN} there are closed embeddings
+$$ \iota: R_{T, N} \into R_{G,N},\qquad  h: R_{T, N} \into T_{T, N},\qquad z: Gr_T \into T_{T,N}. $$
+The image of $\iota$ is the part of $R_{G,N}$ over $Gr_T\In Gr_G$. The map $h$ is the inclusion $t^\lambda N(\O)\cap N(\O)\In t^\lambda N(\O)$ in the fiber over each $t^\lambda$, and $z$ is the zero section. They give the maps
+$$ \iota_*: K^T(R_{T,N}) \to K^T(R_{G,N}),\qquad h_*: K^T(R_{T,N}) \to K^T(T_{T,N}) ,\qquad z^*: K^T(T_{T,N}) \congto K^T(Gr_T). $$
+The last one is an isomorphism because $T_{T,N}$ is a vector bundle over $Gr_T$. Recall that $K^T(Gr_T)=\O(T^\vee\times T)$, where $x^\lambda$ is the structure sheaf of the point $t^\lambda$.
+
+\psg{2.3-3}
+All these groups are modules over $K^T(\pt) = \O(T)$. For a root $\alpha$ of $G$ let $\wt H_\alpha = \{y^\alpha = 1\}\In T$ be its root hyperplane. Let $\O(T)_{loc} = \O(T \RM \cup_\alpha \wt H_\alpha)$ be the coordinate ring of $T$ with all root hyperplanes removed, that is, $\O(T)$ with the elements
+$y^\alpha-1$ inverted. The subscript $loc$ denotes the corresponding localization of a module over $\O(T)$.
+
+\psg{2.3-4}
+\begin{xproposition}[The maps $z^*h_*$ and $\iota_*$]\label{localization iso}
+Let $\xi_1,\dots,\xi_n$ be the weights of $T$ on $N$, and let $r^T_\lambda\in K^T(R_{T,N})$ be the monopole operators of the torus $T$.
+\begin{enumerate}
+\item The map $z^*h_*$ is an injective homomorphism of algebras $\acal^\times(T,N)\to\O(T^\vee\times T)$, and
+$$ z^*h_*(r^T_\lambda)=x^\lambda\,\chi_T\Bigl(\frac{t^\lambda N(\O)}{t^\lambda N(\O)\cap N(\O)}\Bigr)=x^\lambda\prod_{i=1}^n(1-y^{-\xi_i})^{\max(0,-\la\xi_i,\lambda\ra)}. $$
+\item The $\O(T)$-module $K^T(R_{G,N})$ is free, and $\iota_*$ becomes an isomorphism after localization:
+$$ (\iota_*)_{loc}: K^T(R_{T,N})_{loc} \congto K^T(R_{G,N})_{loc}.  $$
+\end{enumerate}
+\end{xproposition}
+
+\psg{2.3-5}
+In Example~\ref{smallest coulomb} part (1) gives $r_1\mapsto x$ and $r_{-1}\mapsto x^{-1}(1-y^{-1})$. The product of the images is $1-y^{-1}$, in agreement with the relation $r_1r_{-1}=1-y^{-1}$.
+
+\psg{2.3-6}
+\begin{proof}
+\step{Part (1)} By Lemma~\ref{linear subspaces}(1), $h_*(r^T_\lambda)$ is $\chi_T$ of the quotient times the structure sheaf of the fiber $t^\lambda N(\O)$, and $z^*$ sends this structure sheaf to $x^\lambda$. The weight $\xi_i$ contributes the quotient $t^k\O/(t^k\O\cap\O)$ with $k=\la\xi_i,\lambda\ra$, which has
+dimension $\max(0,-k)$. This is the formula. A weight $\xi_i=0$ contributes no factor, so all factors that occur are different from zero, and $z^*h_*$ is injective. It respects products by Proposition~\ref{prop abelian coulomb branch coordinates} and the identity
+$$ \max(0,-a)+\max(0,-b)=d(a,b)+\max(0,-a-b)\qquad(a,b\in\Z). $$
+
+\psg{2.3-7}
+\step{A basis for part (2)} Let $I\In\GO$ be the Iwahori subgroup, the preimage of $B$ under $t\mapsto0$. Then $Gr_G$ is the disjoint union of the orbits $X_\lambda=I\,t^\lambda$, $\lambda\in X_*(T)$. The closure of $X_\lambda$ is a finite union of orbits. Each $X_\lambda$ is $T$-equivariantly isomorphic to its
+tangent space at $t^\lambda$, and the weights of this space are roots of $G$. The restriction of $R_{G,N}$ to $X_\lambda$ is a vector bundle, since $I$ acts transitively. Hence its K-theory is free of rank one over $\O(T)$, generated by the structure sheaf. Choose $e_\lambda\in K^T(R_{G,N})$, supported over the closure
+of $X_\lambda$, that restricts to this generator.
+
+\psg{2.3-8}
+The $e_\lambda$ form a basis of $K^T(R_{G,N})$ over $\O(T)$. To see this, add one orbit at a time. Let $X\In Gr_G$ be a closed finite union of orbits in which $X_\lambda$ is open, and let $Z=X\RM X_\lambda$. We write $R_X$ for the part of $R_{G,N}$ over $X$. The localization sequence is
+$$ K_1^T(R_X)\to K_1^T(R_{X_\lambda})\to K^T(R_Z)\to K^T(R_X)\to K^T(R_{X_\lambda})\to0. $$
+Every class in $K_1^T(R_{X_\lambda})$ is the product of a class in $K_1^T(\pt)$ and the structure sheaf. The structure sheaf extends to $e_\lambda$, so the first map is surjective. Hence $K^T(R_Z)\to K^T(R_X)$ is injective, and a basis of $K^T(R_Z)$ together with $e_\lambda$ is a basis of $K^T(R_X)$.
+
+\psg{2.3-9}
+\step{The isomorphism in part (2)} The class $\iota_*(r^T_\lambda)$ is the structure sheaf of the fiber of $R_{G,N}$ over the point $t^\lambda\in X_\lambda$. By Lemma~\ref{linear subspaces}(1), applied to the origin of $X_\lambda$,
+$$ \iota_*(r^T_\lambda)=\chi_T(T_{t^\lambda}X_\lambda)\,e_\lambda+\text{terms }c_\nu e_\nu\text{ with }X_\nu\In\overline{X_\lambda},\ \nu\ne\lambda. $$
+The coefficient of $e_\lambda$ is a product of factors $1-y^{-\alpha}$ with roots $\alpha$, so it is invertible in $\O(T)_{loc}$. The matrix of $\iota_*$ in the bases $r^T_\lambda$ and $e_\lambda$ is therefore triangular with invertible diagonal entries after localization. The weights of $N$ do not enter, so only the root hyperplanes have to be removed.
+\end{proof}
+
+\psg{2.3-10}
+Combined, these maps determine the morphism
+\begin{equation}\label{e:ab-localized}
+z^* h_* (\iota_*)_{loc}^{-1} :  K^T(R_{G,N})_{loc} \into  K^T(Gr_T)_{loc}.
+\end{equation}
+It is injective by Proposition~\ref{localization iso}. A $\GO$-equivariant sheaf is also $T$-equivariant, which gives a map from $\O(\MCB(G,N))=K^{\GO}(R_{G,N})$ to $K^T(R_{G,N})$. This map is an isomorphism onto the $W$-invariants:
+$$ \O(\MCB(G,N)) \cong K^T(R_{G,N})^W \into  K^T(R_{G,N})_{loc}. $$
+This is the K-theoretic form of \cite[Lemma 5.3]{BFN}. The proof is that of \cite[Lemma 6.2]{BFM}, where the space is $Gr_G$. It uses the assumption on $\pi_1(G)$, which implies $K^T(X)=\O(T)\otimes_{\O(T)^W}K^G(X)$ for a scheme $X$ with an action of $G$, by \cite[Proposition 4.1]{Merkurjev} (see also the proof of Lemma~\ref{l:unfolding}). We apply this to the finite dimensional quotients in Section 2.1 that define the K-theory of $R_{G,N}$. The $W$-invariants of the right side are $K^G(X)$.
+
+\psg{2.3-11}
+The restriction of \eqref{e:ab-localized} to $\O(\MCB(G,N))$ is the `abelianization' map
+$$ ab:=z^* h_* (\iota_*)_{loc}^{-1} \quad :  \O(\MCB(G,N))  \into  \O(\MCB(T,0))_{loc}.$$
+On spectra it is a morphism to $\MCB(G,N)$ from the part of $T^\vee\times T$ that lies over the complement of the root hyperplanes.
+
+\psg{2.3-12}
+\begin{xproposition}[Abelianization]\label{ab is algebra map}
+The map $ab$ is an injective homomorphism of algebras, and its image consists of $W$-invariant functions.
+\end{xproposition}
+
+\psg{2.3-13}
+\begin{proof}
+Injectivity was shown above. The normalizer of $T$ acts on all spaces and maps in the construction, so $ab$ takes $W$-invariant classes to $W$-invariant functions. For the product we follow \cite[Section 5(iii)]{BFN}. The convolution diagrams also define products that make $K^T(R_{G,N})$ a left module over
+$K^T(R_{T,N})$ and a right module over $K^{\GO}(R_{G,N})$, and the two actions commute \cite[Lemma 5.5]{BFN}. For the class $r_0\in K^T(R_{G,N})$ one has $c*r_0=\iota_*(c)$, and $r_0*a$ is the class $a$ regarded as $T$-equivariant \cite[Lemma 5.7]{BFN}. These statements are proved in homology. The diagrams are the same in K-theory, where the products are defined by \cite[Remark 3.9(3)]{BFN}, and \cite[Remark 3.14]{BFN} states that this reduction to $T$ also holds there. For $N=0$ the two commuting actions on $K^T(Gr_G)$ are described in \cite[Section 6.3]{BFM}. For general $N$ we use the K-theoretic form of the two lemmas on the strength of these remarks, which do not write out the proof.
+
+\psg{2.3-14}
+Let $a,b\in K^{\GO}(R_{G,N})$, and put $a'=(\iota_*)_{loc}^{-1}(a)$ and $b'=(\iota_*)_{loc}^{-1}(b)$. Both actions are linear over $\O(T)$. For the left action this holds because $T$ commutes with every $t^\lambda$. So they extend to the localized modules. Then $r_0*a=a'*r_0$ and $r_0*b=b'*r_0$, and
+$$ r_0*(a*b)=(a'*r_0)*b=a'*(r_0*b)=a'*(b'*r_0)=(a'*b')*r_0. $$
+So $(\iota_*)_{loc}^{-1}(a*b)=a'*b'$. The map $z^*h_*$ respects products by Proposition~\ref{localization iso}(1).
+\end{proof}
+
+\psg{2.3-15}
+We fix the notation for functions written in these abelianized coordinates.
+
+\psg{2.3-16}
+\begin{definition}[The functions $x^\lambda$ and $y^\xi$] \label{ab coordinates xs and ys}
+For any $\lambda \in X_*(T)$, let $x^\lambda$ denote the corresponding element in $\C[X_*(T)] = \O(T^\vee)$. For any $\xi \in X^*(T)$, let $y^\xi$ denote the corresponding element in $\C[X^*(T)] = \O(T)$.
+\end{definition}
+
+\psg{2.3-17}
+Then we have
+$$ \ocal(\MCB(T,0)) = \ocal(T \times T^\vee), \quad
+\ocal(\MCB(T,0))_{loc} = \ocal(T \times T^\vee)[\{(y^\alpha - 1)^{-1} \mid \alpha \in R\}],$$
+where $R \In X^*(T)$ is the set of roots of $G$.
+
+\psg{2.3-18}
+We now compute $ab$ on the monopole operators of Definition~\ref{monopole operators}. The $T$-fixed points of the orbit $Gr_G^\lambda$ are the points $t^{\lambda'}$ with $\lambda'\in W\lambda$. The formula has one term for each of them.
+
+\psg{2.3-19}
+\begin{proposition}[Abelianized monopole operators] \label{p:abelianize}
+Let $\lambda$ be a minuscule coweight of $G$, and let $r_\lambda \in \O(\MCB(G,N))$ be the K-theory class of the structure sheaf of $R^\lambda_{G,N}$. Then
+\begin{equation} \label{abelianized coordinates} ab (r_\lambda) = \sum_{\lambda' \in W \lambda} x^{\lambda'} \cdot \frac{\chi_T\bigl(t^{\lambda'} N(\O)/ (t^{\lambda'} N(\O)\cap N(\O))\bigr) }{\chi_T(T_{\lambda'} Gr^\lambda_G )},
+\end{equation}
+where $W \lambda$ is the $W$-orbit of $\lambda$, $T_{\lambda'} Gr^\lambda_G$ is the tangent space at the $T$-fixed point $t^{\lambda'}$ of $Gr^\lambda_G$, and $\chi_T(\bigoplus_i \C_{\xi_i})= \prod_i (1-y^{-\xi_i})$.
+More generally, if $\cal V$ is a $\GO$-equivariant vector bundle over $Gr^\lambda_G$, and $r_{\lambda, \cal V}$ is the K-theory class of the pullback of $\cal V$ to $R^\lambda_{G,N}$, then
+\begin{equation} \label{more abelianized coordinates} ab (r_{\lambda, \cal V}) = \sum_{\lambda' \in W \lambda} x^{\lambda'} \cdot  [\cal V|_{t^{\lambda'}}]\cdot \frac{ \chi_T\bigl(t^{\lambda'} N(\O)/ (t^{\lambda'} N(\O)\cap N(\O))\bigr) }{\chi_T(T_{\lambda'} Gr^\lambda_G )}.
+\end{equation}
+\end{proposition}
+
+\psg{2.3-20}
+The numerator comes from $N$ and the denominator from the roots. If $\xi_1,\dots,\xi_n$ are the weights of $N$, they are
+$$ \prod_{i=1}^n(1-y^{-\xi_i})^{\max(0,-\la\xi_i,\lambda'\ra)}\qquad\text{and}\qquad\prod_{\alpha\in R,\ \la\alpha,\lambda'\ra=1}(1-y^{-\alpha}). $$
+The numerator was computed in Proposition~\ref{localization iso}(1). For the denominator, the tangent space of $Gr_G^\lambda$ at $t^{\lambda'}$ is the quotient of the Lie algebra $\gfrak(\O)$ by the stabilizer $\gfrak(\O)\cap t^{\lambda'}\gfrak(\O)t^{-\lambda'}$. A root $\alpha$ contributes to it the space $\O/(\O\cap t^k\O)$ with
+$k=\la\alpha,\lambda'\ra\in\{-1,0,1\}$, which is nonzero only for $k=1$. The Lie algebra of $T$ contributes nothing.
+
+\psg{2.3-21}
+Proposition~\ref{p:abelianize} is the K-theoretic form of \cite[Proposition A.2]{BFN-slice}, which has Euler classes in place of $\chi_T$.
+
+\psg{2.3-22}
+\begin{proof}
+\step{Localization on the orbit} The variety $Gr_G^\lambda$ is smooth and projective, and it is a union of Iwahori orbits. The proof of Proposition~\ref{localization iso}(2), applied to $Gr_G^\lambda$ with $N=0$, shows that the structure sheaves of the points $t^{\lambda'}$ form a basis of $K^T(Gr_G^\lambda)_{loc}$ over $\O(T)_{loc}$. So
+$[\cal V]=\sum_{\lambda'}c_{\lambda'}[\O_{t^{\lambda'}}]$. Restrict both sides to the point $t^{\lambda'}$. The structure sheaf of this point restricts to $\chi_T(T_{\lambda'}Gr_G^\lambda)$, by Lemma~\ref{linear subspaces}(2) in the tangent space, and the other points contribute $0$. Hence
+$$ [\cal V]=\sum_{\lambda'\in W\lambda}\frac{[\cal V|_{t^{\lambda'}}]}{\chi_T(T_{\lambda'}Gr_G^\lambda)}\,[\O_{t^{\lambda'}}]. $$
+
+\psg{2.3-23}
+\step{Pullback to $R_{G,N}$} Pull this identity back along the vector bundle $R^\lambda_{G,N}\to Gr_G^\lambda$. The left side becomes $r_{\lambda,\cal V}$. The sheaf $\O_{t^{\lambda'}}$ becomes the structure sheaf of the fiber over $t^{\lambda'}$, which is $\iota_*(r^T_{\lambda'})$. Therefore
+$$ (\iota_*)_{loc}^{-1}(r_{\lambda,\cal V})=\sum_{\lambda'\in W\lambda}\frac{[\cal V|_{t^{\lambda'}}]}{\chi_T(T_{\lambda'}Gr_G^\lambda)}\,r^T_{\lambda'}. $$
+Now apply $z^*h_*$ and use Proposition~\ref{localization iso}(1). This gives \eqref{more abelianized coordinates}, and \eqref{abelianized coordinates} is the case of the trivial line bundle $\cal V$.
+\end{proof}
+
+\psg{2.3-24}
+\begin{xexample}[Two cases of the formula]\label{abelianize examples}
+In Example~\ref{smallest coulomb} the orbit is one point, the denominator is $1$, and
+$$ ab(r_n)=x^n(1-y^{-1})^{\max(0,-n)}. $$
+So $ab(r_{-1})=x^{-1}(1-y^{-1})$. This is the coordinate $u=x^{-1}(1-a/y)$ of Example~\ref{smallest case} for $a=1$.
+
+For $G=GL_2$, $N=0$ and $\lambda=(1,0)$ there are two fixed points. At $\lambda'=(1,0)$ the only root with $\la\alpha,\lambda'\ra=1$ is $y_1/y_2$, so
+$$ ab(r_{(1,0)})=\frac{x_1}{1-y_2/y_1}+\frac{x_2}{1-y_1/y_2}=x_1+y_2\,\frac{x_1-x_2}{y_1-y_2}. $$
+Each term has a pole on $y_1=y_2$. The sum lies in the ring of Example~\ref{gl ring}.
+\end{xexample}
+
+\psg{2.3-25}
+We apply Proposition~\ref{p:abelianize} to the pure gauge theory $\MCB(GL_d, 0)$. The resulting formulas are due to \cite{Finkelberg-Tsymbaliuk}. Let $T$ be the diagonal torus with coordinates $y_1,\dots,y_d$. It acts on the basis vector $e_j$ of $\C^d$ with weight $y_j$.
+
+\psg{2.3-26}
+For $r=1, \cdots, d-1$, let $\varpi_r=(1,\cdots, 1, 0, \cdots, 0)$ be the $r$-th fundamental coweight, where $1$ appears $r$ times. Let $w_0 \in S_d$ be the permutation that reverses the order, the longest element of the Weyl group. Then $-w_0 \varpi_r = (0, \cdots, 0, -1, \cdots, -1)$, where $-1$ appears $r$ times. Let
+$L_0 = \C[[t]]^d$ be the standard lattice. A point $[g]$ of $Gr_{GL_d}$ is the lattice $L=gL_0\In\K^d$, and
+$$ Gr^{\varpi_r}=\{t L_0 \In L \In L_0 \mid \dim (L_0/L) = r \}, $$
+$$ Gr^{-w_0 \varpi_r}=\{ L_0 \In L \In t^{-1} L_0 \mid \dim (L/L_0) = r \}. $$
+So $Gr^{\varpi_r}$ parametrizes the subspaces of codimension $r$ in the $d$-dimensional space $L_0/ tL_0$, and $Gr^{-w_0 \varpi_r}$ parametrizes the subspaces of dimension $r$ in the $d$-dimensional space $t^{-1} L_0/ L_0$.
+
+\psg{2.3-27}
+\begin{proposition}[Monopole operators for $GL_d$] \label{p:gln-monopole} \cite[Section 8(i), (8.1) and (8.2)]{Finkelberg-Tsymbaliuk}
+Let $G=GL_d$, $N=0$ and $1\le r\le d-1$. Let $Q_r$ denote the tautological quotient bundle $L_0/L$ on $Gr^{\varpi_r}$, and let $S_r$ denote the tautological subbundle $L/L_0$ on $Gr^{-w_0\varpi_r}$. Both have rank $r$.
+For $p=0, \cdots, r$, let $\wedge^p$ denote the $p$-th exterior power, and let $e_p$ be the $p$-th elementary symmetric function in $r$ variables. Then the operators $r_{\varpi_r,\wedge^pQ_r}=[\wedge^p(Q_r) \otimes \O_{Gr^{\varpi_r}}]$ and $r_{-w_0\varpi_r,\wedge^pS_r}=[\wedge^p(S_r) \otimes \O_{Gr^{-w_0 \varpi_r}}]$ have the abelianizations
+    \begin{equation} \label{FT eq1}
+    ab ([\wedge^p(Q_r) \otimes \O_{Gr^{\varpi_r}}]) = \sum_{J \In \{1, \cdots, d\}, \#J = r } \frac{e_p(\{y_j\}_{j \in J}) }{\prod_{j \in J, k \notin J} (1 - y_k/y_j) } \cdot \prod_{j \in J} x_j,
+\end{equation}
+\begin{equation} \label{FT eq2}
+   ab([\wedge^p(S_r) \otimes \O_{Gr^{-w_0 \varpi_r}}]) = \sum_{J \In \{1, \cdots, d\}, \#J = r } \frac{e_p(\{y_j\}_{j \in J}) }{\prod_{j \in J, k \notin J} (1 - y_j/y_k) } \cdot \prod_{j \in J} x^{-1}_j.
+\end{equation}
+\end{proposition}
+
+\psg{2.3-28}
+\begin{proof}
+The fixed points of $Gr^{\varpi_r}$ correspond to the subsets $J$ with $r$ elements: the coweight $\lambda'$ of $J$ has the entry $1$ at $j\in J$ and $0$ elsewhere, and $x^{\lambda'}=\prod_{j\in J}x_j$. At this point $L$ is spanned over $\O$ by $te_j$ for $j\in J$ and $e_k$ for $k\notin J$. So the fiber $L_0/L$ of $Q_r$ has the weights $y_j$ with $j\in J$,
+and $[\wedge^pQ_r]=e_p(\{y_j\}_{j\in J})$. The tangent space is $\Hom(L/tL_0,L_0/L)$, with the weights $y_j/y_k$ for $j\in J$ and $k\notin J$. Now \eqref{more abelianized coordinates} with $N=0$ gives \eqref{FT eq1}.
+
+\psg{2.3-29}
+On $Gr^{-w_0\varpi_r}$ the coweight of $J$ has the entry $-1$ at $j\in J$ and $0$ elsewhere, and $L$ is spanned by $t^{-1}e_j$ for $j\in J$ and $e_k$ for $k\notin J$. The fiber $L/L_0$ of $S_r$ again has the weights $y_j$ with $j\in J$. The tangent space is $\Hom(L/L_0,t^{-1}L_0/L)$, with the weights $y_k/y_j$. This gives \eqref{FT eq2}. The same proof applies for
+$r=d$, where both orbits are points and the only subset is $J=\{1,\dots,d\}$.
+\end{proof}
+
+\psg{2.3-30}
+The two remaining propositions of Section~\ref{localization section} change the representation $N$ to a subrepresentation. The first one is for a torus, and it holds for every subrepresentation.
+
+\psg{2.3-31}
+\begin{proposition}[Removing matter for a torus]\label{p:abelian-remove-matter}
+\cite[Section 4(vi)]{BFN} Let $G=T$ be a torus, and let $N' \In N$ be a subrepresentation with $N/N' = \bigoplus_{i=1}^m \C_{\xi_i}$. Then there is a canonical morphism over $T$ (not necessarily an embedding)
+$$ q: \MCB(T,N') \to \MCB(T,N). $$
+If we write $r_\lambda$ for the monopole operators on $\MCB(T,N)$ and $r_\lambda'$ for those on $\MCB(T,N')$, then
+\begin{equation}\label{eq:remove-matter}  q^* (r_\lambda) = r'_\lambda  \prod_{i=1}^m (1 - y^{-\xi_i})^{\max(0, - \langle \xi_i, \lambda \rangle)}.
+\end{equation}
+\end{proposition}
+
+\psg{2.3-32}
+\begin{proof}
+The space $T_{T,N'}$ is a subbundle of $T_{T,N}$, and $R_{T,N'}=R_{T,N}\cap T_{T,N'}$. Restriction to $T_{T,N'}$, that is, the derived tensor product with its structure sheaf, defines a map $q^*:K^T(R_{T,N})\to K^T(R_{T,N'})$, linear over $\O(T)$. The tensor product is finite: a class over $t^\lambda$ is pulled back from the quotient by some $t^mN(\O)$, and in $t^\lambda N(\O)/t^mN(\O)$ the subspace $t^\lambda N'(\O)/t^mN'(\O)$ is given by finitely many equations. The zero section of $T_{T,N}$ factors through $T_{T,N'}$. So the map $z^*h_*$ for $N$ is
+the composition of $q^*$ with the map $z^*h_*$ for $N'$.
+
+\psg{2.3-33}
+By Proposition~\ref{localization iso}(1) both maps $z^*h_*$ are homomorphisms of algebras, and the one for $N'$ is injective. Hence $q^*$ is a homomorphism of algebras, and it is determined by two images: that of $r_\lambda$ under $z^*h_*$ for $N$, and that of $r'_\lambda$ under $z^*h_*$ for $N'$. These are $x^\lambda$ times a product over the weights of $N$, and $x^\lambda$ times a product over the weights of $N'$. Their quotient is the product over the weights of $N/N'$ in
+\eqref{eq:remove-matter}.
+\end{proof}
+
+\psg{2.3-34}
+\begin{xexample}[Two maps $q$]\label{remove matter examples}
+Let $T=\C^*$ and $N'=0$, so that $\MCB(T,N')=\C^*_x\times\C^*_y$. For $N=\C$ of weight $1$, as in Example~\ref{smallest coulomb},
+$$ q(x,y)=(r_1,r_{-1},y)=\bigl(x,\ x^{-1}(1-y^{-1}),\ y\bigr). $$
+This is an open embedding with image $\{r_1\ne0\}$. The complement of the image is the line $r_1=0$ in the fiber over $y=1$.
+
+For $N=\C_1\oplus\C_{-1}$, with weights $1$ and $-1$, one has $q^*r_1=x(1-y)$ and $q^*r_{-1}=x^{-1}(1-y^{-1})$. Both functions vanish for $y=1$. So $q$ sends the whole fiber $\{y=1\}$ to one point, and it is not an embedding.
+\end{xexample}
+
+\psg{2.3-35}
+The second proposition holds for every $G$. It concerns the subrepresentation fixed by a central subgroup $\C^*$. Up to this point $\xi$ was a weight, a character of $T$. In this proposition and its proof $\xi:\C^*\to T$ is a coweight, and $r_\xi$ is its monopole operator.
+
+\psg{2.3-36}
+\begin{proposition}[Inverting a central monopole operator] \label{p:invert}
+Let $\acal(G,N)$ denote the (additive or multiplicative) Coulomb branch algebra. Let $\xi: \C^* \to T$ be a central cocharacter of $G$, that is, one whose image lies in the center of $G$. Assume that the representation $N$ restricted to this $\C^*$ has only non-negative weights, and let $N^\xi$ denote the fixed subspace of the $\C^*$-action.
+Then restriction to $T_{G,N^\xi}\In T_{G,N}$ defines an injective homomorphism of algebras $\acal(G,N) \into \acal(G, N^\xi)$, and it induces an isomorphism
+$$ \acal(G,N)[r_\xi^{-1}] \congto \acal(G,N^\xi). $$
+\end{proposition}
+
+\psg{2.3-37}
+In geometric terms, $\MCB(G,N^\xi)$ is the open subset $\{r_\xi\ne0\}$ of $\MCB(G,N)$. In Example~\ref{smallest coulomb} with $\xi=1$ we have $N^\xi=0$, and the proposition states that $\C[y^{\pm1},r_1,r_{-1}]/(r_1r_{-1}=1-y^{-1})$ becomes $\C[y^{\pm1},r_1^{\pm1}]$ when $r_1$ is inverted. This is the first map $q$ of Example~\ref{remove matter examples}.
+
+\psg{2.3-38}
+The additive case is \cite[Theorem 2.9]{KWWY22}, which also covers the quantized algebra. We write out the same argument in K-theory.
+
+\psg{2.3-39}
+\begin{proof}
+\step{The homomorphism is injective} Since $\xi$ is central, $N^\xi$ and the sum $N^+$ of the spaces of positive weight are representations of $G$, and $N=N^\xi\oplus N^+$. So $T_{G,N^\xi}$ is a subbundle of $T_{G,N}$, with $R_{G,N^\xi}=R_{G,N}\cap T_{G,N^\xi}$. Let
+$\rho:\acal^\times(G,N)\to\acal^\times(G,N^\xi)$ be the restriction, the derived tensor product with the structure sheaf of $T_{G,N^\xi}$. Let $q^*:K^T(R_{T,N})\to K^T(R_{T,N^\xi})$ be the restriction for the torus, as in the proof of Proposition~\ref{p:abelian-remove-matter}.
+
+\psg{2.3-40}
+Over a closed finite union of $\GO$-orbits we divide the fibers by $t^mN(\O)$ for a large $m$, as in the proof of Proposition~\ref{p:abelian-remove-matter}. The finite Koszul complex that resolves the structure sheaf of $T_{G,N^\xi}$ on $T_{G,N}$ then restricts over $Gr_T$ to the Koszul complex for $T_{T,N^\xi}$ in $T_{T,N}$. By the projection formula, $\rho(\iota_*c)=\iota_*(q^*c)$ for $c\in K^T(R_{T,N})$, where $\rho$ also denotes the restriction in $T$-equivariant K-theory.
+The map $z^*h_*$ for $N$ is $q^*$ followed by $z^*h_*$ for $N^\xi$. Together these show that the abelianization map of $\acal^\times(G,N)$ is $\rho$ followed by the abelianization map of $\acal^\times(G,N^\xi)$. Both abelianization maps are injective homomorphisms of algebras
+(Proposition~\ref{ab is algebra map}). Hence so is $\rho$.
+
+\psg{2.3-41}
+\step{The image of $r_\xi$ is invertible} The orbit of $t^\xi$ is one point, because $t^\xi$ is central. All weights of $\xi$ on $N$ are non-negative, so $t^\xi N(\O)\In N(\O)$, and the fibers of $R_{G,N}$ and $T_{G,N}$ over $t^\xi$ agree. Hence $\rho(r_\xi)$ is the operator $r_\xi$ of $\acal^\times(G,N^\xi)$. Since $t^\xi$ acts trivially on $N^\xi$, multiplication
+by this operator is the translation of $Gr_G$ and $R_{G,N^\xi}$ by $t^\xi$. Its inverse is $r_{-\xi}$. So $\rho$ extends to an injective homomorphism $\acal^\times(G,N)[r_\xi^{-1}]\to\acal^\times(G,N^\xi)$.
+
+\psg{2.3-42}
+\step{The extension is surjective} Let $b\in\acal^\times(G,N^\xi)$ be supported over a closed finite union $Z$ of $\GO$-orbits. The poles of $g$ on $N^+(\O)$ are bounded for $[g]\in Z$, so there is $m\ge0$ with $gN^+(\O)\In t^{-m}N^+(\O)$. As $\xi$ has weights at least $1$ on $N^+$, we get $t^{m\xi}gN^+(\O)\In N^+(\O)$. Therefore, over a point $[g']$ of $t^{m\xi}Z$,
+$$ R_{G,N}|_{[g']}=\bigl(g'N^\xi(\O)\cap N^\xi(\O)\bigr)\oplus g'N^+(\O). $$
+
+\psg{2.3-43}
+So over $t^{m\xi}Z$ the space $R_{G,N}$ is a vector bundle over $R_{G,N^\xi}$ with fiber $g'N^+(\O)$, and $\rho$ is the restriction to its zero section. This is an isomorphism in equivariant K-theory. The class $r_\xi^m\,b$ is supported over $t^{m\xi}Z$, so $r_\xi^m\,b=\rho(a)$ for some $a\in\acal^\times(G,N)$. Hence $b$ is the image of $r_\xi^{-m}a$.
+\end{proof}

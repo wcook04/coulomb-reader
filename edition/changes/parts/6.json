@@ -1,0 +1,276 @@
+{
+ "6-1": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "An opening that says what the section proves and where it is used."
+ },
+ "6-2": {
+  "from": [
+   "o6-1"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The isomorphism $H^1(M,L;\\mathbb Z)\\cong H^1(M;\\mathbb Z)$ is justified, and the factors of the pairing stand in the order of $\\langle\\lambda,\\gamma\\rangle$."
+ },
+ "6-3": {
+  "from": [
+   "o6-1"
+  ],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "The path that belongs to an intersection point is stated. It is the path of Section 5.3, for one or two wrapped copies of $L$."
+ },
+ "6-4": {
+  "from": [
+   "o6-1"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The reason why degrees add under products is added."
+ },
+ "6-5": {
+  "from": [
+   "o6-2"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The class of a continuous $f$ is written as a pull-back. The product in $f_i$ is written with the index $\\alpha$ alone, since the vertex $i$ is fixed."
+ },
+ "6-6": {
+  "from": [
+   "o6-2"
+  ],
+  "kinds": [
+   "added step",
+   "reference made exact"
+  ],
+  "why": "Formula (22) follows from Proposition 3.9 and Definition 3.8; both are cited here. That $f_0$ has no zeros is Proposition 3.6."
+ },
+ "6-7": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The smallest case, one black point and one red point, continued from the introduction."
+ },
+ "6-8": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The turns of $f_0$ and $f_1$ along the path of each intersection point, computed directly."
+ },
+ "6-9": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The degrees for $f_0$ and $f_1$ are compared with the printed rules on three strands."
+ },
+ "6-10": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The strands $v_+$ and $v_-$ have degrees $0$ and $1$ for $f_0$, and both have degree $\\frac12$ by the printed rules. The difference is half the degree of $f_1$. This is the reason for the correction in the proposition on degrees below."
+ },
+ "6-11": {
+  "from": [
+   "o6-3",
+   "o6-4"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The paper calls the space $\\mathrm{Hom}(\\mathcal T_c,\\mathcal T_{c'})$ a torsor for the grading space. Here this is said of the degrees on that space, and a choice of a branch of $\\arg f$ on every $\\mathcal T_c$ fixes them compatibly with products. The number $d=\\sum_i d_i$ is defined."
+ },
+ "6-12": {
+  "from": [
+   "o6-4"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The weight of a strand is recalled, and the statement names the functions whose degrees the rules compute. The correction by the $f_i$ is proved in the proposition on degrees below."
+ },
+ "6-13": {
+  "from": [
+   "o6-4"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The six rules of the paper, stated as such. Rule 1 names black strands, since red strands carry no weight. For rule 6 the paper chooses $\\theta$ away from the red points and from the black points of one representative of each component of $\\mathcal C$. Here any $\\theta_0$ outside the red points is allowed, and the last sentence says how a black point at $\\theta_0$ is counted."
+ },
+ "6-14": {
+  "from": [
+   "o6-5"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "First step of the computation that the paper indicates by naming the factor behind each rule."
+ },
+ "6-15": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The exponential factors give the half-integral combination of the $q_i$-gradings, with the integers $e_i$."
+ },
+ "6-16": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The branch of the argument that belongs to the rules is fixed on every $\\mathcal T_c$. The argument of each factor $s(Z)$ varies on $\\mathcal T_c$ and is measured by $\\kappa(Z)$."
+ },
+ "6-17": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "The degrees are defined for all paths between the Lagrangians, so that the rules can be proved."
+ },
+ "6-18": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The degree does not depend on the end points of the path inside the Lagrangians. It is a multiple of $\\frac12$, because $f_0^2\\prod_i f_i^{e_i}$ is a function without zeros."
+ },
+ "6-19": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "The path of an intersection point of two different Lagrangians, as in Section 5.3, with the meaning of the order recalled."
+ },
+ "6-20": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The change of argument of one factor of (22) at the crossings of two strands. The paper names the factors, and this computation is added."
+ },
+ "6-21": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The imaginary part of $Z$ stays between the same two multiples of $2\\pi$ wherever $\\mathrm{Re}\\,Z=0$ along the isotopy."
+ },
+ "6-22": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The number of crossings is the number of multiples of $2\\pi$ that $\\mathrm{Im}\\,Z$ passes."
+ },
+ "6-23": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The two Lagrangians are compared at the modulus where the curves of the first strand meet."
+ },
+ "6-24": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The positivity of the wrapping determines the side on which the path passes the hyperplane."
+ },
+ "6-25": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The change of argument when the path passes on the side $\\mathrm{Re}\\,Z\\ge0$."
+ },
+ "6-26": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The other side follows by symmetry, so a crossing contributes the same amount in both directions."
+ },
+ "6-27": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The smallest example of rule 2: two black points of one vertex and one crossing."
+ },
+ "6-28": {
+  "from": [
+   "o6-3",
+   "o6-4",
+   "o6-5"
+  ],
+  "kinds": [
+   "correction",
+   "added step"
+  ],
+  "why": "The paper gives the rules as one choice of trivialization for the grading by $f_0$. The rules give the degree of $f_0$ plus $\\frac12\\sum_i e_i\\deg_{q_i}$, so the two differ by a combination of the $q_i$-gradings. For one black and one red point the two strands that wind once have degrees $0$ and $1$ for $f_0$, and $\\frac12$ and $\\frac12$ by the rules."
+ },
+ "6-29": {
+  "from": [
+   "o6-5"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The paper names the factor of (22) behind each of the rules 1 to 4. The proof now gives the numbers. Rule 1 needs the weight to count clockwise turns around $u=0$, as corrected in Section 5.3."
+ },
+ "6-30": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Rule 6 is the degree of $f_i$ for an explicit choice of branches."
+ },
+ "6-31": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The degrees are additive for all disks in the Coulomb branch, because $f_0$ and $f_i$ have no zeros there."
+ },
+ "6-32": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The grading by the rules and the grading by $f_0$ are compared."
+ },
+ "6-33": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Continuation elements have degree $0$, so the degrees do not depend on the wrapping. The proofs of Sections 7 and 8 use that continuation maps preserve the gradings."
+ },
+ "6-34": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The introduction states that the relations are homogeneous. The check for each relation of Figure 1 is given here."
+ },
+ "6-35": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The remaining moves preserve the degrees as well, so the category is graded, and intersection points have the degrees of their diagrams."
+ }
+}

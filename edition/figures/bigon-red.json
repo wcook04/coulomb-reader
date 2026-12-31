@@ -1,0 +1,46 @@
+{
+ "name": "bigon-red",
+ "alt": "Three panels: the bigon relation between a black and a red strand, a triangle on the y cylinder that contains the framing point a, and a region on the u cylinder with corners 1, 2 and 3 that contains the whole end u = 0.",
+ "steps": [
+  {
+   "text": "The bars in (a) mark three objects. The product is the composition of a morphism from $\\mathcal T_1$ to $\\mathcal T_2$ with one from $\\mathcal T_2$ to $\\mathcal T_3$, and the same three Lagrangians appear in (b) and (c).",
+   "light": [
+    "lagone",
+    "lagtwo",
+    "lagthree"
+   ]
+  },
+  {
+   "text": "In (b) the framing point $a$ lies between $\\mathcal T_2$ on one side and $\\mathcal T_1$, $\\mathcal T_3$ on the other, as the red strand does in (a). The triangle with corners $1$, $2$, $3$ therefore covers $a$.",
+   "light": [
+    "red",
+    "disk",
+    "diskedge"
+   ]
+  },
+  {
+   "text": "In (c) the boundary runs from $1$ to $2$ to $3$, and from $3$ along $\\mathcal T_1$ across the dashed side back to $1$, once round the cylinder; the disk is the whole region below it, including the end $u=0$. The angles of the region at $2$ and $3$ are larger than $\\pi$, so the maps to this factor form a family with two real parameters.",
+   "light": [
+    "disk",
+    "diskedge"
+   ]
+  },
+  {
+   "text": "In (c) the path along $\\mathcal T_1$ to $3$ and then back along $\\mathcal T_3$ goes once clockwise round $u=0$, so $3$ has winding number $1$, which is the single dot on the right side of (a). Points $1$ and $2$ have winding number $0$, and so has the unnumbered crossing of $\\mathcal T_1$ and $\\mathcal T_3$ to their right, which is not a corner of the disk.",
+   "light": [
+    "ink",
+    "dot",
+    "lagone",
+    "lagthree"
+   ]
+  },
+  {
+   "text": "In (b) the map is unique, with the interior marked point at $a$, and this fixes the domain: a disk with three marked points on the boundary and one in the interior. The text states that exactly one map to the factor in (c) has this domain and sends the interior marked point to $u=0$, so there is one disk, which gives relation (c) of Figure 1.",
+   "light": [
+    "disk",
+    "red",
+    "dot"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "name": "spaces",
+ "alt": "Three boxes over three parallelograms: in the first both dividing walls are dashed, in the second the matter wall is solid and the root wall is dashed, and in the third both walls are solid; under them stand Theorems 5.12, 7.1 and 1.7.",
+ "steps": [
+  {
+   "text": "In (a) both walls are dashed. Over $T_O/W$ the space is $(T^\\vee\\times T_O)/W$, so a disk is described by its coordinates $u$ and $y$ alone. Theorem 5.12 treats this case, with $\\hbar=\\eta=0$.",
+   "light": [
+    "faint"
+   ]
+  },
+  {
+   "text": "In (b) the matter divisor is back. A disk may now meet $H_{matter}$, and each intersection contributes a factor $\\eta$. Theorem 7.1 is proved over $\\mathbb C[\\eta]$, with $\\hbar=0$.",
+   "light": [
+    "red"
+   ]
+  },
+  {
+   "text": "The gap in the matter wall in (b) is the part that lies on the root divisor. It is still missing, because $T_o$ is the complement of the root hyperplanes.",
+   "light": [
+    "red",
+    "faint"
+   ]
+  },
+  {
+   "text": "In (c) the root divisor is back too. A disk may also meet $H_{root}$, and each intersection contributes a factor $\\hbar$. No parameter is set to zero.",
+   "light": [
+    "ink",
+    "red"
+   ]
+  },
+  {
+   "text": "The spaces increase from (a) to (c), and the disks counted in one space are still present in the next. The three theorems are the three stages of the proof, and the last one is the main theorem, which assumes that $\\mathcal M^\\times(\\Gamma,\\vec d)$ is smooth.",
+   "light": [
+    "ink",
+    "red",
+    "faint"
+   ]
+  }
+ ]
+}

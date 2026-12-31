@@ -1,0 +1,50 @@
+% Not in the paper. The three spaces of the proof: main.tex:592-660, 2182-2189, 2272-2296, 2704-2712.
+% Base: the slice (s,t) of T/W near a point with y_1 = y_2 (one label), y_3 = a and no other coincidence,
+% where t = (y_1-y_2)^2 and s = y_3 - a are local coordinates: the root hyperplane is t = 0 and the matter hyperplane is s = 0.
+% Projection: (s, t, v) -> (1.35 s + 0.55 t, 0.42 t + v), with |s|, |t| <= 1; the total space is 0 < v - 1.45 < 1.5 over the base.
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{figstyle}
+\newcommand\pt[3]{({1.35*(#1)+0.55*(#2)},{0.42*(#2)+(#3)})}
+\def\vb{1.45}\def\vt{2.95}
+\newcommand\wall[6]{% corners (s,t) = #1,#2 and #3,#4; edge style #5; ruling #6
+  \ifnum#6=1 \fill[paper] \pt{#1}{#2}{\vb} -- \pt{#3}{#4}{\vb} -- \pt{#3}{#4}{\vt} -- \pt{#1}{#2}{\vt} -- cycle;
+  \foreach \k in {0.5,1.5,...,5.5} \draw[#5, line width=0.5pt]
+    \pt{#1+(\k/6)*(#3-(#1))}{#2+(\k/6)*(#4-(#2))}{\vb} -- \pt{#1+(\k/6)*(#3-(#1))}{#2+(\k/6)*(#4-(#2))}{\vt};\fi
+  \draw[#5] \pt{#1}{#2}{\vb} -- \pt{#3}{#4}{\vb} \pt{#1}{#2}{\vt} -- \pt{#3}{#4}{\vt};}
+\newcommand\side[3]{\draw[#3] \pt{#1}{#2}{\vb} -- \pt{#1}{#2}{\vt};}
+% #1 style of the root divisor, #2 = 1 if it is present and 0 if it is removed; #3, #4 the same for the matter divisor
+\newcommand\spacepic[4]{%
+  % base
+  \draw[outline] \pt{-1}{-1}{0} -- \pt{1}{-1}{0} -- \pt{1}{1}{0} -- \pt{-1}{1}{0} -- cycle;
+  \draw[#1] \pt{-1}{0}{0} -- \pt{1}{0}{0}; \draw[#3] \pt{0}{-1}{0} -- \pt{0}{1}{0};
+  % total space, from back to front
+  \draw[guide] \pt{-1}{-1}{\vb} -- \pt{-1}{1}{\vb} -- \pt{1}{1}{\vb} \pt{-1}{1}{\vb} -- \pt{-1}{1}{\vt};
+  \wall{0}{1}{0}{0}{#3}{#4} \side{0}{1}{#3}
+  \wall{-1}{0}{1}{0}{#1}{#2} \side{-1}{0}{#1} \side{1}{0}{#1}
+  \wall{0}{0}{0}{-1}{#3}{#4} \side{0}{-1}{#3}
+  \draw[outline] \pt{-1}{-1}{\vb} -- \pt{1}{-1}{\vb} -- \pt{1}{1}{\vb} -- \pt{1}{1}{\vt} -- \pt{-1}{1}{\vt} -- \pt{-1}{-1}{\vt} -- cycle
+    \pt{-1}{-1}{\vt} -- \pt{1}{-1}{\vt} -- \pt{1}{1}{\vt} \pt{1}{-1}{\vb} -- \pt{1}{-1}{\vt};
+  \ifnum#4=1 \ifnum#2=0 % the matter divisor without its intersection with the root divisor
+    \draw[paper, line width=5pt, line cap=butt] \pt{0}{0}{\vb-0.04} -- \pt{0}{0}{\vt+0.04}; \draw[hidden] \pt{0}{0}{\vb} -- \pt{0}{0}{\vt};
+    \draw[paper, line width=5pt, line cap=butt] \pt{0}{-0.14}{0} -- \pt{0}{0.14}{0}; \draw[hidden] \pt{-0.1}{0}{0} -- \pt{0.1}{0}{0};
+  \fi\fi
+  \node[tag, anchor=south] at \pt{0}{1}{\vt} {$H_{matter}$}; \node[tag, anchor=south east, inner sep=1.5pt] at \pt{-1}{0}{\vt} {$H_{root}$};
+  \draw[ink, -{Stealth[length=6pt, width=5pt, inset=1.2pt]}] (0,0.98) -- (0,0.5);}
+\begin{document}
+\begin{tikzpicture}
+\tikzset{root/.style={draw=ink, line width=1.3pt}, matter/.style={draw=red, line width=1.3pt}}
+\begin{scope} \spacepic{hidden}{0}{hidden}{0} \end{scope}
+\begin{scope}[shift={(4.7,0)}] \spacepic{hidden}{0}{matter}{1} \end{scope}
+\begin{scope}[shift={(9.4,0)}] \spacepic{root}{1}{matter}{1} \end{scope}
+\foreach \x/\M/\B/\R/\P/\N/\l in {%
+  0/{(T^\vee\times T_O)/W}/{T_O/W}/{\mathbb C}/{\hbar=\eta=0}/{5.12}/a,
+  4.7/{\mathcal Y_o}/{T_o/W}/{\mathbb C[\eta]}/{\hbar=0}/{7.1}/b,
+  9.4/{\mathcal M^\times(\Gamma,\vec d)}/{T/W}/{\mathbb C[\hbar,\eta]}/{}/{1.7}/c}{
+  \node[tag, anchor=base] at (\x,4.25) {$\M$};
+  \node[tag, anchor=base] at (\x,-0.95) {$\B$};
+  \node[tag, anchor=base] at (\x,-1.65) {Theorem \N};
+  \node[tag, anchor=base] at (\x,-2.15) {over $\R$\ifx\P\empty\else, $\P$\fi};
+  \panel{(\x,-2.85)}{\l}}
+\foreach \x in {2.35,7.05} {\node[tag, anchor=base] at (\x,4.25) {$\subset$}; \node[tag, anchor=base] at (\x,-0.95) {$\subset$};}
+\end{tikzpicture}
+\end{document}

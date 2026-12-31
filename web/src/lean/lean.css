@@ -1,0 +1,99 @@
+/* The Lean tab. The code has the colours of VS Code (Light Modern and Dark Modern) and one typeface for every sign of Lean, so that the
+   columns stay straight. It is JuliaMono, cut down to the signs that code uses. Its licence (OFL.txt beside it) keeps the name JuliaMono for the
+   unchanged font, so the smaller one has another name. The second file is loaded only for a sign that the first does not have. */
+@font-face { font-family: "Lean Reader Mono"; src: url("./fonts/lean-reader-mono-core.woff2") format("woff2"); font-display: swap; unicode-range: U+20-7E, U+A0-AC, U+AE-101, U+103, U+109-10C, U+117, U+11C-11D, U+121, U+127, U+134, U+141, U+144, U+159, U+15D, U+169, U+16B, U+174-176, U+17C, U+1CE, U+21E, U+227, U+233, U+2B2-2B3, U+2B8, U+2E1-2E3, U+302-304, U+307-308, U+30C, U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF, U+15EE, U+1D2C, U+1D34, U+1D3A, U+1D40, U+1D43, U+1D47-1D4A, U+1D4F-1D50, U+1D52, U+1D56-1D58, U+1D60, U+1D62-1D6A, U+1D9C, U+1DA0, U+1DA5, U+1E56, U+1E6A, U+1E8A, U+1E8E-1E91, U+1EF8, U+200B, U+2010-2027, U+2030-203F, U+2045-2046, U+2070-2071, U+2074-208E, U+2090-209C, U+2100-214F, U+215B, U+215F, U+2190-22FF, U+2308-230B, U+2322-2323, U+25A1, U+25B7-25B8, U+25C1, U+266D, U+266F, U+27C2, U+27E6-27EF, U+27F5-27F6, U+2933, U+2964, U+2983-2984, U+298B-298C, U+29F8, U+2A01, U+2A05-2A06, U+2A0D, U+2A3E, U+2B1D, U+2C7C, U+1D48A, U+1D49C, U+1D49E, U+1D4A2, U+1D4A5-1D4A6, U+1D4AA-1D4AB, U+1D4AE-1D4B2, U+1D4B5, U+1D4D3, U+1D4D5-1D4D8, U+1D4DB, U+1D4DD-1D4DF, U+1D4E1-1D4E4, U+1D51E, U+1D524-1D525, U+1D528, U+1D52A, U+1D52C, U+1D530, U+1D532, U+1D538, U+1D53C, U+1D542-1D543, U+1D54A-1D54B, U+1D55C, U+1D7D9, U+1D7ED; }
+@font-face { font-family: "Lean Reader Mono"; src: url("./fonts/lean-reader-mono-more.woff2") format("woff2"); font-display: swap; unicode-range: U+102, U+104-108, U+10D-116, U+118-11B, U+11E-120, U+122-126, U+128-133, U+135-140, U+142-143, U+145-158, U+15A-15C, U+15E-168, U+16A, U+16C-173, U+177-17B, U+17D-1CD, U+1CF-21D, U+21F-226, U+228-232, U+234-2B1, U+2B4-2B7, U+2B9-2E0, U+2E4-301, U+305-306, U+309-30B, U+30D-36F, U+1D00-1D2B, U+1D2D-1D33, U+1D35-1D39, U+1D3B-1D3F, U+1D41-1D42, U+1D44-1D46, U+1D4B-1D4E, U+1D51, U+1D53-1D55, U+1D59-1D5F, U+1D61, U+1D6B-1D9B, U+1D9D-1D9F, U+1DA1-1DA4, U+1DA6-1DBF, U+1E00-1E55, U+1E57-1E69, U+1E6B-1E89, U+1E8B-1E8D, U+1E92-1EF7, U+1EF9-1EFF, U+2300-2307, U+230C-2321, U+2324-23FF, U+25A0, U+25A2-25B6, U+25B9-25C0, U+25C2-25FF, U+2700-27C1, U+27C3-27E5, U+27F0-27F4, U+27F7-27FF, U+2900-2932, U+2934-2963, U+2965-2982, U+2985-298A, U+298D-29F7, U+29F9-2A00, U+2A02-2A04, U+2A07-2A0C, U+2A0E-2A3D, U+2A3F-2B1C, U+2B1E-2B73, U+2B76-2B95, U+2B97-2BFF, U+1D400-1D454, U+1D456-1D489, U+1D48B-1D49B, U+1D49F, U+1D4A9, U+1D4AC, U+1D4B3-1D4B4, U+1D4B6-1D4B9, U+1D4BB, U+1D4BD-1D4C3, U+1D4C5-1D4D2, U+1D4D4, U+1D4D9-1D4DA, U+1D4DC, U+1D4E0, U+1D4E5-1D505, U+1D507-1D50A, U+1D50D-1D514, U+1D516-1D51C, U+1D51F-1D523, U+1D526-1D527, U+1D529, U+1D52B, U+1D52D-1D52F, U+1D531, U+1D533-1D537, U+1D539, U+1D53B, U+1D53D-1D53E, U+1D540-1D541, U+1D544, U+1D546, U+1D54C-1D550, U+1D552-1D55B, U+1D55D-1D6A5, U+1D6A8-1D7CB, U+1D7CE-1D7D8, U+1D7DA-1D7EC, U+1D7EE-1D7FF; }
+
+.ln {
+  --ln-ground: #ffffff; --ln-ink: #1f1f1f; --ln-gutter: #6e7681; --ln-word: #0000ff; --ln-decl: #795e26; --ln-local: #001080; --ln-type: #267f99; --ln-number: #098658; --ln-string: #a31515; --ln-comment: #008000;
+  --ln-b0: #0431fa; --ln-b1: #2a802a; --ln-b2: #7b3814;
+  container: ln / inline-size; color: var(--ink);
+}
+:root[data-theme="dark"] .ln { --ln-ground: #1f1f1f; --ln-ink: #cccccc; --ln-gutter: #8b949e; --ln-word: #569cd6; --ln-decl: #dcdcaa; --ln-local: #9cdcfe; --ln-type: #4ec9b0; --ln-number: #b5cea8; --ln-string: #ce9178; --ln-comment: #6a9955; --ln-b0: #ffd700; --ln-b1: #da70d6; --ln-b2: #179fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ln { --ln-ground: #1f1f1f; --ln-ink: #cccccc; --ln-gutter: #8b949e; --ln-word: #569cd6; --ln-decl: #dcdcaa; --ln-local: #9cdcfe; --ln-type: #4ec9b0; --ln-number: #b5cea8; --ln-string: #ce9178; --ln-comment: #6a9955; --ln-b0: #ffd700; --ln-b1: #da70d6; --ln-b2: #179fff; } }
+
+.ln-in { --fs-main: clamp(1.125rem, 0.72rem + 1.25cqi, 1.4375rem); --fs-side: max(1.0625rem, calc(var(--fs-main) * 0.86)); --fs-label: max(1rem, calc(var(--fs-main) * 0.68)); padding: 1.4rem var(--pane-inset, 1.75rem) 1.5rem; font-size: var(--fs-side); line-height: 1.5; }
+.ln :is(p, h3, ul, figure) { margin: 0; }
+.ln-title { margin-bottom: 0.7rem !important; font: 500 calc(var(--fs-main) * 1.28)/1.2 var(--font-serif); }
+
+/* The pieces of code for one statement. The one that is shown has a line under it. Nothing changes its width when it is chosen. */
+.ln-choose { display: flex; flex-wrap: wrap; gap: 0.1rem 1.6rem; margin: -0.35rem 0 1.1rem; }
+.ln-choose button { display: inline-flex; align-items: baseline; gap: 0.45em; min-height: 2.25rem; padding: 0.35rem 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--ink-2); font-size: var(--fs-label); line-height: 1.3; text-align: left; cursor: pointer; }
+.ln-quote { margin-bottom: 0.75rem !important; font: 500 var(--fs-main)/1.4 var(--font-serif); }
+.ln-quote .eq-m { text-align: center; }
+.ln-edition { display: block; margin-bottom: 0.2em; color: var(--ink-2); font: 500 var(--fs-label)/1.3 var(--font-sans); }
+.ln-choose button, .ln-in { overflow-wrap: anywhere; min-width: 0; max-width: 100%; }
+.ln-choose button > span { min-width: 0; }
+.ln-choose button[data-on], .ln-choose button:hover { color: var(--ink); border-bottom-color: var(--rule-strong); }
+.ln-choose button[aria-pressed="true"] { border-bottom-color: var(--ink); color: var(--ink); }
+
+/* What the code is. A tick, a ring or := in the colour of the words, never the colour of a warning. */
+.ln-mark { flex: none; width: 0.95em; height: 0.95em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transform: translateY(0.12em); }
+.ln-status { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.9rem; font-size: var(--fs-side); line-height: 1.4; }
+.ln-status > span { display: inline-flex; align-items: baseline; gap: 0.5rem; font-weight: 650; }
+.ln-from { min-width: 0; color: var(--ink-2); font-size: var(--fs-label); overflow-wrap: anywhere; }
+
+.ln-notes { padding: 0.8rem 0 0; list-style: none; font-size: var(--fs-main); line-height: 1.46; }
+.ln-notes li { text-wrap: pretty; }
+.ln-notes li + li { margin-top: 0.55em; }
+.ln-notes b { font-weight: 650; }
+.ln :is(p, li, h3) code { font: 400 0.92em "Lean Reader Mono", ui-monospace, Menlo, Consolas, monospace; font-variant-ligatures: none; overflow-wrap: anywhere; }
+
+/* On a phone keep the selected reading in view. The same buttons and proof
+   marks are available under its title. Keep the explicit proof status visible. */
+.ln-current { display: none; }
+@media (max-width: 56em) {
+  .ln-in { padding-top: 0.45rem; }
+  .ln-current { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.65rem; width: 100%; min-height: 2.75rem; margin-bottom: 0.65rem; padding: 0.4rem 0; border: 0; border-bottom: 1px solid var(--rule-strong); background: none; color: var(--ink); font: 600 var(--fs-label)/1.3 var(--font-sans); text-align: left; cursor: pointer; }
+  .ln-position { color: var(--ink-2); font-weight: 400; font-variant-numeric: tabular-nums; }
+  .ln-current[aria-expanded="true"] > svg { transform: rotate(180deg); }
+  .ln-current[aria-expanded="false"] + .ln-choose { display: none; }
+  .ln-choose { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .ln-choose button { min-height: 2.75rem; }
+  .ln-quote { margin-bottom: 0.45rem !important; }
+  .ln-notes { padding-top: 0.55rem; }
+}
+
+/* ---- The code ---- */
+.ln .ln-cell { margin-top: 1.1rem; border: 1px solid var(--rule-strong); border-radius: var(--radius-card); background: var(--ln-ground); color: var(--ln-ink); overflow: clip; }
+.ln-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1.2rem; padding: 0.4rem 0.85rem; border-bottom: 1px solid var(--rule); background: var(--surface); color: var(--ink-2); font-size: 0.9375rem; line-height: 1.4; }
+.ln-file { flex: 1 1 14rem; min-width: 0; padding: 0.15rem 0; overflow-wrap: anywhere; }
+/* A short path and the two actions stand on one row, also in a narrow pane. */
+@container ln (max-width: 30rem) { .ln-file { flex-basis: auto; } }
+.ln-acts { display: flex; align-items: baseline; gap: 0.9rem; margin-left: auto; white-space: nowrap; }
+.ln-acts a { padding: 0.15rem 0; color: var(--ink); }
+.ln-copy { min-width: 4.4rem; padding: 0.15rem 0.5rem; border: 1px solid var(--rule-control); border-radius: var(--radius-s); background: none; color: var(--ink); font-size: inherit; line-height: 1.3; cursor: pointer; opacity: 0; transition: opacity var(--t-hover) var(--ease-out); }
+.ln-copy:hover { background: color-mix(in oklab, var(--ink) 7%, transparent); }
+.ln-cell:is(:hover, :focus-within) .ln-copy, .ln-copy[data-said] { opacity: 1; }
+@media (hover: none) { .ln-choose button { padding-block: 0.7rem; } .ln-copy { opacity: 1; } .ln-acts :is(a, button) { min-height: 2.25rem; padding-block: 0.45rem; } }
+
+/* From a pane of 1100 pixels the type is as large as lets 100 signs, the longest line of the library, stand on one row. */
+.ln-code { padding: 0.7rem 0.85rem 0.8rem 0; font: 400 max(0.9375rem, min(1.0625rem, (100cqi - 4.7rem) / 64.9))/1.55 "Lean Reader Mono", ui-monospace, Menlo, Consolas, monospace; font-variant-ligatures: none; font-feature-settings: normal; tab-size: 2; }
+.ln-line { display: grid; grid-template-columns: calc((var(--digits) + 2) * 1ch) minmax(0, 1fr); column-gap: 2ch; }
+.ln-line__n { color: var(--ln-gutter); text-align: right; user-select: none; -webkit-user-select: none; }
+/* A row that goes on is four signs further in than its line. */
+.ln-line__c { --hang: calc((var(--i) + var(--more, 4)) * 1ch); display: block; min-width: 0; padding-left: var(--hang); text-indent: calc(-1 * var(--hang)); font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ln-line[data-comment] .ln-line__c { --more: 0 !important; }
+/* A folded comment is one row: its first line, cut where the row ends, and the sign of VS Code for what is folded. */
+.ln-fold { cursor: pointer; }
+button.ln-line__c { display: flex; align-items: baseline; gap: 1ch; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; text-indent: 0; cursor: pointer; }
+button.ln-line__c > .ln-comment { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: pre; }
+button.ln-line__c > i { flex: none; padding: 0 0.5ch; border-radius: 3px; background: color-mix(in oklab, var(--ln-gutter) 28%, transparent); font-style: normal; line-height: 1.1; }
+.ln-fold:hover i { background: color-mix(in oklab, var(--ln-gutter) 50%, transparent); }
+.ln-keep { white-space: pre; }
+@container ln (min-width: 30rem) { .ln-keep-wide { white-space: pre; } .ln-turn[data-size="1"] { display: none; } }
+@container ln (min-width: 44rem) { .ln-turn[data-size="2"] { display: none; } }
+@container ln (min-width: 62rem) { .ln-turn { display: none; } }
+@container ln (max-width: 30rem) { .ln-line { grid-template-columns: calc((var(--digits) + 1) * 1ch) minmax(0, 1fr); column-gap: 1ch; } .ln-line__c { --more: 2; } .ln-code { padding-right: 0.5rem; font-size: 0.875rem; } }
+@container ln (max-width: 26rem) { .ln-code { font-size: 0.8125rem; } }
+
+.ln :is(.ln-keyword, .ln-attr) { color: var(--ln-word); }
+.ln .ln-decl { color: var(--ln-decl); }
+.ln .ln-local { color: var(--ln-local); }
+.ln .ln-type { color: var(--ln-type); }
+.ln .ln-number { color: var(--ln-number); }
+.ln .ln-string { color: var(--ln-string); }
+.ln .ln-comment { color: var(--ln-comment); }
+.ln-bracket[data-depth="0"] { color: var(--ln-b0); }
+.ln-bracket[data-depth="1"] { color: var(--ln-b1); }
+.ln-bracket[data-depth="2"] { color: var(--ln-b2); }

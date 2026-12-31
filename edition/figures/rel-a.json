@@ -1,0 +1,24 @@
+{
+ "name": "rel-a",
+ "alt": "Two black strands with the same label that cross twice equal zero.",
+ "steps": [
+  {
+   "text": "Both strands are labelled $(i)$. They exchange places at the lower crossing and return at the upper crossing.",
+   "light": [
+    "ink"
+   ]
+  },
+  {
+   "text": "Between the two crossings the strands bound a bigon. The right side of the relation is zero, for all values of $\\eta$ and $\\hbar$.",
+   "light": [
+    "ink"
+   ]
+  },
+  {
+   "text": "The relation makes every diagram that contains such an empty bigon zero. On the geometric side, Section 7.2.1 obtains it when the root divisor is removed.",
+   "light": [
+    "ink"
+   ]
+  }
+ ]
+}

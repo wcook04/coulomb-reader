@@ -1,0 +1,370 @@
+\subsection{Some geometry of the deformed Coulomb branch}
+
+\psg{3.4-1}
+We keep the data of this section: the quiver $\Gamma$, the dimension vectors $\vec d$ and $\vec m$, the group $G$ and the representation $N=N_B\oplus N_F$. As in
+Section 1, $\Gamma$ has no arrow from a vertex to itself and at most one arrow between two vertices, counting both directions. The parameter $a\in T_F$ is as in
+Definition~\ref{def:1.1}, so the $a_{i,\beta}$ are pairwise distinct. Put $n=\sum_id_i$. By Proposition~\ref{removing framing},
+$\MCB(\Gamma,\vec d)=\MCB(G,N_B)$ is the open subset of the deformed space $\MCB(G,N)_a$ on which the monopole operator $r_{\mathbf 1}$ of the cocharacter
+$\mathbf 1=(\vec 1,\dots,\vec 1)$ is not zero.
+
+\psg{3.4-2}
+This section describes the hyperplanes over which the fibers of these spaces change, and computes the ring of functions on the part
+that lies over their complement. Section 3.5 uses this to prove the cylindrical model, with which the disks of Sections 5 to 8 are counted.
+
+\psg{3.4-3}
+As in \eqref{e:W-unfold}, we pull the space back from $T/W$ to $T$, where $W$ is the Weyl group of $G$:
+\begin{equation}\label{e: deformed W-unfold}
+\begin{tikzcd}
+\widetilde{\MCB}(G,N)_a\ar[r]\ar[d,"\widetilde\mu"]&\MCB(G,N)_a\ar[d,"\mu"]\\
+T\ar[r]&T/W
+\end{tikzcd}
+\end{equation}
+This square defines $\widetilde{\MCB}(G,N)_a$ as a fiber product. Its points are the pairs $(m,y)$ of a point $m\in\MCB(G,N)_a$ and a point $y\in T$ with the same image
+in $T/W$. The group $W$ acts on the second entry. The same construction for $N_B$ gives $\widetilde{\MCB}(\Gamma,\vec d)$, the open subset
+$\{r_{\mathbf 1}\neq0\}$ of $\widetilde{\MCB}(G,N)_a$.
+
+\psg{3.4-4}
+The hyperplanes of Definition~\ref{def:1.1} are of three types. We list them as subsets of $T$, marked by a tilde, with a function that vanishes exactly on
+their union.
+\begin{enumerate}
+\item (Root hyperplanes) For each vertex $i$ and $1\le\alpha<\alpha'\le d_i$, the set $\widetilde H_{i,\alpha,\alpha'}:=\{y_{i,\alpha}=y_{i,\alpha'}\}$. The function is
+\begin{equation}
+\Delta_R:=\prod_i\prod_{\alpha\neq\alpha'}(y_{i,\alpha}-y_{i,\alpha'}).
+\end{equation}
+\item (Internal matter hyperplanes) For each arrow $(i)\to(j)$, $1\le\alpha\le d_i$ and $1\le\beta\le d_j$, the set
+$\widetilde H_{(i,\alpha)\to(j,\beta)}:=\{y_{i,\alpha}=y_{j,\beta}\}$. The function is
+\begin{equation}
+\Delta_I:=\prod_{(i)\to(j)}\prod_{\alpha,\beta}(y_{i,\alpha}-y_{j,\beta}).
+\end{equation}
+\item (Framing matter hyperplanes) For each vertex $i$, $1\le\alpha\le d_i$ and $1\le\beta\le m_i$, the set
+$\widetilde H_{(i,\alpha)\gets[i,\beta]}:=\{y_{i,\alpha}=a_{i,\beta}\}$. The function is
+\begin{equation}
+\Delta_F:=\prod_i\prod_{\alpha,\beta}(y_{i,\alpha}-a_{i,\beta}).
+\end{equation}
+\end{enumerate}
+
+\psg{3.4-5}
+So $T_O=\{\Delta_R\Delta_I\Delta_F\neq0\}$. This set depends on $a$. Over $T_O$ the fiber of $\widetilde\mu$ is $T^\vee$, with the coordinates
+$x_{i,\alpha}=x^{e_{i,\alpha}}$ of Section~\ref{ss:quiver-local-geom}, where $1\le\alpha\le d_i$ (Proposition~\ref{p:u-coord}). The image of a hyperplane in $T/W$ is written without the tilde. The
+group $W$ permutes the black points of each vertex, so this image does not depend on the numbers of the black points. It is determined by $i$ for a root hyperplane, by the arrow
+$(i)\to(j)$ for an internal one, and by the red point $[i,\beta]$ for a framing one.
+
+\psg{3.4-6}
+Let $\widetilde H$ be one of the hyperplanes. We write $V\subset T$ for the complement of all the other hyperplanes, and $\widetilde H^o:=\widetilde H\cap V$ for the part of $\widetilde H$ that lies on
+no other hyperplane. In Section 2.4 the set $V$ is called $U(\widetilde H^o)$. Over $V$ the space $\widetilde{\MCB}(G,N)_a$ is given by one equation, as follows. The last sentence of each item gives the fiber
+over a point of $\widetilde H^o$.
+\begin{itemize}
+\item Root, $\widetilde H=\{y_{i,\alpha}=y_{i,\alpha'}\}$. The coordinates on the fibers are all $x_{k,\gamma}\in\C^*$ and one $g\in\C$, with
+$g\,(y_{i,\alpha}-y_{i,\alpha'})=x_{i,\alpha}-x_{i,\alpha'}$. The fiber over $\widetilde H^o$ is $(\C^*)^{n-1}\times\C$.
+\item Internal, $\widetilde H=\{y_{i,\alpha}=y_{j,\beta}\}$ for an arrow $(i)\to(j)$. The coordinates are $p,q\in\C$, $z\in\C^*$ and $n-2$ of the $x_{k,\gamma}$, with
+$pqz=1-y_{i,\alpha}/y_{j,\beta}$. The fiber over $\widetilde H^o$ is $\{pq=0\}\times(\C^*)^{n-1}$.
+\item Framing, $\widetilde H=\{y_{i,\alpha}=a_{i,\beta}\}$. The coordinates are $p,q\in\C$ and $n-1$ of the $x_{k,\gamma}$, with $pq=1-a_{i,\beta}/y_{i,\alpha}$. The fiber over
+$\widetilde H^o$ is $\{pq=0\}\times(\C^*)^{n-1}$.
+\end{itemize}
+
+\psg{3.4-7}
+We prove these statements. At a root hyperplane and at an internal one we may leave out the framing, for the following reason. The coweights $\mathbf 1$ and $-\mathbf 1$ are central. By
+Proposition~\ref{p:abelianize}, used with the parameter $a$ as in Section~\ref{ss:quiver-local-geom},
+\begin{equation*}
+r_{\mathbf 1}\,r_{-\mathbf 1}=\prod_{i,\alpha,\beta}\Bigl(1-\frac{a_{i,\beta}}{y_{i,\alpha}}\Bigr).
+\end{equation*}
+So $r_{\mathbf 1}$ is invertible away from the framing hyperplanes, and there $\widetilde{\MCB}(G,N)_a$ is equal to $\widetilde{\MCB}(\Gamma,\vec d)$, the space of the pair $(G,N_B)$.
+
+\psg{3.4-8}
+The first two equations are now the local models of Proposition~\ref{p:local-geom} for $(G,N_B)$.
+\begin{itemize}
+\item At a root hyperplane the model is the space of Example~\ref{ex:one-root}, where the coordinate $g$ is called $q$.
+\item At an internal hyperplane it is the space of Example~\ref{ex:(1)-(1)}, with $(i)$ in the place of $(2)$ and $(j)$ in the place of $(1)$. The images of $p$, $q$ and $z$ under $ab$ are
+$x_{j,\beta}$, $x_{i,\alpha}(1-y_{i,\alpha}/y_{j,\beta})$ and $(x_{i,\alpha}x_{j,\beta})^{-1}$.
+\end{itemize}
+The third equation follows from Propositions~\ref{p:local-geom-deformed} and \ref{prop deformed abelian coulomb branch coordinates}, with $p=x_{i,\alpha}$. It is not used in the proofs below.
+
+\psg{3.4-9}
+At a framing hyperplane the open subset $\widetilde{\MCB}(\Gamma,\vec d)$ is given by $p\neq0$. There $q=p^{-1}(1-a_{i,\beta}/y_{i,\alpha})$ is determined by $p$, and the fiber is
+$T^\vee$. So the fibers of $\widetilde{\MCB}(\Gamma,\vec d)$ change only over the root hyperplanes and the internal matter hyperplanes. The coordinate $u_{i,\alpha}$ of
+Definition~\ref{d:u-variable}, however, contains the factor $1-a_{i,\beta}/y_{i,\alpha}$ and vanishes over the framing hyperplane. For this reason the next proposition removes all three types.
+
+\psg{3.4-10}
+\begin{proposition}[Functions over $T_O$]\label{p:u-coord}
+Let $\widetilde{\MCB}(G,N)_{a,O}:=\widetilde\mu^{-1}(T_O)$. The function $r_{\mathbf 1}$ has no zeros on this space, so
+$\widetilde{\MCB}(G,N)_{a,O}\setminus\{r_{\mathbf 1}=0\}=\widetilde{\MCB}(G,N)_{a,O}$. This variety is affine, and its ring of global functions is
+\begin{equation*}
+\widetilde{\acal}(G,N)_{a,O}:=\C\bigl[\{x_{i,\alpha}^{\pm1},y_{i,\alpha}^{\pm1}\}_{i,\alpha},\Delta_R^{-1},\Delta_F^{-1},\Delta_I^{-1}\bigr]
+=\C\bigl[\{u_{i,\alpha}^{\pm1},y_{i,\alpha}^{\pm1}\}_{i,\alpha},\Delta_R^{-1},\Delta_F^{-1},\Delta_I^{-1}\bigr],
+\end{equation*}
+where the $u_{i,\alpha}$ are the functions of Definition~\ref{d:u-variable}. The variety is equal to the part $\widetilde{\MCB}(\Gamma,\vec d)_O$ of $\widetilde{\MCB}(\Gamma,\vec d)$ that lies over $T_O$.
+\end{proposition}
+
+\psg{3.4-11}
+\begin{proof}
+Over $T_O$ the product $r_{\mathbf 1}r_{-\mathbf 1}=\prod_{i,\alpha,\beta}(1-a_{i,\beta}/y_{i,\alpha})$ has no zeros. So $r_{\mathbf 1}$ has none, and removing $\{r_{\mathbf 1}=0\}$ changes nothing there.
+The isomorphism of Proposition~\ref{removing framing} is an isomorphism over $T/W$. Its pull-back to $T$ identifies $\widetilde{\MCB}(G,N)_a\setminus\{r_{\mathbf 1}=0\}$ with
+$\widetilde{\MCB}(G,N_B)=\widetilde{\MCB}(\Gamma,\vec d)$. It commutes with abelianization, so the coordinates $x_{i,\alpha}$ and $y_{i,\alpha}$ are the same on both sides. Over
+$T_O$ this gives $\widetilde{\MCB}(G,N)_{a,O}=\widetilde{\MCB}(\Gamma,\vec d)_O$, the last statement of the proposition.
+
+\psg{3.4-12}
+We compute the ring. The hyperplanes of the pair $(G,N_B)$ are the zero sets of $\Delta_R$ and $\Delta_I$. By Proposition~\ref{p:local-geom}, item~\ref{trivialization on O locus}, the
+part of $\widetilde{\MCB}(G,N_B)$ over $\{\Delta_R\Delta_I\neq0\}$ has the ring of global functions
+\begin{equation*}
+\C\bigl[\{x_{i,\alpha}^{\pm1},y_{i,\alpha}^{\pm1}\}_{i,\alpha},\Delta_R^{-1},\Delta_I^{-1}\bigr].
+\end{equation*}
+To restrict to $T_O$ we also remove the zero set of $\Delta_F$, which means that we invert $\Delta_F$. This gives the first ring of the proposition. The variety is affine,
+because it is obtained from an affine variety by removing the zero sets of global functions.
+
+\psg{3.4-13}
+It remains to pass from $x$ to $u$. By Definition~\ref{d:u-variable}, $u_{i,\alpha}x_{i,\alpha}$ is a product of the factors
+\begin{equation*}
+\frac{y_{i,\alpha}-y_{j,\beta}}{y_{i,\alpha}},\qquad\frac{y_{i,\alpha}-a_{i,\beta}}{y_{i,\alpha}},\qquad\frac{y_{i,\beta}}{y_{i,\beta}-y_{i,\alpha}},
+\end{equation*}
+where the first occurs for $(j)\to(i)$ and the last for $\beta\neq\alpha$. The three differences divide $\Delta_I$, $\Delta_F$ and $\Delta_R$. So $u_{i,\alpha}x_{i,\alpha}$ is
+an invertible element of $\C[\{y_{i,\alpha}^{\pm1}\},\Delta_R^{-1},\Delta_F^{-1},\Delta_I^{-1}]$, and the two rings of the proposition are equal.
+\end{proof}
+
+
+\subsection{Proof of Theorem \ref{cylindrical model intro}}
+
+\psg{3.5-1}
+The theorem describes the lifts to $\MCB(\Gamma,\vec d)$ of a holomorphic map $\varphi:C\to T/W=\prod_i\Sym^{d_i}\C^*_y$, where $C$ is a Riemann surface, possibly with boundary. We recall the notation of
+Section 1.1.
+\begin{itemize}
+\item $S=\bigsqcup_iS_i$, where $S_i\subset C\times\C^*_y$ is the set of pairs $(z,y)$ such that $y$ is one of the $d_i$ points of the component $\varphi_i(z)\in\Sym^{d_i}\C^*_y$.
+\item $C_O\subset C$ is the part that $\varphi$ maps to $T_O/W$, and $S_O\subset S$ is the part over $C_O$.
+\item $S_{(i)}\subset S_i$ is the set of ramification points of $S_i\to C$.
+\item $S_{[i]\to(i)}\subset S_i$ is the set of points with $y=a_{i,\beta}$ for some $\beta$.
+\item $S_{(i)\to(j)}$ is the set of pairs $(s_i,s_j)\in S_i\times_CS_j$ with $y(s_i)=y(s_j)$, for an arrow $(i)\to(j)$.
+\end{itemize}
+
+\psg{3.5-2}
+We say that $\varphi$ is transverse to $(T\setminus T_O)/W$ if the following holds for every $p\in C\setminus C_O$. A point $\tilde p\in T$ over $\varphi(p)$ lies on exactly one
+of the hyperplanes of Section 3.4, and $\varphi$ meets the image of this hyperplane with multiplicity one at $p$. For a matter hyperplane this means that $y_{i,\alpha}-y_{j,\beta}$, or
+$y_{i,\alpha}-a_{i,\beta}$, has a simple zero at $p$. For a root hyperplane it means that $(y_{i,\alpha}-y_{i,\alpha'})^2$ has a simple zero at $p$. The square is a function on $C$ near
+$p$. The difference is not, because a function with a simple zero has no holomorphic square root. So $C\setminus C_O$ is discrete. If $C$ has a boundary, suppose that $\varphi$ maps it to $T_O/W$. This holds for all disks in this article, because
+their boundaries lie on Lagrangians over $T_O/W$.
+
+\psg{3.5-3}
+\begin{theorem}[Cylindrical model for $\MCB(\Gamma,\vec d)$]\label{cylindrical model}
+Let $\Gamma$ have no arrow from a vertex to itself and at most one arrow between two vertices, counting both directions, and let $a$ be as in Definition~\ref{def:1.1}.
+Fix a holomorphic map $C\to T/W=\prod_i\Sym^{d_i}\C^*_y$ transverse to $(T\setminus T_O)/W$, with its covering $S=\bigsqcup_iS_i\to C$. Lifts of this map
+to $\MCB(\Gamma,\vec d)$ are in bijection with holomorphic maps $\Phi_u:S\to\P^1_u$ that satisfy the following conditions:
+\begin{enumerate}
+\setcounter{enumi}{-1}
+\item $\Phi_u(s)\in\C^*_u$ for every $s\in S$ that is not named in (1), (2) or (3).
+\item $\Phi_u$ has a simple pole at every point of $S_{(i)}$.
+\item $\Phi_u$ has a simple zero at every point of $S_{[i]\to(i)}$.
+\item For every pair $(s_i,s_j)\in S_{(i)\to(j)}$, the map $\Phi_u$ has a simple zero at one of the two points $s_i,s_j$ and a value in $\C^*_u$ at the
+other.
+\end{enumerate}
+If $s\in S_i$ lies over $z\in C_O$ and is the value of $y_{i,\alpha}$ at $z$, then $\Phi_u(s)$ is the value at $z$ of the function $u_{i,\alpha}$ of
+Definition~\ref{d:u-variable} on the lift.
+\end{theorem}
+
+\psg{3.5-4}
+This is Theorem~\ref{cylindrical model intro}. We first prove it for three small quivers, each with one hyperplane: a black point and a red point, two black points joined by an
+arrow, and two black points of one vertex. Then we show that near any point of
+$C\setminus C_O$ the general case is a product of one of these and a torus. In the rest of this section
+we write $\mathcal M$ for $\MCB(\Gamma,\vec d)$ and $\widetilde{\mathcal M}$ for $\widetilde{\MCB}(\Gamma,\vec d)$.
+
+\psg{3.5-5}
+\begin{xlemma}[One black point and one red point]\label{lift red}
+Let $\Gamma$ be one vertex with $d=m=1$, and let $a\in\C^*$ be the parameter of the red point. Then $\mathcal M=\C^*_x\times\C^*_y$ and $u=x^{-1}(1-a/y)$. Let $C$ be a disk with coordinate $t$, and let $y:C\to\C^*$ be a holomorphic function
+such that $y-a$ has a simple zero at $t=0$ and no other zero. Then $S=C$, and sending a lift to its function $u$ is a bijection from the lifts of $y$ to $\mathcal M$ to the
+holomorphic functions $\Phi_u:C\to\C$ that have a simple zero at $t=0$ and no other zero.
+\end{xlemma}
+
+\psg{3.5-6}
+\begin{proof}
+Here $N_B=0$, so $\mathcal M=\C^*_x\times\C^*_y$ by Example~\ref{ex:pure-abelian}. A lift of $y$ is a holomorphic function $x:C\to\C^*$. The function $1-a/y=(y-a)/y$ has a simple zero at
+$t=0$ and no other zero. So $u=x^{-1}(1-a/y)$ has the same property. Conversely, let $\Phi_u$ have this property. The quotient $x=(1-a/y)/\Phi_u$ of two functions with the same simple
+zero is holomorphic and has no zeros. It is the only $x$ with $x^{-1}(1-a/y)=\Phi_u$. So $\Phi_u$ comes from exactly one lift.
+\end{proof}
+
+\psg{3.5-7}
+For example, let $y=a/(1-t)$ with $|t|<1$. Then $1-a/y=t$, and the lift $x=1$ has $\Phi_u=t$. The space without framing is needed here. By Example~\ref{ex:red-parameter} the deformed
+space with framing is $\{pq=1-a/y\}$ with $p=r_1$ and $q=r_{-1}$, and $u=q$. It has the further lift $p=t$, $q=1$, on which $u$ has no zero. This lift meets
+$\{r_1=0\}$, the divisor that is removed to obtain $\mathcal M$.
+
+\psg{3.5-8}
+\begin{xlemma}[Two black points joined by an arrow]\label{lift arrow}
+Let $\Gamma$ have two vertices $i,j$ and one arrow $(i)\to(j)$, with $d_i=d_j=1$ and no red points. Put $f=1-y_i/y_j$. Then $u_i=x_i^{-1}$, $u_j=x_j^{-1}f$, and with $z=(x_ix_j)^{-1}$
+\begin{equation*}
+\mathcal M=\{u_iu_j=z f\}\subset\C_{u_i}\times\C_{u_j}\times\C^*_z\times(\C^*)^2_{y_i,y_j}.
+\end{equation*}
+Let $C$ be a disk with coordinate $t$ and let $y_i,y_j:C\to\C^*$ be holomorphic functions such that $f$ has a simple zero at $t=0$ and no other zero. Then $S=S_i\sqcup S_j$ is two copies of $C$. Sending
+a lift to $\Phi_u=(u_i,u_j)$ is a bijection from the lifts to the pairs of holomorphic functions on $C$ of which one has a simple zero at $t=0$, the other is not zero at $t=0$, and
+neither has another zero.
+\end{xlemma}
+
+\psg{3.5-9}
+\begin{proof}
+We use Example~\ref{ex:(1)-(1)}, with $(i)$ in the place of $(2)$ and $(j)$ in the place of $(1)$. The ring of $\mathcal M$ is generated over $\C[y_i^{\pm1},y_j^{\pm1}]$ by $p$, $q$ and
+$z^{\pm1}$, with the relation $pqz=f$. In the coordinates $x$ and $y$ these generators are $p=x_j$, $q=x_if$ and $z=(x_ix_j)^{-1}$. The functions of Definition~\ref{d:u-variable} are
+\begin{equation*}
+u_i=x_i^{-1}=pz,\qquad u_j=x_j^{-1}f=qz .
+\end{equation*}
+Since $z$ is invertible, the ring is also generated by $u_i$, $u_j$ and $z^{\pm1}$. The relation becomes $u_iu_j=z\,pqz=zf$.
+
+\psg{3.5-10}
+A lift is a triple $(u_i,u_j,z)$ of holomorphic functions on $C$ with $u_iu_j=zf$, where $z$ has no zeros. So the orders of vanishing of $u_i$ and $u_j$ at a point are nonnegative, and their sum
+is the order of $f$. The sum is $1$ at $t=0$ and $0$ elsewhere. Hence one of the two functions has a simple zero at $t=0$, and there are no other zeros. Conversely, let $(u_i,u_j)$ be a
+pair with this property. Then $u_iu_j$ and $f$ have the same zeros with the same orders, so $z=u_iu_j/f$ is holomorphic without zeros, and $(u_i,u_j,z)$ is a lift. The equation determines
+$z$, so there is exactly one lift.
+\end{proof}
+
+\psg{3.5-11}
+For example, let $y_i=1-t$ and $y_j=1$ with $|t|<1$, so that $f=t$. The triples $(u_i,u_j,z)=(t,1,1)$ and $(1,t,1)$ are two lifts of the two kinds. They meet the two components of the
+fiber $\{u_iu_j=0\}\times\C^*_z$ over $y_i=y_j$. The pair $u_i=t^2$, $u_j=t^{-1}$ has the same product $t$, but it is not a lift, because $u_j$ is a regular function on $\mathcal M$ and has
+no poles on a lift.
+
+\psg{3.5-12}
+The third case has a nontrivial Weyl group. The coordinates $u$ then live on $\widetilde{\mathcal M}$, and we pass from $\mathcal M$ to $\widetilde{\mathcal M}$ by the following lemma. It
+holds for all $\Gamma$ and $\vec d$.
+
+\psg{3.5-13}
+\begin{xlemma}[Lifts and equivariant maps]\label{lifts equivariant}
+Let $\varphi:C\to T/W$ be transverse to $(T\setminus T_O)/W$, and let $\widetilde C:=C\times_{T/W}T$ be the set of pairs $(z,y)$ such that $y\in T$ lies over $\varphi(z)$. Then
+$\widetilde C$ is a smooth curve, and lifts of $\varphi$ to $\mathcal M$ are in bijection with $W$-equivariant holomorphic maps $F:\widetilde C\to\widetilde{\mathcal M}$ over $T$. The lift $f$
+corresponds to $F(z,y)=(f(z),y)$.
+\end{xlemma}
+
+\psg{3.5-14}
+\begin{proof}
+Let $(p,\tilde p)\in\widetilde C$. If the stabilizer of $\tilde p$ in $W$ is trivial, $T\to T/W$ is a local isomorphism at $\tilde p$, and so is $\widetilde C\to C$ at $(p,\tilde p)$. Otherwise
+$\tilde p$ lies on a root hyperplane $\{y_{i,\alpha}=y_{i,\alpha'}\}$ and on no other hyperplane, and its stabilizer is $\{1,\sigma\}$, where $\sigma$ exchanges these two coordinates. Put
+$s=\frac12(y_{i,\alpha}-y_{i,\alpha'})$. By transversality $t=s^2$ is a coordinate on $C$ near $p$. The function $y_{i,\alpha}+y_{i,\alpha'}$ and the other coordinates of $y$ are invariant under
+$\sigma$, so on $\widetilde C$ they are functions of $t$. Hence $\widetilde C$ is $\{s^2=t\}$ near $(p,\tilde p)$. It is smooth with coordinate $s$, and $\sigma$ acts by $s\mapsto-s$.
+
+\psg{3.5-15}
+A lift $f$ defines $F(z,y)=(f(z),y)$ by \eqref{e: deformed W-unfold}, and $F$ is equivariant because $W$ acts on the second entry. Conversely, let $F$ be equivariant and over $T$. Its composition with
+$\widetilde{\mathcal M}\to\mathcal M$ is invariant under $W$. The fibers of $\widetilde C\to C$ are the orbits of $W$. So the composition descends to a continuous map $f:C\to\mathcal M$ over $T/W$.
+It is holomorphic where $\widetilde C\to C$ is not branched, that is, away from a discrete set. A continuous function that is holomorphic away from a discrete set is holomorphic. So $f$ is a
+lift, and the two constructions are inverse to each other.
+\end{proof}
+
+\psg{3.5-16}
+\begin{xlemma}[Two black points of one vertex]\label{lift root}
+Let $\Gamma$ be one vertex with $d=2$ and $m=0$. Let $S$ be a disk around $0$ with coordinate $s$, and let $y:S\to\C^*$ be a holomorphic function with $y'(0)\neq0$ and $y(s)\neq y(-s)$ for $s\neq0$. Let $C$ be the
+disk with coordinate $t=s^2$, and let $C\to\Sym^2\C^*_y$ be the map $t\mapsto\{y(s),y(-s)\}$, whose covering is $S$. Then the lifts to $\mathcal M$ are in bijection with holomorphic functions
+$X:S\to\C^*$, and also with meromorphic functions $\Phi_u$ on $S$ that have a simple pole at $s=0$ and no other zero or pole. The bijections are given by
+\begin{equation*}
+x_1=X(s),\qquad x_2=X(-s),\qquad\Phi_u(s)=u_1=X(s)^{-1}\Bigl(1-\frac{y(s)}{y(-s)}\Bigr)^{-1}
+\end{equation*}
+at the point $(y_1,y_2)=(y(s),y(-s))$ of $T$.
+\end{xlemma}
+
+\psg{3.5-17}
+\begin{proof}
+We first describe $\widetilde{\mathcal M}$. By Example~\ref{ex:one-root}, where the coordinate $g$ is called $q$,
+\begin{equation*}
+\widetilde{\mathcal M}=\{(x_1,x_2,y_1,y_2,g)\in(\C^*)^4\times\C\mid g\,(y_1-y_2)=x_1-x_2\}.
+\end{equation*}
+The Weyl group $S_2=\{1,\sigma\}$ exchanges the indices $1$ and $2$ and fixes $g$. The space $\mathcal M$ is the quotient $\widetilde{\mathcal M}/S_2$, whose ring is that of
+Example~\ref{ex:gl2}.
+
+\psg{3.5-18}
+Next we describe the lifts. The curve $\widetilde C$ of Lemma~\ref{lifts equivariant} is $S$, by $s\mapsto(s^2,(y(s),y(-s)))$, and $\sigma$ acts by $s\mapsto-s$. An equivariant map $S\to\widetilde{\mathcal M}$
+over $T$ consists of holomorphic functions $x_1,x_2:S\to\C^*$ with $x_2(s)=x_1(-s)$ and a holomorphic function $g$ with $g(s)\,(y(s)-y(-s))=x_1(s)-x_2(s)$. Put $X=x_1$. Then
+\begin{equation*}
+g(s)=\frac{X(s)-X(-s)}{y(s)-y(-s)} .
+\end{equation*}
+The numerator vanishes at $s=0$. The denominator has a simple zero there, because $y'(0)\neq0$, and no other zero. So $g$ is holomorphic for every $X$, with
+$g(0)=X'(0)/y'(0)$, and a lift is the same as a holomorphic function $X:S\to\C^*$.
+
+\psg{3.5-19}
+Finally we pass to $\Phi_u$. By Definition~\ref{d:u-variable}, $u_1=x_1^{-1}(1-y_1/y_2)^{-1}$, which gives the formula of the lemma. The function
+\begin{equation*}
+h(s)=1-\frac{y(s)}{y(-s)}=\frac{y(-s)-y(s)}{y(-s)}
+\end{equation*}
+has a simple zero at $s=0$ and no other zero. So $\Phi_u=1/(Xh)$ has a simple pole at $s=0$ and no other zero or pole. Conversely, let $\Phi_u$ have this property. Then $\Phi_uh$ is
+holomorphic without zeros, and $X=1/(\Phi_uh)$ is the only function that gives $\Phi_u$. So $\Phi_u$ comes from exactly one lift.
+\end{proof}
+
+\psg{3.5-20}
+For example, let $y(s)=1+s$ with $|s|<1$ and $X=1$. Then
+\begin{equation*}
+\Phi_u(s)=-\frac{1-s}{2s},\qquad\Phi_u(s)+\Phi_u(-s)=1 .
+\end{equation*}
+The two values of $\Phi_u$ over a point $t\neq0$ of $C$ are $u_1$ and $u_2$. Each of them tends to infinity as $t\to0$, and their sum, the superpotential $\mathcal W$, stays finite. This agrees with
+Theorem~\ref{trivialization-intro}, by which $\mathcal W$ is a regular function on $\mathcal M$. The lift itself is regular at $s=0$. It passes through the point $x_1=x_2=1$, $g=0$ of the fiber over $y_1=y_2=1$.
+
+\psg{3.5-21}
+\begin{proof}[Proof of Theorem~\ref{cylindrical model}]
+\step{The statement is local on $C$}
+By Lemma 1.4, which uses the coordinates $(u,y)$ of Proposition~\ref{p:u-coord}, lifts over $C_O$ correspond to holomorphic maps $\Phi_u:S_O\to\C^*_u$, with the values stated in the
+theorem. The sets $C\setminus C_O$ and $S\setminus S_O$ are discrete. So a lift over $C$ is determined by its restriction to $C_O$, and a map $S\to\P^1_u$ is determined by its restriction to
+$S_O$. It remains to show that a lift over $C_O$ extends to $C$ if and only if $\Phi_u$ extends to $S$ with the conditions (0) to (3). Extensions are unique, so they can be found near each
+point of $C\setminus C_O$ separately. We may therefore replace $C$ by a small disk $D$ around a point $p\in C\setminus C_O$, with $D\setminus\{p\}\subset C_O$.
+
+\psg{3.5-22}
+\step{The curve $\widetilde C$ over $D$}
+Choose $\tilde p\in T$ over $\varphi(p)$. By transversality it lies on exactly one hyperplane $\widetilde H$. Let $W_{\tilde p}$ be the stabilizer of $\tilde p$. It is trivial if $\widetilde H$ is a matter
+hyperplane, and it is $\{1,\sigma\}$ if $\widetilde H$ is a root hyperplane, where $\sigma$ exchanges the two coordinates that agree. The points of $\widetilde C$ over $p$ are the pairs
+$(p,w\tilde p)$ with $w\in W$. For small $D$ the part of $\widetilde C$ over $D$ is the disjoint union of neighborhoods of these points. Let $\widetilde D$ be the neighborhood of $(p,\tilde p)$. A
+$W$-equivariant map on the part over $D$ is determined by its restriction to $\widetilde D$, which can be any $W_{\tilde p}$-equivariant map. So, by Lemma~\ref{lifts equivariant}, lifts over $D$ are
+the same as $W_{\tilde p}$-equivariant maps $F:\widetilde D\to\widetilde{\mathcal M}$ over $T$.
+
+\psg{3.5-23}
+\step{The small quiver and the chart near $\tilde p$}
+Let $\Gamma'$ be the following quiver. Its black points are those that occur in the equation of $\widetilde H$.
+\begin{itemize}
+\item At a root hyperplane, $\Gamma'$ is one vertex of dimension $2$ without red points, as in Lemma~\ref{lift root}.
+\item At an internal matter hyperplane, $\Gamma'$ is two vertices of dimension $1$ joined by an arrow, without red points, as in Lemma~\ref{lift arrow}.
+\item At a framing matter hyperplane, $\Gamma'$ is one vertex of dimension $1$ with one red point $a_{i,\beta}$, as in Lemma~\ref{lift red}.
+\end{itemize}
+Let $T'$ be the torus with the coordinates $y_{k,\gamma}$ of the black points of $\Gamma'$. Let $\mathcal M'$ be the Coulomb branch of $\Gamma'$ without framing, which is the space called $\mathcal M$ in the lemma, and let $\widetilde{\mathcal M}'$ be
+its pull-back to $T'$.
+
+\psg{3.5-24}
+Let $V\subset T$ be the complement of all hyperplanes other than $\widetilde H$, as in Section 3.4. It contains $\tilde p$ and is stable under $W_{\tilde p}$. For small $D$ the curve $\widetilde D$ maps to $V$.
+Over $V$ the space $\widetilde{\mathcal M}$ is the product of $\widetilde{\mathcal M}'\times_{T'}V$ and a torus, with one coordinate $x_{k,\gamma}\in\C^*$ for each black point $(k,\gamma)$ that is not in $\Gamma'$. This follows from
+Proposition~\ref{p:local-geom} for the pair $(G,N_B)$:
+\begin{itemize}
+\item At a root hyperplane and at an internal matter hyperplane, the models are written out in Remark~\ref{r:quiver-models}. For the internal one this uses that at most one arrow joins the two vertices.
+\item A framing matter hyperplane is not a hyperplane of $(G,N_B)$. So no hyperplane of this pair meets $V$, and $\widetilde{\mathcal M}$ is $T^\vee\times V$ over $V$.
+\end{itemize}
+
+\psg{3.5-25}
+The isomorphisms of Proposition~\ref{p:local-geom} are isomorphisms over $V$ and commute with the maps $ab$. So over $T_O$ they are the identity in the coordinates $(x,y)$, and the functions $x_{k,\gamma}$ and
+$y_{k,\gamma}$ are the same in $\widetilde{\mathcal M}$ and in the chart. At a root hyperplane the isomorphism also commutes with $\sigma$. This is true over $T_O\subset V$, where $\sigma$ permutes the coordinates $(x,y)$ on
+both sides. It is then true over $V$, because the part over $T_O$ is dense.
+
+\psg{3.5-26}
+\step{Comparison of the coordinates $u$}
+Let $u'_{k,\gamma}$ be the functions of Definition~\ref{d:u-variable} for the chart. For the black points of $\Gamma'$ they are the functions $u$ of the three lemmas, and for the other black points
+$u'_{k,\gamma}=x_{k,\gamma}^{-1}$. Every factor of the formula for $u_{k,\gamma}$, except $x_{k,\gamma}^{-1}$, is of the form $1-y_{l,\delta}/y_{k,\gamma}$, $1-a_{k,\delta}/y_{k,\gamma}$ or
+$(1-y_{k,\gamma}/y_{k,\delta})^{-1}$, and has zeros or poles on one hyperplane only. In the formula for one $u_{k,\gamma}$, different factors belong
+to different hyperplanes, because $\Gamma$ has at most one arrow between two vertices and the $a_{i,\beta}$ are distinct. The factor that belongs to $\widetilde H$, if there is one, also occurs in $u'_{k,\gamma}$. So
+\begin{equation*}
+u_{k,\gamma}=R_{k,\gamma}\,u'_{k,\gamma},
+\end{equation*}
+where $R_{k,\gamma}$ is the product of the factors that belong to the other hyperplanes. It is a function of $y$, holomorphic and without zeros on $V$.
+
+\psg{3.5-27}
+For example, let $\widetilde H=\{y_{i,1}=y_{i,2}\}$. Then $u'_{i,1}=x_{i,1}^{-1}(1-y_{i,1}/y_{i,2})^{-1}$, and $R_{i,1}$ is the product of all factors $1-y_{j,\beta}/y_{i,1}$ for arrows $(j)\to(i)$, all factors
+$1-a_{i,\beta}/y_{i,1}$, and the factors $(1-y_{i,1}/y_{i,\beta})^{-1}$ with $\beta\ge3$.
+
+\psg{3.5-28}
+We carry this over to $S$. Every point of $S$ over $D$ is of the form $s=(z,y_{k,\gamma}(\tilde z))$ for a black point $(k,\gamma)$ and a point $\tilde z\in\widetilde D$ over $z$. The functions
+$R_{k,\gamma}$ on $\widetilde D$ define one holomorphic function $R$ without zeros on the part of $S$ over $D$. It is well defined because $\sigma$ permutes the $R_{k,\gamma}$ as it permutes the $y_{k,\gamma}$. In the
+same way the functions $u'_{k,\gamma}$ of a lift define a function $\Phi'_u$, and $\Phi_u=R\,\Phi'_u$. At every point of $S$ the functions $\Phi_u$ and $\Phi'_u$ have the same order of zero or pole. So $\Phi_u$
+satisfies the conditions (0) to (3) if and only if $\Phi'_u$ does.
+
+\psg{3.5-29}
+\step{The bijection over $D$}
+By the product decomposition, a $W_{\tilde p}$-equivariant map $F:\widetilde D\to\widetilde{\mathcal M}$ over $T$ consists of two independent parts. The first is a $W_{\tilde p}$-equivariant map to
+$\widetilde{\mathcal M}'$, that is, a lift for the small quiver $\Gamma'$. The second is a function $x_{k,\gamma}:\widetilde D\to\C^*$ for each other black point $(k,\gamma)$. This function is invariant under
+$W_{\tilde p}$, so it is a function on $D$. The curve $S$ over $D$ decomposes accordingly. It is the disjoint union of the curve $S'$ of the small quiver and one copy of $D$ for each other black point.
+
+\psg{3.5-30}
+On the copy of $D$ that belongs to $(k,\gamma)$ we have $\Phi'_u=x_{k,\gamma}^{-1}$. So the functions $x_{k,\gamma}:D\to\C^*$ correspond to the functions $\Phi'_u$ with values in $\C^*$. This is condition (0), since these
+copies contain no point named in (1), (2) or (3). On $S'$ we apply one of the lemmas. Their hypotheses hold by transversality: $\widetilde H$ is met only at $p$ and with multiplicity one. If
+$\widetilde H$ is a root hyperplane, then $S'=\widetilde D$ with the coordinate $s$ of Lemma~\ref{lifts equivariant}, and $y'(0)\neq0$ because $y(s)-y(-s)=2s$.
+
+\psg{3.5-31}
+The lemmas give the following bijections from the lifts for $\Gamma'$ to the functions $\Phi'_u$ on $S'$:
+\begin{itemize}
+\item Lemma~\ref{lift root}: a simple pole at the ramification point and no other zero or pole. These are the conditions (0) and (1).
+\item Lemma~\ref{lift red}: a simple zero at the point with $y=a_{i,\beta}$ and no other zero or pole. These are the conditions (0) and (2).
+\item Lemma~\ref{lift arrow}: a simple zero at one point of the pair over $p$, a value in $\C^*$ at the other, and no other zero or pole. These are the conditions (0) and (3).
+\end{itemize}
+So lifts over $D$ are in bijection with the functions $\Phi'_u$ that satisfy (0) to (3), and hence with the functions $\Phi_u=R\,\Phi'_u$ that satisfy them. By Step 1 this proves the theorem.
+\end{proof}

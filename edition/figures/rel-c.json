@@ -1,0 +1,32 @@
+{
+ "name": "rel-c",
+ "alt": "A black strand that crosses a red strand of the same label twice equals eta times two vertical strands with one dot on the black strand.",
+ "steps": [
+  {
+   "text": "The red strand is labelled $[i]$ and stays vertical. It stands for a framing point at a fixed angle on the circle.",
+   "light": [
+    "red"
+   ]
+  },
+  {
+   "text": "The black strand on the left is labelled $(i)$. It starts to the right of the red strand, passes to its left and returns, so the two strands cross twice.",
+   "light": [
+    "ink"
+   ]
+  },
+  {
+   "text": "On the right the two crossings are gone. The black strand carries one dot, and the diagram has the coefficient $\\eta$.",
+   "light": [
+    "dot"
+   ]
+  },
+  {
+   "text": "The relation removes a bigon between a black and a red strand of the same label. At $\\eta=0$ the left side is zero.",
+   "light": [
+    "ink",
+    "red",
+    "dot"
+   ]
+  }
+ ]
+}

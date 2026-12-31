@@ -1,0 +1,89 @@
+% bigon-ii.png and no-bigon.png as panels (a) and (b) (main.tex:1927-1943; Lemma and proof at main.tex:1945-1996).
+% All positions are in one unit \unit, and a Lagrangian meets h = 0 at the position of its point in the strand diagram.
+%   c_1 = c_3 = (p1, p2) = (1.1, 1.7),  c_2 = (q1, q2) = (0, 0.6).
+% Universal cover: T_1: x = p - s h,  T_2: x = q,  T_3: x = p + s h, with one slope s, so all triangles are similar:
+% T_1 and T_2 meet at h = (p-q)/s, T_2 and T_3 at h = -(p-q)/s, T_1 and T_3 at (p,0).
+% (a) f_1 has p = p1, q = q2, width 0.5;  f_2 has p = p2, q = q1, width 1.7. Corresponding corners agree, so f_2 is f_1
+%     followed by the scaling with ratio k = 3.4 about P, where p2 - P = k (p1 - P): P = (3.4*1.1 - 1.7)/2.4 = 0.85, h = 0.
+% (b) f_1 has p = p1, q = q1;  f_2 has p = p2, q = q2. Both widths are 1.1, so f_2 = f_1 + 0.6 (in x), and no value agrees.
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{figstyle}
+\begin{document}
+\begin{tikzpicture}
+\def\pa{1.1} \def\pb{1.7} \def\qa{0} \def\qb{0.6}
+\def\unit{1.8}      % cm per unit of position in the universal cover
+\def\slope{1.75}     % slope s in cm of x per cm of h
+\def\half{1.4}      % half the height of a strand diagram
+\newcommand\bars[4]{\objbar{#1}{(#2,#4)}{1}{180}\objbar{#1}{(#3,#4)}{2}{0}}
+% #1, #2 = middle positions of strands 1 and 2
+\newcommand\diagrams[2]{%
+  \draw[strand] (\pa,-\half) to[up] (#1,0) to[up] (\pa,\half);
+  \draw[strand] (\pb,-\half) to[up] (#2,0) to[up] (\pb,\half);
+  \bars{lagone}{\pa}{\pb}{-\half} \bars{lagtwo}{\qa}{\qb}{0} \bars{lagthree}{\pa}{\pb}{\half}
+  \foot{(\pa,-\half)}{i} \foot{(\pb,-\half)}{i}
+  \node[tag, text=lagone] at (-0.95,-\half) {$c_1$};
+  \node[tag, text=lagtwo] at (-0.95,0) {$c_2$};
+  \node[tag, text=lagthree] at (-0.95,\half) {$c_3$};
+  \node[tag] at (0.85,-2.35) {$\mathrm{concat}(D_{23},D_{12})$};
+  \node[tag] at (2.75,0) {$\rightsquigarrow$};
+  \begin{scope}[shift={(2.7,0)}]
+    \draw[strand] (\pa,-\half) -- (\pa,\half); \draw[strand] (\pb,-\half) -- (\pb,\half);
+    \bars{lagone}{\pa}{\pb}{-\half} \bars{lagthree}{\pa}{\pb}{\half}
+    \foot{(\pa,-\half)}{i} \foot{(\pb,-\half)}{i}
+    \node[tag, anchor=east] at (\pa,0) {$e$}; \node[tag, anchor=west] at (\pb,0) {$f$};
+    \node[tag] at (1.4,-2.35) {$D_{13}$};
+  \end{scope}}
+% triangle with T_1, T_3 through #1 and T_2 at #2
+\newcommand\tri[3]{\pgfmathsetmacro\hh{(#2-#3)*\unit/\slope}\path[#1] (#3*\unit,\hh) -- (#3*\unit,-\hh) -- (#2*\unit,0) -- cycle;}
+\newcommand\lagrangians{%
+  \def\xl{-0.65} \def\xr{3.75} \def\htop{2.3}
+  \foreach \p/\n in {\pa/1,\pb/2}{
+    \draw[lag one] (\xl,{(\p*\unit-\xl)/\slope}) node[tag, text=lagone, anchor=east] {$\n$} -- (\xr,{(\p*\unit-\xr)/\slope});
+    \draw[lag three] (\xl,{-(\p*\unit-\xl)/\slope}) node[tag, text=lagthree, anchor=east] {$\n$} -- (\xr,{-(\p*\unit-\xr)/\slope});}
+  \foreach \q/\n in {\qa/1,\qb/2}
+    \draw[lag two] (\q*\unit,-\htop) -- (\q*\unit,\htop) node[tag, text=lagtwo, anchor=south] {$\n$};
+  \pgfmathsetmacro\hm{((\pa+\pb)/2*\unit-\xl)/\slope}
+  \node[tag, text=lagone, anchor=east] at (\xl-0.35,\hm) {$T^w_{c_1}$};
+  \node[tag, text=lagthree, anchor=east] at (\xl-0.35,-\hm) {$T^w_{c_3}$};
+  \node[tag, text=lagtwo, anchor=south] at ({(\qa+\qb)/2*\unit},\htop+0.35) {$T^w_{c_2}$};
+  \draw[guide, -{Stealth[length=5pt]}] (4.0,-2.3) -- (4.0,-1.7) node[tag, text=ink, anchor=south] {$\log|z|$};
+  \draw[guide, -{Stealth[length=5pt]}] (4.0,-2.3) -- (3.4,-2.3) node[tag, text=ink, anchor=east] {$\arg z$};}
+\newcommand\corner[4]{\fill[ink] (#1*\unit,#2) circle[radius=2pt]; \path (#1*\unit,#2) node[tag, inner sep=4pt, anchor=#4+180] {$#3$};}
+% ------------------------------------------------------------------------------------------------------ (a) a bigon
+\begin{scope}
+  \diagrams{\qb}{\qa}
+  \node[tag, anchor=east] at (1.0,-1.05) {$a$}; \node[tag, anchor=west] at (1.62,-0.98) {$b$};
+  \node[tag, anchor=east] at (1.0,1.05) {$d$}; \node[tag, anchor=west] at (1.62,0.98) {$c$};
+  \begin{scope}[shift={(7.4,0)}]
+    \tri{fill=disk}{\pb}{\qa} \tri{disk boundary}{\pb}{\qa} \tri{disk boundary}{\pa}{\qb}
+    \lagrangians
+    \pgfmathsetmacro\hi{(\pa-\qb)*\unit/\slope} \pgfmathsetmacro\ho{(\pb-\qa)*\unit/\slope}
+    \pgfmathsetmacro\ratio{(\pb-\qa)/(\pa-\qb)} \pgfmathsetmacro\fixpt{(\ratio*\pa-\pb)/(\ratio-1)}
+    \corner{\qb}{\hi}{a}{40} \corner{\qb}{-\hi}{d}{-40} \corner{\pa}{0}{e}{90}
+    \corner{\qa}{\ho}{b}{40} \corner{\qa}{-\ho}{c}{-40} \corner{\pb}{0}{f}{90}
+    \fill[fill=mark] (\fixpt*\unit,0) circle[radius=2.2pt];
+    \path (\fixpt*\unit,0) node[tag, text=mark, inner sep=3pt, anchor=east] {$P$};
+  \end{scope}
+\end{scope}
+\panel{(-0.95,-2.45)}{a}
+% ---------------------------------------------------------------------------------------------------- (b) no bigon
+\begin{scope}[shift={(0,-6.1)}]
+  \diagrams{\qa}{\qb}
+  \node[tag, anchor=east] at (0.62,-0.85) {$a$}; \node[tag, anchor=west] at (1.56,-0.85) {$b$};
+  \node[tag, anchor=east] at (0.62,0.85) {$d$}; \node[tag, anchor=west] at (1.56,0.85) {$c$};
+  \begin{scope}[shift={(7.4,0)}]
+    \tri{fill=disk}{\pa}{\qa} \tri{fill=disk}{\pb}{\qb} \tri{disk boundary}{\pa}{\qa} \tri{disk boundary}{\pb}{\qb}
+    \lagrangians
+    \pgfmathsetmacro\hi{(\pa-\qa)*\unit/\slope}
+    \corner{\qa}{\hi}{a}{40} \corner{\qa}{-\hi}{d}{-40} \corner{\pa}{0}{e}{270}
+    \corner{\qb}{\hi}{b}{40} \corner{\qb}{-\hi}{c}{-40} \corner{\pb}{0}{f}{90}
+    % P_1 = f_1(p) at (0.25, 0.47 cm), P_2 = f_2(p) = P_1 + (0.6, 0)
+    \draw[draw=mark, line width=0.8pt, -{Stealth[length=5pt]}, shorten >=2.6pt] (0.25*\unit,0.47) -- (0.85*\unit,0.47);
+    \fill[fill=mark] (0.25*\unit,0.47) circle[radius=2.2pt] (0.85*\unit,0.47) circle[radius=2.2pt];
+    \path (0.25*\unit,0.47) node[tag, text=mark, inner sep=4pt, anchor=north] {$P_1$};
+    \path (0.85*\unit,0.47) node[tag, text=mark, inner sep=3pt, anchor=west] {$P_2$};
+  \end{scope}
+\end{scope}
+\panel{(-0.95,-8.55)}{b}
+\end{tikzpicture}
+\end{document}

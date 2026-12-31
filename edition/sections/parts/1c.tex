@@ -1,0 +1,186 @@
+\subsection{Fukaya category calculations}
+\label{s:intro-Fuk}
+
+\psg{1.2-1}
+\textbf{The Lagrangians.} Let $c$ be an object of $\mathrm{KLRW}$, a configuration of black points on the circle. Number the points of each label, so that
+$c=\{\theta_{i,\alpha}\}$ with angles $\theta_{i,\alpha}\in S^1$. All these angles are distinct, and they differ from the positions $\arg a_{i,\beta}$ of
+the red points. We define
+\begin{equation*}
+\widetilde{\mathcal T}_c:=\{(u,y)\in T^\vee\times T_O\mid\arg u_{i,\alpha}=0,\ \arg y_{i,\alpha}=\theta_{i,\alpha}\text{ for all }(i,\alpha)\}.
+\end{equation*}
+This is a product of rays, one in each factor $\C^*$. A different numbering changes it by an element of $W$. So its image
+$\mathcal T_c\subset(T^\vee\times T_O)/W=\MCB(\Gamma,\vec d)_O$ depends only on $c$.
+
+\psg{1.2-2}
+The set $\mathcal T_c$ is a closed submanifold of $\MCB(\Gamma,\vec d)$, diffeomorphic to $\R^{2d}$ with $d=\sum_id_i$. The Weyl group acts freely on $T_O$ and
+moves $\widetilde{\mathcal T}_c$ off itself, so $\widetilde{\mathcal T}_c\to\mathcal T_c$ is a diffeomorphism. The set $\{\arg y_{i,\alpha}=\theta_{i,\alpha}\}$
+is closed in $T$ and contained in $T_O$. Its image in $T/W$ is closed, because $T\to T/W$ is finite, and over this image $\MCB(\Gamma,\vec d)$ is the
+$T^\vee$-bundle of Theorem~\ref{trivialization-intro}, in which $\arg u=0$ is a closed condition.
+
+\psg{1.2-3}
+The submanifold $\mathcal T_c$ is Lagrangian for the product K\"ahler form
+\begin{equation*}
+\omega=\tfrac{\sqrt{-1}}{2}\sum_{i,\alpha}\bigl(d\log u_{i,\alpha}\wedge d\log\bar u_{i,\alpha}+d\log y_{i,\alpha}\wedge d\log\bar y_{i,\alpha}\bigr),
+\end{equation*}
+because the arguments of all $u$ and $y$ are constant on it. It is special Lagrangian for the holomorphic volume form
+$\bigwedge_{i,\alpha}d\log u_{i,\alpha}\wedge d\log y_{i,\alpha}$. It is not Lagrangian for the holomorphic symplectic form. The form $\omega$ does not extend
+over the hyperplanes. On $\MCB(\Gamma,\vec d)$ there is the K\"ahler form of an affine embedding. Section 5.5 compares the two: after a change near the hyperplanes only,
+the two symplectic structures are isotopic on the complement of the hyperplanes. The isotopy carries $\mathcal T_c$ to a Lagrangian for the changed form on the complement. It is not proved that this image stays where the changed form agrees with that of $\MCB(\Gamma,\vec d)$, nor that $\mathcal T_c$ is Lagrangian for a K\"ahler form on $\MCB(\Gamma,\vec d)$. The theorem and the disk counts below are for $\mathcal T_c$ itself. The boundary of a disk lies on products of curves in the cylinders $\C^*_y$ and $\C^*_u$, which are totally real.
+
+\psg{1.2-4}
+\textbf{The Fukaya category.} We write $\Fuk(\MCB(\Gamma,\vec d),\mathcal W)$ for the Fukaya category of $\MCB(\Gamma,\vec d)$, partially wrapped as in \cite{GPS1, GPS2}, with
+the stop given by $\mathcal W$. Wrapping turns the two ends of a ray in $\C^*_y$ around the cylinder, in opposite directions and any number of times. In $\C^*_u$ with $\mathcal W=u$, the end at $u=0$ turns freely, and the end at $u=\infty$ may not cross the stop, one point of the circle at infinity. The space of morphisms from $\mathcal T_{c_1}$ to
+$\mathcal T_{c_2}$ is spanned by the intersection points of $\mathcal T_{c_2}$ with wrapped copies of $\mathcal T_{c_1}$, in the limit over further and further wrapped copies. We use only copies that are products of curves in cylinders. Let $\mathcal A$ be the category with the objects $\mathcal T_c$, these morphisms, and the products described next (Section 8). It is taken as the definition of $\Fuk(\MCB(\Gamma,\vec d),\mathcal W)$ on these objects. The composition counts holomorphic triangles. We work over $\C[\hbar,\eta]$. Let $H_{root}$ and $H_{matter}$ be the reduced divisors in $\MCB(\Gamma,\vec d)$ over the root hyperplanes and over the matter hyperplanes, so that each component has multiplicity $1$. A holomorphic disk $\mathcal D$ is counted with the weight
+\begin{equation*}
+\eta^{\,\mathcal D\cdot H_{matter}}\,\hbar^{\,\mathcal D\cdot H_{root}}.
+\end{equation*}
+For $\hbar=\eta=1$ this is the usual count. The signs of the disks depend on a choice of orientation data, which is made in Section 7.2.
+
+\psg{1.2-5}
+\begin{theorem}[Main theorem]\label{main theorem}
+Let $\Gamma$ be a quiver as above, $\vec d$ a dimension vector, and $a\in T_F$ a parameter whose coordinates have pairwise distinct arguments. Let $F$ be the
+set of points $\arg a_{i,\beta}$ on the circle, each labeled by its vertex $i$. Assume that $\MCB(\Gamma,\vec d)$ is smooth. Then, with the wrappings and orientation data just described, there is a fully faithful functor of
+$\C[\hbar,\eta]$-linear categories
+\begin{equation*}
+\mathrm{KLRW}=\mathcal C^{cyl}_{\Gamma,\vec d,F}\;\hookrightarrow\;\Fuk(\MCB(\Gamma,\vec d),\mathcal W),\qquad c\mapsto\mathcal T_c .
+\end{equation*}
+\end{theorem}
+
+\psg{1.2-6}
+Smoothness is known when $\Gamma$ is of type ADE. In this case $\MCB(\Gamma,\vec d)$ is the trigonometric open zastava \cite[Remark 3.9(1)]{BFN-slice}, an open subset of the open zastava. This is a space of based maps from $\P^1$ to the flag variety, and it is smooth \cite[Section 1.1]{braverman2014}. All morphisms between the objects $\mathcal T_c$ have cohomological degree $0$. The reason is that in each cylinder the difference of the arguments of the more and the less wrapped
+curve increases with $\log|y|$ or $\log|u|$ where they meet (Section~\ref{s:wrapping}). So the full subcategory on these objects has no differential and no higher products, and the theorem identifies it with an ordinary category.
+
+\psg{1.2-7}
+\begin{xremark}[Added in this edition: what the proof assumes]\label{rem:scope}
+Smoothness is the only hypothesis that the theorem names. Its proof also uses (1), which the paper does not list as an assumption and this edition does not prove. It does not use (2).
+\begin{enumerate}
+\item\label{main gluing} \emph{Transversality and gluing for disks that meet the root divisor.} For generic curves in the cylinders, triangles in $\MCB(\Gamma,\vec d)$, one-parameter families of disks with four marked points, and the one-parameter spaces of maps from double covers to $\C^*_y$ and to $\P^1_u$ in Section~\ref{s: klrw from disk 2} are cut out transversely and oriented, the two spaces of double covers meet transversely, and every isolated broken disk is the end of exactly one branch of such a family. The products in $\mathcal A$, their associativity, and relations (f) and (g) depend on this. For disks that avoid the root divisor the corresponding statements are treated in Section 7. So the case $\hbar=0$ (Theorem~\ref{thm:stage2}) does not depend on it. Section~\ref{s: klrw from disk 2} names references for similar maps without a pole. The editor found none for maps to $\P^1_u$ with a pole at the branch point.
+\item\label{main comparison} \emph{Comparison with the partially wrapped category.} The paper takes $\mathcal A$ to be a full subcategory of the Fukaya category, in the setting of \cite{GPS1, GPS2}. Its Section 5.3 says that products of curves give cofinal wrappings, points to Section 5.5 for the reason, and also offers them as the definition of wrapping. This edition uses the definition and does not prove that $\mathcal A$ is a full subcategory of the partially wrapped category. For that one needs Lagrangians in $\MCB(\Gamma,\vec d)$ with the same counts, a proof that our wrappings are cofinal among all positive isotopies, and a comparison of the stop of $\mathcal W$ with the stops in the cylinders (Section~\ref{s:wrapping}). The theorem is about $\mathcal A$ and does not depend on this comparison. Conjecture~\ref{generation} and \eqref{HMS} concern the larger category.
+\end{enumerate}
+\end{xremark}
+
+\psg{1.2-8}
+\begin{xexample}[One black point and one red point]\label{smallest case}
+Let $\Gamma$ be one vertex and $d=m=1$. Then $G=\C^*$ acts on $N_B=0$, and
+\begin{equation*}
+\MCB(\Gamma,\vec d)=\C^*_x\times\C^*_y,\qquad\mathcal W=u=x^{-1}\Bigl(1-\frac ay\Bigr),\qquad\mathcal T_c=\{\arg y=\theta,\ u>0\}.
+\end{equation*}
+The intersection points of $\mathcal T_c$ with a wrapped copy are numbered by pairs $(k,n)$, which count turns along the loop that runs on the wrapped copy to the point and back on $\mathcal T_c$.
+In $\C^*_y$ the copy turns at both ends, so $k$ is any integer. In $\C^*_u$ it turns only around $u=0$, clockwise, so the number $n$ of clockwise turns is $\ge0$ (Example~\ref{ex:points-kn}). The point $(k,n)$ corresponds to the
+strand that winds $k$ times and carries $n$ dots.
+\end{xexample}
+
+\psg{1.2-9}
+The product of $(1,0)$ and $(-1,0)$, the strands $v_+$ and $v_-$ of the beginning of this section, counts holomorphic triangles. The strand crosses the red strand and
+crosses back, so the projection of the triangle to $\C^*_y$ covers the point $a$ once (Lemma~\ref{lm:bigon-with-red}). By Theorem~\ref{cylindrical model intro}, the function $u$
+has a simple zero there and no other zero. The image of the boundary under $u$ is homotopic to the loops of the two inputs, followed by the reversed loop of the output. By the argument
+principle it turns counterclockwise once for each zero. So $n$ at the output is the sum of its values at the inputs plus the number of zeros (Lemma~\ref{l:triangles-stage2}), here
+$0+0+1$. The product is the point $(0,1)$, a vertical strand with one dot. The triangle meets the matter divisor $\{y=a\}$ once and has weight $\eta$. This gives
+$v_-\circ v_+=\eta\,\delta$, which is relation (c). Section 7.2 proves it in this way.
+
+\psg{1.2-10}
+\begin{xfigure}
+\drawing{smallest-case}
+\caption{Two products in Example~\ref{smallest case}. The objects $\mathcal T_1$, $\mathcal T_2$ and $\mathcal T_3$ are copies of $\mathcal T_c$, each wrapped further than
+the next. The corners $1$ and $2$ of a disk are the two factors, and the corner $3$ is the product. Top and middle: the strand diagram, and the triangle in $\C^*_y$, on the universal covers of the cylinders. They show more than one period, so two lifts
+of the one red point are seen. Bottom: the image of the disk under $u$, on the cylinder $\C^*_u$ cut open, with the dashed sides identified and the stop at the upper end.  In all pictures the argument increases to the left. (a) $v_-\circ v_+$: the triangle covers $a$, and the disk covers $u=0$, the lower end. (b)
+$v_+\circ v_+$: the triangle does not cover $a$, and the disk does not cover $u=0$.}
+\label{fig:smallest}
+\end{xfigure}
+
+\psg{1.2-11}
+In this example the ring can be compared with toric mirror symmetry. The functions $z_1=x^{-1}$ and $z_2=-a\,x^{-1}y^{-1}$ are coordinates on $(\C^*)^2$, and $\mathcal W=z_1+z_2$. This is the standard mirror of $\C^2$, whose ring of functions is a polynomial ring in two variables. It agrees with
+$\End(\mathcal T_c)$ at $\hbar=\eta=1$, which is $\C[v_+,v_-]$. The function $z_1+z_2$ has no critical points. Its fiber over $0$ is $\C^*$, and every other fiber is $\C$ without two points.
+
+\psg{1.2-12}
+\textbf{Outline of the proof.} The theorem is proved in three stages. The first stage removes both divisors, which means $\hbar=\eta=0$. The disks that remain are
+products of triangles in cylinders. The composition of two intersection points is the concatenation of their diagrams, or zero when this concatenation contains a
+double crossing as in relations (a), (b) or (c) (Theorem~\ref{thm:stage1}). The second stage puts back the matter divisor, with $\hbar=0$. A disk may now pass through
+points where a coordinate $y_{i,\alpha}$ equals the parameter $a_{i,\beta}$ of a red point, or where two coordinates whose labels are joined by an arrow coincide. This
+produces relations (b) and (c) (Theorem~\ref{thm:stage2}).
+
+\psg{1.2-13}
+The third stage puts back the root divisor, in Section 8. The covering $S$ of a disk may now be branched, and the continuation map from one wrapped copy to a further one need not preserve
+the basis of intersection points. It may add to a point multiples of $\hbar$ of points with fewer crossings of equal labels (Sections 8.1 and 8.2). So we do not compute all products. We filter both sides by the number of crossings of strands with the same label. The associated
+graded categories agree by the second stage. Two criteria proved in Section~\ref{s:KLRW} (Lemma~\ref{lm: short-cut} and Proposition~\ref{p: KLRW recog}) then
+reduce the theorem to one new relation, in which a dot passes through a crossing. There the covering $S$ is a disk with six corners, a double cover of the triangle $\mathcal D$ with one branch point, and Section 8.3 counts such coverings. For this count the proof uses transversality, orientations and gluing, which are not proved here (Remark~\ref{rem:scope}(1)). Figure~\ref{fig:spaces} shows the spaces of the three stages: from (a) to (c) one divisor is put back at each step.
+
+\psg{1.2-14}
+\begin{xfigure}
+\drawing{spaces}
+\caption{The three spaces of the proof over $T_O/W$, $T_o/W$ and $T/W$, near a point where a root hyperplane and a matter hyperplane cross. Here $T_o$ is the
+complement of the root hyperplanes only, and $\mathcal Y_o$ is its preimage. A solid wall belongs to the space, and a dashed one is a removed divisor, $H_{root}$ or $H_{matter}$. (a) Both are removed. (b) Only
+$H_{root}$ is removed. (c) Nothing is removed. Below each space stand its theorem and the coefficient ring. The drawing is schematic: the divisors have real codimension $2$ and do not disconnect the space.}
+\label{fig:spaces}
+\end{xfigure}
+
+\psg{1.2-15}
+\begin{conjecture}[Generation]\label{generation}
+The objects $\mathcal T_c$ generate $\Fuk(\MCB(\Gamma,\vec d),\mathcal W)$.
+\end{conjecture}
+
+\psg{1.2-16}
+\begin{remark}
+For a Lefschetz fibration in the sense of Seidel, the thimbles generate the Fukaya--Seidel category
+\cite[Theorem 18.24]{Seidel-book}, \cite[Corollary 1.17]{GPS2}. For monotone Lagrangian cobordisms in a Lefschetz fibration there is a version in which the ends of
+the cobordism also contribute \cite[Theorem A]{Biran-Cornea-cone}. These results do not apply here. They need $\mathcal W$ to be a locally trivial fibration near infinity along its fibers. Without critical points all fibers would then be diffeomorphic, and in Example~\ref{smallest case} they are not. The inclusion $\mathcal W:\C^*\to\C$ shows what can happen. It has no critical points and so no thimbles, but its
+Fukaya--Seidel category is generated by a ray $\R_{>0}e^{\sqrt{-1}\theta}$, the analogue of $\mathcal T_c$. In our case, $\mathcal W$ has no critical points over $T_O/W$,
+since it is a sum of coordinates there, and we expect that it has none on all of $\MCB(\Gamma,\vec d)$.
+
+There is a multivalued `equivariant' potential $\mathcal W_{eq}$ on $\MCB(\Gamma,\vec d)$, see \eqref{equivariant superpotential}. It can have critical points, and then
+its thimbles include some of the $\mathcal T_c$, but not all of them in general. No result is known that gives generation by thimbles for multivalued potentials.
+\end{remark}
+
+\subsection{Gradings}\label{intro gradings}
+
+\psg{1.3-1}
+Seidel and Smith \cite{SS} began the search for a realization of categorified quantum group link invariants in Floer theory, which was continued in
+\cite{abouzaid-smith:khovanov, manolescu, manolescu2, Mak-Smith} and elsewhere. In these descriptions the action of the braid group on the category has a simple geometric
+form. The categories have the homological grading, but not the second grading, which corresponds to the variable $q$ of the Jones polynomial. For the invariant of
+\cite{SS}, a second grading was later constructed from counts of holomorphic disks, up to an overall shift \cite[Theorem 1.3]{Cheng}.
+
+\psg{1.3-2}
+A function gives a second grading in the following way. Let $Y$ be an affine variety and $f$ a function on $Y$ with zero divisor $H$. Then $f$ maps $Y\RM H$ to
+$\C^*$. Let $L\subset Y\RM H$ be a contractible Lagrangian. A path in $Y\RM H$ from $L$ to $L$ can be closed up inside $L$. Its degree is the number of times that
+$f$ turns around $0$ along the closed path. So the morphisms from $L$ to $L$ have a $\Z$-grading. It is compatible with the products, because a disk in $Y\RM H$ has
+no winding on its boundary.
+
+\psg{1.3-3}
+In our case $Y$ is the deformed Coulomb branch $\MCB(G,N_B\oplus N_F)_a$ and $f$ is the monopole operator $f_0=r_{\mathbf 1}$, whose zero divisor is removed to
+obtain $\MCB(\Gamma,\vec d)$. This gives the grading by $q$, up to a correction described below. The functions $f_i=\prod_\alpha y_{i,\alpha}$, one for each vertex,
+give further gradings $q_i$. The degree $q_i$ of a diagram is the number of times that its strands labeled $i$ wind around the cylinder.
+
+\psg{1.3-4}
+On $\mathrm{KLRW}$ the grading by $q$ is given by the following table. The parameters $\hbar$ and $\eta$ have degree $0$, and all relations of Figure~\ref{fig:KLRW} are
+homogeneous.
+\begin{center}
+\begin{tabular}{lc}
+Element of a diagram & Degree\\\hline
+a dot & $1$\\
+a crossing of two black strands with the same label & $-1$\\
+a crossing of two black strands whose labels are joined by an arrow & $\frac12$\\
+a crossing of a black strand and a red strand with the same label & $\frac12$\\
+any other crossing & $0$
+\end{tabular}
+\end{center}
+
+\psg{1.3-5}
+The degree given by $f_0$ is always an integer. On morphisms from $\mathcal T_c$ to itself it agrees with the table after one adds a combination of the degrees $q_i$
+with coefficients in $\frac12\Z$ (Section~\ref{s:grading}). In Example~\ref{smallest case} we have $f_0=x=u^{-1}(1-a/y)$. The factor $u^{-1}$ turns once along the path of $\delta$, and not along those of $v_\pm$. The path of $v_+$ can be chosen in $|y|\ge|a|$, where $1-a/y$ does not turn, and the path of $v_-$ in $|y|\le|a|$, where $1-a/y$ turns as often as $a/y$, once
+(Example~\ref{ex:grading-smallest}). So the degrees of $v_+$, $v_-$ and $\delta$ given by $f_0$ are $0$, $1$ and $1$, and their degrees $q_1$ are $1$, $-1$ and $0$. The sum of the first degree and half of the second is $\frac12$, $\frac12$ and
+$1$, as in the table.
+
+\psg{1.3-6}
+Manolescu embedded the target space of \cite{SS} as an open subset in a Hilbert scheme of points \cite[Theorem 1.1]{manolescu}. This target space is a fiber of the
+adjoint quotient map on a slice in $\mathfrak{sl}_{2d}$ transverse to the orbit of a nilpotent matrix with two Jordan blocks of size $d$. The fiber over $0$ is the
+additive Coulomb branch $\ACB(G,N_B\oplus N_F)$ for $\Gamma$ one vertex with $d$ black points and $2d$ red points \cite[Theorem A.1]{webster2022coherent}, so the
+space of \cite{SS} is a deformation of it. Our space differs from that of \cite{SS} in two ways. It is the multiplicative version, and this is why we find the
+\emph{cylindrical} category. And a divisor has been removed from it, which gives the grading by $q$.
+
+\psg{1.3-7}
+The relation between $\Fuk(\MCB(\Gamma,\vec d),\mathcal W)$ and homological link invariants is explained in \cite{aganagic-knot-2, aganagic-icm} and especially in \cite{ALR}.
+The article \cite{aganagic-knot-1} explains its counterpart for coherent sheaves. For $\mathfrak{su}_2$, the article \cite{ALR} computes link homology groups as spaces of
+morphisms, using resolutions of braided cup branes by the objects $\mathcal T_c$ and by their images in a space of half the dimension \cite[Sections 5.4 and 5.5]{ALR}. The
+cylindrical category gives invariants of links in $S^1\times\R^2$, of which links in $\R^3$ are a special case. For $\Gamma$ one vertex, LePage and Shende later used
+Theorems~\ref{trivialization-intro}, \ref{cylindrical model intro} and \ref{main theorem} to prove that this construction gives Khovanov homology over the integers,
+with its two gradings \cite[Theorem 1.1]{LePage-Shende}.

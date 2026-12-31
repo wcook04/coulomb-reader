@@ -1,0 +1,25 @@
+% The figure at 4.1-25 of the edition, for Lemma l:exchange(2); not in the paper. A piece of the cylinder is drawn, as in rel-c.tex.
+% Feet from left to right: b, a, third strand. Tops from left to right: third strand, a, b.
+% b is x = 0.8 h and the third strand is x = 1.6 - 0.8 h, so they cross at (0.8,1) in both diagrams.
+% a is the parabola x = 0.8 -/+ 0.55 (1 - (h-1)^2), which bends to the left in the first diagram and to the right in the second. With t = h - 1:
+%   first diagram:  a = b where 0.8 t = -0.55 (1-t^2), 0.55 t^2 - 0.8 t - 0.55 = 0, t = -0.5092, h = 0.4908;  a = third strand at h = 1.5092
+%   second diagram: a = third strand at h = 0.4908;  a = b at h = 1.5092, above the two other crossings
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{figstyle}
+\newcommand\toplabel[2]{\node[tag, anchor=south, yshift=1.5pt] at #1 {$#2$\strut};}
+\newcommand\botlabel[2]{\node[tag, anchor=north, yshift=-1.5pt] at #1 {$#2$\strut};}
+% #1 = -1 or 1, the side to which a bends
+\newcommand\three[1]{%
+  \draw[strand] (0,0) -- (1.6,2) (1.6,0) -- (0,2);
+  \draw[strand] plot[domain=0:2, samples=61] ({0.8+(#1)*0.55*(1-(\x-1)^2)},\x);
+  \pgfmathsetmacro\t{(#1)*(sqrt(0.8^2+4*0.55^2)-0.8)/(2*0.55)}
+  \draw[draw=mark, line width=1pt] ({0.8+0.8*\t},{1+\t}) circle[radius=5pt];
+  \botlabel{(0,0)}{b} \botlabel{(0.8,0)}{a}
+  \toplabel{(0.8,2)}{a} \toplabel{(1.6,2)}{b}}
+\begin{document}
+\begin{tikzpicture}
+\three{-1}
+\sign{(2.55,1)}{\longrightarrow}
+\begin{scope}[shift={(3.5,0)}] \three{1} \end{scope}
+\end{tikzpicture}
+\end{document}

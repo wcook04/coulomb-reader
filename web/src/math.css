@@ -1,0 +1,59 @@
+/* Mathematics and the parts of the text that tools/text.py writes. KaTeX's own rules are in its package (src/main.tsx).
+   A display is <span class="eq"><span class="eq-m" style="--w:32;--b:9">FORMULA</span><span class="eq-n">(12)</span></span>. Its width is --w times
+   the size of its type, and its widest part that no line may break is --b times that size. */
+
+/* KaTeX's letters are smaller than those of STIX Two Text at the same size. */
+.katex { font-size: 1.05em; }
+
+/* A display stands in the middle of the column, and its number at the right edge. */
+.eq { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; margin: 0.62em 0; text-align: center; text-indent: 0; }
+.eq--n { grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.6em; }
+.eq-m { display: block; container-type: inline-size; padding: 0.1em 0; }
+.eq-n { font-variant-numeric: lining-nums; }
+/* Where the column is too narrow the type shrinks, by a seventh at the most. A formula that is still too wide goes on in a new line after a
+   relation or an operator, and only a part that has no such place makes the type smaller again. */
+.eq-m > :is(.rd-words, .rd-symbols) { display: block; padding-bottom: 0; background-image: none; }
+.eq-m > .katex, .eq-m > :is(.rd-words, .rd-symbols) > .katex { display: block; line-height: 1.75; font-size: min(1.05em, max(min(0.9em, 99cqw / var(--b)), 99cqw / var(--w))); }
+/* The parts between wide spaces, relations and brackets, one in another. A line breaks between the outer ones first. */
+.run { display: inline-block; max-width: 100%; }
+.eq-m .katex-html > .katex-base, .run > .katex-base { margin-block: 0.18em; }
+/* A part of a formula within a line that no narrow column holds. */
+.katex.wide { font-size: min(1.05em, 88vw / var(--b)); }
+/* Punctuation stays with the formula that it follows. A long formula goes on in a new line only where tools/breaks.mjs lets it. */
+.nb { white-space: nowrap; }
+.nb wbr { white-space: normal; }
+p > .eq:first-child { margin-top: 0.2em; }
+p > .eq:last-child { margin-bottom: 0.2em; }
+
+/* The authors' diagrams, in the colour of the text. */
+.katex svg.cd { position: static; display: inline-block; vertical-align: middle; max-width: 100%; fill: none; stroke: none; overflow: visible; }
+.katex svg.cd path { stroke: revert-layer; }
+:root { --paper-red: #c42313; --paper-blue: #2447c4; }
+:root[data-theme="dark"] { --paper-red: #ff8a78; --paper-blue: #94adff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper-red: #ff8a78; --paper-blue: #94adff; } }
+
+/* Lists carry the marks of the printed text: 1. or (1) or (i). */
+.lst { list-style: none; margin: 0.6em 0; padding: 0; display: grid; row-gap: 0.45em; }
+.lst > li { display: grid; grid-template-columns: 1.9em minmax(0, 1fr); }
+.lst .mk { font-variant-numeric: lining-nums; }
+.lst p + p { margin-top: 0.45em; }
+
+.proof-head { font-style: italic; }
+/* The open square of the printed paper. */
+.qed { float: right; width: 0.55em; height: 0.55em; margin: 0.5em 0.1em 0 0.8em; border: 1px solid currentColor; font-size: 1em; line-height: 0; color: inherit; overflow: hidden; text-indent: 2em; }
+p:has(> .qed) { display: flow-root; }
+.fn { margin-top: 0.7em; font-size: 0.88em; }
+.fn sup, p sup { line-height: 0; }
+.tbl { overflow-x: auto; overflow-wrap: normal; }
+.tbl table { border-collapse: collapse; width: 100%; }
+.tbl th, .tbl td { padding: 0.35em 0.7em 0.35em 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); font-weight: inherit; }
+.tbl th { font-weight: 600; }
+/* In a narrow column a formula in a cell may go on in a new line, and a table of five columns or more has smaller type. */
+@media (max-width: 40rem) {
+  .tbl { font-size: 0.86em; line-height: 1.45; }
+  .tbl--many { font-size: max(0.8125rem, 0.74em); }
+  .tbl th, .tbl td { padding-right: 0.5em; }
+  .tbl--many th, .tbl--many td { padding-right: 0.35em; }
+  .tbl :is(th, td):last-child { padding-right: 0; }
+  .tbl .nb { white-space: normal; }
+}

@@ -1,0 +1,134 @@
+\subsection{Homological mirror symmetry}
+
+\psg{1.4-1}
+It was conjectured in \cite[Section 7.5.9]{aganagic-knot-2} that $\Fuk(\MCB(\Gamma,\vec d),\mathcal W)$ is equivalent to the category of coherent sheaves on a resolution
+$\ACB(G,N_B\oplus N_F)_\chi$ of the additive Coulomb branch, for the same quiver with its framing. Here $\chi$ is the parameter of the resolution.
+
+\psg{1.4-2}
+Let $\Gamma$ be of type ADE, with fundamental weights $\omega_i$ and simple roots $\alpha_i$, and let $\ACB(G,N_B\oplus N_F)_\chi$ be a symplectic resolution. When the weight
+$\sum_im_i\omega_i-\sum_id_i\alpha_i$ is dominant, such resolutions exist for type A, and for types D and E if all red points have minuscule labels
+\cite[Section 5]{webster2022coherent}. Kaledin constructed tilting vector bundles on symplectic resolutions of conical varieties
+\cite[Theorems 1.4 and 1.8]{kaledin2008derived}, using the quantization in positive characteristic of \cite{Bezrukavnikov-Kaledin}. For the Coulomb branches considered here,
+Webster constructed such a bundle explicitly \cite[Theorem A]{webster2019coherent} and showed that, since $\Gamma$ is a tree, its endomorphism algebra is Morita equivalent to the cylindrical KLRW algebra
+\cite[Theorem 6.21, Lemma 6.34 and Theorem 8.14]{webster2022coherent}.
+
+\psg{1.4-3}
+We combine this result with Theorem~\ref{main theorem} at $\hbar=\eta=1$ and obtain
+\begin{equation}\label{HMS}
+D^b\Coh(\ACB(G,N_B\oplus N_F)_\chi)\;\cong\;\mathrm{Perf}(\mathrm{KLRW})\;\hookrightarrow\;\mathrm{Perf}\,\Fuk(\MCB(\Gamma,\vec d),\mathcal W),
+\end{equation}
+whenever $\ACB(G,N_B\oplus N_F)_\chi$ is a symplectic resolution, the assumption in Remark~\ref{rem:scope}(1) holds, and $\mathcal A$ is a full subcategory of the partially wrapped category (Remark~\ref{rem:scope}(2)). Here $\mathrm{Perf}$ denotes the closure under shifts, cones and direct
+summands. The second functor is an equivalence if and only if the $\mathcal T_c$ split-generate the Fukaya category, which Conjecture~\ref{generation} implies. In Example~\ref{smallest case} the left side is $D^b\Coh(\C^2)$.
+
+\psg{1.4-4}
+We now describe how the gradings of Section~\ref{intro gradings} enter mirror symmetry. An `equivariant' extension of $\mathcal W$ was proposed in
+\cite[Appendix B.2.3]{aganagic-knot-2}. It has the form
+\begin{equation}\label{equivariant superpotential}
+\mathcal W_{eq}=\mathcal W+\sum_{i\in\Gamma}\Lambda_i\log f_i+\Lambda_0\log f_0,
+\end{equation}
+with constants $\Lambda_i,\Lambda_0\in\C$ and the functions $f_i=\prod_\alpha y_{i,\alpha}$ and $f_0=r_{\mathbf 1}$, which are invertible on $\MCB(\Gamma,\vec d)$.
+
+\psg{1.4-5}
+Torus-equivariant Gromov--Witten invariants on one side of mirror symmetry correspond to logarithmic terms in the superpotential on the other side
+\cite[Section 0]{Givental-mirror}. Here we need the opposite direction, in which a torus acts on the B-side and we ask for its trace on the A-side. We use the
+following prescription. Let $\mathcal Y$ be the space on which the arguments of the logarithms are invertible, and let $r$ be their number. In our case
+$\mathcal Y=\MCB(\Gamma,\vec d)$, and $r$ is the number of vertices plus one. Form the fiber product
+\begin{equation*}
+\begin{tikzcd}
+\widetilde{\mathcal Y}\ar[r]\ar[d]&\mathcal Y\ar[d]\\
+\C^r\ar[r,"\exp"]&(\C^*)^r
+\end{tikzcd}
+\end{equation*}
+where the vertical map on the right has the components $f_i$ and $f_0$.
+
+\psg{1.4-6}
+The function $\mathcal W_{eq}$ is single-valued on $\widetilde{\mathcal Y}$, and a deck transformation changes it by a constant. The stop on $\widetilde{\mathcal Y}$ is given by $\mathcal W$, which is invariant. From $\mathcal W_{eq}$ we use only the functions $f_i$ and $f_0$, which define the covering and the gradings. So the group
+$\Z^r$ of deck transformations acts on the Fukaya--Seidel category of $(\widetilde{\mathcal Y},\mathcal W)$. This action is expected to be mirror to the tensor product with the characters of $(\C^*)^r$ on the category of equivariant coherent
+sheaves on the mirror \cite[Remark 4.6]{teleman2014gauge}. The case of toric varieties is treated in \cite[Section 4]{shende2021toric}.
+
+\psg{1.4-7}
+In the present case the expectation means that the grading of $\mathrm{KLRW}$ comes from a torus action on $\ACB(G,N_B\oplus N_F)_\chi$ under \eqref{HMS}. This is established in \cite{aganagic-knot-1, webster2022coherent}. Webster's tilting bundle is
+equivariant for an action of $\C^*$ \cite[Definition 3.16]{webster2019coherent}, and its endomorphism algebra is graded by equivariant degrees \cite[Section 4.4]{aganagic-icm}. In the
+link homology of \cite[Section 1.1.3]{aganagic-knot-1} this degree is the second grading. The diagrams are graded in \cite[Definition 6.12]{webster2022coherent}, with twice the degrees in
+Section~\ref{intro gradings}.
+
+\psg{1.4-8}
+The following four remarks compare our result with related work. The proofs do not use them.
+
+\psg{1.4-9}
+\begin{remark}
+In the abelian case, where all $d_i=1$, Gammage, McBreen and Webster proved a related mirror symmetry statement \cite[Theorems A and B]{gammage2019homological}. It has no
+superpotential on the A-side, and the multiplicative version of the space on the B-side. Their method is different. They compute the skeleton of the space and its microsheaves in
+the sense of \cite{nadler-shende}, and pass to the Fukaya category by \cite[Theorem 1.4]{GPS3}. The algebra on the B-side is obtained by comparison with the one for
+the additive space, which the companion article constructs \cite[Proposition 3.40 and Corollary 3.41]{mcbreen2018homological}.
+\end{remark}
+
+\psg{1.4-10}
+\begin{remark}
+In the abelian case a torus also acts on the A-side. Using \cite{gammage2019homological}, McBreen, Shende and Zhou proved that the Fukaya category commutes with the Hamiltonian
+reduction by this torus \cite[Theorem 1.4]{McBreen-Shende-Zhou}. This gives a mirror symmetry statement between $T_O$ and the fiber over $1$ of a map from the mirror
+multiplicative Coulomb branch to a torus. We expect a similar statement in general. There the A-side should be a Fukaya category of $T$ with coefficients in a schober, in place of
+the Fukaya category of $T_O$.
+\end{remark}
+
+\psg{1.4-11}
+\begin{remark}
+Jin \cite[Theorem 1.4]{jin2022homological} studies a Fukaya category of $\ACB(G,0)$, where the symplectic form is the real part of the holomorphic symplectic form. This category is equivalent to
+$\Coh(T/W)$ when the center of the dual group $G^\vee$ is connected, and to an equivariant version in general. At present we do not entirely understand the relation to
+this article.
+\end{remark}
+
+\psg{1.4-12}
+\begin{remark}
+Cautis and Kamnitzer obtained invariants of links in $\R^3$ from coherent sheaves on moduli spaces of Hecke modifications, for links labeled with the standard representation of
+$\mathfrak{sl}_m$ or its dual \cite[Theorem 4.2]{cautis-kamnitzer-1}, \cite[Theorem 4.2]{cautis-kamnitzer-2}. These spaces are the compact convolution products $\mathrm{Gr}^{\vec\mu}$ of
+orbits in the affine Grassmannian of $G_\Gamma$, the adjoint group with Dynkin diagram $\Gamma$. The grading by $q$ comes from a torus action there as well. Let $\Gamma$ be of type ADE, and let $\vec\mu$ and
+$\nu$ satisfy a dominance condition. Then $\ACB(G,N_B\oplus N_F)$ is a transversal slice to an orbit $\mathrm{Gr}^\nu$ in the closure of a larger orbit
+\cite[Theorem 3.10]{BFN-slice}, and the space $\ACB(G,N_B\oplus N_F)_\chi$ on the B-side of \eqref{HMS} is the preimage of this slice in $\mathrm{Gr}^{\vec\mu}$
+\cite[Section 5]{BFN-line}.
+\end{remark}
+
+\subsection{Acknowledgements of the authors}
+
+\psg{1.5-1}
+We would like to thank Mohammed Abouzaid, Ivan Smith, Ben Webster and Xin Jin for many insightful discussions. We would especially like to thank Cheuk-Yu Mak, Yin Tian and Tianyu Yuan
+for explaining the work in \cite{Mak-Smith} and \cite{Honda-Tian-Yuan}. The main disk counts were done with the generous help of Tianyu Yuan.
+
+\psg{1.5-2}
+M.A. is supported, in part, by the NSF foundation grant PHY2112880 and by the Simons Investigator Award. V.S. is supported by Novo Nordisk Foundation grant NNF20OC0066298, Villum
+Fonden Villum Investigator grant 37814, and Danish National Research Foundation grant DNRF157.
+
+\subsection{Notation}
+
+\psg{1.6-1}
+\begin{center}
+\begin{tabular}{lll}
+Object & Symbol & Defined in\\\hline
+vertices of the quiver $\Gamma$ & $i,j$ & Section 1\\
+black point number $\alpha$ with label $i$ & $(i,\alpha)$, $1\le\alpha\le d_i$ & Section 1.1\\
+red point number $\beta$ with label $i$ & $[i,\beta]$, $1\le\beta\le m_i$ & Section 1.1\\
+set of red points on the circle & $F$ & Section 1\\
+element of the flavor torus $T_F$ & $a=(a_{i,\beta})$ & Section 1.1\\
+configuration of black points & $c=\{\theta_{i,\alpha}\}$ & Section 1.2\\
+Lagrangian of a configuration & $\mathcal T_c$ & Section 1.2\\
+group, maximal torus, dual torus, Weyl group & $G$, $T$, $T^\vee$, $W$ & Section 1\\
+representations of the arrows and of the framing & $N_B$, $N_F$ & \eqref{group and rep}\\
+Coulomb branch, superpotential & $\MCB(\Gamma,\vec d)=\MCB(G,N_B)$, $\mathcal W$ & Section 1\\
+complement of all hyperplanes; of the root hyperplanes & $T_O$; $T_o$ & Definition~\ref{def:1.1}; Section 7
+\end{tabular}
+\end{center}
+
+\psg{1.6-2}
+\begin{center}
+\begin{tabular}{lll}
+Object & Symbol & Defined in\\\hline
+cylindrical KLRW category, set of its objects & $\mathrm{KLRW}$, $\mathcal C$ & Section 1, Section~\ref{s:KLRW}\\
+strand diagram; domain of a holomorphic disk & $D$; $\mathcal D$ & Section 1; Section 1.2\\
+weighted taut diagrams from $c_1$ to $c_2$ & $\mathcal P(c_1,c_2)$ & Section~\ref{s:KLRW}\\
+composition, with $D_{23}$ on top of $D_{12}$ & $D_{23}\circ D_{12}$ & Section 1\\
+covering of the cylindrical model & $S=\bigsqcup_iS_i$, $\Phi_u$ & Section 1.1\\
+formal parameters of the matter and root divisors & $\eta$, $\hbar$ & Section 1.2\\
+monopole operator of $(\vec 1,\dots,\vec 1)$ & $r_{\mathbf 1}$ & Section 1.1\\
+gradings & $q$, $q_i$ & Section 1.3
+\end{tabular}
+\end{center}

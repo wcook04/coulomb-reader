@@ -1,0 +1,42 @@
+{
+ "name": "bigon-lemma-red",
+ "alt": "A black strand crosses a red strand twice, and the corresponding triangle between three wrapped Lagrangians contains the red framing point a.",
+ "steps": [
+  {
+   "text": "The red strand stays at the angle $\\theta=\\arg(a)$. The cross on the right is one lift of the framing point $a$, which is removed from $\\mathbb C^*$.",
+   "light": [
+    "red"
+   ]
+  },
+  {
+   "text": "The black strand goes from $c_1$ to $c_2$ and on to $c_3$. The points $c_1$ and $c_3$ lie on one side of the red strand and $c_2$ on the other, so the strand crosses it twice.",
+   "light": [
+    "ink",
+    "lagone",
+    "lagtwo",
+    "lagthree"
+   ]
+  },
+  {
+   "text": "Follow the boundary of the triangle from $p_{12}$ down $T^w_{c_2}$ to $p_{23}$, along $T^w_{c_3}$ to $p_{13}$, and back along $T^w_{c_1}$. This is the disk of the composition $p_{13}=p_{23}\\circ p_{12}$ in $\\mathbb C^*$.",
+   "light": [
+    "diskedge",
+    "ink"
+   ]
+  },
+  {
+   "text": "In this drawing $T^w_{c_k}$ meets the circle $|z|=|a|=1$ at the argument $c_k$. At the height of $a$ the triangle therefore extends from the position of $c_2$ to that of $c_1=c_3$, on either side of the red strand, so $a$ lies in the triangle.",
+   "light": [
+    "disk",
+    "red"
+   ]
+  },
+  {
+   "text": "The lemma states that the disk covers $a$ if and only if the concatenation forms a bigon with the red line. With $\\hbar=\\eta=0$ the point $a$ is removed, so a bigon with a red strand makes the composition zero.",
+   "light": [
+    "disk",
+    "red"
+   ]
+  }
+ ]
+}

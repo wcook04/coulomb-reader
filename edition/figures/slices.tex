@@ -1,0 +1,80 @@
+% The images of two moduli spaces in the associahedron: embed-to-ms.png (main.tex:2942-2947; text at 2940 and 2967).
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{figstyle}
+\begin{document}
+% ----- the associahedron, the same block in associahedron.tex and slices.tex -----------------------------------------
+% Combinatorics. The six marked points 1,...,6 of S are the sides of a hexagon. A diagonal separates its sides into two
+% sets: 2+4 for a short diagonal (6 pentagons 12, 23, 34, 45, 56, 61) and 3+3 for a long one (3 squares 123, 234, 345).
+% A vertex is a triangulation (3 diagonals that do not cross), and it lies on the 3 faces of its diagonals:
+%   U = 12,34,56              D = 23,45,61
+%   Ft = 123,12,56   Fr = 123,12,45   Fb = 123,23,45   Fl = 123,23,56        (square 123)
+%   Rt = 345,12,34   Rf = 345,12,45   Rb = 345,45,61   Rh = 345,34,61        (square 345)
+%   Lt = 234,34,56   Lf = 234,23,56   Lb = 234,23,61   Lh = 234,34,61        (square 234)
+% Two vertices are joined when they share two diagonals: 21 edges, 14 - 21 + 9 = 2.
+% Coordinates. The planes of 12, 34, 56 bound a triangular pyramid with apex U = (0,0,1.7), those of 23, 45, 61 its mirror
+% image with apex D = (0,0,-1.7), and the squares cut off the three corners at distance 1.15 from the axis. The mirror
+% image z -> -z is the map k -> k+3 of the marked points. Each vertex below lies on its three planes.
+\def\H{1.7} \def\d{1.15}
+\pgfmathsetmacro\zq{\H*(1-\d/2)}           % height of the upper corner of a square
+\pgfmathsetmacro\wq{(2-\d)/sqrt(3)}        % half the width of a square
+\pgfmathsetmacro\az{7} \pgfmathsetmacro\el{15} % direction of view: turned by az to the right, raised by el
+\tikzset{k five/.style={scale=2.05,
+  x={({cos(\az)*1cm},{-sin(\az)*sin(\el)*1cm})}, y={({sin(\az)*1cm},{cos(\az)*sin(\el)*1cm})}, z={(0cm,{cos(\el)*1cm})}}}
+\newcommand\kcorner[5]{% azimuth of the square, names of the upper, first, lower, second corner
+  \coordinate (#2) at ({\d*cos(#1)},{\d*sin(#1)},\zq);
+  \coordinate (#4) at ({\d*cos(#1)},{\d*sin(#1)},-\zq);
+  \coordinate (#3) at ({\d*cos(#1)-\wq*sin(#1)},{\d*sin(#1)+\wq*cos(#1)},0);
+  \coordinate (#5) at ({\d*cos(#1)+\wq*sin(#1)},{\d*sin(#1)-\wq*cos(#1)},0);}
+\newcommand\kvertices{\coordinate (U) at (0,0,\H); \coordinate (D) at (0,0,-\H);
+  \kcorner{-90}{Ft}{Fr}{Fb}{Fl} \kcorner{30}{Rt}{Rh}{Rb}{Rf} \kcorner{150}{Lt}{Lf}{Lb}{Lh}}
+% The faces 12, 56, 23, 45 and 123 are turned towards the reader; 34, 61, 234 and 345 lie at the back.
+\newcommand\kback{\draw[hidden] (Rh) -- (Lh) (Rt) -- (Rh) -- (Rb) (Lt) -- (Lh) -- (Lb);}
+\newcommand\kfront[1][]{\draw[outline, #1] (Ft) -- (Fr) -- (Fb) -- (Fl) -- cycle (U) -- (Ft) (Fb) -- (D) (Fr) -- (Rf) (Fl) -- (Lf);
+  \draw[outline] (U) -- (Rt) -- (Rf) -- (Rb) -- (D) -- (Lb) -- (Lf) -- (Lt) -- cycle;}
+\newcommand\kdots{\foreach \p in {U,D,Ft,Fr,Fb,Fl,Rt,Rf,Rb,Lt,Lf,Lb} \fill[ink] (\p) circle[radius=1.5pt];
+  \foreach \p in {Rh,Lh} \fill[faint] (\p) circle[radius=1.5pt];}
+% ---------------------------------------------------------------------------------------------------------------------
+\newcommand\hatch[1]{\begin{scope}\clip #1; \foreach \t in {-60,...,60}
+  \draw[draw=mark, line width=0.45pt] ({\t*0.17cm-3cm},-4cm) -- ({\t*0.17cm+3cm},4cm);\end{scope}}
+\begin{tikzpicture}
+% ------------------------------------------------------------------ (a) image of the hexagon, the plane z = 0
+\begin{scope}[k five]
+  \kvertices \kback
+  \hatch{(Fl) -- (Fr) -- (Rf) -- (Rh) -- (Lh) -- (Lf) -- cycle}
+  \kfront[over]
+  \draw[marked, behind] (Rf) -- (Rh) -- (Lh) -- (Lf);
+  \draw[marked] (Lf) -- (Fl) -- (Fr) -- (Rf);
+  \kdots
+  \foreach \p in {Fl,Fr,Rf,Rh,Lh,Lf} \fill[fill=mark] (\p) circle[radius=2.2pt];
+  \tikzset{side/.style={tag, text=mark, font=\small}}
+  \node[side, anchor=north] at ($(Fr)!0.42!(Rf)$) {$(36)$};
+  \draw[guide] ($(Fl)!0.5!(Lf)$) -- (-1.05cm,-0.7cm) node[side, inner sep=1.5pt, anchor=north] {$(14)$};
+  \node[side, anchor=south] at ($(Rh)!0.4!(Lh)$) {$(25)$};
+\end{scope}
+% ------------------------------------------------------------------ (b) image of the pentagon, the plane -y - z/2 = 0.45
+\begin{scope}[xshift=6.6cm, k five]
+  \kvertices \kback
+  % on an edge from P to Q the value f = -y - z/2 changes linearly, so the plane meets it at (0.45 - f(P))/(f(Q) - f(P))
+  \def\t{0.45}
+  \pgfmathsetmacro\tu{(\t+\H/2)/(\d-\zq/2+\H/2)}                       \coordinate (pU) at ($(U)!\tu!(Ft)$);
+  \pgfmathsetmacro\te{(\d-\t)/(\d+\d*sin(30)-\wq*cos(30))}             \coordinate (pR) at ($(Fr)!\te!(Rf)$);
+                                                                      \coordinate (pL) at ($(Fl)!\te!(Lf)$);
+  \pgfmathsetmacro\tb{(\H/2-\t)/(\H/2+\d*sin(30)-\zq/2)}               \coordinate (qR) at ($(D)!\tb!(Rb)$);
+                                                                      \coordinate (qL) at ($(D)!\tb!(Lb)$);
+  \hatch{(pU) -- (pR) -- (qR) -- (qL) -- (pL) -- cycle}
+  \kfront[over]
+  \draw[marked, behind] (qR) -- (qL);
+  \draw[marked] (qL) -- (pL) -- (pU) -- (pR) -- (qR);
+  \kdots
+  \foreach \p in {pU,pR,pL,qR,qL} \fill[fill=mark] (\p) circle[radius=2.2pt];
+  % the faces that contain the five sides, named as in associahedron.tex
+  \tikzset{face/.style={tag, inner sep=1.5pt, font=\small}}
+  \node[face] at (barycentric cs:U=1.2,Ft=0.9,Rt=1.7) {$12|3456$};
+  \node[face, xshift=-4pt, yshift=-3.5pt] at (barycentric cs:U=1.2,Ft=1.2,Lt=1.4) {$56|1234$};
+  \draw[guide] ($(pL)!0.75!(qL)$) -- (-1.05cm,-1.05cm) node[face, anchor=north] {$23|4561$};
+  \draw[guide] ($(pR)!0.75!(qR)$) -- (1.1cm,-1.05cm) node[face, anchor=north] {$45|6123$};
+  \draw[guide] ($(qL)!0.15!(qR)$) -- (-0.8cm,-1.5cm) node[face, anchor=north] {$61|2345$};
+\end{scope}
+\panel{(0,-4)}{a} \panel{(6.6,-4)}{b}
+\end{tikzpicture}
+\end{document}

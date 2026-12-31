@@ -1,0 +1,218 @@
+{
+ "1.2-1": {
+  "from": [
+   "o1.2-1",
+   "o1.2-2",
+   "o1.2-3",
+   "o1.2-4"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The Lagrangian is defined directly from a configuration $c$, an object of KLRW. The paper writes $\\mathcal T_\\theta$ in the introduction and $\\mathcal T_c$ in Section 5."
+ },
+ "1.2-2": {
+  "from": [
+   "o1.2-3"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The proof that $\\mathcal T_c$ is a closed submanifold of the Coulomb branch."
+ },
+ "1.2-3": {
+  "from": [
+   "o1.2-3"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The product form is written out. It does not extend over the hyperplanes, so the passage says which form is used on the whole space and what Section 5.5 proves about the two. It says what is not proved about the Lagrangian condition. It also says which disks are counted."
+ },
+ "1.2-4": {
+  "from": [
+   "o1-3"
+  ],
+  "kinds": [
+   "definition added",
+   "moved"
+  ],
+  "why": "Defines the Fukaya category of the theorem, its ring of coefficients, the weights of disks and where their signs are chosen. The weights stand in Section 8 of the paper. That wrapped copies are products of curves is a definition here. Section 5.3 of the paper offers it as one. The passage says how wrapping moves the ends of a ray, and that the morphism space is a limit over wrapped copies. The multiplicity of the divisors is stated. The category of the theorem has the name $\\mathcal A$."
+ },
+ "1.2-5": {
+  "from": [
+   "o1.2-5",
+   "o1.2-6"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The theorem names the category, the ring $\\mathbb C[\\hbar,\\eta]$, and what embedding means: a fully faithful functor. This is the form that Section 8 proves. The smoothness hypothesis is that of the paper. The wrappings and the orientation data are now named, and the category is the one defined in Section 5.3."
+ },
+ "1.2-6": {
+  "from": [
+   "o1.2-6"
+  ],
+  "kinds": [
+   "moved",
+   "reference made exact",
+   "added step"
+  ],
+  "why": "The remark on smoothness has its two references: the first identifies the space, the second proves it smooth. The degrees of the morphisms are added from Sections 5.1 and 5.3. They leave no differential and no higher products."
+ },
+ "1.2-7": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Added by this edition. The theorem in the paper does not list (1) as an assumption. Sections 8 and 8.3 say where the proof uses it. For (2), the paper offers wrapping by products of curves as a definition in its Section 5.3 and discusses the comparison in Section 5.5."
+ },
+ "1.2-8": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The smallest case of the theorem. The two winding numbers are defined, with the reason why $n\\ge0$."
+ },
+ "1.2-9": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The one disk of this case, which gives relation (c). The number of dots of the product follows from the argument principle, as in Lemma 7.1b."
+ },
+ "1.2-10": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "A drawing of this disk, next to that of the product $v_+\\circ v_+$, whose disk does not cover $a$."
+ },
+ "1.2-11": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "Compares the ring with the known mirror of the plane. The two kinds of fibers of $\\mathcal W$ are used in the remark on generation below."
+ },
+ "1.2-12": {
+  "from": [
+   "o1.2-7"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The first two stages of the proof, each with the theorem that ends it."
+ },
+ "1.2-13": {
+  "from": [
+   "o1.2-7"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The third stage. It explains why the proof compares filtered categories. It names what depends on the wrapping: the image of an intersection point under a continuation map. The last two sentences introduce the figure of the three spaces. It names what the last count uses, with a reference to Remark 1.7a."
+ },
+ "1.2-14": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "An added figure of the spaces of the three stages, with the divisors that are removed, the theorem and the coefficient ring of each."
+ },
+ "1.2-15": {
+  "from": [
+   "o1.2-8"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Generation is meant up to direct summands, as the application in Section 1.4 needs."
+ },
+ "1.2-16": {
+  "from": [
+   "o1.2-9"
+  ],
+  "kinds": [
+   "reworded",
+   "correction",
+   "reference made exact",
+   "added step"
+  ],
+  "why": "The analogue of $\\mathcal T_c$ is written as the open ray $\\mathbb R_{>0}e^{i\\theta}$; the printed $\\mathbb R e^{i\\theta}$ contains $0$, which is not in $\\mathbb C^*$. The condition at infinity is stated as local triviality, and the smallest example shows a case without it. The paper says that $\\mathcal W$ has no critical points. The coordinates of Theorem 1.2 show this over $T_O/W$; elsewhere it is worded as an expectation. The equivariant potential has no critical points for some data, for example for one black point, no red points and $\\Lambda_1\\ne0$, so the passage says that it can have them. The setting of the article of Biran and Cornea is named."
+ },
+ "1.3-1": {
+  "from": [
+   "o1.3-1"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Same content in shorter sentences. A later result on the second grading is added."
+ },
+ "1.3-2": {
+  "from": [
+   "o1.3-2"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The degree of a path is defined. The passage starts from the function $f$ and takes $H$ as its zero divisor, because not every divisor on an affine variety is the zero divisor of one function."
+ },
+ "1.3-3": {
+  "from": [
+   "o1.3-3"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Names both kinds of grading and their functions."
+ },
+ "1.3-4": {
+  "from": [
+   "o1.3-3"
+  ],
+  "kinds": [
+   "definition added",
+   "moved"
+  ],
+  "why": "All degrees in one table. The paper lists them in Section 6."
+ },
+ "1.3-5": {
+  "from": [],
+  "kinds": [
+   "added step",
+   "example added"
+  ],
+  "why": "The degree given by the function $f_0$ is an integer. It agrees with the degree of KLRW diagrams, where a crossing with a red strand has degree $\\frac12$, up to a combination of the winding degrees $q_i$ with coefficients in $\\frac12\\mathbb Z$. The paper chooses the degrees of single crossings in its Section 6. The smallest example shows the combination. The degrees for $f_0$ are computed along the three paths."
+ },
+ "1.3-6": {
+  "from": [
+   "o1.3-4"
+  ],
+  "kinds": [
+   "reworded",
+   "added step",
+   "reference made exact"
+  ],
+  "why": "The paper describes this space as a quiver variety isomorphic to $\\mathcal M^+(G,N\\oplus N_F)$ and names no deformation parameter. The passage names it: the space is a deformation of the additive Coulomb branch, by the second reference. Theorem 1.1 of the first reference embeds it in a Hilbert scheme of points."
+ },
+ "1.3-7": {
+  "from": [
+   "o1.3-5"
+  ],
+  "kinds": [
+   "reworded",
+   "added step",
+   "reference made exact"
+  ],
+  "why": "Adds the later theorem of LePage and Shende, which uses the results of this paper. The places in the references are given, and the article on coherent sheaves is named separately."
+ }
+}

@@ -1,0 +1,529 @@
+{
+ "7.2.3-1": {
+  "from": [
+   "o7.2.3-2"
+  ],
+  "kinds": [
+   "reworded",
+   "added step",
+   "correction"
+  ],
+  "why": "States the relation that is proved, with the factor $\\eta$, and says that the two terms come from the two cases of condition (3) of the cylindrical model. The printed section title has the word `nodes' twice, a misprint."
+ },
+ "7.2.3-2": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The smallest case: two vertices, one arrow, one black point each."
+ },
+ "7.2.3-3": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The smallest case with explicit curves in both directions, so that every intersection point can be computed."
+ },
+ "7.2.3-4": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The base triangles of the smallest case. They overlap and neither contains the other, so a bigon does not force nesting."
+ },
+ "7.2.3-5": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "In the smallest case the common point of the two base maps can be written down."
+ },
+ "7.2.3-6": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The two disks of the smallest case, one for each output term."
+ },
+ "7.2.3-7": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The product in the smallest case, with the weight $\\eta$ and a check of the degrees."
+ },
+ "7.2.3-8": {
+  "from": [
+   "o7.2.3-2"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Says how the position in the figure differs from the smallest case, and what $\\S_i$ and $\\S_j$ denote."
+ },
+ "7.2.3-9": {
+  "from": [
+   "o7.2.3-2"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Says what to look at in the figure."
+ },
+ "7.2.3-10": {
+  "from": [
+   "o7.2.3-1"
+  ],
+  "kinds": [
+   "figure redrawn",
+   "correction"
+  ],
+  "why": "The printed caption begins like that of Figure 8 and names a red strand. In the figure both strands are black, and the caption here says so. The factor $\\eta$ of Figure 1(b) is added in panel (a)."
+ },
+ "7.2.3-11": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "Recalls the terms of Section 4 that the proposition uses."
+ },
+ "7.2.3-12": {
+  "from": [
+   "o7.2.3-3"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "States the count as a proposition, for both outputs and for any number of other strands. The printed text treats the first output in a picture with two strands."
+ },
+ "7.2.3-13": {
+  "from": [
+   "o7.2.3-3"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says why wrappings with all the points in question exist, and fixes the numbering of the corners as in Figure 9: $1,2,3$ on the strand $(i)$ and $4,5,6$ on the strand $(j)$."
+ },
+ "7.2.3-14": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The base map is determined by the inputs, and so are the strands of the output."
+ },
+ "7.2.3-15": {
+  "from": [
+   "o7.2.3-5"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The two base maps agree at exactly one point. The paper uses a contraction argument, which applies when one triangle lies inside the other, as in Figure 9(b). The winding number computed in the proof of Lemma 5.7 covers all positions and also shows that the zero is simple. The converse, that the triangles of the strands define a map to $T_o/W$, is needed for the existence of the disks."
+ },
+ "7.2.3-16": {
+  "from": [
+   "o7.2.3-5"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Names the contraction: it is $F_j^{-1}\\circ F_i$ for the lifts to the universal cover, and it exists when one triangle lies inside the other, as in Figure 9(b)."
+ },
+ "7.2.3-17": {
+  "from": [
+   "o7.2.3-3"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Derives the third printed condition from the cylindrical model."
+ },
+ "7.2.3-18": {
+  "from": [
+   "o7.2.3-3",
+   "o7.2.3-5"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Counts the disks for the first output directly: the base maps fix the point $z_0$, and the lemma on one sheet with one zero gives one function $u$. The count by moduli spaces follows after the proof."
+ },
+ "7.2.3-19": {
+  "from": [
+   "o7.2.3-3"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The second output, which the paper describes as similar and omits, and the regularity of both disks. The regularity is checked in coordinates of the space near the disk."
+ },
+ "7.2.3-20": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Shows that there are no other outputs and that each disk has weight $\\eta$."
+ },
+ "7.2.3-21": {
+  "from": [
+   "o7.2.3-3"
+  ],
+  "kinds": [
+   "correction",
+   "reworded"
+  ],
+  "why": "The printed list gives the triangle $123$ to $\\S_j$ and puts the zero of $u$ at $s_j$. In Figure 9 the points $1,2,3$ are on the strand $(i)$, and the dot on $(i)$ requires the zero at $s_i$. So here $\\S_i$ has the triangle $123$ and the zero. The condition on the maps to $\\D$, which ties the two sheets together, is written out."
+ },
+ "7.2.3-22": {
+  "from": [
+   "o7.2.3-4",
+   "o7.2.3-5"
+  ],
+  "kinds": [
+   "reworded",
+   "correction",
+   "definition added"
+  ],
+  "why": "The four spaces stand in one list. The diagonal requires that $s_i$ and $s_j$ go to the same point of $\\D$. The sheets $\\S_i$ and $\\S_j$ are exchanged, as in the list of properties. For triangles that are not nested the second space is the intersection of the two triangles."
+ },
+ "7.2.3-23": {
+  "from": [
+   "o7.2.3-5"
+  ],
+  "kinds": [
+   "correction"
+  ],
+  "why": "With the labels of Figure 9 the image of $\\S_i$ contains $u=0$, and its corners $2$ and $3$ give two parameters. The other two parameters are the position of $s_j$. The paper prints the corners $5,6$ and the sheet $\\S_j$. For other positions of the curves the two corners can be others: if $\\log|u|$ is larger at $2$ than at $1$, the corner $1$ takes the place of $2$."
+ },
+ "7.2.3-24": {
+  "from": [
+   "o7.2.3-5"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The printed text says that a more careful analysis shows the isomorphism on the right. It follows from the lemma on one sheet with one interior marked point, applied to $\\S_i$, and from the Riemann mapping theorem for $\\S_j$. With the unique common point $z_0$ the fiber product is one point."
+ },
+ "7.2.3-25": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The count gives the two coefficients up to sign. The next passages, which are added, treat the signs in $\\eta$ times the difference of the two dots."
+ },
+ "7.2.3-26": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The signs depend only on the type of the bigon. This is needed to fix them by one choice for the whole category."
+ },
+ "7.2.3-27": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "First case of the proof: two pairs of crossings with the same order of the strands are related by a third diagram."
+ },
+ "7.2.3-28": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The concatenations used in the comparison are taut."
+ },
+ "7.2.3-29": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Associativity and the products of Proposition 7.2 give equal signs."
+ },
+ "7.2.3-30": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Second case of the proof: the other order of the strands."
+ },
+ "7.2.3-31": {
+  "from": [],
+  "kinds": [
+   "added step",
+   "definition added"
+  ],
+  "why": "Over the locus of an arrow the matter divisor has two components, one for each output. Their intersection numbers with a disk are used to change signs."
+ },
+ "7.2.3-32": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Checks that this change of signs is a change of orientation data and does not affect Section 7.1."
+ },
+ "7.2.3-33": {
+  "from": [],
+  "kinds": [
+   "added step",
+   "definition added"
+  ],
+  "why": "Added: the orientation data for which the relation holds with the signs of Figure 1(b)."
+ },
+ "7.2.3-34": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "For a graph without cycles the choice makes no difference up to isomorphism. The recognition result for $\\hbar=0$ gives the isomorphism."
+ },
+ "7.2.4-1": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says why the first Lagrangian has to be wrapped far enough in a product. This condition is added."
+ },
+ "7.2.4-2": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The smallest case in which a product comes out as $0$ if the first Lagrangian is not wrapped far enough."
+ },
+ "7.2.4-3": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "Sets up the disks and the number $M_{kl}$ for the next lemma."
+ },
+ "7.2.4-4": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Disks with given inputs stay in a compact part of $\\mathcal Y_o$. This statement is added."
+ },
+ "7.2.4-5": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says in terms of intersection points, and for the standard sequence, what the assumption of the lemma means."
+ },
+ "7.2.4-6": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Reduces the lemma to a lower bound for $|u|$ along the boundary, by the maximum principle on an affine variety. It also shows that a zero of a $u$-coordinate is a zero of the matter factors when the disk meets several hyperplanes at one point."
+ },
+ "7.2.4-7": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Divides the disk into pieces and strips and bounds the derivatives of the $y$-coordinates."
+ },
+ "7.2.4-8": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Shows that the zeros of the $u$-coordinates are bounded in number and stay away from the boundary and from the far parts of the strips."
+ },
+ "7.2.4-9": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Splits off the zeros of a $u$-coordinate and bounds the derivative of what remains."
+ },
+ "7.2.4-10": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Computes the slope of $\\log|u|$ along a strip from the arguments at $u=0$, the weights and the zeros."
+ },
+ "7.2.4-11": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Shows that this slope is negative under the assumption of the lemma."
+ },
+ "7.2.4-12": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Notes that the bound on the slope is the same for all disks."
+ },
+ "7.2.4-13": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Follows a path to the output and obtains the lower bound."
+ },
+ "7.2.4-14": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Shows that the class of a product does not change when the first Lagrangian is wrapped further, and gives a number of turns that is large enough."
+ },
+ "7.2.4-15": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The proof that products are associative is added. For disks that avoid the root divisor no gluing theorem is needed. This passage states the claim and reduces it to one cylinder."
+ },
+ "7.2.4-16": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The count of functions with given zeros for four marked points. It extends Lemma~\\ref{l:fiber}, with a deformation to a constant map in place of the Riemann map."
+ },
+ "7.2.4-17": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Shows that the $y$-coordinates are determined by the inputs, and that for each pair of lifted strands they agree at one point of the disk at most, and there simply."
+ },
+ "7.2.4-18": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Shows that for generic curves the zeros that belong to different pairs of strands never meet, for any conformal structure. So the cylindrical model applies to every disk."
+ },
+ "7.2.4-19": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Lists all disks with four marked points: one for each conformal structure and each choice of the coordinate that vanishes at each zero."
+ },
+ "7.2.4-20": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Shows that every pair of triangles is the end of exactly one family of disks, which gives associativity with signs."
+ },
+ "7.3-1": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says what is proved and from which statements."
+ },
+ "7.3-2": {
+  "from": [
+   "o7.3-1"
+  ],
+  "kinds": [
+   "correction"
+  ],
+  "why": "The isomorphisms are of $\\C[\\eta]$-modules, as in Proposition 4.5 and in the definition of the category $\\Fuk_\\eta$; the paper prints $\\C\\mathcal P(c_1,c_2)$, as in Corollary 7.4. The map $\\Phi$ of formula (23) is defined as their composite."
+ },
+ "7.3-3": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proposition 4.8 is about ordinary categories, so it is added that the higher products vanish. This uses the volume form on $\\ycal_o$; Section 5 gives it outside the matter divisor."
+ },
+ "7.3-4": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The computation of the volume form near the matter divisor."
+ },
+ "7.3-5": {
+  "from": [
+   "o7.3-2"
+  ],
+  "kinds": [
+   "added step",
+   "reworded"
+  ],
+  "why": "All morphisms have degree $0$, so only $\\mu_2$ is not zero. Defines the two composition symbols."
+ },
+ "7.3-6": {
+  "from": [
+   "o7.3-2"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "In (23) the paper uses the same symbol for a diagram and for the morphism that it represents. Here the morphisms in the Fukaya category are written $\\Phi(D_{23})$ and $\\Phi(D_{12})$. Proposition 4.8 is quoted here, where its two assumptions become the two cases of the proof."
+ },
+ "7.3-7": {
+  "from": [
+   "o7.3-3"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Names the source of both sides of the equation."
+ },
+ "7.3-8": {
+  "from": [
+   "o7.3-4",
+   "o7.3-5",
+   "o7.3-6"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The paper's argument for diagrams with only vertical strands is given for all diagrams without crossings: they have a taut concatenation with every diagram. The reason why there is exactly one bigon otherwise is added."
+ },
+ "7.3-9": {
+  "from": [
+   "o7.3-6"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "One line for each type of bigon, with both products."
+ },
+ "7.3-10": {
+  "from": [
+   "o7.3-6"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The case of a black strand $(i)$ with a red strand $[j]$ for $j\\ne i$ is added to the paper's list."
+ },
+ "7.3-11": {
+  "from": [
+   "o7.3-6"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Uses Proposition 5.11, which includes the coordinates $u$ and the other strands, in place of Lemma 5.5."
+ },
+ "7.3-12": {
+  "from": [
+   "o7.3-7"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Says why the functor is fully faithful."
+ }
+}

@@ -1,0 +1,30 @@
+% Panel (a) of the figure at 4.1-10 of the edition; not in the paper. taut-bigon.tex is panel (b): same cylinder, same red strand, same ends.
+% x = position on the circle in turns, h = height, 0 <= h <= 2.9. The point (x,h) of the cylinder is drawn at (R sin 2 pi x, h - e R cos 2 pi x).
+% Red strand: x = -0.09. Black strand: x = 0.1 + 2 h/2.9, so it makes two full turns and ends above its foot.
+% It meets the lifts x = -0.09 + n of the red strand with 0.1 < n - 0.09 < 2.1, that is n = 1, 2, at h = 2.9 (n - 0.19)/2 = 1.175 and 2.625.
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{figstyle}
+% A flatter cylinder than the default 0.28: 2 pi e R = 1.38 < 2.9/2, so the drawn strand rises everywhere, as the strand itself does.
+\renewcommand\rcE{0.22}
+\begin{document}
+\begin{tikzpicture}
+\def\H{2.9} \def\xr{-0.09} \def\xb{0.1}
+\pgfmathsetmacro\s{2/\H}
+\pgfmathsetmacro\u{(0.25-\xb)/\s}    % heights at which the strand passes from the front to the back and returns
+\pgfmathsetmacro\v{(0.75-\xb)/\s}
+\pgfmathsetmacro\w{(1.25-\xb)/\s}
+\pgfmathsetmacro\z{(1.75-\xb)/\s}
+\roundcyl{1}{0}{\H}
+% back of the cylinder first, then the red strand with a white casing, then the front
+\roundlag[strand]{\xb}{\s}{\u}{\v}
+\roundlag[strand]{\xb}{\s}{\w}{\z}
+\begin{scope}\clip (-1.1,{\rcy{\xr}{0}}) rectangle (1.1,{\rcy{\xr}{\H}});
+  \draw[draw=paper, line width=4.6pt] \roundpt{\xr}{0} -- \roundpt{\xr}{\H};\end{scope}
+\draw[outline] plot[domain=-0.25:0.25, samples=41] ({\rcx{\x}},{\rcy{\x}{0}}) plot[domain=-0.25:0.25, samples=41] ({\rcx{\x}},{\rcy{\x}{\H}});
+\draw[red strand] \roundpt{\xr}{0} -- \roundpt{\xr}{\H};
+\roundlag[strand]{\xb}{\s}{0}{\u}
+\roundlag[strand]{\xb}{\s}{\v}{\w}
+\roundlag[strand]{\xb}{\s}{\z}{\H}
+\redfoot{\roundpt{\xr}{0}}{i} \foot{\roundpt{\xb}{0}}{i}
+\end{tikzpicture}
+\end{document}

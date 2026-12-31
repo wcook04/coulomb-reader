@@ -1,0 +1,39 @@
+{
+ "name": "crossing-winding",
+ "alt": "In the plane of the difference of the logarithms of two points, a path goes from minus i alpha up to the right to the corner s and back to i alpha, and passes to the right of the point 0, where the two points coincide.",
+ "steps": [
+  {
+   "text": "The horizontal axis is $\\log|y_a|-\\log|y_b|$ and the vertical axis is $\\arg y_a-\\arg y_b$. The open circles are multiples of $2\\pi\\sqrt{-1}$. They are the values of $\\zeta$ with $y_a=y_b$, that is, the zeros of $h=2-2\\cosh\\zeta$.",
+   "light": [
+    "ink",
+    "faint"
+   ]
+  },
+  {
+   "text": "Along $\\mathcal T_1$ the path is $\\zeta=2r\\alpha+\\sqrt{-1}\\,(4r-1)\\alpha$ with $r$ from $0$ to $1$. It is a line of slope $2$ from $-\\sqrt{-1}\\,\\alpha$ to the corner $s$, and it crosses the real axis at $\\alpha/2$, on the right of $0$.",
+   "light": [
+    "lagone"
+   ]
+  },
+  {
+   "text": "Along $\\mathcal T_2$ the path is a line of slope $1$ from $s$ to $\\sqrt{-1}\\,\\alpha$. On the rest of the boundary $\\zeta$ can be kept at $\\sqrt{-1}\\,\\alpha$, so nothing more is drawn for $\\mathcal T_3$. The boundary ends at the point $\\mathrm{id}$ where it began, with $a$ and $b$ exchanged, so $\\zeta$ has changed its sign.",
+   "light": [
+    "lagtwo"
+   ]
+  },
+  {
+   "text": "The dashed path has the same ends and also stays in the half-plane $\\mathrm{Re}\\,\\zeta\\geq0$. No zero of $h$ lies between the two paths, so $h$ has the same winding number along both. On the straight parts $h$ is positive, and on the small half circle it is close to $-\\zeta^2$.",
+   "light": [
+    "mark"
+   ]
+  },
+  {
+   "text": "Since $h(-\\zeta)=h(\\zeta)$, the values of $h$ at the two ends are equal, and the half turn of $\\zeta$ around $0$ gives a full counterclockwise turn of $h$. By the argument principle $h$ has one zero in the triangle, which is simple, so such a triangle meets the diagonal $y_a=y_b$ once and is counted with the weight $\\hbar$. The computation does not show that such a triangle exists; Section 8.3 counts them.",
+   "light": [
+    "mark",
+    "lagone",
+    "lagtwo"
+   ]
+  }
+ ]
+}

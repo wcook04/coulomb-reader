@@ -1,0 +1,42 @@
+{
+ "name": "strands-points-two",
+ "alt": "Two strands that cross once on a cylinder, beside the y cylinder and the u cylinder, on each of which two sloping parallel lines meet two vertical lines; two of the four intersection points are marked alpha and beta.",
+ "steps": [
+  {
+   "text": "Follow the strands from bottom to top: $\\alpha$ runs from point $1$ of $c_1$ to point $2$ of $c_2$, and $\\beta$ runs from point $2$ to point $1$. They cross once.",
+   "light": [
+    "ink",
+    "mark"
+   ]
+  },
+  {
+   "text": "Each Lagrangian has one factor in $y$ and one factor in $u$ for each of the points $1$ and $2$; the numbers at the upper end name them. The two sloping lines belong to $\\mathcal T^w_{c_1}$ and the two vertical lines to $\\mathcal T_{c_2}$.",
+   "light": [
+    "lagone",
+    "lagthree"
+   ]
+  },
+  {
+   "text": "The point $\\alpha$ is where line $1$ of $\\mathcal T^w_{c_1}$ meets line $2$ of $\\mathcal T_{c_2}$, and $\\beta$ is where line $2$ meets line $1$. The pairs of numbers are the ends of the two strands.",
+   "light": [
+    "mark",
+    "lagone",
+    "lagthree"
+   ]
+  },
+  {
+   "text": "On the $u$ cylinder neither $\\alpha$ nor $\\beta$ is separated from the stop by a full turn, so both strands have weight $0$.",
+   "light": [
+    "stop",
+    "mark"
+   ]
+  },
+  {
+   "text": "A point of $\\mathcal T^w_{c_1}\\cap\\mathcal T_{c_2}$ is an unordered set of pairs $(p_y,p_u)$, one for each strand. The permutation that matches the factors is the permutation of the strands, and here it is the exchange of $1$ and $2$.",
+   "light": [
+    "ink",
+    "mark"
+   ]
+  }
+ ]
+}

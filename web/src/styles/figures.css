@@ -1,0 +1,59 @@
+/* The drawings. Each mark has the class of its role from edition/figures/figstyle.sty: f-ROLE where it is filled, s-ROLE where it is a
+   line. By day the colours are close to those of the PDF. At night they are lighter versions with the same hue. */
+:root {
+  --fig-ink: #1b1b1f; --fig-faint: #8b8790; --fig-red: var(--red-point); --fig-nodei: #0a2e47; --fig-nodej: #8a63c4;
+  --fig-lagone: #7e4408; --fig-lagtwo: #1f8f68; --fig-lagthree: #1c40a6; --fig-disk: #fae38c; --fig-diskedge: #e6b524;
+  --fig-dot: #050507; --fig-mark: #a8107e; --fig-stop: #45454d; --fig-paper: var(--ground);
+}
+:root[data-theme="dark"] {
+  --fig-ink: #f2e6d4; --fig-faint: #8d8799; --fig-nodei: #9fd0f5; --fig-nodej: #b793ee;
+  --fig-lagone: #dfa05a; --fig-lagtwo: #4fd3a2; --fig-lagthree: #8fabff; --fig-disk: #57481d; --fig-diskedge: #b8902a;
+  --fig-dot: #fff6e6; --fig-mark: #ff80d5; --fig-stop: #bcb8c6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fig-ink: #f2e6d4; --fig-faint: #8d8799; --fig-nodei: #9fd0f5; --fig-nodej: #b793ee;
+    --fig-lagone: #dfa05a; --fig-lagtwo: #4fd3a2; --fig-lagthree: #8fabff; --fig-disk: #57481d; --fig-diskedge: #b8902a;
+    --fig-dot: #fff6e6; --fig-mark: #ff80d5; --fig-stop: #bcb8c6;
+  }
+}
+.pane, .large { --fig-paper: var(--surface); }
+
+/* The panels stand side by side while there is room. Letters in a drawing are as large as those of the caption. */
+.drawings { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 1.4rem 1.6rem; font: 1.0625rem/1.4 var(--font-sans); }
+.plate { display: grid; grid-template-columns: minmax(0, max-content); justify-content: center; justify-items: center; min-width: 0; max-width: 100%; }
+.plate__letter { margin-top: 0.35rem; color: var(--ink-2); font-size: 1rem; }
+.drawing { max-width: 100%; }
+.drawing :is(svg, img, .drawing__svg) { display: block; width: 100%; height: 100%; }
+.drawing svg { overflow: visible; }
+.drawing svg * { transition: opacity 140ms var(--ease-out); }
+.drawing__none { color: var(--ink-3); }
+/* A picture of the authors is on white. At night it stands on a sheet of pale paper with its own colours. */
+.drawing[data-sheet] { box-sizing: content-box; max-width: calc(100% - 1.6rem); padding: 0.8rem; border-radius: 5px; background: #fff; }
+:root[data-theme="dark"] .drawing[data-sheet] { background: #f3ede1; }
+:root[data-theme="dark"] .drawing[data-sheet] img { mix-blend-mode: multiply; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .drawing[data-sheet] { background: #f3ede1; } :root:not([data-theme="light"]) .drawing[data-sheet] img { mix-blend-mode: multiply; } }
+
+/* A drawing at its own size, in a window of its own that moves in both directions. */
+.large { width: calc(100vw - 1.5rem); max-width: none; height: calc(100dvh - 1.5rem); max-height: none; padding: 0; border: 1px solid var(--rule-strong); border-radius: 12px; background: var(--surface); color: var(--ink); }
+.large[open] { display: flex; flex-direction: column; }
+.large::backdrop { background: rgb(12 8 18 / 0.55); }
+.large__top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 0.8rem 0.6rem 1.1rem; border-bottom: 1px solid var(--rule); }
+.large__body { flex: 1; min-height: 0; overflow: auto; padding: 1.4rem; }
+.large .drawings { width: max-content; min-width: 100%; }
+.large .plate, .large .drawing { max-width: none; }
+
+.f-ink { fill: var(--fig-ink); } .s-ink { stroke: var(--fig-ink); }
+.f-faint { fill: var(--fig-faint); } .s-faint { stroke: var(--fig-faint); }
+.f-red { fill: var(--fig-red); } .s-red { stroke: var(--fig-red); }
+.f-nodei { fill: var(--fig-nodei); } .s-nodei { stroke: var(--fig-nodei); }
+.f-nodej { fill: var(--fig-nodej); } .s-nodej { stroke: var(--fig-nodej); }
+.f-lagone { fill: var(--fig-lagone); } .s-lagone { stroke: var(--fig-lagone); }
+.f-lagtwo { fill: var(--fig-lagtwo); } .s-lagtwo { stroke: var(--fig-lagtwo); }
+.f-lagthree { fill: var(--fig-lagthree); } .s-lagthree { stroke: var(--fig-lagthree); }
+.f-disk { fill: var(--fig-disk); } .s-disk { stroke: var(--fig-disk); }
+.f-diskedge { fill: var(--fig-diskedge); } .s-diskedge { stroke: var(--fig-diskedge); }
+.f-dot { fill: var(--fig-dot); } .s-dot { stroke: var(--fig-dot); }
+.f-mark { fill: var(--fig-mark); } .s-mark { stroke: var(--fig-mark); }
+.f-stop { fill: var(--fig-stop); } .s-stop { stroke: var(--fig-stop); }
+.f-paper { fill: var(--fig-paper); } .s-paper { stroke: var(--fig-paper); }

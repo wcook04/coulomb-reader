@@ -1,0 +1,1146 @@
+{
+ "8.3-1": {
+  "from": [
+   "o8.3-1"
+  ],
+  "kinds": [
+   "reworded",
+   "added step",
+   "reference made exact"
+  ],
+  "why": "The paper displays relation (f). Relation (g), with the dot on the other strand, is also used for the functor of Section 8.4 and is proved here as well. The sign of the count depends on orientations, as the paper says, and is absorbed in Section 8.4."
+ },
+ "8.3-2": {
+  "from": [],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "Recalls the terms of Sections 8.1 and 8.2 that the statements of this subsection use: the category, the filtration, elementary and robust diagrams."
+ },
+ "8.3-3": {
+  "from": [
+   "o8.3-1"
+  ],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "Says what the symbols mean when the source and the target of the crossing are different objects."
+ },
+ "8.3-4": {
+  "from": [
+   "o8.3-2"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The paper says that the identity is the only other possible output. This lemma proves it from the gradings and is used again for all relations of Section 8.4."
+ },
+ "8.3-5": {
+  "from": [
+   "o8.3-2"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma on degrees."
+ },
+ "8.3-6": {
+  "from": [
+   "o8.3-2"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma on degrees, second claim."
+ },
+ "8.3-7": {
+  "from": [
+   "o8.3-2"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma on degrees, third claim."
+ },
+ "8.3-8": {
+  "from": [
+   "o8.3-2",
+   "o8.3-4"
+  ],
+  "kinds": [
+   "added step",
+   "reworded"
+  ],
+  "why": "The paper writes the difference of the two counts as $1$ and says in the count that signs depend on the choice of orientations. Here the sign is kept as $\\varepsilon(s)$. The two agree for a suitable choice, since the opposite sign for $s$ changes the sign of both counts. The statement names the assumptions on transversality and gluing."
+ },
+ "8.3-9": {
+  "from": [
+   "o8.3-2"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Reduces the proposition to the difference of two integers."
+ },
+ "8.3-10": {
+  "from": [
+   "o8.3-2"
+  ],
+  "kinds": [
+   "definition added"
+  ],
+  "why": "Fixes the order of the inputs in products and in spaces of triangles. The two orders are opposite to each other. The Lagrangians are chosen so that their products compute the products in $HW$."
+ },
+ "8.3-11": {
+  "from": [
+   "o8.3-2"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The leading terms of the two products cancel in the difference. The inputs have total weight $1$, so no further wrapping is needed for three members of a standard sequence. The paper names the $q$-grading here. The $q_i$-gradings are used too, as in Lemma 8.6, since two strands that exchange their places without crossing also have $q$-degree $0$."
+ },
+ "8.3-12": {
+  "from": [
+   "o8.3-2"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Explains why no factor $\\eta$ occurs. The functions that vanish on the matter divisor are written as products of factors, one for each pair of strands."
+ },
+ "8.3-13": {
+  "from": [
+   "o8.3-2"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Explains why no factor $\\eta$ occurs. A zero of a matter function on the triangle accounts for two lost crossings, by the half turn that each crossing contributes, and no diagram here has a crossing of this kind."
+ },
+ "8.3-14": {
+  "from": [
+   "o8.3-2"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "States what has to be shown: the difference of the two counts is $\\pm1$."
+ },
+ "8.3-15": {
+  "from": [
+   "o8.3-1",
+   "o8.3-2"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The paper says that the cylindrical model shows the reduction to two strands. The covering is computed here: degree 2, one simple branch point, Euler characteristic 1."
+ },
+ "8.3-16": {
+  "from": [
+   "o8.3-2",
+   "o8.3-3"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The paper uses the letter $q$ for the output and for the branch point. Here $q$ is the branch point and the output is written $\\mathrm{id}$."
+ },
+ "8.3-17": {
+  "from": [
+   "o8.3-4"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The paper writes the difference of the two counts as $1$ and says that signs depend on the choice of orientations. Here it is $\\pm1$. The passage also shows that the difference stays the same when one of the three Lagrangians is wrapped further."
+ },
+ "8.3-18": {
+  "from": [
+   "o8.3-4",
+   "o8.3-20"
+  ],
+  "kinds": [
+   "moved",
+   "added step"
+  ],
+  "why": "Gives the plan of the count before the spaces are introduced. The paper names the intersection of the two curves only after their description. The words base and fiber are defined."
+ },
+ "8.3-19": {
+  "from": [
+   "o8.3-7",
+   "o8.3-19"
+  ],
+  "kinds": [
+   "example added"
+  ],
+  "why": "The smallest case: the double covers of a disk with three marked points, as solution sets of one equation."
+ },
+ "8.3-20": {
+  "from": [
+   "o8.3-7",
+   "o8.3-19"
+  ],
+  "kinds": [
+   "example added",
+   "definition added"
+  ],
+  "why": "Fixes the numbering of the six marked points that all later figures use."
+ },
+ "8.3-21": {
+  "from": [
+   "o8.3-7",
+   "o8.3-19"
+  ],
+  "kinds": [
+   "example added"
+  ],
+  "why": "Every branch point gives a different hexagon, so the space of double covers is the disk itself."
+ },
+ "8.3-22": {
+  "from": [
+   "o8.3-19",
+   "o8.3-21"
+  ],
+  "kinds": [
+   "example added",
+   "added step"
+  ],
+  "why": "Derives the sides $(14)$, $(25)$, $(36)$ of the hexagon that the paper lists in its figure, and explains their names."
+ },
+ "8.3-23": {
+  "from": [
+   "o8.3-19",
+   "o8.3-21"
+  ],
+  "kinds": [
+   "example added",
+   "added step"
+  ],
+  "why": "The limits over an interior point of a boundary arc, which give the other three sides."
+ },
+ "8.3-24": {
+  "from": [
+   "o8.3-19",
+   "o8.3-21"
+  ],
+  "kinds": [
+   "example added"
+  ],
+  "why": "Gives the cyclic order of the sides and the coordinate on the side $(36)$ that the count uses."
+ },
+ "8.3-25": {
+  "from": [
+   "o8.3-4",
+   "o8.3-5"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The diagram is kept. The paper writes $\\mathbb C_y$ and $\\mathbb C^*_y$ for the same base; here it is $\\mathbb C^*_y$ throughout."
+ },
+ "8.3-26": {
+  "from": [
+   "o8.3-5"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The dimension of the two spaces of maps is computed from the corners of the polygon."
+ },
+ "8.3-27": {
+  "from": [
+   "o8.3-5",
+   "o8.3-6"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The list of the five spaces, with the reason for each dimension. The printed dimensions are unchanged."
+ },
+ "8.3-28": {
+  "from": [
+   "o8.3-5",
+   "o8.3-6"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Computes $r+2Z$ from the angles. For $s\\circ t_2$ the picture in $\\mathbb C^*_u$ has two corners with an angle greater than $\\pi$ and one critical point; for $t_1\\circ s$ it has none and two critical points. The dimension is 4 in both cases."
+ },
+ "8.3-29": {
+  "from": [
+   "o8.3-7"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The simplified square, with the three- and two-dimensional spaces and the check $2+2-3=1$."
+ },
+ "8.3-30": {
+  "from": [
+   "o8.3-8"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact"
+  ],
+  "why": "The count of faces is unchanged. The two kinds of faces are named by their shapes."
+ },
+ "8.3-31": {
+  "from": [
+   "o8.3-9"
+  ],
+  "kinds": [
+   "figure redrawn"
+  ],
+  "why": "The same solid, with the splitting of the six points written on every face and both sides shown."
+ },
+ "8.3-32": {
+  "from": [
+   "o8.3-10",
+   "o8.3-11"
+  ],
+  "kinds": [
+   "reworded",
+   "reference made exact"
+  ],
+  "why": "The reference printed as \"Figure ??\" is to the arrangement of the figure of $t_1\\circ s$."
+ },
+ "8.3-33": {
+  "from": [
+   "o8.3-12",
+   "o8.3-11"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Gives the image of the hexagon: three sides are edges of the associahedron and three lie in its squares."
+ },
+ "8.3-34": {
+  "from": [
+   "o8.3-13"
+  ],
+  "kinds": [
+   "figure redrawn"
+  ],
+  "why": "Both images are drawn in the same position of the associahedron as in the preceding figure."
+ },
+ "8.3-35": {
+  "from": [
+   "o8.3-15",
+   "o8.3-10"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Fixes the coordinates of the example before the six regions are described."
+ },
+ "8.3-36": {
+  "from": [
+   "o8.3-15",
+   "o8.3-16"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "Introduces the six regions and the figure, and defines slit, turning point and the third vertex $v$ of the triangle."
+ },
+ "8.3-37": {
+  "from": [
+   "o8.3-14"
+  ],
+  "kinds": [
+   "figure redrawn"
+  ],
+  "why": "The six regions are redrawn with one disk for each region, side and corner."
+ },
+ "8.3-38": {
+  "from": [
+   "o8.3-15",
+   "o8.3-16"
+  ],
+  "kinds": [
+   "reworded",
+   "definition added"
+  ],
+  "why": "The third vertex of the triangle is named: it is the intersection of the lines through the sides $(12)$ and $(56)$."
+ },
+ "8.3-39": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The paper takes the ramification point as the parameter of region (1). Here the map with a given critical value is constructed by gluing, and its uniqueness is shown."
+ },
+ "8.3-40": {
+  "from": [
+   "o8.3-17"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The end points of the double cusp are called $\\xi,\\xi'$, since $a,b$ are the nodes. The order $0<x_1<x_6<1$ of the corners, which the paper's figure shows, is written out."
+ },
+ "8.3-41": {
+  "from": [
+   "o8.3-17",
+   "o8.3-18"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Regions (3) and (4) with their parameters and the regions that they border."
+ },
+ "8.3-42": {
+  "from": [
+   "o8.3-17",
+   "o8.3-18"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "Regions (5) and (6), with the two Lagrangians that carry the turning points at the corners 6 and 1."
+ },
+ "8.3-43": {
+  "from": [
+   "o8.3-17",
+   "o8.3-18"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Puts the six regions together. The five outer sides are listed with the pairs of marked points that split off."
+ },
+ "8.3-44": {
+  "from": [
+   "o8.3-18"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The uniqueness up to symmetry gets its reason: two pentagons of the associahedron share an edge exactly when their pairs are disjoint, and this determines the cyclic order of the five."
+ },
+ "8.3-45": {
+  "from": [
+   "o8.3-18",
+   "o8.3-28"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says what the pentagon is used for: two of its corners are the ends of the curve of the base condition."
+ },
+ "8.3-46": {
+  "from": [
+   "o8.3-19",
+   "o8.3-20"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "States the intersection and what has to be shown at the boundary."
+ },
+ "8.3-47": {
+  "from": [
+   "o8.3-21"
+  ],
+  "kinds": [
+   "figure redrawn"
+  ],
+  "why": "The labels are unchanged. The caption says that the drawing has the opposite orientation to the drawings of $\\mathcal S$."
+ },
+ "8.3-48": {
+  "from": [
+   "o8.3-20"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proves that $A-B$ is the same for all choices of the curves, by further wrapping in the space with two black points and no red point. This allows the steep lines of the figures, which near a red point would not be wrapped versions of the kind used for $HW$. The $u$-curves are turned further below the figures, so that the disks stay in a compact part. The passage also names the analytic facts on which the count rests."
+ },
+ "8.3-49": {
+  "from": [
+   "o8.3-20"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says that the two statements are not proved in this edition, where the same method and similar statements are in the literature, and which condition is additional."
+ },
+ "8.3-50": {
+  "from": [
+   "o8.3-10",
+   "o8.3-22"
+  ],
+  "kinds": [
+   "added step",
+   "reference made exact"
+  ],
+  "why": "Introduces the two figures with the boundary conditions of the two products and says which corners belong to which input."
+ },
+ "8.3-51": {
+  "from": [
+   "o8.3-22"
+  ],
+  "kinds": [
+   "figure redrawn"
+  ],
+  "why": "The cylinder of $u$ is drawn with $u=\\infty$ at the top, as in the paper's picture; the printed text says \"to the right\"."
+ },
+ "8.3-52": {
+  "from": [
+   "o8.3-23"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The same for the second product."
+ },
+ "8.3-53": {
+  "from": [
+   "o8.3-23"
+  ],
+  "kinds": [
+   "figure redrawn"
+  ],
+  "why": "Same conventions as the figure for the first product."
+ },
+ "8.3-54": {
+  "from": [
+   "o8.3-27",
+   "o8.3-28"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The paper names the two ends in the base, with their degenerate disks. This passage shows that a limit exists, and where its nodes can lie."
+ },
+ "8.3-55": {
+  "from": [
+   "o8.3-27",
+   "o8.3-28"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Excludes the other three sides of the hexagon and its corners."
+ },
+ "8.3-56": {
+  "from": [
+   "o8.3-27"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Which of the three sides occurs is decided by the orientation of the middle parallelogram."
+ },
+ "8.3-57": {
+  "from": [
+   "o8.3-27",
+   "o8.3-28"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The two ends for $t_1\\circ s$ are those of the paper, in panels (a) and (b) of the figure of degenerations. The proof that each end is unique is added."
+ },
+ "8.3-58": {
+  "from": [
+   "o8.3-28",
+   "o8.3-31"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The position of $(36)_y$ is a free parameter. The argument with the two cases uses this."
+ },
+ "8.3-59": {
+  "from": [],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says which of the earlier results stay true when the lines are changed near the point $\\mathrm{id}$, and why. The number $A-B$ is the same for all choices."
+ },
+ "8.3-60": {
+  "from": [
+   "o8.3-24"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Introduces the figure of the four degenerate disks."
+ },
+ "8.3-61": {
+  "from": [
+   "o8.3-24"
+  ],
+  "kinds": [
+   "figure redrawn"
+  ],
+  "why": "The four panels are drawn at one scale, with each component of the degenerate disk shown separately."
+ },
+ "8.3-62": {
+  "from": [
+   "o8.3-29"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Compactness of the maps to $\\mathbb P^1_u$."
+ },
+ "8.3-63": {
+  "from": [
+   "o8.3-29"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Compactness, second half: convergence up to the boundary away from marked points and nodes."
+ },
+ "8.3-64": {
+  "from": [
+   "o8.3-29"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The two kinds of limits on a component, with the reason why a finite constant does not occur."
+ },
+ "8.3-65": {
+  "from": [
+   "o8.3-29"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The tool that replaces the inspection of the picture: slopes of $\\log|u|$ on long strips."
+ },
+ "8.3-66": {
+  "from": [
+   "o8.3-29"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "States the relation between the slope at a corner and the weight of the corner, with the three cases and one example."
+ },
+ "8.3-67": {
+  "from": [
+   "o8.3-29"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The signs of the slopes at marked points and their sum on one component."
+ },
+ "8.3-68": {
+  "from": [
+   "o8.3-29"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "States the result on nodes for the maps to $\\mathbb P^1_u$. The paper argues with the position of the marked point and with the figure."
+ },
+ "8.3-69": {
+  "from": [
+   "o8.3-29"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof, first step: on the side $(36)$ no component is mapped to $\\infty$."
+ },
+ "8.3-70": {
+  "from": [
+   "o8.3-29"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof, first step, for the sides $(14)$ and $(25)$."
+ },
+ "8.3-71": {
+  "from": [
+   "o8.3-29"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof, second step: the nodes $a$ and $b$."
+ },
+ "8.3-72": {
+  "from": [
+   "o8.3-29"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof, third step: the branch point does not approach a boundary segment. Only two Lagrangian rays with opposite directions at infinity would permit it."
+ },
+ "8.3-73": {
+  "from": [
+   "o8.3-29"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Third step, continued: the neck is mapped near infinity."
+ },
+ "8.3-74": {
+  "from": [
+   "o8.3-29"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Third step, continued: a limit on the infinite strip would take values near $u=0$."
+ },
+ "8.3-75": {
+  "from": [
+   "o8.3-29"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Third step, end: the symmetry of the two sheets gives the slope $\\pi$, which does not occur."
+ },
+ "8.3-76": {
+  "from": [
+   "o8.3-29"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof, fourth step: the corners of the hexagon."
+ },
+ "8.3-77": {
+  "from": [
+   "o8.3-29"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Fourth step, end: the slopes on the two sides of the node $q$ are compared."
+ },
+ "8.3-78": {
+  "from": [
+   "o8.3-29"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The paper excludes $(14)_u$ for $t_1\\circ s$ by the position of the marked point. Weights exclude the wrong side for both products and show that the ends on $(36)$ agree."
+ },
+ "8.3-79": {
+  "from": [
+   "o8.3-29"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The ends in the fiber for the first product, with the panels of the figure named."
+ },
+ "8.3-80": {
+  "from": [
+   "o8.3-25"
+  ],
+  "kinds": [
+   "figure redrawn"
+  ],
+  "why": "The same arrangement as in the preceding figure, for the second product."
+ },
+ "8.3-81": {
+  "from": [
+   "o8.3-29"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The paper says that the two corners with an angle greater than $\\pi$ leave enough freedom. This lemma gives the signed number of ends on the side $(36)$. The number on the other side follows from it, because the signed number of all ends is $0$."
+ },
+ "8.3-82": {
+  "from": [
+   "o8.3-29"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof: the maps are described by two cuts. The heights of the nodes $a$ and $b$ are stated, since the shape of the region depends on them."
+ },
+ "8.3-83": {
+  "from": [
+   "o8.3-29"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Turns the condition on the pole into two real equations."
+ },
+ "8.3-84": {
+  "from": [
+   "o8.3-29"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Boundary values of $F$ for the side $(36)$ when one cut goes to infinity."
+ },
+ "8.3-85": {
+  "from": [
+   "o8.3-29"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Compares the harmonic measures in the two sectors near $u=\\infty$, with the rate of decrease in a sector."
+ },
+ "8.3-86": {
+  "from": [
+   "o8.3-29"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The path of $F$ around zero, corner by corner. The orientation sign of a solution is compared with the sign of the determinant."
+ },
+ "8.3-87": {
+  "from": [
+   "o8.3-29",
+   "o8.3-30"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Collects the ends. The ends on the side $(36)$ are common to both products, which is what makes the difference of the counts independent of all choices."
+ },
+ "8.3-88": {
+  "from": [
+   "o8.3-30"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Closed components have intersection number 0 with a curve between boundary points. The number of a pair of curves is read from the separation of their ends."
+ },
+ "8.3-89": {
+  "from": [
+   "o8.3-26"
+  ],
+  "kinds": [
+   "figure redrawn"
+  ],
+  "why": "Circles mark the counted intersections. The caption says which intersections count and that only the order of the ends matters."
+ },
+ "8.3-90": {
+  "from": [
+   "o8.3-30",
+   "o8.3-31"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The conclusion holds for any number of ends on $(36)$, because the position of $(36)_y$ can be chosen beyond all of them."
+ },
+ "8.3-91": {
+  "from": [
+   "o8.3-30",
+   "o8.3-31"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The first count is $0$, because no end in the fiber lies between the two ends in the base."
+ },
+ "8.3-92": {
+  "from": [
+   "o8.3-31"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The second count and the difference. The sign is recorded as $\\varepsilon(s)$. The equation passes to $HW$ because $A-B$ is the same for the members of a standard sequence."
+ },
+ "8.3-93": {
+  "from": [
+   "o8.3-31"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The second order of the ends. It says which product the point $X$ is in each order, and by how much the two differ."
+ },
+ "8.3-94": {
+  "from": [
+   "o8.3-1"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The paper displays relation (f). Relation (g) follows from it and $s\\circ s=0$."
+ },
+ "8.3-95": {
+  "from": [
+   "o8.3-31"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The sign can be absorbed in the crossing only if it is compatible with the other relations."
+ },
+ "8.3-96": {
+  "from": [
+   "o8.3-31"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "States this compatibility for the isotopy relations and the free triple-point moves."
+ },
+ "8.3-97": {
+  "from": [
+   "o8.3-31"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof of the lemma on signs for relations without three pairwise crossing strands of the same label. When the crossing is resolved, a strand between the two may form a bigon, which is then removed freely."
+ },
+ "8.3-98": {
+  "from": [
+   "o8.3-31"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The two resolved diagrams are equal and not zero. A strand between the two strands of the crossing may form a bigon, which is removed freely."
+ },
+ "8.3-99": {
+  "from": [
+   "o8.3-31"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof for three strands with the same label: the outer strands."
+ },
+ "8.3-100": {
+  "from": [
+   "o8.3-31"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Proof for three strands with the same label: the remaining pair."
+ },
+ "8.3-101": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "Explains how the two curves can be computed for given lines, as a test of the count in examples."
+ },
+ "8.3-102": {
+  "from": [],
+  "kinds": [
+   "figure redrawn"
+  ],
+  "why": "An added figure. It shows the curves of Figure 18 in their computed positions, for one choice of lines with each order."
+ },
+ "8.3-103": {
+  "from": [],
+  "kinds": [
+   "example added"
+  ],
+  "why": "States how many choices of lines were computed, with which result, and in what the computed examples differ from the curves in the proof."
+ },
+ "8.4-1": {
+  "from": [
+   "o8.4-1"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "Says what has to be shown and in which order."
+ },
+ "8.4-2": {
+  "from": [
+   "o8.4-1"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Adds the reason why the Fukaya category restricted to these objects is an ordinary category. This passage reduces the extension of the volume form to general points of the root divisor."
+ },
+ "8.4-3": {
+  "from": [
+   "o8.4-1"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The computation of the volume form in the local coordinates at the root divisor."
+ },
+ "8.4-4": {
+  "from": [
+   "o8.4-1"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "The degrees of the intersection points are $0$, so only the product $\\mu_2$ remains."
+ },
+ "8.4-5": {
+  "from": [
+   "o8.4-1"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The functor is that of the paper, with a sign on each crossing of equal labels so that relations (f) and (g) hold with the coefficient $+\\hbar$."
+ },
+ "8.4-6": {
+  "from": [
+   "o8.4-1"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Relations without crossings of equal labels have no correction in $\\hbar$."
+ },
+ "8.4-7": {
+  "from": [
+   "o8.4-1"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Relations (a), (f), (g)."
+ },
+ "8.4-8": {
+  "from": [
+   "o8.4-1"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Isotopy relations with crossings of equal labels. The degrees exclude a correction term."
+ },
+ "8.4-9": {
+  "from": [
+   "o8.4-1"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "A dot on a distant strand needs its own argument, because its degree permits a term with $\\hbar$."
+ },
+ "8.4-10": {
+  "from": [
+   "o8.4-1"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Triple-point moves with equal labels, including the case in which the third strand interacts with both others."
+ },
+ "8.4-11": {
+  "from": [
+   "o8.4-1"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Says why the same argument does not apply to the braid relations."
+ },
+ "8.4-12": {
+  "from": [
+   "o8.4-1"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Checks that the other relations still hold when each crossing of equal labels carries its sign."
+ },
+ "8.4-13": {
+  "from": [
+   "o8.4-1"
+  ],
+  "kinds": [
+   "reworded",
+   "added step",
+   "reference made exact"
+  ],
+  "why": "The paper deduces the non-zero-divisor property from the associated graded. The leading-term argument is written out."
+ },
+ "8.4-14": {
+  "from": [
+   "o8.4-1"
+  ],
+  "kinds": [
+   "reworded"
+  ],
+  "why": "The braid relations follow from the lemma of Section 4, as in the paper."
+ },
+ "8.4-15": {
+  "from": [
+   "o8.4-1"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The paper derives the hypotheses of the recognition proposition from Corollaries 8.3 and 8.4. Here the four are verified one by one, and for (4) the behavior of the functor on the filtration is added."
+ },
+ "8.4-16": {
+  "from": [
+   "o8.4-1"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Names the one hypothesis that holds only after a change of signs."
+ },
+ "8.4-17": {
+  "from": [
+   "o8.4-1"
+  ],
+  "kinds": [
+   "added step"
+  ],
+  "why": "Matches the functor with the isomorphism of the associated graded categories, including the signs."
+ },
+ "8.4-18": {
+  "from": [
+   "o8.4-1"
+  ],
+  "kinds": [
+   "reworded",
+   "added step"
+  ],
+  "why": "The paper ends with the isomorphism with $\\mathcal A$. Here the statement of the main theorem is added, and the assumptions that are used are named."
+ }
+}
