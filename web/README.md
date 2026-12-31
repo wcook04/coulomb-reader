@@ -37,7 +37,7 @@ The first command checks one part. Replace `1` with another part such as `8b` or
 
 `npm run dev`, `npm test` and `npm run build` each run `records` first. The build then checks TypeScript, runs Vitest and writes the site to `dist/`. The web checks read Lean source as text. See [the Lean guide](../lean/README.md) for proof checking.
 
-With the local server running, use a second terminal in `web/` for the browser checks. The tools launch isolated Playwright Chromium. For a different port, set `SITE` to the local base address including the final slash.
+With the local server running, use a second terminal in `web/` for the browser checks. The tools launch isolated Playwright Chromium. For a different port, set `SITE` to the local base address including the final slash. The test browser hides scroll bars. `BARS=1` shows them, as macOS does with a mouse attached.
 
 ```sh
 node tools/passages.mjs 1.1.2-2

@@ -25,10 +25,12 @@ async function draws(browser) {
 export async function open() {
   // Drawn without the graphics processor, so that the pictures do not wait when another program is using it.
   const args = ["--disable-gpu"];
+  // BARS=1 shows the scroll bars, which Playwright hides. macOS always shows them while a mouse is attached.
+  const ignoreDefaultArgs = process.env.BARS ? ["--hide-scrollbars"] : [];
   // BROWSER is the path of another Chromium, for when the folder above is on a slow or missing disk.
-  if (process.env.BROWSER) return chromium.launch({ args: [...args, "--headless=new"], executablePath: process.env.BROWSER });
-  const small = await chromium.launch({ args, executablePath: find(newest("chromium_headless_shell-"), (f) => f.endsWith("headless-shell")) });
+  if (process.env.BROWSER) return chromium.launch({ ignoreDefaultArgs, args: [...args, "--headless=new"], executablePath: process.env.BROWSER });
+  const small = await chromium.launch({ ignoreDefaultArgs, args, executablePath: find(newest("chromium_headless_shell-"), (f) => f.endsWith("headless-shell")) });
   if (await draws(small)) return small;
   void small.close().catch(() => undefined);
-  return chromium.launch({ args: [...args, "--headless=new"], executablePath: find(newest("chromium-"), (f) => f.includes("/Contents/MacOS/")) });
+  return chromium.launch({ ignoreDefaultArgs, args: [...args, "--headless=new"], executablePath: find(newest("chromium-"), (f) => f.includes("/Contents/MacOS/")) });
 }

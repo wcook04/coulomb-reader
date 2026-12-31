@@ -145,8 +145,9 @@
 .tabs__tab:focus-visible { outline-offset: -3px; }
 .pane__close { flex: none; display: grid; place-items: center; align-self: center; width: 2.25rem; height: 2.25rem; margin-right: 0.6rem; border: 0; border-radius: var(--radius-m); background: none; color: var(--ink-2); cursor: pointer; }
 .pane__close:hover { background: color-mix(in oklab, var(--ink) 7%, transparent); color: var(--ink); }
-/* Where there is more below or above, a soft shade lies along that edge. */
-.pane__body { --shade: color-mix(in oklab, var(--ink) 16%, transparent); flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: linear-gradient(var(--surface) 40%, transparent) top / 100% 22px no-repeat local, linear-gradient(transparent, var(--surface) 60%) bottom / 100% 22px no-repeat local, linear-gradient(var(--shade), transparent) top / 100% 12px no-repeat scroll, linear-gradient(transparent, var(--shade)) bottom / 100% 12px no-repeat scroll; }
+/* Where there is more below or above, a soft shade lies along that edge. It fades out towards both sides, because the cover that hides it
+   at the ends of the text does not reach under a scroll bar that always shows. */
+.pane__body { --shade: color-mix(in oklab, var(--ink) 16%, transparent); flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: linear-gradient(var(--surface) 40%, transparent) top / 100% 22px no-repeat local, linear-gradient(transparent, var(--surface) 60%) bottom / 100% 22px no-repeat local, linear-gradient(90deg, var(--surface), transparent 3rem calc(100% - 4rem), var(--surface) calc(100% - 1rem)) no-repeat scroll, linear-gradient(var(--shade), transparent) top / 100% 12px no-repeat scroll, linear-gradient(transparent, var(--shade)) bottom / 100% 12px no-repeat scroll; }
 /* The Explanation pane restores its own scroll position when its open answers return. */
 .pane[data-tab="note"] .pane__body { overflow-anchor: none; }
 .pane__body:focus { outline: none; }
