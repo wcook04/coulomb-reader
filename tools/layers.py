@@ -86,15 +86,22 @@ def join():
     for n in sorted(full, key=int):
         for i, x in full[n].items(): last = to[i] = label.get(x.get("label")) or place.get(i) or last
     ids = {p["id"] for p in ps}|{s["id"] for s in text["sections"]}
-    def there(m): return f'href="#/{to.get(m[1], m[1])}"'
+    # A link keeps the passage that it was made for in data-at, because the texts are also joined again when only one of them is new.
+    def there(m): at = m[2] or m[1]; go = to.get(at, at); return f'href="#/{go}"'+(f' data-at="{at}"' if go != at else "")
     lost = set()
     for v in full.values():
         for x in v.values():
-            x["html"] = re.sub(r'href="#/([^"?]+)"', there, x["html"]); lost |= {m for m in re.findall(r'href="#/([^"?]+)"', x["html"]) if m not in ids and not m.startswith("ref-")}
+            x["html"] = re.sub(r'href="#/([^"?]+)"(?: data-at="([^"]*)")?', there, x["html"]); lost |= {m for m in re.findall(r'href="#/([^"?]+)"', x["html"]) if m not in ids and not m.startswith("ref-")}
+    # A link that names a statement or a figure of the funnel edition leads to it.
+    named = {(p["what"], p["n"]): p["id"] for p in ps if p.get("what") and p.get("n")}; wrong, right = [], 0
+    for i, h in [(p["id"], p["html"]) for p in ps]+[(i, x["html"]) for v in full.values() for i, x in v.items()]:
+        for go, what, n in re.findall(r'<a class="ref" href="#/([^"?]+)"[^>]*>([A-Z][a-z]+?)s?[ \xa0]([0-9]+(?:\.[0-9]+)?[a-z]?)</a>', h):
+            if (what, n) in named: right += 1; named[what, n] != go and wrong.append(f"{i}: {what} {n} leads to {go}")
+    print(f"{right} links that name a statement or a figure read, {len(wrong)} of them lead elsewhere")
     small = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))+"\n"
     C.write_text(small(text)); G.write_text(small(ch)); [(D/f"{n}.json").write_text(small(v)) for n, v in full.items()]
     print(f"joined: {sum(bool(v.get('full')) for v in ch.values())} of {len(ps)} passages have a detailed version, {same} have the same words in both; {sum(p['html'].count('class=\"full\"') for p in ps)} links to it")
-    for name, x in (("passages of the detailed version that the funnel edition names are missing", miss), ("links of the detailed version lead nowhere", sorted(lost))):
+    for name, x in (("passages of the detailed version that the funnel edition names are missing", miss), ("links of the detailed version lead nowhere", sorted(lost)), ("links lead to another place than they name", wrong)):
         if x: print(f"{len(x)} {name}: {x[:20]}")
-    sys.exit(bool(miss or lost))
+    sys.exit(bool(miss or lost or wrong))
 if not only: join()
