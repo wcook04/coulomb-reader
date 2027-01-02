@@ -10,9 +10,8 @@
 % The strip under each hexagon is the part y < \hheight of it, with the same horizontal scale and with heights multiplied by \mag.
 \documentclass[tikz,border=3pt]{standalone}
 \usepackage{figstyle}
-\tikzset{base/.style={line width=1.3pt}, fibre/.style={line width=1.3pt, line cap=butt, dash pattern=on 4pt off 2.4pt}}
-\newcommand\shared[1]{\fill[fill=red] #1 circle[radius=3.1pt]; \fill[fill=lagthree] #1 circle[radius=1.7pt];}
-\newcommand\own[2]{\fill[fill=#1] #2 circle[radius=2.6pt];}
+\tikzset{base/.style={}, fibre/.style={line cap=butt, dash pattern=on 4.4pt off 2.6pt}, counted/.style={line width=1.7pt}, other/.style={line width=0.9pt}}
+\newcommand\own[2]{\fill[fill=#1] #2 circle[radius=2.4pt];}
 \newcommand\ptsAR{%
   (-0.2771,0.0000)(-0.2858,0.0000)(-0.2943,0.0000)(-0.3028,0.0002)(-0.3110,0.0006)(-0.3185,0.0015)(-0.3247,0.0028)(-0.3298,0.0043)%
   (-0.3339,0.0060)(-0.3374,0.0078)(-0.3404,0.0097)(-0.3429,0.0117)(-0.3452,0.0137)(-0.3473,0.0157)(-0.3491,0.0177)(-0.3508,0.0198)%
@@ -76,22 +75,25 @@
 \def\hc@last(#1)#2\hc@end{\ifx\relax#2\relax(#1)\else\hc@last#2\hc@end\fi}
 \newcommand\setends[3]{\edef#1{\expandafter\hc@first#3\hc@end}\edef#2{\expandafter\hc@last#3\hc@end}}
 \makeatother
-\newcommand\curves[2]{% base for t_1 s, base for s t_2
-  \draw[draw=red, fibre] plot coordinates {\ptsUR}; \draw[draw=lagthree, fibre] plot coordinates {\ptsUB};
-  \draw[draw=red, base] plot coordinates {#1};      \draw[draw=lagthree, base] plot coordinates {#2};}
+\newcommand\curves[4]{% base for t_1 s, base for s t_2, style of t_1 s, style of s t_2
+  \draw[draw=red, fibre, #3] plot coordinates {\ptsUR}; \draw[draw=lagthree, fibre, #4] plot coordinates {\ptsUB};
+  \draw[draw=red, base, #3] plot coordinates {#1};      \draw[draw=lagthree, base, #4] plot coordinates {#2};}
 \newcommand\meet[2]{\draw[draw=mark, line width=1.5pt] #1 circle[radius=#2]; \fill[fill=mark] #1 circle[radius=1.6pt];}
 % #1, #2 base for t_1 s and s t_2;  #3 the intersection
-\newcommand\casepanel[3]{
+\newcommand\casepanel[5]{
   \setends\ystart\yred{#1} \setends\ystart\yblue{#2} \setends\ustart\ured{\ptsUR} \setends\ustart\ublue{\ptsUB}
   \begin{scope}[x=\side cm, y=\side cm]
     \pgfmathsetmacro\q{sqrt(3)/2}
     \coordinate (a1) at ({-0.5+\cut},0); \coordinate (a2) at ({-0.5+\cut/2},{\q*\cut});
     \coordinate (b1) at ({-\cut/2},{\q*(1-\cut)}); \coordinate (b2) at ({\cut/2},{\q*(1-\cut)});
     \coordinate (c1) at ({0.5-\cut/2},{\q*\cut}); \coordinate (c2) at ({0.5-\cut},0);
-    \draw[outline] (a1) -- (a2) -- (b1) -- (b2) -- (c1) -- (c2) -- cycle;
-    \curves{#1}{#2}
-    \shared{\ystart} \shared{\ustart} \own{red}{\yred} \own{lagthree}{\yblue} \own{red}{\ured} \own{lagthree}{\ublue}
-    \meet{#3}{4pt}
+    \draw[guide] (a1) -- (a2) (b1) -- (b2) (c1) -- (c2);
+    \draw[ink, line width=0.5pt] (a2) -- (b1) (b2) -- (c1) (c2) -- (a1);
+    \node[tag, text=faint, inner xsep=0pt, inner ysep=5pt, anchor=north east] at (-2.14cm,0) {arc $1$}; \node[tag, text=faint, inner xsep=0pt, inner ysep=5pt, anchor=north west] at (2.14cm,0) {arc $3$};
+    \node[tag, text=faint, inner sep=4pt, anchor=south] at ($(b1)!0.5!(b2)$) {arc $2$};
+    \curves{#1}{#2}{#4}{#5}
+    \own{ink}{\ystart} \own{ink}{\ustart} \own{red}{\yred} \own{lagthree}{\yblue} \own{red}{\ured} \own{lagthree}{\ublue}
+    \fill[fill=mark] #3 circle[radius=2.6pt];
     \node[tag, inner sep=6pt, anchor=north] at \ystart {$(36)_y$}; \node[tag, inner sep=6pt, anchor=north] at \ustart {$(36)_u$};
     \node[tag, inner sep=6pt, anchor=east] at \yred {$(14)_y$};    \node[tag, inner sep=6pt, anchor=east] at \ublue {$(14)_u$};
     \node[tag, inner sep=6pt, anchor=west] at \yblue {$(25)_y$};   \node[tag, inner sep=6pt, anchor=west] at \ured {$(25)_u$};
@@ -99,8 +101,8 @@
   \begin{scope}[shift={(0,-3.35)}, x=\side cm, y=\mag*\side cm]
     \draw[guide] (-\hwidth,0) -- (-\hwidth,\hheight) -- (\hwidth,\hheight) -- (\hwidth,0);
     \draw[outline] (-\hwidth,0) -- (\hwidth,0);
-    \begin{scope}\clip (-\hwidth,0) ++(0,-4pt) rectangle (\hwidth,\hheight); \curves{#1}{#2}\end{scope}
-    \shared{\ystart} \shared{\ustart} \meet{#3}{5.5pt}
+    \begin{scope}\clip (-\hwidth,0) ++(0,-4pt) rectangle (\hwidth,\hheight); \curves{#1}{#2}{#4}{#5}\end{scope}
+    \own{ink}{\ystart} \own{ink}{\ustart} \meet{#3}{5.5pt}
     \node[tag, inner sep=6pt, anchor=north] at \ystart {$(36)_y$}; \node[tag, inner sep=6pt, anchor=north] at \ustart {$(36)_u$};
     \node[tag, inner sep=5pt, anchor=west] at (\hwidth,{\hheight/2}) {$\updownarrow\!\times\mag$};
   \end{scope}
@@ -108,18 +110,18 @@
 \begin{document}
 \begin{tikzpicture}
 \begin{scope}
-  \casepanel{\ptsAR}{\ptsAB}{\meetA}
+  \casepanel{\ptsAR}{\ptsAB}{\meetA}{other}{counted}
   \begin{scope}[x=\side cm, y=\side cm]
-    \node[tag, text=red, anchor=west] at (-0.29,0.31) {$(t_1s)_y$};      \node[tag, text=lagthree, anchor=west] at (-0.25,0.185) {$(st_2)_u$};
-    \node[tag, text=lagthree, anchor=east] at (0.17,0.42) {$(st_2)_y$};  \node[tag, text=red] at (0.32,0.07) {$(t_1s)_u$};
+    \node[tag, text=red, anchor=west] at (-0.33,0.245) {$t_1\circ s$};
+    \node[tag, text=lagthree] at (0,0.53) {$s\circ t_2$}; \node[tag, text=lagthree] at (0,0.43) {$B=\pm1$};
   \end{scope}
   \panel{(0,-4.45)}{a}
 \end{scope}
 \begin{scope}[shift={(6.75,0)}]
-  \casepanel{\ptsBR}{\ptsBB}{\meetB}
+  \casepanel{\ptsBR}{\ptsBB}{\meetB}{counted}{other}
   \begin{scope}[x=\side cm, y=\side cm]
-    \node[tag, text=red, anchor=west] at (-0.22,0.33) {$(t_1s)_y$};      \node[tag, text=lagthree] at (-0.32,0.07) {$(st_2)_u$};
-    \node[tag, text=lagthree, anchor=east] at (0.32,0.28) {$(st_2)_y$};  \node[tag, text=red, anchor=east] at (0.23,0.19) {$(t_1s)_u$};
+    \node[tag, text=lagthree] at (-0.32,0.07) {$s\circ t_2$};
+    \node[tag, text=red] at (0,0.53) {$t_1\circ s$}; \node[tag, text=red] at (0,0.43) {$A=\pm1$};
   \end{scope}
   \panel{(0,-4.45)}{b}
 \end{scope}

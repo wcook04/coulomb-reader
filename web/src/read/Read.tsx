@@ -46,7 +46,7 @@ const Block = memo(function Block({ seat: { passage: p, n, name }, topic, ours, 
     return { panels: caption?.each, html: headed(p, caption?.all ?? tied, ends) };
   }, [p, ours, ends]);
   const number = <button type="button" className="blk__n" aria-label={PANE.open(inside(name))} title={n ? undefined : PANE.open(inside(name))} data-hold={p.id}>{n}</button>, id = `p-${p.id}`;
-  if (p.kind === "figure") return <figure className="blk fig" id={id} data-topic={topic} tabIndex={-1}>{number}<Drawings passage={p} panels={panels} at={ours} name={name} /><Html as="figcaption" className="fig__caption" html={`<b>${p.n ? `${p.what ?? "Figure"} ${p.n}.` : ""}</b> ${html}`} /></figure>;
+  if (p.kind === "figure") return <figure className="blk fig" id={id} data-topic={topic} tabIndex={-1}>{number}<Drawings passage={p} panels={panels} at={ours} name={name} margin /><Html as="figcaption" className="fig__caption" html={`<b>${p.n ? `${p.what ?? "Figure"} ${p.n}.` : ""}</b> ${html}`} /></figure>;
   // A work has its number in the text, as the citations write it.
   return <div className={`blk blk--${p.kind}`} id={id} data-topic={topic} tabIndex={-1}>{number}<Html className={`psg psg--${p.kind}`} html={p.kind === "ref" ? `<p><span class="refno">[${refNumber(p)}]</span> ${html}</p>` : html} /></div>;
 });
@@ -59,7 +59,7 @@ function tiedTo(key: string): Element[] {
   return [block, pane].flatMap((el) => el ? [...el.querySelectorAll(selector)] : []);
 }
 
-/** The words of a passage that name the steps which this passage of the longer version carries out, in the order of the text. */
+/** The words of a passage that name the steps which this passage of the detailed version carries out, in the order of the text. */
 const wordsOf = (id: string, from: string): Element[] => [...(document.getElementById(`p-${id}`)?.querySelectorAll(`a.full[href$="f=${CSS.escape(from)}"]`) ?? [])];
 
 /** While a step of a guide is pointed at, the marks of the figure that it is not about are faint. */
@@ -286,7 +286,7 @@ export function Read({ papers, paper, turn: turnRef }: { papers: Papers; paper: 
     const target = e.target as HTMLElement, link = target.closest<HTMLAnchorElement>("a"), blk = target.closest<HTMLElement>(".blk"), id = blk?.id.slice(2);
     if (link?.getAttribute("href")?.startsWith("#/")) {
       e.preventDefault();
-      // Words that name a step which the longer version carries out open it in the pane.
+      // Words that name a step which the detailed version carries out open it in the pane.
       if (link.matches(".full") && id) { showFull(id, read(link.hash).from); setAlone(false); return enter(link); }
       const to = read(link.hash).at, s = paper.sections.find((x) => x.id === link.closest<HTMLElement>("[data-section]")?.dataset.section);
       // The passage that the link is in is held when the reader comes back.
@@ -358,7 +358,7 @@ export function Read({ papers, paper, turn: turnRef }: { papers: Papers; paper: 
     els.forEach((el) => el.setAttribute("data-picked", ""));
     return () => els.forEach((el) => el.removeAttribute("data-picked"));
   }, [picked, tab, hidden]);
-  // The words that name a step are marked while the pane shows where the longer version carries it out.
+  // The words that name a step are marked while the pane shows where the detailed version carries it out.
   const step_ = held && tab === "full" ? place.from : undefined;
   useLayoutEffect(() => {
     const words = step_ ? wordsOf(at!, step_) : [];

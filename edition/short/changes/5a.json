@@ -20,9 +20,9 @@
   ],
   "kinds": [
    "reworded",
-   "definition added"
+   "reference made exact"
   ],
-  "why": "One pair of symbols, $T$ and $T^\\vee$, replaces $\\mathbf T_y,\\mathbf T$ and $\\mathbf T^\\vee_u,\\mathbf T^\\vee$. The set $T_O$ is that of Definition~\\ref{def:1.1}.",
+  "why": "The space and its coordinates are those of Section 1.1, so the passage refers to Theorem~\\ref{trivialization-intro} and does not define them again. The paper writes $\\mathbf T_y,\\mathbf T$ and $\\mathbf T^\\vee_u,\\mathbf T^\\vee$ for the two tori, which are $T$ and $T^\\vee$ here.",
   "full": [
    "5.1-1",
    "5.1-2"
@@ -34,9 +34,9 @@
   ],
   "kinds": [
    "reworded",
-   "definition added"
+   "added step"
   ],
-  "why": "Names the symplectic form, and gives the reason why $\\Omega$ descends to the quotient. The stops at $u=\\infty$ are part of our choice of wrappings. Their argument $\\epsilon$ is stated here, because the paper mentions it only in a footnote of Section 5.3.",
+  "why": "Names the symplectic form, and gives the reason why $\\Omega$ descends to the quotient: its factors of degree two commute.",
   "full": [
    "5.1-3",
    "5.1-4"
@@ -68,9 +68,9 @@
   ],
   "kinds": [
    "reworded",
-   "added step"
+   "reference made exact"
   ],
-  "why": "The product Lagrangian in $T^\\vee\\times T_O$ has its own symbol $\\widetilde{\\mathcal T}_c$.",
+  "why": "The product Lagrangian in $T^\\vee\\times T_O$ has its own symbol $\\widetilde{\\mathcal T}_c$ and is described by its rays. The set is that of Section 1.2, so the passage refers to it and does not repeat the formula.",
   "full": [
    "5.1-9",
    "5.1-10"
@@ -94,7 +94,7 @@
   "kinds": [
    "definition added"
   ],
-  "why": "The complex and the composition are written down. All generators have degree $0$, so only triangles are counted. The marked disk and the order of its boundary arcs are fixed, because the proof of Lemma~\\ref{lm: bigon-and-diagonal} uses them.",
+  "why": "The complex and the composition are written down. All generators have degree $0$, so only triangles are counted. The marked points on the disk and the order of its boundary arcs are fixed, because the proof of Lemma~\\ref{lm: bigon-and-diagonal} uses them.",
   "full": [
    "5.2-2",
    "5.2-3"
@@ -108,7 +108,7 @@
    "reworded",
    "definition added"
   ],
-  "why": "The degree is written in terms of slopes, with the grading that vanishes on the conical ends. The formula shows which of the two orders of the curves has degree $0$.",
+  "why": "The degree is written in terms of slopes, with the grading that vanishes on the conical ends. The formula shows which of the two orders of the curves has degree $0$. The coordinate is $y$ or $u$, because Section 5.3 uses the relation $>$ for both.",
   "full": [
    "5.2-4",
    "5.2-5"
@@ -180,7 +180,7 @@
    "added step",
    "reference made exact"
   ],
-  "why": "The paper counts each triangle with $+1$. The choice of generators that gives these signs is stated, also for products. The linearized problem has index $0$ and no kernel, also at a constant triangle, so the sign is the same for all triangles. The reason for the zero kernel is given. In a quotient by permutations spin or pin structures make the sign independent of the order of the factors.",
+  "why": "The paper counts each triangle with $+1$. Transversality is stated first: for nonconstant triangles it is automatic regularity, and an argument that also covers the constant triangle is given. Then follows the choice of generators that gives all signs, also for products. In a quotient by permutations spin or pin structures make the sign independent of the order of the factors.",
   "full": [
    "5.2-17",
    "7.2.2-19",
@@ -197,7 +197,7 @@
    "added step",
    "definition added"
   ],
-  "why": "Classes of strands are described by lifts of their ends, which the proof of Lemma~\\ref{lm:baby-comparison-1} uses. A single strand has no bigon, so the word taut is omitted. The meaning of a wrapped version is written out. The isotopy belongs to the data, because the map $D$ depends on it.",
+  "why": "Classes of strands are described by lifts of their ends, which the proof of Lemma~\\ref{lm:baby-comparison-1} uses. A single strand has no bigon, so the word taut is omitted. The index of $\\mathcal P$ is explained, because in Section 4.4 it counts crossings. The meaning of a wrapped version is written out. The isotopy belongs to the data, because the map $D$ depends on it.",
   "full": [
    "5.2-18",
    "5.2-19",
@@ -228,7 +228,7 @@
    "reworded",
    "added step"
   ],
-  "why": "The strand lies in $\\mathcal P_1(c_1,c_2)$. The paper prints $\\mathcal P(c_1,c_2)$, without the subscript; in Section 4 this is the set of weighted diagrams. The path is that of the paper. The paper distinguishes the points by their winding numbers after unwrapping $T^w_{c_2}$. The argument here uses that two lifts meet at most once. It also gives the compatibility with products, which the paper calls easy to check.",
+  "why": "The strand lies in $\\mathcal P_1(c_1,c_2)$. The paper prints $\\mathcal P(c_1,c_2)$, without the subscript; in Section 4 this is the set of weighted diagrams. The path is that of the paper, with its outer pieces named after the isotopies that give them. The paper distinguishes the points by their winding numbers after unwrapping $T^w_{c_2}$. The argument here uses that two lifts meet at most once. It also gives the compatibility with products, which the paper calls easy to check.",
   "full": [
    "5.2-21",
    "5.2-22",
@@ -281,7 +281,7 @@
    "definition added",
    "reference made exact"
   ],
-  "why": "The points of $\\mathcal C_2$ are ordered pairs, and strand $k$ joins $c_{1,k}$ to $c_{2,k}$. The paper uses this in $\\mathcal P_2\\cong\\mathcal P_1^2$, and it is now part of the definition. The corresponding statement of Section 4 is named.",
+  "why": "The points of $\\mathcal C_2$ are ordered pairs, and strand $k$ joins $c_{1,k}$ to $c_{2,k}$. The paper uses this in $\\mathcal P_2\\cong\\mathcal P_1^2$, and it is now part of the definition. The corresponding statement of Section 4 is named. The reason for removing the diagonal is added: it is a hyperplane when the strands interact.",
   "full": [
    "5.2-30",
    "5.2-31"
@@ -294,7 +294,7 @@
   "kinds": [
    "definition added"
   ],
-  "why": "A wrapped version in the complement of $\\Delta$ has disjoint factors at every time of the isotopy. Lemma~\\ref{lm: bigon-and-diagonal} needs this, because otherwise the order of the curves could differ from the order of the points of $c$.",
+  "why": "A wrapped version in the complement of $\\Delta$ is defined as a product whose factors are disjoint at every time of the isotopy. Lemma~\\ref{lm: bigon-and-diagonal} needs this, because otherwise the order of the curves could differ from the order of the points of $c$.",
   "full": [
    "5.2-32",
    "5.2-33",
@@ -487,7 +487,7 @@
    "reworded",
    "definition added"
   ],
-  "why": "The complement of the diagonal is written $\\mathrm{Sym}^2(\\mathbb C^*)\\setminus\\Delta$, as in the heading of the section; the paper prints a slash here. The relation $>$ is required for all four pairs of factors, because the proof uses both orderings of $c_2$. The product form changes sign under $S_2$, so its square gives the grading.",
+  "why": "The complement of the diagonal is written $\\mathrm{Sym}^2(\\mathbb C^*)\\setminus\\Delta$, as in the heading of the section; the paper prints a slash here. The relation $>$ is required for all four pairs of factors, because the proof uses both orderings of $c_2$. The product form changes sign under $S_2$, so its square gives the grading. An ordering of $c$ is written $\\hat c$, because $\\tilde c$ is a lift to the real line.",
   "full": [
    "5.2-60",
    "5.2-61",

@@ -14,6 +14,7 @@ import { open, SITE } from "./browser.mjs";
 
 const sizes = process.argv.slice(2).length ? process.argv.slice(2) : ["2560x1440", "2000x1040", "1440x900", "1440x790", "390x844"];
 const { OUT, AT = "#/3.5-1", DARK, EVERY = 800, ONLY } = process.env;
+const STEPS = 8;   // as many as src/tour/steps.ts has
 const browser = await open(), faults = [];
 
 /** On a busy computer the page can still be moving to its place: until it stood still for half a second there is nothing to compare. */
@@ -81,7 +82,7 @@ async function film(size) {
     if (s.covers) says(`“${s.title}”: the card ${s.covers[0]} covers the lit ${s.covers[1]}`);
     console.log(`${size}  ${(s.at / 1000).toFixed(1).padStart(5)} s  ${s.title.padEnd(26)} card ${s.card} ${s.side}  lit ${s.rings.map((r) => r.join()).join(" | ")}${s.line ? "  line" : ""}  ${s.hash}`);
   }
-  if (steps.length !== 7) says(`${steps.length} steps were shown`);
+  if (steps.length !== STEPS) says(`${steps.length} steps were shown`);
   compare(says, "after the tour", before, after);
   await context.close();
 }
@@ -109,7 +110,7 @@ async function still() {
   await page.goto(`${SITE}${AT}`); await page.waitForSelector(".blk"); await page.waitForTimeout(1500);
   const before = await found(page);
   await page.keyboard.press("?");
-  for (let n = 0; n < 7; n++) {
+  for (let n = 0; n < STEPS; n++) {
     await page.waitForSelector(".tour:not([data-waiting])", { timeout: 5000 }); await page.waitForTimeout(1500);
     titles.push(await page.evaluate(() => document.querySelector(".tour h2").textContent));
     const last = await page.evaluate(() => document.querySelector(".tour__next").textContent === "Done");
@@ -117,7 +118,7 @@ async function still() {
     if (last) break;
   }
   await page.waitForTimeout(1200);
-  if (new Set(titles).size !== 7) says(`the steps were ${titles.join(", ")}`);
+  if (new Set(titles).size !== STEPS) says(`the steps were ${titles.join(", ")}`);
   compare(says, "after the tour", before, await found(page));
   await context.close();
 }
@@ -127,7 +128,7 @@ async function places(size) {
   const { page, context, says, width, height } = await fresh(size), sides = [];
   await page.goto(`${SITE}#/`); await page.waitForSelector(".blk"); await page.waitForTimeout(900);
   await page.click(".topbar__tour");
-  for (let n = 0; n < 7; n++) {
+  for (let n = 0; n < STEPS; n++) {
     await page.waitForFunction((n) => { const card = document.querySelector(".tour"); return card && !card.hasAttribute("data-waiting") && card.querySelectorAll(".tour__dots [data-done]").length === n; }, n, { timeout: 8000 });
     let now = await stage(page);
     for (let same = 0, tries = 0; same < 3 && tries < 20; tries++) {
@@ -142,7 +143,7 @@ async function places(size) {
       const over = Math.min(x + w, a + c - 7) - Math.max(x, a + 7), down = Math.min(y + h, b + d - 7) - Math.max(y, b + 7);
       if (over > 0 && down > 0) says(`“${now.title}”: the card ${now.card} covers ${over} by ${down} of the lit ${[a, b, c, d]}`);
     }
-    if (n < 6) await page.keyboard.press("ArrowRight");
+    if (n < STEPS - 1) await page.keyboard.press("ArrowRight");
   }
   console.log(`${size.padStart(9)}  ${sides.join(", ")}`);
   await context.close();

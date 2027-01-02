@@ -1,9 +1,9 @@
 {
  "name": "cuts",
- "alt": "A region on the u cylinder above a zigzag curve with peaks 3 and 6 and valleys a and b, where cuts go up from 3 and 6 along T_1 or T_3; the square of the two signed cut lengths, whose lower right corner is missing; and the closed path of F, which goes once clockwise around the origin.",
+ "alt": "Left, a region on the u cylinder above a zigzag curve with peaks 3 and 6 and valleys a and b, where slits go up from 3 and 6 along T_1 or T_3. In the middle, a square of the two signed slit lengths without its lower right corner, with a small picture of the two slits beside each of its corners I to IV. Right, the closed path of Omega, which goes once clockwise around the origin.",
  "steps": [
   {
-   "text": "In (a) the shaded region lies above the curve through $3$, $a$, $6$, $b$. From each of the points $3$ and $6$ one cut goes upward, along $\\mathcal T_1$ (sign $+$) or along $\\mathcal T_3$ (sign $-$). The two cuts leave a narrow sector above $b$ and a wide sector above $a$.",
+   "text": "In (a) the image of $u$ is the shaded region above the curve through $a$, $6$, $b$, $3$. At $3$ and at $6$ one slit can go up, along $\\mathcal T_1$ with positive length or along $\\mathcal T_3$ with negative length.",
    "light": [
     "disk",
     "lagone",
@@ -11,23 +11,72 @@
    ]
   },
   {
-   "text": "Each corner of (b) has a sketch with two long cuts. At corner $4$ the cut at $3$ along $\\mathcal T_1$ meets the cut at $6$ along $\\mathcal T_3$ above $b$. Longer cuts of this kind would cross, so this part of the plane is missing.",
+   "text": "The dashed rays continue the possible slits. Two long slits bound a narrow sector above $b$ and a wide sector above $a$. The pole at $u=\\infty$ sees the bottom of the narrow sector much less than that of the wide one.",
    "light": [
     "lagone",
-    "lagthree"
+    "lagthree",
+    "faint"
    ]
   },
   {
-   "text": "Follow the boundary in (b) counterclockwise from the right side. On each of the four labeled sides one cut is infinitely long, and this fixes the value of $F$. At each numbered corner $F$ moves from one of these values to the next.",
+   "text": "Each point of the region in (b) is a pair of slits, shown beside each corner. At IV the slit at $3$ along $\\mathcal T_1$ meets the slit at $6$ along $\\mathcal T_3$. Longer ones would cross, so the dashed corner is missing.",
+   "light": [
+    "lagone",
+    "lagthree",
+    "faint"
+   ]
+  },
+  {
+   "text": "Follow the boundary counterclockwise, beginning on the right side. On each labeled side one slit is infinitely long, and the harmonic measure of the side of the disk that contains it tends to $1$. So $\\Omega$ stays at the value written there and moves only at the corners I to IV.",
    "light": [
     "mark"
    ]
   },
   {
-   "text": "The arcs in (c) have the numbers of the corners. Arc $1$ passes below $0$ and arc $3$ passes to the right of $0$. The angles are $-\\pi$, $-\\frac\\pi2$, $-\\pi$ and $+\\frac\\pi2$, so the path goes once clockwise around $0$.",
+   "text": "In (c) the path near I goes from $(1,0)$ to $(-1,0)$ below $0$, and near III from $(0,1)$ to $(0,-1)$ on the right of $0$. So $\\Omega$ turns once clockwise around $0$, and the ends $(36)_u$ have signed number $\\pm1$.",
    "light": [
     "mark"
    ]
   }
- ]
+ ],
+ "live": {
+  "name": "the boundary in (b)",
+  "closed": true,
+  "stops": [
+   {
+    "n": "I",
+    "say": "both slits long, along $\\mathcal T_1$"
+   },
+   {
+    "n": "II",
+    "say": "both slits long, along $\\mathcal T_1$ and $\\mathcal T_3$"
+   },
+   {
+    "n": "III",
+    "say": "both slits long, along $\\mathcal T_3$"
+   },
+   {
+    "n": "IV",
+    "say": "the slits meet"
+   }
+  ],
+  "sides": [
+   {
+    "role": "mark",
+    "say": "the slit at $6$ infinitely long, along $\\mathcal T_1$"
+   },
+   {
+    "role": "mark",
+    "say": "the slit at $3$ infinitely long, along $\\mathcal T_3$"
+   },
+   {
+    "role": "mark",
+    "say": "the slit at $6$ infinitely long, along $\\mathcal T_3$"
+   },
+   {
+    "role": "mark",
+    "say": "the slit at $3$ infinitely long, along $\\mathcal T_1$"
+   }
+  ]
+ }
 }

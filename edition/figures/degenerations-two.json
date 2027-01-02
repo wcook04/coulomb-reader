@@ -1,43 +1,148 @@
 {
  "name": "degenerations-two",
- "alt": "Four rows, one for each of the cases (36) and (25) on the y cylinder and (36) and (14) on the u cylinder, each showing a chain of three disks, the image of its boundary on three pairs of Lagrangians, and the two triangles and the middle region into which the image breaks.",
+ "alt": "Four rows, for the ends (36) and (25) on the y cylinder and (36) and (14) on the u cylinder, arranged as in the previous figure. Each row shows a chain of three disks, the image of its boundary on three pairs of Lagrangians, and the images of the three disks. The middle images for (36), in frames, are the same as in the previous figure.",
  "steps": [
   {
-   "text": "The squares are the nodes $a$ and $b$ of the chain of three disks. Points $1$ and $2$ now lie on the left line of $\\mathcal T_2$ and points $4$ and $5$ on the right one, the reverse of Figure 16.",
+   "text": "Compare the second column with that of Figure 16. All lines are the same. Points $1$ and $2$ now lie on the left line of $\\mathcal T_2$, and points $4$ and $5$ on the right one.",
    "light": [
-    "mark",
-    "lagtwo"
-   ]
-  },
-  {
-   "text": "In (a) the corners $3,a,6,b$ of the middle disk all lie on $\\mathcal T_1\\cap\\mathcal T_3$, so $\\mathcal T_2$ does not enter. The quadrilateral is the same as in Figure 16(a). In (c) the middle disk $(3a6b)$ is likewise the region of Figure 16(d).",
-   "light": [
-    "mark",
-    "lagone",
-    "lagthree"
-   ]
-  },
-  {
-   "text": "In (b) both nodes lie on $\\mathcal T_2\\cap\\mathcal T_3$, and the middle disk is the quadrilateral $(2a5b)$. The one-parameter family of maps to $\\mathcal D\\times\\mathbb C^*_y$ therefore ends at $(25)_y$, where that for $t_1\\circ s$ ends at $(14)_y$.",
-   "light": [
-    "mark",
     "lagtwo",
-    "lagthree"
+    "ink"
    ]
   },
   {
-   "text": "In (c) and (d) the middle disk covers the end $u=\\infty$, the image of $q$. It has two corners with interior angle greater than $\\pi$, at $3$ and $6$ in (c) and at $1$ and $a$ in (d).",
+   "text": "The framed middle disks $(3a6b)$ in (a) and (c) have all four corners on $\\mathcal T_1\\cap\\mathcal T_3$. The line $\\mathcal T_2$ does not enter, so the two images are those of Figure 16.",
    "light": [
-    "disk",
-    "diskedge"
+    "lagone",
+    "lagthree",
+    "faint"
    ]
   },
   {
-   "text": "For $s\\circ t_2$ the family for $y$ ends on the sides $(36)$ and $(25)$ of the hexagon, and the family for $u$ on $(36)$ and $(14)$. Compared with $t_1\\circ s$, the sides $(14)$ and $(25)$ are exchanged. The ends on $(36)$ are the same for both compositions, because the middle disk $(3a6b)$ involves only $\\mathcal T_1$ and $\\mathcal T_3$ and has the same image. With the order of these ends fixed, the exchange of the other two sides makes the two intersection numbers in Figure 18 differ by one.",
+   "text": "In (b) the boundary of the parallelogram $(2a5b)$ runs up $\\mathcal T_2$ from $a$ to $5$. This is possible because $5$ lies on the right line. In Figure 16 the point $1$ lies there, and the end is $(14)_y$.",
    "light": [
-    "ink",
+    "lagtwo",
+    "lagthree",
     "mark"
    ]
+  },
+  {
+   "text": "In (d) the middle disk $(1a4b)$ contains $u=\\infty$. The narrow white strip below $a$ lies outside its image. The angles at $1$ and $a$ are greater than $\\pi$.",
+   "light": [
+    "disk",
+    "mark"
+   ]
+  },
+  {
+   "text": "For $s\\circ t_2$ the maps $y$ end on $(36)$ and $(25)$, the maps $u$ on $(36)$ and $(14)$. So $(14)$ and $(25)$ are exchanged, and the ends on $(36)$ stay. Therefore the intersection numbers in Figure 18 differ by one.",
+   "light": [
+    "ink",
+    "faint"
+   ]
   }
- ]
+ ],
+ "live": {
+  "name": "the boundary of $\\mathcal S$",
+  "closed": true,
+  "sheets": 2,
+  "stops": [
+   {
+    "n": "1",
+    "say": "the marked point $1$"
+   },
+   {
+    "n": "",
+    "say": "$\\mathcal T_2$, between $1$ and $2$"
+   },
+   {
+    "n": "2",
+    "say": "the marked point $2$"
+   },
+   {
+    "n": "",
+    "say": "$\\mathcal T_3$, between $2$ and $3$"
+   },
+   {
+    "n": "3",
+    "say": "the marked point $3$"
+   },
+   {
+    "n": "",
+    "say": "$\\mathcal T_1$, between $3$ and $4$"
+   },
+   {
+    "n": "4",
+    "say": "the marked point $4$"
+   },
+   {
+    "n": "",
+    "say": "$\\mathcal T_2$, between $4$ and $5$"
+   },
+   {
+    "n": "5",
+    "say": "the marked point $5$"
+   },
+   {
+    "n": "",
+    "say": "$\\mathcal T_3$, between $5$ and $6$"
+   },
+   {
+    "n": "6",
+    "say": "the marked point $6$"
+   },
+   {
+    "n": "",
+    "say": "$\\mathcal T_1$, between $6$ and $1$"
+   }
+  ],
+  "sides": [
+   {
+    "role": "lagtwo",
+    "say": "$\\mathcal T_2$, from $1$ to $2$"
+   },
+   {
+    "role": "lagtwo",
+    "say": "$\\mathcal T_2$, from $1$ to $2$"
+   },
+   {
+    "role": "lagthree",
+    "say": "$\\mathcal T_3$, from $2$ to $3$"
+   },
+   {
+    "role": "lagthree",
+    "say": "$\\mathcal T_3$, from $2$ to $3$"
+   },
+   {
+    "role": "lagone",
+    "say": "$\\mathcal T_1$, from $3$ to $4$"
+   },
+   {
+    "role": "lagone",
+    "say": "$\\mathcal T_1$, from $3$ to $4$"
+   },
+   {
+    "role": "lagtwo",
+    "say": "$\\mathcal T_2$, from $4$ to $5$"
+   },
+   {
+    "role": "lagtwo",
+    "say": "$\\mathcal T_2$, from $4$ to $5$"
+   },
+   {
+    "role": "lagthree",
+    "say": "$\\mathcal T_3$, from $5$ to $6$"
+   },
+   {
+    "role": "lagthree",
+    "say": "$\\mathcal T_3$, from $5$ to $6$"
+   },
+   {
+    "role": "lagone",
+    "say": "$\\mathcal T_1$, from $6$ to $1$"
+   },
+   {
+    "role": "lagone",
+    "say": "$\\mathcal T_1$, from $6$ to $1$"
+   }
+  ]
+ }
 }

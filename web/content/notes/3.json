@@ -3,32 +3,26 @@
   "topic": "disks",
   "points": [
    {
-    "lead": "Curves described by functions of one variable.",
-    "words": "by the zeros and poles",
-    "text": "<a class=\"ref\" href=\"#/3.5-2\">Theorem 3.11</a> describes a curve whose points meet transversely. The black points over the curve form a covering of it, and the values of $u$ form a meromorphic function on this covering. This function has simple poles where two black points of one vertex meet and simple zeros where a black point meets a red (fixed) point of its vertex. Where two points joined by an arrow meet, $u$ has a simple zero at exactly one of them."
-   },
-   {
     "lead": "Poles that cancel in the sum.",
     "words": "whose sum is the superpotential $\\mathcal W$",
-    "text": "The coordinate of a black point has a pole where it meets another black point of its vertex. So a single $u_{i,\\alpha}$ is not a function on the whole Coulomb branch. The sum over the points of a vertex is a monopole operator of the quiver with its red points (<a class=\"ref\" href=\"#/3.3-5\">Proposition 3.7</a>), restricted to $\\MCB(\\Gamma,\\vec d)$. It is a function on the whole branch, so the poles cancel in the sum.",
+    "text": "The superpotential $\\mathcal W$ is a function on the whole Coulomb branch, although a single $u_{i,\\alpha}$ in general is not: it has a pole where its black point meets another one of the same vertex. These poles cancel in the sum of all $u$ of the vertex, because this sum is a monopole operator (<a class=\"ref\" href=\"#/3.3-5\">Proposition 3.7</a>).",
     "lean": {
      "name": "Coulomb.superW_mem",
-     "says": "For every framed quiver, the sum of the rational functions $u_{i,\\alpha}$ lies in the ring of functions on $\\MCB(\\Gamma,\\vec d)$.",
-     "differs": "In Lean this ring consists of the invariant rational functions that are regular away from the root and arrow hyperplanes and satisfy local conditions at them. That it is the K-theory ring of the paper is not proved there."
+     "says": "For every framed quiver the sum of all rational functions $u_{i,\\alpha}$ lies in the ring of functions on $\\MCB(\\Gamma,\\vec d)$.",
+     "differs": "Lean defines this ring as the $W$-invariant rational functions that satisfy conditions at the hyperplanes. That it is the K-theory ring of the paper is not proved in Lean."
     }
    },
    {
     "lead": "From zeros of $u$ to dots.",
     "words": "with which we count all disks",
-    "text": "The main theorem compares products of strand diagrams with holomorphic triangles. A dot on a strand stands for one clockwise turn around $u=0$. By the argument principle the zeros of $u$ inside a triangle determine how often $u$ turns along the boundary. For one black point, the product has as many dots as the two factors together, plus one for each zero of $u$ in the triangle.",
+    "text": "For one black point, each zero of $u$ in a holomorphic triangle adds one dot to the product of two strand diagrams. The zero makes $u$ turn once counterclockwise along the boundary, which follows the loops of the inputs and, backwards, the loop of the output. So the output has one more clockwise turn, which is one dot.",
     "lean": {
      "name": "Coulomb.wt_eq_add_matterNo",
-     "says": "For one vertex and one black point, take a holomorphic triangle that meets the red points transversely. The strand diagram at its output corner has the dots of those at the input corners, and one more for each meeting with a red point.",
-     "differs": "This is the case of one strand, for a triangle that is assumed to exist. The text prepares the same method for all quivers of the main theorem."
+     "says": "For one vertex and one black point, the output of a transverse holomorphic triangle has the dots of both inputs and one more for each point where the triangle meets a red point.",
+     "differs": "This is the case of one strand. Lean assumes that the triangle exists."
     }
    }
   ],
-  "rows": [],
   "symbols": [
    {
     "symbol": "\\Gamma",
@@ -67,49 +61,44 @@
   "topic": "space",
   "points": [
    {
-    "lead": "Which point is in the numerator.",
+    "lead": "The factor of an arrow.",
     "words": "the weights of $T\\times T_F$ on $N$",
-    "text": "A change of the bases by $g\\in G$ replaces the matrix $f$ of an arrow $(i)\\to(j)$ by $g_jfg_i^{-1}$. For diagonal matrices this multiplies each entry by the coordinate at the head of the arrow and divides it by the one at the tail. A weight $w$ enters the formulas as $1-w^{-1}$, so an arrow gives the factor $1-y_{i,\\alpha}/y_{j,\\beta}$, with the tail in the numerator.",
+    "text": "An arrow $(i)\\to(j)$ gives the factor $1-y_{i,\\alpha}/y_{j,\\beta}$ in the later formulas, with the tail in the numerator. A change of bases replaces the matrix $f$ of the arrow by $g_jfg_i^{-1}$, so its entries have the weights $w=y_{j,\\beta}/y_{i,\\alpha}$, and a weight $w$ enters the formulas as $1-w^{-1}$.",
     "lean": {
      "name": "Coulomb.matterProd",
-     "says": "For a black point $p$, the product of the factors $1-y_q/y_p$ over all black points $q$ from whose vertex an arrow goes to the vertex of $p$.",
-     "differs": "Each factor is $1-w^{-1}$ for one of the weights $w$ of the passage. Lean starts from this product, and the matrices and the action of $G$ do not appear."
+     "says": "For a black point $p$, the product of $1-y_q/y_p$ over all black points $q$ at the tails of arrows that end at the vertex of $p$.",
+     "differs": "These are the factors $1-w^{-1}$ for the weights $w$ of the arrows. The matrices and the action of $G$ do not appear in Lean."
     }
    },
    {
     "lead": "The angle of a red point.",
     "words": "to $f\\,\\mathrm{diag}(a_{i,\\beta})^{-1}$",
-    "text": "As in <a class=\"ref\" href=\"#/2.5-5\">Example 2.18</a>, the inverse puts the hyperplane of a matrix entry at $y_{i,\\alpha}=a_{i,\\beta}$, so the red point stands at the angle $\\arg a_{i,\\beta}$. Without the inverse the hyperplane would be $y_{i,\\alpha}=a_{i,\\beta}^{-1}$. Every red point would then stand at the angle $-\\arg a_{i,\\beta}$, and the order of the red points around the circle would be reversed."
+    "text": "The red point stands at the angle $\\arg a_{i,\\beta}$, because the inverse of $\\mathrm{diag}(a_{i,\\beta})$ gives the weight $y_{i,\\alpha}/a_{i,\\beta}$, whose factor $1-a_{i,\\beta}/y_{i,\\alpha}$ vanishes at $y_{i,\\alpha}=a_{i,\\beta}$ (<a class=\"ref\" href=\"#/2.5-5\">Example 2.18</a>). Without the inverse the angle would be $-\\arg a_{i,\\beta}$, and the order of the red points around the circle would be reversed."
    },
    {
-    "lead": "Vertices with and without a group.",
-    "words": "The flavor torus",
-    "text": "The framing adds to each vertex $(i)$ a vertex $[i]$ with the space $\\C^{m_i}$ and an arrow $[i]\\to(i)$. The group $G$ changes the bases of the spaces $\\C^{d_i}$ and does not act on the spaces $\\C^{m_i}$. So the $d_i$ basis vectors at $(i)$ give black points, whose positions are coordinates on the Coulomb branch. The $m_i$ basis vectors at $[i]$ give red points, whose positions are fixed parameters.",
+    "lead": "The role of the framing.",
+    "words": "The representations of the framed quiver",
+    "text": "The framing brings the red points into the superpotential, while the space of the main theorem is built from $N_B$ alone. This space is an open subset of the Coulomb branch of $N$ (<a class=\"ref\" href=\"#/3.3-2\">Proposition 3.6</a>), so the monopole operators of $N$, which contain the $a_{i,\\beta}$, restrict to functions on it.",
     "originalWords": {
      "o3.1-1": "additional ‘framing node’",
      "o3.1-2": "are called dimension vectors"
     }
-   },
-   {
-    "lead": "The role of the framing.",
-    "words": "$N=N_B\\oplus N_F$",
-    "text": "The space of the main theorem is the Coulomb branch of $N_B$ alone. The larger representation $N$ is used because its Coulomb branch contains that space as an open subset (<a class=\"ref\" href=\"#/3.3-2\">Proposition 3.6</a>). The monopole operators for $N$ restrict to functions on this subset. These functions depend on the red points, and the superpotential $\\mathcal W$ is a sum of such functions."
    }
   ],
   "rows": [
    {
     "q": "What is the difference between $T$ and $T_F$?",
-    "html": "Both rescale basis vectors, but only $T$ belongs to the gauge group. The Coulomb branch is built from gluings of $G$-bundles. So each coordinate $y_{i,\\alpha}$ of $T$ has a partner, a coordinate $x_{i,\\alpha}$ on the dual torus, and the branch has dimension $2\\sum_id_i$. No gluings are taken in $T_F$. Its coordinates have no partners and become fixed numbers."
+    "html": "Only $T$ belongs to the gauge group $G$. The Coulomb branch is built from gluings of $G$-bundles, so each coordinate $y_{i,\\alpha}$ of $T$ has a partner $x_{i,\\alpha}$, and the dimension is $2\\sum_id_i$. The coordinates of $T_F$ have no partners and become the fixed numbers $a_{i,\\beta}$."
    },
    {
     "q": "Why does Section 1 exclude loops at a vertex?",
-    "html": "A loop at a vertex would add the weights $y_{i,\\alpha}/y_{i,\\beta}$, which compare two black points of the same vertex. Such a pair already gives a pole of $u$ where the points meet, and the loop would add a zero at the same place. For two points the two factors give $(1-y_2/y_1)/(1-y_1/y_2)=-y_2/y_1$, which has neither a zero nor a pole. So the description of curves by poles of $u$ would fail."
+    "html": "With a loop at $(i)$, the coordinates $u_{i,\\alpha}$ would have no pole where two black points of $(i)$ meet, so condition (1) of <a class=\"ref\" href=\"#/3.5-2\">Theorem 3.11</a> would fail. The loop puts the factor $1-y_{i,\\beta}/y_{i,\\alpha}$ into the numerator, and it vanishes exactly where the factor $1-y_{i,\\alpha}/y_{i,\\beta}$ of the denominator does. For two points the quotient in $u_1$ is $(1-y_2/y_1)/(1-y_1/y_2)=-y_2/y_1$, without zeros or poles."
    }
   ],
   "symbols": [
    {
     "symbol": "G",
-    "id": "3.1-1",
+    "id": "1-9",
     "meaning": "The product of the groups $GL(d_i)$, which change the bases at the vertices $(i)$."
    },
    {
@@ -120,7 +109,7 @@
    {
     "symbol": "T_F",
     "id": "1.1.1-2",
-    "meaning": "The set of all choices of the red points as nonzero complex numbers."
+    "meaning": "The flavor torus, whose points $a$ are the possible choices of the red points."
    },
    {
     "symbol": "y_{i,\\alpha}",
@@ -155,17 +144,17 @@
    {
     "symbol": "N_F",
     "id": "1-9",
-    "meaning": "The representation of $G$ with one matrix of size $d_i\\times m_i$ for each vertex $i$, which belongs to the red points."
-   },
-   {
-    "symbol": "\\mathcal W",
-    "id": "1.1.1-4",
-    "meaning": "The superpotential, which is the sum of the coordinates $u$."
+    "meaning": "The representation of $G$ with one matrix of size $d_i\\times m_i$ for each framing arrow $[i]\\to(i)$."
    },
    {
     "symbol": "u",
     "id": "1.1.1-5",
     "meaning": "The coordinates on the fibre of the Coulomb branch, one for each black point."
+   },
+   {
+    "symbol": "f",
+    "id": "3.1-1",
+    "meaning": "The matrix of an arrow, a linear map between the spaces of its two vertices."
    }
   ],
   "uses": [
@@ -179,25 +168,24 @@
   "topic": "space",
   "points": [
    {
-    "lead": "Zeros and poles in the examples.",
+    "lead": "Three models are enough.",
     "words": "are the local models",
-    "text": "The functions $u$ have zeros and poles only over hyperplanes. An arrow gives a zero of one of two functions $u$ (Example 3.2), a red point gives a zero (Example 3.3), and two black points of one vertex give poles, which cancel in the sum (Example 3.4). A curve as in Theorem 1.5 meets one hyperplane at a time, so these cases are enough. Example 3.1 has no hyperplane, and Example 3.5 combines two of these cases."
+    "text": "A transverse disk meets one hyperplane at a time, so these three models describe the Coulomb branch near every point of the disk. A quiver with more vertices needs no other model, because each of its hyperplanes has one of the three forms, and near a general point of one hyperplane the factors of all others are finite and nonzero."
    },
    {
     "lead": "When a weight gives a factor.",
     "words": "illustrate abelianization",
-    "text": "For a torus, abelianization writes $r_\\lambda$ as the monomial $x^\\lambda$ times factors $1-y^{-\\xi}$. The gluing $t^\\lambda$ shifts a line of weight $\\xi$ from $\\C[[t]]$ to $t^k\\C[[t]]$ with $k=\\la\\xi,\\lambda\\ra$. For $k\\lt0$ this adds $|k|$ powers of $t$, and a section that is regular on both disks has the coefficient $0$ at each of them. By the <a class=\"ref\" href=\"#/2.3-2\">Koszul rules</a> each of these equations gives one factor. For $k\\ge0$ there is none.",
+    "text": "A weight $\\xi$ gives a factor only if it pairs negatively with the coweight $\\lambda$. Over the gluing $t^\\lambda$ a section $s$ of $N$ and $t^\\lambda s$ must both be regular. If $\\la\\xi,\\lambda\\ra=-k\\lt0$, the $\\xi$-part of $t^\\lambda s$ is $t^{-k}s_\\xi$, so the first $k$ coefficients of $s_\\xi$ vanish. Each equation gives one factor $1-y^{-\\xi}$ (<a class=\"ref\" href=\"#/2.3-2\">Koszul resolution</a>).",
     "lean": {
      "name": "Coulomb.monopole",
      "says": "The product of an element $x$ and the factors $(1-z_i^{-1})^{\\max(0,-k_i)}$, for finitely many characters $z_i$ and integers $k_i$.",
-     "differs": "This is the image of $r_\\lambda$ for a torus, with $x$ for $x^\\lambda$ and $k_i$ for the pairings. Lean defines it as an expression. The operator $r_\\lambda$ and the map $ab$ are not in this definition."
+     "differs": "With $x=x^\\lambda$ and the pairings $k_i$ this is the image of $r_\\lambda$ for a torus. The operator $r_\\lambda$ itself is not in the definition."
     },
     "originalWords": {
      "o3.2-1": "the abelianization procedure"
     }
    }
   ],
-  "rows": [],
   "symbols": [
    {
     "symbol": "ab",
@@ -237,12 +225,12 @@
   ]
  },
  "3.2-2": {
-  "topic": "floer",
+  "topic": "space",
   "points": [
    {
-    "lead": "Why the gluings are integers.",
+    "lead": "Gluings as integers.",
     "words": "has the points $\\Z$, on which $T(\\ocal)$ acts trivially",
-    "text": "A gluing for $GL_1$ is a nonzero Laurent series, up to multiplication by invertible power series. Every nonzero Laurent series is $t^k$ times an invertible power series, so only the integer $k$ remains. The group $T(\\ocal)$ consists of the invertible power series, so it does not change $k$. Since $N=0$, there is no section to consider, and all three spaces are the same.",
+    "text": "A gluing for $GL_1$ is determined by an integer $k$, because every nonzero Laurent series is $t^k$ times an invertible power series, and such a series only changes the trivialization on one disk. The group $T(\\ocal)$ consists of these invertible series, so it fixes every point.",
     "originalWords": {
      "o3.2-2": "the $G(\\O)$ action on $R_{G,N}$ is trivial"
     }
@@ -250,25 +238,24 @@
    {
     "lead": "The ring of Laurent polynomials.",
     "words": "$\\acal^\\times(T,0)=K^{T(\\ocal)}(Gr_T)=K^T(\\pt)\\otimes\\C[X_*(T)]=\\ocal(T\\times T^\\vee).$",
-    "text": "Each integer $k$ is one point of $Gr_T$, and it contributes the classes of representations of $T$ over this point, which are the Laurent polynomials in $y$. Composing two gluings adds the integers, so $r_kr_l=r_{k+l}$ and $r_k=x^k$. The products $x^ky^m$ therefore form a basis, and the Coulomb branch is $\\C^*_x\\times\\C^*_y$.",
+    "text": "The Coulomb branch is $\\C^*_x\\times\\C^*_y$, and the operators are $r_k=x^k$. Over each integer $k$ the K-theory classes are the Laurent polynomials in $y$, and composing two gluings adds the integers, so $r_kr_l=r_{k+l}$.",
     "lean": {
      "name": "Coulomb.coulombRing_eq_adjoin_of_one",
      "says": "For one vertex with one black point and any number of red points, the ring of functions on $\\MCB(\\Gamma,\\vec d)$ is generated by $x$, $y$ and their inverses.",
-     "differs": "The result is that of the text for $GL_1$. Lean defines the ring by rational functions with local conditions and allows red points, which do not change this space. K-theory is not used."
+     "differs": "Lean defines the ring by conditions on rational functions and does not use K-theory. It allows red points, which do not change this space."
     }
    },
    {
-    "lead": "The case without collisions.",
+    "lead": "The function $u$ without collisions.",
     "words": "Let $d=1$ and $m=0$",
-    "text": "The general formula for $u$ has factors only for points that the black point can meet. Here there is no other point, so $u=x^{-1}$, and $u$ has neither zeros nor poles. In every quiver $u_{i,\\alpha}$ is $x_{i,\\alpha}^{-1}$ times factors for red points and arrows, divided by factors for the other black points of its vertex. The next examples show these factors one at a time.",
+    "text": "Here $u=x^{-1}$ has neither zeros nor poles. In general $u$ (<a class=\"ref\" href=\"#/3.3-7\">Definition 3.8</a>) is $x^{-1}$ times one factor or inverse factor for each point that the black point can meet, and this quiver has no other point. The next examples add one across an arrow, a red point, and a second black point of the vertex.",
     "lean": {
      "name": "Coulomb.monopole_empty",
-     "says": "In coordinates a monopole operator of a torus is a monomial $x$ times one power of $1-z^{-1}$ for each weight $z$. If there are no weights, only the monomial $x$ remains.",
-     "differs": "For $\\lambda=-1$ the monomial is $x^{-1}$, which is the function $u$ of the black point. Lean states the formula for an arbitrary element $x$ of a field."
+     "says": "The formula for a monopole operator of a torus gives only the monomial $x$ if there are no weights.",
+     "differs": "For $\\lambda=-1$ the monomial is $x^{-1}$, which is the function $u$. Lean states the formula for any element $x$ of a field."
     }
    }
   ],
-  "rows": [],
   "symbols": [
    {
     "symbol": "\\Gamma",
@@ -317,40 +304,39 @@
   "topic": "space",
   "points": [
    {
-    "lead": "Which products have a factor.",
+    "lead": "When $r_\\lambda r_\\mu$ differs from $r_{\\lambda+\\mu}$.",
     "words": "has the weight $y_1/y_2$",
-    "text": "The coweight $(m,n)$ pairs with the weight $y_1/y_2$ to $m-n$. A product of two operators gets a factor only if their pairings have opposite signs. For $r_{1,0}$ and $r_{0,1}$ the pairings are $1$ and $-1$, so there is one factor $1-y_2/y_1$. For $r_{1,1}$ and $r_{-1,-1}$ both pairings are $0$. So their product is $1$, and $z=r_{-1,-1}$ is invertible.",
+    "text": "The products $r_\\lambda r_\\mu$ and $r_{\\lambda+\\mu}$ differ only if $\\lambda$ and $\\mu$ pair with the weight $y_1/y_2$ with opposite signs (<a class=\"ref\" href=\"#/2.2-2\">Proposition 2.4</a>). The coweight $(m,n)$ pairs to $m-n$, so $r_{1,0}$ and $r_{0,1}$ give one factor $1-y_2/y_1$. For $r_{1,1}$ and $r_{-1,-1}$ both pairings are $0$, so their product is $1$.",
     "lean": {
      "name": "Coulomb.monopole_mul",
-     "says": "In coordinates a monopole operator is a monomial times powers of $1-z_i^{-1}$, for characters $z_i$. The product of two is the operator for the sum of the coweights, times $1-z_i^{-1}$ to the smaller absolute value of the pairings where these have opposite signs.",
-     "differs": "The example has the single character $y_1/y_2$. Lean proves the product rule for the functions of $x$ and $y$ on the right of the last display. The operators themselves are not in Lean."
+     "says": "In $x$ and $y$, the product of two monopole operators is that of the summed coweight times powers of $1-z_i^{-1}$. The exponent is the smaller absolute pairing if the signs are opposite, otherwise $0$.",
+     "differs": "The example has the single character $y_1/y_2$. Lean proves the rule for the formulas in $x$ and $y$, without the operators themselves."
     },
     "originalWords": {
      "o3.2-3": "they satisfy relation as in Proposition 2.4"
     }
    },
    {
-    "lead": "Why one relation is enough.",
+    "lead": "One relation is enough.",
     "words": "with one relation",
-    "text": "By the relation, $pq$ can be replaced by $z^{-1}(1-y_2/y_1)$ until no monomial contains both $p$ and $q$. The remaining monomials are $z^bp^k$ and $z^bq^k$. Each of them is one of the $r_{m,n}$, and each $r_{m,n}$ occurs once. Since the $r_{m,n}$ form a basis, a further relation would be a relation between basis elements, and there is none.",
+    "text": "The relation replaces every product $pq$ by $z^{-1}(1-y_2/y_1)$, so the monomials $z^bp^k$ and $z^bq^k$ with $k\\ge0$ span the ring over the functions of $y$. They are the operators $r_{m,n}$, each exactly once. Since the $r_{m,n}$ form a basis of the ring of the Coulomb branch, no further relation can hold.",
     "lean": {
      "name": "Coulomb.TorusPresentation",
-     "says": "A condition on an algebra over a ring $B$: it has a basis of elements $r_\\lambda$ with $r_0=1$, and $r_\\lambda r_\\mu$ is $r_{\\lambda+\\mu}$ times powers of $1-z_i^{-1}$, for units $z_i$ of $B$. The exponents are $d(k,l)$ of Proposition 2.4.",
-     "differs": "In the example $B=\\C[y_1^{\\pm1},y_2^{\\pm1}]$, and there is only one $z_i$, namely $y_1/y_2$. Lean contains the description by all $r_{m,n}$. The reduction to $p$, $q$ and $z$ is only in the text."
+     "says": "A condition on an algebra: it has a basis of elements $r_\\lambda$ with $r_0=1$, which multiply by the rule of Proposition 2.4.",
+     "differs": "Lean describes the ring by all $r_{m,n}$. The reduction to $p$, $q$ and $z$ is only in the text."
     }
    },
    {
-    "lead": "Smooth space, singular fibres.",
+    "lead": "Smooth space, singular fibre.",
     "words": "$\\MCB(G,N)=\\Bigl\\{pqz=1-\\frac{y_2}{y_1}\\Bigr\\}\\subset\\C_p\\times\\C_q\\times\\C^*_z\\times(\\C^*)^2_{y_1,y_2}.$",
-    "text": "Consider the projection to $(y_1,y_2)$. For $y_1\\ne y_2$ the nonzero numbers $p$ and $z$ are free and determine $q$, so the fibre is $(\\C^*)^2$. For $y_1=y_2$ the equation is $pq=0$, and the fibre consists of two components that meet where $p=q=0$. The whole space is still smooth there, because the equation gives $y_2=y_1(1-pqz)$, so $p,q,z,y_1$ are coordinates.",
+    "text": "Over $y_1=y_2$ the fibre is singular, although the space itself is smooth. The equation becomes $pq=0$ there, so the fibre has two components that meet where $p=q=0$. The space is smooth because the equation can be solved for $y_2=y_1(1-pqz)$, which leaves $p,q,z,y_1$ as coordinates.",
     "lean": {
      "name": "Coulomb.Wall.gens",
-     "says": "For black points $h$ at the head and $t$ at the tail of an arrow, let $e=1-y_t/y_h$. Near $e=0$ the ring is generated over functions of $y$ by $x_h$, $x_h^{-1}e$, $x_te$, $x_t^{-1}$ and $(x_tx_h)^{\\pm1}$. Other black points $s$ add $x_s^{\\pm1}$.",
-     "differs": "With head $1$ and tail $2$ these are the six functions of the last display. Lean uses them for every arrow of a quiver. The equation $pqz=1-y_2/y_1$ follows from their formulas."
+     "says": "Generators of the ring near the hyperplane of an arrow. With head $1$ and tail $2$ they are the six functions of the last display, together with $x_s^{\\pm1}$ for all other black points $s$.",
+     "differs": "Lean uses them for every arrow of a quiver. The equation $pqz=1-y_2/y_1$ follows from their formulas."
     }
    }
   ],
-  "rows": [],
   "symbols": [
    {
     "symbol": "\\Gamma",
@@ -360,17 +346,17 @@
    {
     "symbol": "p",
     "id": "3.2-3",
-    "meaning": "The operator $r_{1,0}$. The authors call it $u$ in this example."
+    "meaning": "The operator $r_{1,0}$, whose image is $x_1$."
    },
    {
     "symbol": "q",
     "id": "3.2-3",
-    "meaning": "The operator $r_{0,1}$. The authors call it $v$ in this example."
+    "meaning": "The operator $r_{0,1}$, whose image is $x_2(1-y_2/y_1)$."
    },
    {
     "symbol": "z",
     "id": "3.2-3",
-    "meaning": "The invertible operator $r_{-1,-1}$."
+    "meaning": "The invertible operator $r_{-1,-1}$, whose image is $(x_1x_2)^{-1}$."
    },
    {
     "symbol": "r_{m,n}",
@@ -414,33 +400,33 @@
   "points": [
    {
     "lead": "Exactly one of the two functions vanishes.",
-    "words": "$u_1u_2=z\\Bigl(1-\\frac{y_2}{y_1}\\Bigr),\\qquad z=(x_1x_2)^{-1}\\in\\C^*.$",
-    "text": "Consider a holomorphic disk along which $y_1-y_2$ has a simple zero. Since $z$ has no zeros, the product of the holomorphic functions $u_1$ and $u_2$ has a simple zero there. So one of $u_1$ and $u_2$ has a simple zero and the other is not zero. Over $y_1=y_2$ the space has the two components $q=0$ and $p=0$, and the disk meets one of them outside the other. This is condition (3) of <a class=\"ref\" href=\"#/3.5-2\">Theorem 3.11</a>.",
+    "words": "so the equation becomes",
+    "text": "Where $y_1-y_2$ has a simple zero on a holomorphic disk, exactly one of $u_1$ and $u_2$ vanishes, and its zero is simple. Since $z$ has no zeros, the product $u_1u_2$ has a simple zero at this point, which can belong to only one factor. This is condition (3) of <a class=\"ref\" href=\"#/3.5-2\">Theorem 3.11</a>.",
     "lean": {
      "name": "Coulomb.arrow_chart",
      "says": "If $pqz=f$ in a field, then $(qz)(pz)=zf$.",
-     "differs": "With $f=1-y_2/y_1$, $u_1=qz$ and $u_2=pz$ this is the equation of the passage. The conclusion about the orders of the zeros is not part of this statement."
+     "differs": "With $f=1-y_2/y_1$, $u_1=qz$ and $u_2=pz$ this is equation (11b). The orders of the zeros are not in the statement."
     }
    },
    {
-    "lead": "Both components are met by disks.",
+    "lead": "Two disks over the same positions.",
     "words": "The functions of Definition 3.8",
-    "text": "Disks with the same positions can differ in which function vanishes. Let $y_1=1$ and $y_2=1+t/2$, with $t$ in the unit disk. One disk has $u_1=t$, $u_2=1$, and another has $u_1=1$, $u_2=t$. On both disks $z=-2$. In the main theorem the two disks belong to relation (b) of <a class=\"ref\" href=\"#/1-4\">Figure 1</a>, where a double crossing becomes a difference of two terms, each with a dot on one of the strands.",
+    "text": "Both cases occur for the same positions of the black points. For $y_1=1$ and $y_2=1+t/2$ one disk has $u_1=t$, $u_2=1$ and another has $u_1=1$, $u_2=t$, both with $z=-2$. They correspond to the two terms of relation (b) in <a class=\"ref\" href=\"#/1-4\">Figure 1</a>, which have a dot on one strand or on the other.",
     "lean": {
      "name": "Coulomb.lifts_arrowDisk",
-     "says": "For one arrow, the positions $1+t/2$ at the tail and $1$ at the head meet transversely at $t=0$. If one function $u$ is $t$ and the other is $1$, exactly one of them vanishes there, with a simple zero, as Theorem 3.11 requires.",
-     "differs": "The code treats both choices, which are the two cases of the text. That these functions come from disks in the Coulomb branch is the content of Theorem 3.11 and not of this statement. How the disks are counted is not in it either."
+     "says": "For the positions $1+t/2$ at the tail and $1$ at the head of one arrow, the conditions of Theorem 3.11 hold if one function $u$ is $t$ and the other is $1$.",
+     "differs": "These are the two disks of the example. That such functions come from disks in the Coulomb branch is Theorem 3.11 itself."
     }
    }
   ],
   "rows": [
    {
     "q": "How can $u_2=x_2^{-1}$ vanish?",
-    "html": "The coordinate $x_2$ exists only on a part of the Coulomb branch. On this part $u_2=x_2^{-1}$ is not zero. The function $u_2=pz$ is defined on the whole branch, and it vanishes where $p=0$. Near such a point $x_2=1/(pz)$ goes to infinity. So the component $p=0$ is missing in the coordinates $(x,y)$, and $u_2$ extends to it by zero."
+    "html": "The formula $u_2=x_2^{-1}$ holds only where $x_2$ is finite. The function $u_2=pz$ is regular on the whole space and is zero on the component $p=0$ of the fibre over $y_1=y_2$. On this component $x_2=1/(pz)$ has a pole."
    },
    {
     "q": "Does the direction of the arrow matter for the space?",
-    "html": "No. For the opposite arrow the equation is $u_1u_2=z'(1-y_1/y_2)$. Since $1-y_1/y_2$ equals $-(y_1/y_2)(1-y_2/y_1)$, it becomes the present equation if one sets $z=-(y_1/y_2)z'$. This is allowed because $y_1$ and $y_2$ are never zero. The functions $u_1$, $u_2$ and the positions are the same for both directions."
+    "html": "No, both directions give the same space. For the opposite arrow the equation is $u_1u_2=z'(1-y_1/y_2)$, and $1-y_1/y_2=-(y_1/y_2)(1-y_2/y_1)$. So $z=-(y_1/y_2)z'$, which is again invertible, turns one equation into the other."
    }
   ],
   "symbols": [
@@ -457,17 +443,17 @@
    {
     "symbol": "z",
     "id": "3.2-3",
-    "meaning": "The invertible operator $r_{-1,-1}$."
+    "meaning": "The invertible operator $r_{-1,-1}$, whose image is $(x_1x_2)^{-1}$."
    },
    {
     "symbol": "p",
     "id": "3.2-3",
-    "meaning": "The operator $r_{1,0}$. The authors call it $u$ in this example."
+    "meaning": "The operator $r_{1,0}$, whose image is $x_1$."
    },
    {
     "symbol": "q",
     "id": "3.2-3",
-    "meaning": "The operator $r_{0,1}$. The authors call it $v$ in this example."
+    "meaning": "The operator $r_{0,1}$, whose image is $x_2(1-y_2/y_1)$."
    },
    {
     "symbol": "y_1",
@@ -496,23 +482,23 @@
   "topic": "space",
   "points": [
    {
-    "lead": "The parameter does not change the space.",
-    "words": "the equation is $pq=1-a/y$",
-    "text": "On $\\MCB(\\Gamma,\\vec d)$, the space of the main theorem, the equation gives $q=(1-a/y)/p$, so $p$ and $y$ can be any two nonzero numbers, whatever $a$ is. The red point changes only the function $q$ on this space, which is the superpotential $\\mathcal W=u$. This is the smallest case of <a class=\"ref\" href=\"#/3.3-2\">Proposition 3.6</a>, which removes the red points from the space for every quiver.",
+    "lead": "The same space for every red point.",
+    "words": "The part with $p\\ne0$",
+    "text": "The red point changes only the superpotential. For every $a$ the part $p\\ne0$ is $\\C^*_p\\times\\C^*_y$, because $p$ and $y$ determine $q=(1-a/y)/p$. This is the space without a red point (<a class=\"ref\" href=\"#/3.2-2\">Example 3.1</a>), but the function $\\mathcal W=u=q$ on it contains $a$. <a class=\"ref\" href=\"#/3.3-2\">Proposition 3.6</a> shows the same for every quiver.",
     "lean": {
      "name": "Coulomb.superW_oneRed",
      "says": "With one vertex, one black point and one red point $a$, the superpotential is $x^{-1}(1-a/y)$.",
-     "differs": "This is the function $q$ in the coordinates $x=p$ and $y$. In Lean the space is defined without the red points from the beginning, so no open subset has to be taken."
+     "differs": "This is $q$ in the coordinates $x=p$ and $y$. Lean defines the space without red points from the beginning, so no part has to be removed."
     }
    },
    {
-    "lead": "The zero of $u$ over the red point.",
-    "words": "the function $u$ of Definition 3.8",
-    "text": "The operator $q$ belongs to the coweight $-1$, so it is the function $u$ of the black point. Let a holomorphic disk with $p\\ne0$ pass through $y=a$, and let $y-a$ have a simple zero there. The equation gives $u=(y-a)/(py)$, and $p$ and $y$ are not zero, so $u$ has a simple zero too. This is condition (2) of <a class=\"ref\" href=\"#/3.5-2\">Theorem 3.11</a>.",
+    "lead": "The zero over the red point.",
+    "words": "there $q=u$",
+    "text": "A disk that stays in the part $p\\ne0$ and meets $y=a$ transversely has a simple zero of $u$ there. This follows from $u=(y-a)/(py)$, because $p$ and $y$ are never zero, so $u$ has the same zeros as $y-a$. It is condition (2) of <a class=\"ref\" href=\"#/3.5-2\">Theorem 3.11</a>.",
     "lean": {
      "name": "Coulomb.not_lifts_redDisk",
-     "says": "Let $a=1$, and let the black point have the positions $y=1+t/2$ with $t$ in the unit disk. They pass through $y=a$ transversely at $t=0$. The constant function $u=1$ violates the condition of Theorem 3.11 that $u$ is zero there.",
-     "differs": "This shows why a disk with $p\\ne0$ must have $u=0$ at the red point. In the surface $pq=1-1/y$ there is a disk with these positions and $q=1$. At $t=0$ it passes through the line $p=0$, which does not belong to the space of the main theorem."
+     "says": "For the positions $y=1+t/2$ and the red point $a=1$, the constant function $u=1$ violates the conditions of Theorem 3.11, because it is not zero at $t=0$.",
+     "differs": "In the surface $pq=1-1/y$ there is a disk with these positions and $q=1$. It passes through $p=0$ and so leaves the space of the main theorem."
     },
     "originalWords": {
      "o3.2-4": "is a cone $uv=0$"
@@ -521,12 +507,12 @@
   ],
   "rows": [
    {
-    "q": "Why is the surface smooth although one fibre is singular?",
-    "html": "Because the equation can be solved for $y$. From $pq=1-1/y$ one gets $y=1/(1-pq)$, so $p$ and $q$ are coordinates on the whole surface, and the only condition is $pq\\ne1$. The fibre over $y=1$ is $pq=0$, two crossing lines. At the crossing point both derivatives of $y$ vanish, so this is a critical point of the projection and not a singular point of the surface."
+    "q": "Is the surface $pq=1-1/y$ singular where $p=q=0$?",
+    "html": "No, it is smooth, because the equation gives $y=1/(1-pq)$, so $p$ and $q$ with $pq\\ne1$ are coordinates on the whole surface. Only the fibre over $y=1$ is singular. It consists of the lines $p=0$ and $q=0$, which cross at a nondegenerate critical point of the projection to $y$."
    },
    {
     "q": "Are $(u,y)$ coordinates on the whole space?",
-    "html": "No, only where $y\\ne a$. There $x=(1-a/y)/u$ is determined by $u$ and $y$. Over $y=a$ the function $u$ is zero for every value of $x$, so $(u,y)$ is the same pair for a whole copy of $\\C^*$. For this reason Theorem 1.2 uses the coordinates $(u,y)$ only over $T_O$, the positions in which no black point meets a point that it interacts with."
+    "html": "No, only where $y\\ne a$. There $x=(1-a/y)/u$ can be computed from $u$ and $y$. Over $y=a$ the function $u$ is zero for every $x$, so $u$ and $y$ do not distinguish the points of this fibre. This is why <a class=\"ref\" href=\"#/1.1.1-4\">Theorem 1.2</a> uses them only over $T_O$."
    }
   ],
   "symbols": [
@@ -538,12 +524,12 @@
    {
     "symbol": "p",
     "id": "3.2-5",
-    "meaning": "The operator $r_1$. The authors call it $u$ in this example."
+    "meaning": "The operator $r_1$, whose image is $x$."
    },
    {
     "symbol": "q",
     "id": "3.2-5",
-    "meaning": "The operator $r_{-1}$. The authors call it $v$ in this example."
+    "meaning": "The operator $r_{-1}$, whose image is $x^{-1}(1-a/y)$."
    },
    {
     "symbol": "y",
@@ -593,33 +579,32 @@
    {
     "lead": "The fraction as a slope.",
     "words": "the coordinate ring",
-    "text": "For $y_1\\ne y_2$ the fraction $g=(x_1-x_2)/(y_1-y_2)$ is the slope of the line through the points $(y_1,x_1)$ and $(y_2,x_2)$. Where $y_1=y_2$, the equation $x_1-x_2=g(y_1-y_2)$ forces $x_1=x_2$, and $g$ can be any number. So where the two points meet, the space has the slope as an additional coordinate (<a class=\"ref\" href=\"#/2.4-4\">Section 2.4</a>).",
+    "text": "Where the two black points meet, the fraction $g=(x_1-x_2)/(y_1-y_2)$ becomes an additional free coordinate. For $y_1\\ne y_2$ it is the slope of the line through $(y_1,x_1)$ and $(y_2,x_2)$. For $y_1=y_2$ the equation $x_1-x_2=g(y_1-y_2)$ forces $x_1=x_2$ and leaves $g$ arbitrary.",
     "lean": {
      "name": "Coulomb.Wall.gens",
-     "says": "Generators of the ring near the hyperplane $y_p=y_q$ of two black points of one vertex, over the functions of $y$: all $x_s^{\\pm1}$ and the fraction $(x_p/x_q-1)/(y_p/y_q-1)$.",
-     "differs": "The fraction in Lean is that of Proposition 2.5. It equals $g$ times $y_q/x_q$, which is invertible, so it generates the same ring. The invariants under exchange are taken in a separate definition."
+     "says": "Near the hyperplane $y_p=y_q$ of two black points of one vertex the ring is generated, over the functions of $y$, by all $x_s^{\\pm1}$ and $(x_p/x_q-1)/(y_p/y_q-1)$.",
+     "differs": "This fraction is $g\\,y_q/x_q$, so it generates the same ring as $g$. The invariants are taken in a separate definition."
     },
     "originalWords": {
      "o3.2-5": "The coordinate ring of"
     }
    },
    {
-    "lead": "Why both kinds of indices are exchanged.",
-    "words": "the indices of $x$ and $y$ simultaneously",
-    "text": "Each $x_i$ belongs to the black point $y_i$, so the pairs $(y_1,x_1)$ and $(y_2,x_2)$ have to be exchanged as wholes. The slope $g$ does not change, because numerator and denominator both change sign. If only the $x_i$ were exchanged, $g$ would become $-g$. The invariant functions are those that depend on the two pairs and not on their order.",
+    "lead": "Two points without an order.",
+    "words": "permutes the indices of $x$ and $y$ simultaneously",
+    "text": "The invariant functions describe two points $(y_i,x_i)$ without an order: by $y_1+y_2$, $y_1y_2$, and the slope and intercept of the line through them. Where the points meet, this line remains as a tangent direction. So the space is the open part of the Hilbert scheme of two points on $\\C^*\\times\\C^*$ whose subschemes project isomorphically to $\\C^*_y$.",
     "lean": {
      "name": "Coulomb.exchange_coefficients",
-     "says": "Let $y_1\\ne y_2$, $x_1$ and $x_2$ be elements of a field. The line through $(y_1,x_1)$ and $(y_2,x_2)$ has the same slope and the same intercept when the two points are taken in the other order.",
-     "differs": "The slope is the fraction $g$. So $g$ and the intercept $x_1-gy_1$ do not change when the pairs are exchanged. Lean treats only $y_1\\ne y_2$, while the ring of the passage also describes the places where $y_1=y_2$."
+     "says": "For $y_1\\ne y_2$ the line through $(y_1,x_1)$ and $(y_2,x_2)$ has the same slope and the same intercept when the two points are taken in the other order.",
+     "differs": "The case $y_1=y_2$ and the Hilbert scheme are not in Lean."
     }
    },
    {
-    "lead": "One term for each element of the orbit.",
-    "words": "Proposition 2.8 gives",
-    "text": "If $n_1$ and $n_2$ differ by at most $1$, the image of $r_{[n_1,n_2]}$ is a sum over the orbit of $(n_1,n_2)$ under exchange. The orbit of $(1,0)$ also contains $(0,1)$, which gives two terms. The orbit of $(1,1)$ has one element and gives the term $x_1x_2$. A denominator comes from a root that pairs to $1$ with the coweight, and both roots of $GL_2$ pair to $0$ with $(1,1)$."
+    "lead": "Terms and denominators.",
+    "words": "For the $S_2$-orbits",
+    "text": "An operator has one term for each element of the orbit of its coweight. The orbit of $(1,0)$ also contains $(0,1)$ and gives two terms, while $(1,1)$ is alone and gives $x_1x_2$. Denominators come from roots that pair to $1$ with the coweight, and both roots pair to $0$ with $(1,1)$."
    }
   ],
-  "rows": [],
   "symbols": [
    {
     "symbol": "[n_1,n_2]",
@@ -632,19 +617,29 @@
     "meaning": "The group with two elements, which exchanges the numbers of the two black points."
    },
    {
-    "symbol": "x_i",
-    "id": "1.1.1-5",
-    "meaning": "The coordinate on the dual torus that belongs to black point number $i$."
-   },
-   {
-    "symbol": "y_i",
-    "id": "1.1.1-1",
-    "meaning": "The position of black point number $i$, a nonzero complex number."
-   },
-   {
     "symbol": "g",
     "id": "3.2-6",
-    "meaning": "The fraction $(x_1-x_2)/(y_1-y_2)$ as a function on the Coulomb branch, before invariants are taken."
+    "meaning": "The fraction $(x_1-x_2)/(y_1-y_2)$, a function on the space before invariants are taken."
+   },
+   {
+    "symbol": "x_1",
+    "id": "1.1.1-5",
+    "meaning": "The coordinate on the dual torus that belongs to the black point $y_1$."
+   },
+   {
+    "symbol": "y_1",
+    "id": "1.1.1-1",
+    "meaning": "The position of the first black point."
+   },
+   {
+    "symbol": "x_2",
+    "id": "1.1.1-5",
+    "meaning": "The coordinate on the dual torus that belongs to the black point $y_2$."
+   },
+   {
+    "symbol": "y_2",
+    "id": "1.1.1-1",
+    "meaning": "The position of the second black point."
    }
   ],
   "uses": [
@@ -664,35 +659,34 @@
    {
     "lead": "Why the poles cancel.",
     "words": "their sum is regular",
-    "text": "The common denominator of $u_1$ and $u_2$ is $x_1x_2(y_1-y_2)$, and the numerator of the sum is $y_1x_1-y_2x_2$. Where the two black points meet, both $y_1=y_2$ and $x_1=x_2$ hold, so the numerator vanishes too. More exactly, it is $(y_1-y_2)x_2+y_1(x_1-x_2)$, and $x_1-x_2$ is a multiple of $y_1-y_2$ in the ring of <a class=\"ref\" href=\"#/3.2-6\">Example 3.4</a>.",
+    "text": "The sum is regular because $x_1=x_2$ holds wherever $y_1=y_2$. Over the common denominator $x_1x_2(y_1-y_2)$ it has the numerator $y_1x_1-y_2x_2=(y_1-y_2)x_2+y_1(x_1-x_2)$, and $x_1-x_2$ is a multiple of $y_1-y_2$ in the ring of <a class=\"ref\" href=\"#/3.2-6\">Example 3.4</a>.",
     "lean": {
      "name": "Coulomb.uRat_add_mem_root",
-     "says": "For any framed quiver and two different black points of one vertex, the sum of their two functions $u$ has no pole along the hyperplane where the two points meet.",
-     "differs": "The text has only two black points and no arrows or red points. Lean allows them and proves that the sum is regular near the points of the hyperplane that lie on no other hyperplane."
+     "says": "For any framed quiver and two black points of one vertex, the sum of their functions $u$ has no pole along the hyperplane where the two points meet.",
+     "differs": "The example has no arrows and no red points. Lean allows both and treats the points that lie on no other hyperplane."
     }
    },
    {
-    "lead": "The simple pole on a curve.",
+    "lead": "The pole on a transverse disk.",
     "words": "Each has a simple pole along $y_1=y_2$",
-    "text": "The numerators $x_1^{-1}$ and $x_2^{-1}$ are finite and never zero, so nothing cancels the zero of the denominators. On a holomorphic curve with the coordinate $t$, let the two black points be $c\\pm\\sqrt t$ with $c\\ne0$. One turn around $t=0$ exchanges them, and with them $x_1$ and $x_2$. So $u_1$ and $u_2$ are the two values of one function of $s=\\sqrt t=(y_1-y_2)/2$, which has a simple pole at $s=0$. <a class=\"ref\" href=\"#/3.5-2\">Theorem 3.11</a> requires this pole.",
+    "text": "On a disk with the black points $c\\pm\\sqrt t$, one turn around $t=0$ exchanges $(y_1,x_1)$ with $(y_2,x_2)$, so $u_1$ continues to $u_2$. Hence $u_1$ and $u_2$ are the values at $s$ and $-s$ of a single function of $s=\\sqrt t$. This function has a simple pole at $s=0$.",
     "lean": {
      "name": "Coulomb.root_chart",
      "says": "If $x$, $y_2$ and $s$ are nonzero complex numbers and $y_1-y_2=2s$, then $x^{-1}(1-y_1/y_2)^{-1}=-y_2/(2sx)$.",
-     "differs": "This writes $u_1$ as $1/s$ times $-y_2/(2x)$, which is finite and not zero at $s=0$. The curve and its coordinate $t$ do not occur in the statement."
+     "differs": "This writes $u_1$ as $1/s$ times a factor that is finite and nonzero at $s=0$. The disk does not occur in the statement."
     }
    },
    {
-    "lead": "Where the denominators come from.",
+    "lead": "Denominators from tangent weights of the orbit.",
     "words": "The two terms of $r_{[-1,0]}$",
-    "text": "The orbit of $[-1,0]$ is the space of lines in $\\C^2$, and each of its two fixed points $\\C e_1$ and $\\C e_2$ gives one term. The denominator comes from the weight of the tangent line. A line near $\\C e_1$ is spanned by $e_1+se_2$. The torus maps this vector to $y_1e_1+sy_2e_2$, so it multiplies $s$ by $y_2/y_1$. A weight $w$ gives the factor $1-w^{-1}$, here $1-y_1/y_2$ for $u_1$. At $\\C e_2$ the indices are exchanged.",
+    "text": "The orbit of $[-1,0]$ in $Gr_G$ is the projective line of all lines in $\\C^2$, and its fixed points $\\C e_1$ and $\\C e_2$ give the two terms. Near $\\C e_1$ a line is spanned by $e_1+ve_2$, and the torus multiplies $v$ by $w=y_2/y_1$. This tangent weight gives the denominator $1-w^{-1}=1-y_1/y_2$ of $u_1$.",
     "lean": {
      "name": "Coulomb.glTangent",
-     "says": "Two products over all $j$ in a set $s$ of indices and all $k$ not in $s$. The first has the factors $1-y_j/y_k$ and belongs to subspaces of a vector space. The second has the factors $1-y_k/y_j$ and belongs to quotients.",
-     "differs": "For $d=2$ and $s=\\{1\\}$ the first product is the denominator of $u_1$. The second is the denominator of the term with $x_1$ in $r_{[1,0]}$. Lean defines the products for all Grassmannians. The tangent spaces are not in Lean."
+     "says": "For a set $J$ of coordinates, the product of $1-y_j/y_k$ over all $j\\in J$ and $k\\notin J$, and a second product with $y_k/y_j$ in place of $y_j/y_k$.",
+     "differs": "For $J=\\{1\\}$ the first is the denominator of $u_1$, the second that of the term with $x_1$ in $r_{[1,0]}$. The tangent spaces are not in Lean."
     }
    }
   ],
-  "rows": [],
   "symbols": [
    {
     "symbol": "u_1",
@@ -745,13 +739,13 @@
   "topic": "space",
   "points": [
    {
-    "lead": "Reading off the numerators.",
+    "lead": "Numerators from the pairings.",
     "words": "The weights of $N$",
-    "text": "The coweight $((n_1,n_2),n)$ pairs with the two weights to $n_1-n$ and $n_2-n$. Each negative pairing gives a factor in the numerator. For $((-1,-1),0)$ and $((0,0),1)$ both pairings are $-1$, so both factors $1-y_2/y_{1,\\alpha}$ appear. For $((1,0),0)$, $((1,1),0)$ and $((0,0),-1)$ no pairing is negative, and there is no numerator.",
+    "text": "A term has a numerator if its coweight pairs negatively with a weight of $N$. The coweight $((n_1,n_2),n)$ pairs with the two weights to $n_1-n$ and $n_2-n$. So $((-1,-1),0)$ and $((0,0),1)$ pair to $-1$ with both weights and give two factors, while $((0,0),-1)$ pairs to $1$ with both and gives none.",
     "lean": {
      "name": "Coulomb.two_one_images",
-     "says": "The sum over the fixed points of Proposition 2.8, evaluated for this quiver and the six operators, gives the six formulas of the example.",
-     "differs": "The formulas are those of the text. Lean takes as given the weights, which produce the numerators, and the roots, which produce the denominators, and computes in a field. That the operators have these images is Proposition 2.8, which Lean does not prove."
+     "says": "The sum over the fixed points in Proposition 2.8, evaluated for this quiver and the six operators, gives the six formulas of the example.",
+     "differs": "Lean takes the weights and the roots as given. That the operators have these images is Proposition 2.8, which is not proved in Lean."
     },
     "originalWords": {
      "o3.2-6": "we can compute the abelianization of some minuscule operators"
@@ -759,24 +753,19 @@
    },
    {
     "lead": "A zero and a pole in one function.",
-    "words": "the zeros of Example 3.2 and the poles of Example 3.4",
-    "text": "The two terms of $r_{[-1,0],0}$ are the functions $u_{1,1}$ and $u_{1,2}$. The arrow gives $u_{1,1}$ the factor $1-y_2/y_{1,1}$. So $u_{1,1}$ can vanish where $y_{1,1}$ meets $y_2$, and it has a pole where $y_{1,1}$ meets $y_{1,2}$. Where $y_{1,1}=y_{1,2}$, also $x_{1,1}=x_{1,2}$ holds, and the two arrow factors $1-y_2/y_{1,\\alpha}$ agree. So the poles cancel in the sum as they do without the arrow (<a class=\"ref\" href=\"#/3.2-7\">Section 3.2</a>).",
+    "words": "the zeros of Example 3.2",
+    "text": "The first term of the second line, which is $u_{1,1}$, can vanish where $y_{1,1}$ meets $y_2$, and it has a pole where $y_{1,1}$ meets $y_{1,2}$. The poles of $u_{1,1}$ and $u_{1,2}$ cancel in the sum as they do without the arrow, because for $y_{1,1}=y_{1,2}$ the arrow gives both terms the same factor.",
     "lean": {
      "name": "Coulomb.uRat_add_mem_root",
-     "says": "Let $p$ and $q$ be two black points of one vertex of any framed quiver. Then $u_p+u_q$ has no pole along $y_p=y_q$, whatever arrows and red points contribute factors to $u_p$ and $u_q$.",
-     "differs": "The example has one arrow into the vertex and no red points. The pole cancels because the factors of $u_p$ and $u_q$ from arrows and red points agree where the two points meet."
+     "says": "For two black points $p$ and $q$ of one vertex of any framed quiver, $u_p+u_q$ has no pole along $y_p=y_q$.",
+     "differs": "The example has one arrow into the vertex and no red points. Lean allows any arrows and red points."
     }
-   },
-   {
-    "lead": "Why four of the lines have no denominator.",
-    "words": "for coweights $([n_1,n_2],n)$ of $GL_2\\times GL_1$",
-    "text": "The denominators come from the tangent spaces of the orbit in the affine Grassmannian. For $n_1=n_2$ the orbit is a single point, as for $r_{[1,1]}$ in <a class=\"ref\" href=\"#/3.2-6\">Example 3.4</a>, so there is one term without a denominator. This happens in four of the six lines. For $[1,0]$ and $[-1,0]$ the orbit is a projective line with two points fixed by the torus, which gives two terms. The entry $n$ never gives a denominator, because $GL_1$ has no roots."
    }
   ],
   "rows": [
    {
-    "q": "Why does this edition have $x_{1,1}^{-1}$ in $r_{[-1,0],0}$?",
-    "html": "The authors print $x_{1,1}$ and $x_{1,2}$ in this line, but Proposition 2.8 gives their inverses. The first term belongs to the coweight $((-1,0),0)$, whose character on the dual torus is $x_{1,1}^{-1}$. The second belongs to $((0,-1),0)$, with $x_{1,2}^{-1}$. <a class=\"ref\" href=\"#/3.2-6\">Example 3.4</a> has the same inverses in the line of $r_{[-1,0]}$."
+    "q": "Why do $r_{[1,1],0}$ and $r_{[0,0],1}$ have no denominator?",
+    "html": "Their orbits in the affine Grassmannian are points, which have no tangent directions. The coweight $(1,1)$ is central in $GL_2$, and $GL_1$ has no roots. The orbits of $[1,0]$ and $[-1,0]$ are projective lines. The torus fixes two points on each of them, which give two terms with denominators."
    }
   ],
   "symbols": [
@@ -840,33 +829,33 @@
   "topic": "space",
   "points": [
    {
-    "lead": "The denominators do not contain $a$.",
+    "lead": "Denominators without $a$.",
     "words": "also holds there",
-    "text": "In <a class=\"ref\" href=\"#/2.3-7\">Proposition 2.8</a> the numerators come from the representation $N$ and the denominators from tangent spaces of orbits in $Gr_G$. The torus $T_F$ rescales the framing matrices in $N$, but it moves no point of $Gr_G$. So $T_F$ acts trivially on the tangent spaces, and their weights are still the roots $y_{i,\\beta}/y_{i,\\alpha}$. The parameter $a$ therefore appears only in numerators, in the factors of the framing arrows.",
+    "text": "The parameter $a$ appears only in the numerators. They come from $N$, where $T_F$ rescales the framing matrices, while the denominators come from tangent spaces of orbits in $Gr_G$, on which $T_F$ acts trivially. So the denominators are the same as in <a class=\"ref\" href=\"#/2.3-7\">Proposition 2.8</a> without the parameter.",
     "lean": {
      "name": "Coulomb.tangentEuler",
-     "says": "For a list of roots and their pairings with a cocharacter, the denominator is the product of $1-w^{-1}$ over the roots $w$ whose pairing is $1$.",
-     "differs": "For a minuscule cocharacter the roots with pairing $1$ are the tangent weights of the orbit. The product contains no $a$. Lean takes the list of roots as given and does not derive it from the affine Grassmannian."
+     "says": "The denominator is the product of $1-w^{-1}$ over the roots $w$ whose pairing with the cocharacter is $1$.",
+     "differs": "For a minuscule cocharacter these roots are the tangent weights of the orbit. Lean takes the list of roots as given."
     },
     "originalWords": {
      "o3.3-5": "with the adaptation to the deformed Coulomb branch"
     }
    },
    {
-    "lead": "Injectivity for each value of the parameter.",
+    "lead": "Injectivity for one value of $a$.",
     "words": "injective for every $a$",
-    "text": "An injective family of maps can fail to be injective for one $a$. Multiplication by $a-1$ is injective on polynomials in $a$ but zero for $a=1$. The map $ab$ is a composition. Its first map inverts a triangular matrix with nonzero diagonal entries that do not contain $a$, so it is injective. For each $a$ its second map multiplies the coefficient of $x^\\lambda$ by nonzero functions of $y$, so it is injective too.",
+    "text": "An injective family can fail at one $a$: multiplication by $a-1$ is zero for $a=1$. Here $ab$ first inverts a map with a triangular matrix, whose diagonal does not contain $a$ (<a class=\"ref\" href=\"#/2.3-4\">Section 2.3</a>). Then it multiplies by factors $1-y^{-\\xi}a^{-\\zeta}$. For $\\xi\\ne0$ none of them is the zero function of $y$.",
     "lean": {
      "name": "Coulomb.eulerFactor_ne_zero",
      "says": "In a field, if $w\\ne1$ then $1-w^{-1}\\ne0$.",
-     "differs": "This is used for the second map, in the field of rational functions of $y$, with $w=y^\\xi a^\\zeta$, $a$ fixed and $\\xi\\ne0$. The freeness of the modules and the triangular matrix are not in Lean."
+     "differs": "The lemma applies to $w=y^\\xi a^\\zeta$ with fixed $a$ and $\\xi\\ne0$, as a function of $y$. The triangular matrix is not in Lean."
     }
    }
   ],
   "rows": [
    {
     "q": "Why does Proposition 2.8 also hold with a parameter?",
-    "html": "It is applied to the group $G\\times T_F$, for which the $a_{i,\\beta}$ are coordinates on the maximal torus, just like the $y_{i,\\alpha}$. The affine Grassmannian of $G\\times T_F$ has one copy of $Gr_G$ for each cocharacter of $T_F$, so the algebra $\\acal^\\times(G\\times T_F,N)$ is a direct sum of parts, one for each cocharacter. The part of the cocharacter $0$ is the ring of the family, and fixing the parameter gives the functions on $\\MCB(G,N)_a$."
+    "html": "It can be applied to the group $G\\times T_F$, for which the $a_{i,\\beta}$ are coordinates on the maximal torus like the $y_{i,\\alpha}$. The coweights with trivial part in $T_F$ give the operators of the family over $T_F$, and fixing $a$ gives those of $\\MCB(G,N)_a$."
    }
   ],
   "symbols": [
@@ -892,23 +881,18 @@
    },
    {
     "symbol": "G",
-    "id": "3.1-1",
+    "id": "1-9",
     "meaning": "The product of the groups $GL_{d_i}$, one for each vertex $i$."
    },
    {
     "symbol": "N",
     "id": "3.1-1",
-    "meaning": "The representation of $G$ made of the matrices for all arrows, also those that come from the red points."
+    "meaning": "The representation of $G$ formed by the matrices for all arrows, including those from the framing vertices."
    },
    {
     "symbol": "Gr_G",
     "id": "2.1-1",
-    "meaning": "The affine Grassmannian $\\GK/\\GO$. Its points are gluings of two disks along the punctured disk, up to changes of trivialization on one disk."
-   },
-   {
-    "symbol": "\\lambda",
-    "id": "2.1-1",
-    "meaning": "A coweight, that is, a homomorphism $\\C^*\\to T$. For $GL_d$ it is a vector of $d$ integers."
+    "meaning": "The affine Grassmannian $\\GK/\\GO$. Its points are gluings of $G$-bundles on two disks along the punctured disk."
    },
    {
     "symbol": "a",
@@ -954,39 +938,39 @@
   "topic": "space",
   "points": [
    {
-    "lead": "The removed set for one red point.",
+    "lead": "The case of one red point.",
     "words": "a canonical isomorphism",
-    "text": "For one black and one red point, $\\MCB(G,N)_a$ is the surface $pq=1-a/y$, and $r_{\\mathbf 1}$ is the function $p$. Where $p\\ne0$, the equation gives $q=(1-a/y)/p$. So $p$ and $y$ can be any nonzero numbers, and the open part is $\\C^*\\times\\C^*$, which is the space without the red point. The removed part is the line $p=0$, which lies over $y=a$.",
+    "text": "For one black and one red point the proposition removes the line $p=0$ from the surface $pq=1-a/y$, because $r_{\\mathbf 1}=p$. Where $p\\ne0$ the equation determines $q$, so what remains is $\\C^*\\times\\C^*$ with the coordinates $p$ and $y$. This is the space without the red point.",
     "lean": {
      "name": "Coulomb.RemovingFraming",
-     "says": "The map $ab$ from the ring of the framed space to rational functions is injective. If the inverse of $\\prod x_{i,\\alpha}$ is added to its image, the result is exactly the ring of the unframed Coulomb branch.",
-     "differs": "This is the statement of the proposition for rings of rational functions. Lean takes the framed ring and $ab$ as given. It also assumes that the numbers $a_{i,\\beta}$ have different arguments, while the proposition allows every $a\\in T_F$."
+     "says": "The map $ab$ is injective, and adding the inverse of $\\prod x_{i,\\alpha}$ to the image of the framed ring gives exactly the ring of the unframed Coulomb branch.",
+     "differs": "Lean takes the framed ring and $ab$ as given. Its red points have different arguments, while the proposition allows every $a\\in T_F$."
     },
     "originalWords": {
      "o3.3-2": "a canonical isomorphism"
     }
    },
    {
-    "lead": "Framed spaces for different parameters.",
+    "lead": "Dependence on $a$.",
     "words": "independent of $a$",
-    "text": "The spaces $\\MCB(G,N)_a$ themselves depend on $a$. For one black and two red points the surface is $pq=(1-a_1/y)(1-a_2/y)$. It is singular at $p=q=0$, $y=a_1$ if $a_1=a_2$, and it is smooth if $a_1\\ne a_2$. In both cases the open part $p\\ne0$ is $\\C^*\\times\\C^*$, with the coordinates $p$ and $y$. The singular point has $p=0$, so it is removed.",
+    "text": "The whole space $\\MCB(G,N)_a$ depends on $a$, and for some $a$ it is singular. For one black and two red points it is the surface $pq=(1-a_1/y)(1-a_2/y)$, which is singular exactly if $a_1=a_2$, at the point $p=q=0$, $y=a_1$. Since $p=0$ there, the proposition removes this point.",
     "lean": {
      "name": "Coulomb.two_flavor_singular",
-     "says": "Write the surface as $pqy^2=(y-a)(y-b)$ with $y\\ne0$. A point of it is singular, that is, all partial derivatives vanish, exactly if $p=q=0$ and $y=a=b$.",
-     "differs": "This is the example with two red points $a$ and $b$. That the open part $p\\ne0$ is the same space for all values of the parameter is not in this statement."
+     "says": "The surface $pqy^2=(y-a)(y-b)$ with $y\\ne0$ is singular at a point exactly if $p=q=0$ and $y=a=b$ there.",
+     "differs": "This is the example with two red points $a$ and $b$. That the part $p\\ne0$ is the same for all parameters is not in the statement."
     },
     "originalWords": {
      "o3.3-1": "for a deformation parameter"
     }
    },
    {
-    "lead": "The operator $r_{\\mathbf 1}$.",
+    "lead": "The product of all $x_{i,\\alpha}$.",
     "words": "whose entries are all $1$",
-    "text": "The cocharacter $\\mathbf 1$ multiplies every space $\\C^{d_i}$ by the same number $t$. This commutes with all elements of $G$, so $\\mathbf 1$ is central and its orbit in $Gr_G$ is a point. The monopole operator $r_{\\mathbf 1}$ is therefore defined. In coordinates it is the product of all $x_{i,\\alpha}$ (<a class=\"ref\" href=\"#/3.3-9\">Proposition 3.9</a>). By the isomorphism this product has no zeros on the Coulomb branch without framing.",
+    "text": "The product of all $x_{i,\\alpha}$ has no zeros on the unframed space, which is the part $r_{\\mathbf 1}\\ne0$. The cocharacter $\\mathbf 1$ acts on each $\\C^{d_i}$ as a scalar, so it is central and its orbit in $Gr_G$ is a point. Hence $r_{\\mathbf 1}$ has only one term, which is this product (<a class=\"ref\" href=\"#/3.3-9\">Proposition 3.9</a>).",
     "lean": {
      "name": "Coulomb.pairing",
      "says": "The pairing of a character $\\prod_j y_j^{m_j}$ with a cocharacter that has the entries $b_j$ is $\\sum_j m_jb_j$.",
-     "differs": "By this formula every root $y_{i,\\alpha}/y_{i,\\beta}$ pairs with $\\mathbf 1$ to $1-1=0$. A cocharacter is central exactly if it pairs to $0$ with every root. The affine Grassmannian is not in Lean."
+     "differs": "Every root $y_{i,\\alpha}/y_{i,\\beta}$ pairs with $\\mathbf 1$ to $1-1=0$, which means that $\\mathbf 1$ is central. The affine Grassmannian is not in Lean."
     },
     "originalWords": {
      "o3.3-8": "for a cocharacter of $G$"
@@ -996,7 +980,7 @@
   "rows": [
    {
     "q": "Why does the isomorphism commute with the maps $ab$?",
-    "html": "The map $ab$ ends with the restriction of classes to the zero section of $N$. This can be done in two steps, from $N$ to $N_B$ and then from $N_B$ to zero. So a function on $\\MCB(G,N)_a$ and its restriction to the open part have the same formula in $x$ and $y$. The formula can be computed with $N$, from <a class=\"ref\" href=\"#/2.3-7\">Proposition 2.8</a>."
+    "html": "The map $ab$ ends with the restriction of classes to the zero section of $N$, and this can be done in two steps, from $N$ to $N_B$ and then to zero. The first step is the isomorphism of the proposition. So a function and its restriction have the same formula in $x$ and $y$."
    }
   ],
   "symbols": [
@@ -1031,11 +1015,6 @@
     "meaning": "The list of the numbers $a_{i,\\beta}$ for all red points. With one red point it is one number."
    },
    {
-    "symbol": "a_{i,\\beta}",
-    "id": "1.1.1-2",
-    "meaning": "The nonzero complex number whose argument is red point number $\\beta$ of vertex $i$."
-   },
-   {
     "symbol": "T_F",
     "id": "1.1.1-2",
     "meaning": "The set of all choices of the red points as nonzero complex numbers."
@@ -1047,7 +1026,7 @@
    },
    {
     "symbol": "G",
-    "id": "3.1-1",
+    "id": "1-9",
     "meaning": "The product of the groups $GL_{d_i}$, one for each vertex $i$."
    },
    {
@@ -1058,7 +1037,7 @@
    {
     "symbol": "Gr_G",
     "id": "2.1-1",
-    "meaning": "The affine Grassmannian $\\GK/\\GO$. Its points are gluings of two disks along the punctured disk, up to changes of trivialization on one disk."
+    "meaning": "The affine Grassmannian $\\GK/\\GO$. Its points are gluings of $G$-bundles on two disks along the punctured disk."
    },
    {
     "symbol": "x_{i,\\alpha}",
@@ -1068,7 +1047,7 @@
    {
     "symbol": "N",
     "id": "3.1-1",
-    "meaning": "The representation of $G$ made of the matrices for all arrows, also those that come from the red points."
+    "meaning": "The representation of $G$ formed by the matrices for all arrows, including those from the framing vertices."
    }
   ],
   "uses": [
@@ -1096,34 +1075,29 @@
    {
     "lead": "The two weights.",
     "words": "weight $0$ on $N_B$ and $1$ on $N_F$",
-    "text": "The cocharacter $\\mathbf 1$ multiplies the space $\\C^{d_i}$ of every vertex by $t$. A matrix $A$ of an arrow $(i)\\to(j)$ maps $\\C^{d_i}$ to $\\C^{d_j}$. Both spaces are multiplied by $t$, so $A$ becomes $tAt^{-1}=A$ and has weight $0$. For a framing matrix only the target is multiplied by $t$, so it has weight $1$. No weight is negative, which is the hypothesis of <a class=\"ref\" href=\"#/2.3-14\">Proposition 2.11</a>.",
+    "text": "The matrix $A$ of an arrow in $\\Gamma$ has weight $0$, because $\\mathbf 1$ multiplies source and target of the arrow by the same number $t$, and $tAt^{-1}=A$. For a framing matrix only the target is multiplied, which gives weight $1$. No weight is negative, as <a class=\"ref\" href=\"#/2.3-14\">Proposition 2.11</a> requires.",
     "lean": {
      "name": "Coulomb.central_character_weights",
-     "says": "Let $p,q$ number the black points and $r$ the red points. If all $y_p$ are multiplied by the same $t\\ne0$ and the $a_r$ stay fixed, then $y_p/y_q$ does not change and $y_p/a_r$ is multiplied by $t$.",
-     "differs": "These ratios are the weights of the two kinds of arrows, so the code computes how $\\mathbf 1$ acts on them. The theorem about inverting $r_{\\mathbf 1}$ is not in this code."
+     "says": "If all $y_p$ are multiplied by the same $t\\ne0$ and the $a_r$ stay fixed, then $y_p/y_q$ does not change and $y_p/a_r$ is multiplied by $t$.",
+     "differs": "These ratios are the weights of the two kinds of arrows. The theorem about inverting $r_{\\mathbf 1}$ is not in this code."
     },
     "originalWords": {
      "o3.3-3": "is a direct sum of representations with weight $1$"
     }
    },
    {
-    "lead": "The ring of the family.",
-    "words": "over $Gr_G\\times\\{0\\}$",
-    "text": "Nilpotent functions do not change the K-theory of coherent sheaves, so the cocharacters of $T_F$ can be treated as separate points. The classes supported over the cocharacter $0$ form the ring of the family of all $\\MCB(G,N)_a$. Restriction to $N_B$ does not change the cocharacter, and $r_{\\mathbf 1}$ is supported over the cocharacter $0$. So the isomorphism for $G\\times T_F$ restricts to an isomorphism for the ring of the family."
-   },
-   {
     "lead": "Why the parameter disappears.",
     "words": "acts trivially on $N_B$ and $Gr_G$",
-    "text": "The parameter $a$ rescales only the framing matrices, and these are gone after the restriction to $N_B$. So $T_F$ acts trivially on the whole space that is left. Equivariant classes for a trivial action are ordinary classes with coefficients in $\\ocal(T_F)$. So the family of the open parts $\\{r_{\\mathbf 1}\\ne0\\}$ over $T_F$ is the product of $\\MCB(G,N_B)$ and $T_F$, and all its fibres are the same space."
+    "text": "The torus $T_F$ rescales only the framing matrices, and these are gone after the restriction to $N_B$. Equivariant classes for a trivial action are ordinary classes with coefficients in $\\ocal(T_F)$. So the open parts over all $a$ form the product of $\\MCB(G,N_B)$ and $T_F$, with the same space over every $a$."
    },
    {
-    "lead": "Inverting and fixing the parameter commute.",
+    "lead": "Inverting before or after fixing $a$.",
     "words": "we may evaluate at $a$",
-    "text": "To invert $r_{\\mathbf 1}$ one adds a variable $v$ and the equation $v\\,r_{\\mathbf 1}=1$. To fix the parameter one adds equations that give each coordinate on $T_F$ its value at $a$. The order of these two steps does not matter. The isomorphism for the family is linear over $\\ocal(T_F)$, so it carries the equations for the parameter to the same equations on the other side. Therefore it gives an isomorphism for each $a$.",
+    "text": "The isomorphism for the family gives an isomorphism of the fibres over each $a$. It is linear over $\\ocal(T_F)$, so it carries the equations that fix the parameter at $a$ to the same equations on the other side. It does not matter whether $r_{\\mathbf 1}$ is inverted before or after the parameter is fixed.",
     "lean": {
      "name": "Coulomb.specialize_and_invert",
-     "says": "Let $A$ and $S$ be commutative algebras over a commutative ring $B$, and let $r\\in A$. Changing the base ring to $S$ and inverting $r$ gives isomorphic algebras in either order. The isomorphism is compatible with the maps from $A$.",
-     "differs": "Here $B=\\ocal(T_F)$ and $S=\\C$, on which a function acts by its value at $a$. The code supports this one step. The isomorphism for the whole family is not in it."
+     "says": "For a commutative algebra $A$ over a ring $B$ and $r\\in A$, changing the base ring and inverting $r$ give isomorphic algebras in either order.",
+     "differs": "Here $B=\\ocal(T_F)$, and the new base is $\\C$, on which a function acts by its value at $a$. The isomorphism for the family is not in Lean."
     },
     "originalWords": {
      "o3.3-3": "the space is independent of the deformation parameters"
@@ -1132,8 +1106,12 @@
   ],
   "rows": [
    {
+    "q": "Why is only the part over $Gr_G\\times\\{0\\}$ used?",
+    "html": "The functions on the family of all $\\MCB(G,N)_a$ are the classes supported over $Gr_G\\times\\{0\\}$ (<a class=\"ref\" href=\"#/2.5-2\">Definition 2.16</a>). Classes over the other parts belong to nonzero cocharacters of $T_F$ and are not in this ring. The isomorphism preserves supports, and $r_{\\mathbf 1}$ is supported over $Gr_G\\times\\{0\\}$, so the isomorphism restricts to the functions on the family."
+   },
+   {
     "q": "Why must no weight of $\\mathbf 1$ be negative?",
-    "html": "<a class=\"ref\" href=\"#/2.3-14\">Proposition 2.11</a> needs $r_{\\mathbf 1}$ to be the same function for $N$ and $N_B$. By <a class=\"ref\" href=\"#/2.3-7\">Proposition 2.8</a> a framing weight with a negative pairing would give a factor for $N$ that is missing for $N_B$. If a framing arrow pointed the other way, its weight $a/y$ would pair to $-1$. For one black point $r_{\\mathbf 1}$ would be $x(1-y/a)$. This is zero at $y=a$, so it has no inverse on the unframed space."
+    "html": "Otherwise $r_{\\mathbf 1}$ would have a factor that vanishes at some positions, so it could not be invertible on the unframed space. For example, a framing arrow in the opposite direction has the weight $a/y$, which pairs with $\\mathbf 1$ to $-1$. For one black point $r_{\\mathbf 1}$ would then be $x(1-y/a)$, which is zero at $y=a$."
    }
   ],
   "symbols": [
@@ -1150,7 +1128,7 @@
    {
     "symbol": "N_F",
     "id": "1-9",
-    "meaning": "The matrices for the framing arrows, with one column for each red point."
+    "meaning": "The representation of $G$ with one matrix of size $d_i\\times m_i$ for each framing arrow $[i]\\to(i)$."
    },
    {
     "symbol": "T_F",
@@ -1160,7 +1138,7 @@
    {
     "symbol": "Gr_G",
     "id": "2.1-1",
-    "meaning": "The affine Grassmannian $\\GK/\\GO$. Its points are gluings of two disks along the punctured disk, up to changes of trivialization on one disk."
+    "meaning": "The affine Grassmannian $\\GK/\\GO$. Its points are gluings of $G$-bundles on two disks along the punctured disk."
    },
    {
     "symbol": "r_{\\mathbf 1}",
@@ -1209,46 +1187,45 @@
   ]
  },
  "3.3-4": {
-  "topic": "floer",
+  "topic": "space",
   "points": [
    {
-    "lead": "Two operators for the same coweight.",
+    "lead": "Two operators for one coweight.",
     "words": "which depends on $a$",
-    "text": "The space without framing also has its own monopole operator, for the pair $(G,N_B)$. The restriction of $r_\\lambda$ can differ from it, because the framing weights can give factors that contain $a$ (<a class=\"ref\" href=\"#/2.3-7\">Proposition 2.8</a>). For one black and one red point the restriction of $r_{-1}$ is $x^{-1}(1-a/y)$, and the operator of the unframed pair is $x^{-1}$. If no entry of $\\lambda$ is negative, there are no such factors and the two operators agree.",
+    "text": "The unframed space has its own monopole operator for $\\lambda$, and the restriction of $r_\\lambda$ can differ from it by factors that contain $a$. For one black and one red point the restriction of $r_{-1}$ is $x^{-1}(1-a/y)$, while the operator of the pair $(G,N_B)$ is $x^{-1}$. The superpotential uses the restrictions.",
     "lean": {
      "name": "Coulomb.remove_matter",
-     "says": "Divide the weights into two groups. The formula for a monopole operator of a torus is the formula for the first group times $(1-w^{-1})^{\\max(0,-k)}$ for each weight $w$ of the second group, where $k$ is the pairing of $w$ with the cocharacter.",
-     "differs": "With the framing weights as the second group this compares the two operators in one term of the sum over the renumberings of $\\lambda$. The denominators, which are the same for both operators, are not part of this statement."
+     "says": "With two groups of weights, the formula for a torus is that of the first group times $(1-w^{-1})^{\\max(0,-k)}$ for each $w$ in the second, where $k$ is the pairing of $w$.",
+     "differs": "With the framing weights as second group this compares one term of the two operators. The denominators are not part of the statement."
     },
     "originalWords": {
      "o3.3-4": "restrictions of the monopole operators"
     }
    },
    {
-    "lead": "The quotient by the renumbering.",
+    "lead": "The quotient by $W$.",
     "words": "$(T^\\vee\\times T_O)/W$",
-    "text": "Over a point $y$ of $T_O$ the fibre of $T^\\vee\\times T_O$ is the torus $T^\\vee$. The group $W$ renumbers the black points of a vertex and moves $x$ and $y$ together. In $T_O$ the points of one vertex have different positions, so only the trivial renumbering fixes $y$. Hence $W$ acts freely and identifies the fibres over different numberings of the same positions. The quotient is smooth, with one copy of $T^\\vee$ over each point.",
+    "text": "Every fibre over $T_O/W$ is a full torus $T^\\vee$, because $W$ acts freely on $T_O$. The black points of one vertex have different positions there, so only the trivial renumbering fixes $y$. Dividing by $W$ therefore only identifies the fibres over different numberings of the same positions.",
     "lean": {
      "name": "Coulomb.weyl_free",
      "says": "If $y\\in T_O$ and a permutation of the black points inside each vertex does not change $y$, then the permutation is the identity.",
-     "differs": "This is the reason why the quotient has the same fibres. That the part of the Coulomb branch over $T_O/W$ is this quotient comes from Proposition 2.15, which is not proved in Lean."
+     "differs": "That the part of the Coulomb branch over $T_O/W$ is this quotient is Proposition 2.15, which is not proved in Lean."
     }
    },
    {
-    "lead": "What $ab(f)$ means at a point.",
+    "lead": "Values of $ab(f)$.",
     "words": "restricts there to $ab(f)$",
-    "text": "In general $ab(f)$ is a rational function of $x$ and $y$, with denominators that vanish only where two black points of one vertex meet. In $T_O$ this does not happen, so $ab(f)$ has a value at every point of $T^\\vee\\times T_O$, and this is the value of $f$. So the formulas for monopole operators become formulas for functions on this part of the Coulomb branch.",
+    "text": "Over $T_O$ the rational function $ab(f)$ has a value at every point, because its denominators vanish only where two black points of one vertex meet. So a formula for a monopole operator can be used there as a formula for a function on the space.",
     "lean": {
      "name": "Coulomb.IsAt",
-     "says": "Let $y\\in T_O$ and all $u\\ne0$. A point of the Coulomb branch has the coordinates $(u,y)$ if every function $f=P/Q$ takes there the value of $P/Q$ at $(u,y)$, whenever $Q$ is not zero at $(u,y)$.",
-     "differs": "Lean uses this as the definition of the coordinates of a point. Here $P$ and $Q$ are polynomials in $x$ and $y$, and $x$ is computed from the $u$ of <a class=\"ref\" href=\"#/3.3-7\">Definition 3.8</a>. The paper obtains the values from Proposition 2.15."
+     "says": "A point of the Coulomb branch has the coordinates $(u,y)$, with $y\\in T_O$ and all $u\\ne0$, if every function $f=P/Q$ takes there the value of $P/Q$ whenever $Q\\ne0$.",
+     "differs": "Lean uses this as the definition of the coordinates of a point and computes $x$ from $u$. The paper obtains the values from Proposition 2.15."
     },
     "originalWords": {
      "o3.3-5": "we can express its restriction to"
     }
    }
   ],
-  "rows": [],
   "symbols": [
    {
     "symbol": "T_O",
@@ -1307,13 +1284,13 @@
    },
    {
     "symbol": "G",
-    "id": "3.1-1",
+    "id": "1-9",
     "meaning": "The product of the groups $GL_{d_i}$, one for each vertex $i$."
    },
    {
-    "symbol": "\\mathcal W",
-    "id": "1.1.1-4",
-    "meaning": "The superpotential, which is the sum of the coordinates $u$."
+    "symbol": "e_{i,\\alpha}",
+    "id": "3.3-4",
+    "meaning": "The cocharacter of $T$ with entry $1$ at black point number $\\alpha$ of vertex $i$ and $0$ elsewhere."
    }
   ],
   "uses": [
@@ -1341,53 +1318,41 @@
    {
     "lead": "One term for each black point.",
     "words": "The restriction of the monopole operator",
-    "text": "Each term is $x_{i,\\alpha}^{-1}$ times a function of the positions. This function is zero where the black point meets a red point of its vertex or a black point at the tail of an arrow that ends at $i$. It has a pole where the point meets another black point of vertex $i$. Over $T_O$ no such points meet, so <a class=\"ref\" href=\"#/3.3-7\">Definition 3.8</a> can take the terms as new coordinates.",
+    "text": "Each term is $x_{i,\\alpha}^{-1}$ times a function of the positions. This function is zero where the point meets a red point of vertex $i$ or a black point at the tail of an arrow that ends at $(i)$. It has a pole where the point meets another black point of vertex $i$.",
     "lean": {
      "name": "Coulomb.VertexMonopoles",
-     "says": "For every vertex $i$ with $d_i\\ge1$, the image under $ab$ of the given element $r_i$ is the sum of the functions $u_{i,\\alpha}$ over the black points of vertex $i$.",
-     "differs": "This is the formula of the text, with the terms already named $u_{i,\\alpha}$. Lean takes the ring, the map $ab$ and the elements $r_i$ as given and does not construct them from K-theory."
+     "says": "For every vertex $i$ with $d_i\\ge1$, the image under $ab$ of the given element $r_i$ is the sum of the functions $u_{i,\\alpha}$ over the black points of $i$.",
+     "differs": "Lean takes the ring, the map $ab$ and the elements $r_i$ as given and does not construct them from K-theory."
     },
     "originalWords": {
      "o3.3-9": "can be written in the abelianized coordinates as"
     }
    },
    {
-    "lead": "A single entry $-1$.",
-    "words": "$-w_0\\omega_{i,1}^\\vee=-e_{i,d_i}$",
-    "text": "The formula for a monopole operator (<a class=\"ref\" href=\"#/2.3-7\">Proposition 2.8</a>) is a sum over all renumberings of the coweight. The renumberings of $-e_{i,d_i}$ are the coweights $-e_{i,\\alpha}$, whose only nonzero entry is $-1$ at black point number $\\alpha$ of vertex $i$. So the sum has one term for each black point of vertex $i$.",
-    "originalWords": {
-     "o3.3-6": "We also note that"
-    }
-   },
-   {
-    "lead": "These coweights are minuscule.",
-    "words": "$\\omega_{i,1}^\\vee=e_{i,1}$",
-    "text": "A root of $G$ is a ratio of the positions of two black points of one vertex. It pairs with a coweight to the difference of the two entries. The entries of $e_{i,1}$ are $0$ and $1$, those of $-e_{i,d_i}$ are $0$ and $-1$, so each difference is $-1$, $0$ or $1$. For such a coweight the orbit in $Gr_G$ is closed, and the monopole operator is defined (<a class=\"ref\" href=\"#/2.1-8\">Definition 2.3</a>).",
+    "lead": "A minuscule coweight.",
+    "words": "$-w_0\\varpi_{i,1}=-e_{i,d_i}$",
+    "text": "The coweight $-e_{i,d_i}$, whose renumberings $-e_{i,\\alpha}$ give the terms of the sum, is minuscule, because a root pairs with it to the difference of two entries, which is $-1$, $0$ or $1$. So its monopole operator is defined (<a class=\"ref\" href=\"#/2.1-8\">Definition 2.3</a>).",
     "lean": {
      "name": "Coulomb.IsMinuscule",
      "says": "A cocharacter is minuscule for a given set of roots if its pairing with every root is $-1$, $0$ or $1$.",
-     "differs": "This is the definition of the paper. That the orbit of a minuscule coweight is closed is not in Lean."
+     "differs": "This is the definition of the paper. That the orbit of such a coweight is closed is not in Lean."
     },
     "originalWords": {
+     "o3.3-6": "We also note that",
      "o3.3-7": "be the coweight of $G$"
     }
    }
   ],
   "rows": [
    {
-    "q": "Why is the entry $-1$ and not $1$?",
-    "html": "With $1$ the red points would not appear. A framing weight $y_{i,\\alpha}/a_{i,\\beta}$ pairs with $e_{i,\\alpha}$ to $1$, and only weights with a negative pairing give a factor in <a class=\"ref\" href=\"#/2.3-7\">Proposition 2.8</a>. With $-e_{i,\\alpha}$ the pairing is $-1$, and each red point of vertex $i$ gives the factor $1-a_{i,\\beta}/y_{i,\\alpha}$. The superpotential is made from these operators, and it has to depend on the red points."
+    "q": "Why does $\\mathcal W$ use the coweight $-e_{i,d_i}$ and not $e_{i,d_i}$?",
+    "html": "With $e_{i,d_i}$ the red points would not appear in $\\mathcal W$. A framing weight $y_{i,\\alpha}/a_{i,\\beta}$ pairs with $e_{i,\\alpha}$ to $1$, and only negative pairings give a factor (<a class=\"ref\" href=\"#/2.3-7\">Proposition 2.8</a>). With $-e_{i,\\alpha}$ the pairing is $-1$, so each red point of vertex $i$ gives the factor $1-a_{i,\\beta}/y_{i,\\alpha}$."
    }
   ],
   "symbols": [
    {
-    "symbol": "\\omega_{i,1}^\\vee",
-    "id": "3.3-5",
-    "meaning": "The coweight with entry $1$ at the first black point of vertex $i$ and $0$ elsewhere."
-   },
-   {
     "symbol": "w_0",
-    "id": "3.3-5",
+    "id": "2.3-9",
     "meaning": "The permutation that reverses the order of the black points of every vertex."
    },
    {
@@ -1437,13 +1402,13 @@
    },
    {
     "symbol": "G",
-    "id": "3.1-1",
+    "id": "1-9",
     "meaning": "The product of the groups $GL_{d_i}$, one for each vertex $i$."
    },
    {
-    "symbol": "Gr_G",
-    "id": "2.1-1",
-    "meaning": "The affine Grassmannian $\\GK/\\GO$. Its points are gluings of two disks along the punctured disk, up to changes of trivialization on one disk."
+    "symbol": "\\varpi_{i,1}",
+    "id": "3.3-5",
+    "meaning": "The coweight with entry $1$ at the first black point of vertex $i$ and $0$ elsewhere."
    }
   ],
   "uses": [
@@ -1461,13 +1426,13 @@
   "topic": "space",
   "points": [
    {
-    "lead": "Which arrows give a factor.",
+    "lead": "Arrows that end at the vertex.",
     "words": "pair negatively with",
-    "text": "The pairing of a weight with $-e_{i,\\alpha}$ is the exponent of $t$ that appears when $y_{i,\\alpha}$ is replaced by $t^{-1}y_{i,\\alpha}$. So a weight pairs to $-1$ if $y_{i,\\alpha}$ stands in its numerator, which happens for the arrows and framing arrows that end at $(i)$. An arrow that starts at $(i)$ has $y_{i,\\alpha}$ in the denominator of its weights. They pair to $1$ and give no factor.",
+    "text": "Only arrows that end at $(i)$ give factors. Their weights have $y_{i,\\alpha}$ in the numerator, so they pair with $-e_{i,\\alpha}$ to $-1$. An arrow that starts at $(i)$ has $y_{i,\\alpha}$ in the denominator of its weights, which therefore pair to $1$ and contribute nothing.",
     "lean": {
      "name": "Coulomb.vertex_numerator",
-     "says": "Let $y$ be the position of a black point. If weights $y/s$ pair to $-1$ and weights $s^{\\prime}/y$ pair to $1$, the formula for the monopole operator with the monomial $x^{-1}$ gives $x^{-1}$ times the product of the factors $1-s/y$.",
-     "differs": "Here $s$ runs over the points at the tails of incoming arrows and the red points of the vertex, and $s^{\\prime}$ over the points at the heads of outgoing arrows. Lean takes the pairings as given. The denominator is not in this statement."
+     "says": "If weights $y/s$ pair to $-1$ and weights $s'/y$ pair to $1$, the monopole formula with the monomial $x^{-1}$ is $x^{-1}$ times the product of all $1-s/y$.",
+     "differs": "Here $s$ runs over the tails of incoming arrows and the red points, and $s'$ over the heads of outgoing arrows. The denominator is not included."
     },
     "originalWords": {
      "o3.3-10": "The effect of deformation"
@@ -1476,29 +1441,25 @@
    {
     "lead": "The tangent weights of projective space.",
     "words": "projective space of lines",
-    "text": "A line near the coordinate line $\\C e_\\alpha$ is spanned by $e_\\alpha+\\sum_{\\beta\\ne\\alpha}s_\\beta e_\\beta$, so the numbers $s_\\beta$ are coordinates near this point. The torus multiplies $e_\\beta$ by $y_{i,\\beta}$. After division by $y_{i,\\alpha}$ the coefficient of $e_\\alpha$ is $1$ again, and $s_\\beta$ is multiplied by $y_{i,\\beta}/y_{i,\\alpha}$. A tangent weight $w$ gives the factor $1-w^{-1}$, here $1-y_{i,\\alpha}/y_{i,\\beta}$.",
+    "text": "Near the axis $\\C e_\\alpha$ the coordinates on the space of lines are the numbers $s_\\beta$ in $e_\\alpha+\\sum_{\\beta\\ne\\alpha}s_\\beta e_\\beta$. The torus multiplies $e_\\beta$ by $y_{i,\\beta}$ and $e_\\alpha$ by $y_{i,\\alpha}$, so it multiplies $s_\\beta$ by the quotient $y_{i,\\beta}/y_{i,\\alpha}$. These quotients are the tangent weights.",
     "lean": {
      "name": "Coulomb.glTangent",
      "says": "For a set $J$ of coordinates, the denominator for the subspace that they span is the product of $1-y_j/y_k$ over all $j\\in J$ and $k\\notin J$.",
-     "differs": "With $J=\\{\\alpha\\}$ this is the denominator of the formula. Lean defines the product, and the computation of the tangent space is not in it."
+     "differs": "With $J=\\{\\alpha\\}$ this is the denominator of the formula. The tangent space is not computed in Lean."
     }
    }
   ],
   "rows": [
    {
-    "q": "Why is the orbit the space of lines?",
-    "html": "Its points are the lattices $L$ with $L_0\\subset L\\subset t^{-1}L_0$ and $\\dim(L/L_0)=1$, where $L_0=\\C[[t]]^{d_i}$ (<a class=\"ref\" href=\"#/2.3-9\">Section 2.3</a>). Such a lattice is determined by the line $L/L_0$ in $t^{-1}L_0/L_0\\cong\\C^{d_i}$, and every line occurs. The cocharacter $-e_{i,\\alpha}$ multiplies the basis vector $e_\\alpha$ by $t^{-1}$, so it gives the line spanned by $e_\\alpha$."
-   },
-   {
-    "q": "What would change with an arrow from $(i)$ to itself?",
-    "html": "There would be more weights with a negative pairing. Such an arrow has the weights $y_{i,\\alpha}/y_{i,\\beta}$, and for $\\beta\\ne\\alpha$ they pair with $-e_{i,\\alpha}$ to $-1$. The new factors $1-y_{i,\\beta}/y_{i,\\alpha}$ in the numerator vanish at the same positions as the denominator, so the poles of the terms would cancel. The paper excludes such arrows."
+    "q": "Why is the orbit the space of lines in $\\C^{d_i}$?",
+    "html": "Its points are the lattices $L$ with $L_0\\subset L\\subset t^{-1}L_0$ and $\\dim(L/L_0)=1$ (<a class=\"ref\" href=\"#/2.3-9\">Section 2.3</a>). Such a lattice is determined by the line $L/L_0$ in $t^{-1}L_0/L_0\\cong\\C^{d_i}$, and every line occurs. The coweight $-e_{i,\\alpha}$ gives the axis spanned by $e_\\alpha$."
    }
   ],
   "symbols": [
    {
     "symbol": "N",
     "id": "3.1-1",
-    "meaning": "The representation of $G$ made of the matrices for all arrows, also those that come from the red points."
+    "meaning": "The representation of $G$ formed by the matrices for all arrows, including those from the framing vertices."
    },
    {
     "symbol": "e_{i,\\alpha}",
@@ -1523,7 +1484,7 @@
    {
     "symbol": "Gr_G",
     "id": "2.1-1",
-    "meaning": "The affine Grassmannian $\\GK/\\GO$. Its points are gluings of two disks along the punctured disk, up to changes of trivialization on one disk."
+    "meaning": "The affine Grassmannian $\\GK/\\GO$. Its points are gluings of $G$-bundles on two disks along the punctured disk."
    }
   ],
   "uses": [
@@ -1545,30 +1506,29 @@
   "topic": "disks",
   "points": [
    {
-    "lead": "Why the base is restricted to $T_O$.",
+    "lead": "Equivalence of $u$ and $x$ over $T_O$.",
     "words": "For $y\\in T_O$",
-    "text": "For a fixed base point $y$, each $u_{i,\\alpha}$ is $x_{i,\\alpha}^{-1}$ times factors that depend only on $y$. Over $T_O$ these factors are finite and nonzero, so $u$ and $x$ determine each other. Outside $T_O$ a black point meets a red or black point of its vertex, or a black point across an arrow. Then a factor of some $u_{i,\\alpha}$ is zero or infinite, and this $u_{i,\\alpha}$ does not determine $x_{i,\\alpha}$.",
+    "text": "Over $T_O$ the numbers $u_{i,\\alpha}$ and $x_{i,\\alpha}$ determine each other, because $u_{i,\\alpha}x_{i,\\alpha}=c$ with a finite and nonzero function $c$ of $y$. Outside $T_O$ this fails. Where a black point meets a red point of its vertex, for example, $c=0$, so $u_{i,\\alpha}=0$ for every value of $x_{i,\\alpha}$.",
     "lean": {
-     "name": "Coulomb.uRat",
-     "says": "For each black point, $u$ is the rational function given by $x^{-1}$ times the factors of the incoming arrows and of the red points of its vertex, divided by the factors of the other black points of its vertex.",
-     "differs": "The formula is the one in (12), for every quiver. Lean defines $u$ as a rational function of all $x$ and $y$, so the condition $y\\in T_O$ appears only when values are taken."
+     "name": "Coulomb.uCoordinateEquiv",
+     "says": "For every $y\\in T_O$ the map $x\\mapsto u$ is a bijection of the torus $(\\C^*)^n$, and the same formula gives its inverse.",
+     "differs": "This concerns one fibre, with $y$ fixed. That $u$ and $y$ together are coordinates on $T^\\vee\\times T_O$ is not in the statement."
     },
     "originalWords": {
      "o3.3-11": "For $y \\in T_O$"
     }
    },
    {
-    "lead": "Why $u$ is used in place of $x$.",
+    "lead": "The advantage of $u$ over $x$.",
     "words": "the fiberwise coordinate",
-    "text": "The coordinates $x$ also describe the fibres over $T_O$, but later formulas are simpler in $u$. The superpotential $\\mathcal W$ is the sum of all $u_{i,\\alpha}$, while in $x$ it in general also contains $y$. Along a disk transverse to the hyperplanes, $u$ has a simple zero where a black point meets a red point of its vertex, and a simple pole where two black points of one vertex meet (<a class=\"ref\" href=\"#/3.5-2\">Theorem 3.11</a>).",
+    "text": "In the coordinates $u$ both the superpotential and the condition on disks are simple. The superpotential $\\mathcal W$ is the sum of all $u_{i,\\alpha}$, while its formula in $x$ in general also contains $y$. Along a transverse disk $u$ has only simple zeros and simple poles, all at collisions (<a class=\"ref\" href=\"#/3.5-2\">Theorem 3.11</a>).",
     "lean": {
-     "says": "For every $y\\in T_O$ the map $x\\mapsto u$ is a bijection of the torus $(\\C^*)^n$, and the same formula gives its inverse.",
-     "differs": "This says that $u$ is a coordinate on each single fibre, with $y$ fixed. That $u$ and $y$ together are coordinates on $T^\\vee\\times T_O$, where $y$ varies too, is not in this statement.",
-     "name": "Coulomb.uCoordinateEquiv"
+     "name": "Coulomb.uRat",
+     "says": "For each black point the rational function $u$ is $x^{-1}$ times the factors of incoming arrows and red points, divided by those of the other black points of its vertex.",
+     "differs": "This is formula (12). Lean defines $u$ for all $x$ and $y$, so the condition $y\\in T_O$ enters only when values are taken."
     }
    }
   ],
-  "rows": [],
   "symbols": [
    {
     "symbol": "T_O",
@@ -1613,23 +1573,22 @@
    {
     "lead": "Two forms of the superpotential.",
     "words": "By definition",
-    "text": "As a sum of the $u_{i,\\alpha}$, the superpotential is a sum of coordinates, but these can have poles outside $T_O$. As a sum of monopole operators, $\\mathcal W$ is defined on the whole Coulomb branch. The main theorem needs both forms. The Lagrangians $\\mathcal T_c$ are described by the coordinates $u$ over $T_O$. But disks between them can leave this part, and the theorem is about the whole space with $\\mathcal W$ as a function on it.",
+    "text": "The main theorem needs $\\mathcal W$ both as a sum of coordinates and as a sum of monopole operators. The Lagrangians $\\mathcal T_c$ are described by the coordinates $u_{i,\\alpha}$ over $T_O$. But disks with boundary on them can leave the part over $T_O$. Outside it a single $u_{i,\\alpha}$ may have a pole, while monopole operators are regular everywhere.",
     "originalWords": {
      "o3.3-12": "The definition is arranged to ensure"
     }
    },
    {
-    "lead": "Outside $T_O$ the poles cancel.",
-    "words": "no zeros or poles on $T_O$",
-    "text": "Where two black points of one vertex meet, their functions $u_1$ and $u_2$ both have a pole. The sum at the vertex is a function on the whole Coulomb branch, so the poles must cancel. For two points without arrows and red points, <a class=\"ref\" href=\"#/3.2-7\">Section 3.2</a> writes the sum with the fraction $(x_1-x_2)/(y_1-y_2)$ and functions without poles. This fraction is the coordinate $g$ of the Coulomb branch (<a class=\"ref\" href=\"#/3.4-3\">Section 3.4</a>), so it has no pole.",
+    "lead": "The sum over one vertex.",
+    "words": "is invertible on $T_O$",
+    "text": "The sum of the $u_{i,\\alpha}$ over one vertex is regular also outside $T_O$. For two black points without arrows <a class=\"ref\" href=\"#/3.2-7\">Section 3.2</a> writes it with the fraction $(x_1-x_2)/(y_1-y_2)$ and functions without poles. This fraction is the coordinate $g$ of the Coulomb branch near a root hyperplane (<a class=\"ref\" href=\"#/3.4-3\">Section 3.4</a>).",
     "lean": {
      "name": "Coulomb.vertexSum_mem",
      "says": "For every vertex $i$ of every quiver, the sum of the functions $u_{i,\\alpha}$ over the black points of $i$ lies in the ring of functions of the unframed Coulomb branch.",
-     "differs": "The paper uses that the sum is a monopole operator. Lean defines the ring by conditions on rational functions and checks them: symmetry under $W$, and regularity away from the hyperplanes and near each one."
+     "differs": "The paper uses that the sum is a monopole operator. Lean checks the conditions by which it defines the ring."
     }
    }
   ],
-  "rows": [],
   "symbols": [
    {
     "symbol": "u_{i,\\alpha}",
@@ -1659,7 +1618,12 @@
    {
     "symbol": "\\mathcal T_c",
     "id": "1.2-1",
-    "meaning": "The Lagrangian of the configuration $c$: a product of rays, with each $y$ at the angle of its black point and each $u$ positive."
+    "meaning": "The Lagrangian of a configuration $c$: each $y$ has a fixed angle, and each $u$ is positive."
+   },
+   {
+    "symbol": "\\varpi_{i,1}",
+    "id": "3.3-5",
+    "meaning": "The coweight with entry $1$ at the first black point of vertex $i$ and $0$ elsewhere."
    }
   ],
   "uses": [
@@ -1681,13 +1645,13 @@
   "topic": "gradings",
   "points": [
    {
-    "lead": "The product of all $x_{i,\\alpha}$ has no zeros.",
+    "lead": "A function without zeros.",
     "words": "The restriction of $r_{\\mathbf 1}$",
-    "text": "By <a class=\"ref\" href=\"#/3.3-2\">Proposition 3.6</a> the Coulomb branch is the part of the framed space where $r_{\\mathbf 1}\\ne0$. So the product of all $x_{i,\\alpha}$ extends to it as a function without zeros. A single $x_{i,\\alpha}$ need not have this property. In <a class=\"ref\" href=\"#/3.2-3\">Example 3.2</a> an arrow joins two black points. The $x$ of the point at the head can be zero, and the other $x$ then has a pole. Their product is $z^{-1}$ with $z\\in\\C^*$.",
+    "text": "The product of all $x_{i,\\alpha}$ extends to the whole Coulomb branch without zeros, because this space is the part $r_{\\mathbf 1}\\ne0$ of the framed one (<a class=\"ref\" href=\"#/3.3-2\">Proposition 3.6</a>). A single $x_{i,\\alpha}$ can vanish. In <a class=\"ref\" href=\"#/3.2-3\">Example 3.2</a> the function $x_1=p$ is zero on a component of the fibre over $y_1=y_2$, while $x_1x_2=z^{-1}$ has no zeros.",
     "lean": {
      "name": "Coulomb.CentralMonopole",
      "says": "The image under $ab$ of the given element $r$ is the product of all $x_{i,\\alpha}$, with one factor for each black point.",
-     "differs": "This is the formula of the proposition. Lean takes the ring, the map $ab$ and the element $r$ as given and does not construct them from K-theory."
+     "differs": "Lean takes the ring, the map $ab$ and the element $r$ as given and does not construct them from K-theory."
     },
     "originalWords": {
      "o3.3-13": "can be written in the abelianized coordinates as"
@@ -1696,8 +1660,8 @@
   ],
   "rows": [
    {
-    "q": "Why does the paper need a function without zeros?",
-    "html": "Such a function makes a whole number of turns around $0$ along every closed path. Wrapping turns the ends of the rays of $\\mathcal T_c$. An intersection point of $\\mathcal T_c$ with its wrapped version gives a closed path, which follows the wrapping to the point and returns inside $\\mathcal T_c$. The turns of $r_{\\mathbf 1}$ along this path, corrected by the turns of the positions, define the grading by $q$ (<a class=\"ref\" href=\"#/6-2\">Section 6</a>). For one black and one red point, half the turns of $y$ are added."
+    "q": "What is the function $r_{\\mathbf 1}$ used for?",
+    "html": "It gives the $q$-grading (<a class=\"ref\" href=\"#/6-2\">Section 6</a>). A function without zeros makes a whole number of turns around $0$ along every closed path, and each intersection point of a wrapped $\\mathcal T_c$ with $\\mathcal T_c$ gives such a path. The number of turns of $r_{\\mathbf 1}$, corrected by the turns of the positions $y$, is the $q$-degree of the point. The cohomological degree of all these points is $0$."
    }
   ],
   "symbols": [
@@ -1739,7 +1703,7 @@
    {
     "symbol": "\\mathcal T_c",
     "id": "1.2-1",
-    "meaning": "The Lagrangian of the configuration $c$: a product of rays, with each $y$ at the angle of its black point and each $u$ positive."
+    "meaning": "The Lagrangian of a configuration $c$: each $y$ has a fixed angle, and each $u$ is positive."
    }
   ],
   "uses": [
@@ -1753,43 +1717,27 @@
   "topic": "space",
   "points": [
    {
-    "lead": "Why the orbit is a point.",
-    "words": "The orbit of $\\mathbf 1$ is a point",
-    "text": "A point of $Gr_G$ can be described as a lattice $gL_0$, where $L_0$ is the sum of the $\\C[[t]]^{d_i}$ and $g$ is an invertible matrix over $\\C((t))$. The cocharacter $\\mathbf 1$ gives the lattice $tL_0$. Its orbit consists of all lattices $g(tL_0)$ with $g$ invertible over $\\C[[t]]$. Such a $g$ maps $L_0$ onto itself and commutes with multiplication by $t$. So $g(tL_0)=tL_0$, and the orbit has only one point.",
+    "lead": "The lattice of $\\mathbf 1$.",
+    "words": "the orbit of $\\mathbf 1$ is a point",
+    "text": "In terms of lattices, $\\mathbf 1$ gives the lattice $tL_0$, where $L_0$ is the sum of all $\\C[[t]]^{d_i}$. Every $g\\in G(\\ocal)$ commutes with $t$ and maps $L_0$ onto itself, so $g(tL_0)=tL_0$ and the orbit is this one point. A point has no tangent directions, so the denominator is $1$.",
     "lean": {
-     "name": "Coulomb.pairing",
-     "says": "The pairing of a character $\\prod_j y_j^{m_j}$ with a cocharacter that has the entries $b_j$ is $\\sum_j m_jb_j$.",
-     "differs": "By this formula every root $y_{i,\\alpha}/y_{i,\\beta}$ pairs with $\\mathbf 1$ to $1-1=0$. A cocharacter is central exactly if it pairs to $0$ with every root. The affine Grassmannian and the argument with lattices are not in Lean."
+     "name": "Coulomb.abelianizedMonopole",
+     "says": "The right-hand side of Proposition 2.8 as a finite sum over fixed points: the operator of the torus times the character of a bundle, divided by the factors of the tangent weights.",
+     "differs": "With one fixed point, no tangent weights and the trivial bundle, one monomial with its numerator remains. The affine Grassmannian is not in Lean."
     },
     "originalWords": {
      "o3.3-14": "is a point"
     }
    },
    {
-    "lead": "Why the numerator is one.",
+    "lead": "No factor from the red points.",
     "words": "no weight of $N$ pairs negatively",
-    "text": "In <a class=\"ref\" href=\"#/2.3-7\">Proposition 2.8</a> the factors of the numerator come from matrix entries that get a pole at $t=0$ when $t^\\lambda$ acts on them. For $\\lambda=\\mathbf 1$ the matrices of $N_B$ stay the same, and those of $N_F$ are multiplied by $t$. No pole appears, so there is no factor. The red points enter the formula only through factors of the framing weights, so the formula for $r_{\\mathbf 1}$ does not contain them.",
+    "text": "The formula for $r_{\\mathbf 1}$ does not contain the red points, although $r_{\\mathbf 1}$ is an operator of the framed space. A weight gives a factor only if its pairing is negative, and the framing weights $y_{i,\\alpha}/a_{i,\\beta}$ pair with $\\mathbf 1$ to $1$, while the weights of the arrows pair to $0$.",
     "lean": {
      "name": "Coulomb.positive_monopole",
      "says": "If no weight has a negative pairing with the cocharacter, then the formula for the monopole operator of a torus is the monomial in $x$ alone.",
-     "differs": "This is the step about the numerator, for any list of weights. That the orbit of $\\mathbf 1$ in $Gr_G$ is a point, which gives the single term and the denominator $1$, is not in this statement."
+     "differs": "This is the step about the numerator, for any list of weights. That the orbit of $\\mathbf 1$ is a point is not in the statement."
     }
-   },
-   {
-    "lead": "Why there is one term.",
-    "words": "one term without factors",
-    "text": "The sum in <a class=\"ref\" href=\"#/2.3-7\">Proposition 2.8</a> runs over the renumberings of the cocharacter. All entries of $\\mathbf 1$ are equal, so every renumbering gives $\\mathbf 1$ again. The denominator is a product over the tangent directions of the orbit. A point has no tangent directions, so this product is empty and equal to $1$.",
-    "lean": {
-     "name": "Coulomb.abelianizedMonopole",
-     "says": "Lean defines the right-hand side of Proposition 2.8 as a finite sum over the fixed points in the orbit. Each term is the monopole operator of the torus, times the character of a vector bundle at that point, divided by the factors of the tangent weights.",
-     "differs": "Lean allows any vector bundle on the orbit. For $r_{\\mathbf 1}$ the bundle is trivial and its character is $1$, so with one fixed point and no tangent weights a single monomial with its numerator remains. The affine Grassmannian is not in Lean."
-    }
-   }
-  ],
-  "rows": [
-   {
-    "q": "Is $r_{-\\mathbf 1}$ the inverse of $r_{\\mathbf 1}$?",
-    "html": "In general it is not, because of the red points. The framing weights pair with $-\\mathbf 1$ to $-1$, so $ab(r_{-\\mathbf 1})$ is $\\prod_{i,\\alpha}x_{i,\\alpha}^{-1}$ times the product of all factors $1-a_{i,\\beta}/y_{i,\\alpha}$. On $\\MCB(\\Gamma,\\vec d)$ the operator $r_{\\mathbf 1}$ has an inverse. But $r_{-\\mathbf 1}$ is zero where a black point meets a red point of its vertex, and the inverse of $r_{\\mathbf 1}$ has no zeros."
    }
   ],
   "symbols": [
@@ -1801,27 +1749,7 @@
    {
     "symbol": "N",
     "id": "3.1-1",
-    "meaning": "The representation of $G$ made of the matrices for all arrows, also those that come from the red points."
-   },
-   {
-    "symbol": "N_B",
-    "id": "1-9",
-    "meaning": "The matrices for the arrows of the quiver $\\Gamma$."
-   },
-   {
-    "symbol": "N_F",
-    "id": "1-9",
-    "meaning": "The matrices for the framing arrows, with one column for each red point."
-   },
-   {
-    "symbol": "\\lambda",
-    "id": "2.1-1",
-    "meaning": "A coweight, that is, a homomorphism $\\C^*\\to T$. For $GL_d$ it is a vector of $d$ integers."
-   },
-   {
-    "symbol": "Gr_G",
-    "id": "2.1-1",
-    "meaning": "The affine Grassmannian $\\GK/\\GO$. Its points are gluings of two disks along the punctured disk, up to changes of trivialization on one disk."
+    "meaning": "The representation of $G$ formed by the matrices for all arrows, including those from the framing vertices."
    },
    {
     "symbol": "r_{\\mathbf 1}",
@@ -1844,28 +1772,23 @@
   "topic": "space",
   "points": [
    {
-    "lead": "A numbering of the black points.",
+    "lead": "Numbered black points.",
     "words": "Points of the pull-back are pairs $(m,y)$",
-    "text": "A point $m$ of the Coulomb branch gives the positions of its black points only without numbers, and a point $y\\in T$ gives positions with numbers. So a point $(m,y)$ of the pull-back is a point $m$ with a numbering of its black points. The numbering is needed because the coordinates $x_{i,\\alpha}$ and equations such as $y_{i,1}=y_{i,2}$ use the numbers. If the black points of each vertex have different positions, $|W|$ points lie over $m$.",
+    "text": "A point $(m,y)$ of the pull-back is a point $m$ of the Coulomb branch together with a numbering of its black points. The numbering is needed because the coordinates $x_{i,\\alpha}$ and equations such as $y_{i,1}=y_{i,2}$ refer to numbered points. If the black points of each vertex are all different, $m$ has $|W|$ numberings.",
     "lean": {
      "name": "Coulomb.weyl_free_off_roots",
      "says": "If the black points of each vertex have different positions, then only the trivial element of $W$ leaves all positions $y$ unchanged.",
-     "differs": "This is the reason why different numberings give different points $(m,y)$ over such a point $m$. The space of pairs $(m,y)$ is not defined in this code."
+     "differs": "This is why different numberings give different points $(m,y)$ over such an $m$. The space of pairs is not defined in this code."
     },
     "originalWords": {
      "o3.4-1": "we consider the $W$-fold cover"
     }
-   },
-   {
-    "lead": "The unframed space as an open part.",
-    "words": "is the open subset",
-    "text": "The isomorphism of <a class=\"ref\" href=\"#/3.3-2\">Proposition 3.6</a> commutes with the maps to $T/W$. So a point of $\\MCB(\\Gamma,\\vec d)$ and its image in the framed space have the same black points, and a numbering for one is a numbering for the other. A description of the framed space with numbered points therefore also describes the unframed space, after the points with $r_{\\mathbf 1}=0$ are left out."
    }
   ],
   "rows": [
    {
-    "q": "What happens where two black points of one vertex coincide?",
-    "html": "There are fewer than $|W|$ points over $m$, because exchanging the numbers of the two points does not change $y$. For two black points of one vertex put $z=y_1-y_2$. Exchanging the numbers changes $z$ to $-z$ and leaves $y_1+y_2$ as it is. So near $z=0$ the map $T\\to T/W$ looks like $z\\mapsto z^2$ in the variable $z$. The pull-back is therefore a covering with $|W|$ sheets only away from such positions."
+    "q": "How many points lie over $m$ where two black points of one vertex coincide?",
+    "html": "Fewer than $|W|$, because exchanging the numbers of these two points does not change $y$. The pull-back is ramified there. In the coordinate $s=\\frac12(y_1-y_2)$ the exchange is $s\\mapsto-s$, so near $s=0$ the map $T\\to T/W$ looks like $s\\mapsto s^2$."
    }
   ],
   "symbols": [
@@ -1922,28 +1845,27 @@
    {
     "lead": "Three products for two divisors.",
     "words": "internal matter and framing matter hyperplanes",
-    "text": "The three kinds of hyperplanes belong to two divisors in the Coulomb branch. The matter divisor lies over the zeros of $\\Delta_I$ and $\\Delta_F$, the root divisor over those of $\\Delta_R$. In the count of disks, each meeting with the matter divisor gives a factor $\\eta$, and each meeting with the root divisor a factor $\\hbar$ (<a class=\"ref\" href=\"#/1.2-4\">Section 1.2</a>). The product $\\Delta_F$ is separate because only it contains red points.",
+    "text": "The internal and the framing hyperplanes together give the matter divisor, and the root hyperplanes give the root divisor. The distinction matters for the count of disks, where each intersection with the matter divisor gives a factor $\\eta$ and each intersection with the root divisor a factor $\\hbar$ (<a class=\"ref\" href=\"#/1.2-4\">Section 1.2</a>).",
     "lean": {
      "name": "Coulomb.matterFn",
-     "says": "At a point of a disk, take for each vertex the polynomial whose roots are its black points. The function is the product of the values of these polynomials at the red points of their vertices and of their resultants for all arrows.",
-     "differs": "A resultant is the product of all differences between the roots of two polynomials. So this is $\\Delta_I\\Delta_F$ up to sign, taken along a disk. Lean puts the two products into one function, since both belong to the matter divisor."
+     "says": "At each point of a disk, take for each vertex the polynomial whose roots are its black points. The function multiplies their values at the red points and their resultants for all arrows.",
+     "differs": "A resultant is the product of all differences of roots, so up to sign this is $\\Delta_I\\Delta_F$ along a disk."
     }
    },
    {
-    "lead": "Each root hyperplane is counted twice.",
+    "lead": "A simple zero on $T/W$.",
     "words": "are the zero sets of",
-    "text": "The product $\\Delta_R$ contains each pair of black points in both orders. For two points it is $(y_1-y_2)(y_2-y_1)=-(y_1-y_2)^2$. This function does not change when the points are renumbered, so it is a function on $T/W$. In the coordinates $e_1=y_1+y_2$ and $e_2=y_1y_2$ of $T/W$ it equals $4e_2-e_1^2$. Its derivative in $e_2$ is $4$, so on $T/W$ it has only a simple zero along the image of the hyperplane.",
+    "text": "On $T/W$ the function $\\Delta_R$ has only a simple zero along the image of a root hyperplane, although it contains each difference twice. For two black points it is $-(y_1-y_2)^2=4e_2-e_1^2$ in the coordinates $e_1=y_1+y_2$ and $e_2=y_1y_2$ of $T/W$, and its derivative in $e_2$ is $4$.",
     "lean": {
      "name": "Coulomb.rootFn",
-     "says": "At each point of a disk, take for every vertex the polynomial whose roots are the positions of its black points. The function is the product of the discriminants of these polynomials.",
-     "differs": "The discriminant contains $(y_{i,\\alpha}-y_{i,\\alpha^{\\prime}})^2$ once for each pair, so the function is $\\Delta_R$ up to sign, taken along a disk. Lean uses the unordered positions, for which no numbering is needed."
+     "says": "At each point of a disk, the product of the discriminants of the polynomials whose roots are the black points of the vertices.",
+     "differs": "Up to sign this is $\\Delta_R$ along a disk. The discriminant needs no numbering of the black points."
     },
     "originalWords": {
      "o3.4-3": "Root Hyperplane"
     }
    }
   ],
-  "rows": [],
   "symbols": [
    {
     "symbol": "T",
@@ -2002,36 +1924,30 @@
   "topic": "space",
   "points": [
    {
-    "lead": "Two black points of one vertex.",
-    "words": "$x_{i,\\alpha},x_{i,\\alpha'}\\in\\C^*$ and $g\\in\\C$",
-    "text": "Over $T_O$ the fibre is $T^\\vee=(\\C^*)^n$, where $n$ is the number of all black points. On the root hyperplane the equation for $g$ becomes $0=x_{i,\\alpha}-x_{i,\\alpha^{\\prime}}$. So the two coordinates $x$ are equal and one of them is lost, while $g$ is now free and may be any complex number. One factor $\\C^*$ is replaced by $\\C$. The fibre changes, but it has no singular point.",
-    "lean": {
-     "name": "Coulomb.Wall.gens",
-     "says": "At a root hyperplane of the black points $k$ and $l$ the generators are all $x^{\\pm1}$ and $(x_k/x_l-1)/(y_k/y_l-1)$. At the hyperplane of an arrow they include $p$, $q$ and $z^{\\pm1}$ of Example 3.2.",
-     "differs": "The fraction equals $g\\,y_l/x_l$, so it can replace $g$. Lean has these generators for the root and internal hyperplanes. The framing hyperplanes are not included, because Lean describes the space without framing."
-    },
-    "originalWords": {
-     "o3.4-2": "we have fiber $T^\\vee$"
-    }
-   },
-   {
-    "lead": "Two components over a matter hyperplane.",
+    "lead": "Two components over an internal hyperplane.",
     "words": "$p,q\\in\\C$ and $z\\in\\C^*$",
-    "text": "On an internal hyperplane $pqz=0$ and $z\\ne0$, so $p=0$ or $q=0$. The fibre has two components that cross where $p=q=0$. By the definitions of $p$, $q$ and $z$ we have $pz=x_{i,\\alpha}^{-1}$ and $qz=x_{j,\\beta}^{-1}(1-y_{i,\\alpha}/y_{j,\\beta})$. Up to factors without zeros over $V$, these are $u_{i,\\alpha}$ and $u_{j,\\beta}$. So a disk that passes through one component away from the crossing has a zero of exactly one of these two coordinates.",
+    "text": "On an internal hyperplane the fibre has the components $p=0$ and $q=0$, and on each of them one coordinate $u$ vanishes. By <a class=\"ref\" href=\"#/3.2-3\">Example 3.2</a>, $pz=x_{i,\\alpha}^{-1}$ and $qz=x_{j,\\beta}^{-1}(1-y_{i,\\alpha}/y_{j,\\beta})$ off the hyperplane. Up to factors without zeros over $V$ these are $u_{i,\\alpha}$ and $u_{j,\\beta}$, so $u_{i,\\alpha}$ vanishes where $p=0$ and $u_{j,\\beta}$ where $q=0$.",
     "lean": {
      "name": "Coulomb.Wall.localRing",
-     "says": "For one root or internal hyperplane, Lean defines a ring. It is generated by the generators in `Coulomb.Wall.gens`, by all $y^{\\pm1}$, and by the inverses of the equations of all other root and internal hyperplanes.",
-     "differs": "This is the ring of functions of the space without framing over the positions that lie on no other root or internal hyperplane. The set $V$ also excludes the framing hyperplanes. The coordinates at a framing hyperplane are not in Lean."
+     "says": "For one root or internal hyperplane, the ring generated by its generators in `Coulomb.Wall.gens`, all $y^{\\pm1}$ and the inverses of the equations of the other such hyperplanes.",
+     "differs": "This describes the space without framing. Framing hyperplanes have no chart in Lean and are not removed."
     },
     "originalWords": {
      "o3.4-3": "Internal matter hyperplane)"
     }
-   }
-  ],
-  "rows": [
+   },
    {
-    "q": "Is the space itself singular where $p=q=0$?",
-    "html": "No, only the fibre is. At an internal hyperplane the equation $pqz=1-y_{i,\\alpha}/y_{j,\\beta}$ can be solved for $y_{i,\\alpha}$. So $p$, $q$, $z$, $y_{j,\\beta}$ and the coordinates of the other black points are free coordinates on the space near this point. At a framing hyperplane the equation can be solved for $y_{i,\\alpha}$ in the same way. The map to $T$ has a critical point there, as $pq$ has at the origin."
+    "lead": "A change of the fibre at a root hyperplane.",
+    "words": "$x_{i,\\alpha},x_{i,\\alpha'}\\in\\C^*$ and $g\\in\\C$",
+    "text": "At a root hyperplane one factor $\\C^*$ of the fibre is replaced by $\\C$. The equation for $g$ becomes $0=x_{i,\\alpha}-x_{i,\\alpha'}$, so the two coordinates $x$ agree and $g$ can be any complex number. Unlike a fibre over a matter hyperplane, this one has no singular point.",
+    "lean": {
+     "name": "Coulomb.Wall.gens",
+     "says": "At a root hyperplane of the black points $k$ and $l$ the generators are all $x^{\\pm1}$ and $(x_k/x_l-1)/(y_k/y_l-1)$. At an arrow they include $p$, $q$ and $z^{\\pm1}$ of Example 3.2.",
+     "differs": "The fraction equals $g\\,y_l/x_l$, so it can replace $g$. Lean has no framing hyperplanes, since it treats the space without framing."
+    },
+    "originalWords": {
+     "o3.4-2": "we have fiber $T^\\vee$"
+    }
    }
   ],
   "symbols": [
@@ -2079,6 +1995,26 @@
     "symbol": "\\widetilde H",
     "id": "3.4-3",
     "meaning": "The one hyperplane that $V$ may meet."
+   },
+   {
+    "symbol": "g",
+    "id": "3.4-3",
+    "meaning": "The quotient of the differences of $x$ and of $y$ for two black points of one vertex."
+   },
+   {
+    "symbol": "p",
+    "id": "3.4-3",
+    "meaning": "A coordinate near a matter hyperplane: $x_{j,\\beta}$ for an arrow $(i)\\to(j)$, and $x_{i,\\alpha}$ for a red point."
+   },
+   {
+    "symbol": "q",
+    "id": "3.4-3",
+    "meaning": "The second coordinate near a matter hyperplane. The product $pq$ vanishes on the hyperplane."
+   },
+   {
+    "symbol": "z",
+    "id": "3.4-3",
+    "meaning": "The coordinate $(x_{i,\\alpha}x_{j,\\beta})^{-1}$ near an internal matter hyperplane, which is never zero."
    }
   ],
   "uses": [
@@ -2102,28 +2038,27 @@
    {
     "lead": "Where the framing has no effect.",
     "words": "is invertible away from the framing hyperplanes",
-    "text": "The right-hand side of the formula is zero only where a black point meets a red point of its vertex. Everywhere else $r_{-\\mathbf 1}$ divided by this function is an inverse of $r_{\\mathbf 1}$. By <a class=\"ref\" href=\"#/3.3-2\">Proposition 3.6</a> the framed and the unframed space agree where $r_{\\mathbf 1}\\ne0$. In the first two charts no black point meets a red point of its vertex, so these charts can be computed without the framing.",
+    "text": "The framed and the unframed space agree wherever no black point meets a red point of its vertex. There $r_{\\mathbf 1}$ has an inverse, namely $r_{-\\mathbf 1}$ divided by the right-hand side of the formula, and the unframed space is the part $r_{\\mathbf 1}\\ne0$ (<a class=\"ref\" href=\"#/3.3-2\">Proposition 3.6</a>). So the first two charts can be computed without the framing.",
     "lean": {
      "name": "Coulomb.central_product",
-     "says": "Take the monopole formula with the monomial $x^{-1}$, where $x\\ne0$, and with weights $y_k/a_k$ that all pair to $-1$. Multiplied by $x$ it is the product of the factors $1-a_k/y_k$.",
-     "differs": "With $x$ the product of all $x_{i,\\alpha}$ this is the displayed formula, where $k$ numbers the pairs of a black point and a red point of its vertex. The conclusion about the two spaces needs Proposition 3.6 and is not in this statement."
+     "says": "If $x\\ne0$ and all weights $y_k/a_k$ pair to $-1$, then $x$ times the monopole formula with the monomial $x^{-1}$ is the product of all $1-a_k/y_k$.",
+     "differs": "With $x=\\prod x_{i,\\alpha}$ this is the displayed formula. The conclusion about the two spaces needs Proposition 3.6."
     }
    },
    {
-    "lead": "Why Proposition 3.10 excludes the framing hyperplanes.",
+    "lead": "The unframed fibre at a red point.",
     "words": "the subset $p\\ne0$",
-    "text": "On the unframed space a black point may meet a red point, and the fibre there is the same torus $T^\\vee$ with the coordinates $x$. But the coordinate $u_{i,\\alpha}$ contains the factor $1-a_{i,\\beta}/y_{i,\\alpha}$, so at such a position it is zero for every $x$. So $u$ is no longer a coordinate on this fibre. <a class=\"ref\" href=\"#/3.4-5\">Proposition 3.10</a> uses both $x$ and $u$ and therefore removes all three kinds of hyperplanes.",
+    "text": "Where a black point meets a red point, the fibre of the unframed space is an ordinary torus $T^\\vee$, and only the coordinate $u_{i,\\alpha}$ degenerates. Since $u_{i,\\alpha}$ contains the factor $1-a_{i,\\beta}/y_{i,\\alpha}$, it is zero on this whole fibre. This is why $T_O$, where $u$ is a coordinate, excludes the framing hyperplanes too.",
     "originalWords": {
      "o3.4-4": "the three kinds of hyperplane divisors removed"
     }
    },
    {
-    "lead": "The rescaled coordinate $g$.",
+    "lead": "Symmetry of the rescaled coordinate $g$.",
     "words": "with $g$ rescaled",
-    "text": "Number the two black points $1$ and $2$. The coordinate in (11a) is the quotient $g_\\alpha$ of $x_1/x_2-1$ by $y_1/y_2-1$, and $g$ is the quotient of $x_1-x_2$ by $y_1-y_2$. So $g=g_\\alpha\\,x_2/y_2$. Since $x_2$ and $y_2$ are never zero, either $g$ or $g_\\alpha$ can serve as the coordinate. The advantage of $g$ is that it does not change when the two points exchange their numbers."
+    "text": "The coordinate of <a class=\"ref\" href=\"#/2.4-4\">Section 2.4</a>, $g_\\alpha=(x_1/x_2-1)/(y_1/y_2-1)$, changes when the two black points exchange their numbers. The rescaled $g=g_\\alpha x_2/y_2=(x_1-x_2)/(y_1-y_2)$ does not change. Since $x_2/y_2$ is invertible, both describe the same space."
    }
   ],
-  "rows": [],
   "symbols": [
    {
     "symbol": "r_{\\mathbf 1}",
@@ -2163,7 +2098,7 @@
    {
     "symbol": "g",
     "id": "3.4-3",
-    "meaning": "The extra coordinate for two black points of one vertex: the difference of their $x$ divided by the difference of their $y$."
+    "meaning": "The quotient of the differences of $x$ and of $y$ for two black points of one vertex."
    }
   ],
   "uses": [
@@ -2186,31 +2121,31 @@
   ]
  },
  "3.4-5": {
-  "topic": "floer",
+  "topic": "space",
   "points": [
    {
     "lead": "The same ring in two sets of coordinates.",
     "words": "the ring of global functions",
-    "text": "The coordinates $x$ come from the K-theory that defines the Coulomb branch, and the coordinates $u$ are used to count disks. Over $T_O$ all functions can be written in $x$ and $y$ or in $u$ and $y$, because $u_{i,\\alpha}x_{i,\\alpha}$ is an invertible function of $y$. So a map from a disk to this space is a list of holomorphic functions $u_{i,\\alpha}$ without zeros, together with positions $y$ that lie on no hyperplane.",
+    "text": "Over $T_O$ the coordinates $u$ describe the space as well as the coordinates $x$, because each $u_{i,\\alpha}x_{i,\\alpha}$ is an invertible function of $y$. So a holomorphic map from a disk to this space is a list of holomorphic functions $u_{i,\\alpha}$ without zeros, together with positions $y$ that lie on no hyperplane.",
     "lean": {
      "name": "Coulomb.OpenChartPresentation",
-     "says": "Invert the equations of all hyperplanes in the ring of the framed space. The resulting ring contains the inverse of $\\prod x_{i,\\alpha}$. It equals the ring generated over the functions of $y$ by all $x^{\\pm1}$, and the one generated by all $u^{\\pm1}$.",
-     "differs": "This is the statement of the proposition about the rings. Lean takes the ring of the framed space as given, as a ring of rational functions, and does not construct the variety."
+     "says": "With the equations of all hyperplanes inverted, the framed ring equals the ring generated over the functions of $y$ by all $x^{\\pm1}$, and also the one generated by all $u^{\\pm1}$.",
+     "differs": "Lean takes the framed ring as given, as a ring of rational functions, and does not construct the variety."
     },
     "originalWords": {
      "o3.4-5": "has ring of global functions given by"
     }
    },
    {
-    "lead": "Why the inverses appear.",
-    "words": "is an affine variety",
-    "text": "If the zero set of a function $f$ is removed from an affine variety, the rest is again affine. It is the closed subset $vf=1$ of the product with a line, where $v$ is a new coordinate. The new functions are generated by the old ones and $v=1/f$. Here $T_O$ is the part of $T$ where $\\Delta_R\\Delta_I\\Delta_F$ is not zero, so the inverses of the three products are added."
+    "lead": "The inverses of the three products.",
+    "words": "It is an affine variety",
+    "text": "The inverses appear because $T_O$ is the torus $T$ without the zeros of $f=\\Delta_R\\Delta_I\\Delta_F$. An affine variety without the zeros of a function $f$ is again affine: it is the set $vf=1$ with a new coordinate $v$, so $v=1/f$ is added to the functions."
    }
   ],
   "rows": [
    {
     "q": "What is the description by $u$ used for?",
-    "html": "It is used in the first stage of the proof of the main theorem (<a class=\"ref\" href=\"#/5.4-1\">Section 5.4</a>), where only disks that meet no hyperplane are counted. Along such a disk the black points of a vertex never meet, so they can be numbered continuously, and the disk lifts to this space. In $u$ and $y$ the lift is a list of maps to cylinders. So the disks with three corners that a product counts can be studied in each cylinder separately."
+    "html": "It is used for $\\hbar=\\eta=0$ (<a class=\"ref\" href=\"#/5.4-1\">Section 5.4</a>), where only disks that meet no hyperplane are counted. Along such a disk the black points of a vertex never meet, so they can be numbered. In the coordinates $u$ and $y$ the disk is then a list of maps to cylinders, and each cylinder can be treated separately. This needs the coordinates only, and not the ring of functions."
    }
   ],
   "symbols": [
@@ -2285,28 +2220,20 @@
   "topic": "space",
   "points": [
    {
-    "lead": "Why the two rings are equal.",
+    "lead": "Equality of the two rings.",
     "words": "The rings are equal",
-    "text": "The function $c=u_{i,\\alpha}x_{i,\\alpha}$ is a product of factors such as $1-a_{i,\\beta}/y=(y-a_{i,\\beta})/y$, with $y=y_{i,\\alpha}$, and of inverses of such factors. The difference in each factor divides one of the three products. For example, $\\Delta_F=(y-a_{i,\\beta})D$, where $D$ is the product of the other differences, so $D\\,\\Delta_F^{-1}$ is the inverse of $y-a_{i,\\beta}$. So $c$ and $c^{-1}$ lie in both rings. Since $u=c\\,x^{-1}$ and $x=c\\,u^{-1}$, each ring contains the generators of the other.",
+    "text": "The rings are equal because each contains the generators of the other. The function $c=u_{i,\\alpha}x_{i,\\alpha}$ is a product of factors such as $(y_{i,\\alpha}-a_{i,\\beta})/y_{i,\\alpha}$ and of inverses of such factors, and each difference divides one of the three inverted products. So $c$ and $c^{-1}$ lie in both rings, and $u=c\\,x^{-1}$, $x=c\\,u^{-1}$.",
     "lean": {
      "name": "Coulomb.openChart_eq",
      "says": "For every quiver, the ring generated by the functions of $y$ on $T_O$ and all $x^{\\pm1}$ equals the ring generated by these functions and all $u^{\\pm1}$.",
-     "differs": "This is the last step of the proof. Lean inverts each difference separately, and the proposition inverts the three products, which gives the same ring. The identification with functions on the Coulomb branch is not in Lean."
+     "differs": "Lean inverts each difference separately, which gives the same ring. The identification with functions on the Coulomb branch is not in Lean."
     },
     "originalWords": {
-     "o3.4-6": "apparent from the definition of the $u$ variables"
-    }
-   },
-   {
-    "lead": "Why $\\Delta_F$ is inverted separately.",
-    "words": "affine with the first ring",
-    "text": "Proposition 2.15 is applied to the pair $(G,N_B)$, which has no framing. This pair has only root hyperplanes and internal hyperplanes, so the ring from Proposition 2.15 contains the inverses of $\\Delta_R$ and $\\Delta_I$ only. The set $T_O$ also excludes the positions $y_{i,\\alpha}=a_{i,\\beta}$. Removing the zero set of $\\Delta_F$ adds $\\Delta_F^{-1}$ to the ring. These positions are excluded because $u_{i,\\alpha}$ is zero there and is no longer a coordinate on the fibre (<a class=\"ref\" href=\"#/3.4-4\">Section 3.4</a>).",
-    "originalWords": {
-     "o3.4-7": "inverting $\\Delta_F$"
+     "o3.4-6": "apparent from the definition of the $u$ variables",
+     "o3.4-7": "by further removing the preimages of the framing matter hyperplanes"
     }
    }
   ],
-  "rows": [],
   "symbols": [
    {
     "symbol": "r_{\\mathbf 1}",
@@ -2319,11 +2246,6 @@
     "meaning": "The positions in which no black point meets a point that it interacts with."
    },
    {
-    "symbol": "\\widetilde{\\MCB}(\\Gamma,\\vec d)",
-    "id": "3.4-1",
-    "meaning": "The Coulomb branch together with a numbering of the black points of each vertex."
-   },
-   {
     "symbol": "N_B",
     "id": "1-9",
     "meaning": "The matrices for the arrows of the quiver $\\Gamma$."
@@ -2332,21 +2254,6 @@
     "symbol": "T",
     "id": "1.1.1-1",
     "meaning": "The torus of all positions, with one nonzero complex number $y_{i,\\alpha}$ for each black point."
-   },
-   {
-    "symbol": "\\Delta_R",
-    "id": "3.4-2",
-    "meaning": "The product of the differences of the positions of black points of one vertex."
-   },
-   {
-    "symbol": "\\Delta_I",
-    "id": "3.4-2",
-    "meaning": "The product of the differences of the positions of black points across the arrows."
-   },
-   {
-    "symbol": "\\Delta_F",
-    "id": "3.4-2",
-    "meaning": "The product of the differences between black points and red points of the same vertex."
    },
    {
     "symbol": "u_{i,\\alpha}",
@@ -2383,46 +2290,36 @@
   "points": [
    {
     "lead": "One collision at a time.",
-    "words": "lies on at most one hyperplane",
-    "text": "A hyperplane consists of the positions in which two given points that interact meet. If $\\varphi$ is transverse, only one such pair meets at each point of $C$. Every other black point contributes only its position and a free nonzero coordinate $x$. Apart from this, the Coulomb branch near such a point is that of a quiver with one or two black points. <a class=\"ref\" href=\"#/3.4-3\">Section 3.4</a> gives coordinates for this case only.",
+    "words": "it meets one hyperplane at a time",
+    "text": "At each point of $C$ at most one pair of interacting points meets. This excludes also two unrelated collisions at the same point of $C$, for example two black points that each meet a red point. Collisions at different points of $C$ are allowed, and <a class=\"ref\" href=\"#/3.4-3\">Section 3.4</a> gives coordinates near each of them.",
     "lean": {
      "name": "Coulomb.IsTransverse",
-     "says": "Multiply the equations of all matter hyperplanes and the squares of the equations of all root hyperplanes. As a function on the open unit disk, the product has a nonzero derivative at each of its zeros.",
-     "differs": "One condition replaces the two of the definition. If two factors vanish at the same point, or one factor has a multiple zero, the derivative of the product is zero. The condition on the boundary is stated separately in Lean."
+     "says": "The product of the equations of all matter hyperplanes and the squared equations of all root hyperplanes has a nonzero derivative at each of its zeros in the open unit disk.",
+     "differs": "One condition replaces the two of the definition, because two vanishing factors, or one multiple zero, make the derivative zero."
     }
    },
    {
     "lead": "The square of the difference.",
     "words": "its square has a simple zero",
-    "text": "Use the square as a coordinate $t$ on $C$ near the collision. The difference is then $\\sqrt t$, which changes its sign along a small loop around $t=0$. So the two black points change places along the loop, and the covering $S$ is ramified at the collision. If the square had a double zero, it would have a holomorphic square root near the collision, and the two points would keep their numbers there.",
+    "text": "If the square has a simple zero, the two black points change places along a small loop around the collision. With the square as coordinate $t$ the difference is $\\sqrt t$, which changes its sign, so $S\\to C$ is ramified there. With a double zero the difference would be a holomorphic function, and each point would keep its number.",
     "lean": {
      "name": "Coulomb.discriminant_derivative",
-     "says": "Let two black points be the roots $Y=b\\pm\\sqrt{f(t)}$ of the polynomial $(Y-b)^2-f(t)$. If $f$ has the derivative $d$ at $t=0$, then the discriminant of this polynomial has the derivative $4d$ there.",
-     "differs": "This is the case of two black points with constant sum. The discriminant is the square of their difference, which is $4f(t)$. It has a simple zero where $f$ has one. Lean does not treat the ramification of the covering."
+     "says": "If two black points have the positions $b\\pm\\sqrt{f(t)}$ and $f$ has the derivative $d$ at $t=0$, then the square of their difference has the derivative $4d$ there.",
+     "differs": "This is the case of two black points with constant sum. The ramification of the covering is not in Lean."
     }
    },
    {
-    "lead": "Positions given, coordinates $u$ to be found.",
-    "words": "$\\varphi:C\\to T/W$ a holomorphic map",
-    "text": "The map $\\varphi$ gives the positions of the black points at every $z\\in C$, but not their coordinates $u$. A lift of $\\varphi$ is a holomorphic map from $C$ to the Coulomb branch with these positions. <a class=\"ref\" href=\"#/3.5-2\">Theorem 3.11</a> describes all lifts of $\\varphi$ if collisions of points happen one at a time and with multiplicity one. It restates <a class=\"ref\" href=\"#/1.1.2-6\">Theorem 1.5</a>, and the later sections use it to count disks.",
+    "lead": "Positions as roots of a polynomial.",
+    "words": "a holomorphic map $\\varphi:C\\to T/W$",
+    "text": "The map $\\varphi$ gives only the positions of the black points, and a lift adds their coordinates $u$. For one vertex with two black points, $\\varphi$ is a polynomial $y^2-e_1y+e_2$ whose coefficients are holomorphic functions on $C$. Its two roots are the positions, and they need no numbers.",
     "lean": {
      "name": "Coulomb.DiskData",
-     "says": "The data of a disk: for each vertex $i$ and each $z$ two polynomials $P_i$ and $Q_i$ in one variable. The roots of $P_i$ are the positions $y$ of the black points of $i$. The value $Q_i(y)$ at a root is $u\\,P_i^\\prime(y)$.",
-     "differs": "The polynomials $P_i$ describe the map $\\varphi$. At a simple root $u=Q_i(y)/P_i^\\prime(y)$. Where two black points of $i$ meet, $P_i^\\prime(y)$ is zero, so $u$ can have a pole there. That the coefficients are holomorphic is required in `Coulomb.IsWeakDisk`."
+     "says": "For each vertex $i$ and each point $z$ two polynomials $P_i$ and $Q_i$ in one variable. The roots $y$ of $P_i$ are the black points, and $Q_i(y)$ is $u\\,P_i'(y)$.",
+     "differs": "The polynomials $P_i$ describe $\\varphi$. Where two black points of $i$ meet, $P_i'(y)=0$, so $u$ can have a pole."
     },
     "originalWords": {
      "o3.5-1": "We restate the result"
     }
-   }
-  ],
-  "rows": [
-   {
-    "q": "Why does $\\varphi$ go to $T/W$ and not to $T$?",
-    "html": "The Coulomb branch has a map to $T/W$ and in general none to $T$, because the black points of one vertex have no numbers. Suppose that exactly two of them meet at a point of $C$, and that the square of their difference has a simple zero there. Along a small loop around it the two points change places. So there is no holomorphic numbering over all of $C$, while the covering $S$ still exists."
-   },
-   {
-    "q": "Can a transverse map meet several hyperplanes?",
-    "html": "Yes, at different points of $C$. For example, one black point may meet two red points of its vertex at two different points of $C$. Excluded are two collisions at the same point of $C$. This also excludes two unrelated collisions, such as two black points of vertices that are not joined, each meeting a red point of its own vertex at the same point."
    }
   ],
   "symbols": [
@@ -2472,23 +2369,23 @@
   "topic": "disks",
   "points": [
    {
-    "lead": "Maps to the Coulomb branch become functions.",
+    "lead": "Lifts as functions on a curve.",
     "words": "are in bijection with holomorphic maps",
-    "text": "The Coulomb branch is a complicated space, and maps into it are hard to describe directly. The theorem replaces a lift by one function $\\Phi_u$ on the curve $S$, of which only the zeros and poles are prescribed. Later sections find the disks in this way. They first determine the positions $y$ of the black points and then look for functions $\\Phi_u$ with these zeros and poles.",
+    "text": "The theorem replaces a map into the Coulomb branch by one meromorphic function $\\Phi_u$ on the curve $S$. So a disk is found in two steps: first the positions $y$ of the black points, then a function on $S$ with the prescribed zeros and poles. Sections 7 and 8 find the triangles in this way.",
     "lean": {
      "name": "Coulomb.DiskTheorem",
-     "says": "Let a transverse disk be given by polynomials, with $u$ zero only at matter hyperplanes, and no collisions, zeros or poles on the boundary. The conditions on $u$ hold exactly if there is a holomorphic map to $\\MCB(\\Gamma,\\vec d)$ with the same $(u,y)$ away from collisions.",
-     "differs": "Lean takes the closed unit disk for $C$, and the theorem any Riemann surface. The part of condition (0) about zeros is a hypothesis in Lean. The code does not say that every lift with a transverse projection comes from such polynomials."
+     "says": "A transverse disk given by polynomials, without collisions, zeros or poles on the boundary, satisfies the conditions exactly if a holomorphic map to $\\MCB(\\Gamma,\\vec d)$ has the same $(u,y)$ away from collisions.",
+     "differs": "Lean takes the closed unit disk for $C$ and assumes the part of condition (0) about zeros. That every lift comes from such polynomials is not included."
     }
    },
    {
-    "lead": "Where $u$ has zeros and poles.",
+    "lead": "The origin of the zeros and poles.",
     "words": "conditions (0) to (3)",
-    "text": "The coordinate $u$ is $x^{-1}$ times a quotient (<a class=\"ref\" href=\"#/3.3-7\">Definition 3.8</a>). At a red point $a$ the factor $1-a/y$ of the numerator vanishes, and at a black point $y^\\prime$ of the same vertex the factor $1-y/y^\\prime$ of the denominator. By transversality these zeros are simple on $S$. Near both collisions $x$ is a coordinate that is never zero, so $u$ has a simple zero in the first case and a simple pole in the second.",
+    "text": "In $u$ (<a class=\"ref\" href=\"#/3.3-7\">Definition 3.8</a>) the factor $1-a/y$ gives the zeros at red points, and $1-y/y'$ in the denominator the poles at other black points of the vertex. For an arrow $(i)\\to(j)$ only $u_j$ contains $1-y_i/y_j$. But $u_iu_j$ is this factor times a nonzero function near the collision, so either point can have the zero.",
     "lean": {
      "name": "Coulomb.Lifts",
-     "says": "The conditions at the matter hyperplanes. At a red point of its vertex a black point has $u=0$. Where black points joined by an arrow meet, exactly one of the two has $u=0$. All zeros of $u$ are simple.",
-     "differs": "These are conditions (2) and (3). The simple pole of condition (1) is not listed. A comment in Lean derives it from $u=Q(y)/P^\\prime(y)$: at the collision $P^\\prime(y)$ has a simple zero on the covering, and the other assumptions exclude a zero of $Q(y)$."
+     "says": "At a red point of its vertex a black point has $u=0$. Where two black points meet across an arrow, exactly one of them has $u=0$. All zeros of $u$ are simple.",
+     "differs": "These are conditions (2) and (3). The simple pole of condition (1) follows from the other assumptions in Lean and is not listed."
     },
     "originalWords": {
      "o3.5-2": "has simple poles over points in $S_{(i)}$"
@@ -2497,22 +2394,28 @@
    {
     "lead": "No collisions on the boundary.",
     "words": "sends the boundary to $T_O/W$",
-    "text": "In the later sections the boundary of a disk lies on the Lagrangians $\\mathcal T_c$ after wrapping, a deformation that turns the ends of their rays. On these Lagrangians no black point meets a point that it interacts with, so the hypothesis holds. All collisions then happen at interior points of $C$, where one can speak of the order of a zero.",
+    "text": "The disks of the later sections satisfy this hypothesis, because their boundary lies on wrapped versions of the Lagrangians $\\mathcal T_c$, where no black point meets a point that it interacts with. So all collisions happen at interior points of $C$, where the order of a zero is defined.",
     "lean": {
      "name": "Coulomb.DiskData.On.matterFn_ne_zero",
-     "says": "At a point of the disk that lies on a wrapped Lagrangian, no black point meets a red point of its vertex or a black point across an arrow.",
-     "differs": "This is the hypothesis on the boundary for the matter hyperplanes. The theorem `Coulomb.DiskData.On.rootFn_ne_zero` contains the same statement for two black points of one vertex."
+     "says": "Where a disk lies on a wrapped Lagrangian, no black point meets a red point of its vertex or a black point across an arrow.",
+     "differs": "This is the hypothesis for the matter hyperplanes. The theorem `Coulomb.DiskData.On.rootFn_ne_zero` treats two black points of one vertex."
     }
    }
   ],
   "rows": [
    {
-    "q": "Why are there two possibilities for an arrow?",
-    "html": "For an arrow $(i)\\to(j)$ the product $u_iu_j$ is $(x_ix_j)^{-1}(1-y_i/y_j)$ times factors that are finite and nonzero at the collision. On a lift the product $x_ix_j$ stays finite and nonzero, although $x_i$ and $x_j$ alone need not. By transversality $1-y_i/y_j$ has a simple zero. So $u_iu_j$ has a simple zero, which belongs either to $u_i$ or to $u_j$ (<a class=\"ref\" href=\"#/3.5-10\">the proof for an arrow</a>)."
+    "q": "Does this theorem need a smooth Coulomb branch?",
+    "html": "No. A transverse map never reaches an intersection of two hyperplanes, and the proof uses only the explicit charts near one hyperplane. Smoothness of the whole space is a hypothesis of the <a class=\"ref\" href=\"#/1.2-6\">main theorem</a>, which counts the disks."
    },
    {
-    "q": "Does this theorem need a smooth Coulomb branch?",
-    "html": "No. A transverse map never reaches a place where two hyperplanes intersect, and the proof uses only the explicit charts near one hyperplane. Smoothness of the whole space is a hypothesis of the <a class=\"ref\" href=\"#/1.2-6\">main theorem</a>, which counts the disks."
+    "q": "What would change with $k$ arrows $(i)\\to(j)$?",
+    "html": "The zeros at a collision would have total order $k$, divided in any way between the two points. The local equation would be $u_iu_j=z\\,(1-y_i/y_j)^k$ with $z$ invertible, so there would be $k+1$ kinds of lifts. In the quiver Hecke algebra the polynomial $Q_{ij}$ that replaces a double crossing then has degree $k$ in the dot on $(i)$.",
+    "source": {
+     "title": "Categorification of highest weight modules via Khovanov–Lauda–Rouquier algebras",
+     "who": "Seok-Jin Kang and Masaki Kashiwara",
+     "where": "Formula (3.1)",
+     "to": "https://arxiv.org/abs/1102.4677"
+    }
    }
   ],
   "symbols": [
@@ -2564,7 +2467,7 @@
    {
     "symbol": "\\mathcal T_c",
     "id": "1.2-1",
-    "meaning": "The Lagrangian of the configuration $c$: a product of rays, with each $y$ at the angle of its black point and each $u$ positive."
+    "meaning": "The Lagrangian of a configuration $c$: each $y$ has a fixed angle, and each $u$ is positive."
    }
   ],
   "uses": [
@@ -2587,30 +2490,29 @@
   "topic": "disks",
   "points": [
    {
-    "lead": "Only the colliding points matter.",
+    "lead": "Three small quivers.",
     "words": "a smaller quiver",
-    "text": "Near a point of $C\\setminus C_O$ exactly one collision happens. It involves one black point if the other point is red, and two black points otherwise. All other black points stay away from the points that they interact with. Each of them contributes only a free nonzero coordinate $x$. So there are three cases: two black points of one vertex, two joined by an arrow, or a black and a red point.",
+    "text": "The smaller quiver contains only the points that collide. All other black points stay away from the points that they interact with, so each of them contributes only a free nonzero coordinate $x$. This leaves three cases: two black points of one vertex, two joined by an arrow, or a black and a red point.",
     "lean": {
      "name": "Coulomb.Wall",
-     "says": "The list of hyperplanes of two black points. Each pair of black points of the same vertex gives a hyperplane, which is listed twice, once for each order. Each pair of black points at the two ends of an arrow gives one.",
-     "differs": "The case of a black and a red point is not in the list, because the space $\\mathcal M$ does not depend on the red points. Only the coordinate $u$ does."
+     "says": "The list of hyperplanes of two black points: one for each ordered pair of black points of one vertex, and one for each pair at the two ends of an arrow.",
+     "differs": "The case of a black and a red point is missing, because $\\mathcal M$ does not depend on the red points. Only $u$ does."
     },
     "originalWords": {
      "o3.5-7": "abelian quivers with one arrow"
     }
    },
    {
-    "lead": "Lifts as solutions of one equation.",
+    "lead": "The functions that make up a lift.",
     "words": "whose lifts we write down",
-    "text": "For each of the three small quivers the space has explicit coordinates with at most one equation between them. For two black points of one vertex there is an extra coordinate $g$ besides $x$ and $y$, with $g\\,(y_1-y_2)=x_1-x_2$. A lift is then a list of holomorphic functions that satisfy the equation, if there is one. The formula for $u$ in terms of $x$ and $y$ gives the zeros and poles of $u$ along the lift.",
+    "text": "A lift to the small space is a list of holomorphic functions. For an arrow they satisfy $u_iu_j=z\\,(1-y_i/y_j)$ with $z\\ne0$, and for two points of one vertex $g\\,(y_1-y_2)=x_1-x_2$ with $x_1,x_2\\ne0$. For a red point there is no equation, and $x$ is any function without zeros. In each case the zeros and poles of $u$ follow.",
     "lean": {
      "name": "Coulomb.Wall.gens",
-     "says": "For each hyperplane the functions that, together with functions of $y$, generate the ring of the chart. For two points $p,q$ of one vertex they are all $x_s^{\\pm1}$ and the fraction $(x_p/x_q-1)/(y_p/y_q-1)$.",
-     "differs": "The paper describes the same rings by equations. The coordinate $g$ is the fraction in Lean times $x_q/y_q$. There is no chart for a red point, because $\\mathcal M$ does not depend on it and is a product of factors $\\C^*$ near such a collision."
+     "says": "For each hyperplane, functions that generate the ring of the chart over the functions of $y$. For two points $p,q$ of one vertex they are all $x_s^{\\pm1}$ and $(x_p/x_q-1)/(y_p/y_q-1)$.",
+     "differs": "The paper describes the same rings by equations, and $g$ is the fraction times $x_q/y_q$. A red point has no chart in Lean."
     }
    }
   ],
-  "rows": [],
   "symbols": [
    {
     "symbol": "\\mathcal M",
@@ -2623,11 +2525,6 @@
     "meaning": "The Riemann surface on which the holomorphic map is defined, for example a disk."
    },
    {
-    "symbol": "C_O",
-    "id": "1.1.2-3",
-    "meaning": "The part of $C$ where the map meets no hyperplane."
-   },
-   {
     "symbol": "\\Gamma",
     "id": "1-2",
     "meaning": "The directed graph whose vertices label the strands and the points."
@@ -2635,7 +2532,7 @@
    {
     "symbol": "g",
     "id": "3.4-3",
-    "meaning": "The extra coordinate for two black points of one vertex: the difference of their $x$ divided by the difference of their $y$."
+    "meaning": "The quotient of the differences of $x$ and of $y$ for two black points of one vertex."
    },
    {
     "symbol": "u",
@@ -2654,33 +2551,27 @@
   "topic": "disks",
   "points": [
    {
-    "lead": "Only the collisions remain.",
-    "words": "extends to $C$",
-    "text": "Over $C_O$ every holomorphic function $u$ without zeros gives a lift, because $u$ and $y$ are coordinates there. At $p$ this can fail. For example, let a black point meet a red point $a$, with $u=1$ near $p$. Then $x=(1-a/y)/u$ tends to $0$ at $p$. But $x$ is nonzero on $\\mathcal M$ near such a point, because the red point does not change the space. So the lift does not extend, although $u$ does.",
+    "lead": "Extension of $u$ without a lift.",
+    "words": "a lift extends to $C$",
+    "text": "At $p$ the function $u$ can extend although the lift does not. Let a black point meet a red point $a$ at $p$, with $u=1$ nearby. Then $x=(1-a/y)/u$ tends to $0$. But $x\\ne0$ at every point of $\\mathcal M$ over $\\varphi(p)$, because the red point does not change the space, so the lift does not extend.",
     "lean": {
      "name": "Coulomb.not_lifts_redDisk",
-     "says": "Let $a=1$. The disk with $y=1+t/2$ and $u=1$ is transverse and has holomorphic data, but it violates the conditions of the theorem, since $u$ is not zero at $t=0$, where $y=a$.",
-     "differs": "This is the example in the note. Lean shows only that the condition on $u$ fails. That $x$ tends to $0$, so that no lift exists, is shown in the note."
+     "says": "For the red point $a=1$, the positions $y=1+t/2$ and the constant function $u=1$ violate the conditions of the theorem, since $u\\ne0$ at $t=0$, where $y=a$.",
+     "differs": "Lean checks the condition on $u$. That $x$ tends to $0$, so that no lift exists, is shown only in the note."
     }
    },
    {
-    "lead": "Extensions fit together.",
-    "words": "Extensions are unique",
-    "text": "Two continuous maps that agree on $D\\setminus\\{p\\}$ also agree at $p$. So a lift over $C_O$ has at most one extension to $p$, and the same holds for $\\Phi_u$ at the points of $S$ over $p$. Extensions found near the different points of $C\\setminus C_O$ therefore fit together to one map on $C$. This is why a small disk is enough.",
+    "lead": "One small disk at a time.",
+    "words": "extensions are unique",
+    "text": "A small disk is enough because the extensions found at different points of $C\\setminus C_O$ fit together to one map on $C$. They agree wherever two of them are defined, since two continuous maps that agree on $D\\setminus\\{p\\}$ also agree at $p$. The same holds for $\\Phi_u$ at the points of $S$ over $p$.",
     "lean": {
      "name": "Coulomb.unique_across_puncture",
-     "says": "Let two maps from $\\C$ to a Hausdorff space be continuous at $p$ and agree at all other points near $p$. Then they agree at $p$.",
-     "differs": "This is the uniqueness used here. It applies to lifts, with values in $\\mathcal M$, and to $\\Phi_u$, with values in $\\P^1$, in a coordinate near the point. Gluing the local extensions is not part of the code."
+     "says": "If two maps from $\\C$ to a Hausdorff space are continuous at $p$ and agree at all other points near $p$, then they agree at $p$.",
+     "differs": "The theorem is used for lifts, with values in $\\mathcal M$, and for $\\Phi_u$, with values in $\\P^1$. Gluing the extensions is not in Lean."
     },
     "originalWords": {
      "o3.5-3": "sheaf of sets"
     }
-   }
-  ],
-  "rows": [
-   {
-    "q": "Why are the points of $C\\setminus C_O$ isolated?",
-    "html": "At a point $p$ of this set the equation of one hyperplane, or its square for two black points of one vertex, has a simple zero. Zeros of a holomorphic function that is not constant are isolated. The equations of the other hyperplanes are not zero at $p$, and so not near $p$. Over each point of $C$ there are finitely many points of $S$, so $S\\setminus S_O$ is discrete too."
    }
   ],
   "symbols": [
@@ -2712,7 +2603,7 @@
    {
     "symbol": "D",
     "id": "3.5-4",
-    "meaning": "A small disk in $C$ around the point $p$, which is the only point of the disk with a collision."
+    "meaning": "A small disk in $C$ around $p$, with no collision at any other point."
    },
    {
     "symbol": "p",
@@ -2746,8 +2637,8 @@
     "why": "Lemma 1.4 identifies lifts over $C_O$ with functions $\\Phi_u$ on $S_O$ without zeros."
    },
    {
-    "id": "3.4-5",
-    "why": "Proposition 3.10 shows that $u$ and $y$ are coordinates over $T_O$."
+    "id": "3.3-8",
+    "why": "It shows that $u$ and $y$ are coordinates over $T_O$."
    }
   ]
  },
@@ -2755,35 +2646,35 @@
   "topic": "disks",
   "points": [
    {
-    "lead": "Why the black points are numbered.",
+    "lead": "Numbered black points along the curve.",
     "words": "The functions $u_{i,\\alpha}$ are defined over $T$",
-    "text": "The coordinates $x_{i,\\alpha}$ and $u_{i,\\alpha}$ belong to numbered black points. On $C$ there may be no holomorphic numbering, since two points can change places along a loop. A point of $\\widetilde C$ is a point $z\\in C$ with a numbering of the black points at $z$, so along $\\widetilde C$ these coordinates are functions. Equivariance says that renumbering the black points permutes the coordinates in the same way.",
+    "text": "Along $\\widetilde C$ the coordinates $u_{i,\\alpha}$ of a lift are functions, while on $C$ they need not be. A point of $\\widetilde C$ is a point $z\\in C$ with a numbering of the black points at $z$, but along a loop in $C$ two points can change places. Equivariance says that renumbering the points permutes the functions in the same way.",
     "lean": {
      "name": "Coulomb.weylAct_uRat",
-     "says": "A permutation of the numbers of the black points within each vertex sends the function $u$ of a black point to the function $u$ of the permuted black point.",
-     "differs": "This is the equivariance of the coordinates $u$ as rational functions of $x$ and $y$. The proof applies it along the curve $\\widetilde C$, which is not in the code."
+     "says": "A permutation of the black points within each vertex sends the function $u$ of a black point to the function $u$ of the permuted black point.",
+     "differs": "This concerns $u$ as a rational function of $x$ and $y$. The curve $\\widetilde C$ is not in Lean."
     }
    },
    {
-    "lead": "The value does not depend on the numbering.",
-    "words": "over $T$ descends to a lift",
-    "text": "The points of $\\widetilde C$ over $z$ are the numberings of the black points at $z$, and $W$ permutes them transitively. If $F(z,y)=(m,y)$, then equivariance gives $F(z,wy)=(m,wy)$ for every $w\\in W$. So all numberings give the same point $m$ of $\\mathcal M$, and $f(z)=m$ is well defined. It is continuous because $C$ is the quotient of $\\widetilde C$ by $W$.",
+    "lead": "One value for all numberings.",
+    "words": "$F$ descends to a lift",
+    "text": "The value of the lift at $z$ does not depend on the numbering. If $F(z,y)=(m,y)$, then equivariance gives $F(z,wy)=(m,wy)$ for $w\\in W$, with the same point $m$ of $\\mathcal M$. Since $W$ permutes the numberings at $z$ transitively, $\\hat\\varphi(z)=m$ is well defined.",
     "lean": {
      "name": "Coulomb.descend_orderings",
-     "says": "Let each element of $W$ act by a map on two spaces, and let points of the first with the same image in its quotient differ by an element of $W$. A continuous equivariant map then induces exactly one continuous map of the quotients.",
-     "differs": "This gives the continuous map $f$ from $F$. That $C$ has the quotient topology is a hypothesis in Lean, and the group structure of $W$ is not used. The code does not treat holomorphic maps."
+     "says": "A continuous equivariant map between two spaces with an action of $W$ induces exactly one continuous map of the quotients, if the fibres of the first quotient map are orbits.",
+     "differs": "That $C$ has the quotient topology of $\\widetilde C$ is a hypothesis in Lean. Holomorphic maps are not treated."
     }
    },
    {
     "lead": "Holomorphic at the branch points.",
-    "words": "$f:C\\to\\widetilde{\\mathcal M}/W=\\mathcal M$",
-    "text": "Away from the branch points $\\widetilde C\\to C$ is a local isomorphism, so $f$ is holomorphic there. The Coulomb branch $\\mathcal M$ is an affine variety (<a class=\"ref\" href=\"#/2.1-4\">Section 2.1</a>), that is, a closed subset of some $\\C^N$. So $f$ is given by $N$ functions on $C$. Near a branch point each of them is bounded by continuity, and holomorphic outside this point. By the removable singularity theorem it is holomorphic there as well."
+    "words": "$\\hat\\varphi:C\\to\\widetilde{\\mathcal M}/W=\\mathcal M$",
+    "text": "The map $\\hat\\varphi$ is holomorphic also where $\\widetilde C\\to C$ is branched, by the removable singularity theorem. Since $\\mathcal M$ is affine (<a class=\"ref\" href=\"#/2.1-4\">Section 2.1</a>), $\\hat\\varphi$ is given by finitely many functions on $C$. They are holomorphic away from the branch points and, being continuous, bounded near them."
    }
   ],
   "rows": [
    {
     "q": "Is $\\widetilde C$ the same curve as $S$?",
-    "html": "In general it is not. A point of $S$ is one black point at $z$, and a point of $\\widetilde C$ is a numbering of all black points at $z$. For one vertex with three black points, $S$ has three points over a general $z$ and $\\widetilde C$ has six. For one vertex with two black points the curves agree, because the choice of the first point fixes the numbering."
+    "html": "In general it is not. A point of $S$ is one black point at $z$, while a point of $\\widetilde C$ is a numbering of all black points at $z$. For one vertex with three black points, $S$ has three points over a general $z$ and $\\widetilde C$ has six. With two black points the curves agree, because choosing the first point fixes the numbering."
    }
   ],
   "symbols": [
@@ -2818,11 +2709,6 @@
     "meaning": "The pull-back of $\\mathcal M$ to $T$: points of $\\mathcal M$ together with a numbering of their black points."
    },
    {
-    "symbol": "f",
-    "id": "3.5-5",
-    "meaning": "A lift of $\\varphi$, that is, a holomorphic map to the Coulomb branch with these positions of the black points."
-   },
-   {
     "symbol": "F",
     "id": "3.5-5",
     "meaning": "The map on the curve of numberings that comes from a lift and respects renumbering."
@@ -2833,14 +2719,14 @@
     "meaning": "The covering of $C$ whose points over $z$ are the black points of all vertices at $z$."
    },
    {
-    "symbol": "x_{i,\\alpha}",
-    "id": "1.1.1-5",
-    "meaning": "A coordinate on the dual torus. The coordinate $u_{i,\\alpha}$ is $x_{i,\\alpha}^{-1}$ times a function of $y$."
-   },
-   {
     "symbol": "u_{i,\\alpha}",
     "id": "1.1.1-5",
     "meaning": "The coordinate on the fibre of the Coulomb branch that belongs to black point number $\\alpha$ of vertex $i$."
+   },
+   {
+    "symbol": "\\hat\\varphi",
+    "id": "3.5-5",
+    "meaning": "A lift of $\\varphi$: a holomorphic map to the Coulomb branch with these positions of the black points."
    }
   ],
   "uses": [
@@ -2854,38 +2740,22 @@
   "topic": "disks",
   "points": [
    {
-    "lead": "One numbering is enough.",
+    "lead": "The role of the stabilizer of $\\tilde p$.",
     "words": "Choose $\\tilde p\\in T$ over $\\varphi(p)$",
-    "text": "The point $\\tilde p$ is a numbering of the black points at $p$. The group $W$ permutes the components of $\\widetilde C$ over $D$ transitively, so the values of an equivariant map on $\\widetilde D$ determine it everywhere. These values must respect the elements of $W$ that map $\\widetilde D$ to itself. Since $(p,\\tilde p)$ is the only point of $\\widetilde D$ over $p$, these elements are the stabilizer of $\\tilde p$.",
+    "text": "An element of $W$ gives a condition on the map $\\widetilde D\\to\\widetilde{\\mathcal M}$ only if it maps $\\widetilde D$ to itself, because the values on the other components follow from those on $\\widetilde D$. The elements that map $\\widetilde D$ to itself are those that fix $\\tilde p$, since $(p,\\tilde p)$ is the only point of $\\widetilde D$ over $p$.",
     "originalWords": {
      "o3.5-6": "choose a lift $\\wt p \\in T$"
     }
    },
    {
-    "lead": "Which permutations fix the positions.",
-    "words": "At a matter hyperplane this is trivial",
-    "text": "A renumbering leaves $\\tilde p$ unchanged only if it exchanges equal positions of black points of one vertex. At a matter hyperplane a black point meets a red point or a black point of another vertex, and $W$ exchanges neither pair. So the stabilizer is trivial. The numbering at $p$ then continues in one way over all of $D$, and $\\widetilde D$ is a copy of $D$.",
+    "lead": "The stabilizer at a matter hyperplane.",
+    "words": "the stabilizer is trivial",
+    "text": "At a matter hyperplane only the trivial renumbering fixes $\\tilde p$. The points that meet are a black and a red point, or black points of different vertices, and $W$ exchanges neither pair. So the numbering at $p$ continues in one way over $D$, and $\\widetilde D$ is a copy of $D$.",
     "lean": {
      "name": "Coulomb.weyl_free_off_roots",
      "says": "If the black points of each vertex have pairwise different positions, then a permutation within the vertices that preserves all positions is the identity.",
-     "differs": "This is the reason why the stabilizer is trivial. Lean allows black points of different vertices to coincide, as happens at a matter hyperplane. That $\\widetilde D=D$ is not in the code."
+     "differs": "Lean allows black points of different vertices to coincide, as at a matter hyperplane. That $\\widetilde D=D$ is not in Lean."
     }
-   },
-   {
-    "lead": "The coordinate at a root hyperplane.",
-    "words": "$t=s^2$ is a coordinate",
-    "text": "The exchange $\\sigma$ changes the sign of $s$, so $t=s^2$ is a function on $D$ and $s$ is not. By transversality $t$ has a simple zero at $p$, so it is a coordinate. Over a point $t\\ne0$ the curve $\\widetilde D$ has two points $s$ and $-s$, two numberings that differ by $\\sigma$. Hence $\\widetilde D\\to D$ is the double covering $s\\mapsto s^2$, and functions on $D$ are the even functions of $s$.",
-    "lean": {
-     "name": "Coulomb.discriminant_derivative",
-     "says": "Let two black points have the positions $b\\pm\\sqrt{f(t)}$. If $f$ has the derivative $d$ at $t=0$, then the square of their difference has the derivative $4d$ there.",
-     "differs": "The same theorem stands beside the definition of transversality (<a class=\"ref\" href=\"#/3.5-1\">Section 3.5</a>). Here $f=s^2$, and the squared difference is $4s^2$. Both have a simple zero at $p$, or neither has. The curve $\\widetilde D$ is not in the code."
-    }
-   }
-  ],
-  "rows": [
-   {
-    "q": "How many components does $\\widetilde C$ have over $D$?",
-    "html": "It has one for each point of the orbit of $\\tilde p$ under $W$. For example, let one vertex have three black points, of which two collide at $p$. There are six numberings of three points, and exchanging the two equal ones changes nothing at $p$. So the orbit has three points, and there are three components. Each is a double covering of $D$."
    }
   ],
   "symbols": [
@@ -2917,7 +2787,7 @@
    {
     "symbol": "D",
     "id": "3.5-4",
-    "meaning": "A small disk in $C$ around the point $p$, which is the only point of the disk with a collision."
+    "meaning": "A small disk in $C$ around $p$, with no collision at any other point."
    },
    {
     "symbol": "\\widetilde C",
@@ -2954,6 +2824,12 @@
     "id": "3.5-1",
     "why": "Transversality says that the square of the difference has a simple zero."
    }
+  ],
+  "rows": [
+   {
+    "q": "How many components does $\\widetilde C$ have over $D$?",
+    "html": "It has one for each point of the orbit of $\\tilde p$ under $W$. For example, let one vertex have three black points, two of which collide at $p$. Of the six numberings, those that differ by exchanging the two equal points agree at $p$, so there are three components. Each is a double covering of $D$."
+   }
   ]
  },
  "3.5-7": {
@@ -2962,38 +2838,37 @@
    {
     "lead": "A product over $V$.",
     "words": "is the product of",
-    "text": "Over $V$ the only possible collision is the one of $\\widetilde H$. A black point that takes no part in it meets no point with which it interacts. Its coordinate $x_{k,\\gamma}$ is then finite and nonzero and enters no equation, so it gives a factor $\\C^*$. The coordinates of the colliding points are those of the small quiver, whose space is the other factor.",
+    "text": "The space over $V$ is a product because the collision affects only the coordinates of the points that take part in it. Every other black point meets nothing that it interacts with, so its coordinate $x_{k,\\gamma}$ is a free nonzero number and gives a factor $\\C^*$.",
     "lean": {
-     "name": "Coulomb.Wall.localRing",
-     "says": "A ring for each hyperplane of two black points. It is generated by functions of $y$, the reciprocals $1/h$ of the equations $h$ of the other such hyperplanes, and generators for this hyperplane, among them $x_s^{\\pm1}$ for each black point $s$ outside the collision.",
-     "differs": "This is the ring of functions over $V$, with one difference. The list in Lean contains only hyperplanes of two black points, so those of the red points are not removed. The paper obtains the product from Proposition 2.15."
+     "name": "Coulomb.sheetReciprocalEquiv",
+     "says": "On the functions that are holomorphic and without zeros on a given set $U\\subset\\C$, passing to the reciprocal is a bijection.",
+     "differs": "For $U=D$ it relates $x_{k,\\gamma}$ to the coordinate $x_{k,\\gamma}^{-1}$ on the sheet of this black point. The product decomposition of the space is not in Lean."
     },
     "originalWords": {
      "o3.5-4": "the chart itself is again the Coulomb branch"
     }
    },
    {
-    "lead": "The red point does not change the space.",
-    "words": "without framing",
-    "text": "A Coulomb branch is built from a group and a representation. Each red point would add a summand to the representation, called the framing, and $\\MCB(\\Gamma,\\vec d)$ is built without these summands. So at a framing hyperplane $\\mathcal M'$ is the torus $\\C^*_x\\times\\C^*_y$, with the same fibre over $y=a_{i,\\beta}$ as elsewhere. The red point enters only through the factor $1-a_{i,\\beta}/y$ of the coordinate $u$, which vanishes there.",
+    "lead": "The red point and $\\mathcal M'$.",
+    "words": "the space $\\mathcal M$ for $\\Gamma'$",
+    "text": "At a framing hyperplane $\\mathcal M'$ is the whole torus $\\C^*_x\\times\\C^*_y$, because $\\mathcal M$ and $\\mathcal M'$ are built without the red points. The red point enters only through the factor $1-a_{i,\\beta}/y$ of the coordinate $u$, which vanishes at $y=a_{i,\\beta}$.",
     "lean": {
      "name": "Coulomb.coulombRing",
-     "says": "The ring of functions of the Coulomb branch: the rational functions of $x$ and $y$ that are invariant under $W$, regular away from the hyperplanes of two black points, and in the ring of each of these hyperplanes.",
-     "differs": "The numbers $a_{i,\\beta}$ do not occur in this definition, so the ring does not depend on the red points. That it agrees with the ring from which the paper defines the Coulomb branch is not proved in Lean."
+     "says": "The rational functions of $x$ and $y$ that are invariant under $W$, regular away from the hyperplanes of two black points, and in the ring of each of these hyperplanes.",
+     "differs": "The $a_{i,\\beta}$ do not occur in it. That it is the ring from which the paper defines the Coulomb branch is not proved in Lean."
     }
    },
    {
-    "lead": "Compatible with the exchange.",
-    "words": "This isomorphism commutes with $\\sigma$",
-    "text": "At a root hyperplane a lift is a map on $\\widetilde D$ that respects the exchange $\\sigma$ of the two colliding points. To carry this property to the product, the isomorphism must respect $\\sigma$ too. Over $T_O$ it does, because it is the identity in $(x,y)$ and $\\sigma$ exchanges the same coordinates on both sides. Two continuous maps that agree on a dense part agree everywhere.",
+    "lead": "The exchange $\\sigma$ on the product.",
+    "words": "isomorphism commutes with $\\sigma$",
+    "text": "At a root hyperplane a lift respects $\\sigma$, so the isomorphism has to commute with $\\sigma$. Over $T_O$ it is the identity in the coordinates $(x,y)$, which $\\sigma$ permutes in the same way on both sides, so the two commute there. The part over $T_O$ is dense, so they commute over all of $V$.",
     "lean": {
      "name": "Coulomb.exchange_on_dense_chart",
-     "says": "Let $f$ be a continuous map to a Hausdorff space, with a continuous map $\\sigma$ on the source and $\\tau$ on the target. If $f\\sigma=\\tau f$ holds on a dense subset, then it holds everywhere.",
-     "differs": "This is the step from $T_O$ to all of $V$. That the part over $T_O$ is dense, and that the identity holds there, are hypotheses in Lean."
+     "says": "Let $f$ be a continuous map to a Hausdorff space, and $\\sigma$, $\\tau$ continuous maps of source and target to themselves. If $f\\sigma=\\tau f$ on a dense subset, then it holds everywhere.",
+     "differs": "That the part over $T_O$ is dense, and that the identity holds there, are hypotheses in Lean."
     }
    }
   ],
-  "rows": [],
   "symbols": [
    {
     "symbol": "\\Gamma",
@@ -3051,11 +2926,6 @@
     "meaning": "The positions in which no black point meets a point that it interacts with."
    },
    {
-    "symbol": "\\widetilde D",
-    "id": "3.5-6",
-    "meaning": "The component of $\\widetilde C$ over $D$ that contains the chosen numbering at $p$."
-   },
-   {
     "symbol": "x_{k,\\gamma}",
     "id": "1.1.1-5",
     "meaning": "The coordinate on the dual torus that belongs to black point number $\\gamma$ of vertex $k$."
@@ -3079,55 +2949,41 @@
    {
     "lead": "The factor of the collision.",
     "words": "at most one factor of $u_{k,\\gamma}$",
-    "text": "Each factor in the formula for $u_{k,\\gamma}$ compares this black point with one other point, and it is zero or infinite only where the two meet. On $V$ the only points that interact and can meet are those of $\\widetilde H$, so all other factors are finite and nonzero. For example, let one vertex have two black points, which collide, and one red point $a$. Then $u_1$ is the product of $u'_1=x_1^{-1}(1-y_1/y_2)^{-1}$ and $1-a/y_1$.",
+    "text": "Each factor of $u_{k,\\gamma}$ compares two points and is zero or infinite only where they meet. On $V$ only the two points in the equation of $\\widetilde H$ can do so, and all other factors are finite and nonzero. For two colliding black points and a red point $a$ one has $u_1=u'_1\\,(1-a/y_1)$, where $u'_1=x_1^{-1}(1-y_1/y_2)^{-1}$ contains the factor of the collision.",
     "lean": {
      "name": "Coulomb.uRat_eq",
-     "says": "The function $u$ of a black point at $y$ is $x^{-1}$ times factors: $1-y^\\prime/y$ for each $y^\\prime$ across an incoming arrow, and $1-a/y$ for each red point $a$ of its vertex. It is divided by $1-y/y^\\prime$ for each other black point $y^\\prime$ of its vertex.",
-     "differs": "This is the formula of Definition 3.8, from which the factors are read. The small quiver is not in the code."
+     "says": "The function $u$ of a black point is $x^{-1}$ times the product of its factors from arrows and red points, divided by the product of its factors from the other black points of its vertex.",
+     "differs": "This is the formula of Definition 3.8, from which the factors are read. The small quiver is not in Lean."
     },
     "originalWords": {
      "o3.5-5": "the ratio is a regular invertible function on $T_O$"
     }
    },
    {
-    "lead": "Why one arrow and distinct red points.",
+    "lead": "One arrow and distinct red points.",
     "words": "By the assumptions on $\\Gamma$ and $a$",
-    "text": "With two arrows from $(i)$ to $(j)$ the factor $1-y_i/y_j$ would occur twice in the formula for $u_j$, and with two equal red points $1-a/y$ would occur twice in one $u$. A single transverse collision could then give a double zero. The hypotheses exclude this, so each factor belongs to its own hyperplane.",
+    "text": "Without these assumptions a single collision could give a double zero. Two arrows from $(i)$ to $(j)$ would put the factor $1-y_i/y_j$ twice into $u_j$, and two equal red points would put $1-a/y$ twice into the coordinate $u$ of a black point.",
     "lean": {
      "name": "Coulomb.FramedQuiver",
-     "says": "The data of the theorem. No arrow goes from a vertex to itself, and there is at most one arrow between two vertices, counting both directions. Different red points have different angles.",
+     "says": "No arrow goes from a vertex to itself, at most one arrow joins two vertices, counting both directions, and different red points have different angles.",
      "differs": "The proof needs only that the red points of one vertex are different numbers. The condition on the angles implies this."
     }
    },
    {
-    "lead": "Zeros and poles are unchanged.",
-    "words": "we can replace $\\Phi_u$ by $\\Phi'_u$",
-    "text": "The quotient $\\Phi_u/\\Phi'_u$ is the product of the factors of $u_{k,\\gamma}$ that do not belong to the collision. They depend only on the positions $y$, which are given, so $\\Phi_u$ and $\\Phi'_u$ determine each other. The quotient is holomorphic without zeros, so both functions have the same orders of zeros and poles. Hence $\\Phi_u$ satisfies the conditions (0) to (3) exactly if $\\Phi'_u$ does.",
+    "lead": "The quotient $\\Phi_u/\\Phi'_u$.",
+    "words": "depends only on $\\varphi$",
+    "text": "The functions $\\Phi_u$ and $\\Phi'_u$ determine each other, because their quotient depends only on the positions, which are given. Since the quotient has no zeros or poles, both functions have the same orders of zeros and poles. So conditions (0) to (3) hold for one exactly if they hold for the other.",
     "lean": {
      "name": "Coulomb.unit_multiple_order",
-     "says": "Two functions that are holomorphic near a point, the second not identically zero there, have the same order of vanishing exactly if their quotient extends to a holomorphic function that is nonzero at the point.",
-     "differs": "The proof needs only that functions with such a quotient have the same order, and it needs this for poles too. A simple pole reduces to this case after multiplication of $\\Phi_u$ and $\\Phi'_u$ by the coordinate $s$."
-    }
-   },
-   {
-    "lead": "Free functions on the other sheets.",
-    "words": "an arbitrary holomorphic function",
-    "text": "Over $D$ the Coulomb branch is a product of the small space and one factor $\\C^*$ for each other black point. So a lift consists of a lift for the small quiver and an independent function $x_{k,\\gamma}$ for each other point. The only requirement is that $x_{k,\\gamma}$ is finite and nonzero on all of $D$. This holds exactly if $\\Phi'_u=x_{k,\\gamma}^{-1}$ is finite and nonzero on this copy of $D$, which is condition (0).",
-    "lean": {
-     "name": "Coulomb.sheetReciprocalEquiv",
-     "says": "On the functions that are holomorphic and without zeros on a given set $U\\subset\\C$, passing to the reciprocal is a bijection.",
-     "differs": "For $U=D$ this is the correspondence between $x_{k,\\gamma}$ and $\\Phi^\\prime_u$ on one sheet. The product decomposition of the space, from which the functions $x_{k,\\gamma}$ come, is not in this code."
+     "says": "Two functions that are holomorphic near a point, the second not identically zero there, have the same order exactly if the first is the second times a holomorphic function without a zero at the point.",
+     "differs": "The proof needs this for simple poles too. They reduce to this case after multiplication of both functions by the coordinate $s$."
     }
    }
   ],
   "rows": [
    {
     "q": "Why do the $u'_{k,\\gamma}$ define a function on $S$?",
-    "html": "A point of $S$ over $z$ is a black point at $z$. A numbering of the black points gives it a number $(k,\\gamma)$, and $\\Phi'_u$ takes there the value of $u'_{k,\\gamma}$. At a root hyperplane there are two numberings over $D$ to compare. Passing from one to the other exchanges the numbers of the two points and also their functions $u'_{k,\\gamma}$, so the value at the black point is the same."
-   },
-   {
-    "q": "Why is $x_{k,\\gamma}$ a function on $D$, although the lift is defined on $\\widetilde D$?",
-    "html": "At a root hyperplane the lift is a map on the double covering $\\widetilde D$ that respects the exchange $\\sigma$. Since $\\sigma$ exchanges only the two colliding points, $x_{k,\\gamma}$ has the same value at $s$ and at $-s$. An even holomorphic function of $s$ is a holomorphic function of $t=s^2$, and $t$ is the coordinate on $D$."
+    "html": "A point of $S$ is a point $z$ of $D$ together with one black point there. The value of $\\Phi'_u$ is the function $u'$ of this black point, computed in any numbering. The choice does not matter, because renumbering permutes the functions $u'_{k,\\gamma}$ in the same way as the black points. At a root hyperplane this is needed, since the two colliding points have a numbering only on $\\widetilde D$ and not on $D$."
    }
   ],
   "symbols": [
@@ -3152,11 +3008,6 @@
     "meaning": "The only hyperplane that contains the chosen numbered positions at $p$."
    },
    {
-    "symbol": "\\sigma",
-    "id": "3.5-6",
-    "meaning": "The exchange of the numbers of the two black points that coincide at a root hyperplane."
-   },
-   {
     "symbol": "S",
     "id": "1.1.2-3",
     "meaning": "The covering of $C$ whose points over $z$ are the black points of all vertices at $z$."
@@ -3164,7 +3015,7 @@
    {
     "symbol": "D",
     "id": "3.5-4",
-    "meaning": "A small disk in $C$ around the point $p$, which is the only point of the disk with a collision."
+    "meaning": "A small disk in $C$ around $p$, with no collision at any other point."
    },
    {
     "symbol": "\\Phi_u",
@@ -3197,11 +3048,6 @@
     "meaning": "The coordinate on the dual torus that belongs to black point number $\\gamma$ of vertex $k$."
    },
    {
-    "symbol": "\\widetilde D",
-    "id": "3.5-6",
-    "meaning": "The component of $\\widetilde C$ over $D$ that contains the chosen numbering at $p$."
-   },
-   {
     "symbol": "s",
     "id": "3.5-6",
     "meaning": "Half the difference of the positions of the two colliding points, a coordinate on $\\widetilde D$."
@@ -3227,27 +3073,26 @@
   "topic": "counts",
   "points": [
    {
-    "lead": "Exactly one zero.",
-    "words": "holomorphic without zeros if and only if",
-    "text": "Write $a$ for $a_{i,\\beta}$. The coordinate $x$ must be finite and nonzero on all of $D$. At $p$ the numerator of $x=(1-a/y)/u'$ has a zero of order one. If $u'$ has order $k$ at $p$, then $x$ has order $1-k$. For $k\\le0$, that is, if $u'$ is nonzero or has a pole at $p$, $x$ would vanish at $p$. For $k\\ge2$ it would have a pole. So $k=1$ is the only possibility.",
+    "lead": "Exactly one simple zero.",
+    "words": "is holomorphic without zeros if and only if",
+    "text": "Only a simple zero of $u'$ cancels the simple zero of the numerator in $x=(1-a_{i,\\beta}/y)/u'$. If $u'$ were nonzero or had a pole at $p$, then $x$ would vanish there. If $u'$ had a zero of higher order, $x$ would have a pole.",
     "lean": {
      "name": "Coulomb.unit_multiple_order",
-     "says": "Two functions that are holomorphic near a point, the second not identically zero there, have the same order of vanishing exactly if the first is the second times a holomorphic function that is nonzero at the point.",
-     "differs": "This theorem also stands beside <a class=\"ref\" href=\"#/3.5-8\">the comparison of $\\Phi_u$ and $\\Phi'_u$</a>. Here it is applied to $u'$ and $1-a/y$. The factor is $x^{-1}$, so $x$ is finite and nonzero at $p$ exactly if $u'$ has a simple zero."
+     "says": "Two functions that are holomorphic near a point, the second not identically zero there, have the same order exactly if the first is the second times a holomorphic function without a zero at the point.",
+     "differs": "Applied to $u'$ and $1-a_{i,\\beta}/y$, it says that $x$ is finite and nonzero at $p$ exactly if $u'$ has a simple zero."
     }
    },
    {
-    "lead": "With framing there are more lifts.",
+    "lead": "Lifts to the framed surface.",
     "words": "$\\mathcal M'=\\C^*_x\\times\\C^*_y$",
-    "text": "Let $y=a/(1-t)$ with the red point $a$ and a coordinate $t$ on $D$, so that $1-a/y=t$. On the space with framing two functions $r_1$ and $r_{-1}$ satisfy $r_1r_{-1}=1-a/y$, so $r_1=t$, $r_{-1}=1$ is a lift to that space. The space $\\mathcal M'$ without framing is the part where $r_1=x$ is not zero. There the zero has to lie in $r_{-1}=u'$. This is why the theorem is stated for the space without framing.",
+    "text": "On the surface $r_1r_{-1}=1-a/y$, the space with framing, there are also lifts on which $u=r_{-1}$ has no zero. With the coordinate $t=1-a/y$ on $D$, one of them is $r_1=t$, $r_{-1}=1$. It does not lie in $\\mathcal M'$, which is the part where $r_1=x$ is not zero.",
     "lean": {
      "name": "Coulomb.not_lifts_redDisk",
-     "says": "The disk with $a=1$, $y=1+t/2$ and $u=1$ is transverse and has holomorphic data. It violates the conditions of the theorem, since $u\\ne0$ at $t=0$, where $y=a$.",
-     "differs": "This is the example of <a class=\"ref\" href=\"#/3.5-4\">Step 1</a>. It is of the same kind as the lift with $r_{-1}=1$ in the note. The space with framing is not in the code."
+     "says": "For $a=1$, the positions $y=1+t/2$ and the constant function $u=1$ violate the conditions of the theorem, since $u\\ne0$ at $t=0$, where $y=a$.",
+     "differs": "This example is of the same kind as the lift with $r_{-1}=1$. The surface with framing is not in Lean."
     }
    }
   ],
-  "rows": [],
   "symbols": [
    {
     "symbol": "\\mathcal M'",
@@ -3257,7 +3102,7 @@
    {
     "symbol": "D",
     "id": "3.5-4",
-    "meaning": "A small disk in $C$ around the point $p$, which is the only point of the disk with a collision."
+    "meaning": "A small disk in $C$ around $p$, with no collision at any other point."
    },
    {
     "symbol": "p",
@@ -3315,30 +3160,30 @@
   "topic": "counts",
   "points": [
    {
-    "lead": "Why neither function has a pole.",
-    "words": "$u'_i$ and $u'_j$ are holomorphic",
-    "text": "The two coordinates $x$ need not be finite and nonzero where the points meet: $x_i=1/u'_i$ is infinite where $u'_i=0$. The functions $u'_i$, $u'_j$ and $z=(x_ix_j)^{-1}$ are regular on $\\mathcal M'$, so they have no poles along a lift. Only $z$ must also be nonzero. If $f$ is a coordinate $t$ on $D$, the pair $u'_i=t^2$, $u'_j=t^{-1}$ has the product $t$, but it is not a lift, because $u'_j$ has a pole.",
+    "lead": "No poles of the two functions.",
+    "words": "are holomorphic",
+    "text": "The functions $u'_i$ and $u'_j$ have no poles along a lift, because they are regular on $\\mathcal M'$. The equation $u'_iu'_j=z\\,(1-y_i/y_j)$ alone would not exclude poles. With the coordinate $t=1-y_i/y_j$ on $D$, the pair $(t^2,t^{-1})$ satisfies it with $z=1$, but it is no lift.",
     "lean": {
      "name": "Coulomb.arrow_lift_order",
-     "says": "Let $u,v,f$ be holomorphic near a point at which $f$ has a simple zero. Then $uv=zf$ for a holomorphic $z$ that is nonzero at the point, exactly if one of $u,v$ has a simple zero there and the other is nonzero.",
-     "differs": "This is the argument of the proof, in both directions, at the point $p$. That $u$ and $v$ have no poles is a hypothesis in Lean. The proof also shows that there are no other zeros on the disk and that $z$ is unique."
+     "says": "Let $u,v,f$ be holomorphic near a point where $f$ has a simple zero. Then $uv=zf$ with a holomorphic $z\\ne0$ exactly if one of $u,v$ has a simple zero there and the other is nonzero.",
+     "differs": "Lean treats one point and assumes that $u$ and $v$ have no poles there. The uniqueness of $z$ is not in the statement."
     }
    },
    {
     "lead": "Two kinds of lifts.",
-    "words": "exactly one of them",
-    "text": "For the same positions $y_i=1-t$ and $y_j=1$, both $(u'_i,u'_j)=(t,1)$ and $(u'_i,u'_j)=(1,t)$ are lifts, with $z=1$. In <a class=\"ref\" href=\"#/7.2.3-3\">Section 7.2.3</a> both kinds occur when a strand $i$ and a strand $j$ cross twice. A triangle with a zero of $u_i$ gives a dot on the strand $i$, and one with a zero of $u_j$ a dot on the strand $j$. These are the two terms of relation (b) in Figure 1.",
+    "words": "exactly one has a simple zero at $p$",
+    "text": "The same positions have lifts of two kinds, which become the two terms of relation (b). For $y_i=1-t$ and $y_j=1$ they are for example $(u'_i,u'_j)=(t,1)$ and $(1,t)$, both with $z=1$. In <a class=\"ref\" href=\"#/7.2.3-3\">Section 7.2.3</a> a zero of $u_i$ gives a dot on the strand $(i)$, and a zero of $u_j$ one on the strand $(j)$.",
     "lean": {
      "name": "Coulomb.lifts_arrowDisk",
-     "says": "For one arrow and the positions $y_0=1+t/2$ and $y_1=1$: if one of the functions $u_0,u_1$ is $t$ and the other is $1$, then the disk is transverse and satisfies the conditions of the theorem.",
-     "differs": "These are examples of the two kinds, with a slightly different $y_0$. The theorem `Coulomb.not_lifts_arrowDisk` shows that the conditions fail if both functions are $1$ or both are $t$."
+     "says": "For one arrow and the positions $1+t/2$ and $1$ at its ends: if one of the functions $u$ is $t$ and the other is $1$, the disk satisfies the conditions of the theorem.",
+     "differs": "These are examples of the two kinds. By `Coulomb.not_lifts_arrowDisk` the conditions fail if both functions are $1$ or both are $t$."
     }
    }
   ],
   "rows": [
    {
     "q": "What happens if the two points meet without transversality?",
-    "html": "Then both functions can vanish at $p$. For example, let $y_i=1-t^2$ and $y_j=1$, so that $f=t^2$. The orders of $u'_i$ and $u'_j$ add up to two, and the pairs $(t^2,1)$, $(t,t)$ and $(1,t^2)$ are all lifts with $z=1$. Over $y_i=y_j$ the equation is $u'_iu'_j=0$, so the fibre has two components. The lift $(t,t)$ passes through their intersection."
+    "html": "Then both functions can vanish at $p$. For $y_i=1-t^2$ and $y_j=1$ their orders add up to two, and $(t^2,1)$, $(t,t)$ and $(1,t^2)$ are all lifts with $z=1$. The lift $(t,t)$ passes through the point where the two components $u'_i=0$ and $u'_j=0$ of the fibre meet."
    }
   ],
   "symbols": [
@@ -3351,11 +3196,6 @@
     "symbol": "p",
     "id": "3.5-4",
     "meaning": "A point of $C$ at which the map meets a hyperplane."
-   },
-   {
-    "symbol": "f",
-    "id": "3.5-10",
-    "meaning": "Here the function $1-y_i/y_j$ on $D$. It vanishes where the two black points meet."
    },
    {
     "symbol": "z",
@@ -3376,17 +3216,12 @@
     "symbol": "t",
     "id": "3.5-10",
     "meaning": "Here a coordinate on the disk $D$ with $t=0$ at $p$."
-   },
-   {
-    "symbol": "x_i",
-    "id": "1.1.1-5",
-    "meaning": "The coordinate on the dual torus that belongs to the black point of vertex $i$."
    }
   ],
   "uses": [
    {
     "id": "3.2-4",
-    "why": "The equation $u'_iu'_j=zf$ of the small space is derived there."
+    "why": "Equation (11b) describes the small space by $u'_i$, $u'_j$ and $z$."
    },
    {
     "id": "3.5-8",
@@ -3398,30 +3233,24 @@
   "topic": "disks",
   "points": [
    {
-    "lead": "The coordinate $g$ gives no condition.",
+    "lead": "No condition from the coordinate $g$.",
     "words": "The numerator vanishes at $s=0$",
-    "text": "A lift also needs a value of the coordinate $g$. Where $s\\ne0$, the equation $g\\,(y_1-y_2)=x_1-x_2$ determines it. At $s=0$ the numerator $X(s)-X(-s)$ vanishes for every $X$, so $g$ extends there with the value $X^\\prime(0)$. Moreover $g(-s)=g(s)$, as equivariance requires. So the only condition on a lift is that $X$ has no zeros.",
+    "text": "A map to $\\widetilde{\\mathcal M}'$ needs a value of $g$ also at $s=0$, and $g$ has to respect the exchange of the two points. Both hold for every $X$: the value is $g(0)=X'(0)$, and $g(-s)=g(s)$. So the only condition is that $X$ has no zeros.",
     "lean": {
      "name": "Coulomb.exchange_coefficients",
-     "says": "Let $y_1\\ne y_2$. If $d$ is the quotient of $x_1-x_2$ by $y_1-y_2$, and $e$ is the quotient after both pairs are exchanged, then $d=e$.",
-     "differs": "This is the equation $g(-s)=g(s)$ for $s\\ne0$. That $g$ extends to $s=0$ is not in this code. The theorem contains a second identity, which the proof does not use."
+     "says": "For $y_1\\ne y_2$ the quotient of $x_1-x_2$ by $y_1-y_2$ does not change when both pairs are exchanged.",
+     "differs": "This is $g(-s)=g(s)$ for $s\\ne0$. That $g$ extends to $s=0$ is not in Lean."
     }
    },
    {
-    "lead": "The pole on the covering.",
+    "lead": "A pole counted on the covering.",
     "words": "a simple pole at $s=0$",
-    "text": "The pole has order one in the coordinate $s$ of the covering, because the difference $y(s)-y(-s)=2s$ has a simple zero. In the coordinate $t=s^2$ of $D$ the two values of $\\Phi'_u$ over $t$ grow like $1/\\sqrt t$, so the order must be counted on the covering. Conversely, a function $\\Phi'_u$ with this pole gives back $X=-y(-s)/(2s\\,\\Phi'_u)$. At $s=0$ the pole cancels the factor $s$, so $X$ is finite and nonzero.",
+    "text": "The pole is simple in the coordinate $s$ of the covering, because $y(s)-y(-s)=2s$ has a simple zero. In the coordinate $t=s^2$ of $D$ the two values of $\\Phi'_u$ grow only like $1/\\sqrt t$, so the order of the pole has to be counted on $\\widetilde D$.",
     "lean": {
      "name": "Coulomb.root_chart",
      "says": "If $x,y_2,s$ are nonzero complex numbers and $y_1-y_2=2s$, then $x^{-1}(1-y_1/y_2)^{-1}=-y_2/(2sx)$.",
-     "differs": "This is the formula for $\\Phi'_u$ for one value $s\\ne0$. That the right-hand side has a simple pole at $s=0$, and that $X$ can be recovered from it, is shown in the proof."
+     "differs": "This is the formula for $\\Phi'_u$ at one value $s\\ne0$. The order of the pole and the way back to $X$ are not in Lean."
     }
-   }
-  ],
-  "rows": [
-   {
-    "q": "Why does the superpotential have no pole where two black points of one vertex meet?",
-    "html": "The superpotential is the sum of the coordinates $u$ of all black points, and the two poles cancel in it. Near $s=0$ one of the two coordinates is $c/s$ plus a holomorphic function, with a constant $c$. The other is its value at $-s$, so $c/s$ and $-c/s$ cancel. For $y(s)=1+s$ and $X=1$ the values of $\\Phi'_u$ are $-(1-s)/(2s)$ and $(1+s)/(2s)$, with the sum $1$. In general the superpotential is a regular function (<a class=\"ref\" href=\"#/1.1.1-4\">Theorem 1.2</a>)."
    }
   ],
   "symbols": [
@@ -3453,7 +3282,7 @@
    {
     "symbol": "g",
     "id": "3.4-3",
-    "meaning": "The extra coordinate for two black points of one vertex: the difference of their $x$ divided by the difference of their $y$."
+    "meaning": "The quotient of the differences of $x$ and of $y$ for two black points of one vertex."
    },
    {
     "symbol": "\\Phi'_u",

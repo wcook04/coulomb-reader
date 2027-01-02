@@ -1,42 +1,61 @@
-% The path of zeta = log y_a - log y_b along the boundary of the triangle in Example ex:root-two-points (sections/parts/8a.tex, 8.1-6 to 8.1-9).
-% New drawing; it replaces nothing in the paper. The horizontal axis is Re zeta, the vertical axis Im zeta, with the same scale on both.
-% T_1: theta_a = 2 rho_a,            theta_b = alpha + 2 rho_b   so Im zeta = 2 Re zeta - alpha
-% T_2: theta_a = alpha + rho_a + t,  theta_b = rho_b + t         so Im zeta =   Re zeta + alpha
-% The lines meet at Re zeta = 2 alpha, Im zeta = 3 alpha, which is s. T_1 meets the real axis at alpha/2 > 0, to the right of 0.
-% On T_3, and on T_2 below rho_a = rho_b, zeta = i alpha is constant, so nothing more is drawn there.
+% (a) The product t_1 s of Example ex:root-two-points (edition/short/parts/8a.tex, 8.1-3; sections/parts/8a.tex, 8.1-4 to 8.1-9).
+% (b) The path of log y_a - log y_b along the boundary of its triangle with the output id.
+% New drawing; it replaces nothing in the paper. The axes carry the differences themselves, because the two versions of the text use
+% different letters for them (Z and zeta). The scale is the same on both axes.
+% T_1: theta_a = 2 rho_a,            theta_b = alpha + 2 rho_b   so Im = 2 Re - alpha
+% T_2: theta_a = alpha + rho_a + t,  theta_b = rho_b + t         so Im =   Re + alpha
+% The lines meet at Re = 2 alpha, Im = 3 alpha, which is s. T_1 meets the real axis at alpha/2 > 0, to the right of 0.
+% On T_3, and on T_2 below rho_a = rho_b, the value sqrt(-1) alpha is constant, so nothing more is drawn there.
 \documentclass[tikz,border=3pt]{standalone}
 \usepackage{figstyle}
 \begin{document}
 \begin{tikzpicture}
-  \def\turn{3.2}                                  % 2 pi in cm
-  \pgfmathsetmacro\al{0.4*\turn}                  % alpha = 0.4 * 2 pi; any 0 < alpha < 2 pi gives the same picture round 0
+  \def\al{1.42}                                   % alpha in cm
+  \pgfmathsetmacro\turn{\al/0.4}                  % 2 pi, for alpha = 0.4 * 2 pi; any 0 < alpha < 2 pi gives the same picture round 0
   \pgfmathsetmacro\sx{(\al+\al)/(2-1)}            % 2 x - alpha = x + alpha
   \pgfmathsetmacro\sy{\sx+\al}
-  \def\r{0.36}                                    % radius of the half circle, smaller than the distance alpha/sqrt(5) from 0 to T_1
-  \tikzset{along/.style={postaction={decorate}, decoration={markings,
-    mark=at position #1 with {\arrow[ink, solid, line width=0.8pt]{Stealth[length=6pt, width=5pt, inset=1.2pt]}}}}}
-  % axes
-  \draw[guide, -{Stealth[length=5pt, width=4.5pt]}] (-0.7,0) -- (4,0);
-  \draw[guide, -{Stealth[length=5pt, width=4.5pt]}] (0,-\turn-0.4) -- (0,\sy+0.6);
-  \node[tag, anchor=west] at (4,0) {$\mathrm{Re}\,\zeta$};
-  \node[tag, anchor=south] at (0,\sy+0.6) {$\mathrm{Im}\,\zeta$};
-  % the deformed path: the segment from -i alpha to i alpha with a half circle on the right of 0;
-  % the arrowhead is at the middle of the upper straight part
-  \draw[marked, behind, along=0.845] (0,-\al) -- (0,-\r) arc[start angle=-90, end angle=90, radius=\r] -- (0,\al);
-  \node[tag, text=mark, anchor=east, inner sep=4pt] at (0,-0.5*\al) {deformed path};
+  \pgfmathsetmacro\r{0.31*\al}                    % radius of the half circle, smaller than the distance alpha/sqrt(5) from 0 to T_1
+  \tikzset{along/.style 2 args={postaction={decorate}, decoration={markings,
+    mark=at position #1 with {\arrow[#2, solid, line width=0.8pt]{Stealth[length=6pt, width=5pt, inset=1.2pt]}}}}}
+% ------------------------------------------------------------------------------------------------ (a) the product
+\begin{scope}[shift={(-4.0,0.34)}]
+  \def\w{0.9}
+  \draw[strand] (\w,0) to[up] (0,1.2) -- (0,2.4);
+  \draw[strand] (0,0) to[up] (\w,1.2) -- (\w,2.4);
+  % a1 is strand a, a2 is strand b: along s while the point of (b) is at s, along t_1 while it is at t_1
+  \draw[live=a1/c2] (\w,0) to[up] (0,1.2); \draw[live=a2/c2] (0,0) to[up] (\w,1.2);
+  \draw[live=a1/c3] (0,1.2) -- (0,2.4); \draw[live=a2/c3] (\w,1.2) -- (\w,2.4);
+  \foreach \x in {0,\w} {\objbar{lagone}{(\x,0)}{}{0} \objbar{lagtwo}{(\x,1.2)}{}{0} \objbar{lagthree}{(\x,2.4)}{}{0}}
+  \foreach \c/\h/\k in {lagone/0/1,lagtwo/1.2/2,lagthree/2.4/3} \node[tag, inner sep=8pt, text=\c, anchor=west] at (\w,\h) {$\mathcal T_\k$};
+  \node[tag, anchor=base] at (0,-0.42) {$b$}; \node[tag, anchor=base] at (\w,-0.42) {$a$};
+  \node[tag, anchor=base] at (0,2.6) {$a$}; \node[tag, anchor=base] at (\w,2.6) {$b$};
+  \sdot{(0,1.8)}
+  \node[tag, anchor=east, inner sep=5pt] at (0,1.8) {$t_1$};
+  \node[tag, anchor=east, inner sep=5pt] at (0.5*\w-0.16,0.6) {$s$};
+\end{scope}
+\panel{(-3.55,-2.1)}{a}
+% --------------------------------------------------------------------------------- (b) the plane of log y_a - log y_b
+  \draw[guide, -{Stealth[length=5pt, width=4.5pt]}] (-0.5,0) -- (3.5,0);
+  \draw[guide, -{Stealth[length=5pt, width=4.5pt]}] (0,-\al-0.4) -- (0,\sy+0.45);
+  \node[tag, anchor=north] at (2.9,-0.08) {$\log|y_a|-\log|y_b|$};
+  \node[tag, anchor=south] at (0,\sy+0.42) {$\arg y_a-\arg y_b$};
+  % the deformed path: the segment between the ends with a half circle on the right of 0
+  \draw[marked, behind, line width=1.7pt] (0,-\al) -- (0,-\r) arc[start angle=-90, end angle=90, radius=\r] -- (0,\al);
+  \path[along={0.74}{draw=mark, fill=mark}] (0,-\r) arc[start angle=-90, end angle=90, radius=\r];
   % the path
-  \draw[lag one, along=0.62] (0,-\al) -- (\sx,\sy);
-  \draw[lag two, along=0.5] (\sx,\sy) -- (0,\al);
+  \draw[lag one, along={0.62}{ink}] (0,-\al) -- (\sx,\sy);
+  \draw[lag two, along={0.5}{ink}] (\sx,\sy) -- (0,\al);
+  \draw[live=b/s1] (0,-\al) -- (\sx,\sy); \draw[live=b/s2] (\sx,\sy) -- (0,\al);
   \path (0,-\al) -- (\sx,\sy) node[pos=0.62, tag, text=lagone, anchor=north west] {$\mathcal T_1$};
   \path (\sx,\sy) -- (0,\al) node[pos=0.5, tag, text=lagtwo, anchor=south east] {$\mathcal T_2$};
-  % zeros of h: the multiples of 2 pi i
-  \hole{(0,\turn)}{2\pi\sqrt{-1}}{180}
-  \hole{(0,0)}{0}{145}
-  \hole{(0,-\turn)}{-2\pi\sqrt{-1}}{180}
+  % where y_a = y_b: the multiples of 2 pi i
+  \hole{(0,\turn)}{2\pi}{180}
+  \hole{(0,0)}{}{0} \node[tag, anchor=south east, inner sep=3.4pt] at (0,0) {$0$};
   % ends and corner
   \coordinate (A) at (0,-\al); \coordinate (B) at (0,\al); \coordinate (S) at (\sx,\sy);
-  \lagpoint{A}{-\sqrt{-1}\,\alpha}{180}
-  \lagpoint{B}{\sqrt{-1}\,\alpha}{180}
-  \lagpoint{S}{s=(2+3\sqrt{-1})\,\alpha}{0}
+  \lagpoint{A}{-\alpha}{180} \node[tag, anchor=west, inner sep=6pt, yshift=-2pt] at (A) {$\mathrm{id}$};
+  \lagpoint{B}{\alpha}{180} \node[tag, anchor=west, inner sep=6pt, yshift=-3pt] at (B) {$t_1$};
+  \lagpoint{S}{s}{0}
+\panel{(1.4,-2.1)}{b}
 \end{tikzpicture}
 \end{document}

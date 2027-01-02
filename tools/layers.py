@@ -4,9 +4,9 @@
     tools/layers.py [short] [full] [--no-pdf | --only-pdf]      without a name, both
 
 short   edition/short  -> web/public/data/funnel.json, web/content/changes.json, web/public/funnel.pdf, the drawings in web/public/figures
-full    edition        -> web/public/data/full/N.json (the passages of Section N by id, read by the tab "Longer version"), web/public/full.pdf
-Then the two are joined. A passage of the funnel edition whose longer version has the same words loses the tab. The words that name a step of
-the longer version become links to the tab, and the links inside the longer version lead to the places of the funnel edition.
+full    edition        -> web/public/data/full/N.json (the passages of Section N by id, read by the tab "Detailed version"), web/public/full.pdf
+Then the two are joined. A passage of the funnel edition whose detailed version has the same words loses the tab. The words that name a step of
+the detailed version become links to the tab, and the links inside the detailed version lead to the places of the funnel edition.
 Both use tools/text.py and tools/pdf.sh, and the authors' text (web/public/data/original.json), which is built first if it is missing. `--no-pdf` keeps the PDFs of the last run, from which the passages have their page numbers, and `--only-pdf` builds nothing else.
 """
 import json, os, pathlib, re, shutil, subprocess, sys, tempfile, time
@@ -62,11 +62,11 @@ def close(h, i):
         if not d: return i+m.start(), i+m.end()
     raise SystemExit("a span is not closed: "+h[i-40:i+60])
 def linked(h, id, on):
-    """The words of \\full[ID]{...} as a link to the tab, at that passage of the longer version, without other links inside, or as plain words where the tab has nothing."""
+    """The words of \\full[ID]{...} as a link to the tab, at that passage of the detailed version, without other links inside, or as plain words where the tab has nothing."""
     out, i = "", 0
     while m := re.compile(r'<span class="full"(?: data-from="([^"]*)")?>').search(h, i):
         k, j = m.span(); a, b = close(h, j); w = re.sub(r"</?a\b[^>]*>", "", h[j:a])
-        if m[1] and on and m[1] not in on: raise SystemExit(f"{id}: \\full[{m[1]}] names no passage of the longer version that this passage has: {', '.join(on)}")
+        if m[1] and on and m[1] not in on: raise SystemExit(f"{id}: \\full[{m[1]}] names no passage of the detailed version that this passage has: {', '.join(on)}")
         out += h[i:k]+(f'<a class="full" href="#/{id}?t=full{"&amp;f="+m[1] if m[1] else ""}">{w}</a>' if on else w); i = b
     return out+h[i:]
 def join():
@@ -81,7 +81,7 @@ def join():
         f = [flat[i] for i in ch[p["id"]].get("full", []) if i in flat]
         if f and words(p["html"]) == [w for x in f for w in words(x["html"])]: ch[p["id"]].pop("full"); same += 1
         p["html"] = linked(p["html"], p["id"], ch[p["id"]].get("full"))
-    # A place of the longer version is where the funnel edition says the same: the statement with that label, the passage that names it, or the last one before it.
+    # A place of the detailed version is where the funnel edition says the same: the statement with that label, the passage that names it, or the last one before it.
     label = {p["label"]: p["id"] for p in ps if p.get("label")}; last, to = ps[0]["id"], {}
     for n in sorted(full, key=int):
         for i, x in full[n].items(): last = to[i] = label.get(x.get("label")) or place.get(i) or last
@@ -93,8 +93,8 @@ def join():
             x["html"] = re.sub(r'href="#/([^"?]+)"', there, x["html"]); lost |= {m for m in re.findall(r'href="#/([^"?]+)"', x["html"]) if m not in ids and not m.startswith("ref-")}
     small = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))+"\n"
     C.write_text(small(text)); G.write_text(small(ch)); [(D/f"{n}.json").write_text(small(v)) for n, v in full.items()]
-    print(f"joined: {sum(bool(v.get('full')) for v in ch.values())} of {len(ps)} passages have a longer version, {same} have the same words in both; {sum(p['html'].count('class=\"full\"') for p in ps)} links to it")
-    for name, x in (("passages of the longer version that the funnel edition names are missing", miss), ("links of the longer version lead nowhere", sorted(lost))):
+    print(f"joined: {sum(bool(v.get('full')) for v in ch.values())} of {len(ps)} passages have a detailed version, {same} have the same words in both; {sum(p['html'].count('class=\"full\"') for p in ps)} links to it")
+    for name, x in (("passages of the detailed version that the funnel edition names are missing", miss), ("links of the detailed version lead nowhere", sorted(lost))):
         if x: print(f"{len(x)} {name}: {x[:20]}")
     sys.exit(bool(miss or lost))
 if not only: join()

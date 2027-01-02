@@ -1,0 +1,17 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{figstyle}
+% The quivers of Examples 3.1 to 3.5, after the authors' small pictures (paper/original/main.tex, Section "Examples").
+% A circle is a vertex with its dimension d, a square is a framing vertex with its dimension m.
+\begin{document}
+\begin{tikzpicture}[v/.style={draw=ink, line width=0.9pt, circle, inner sep=0pt, minimum size=16pt, text=ink},
+  f/.style={draw=red, line width=0.9pt, rectangle, inner sep=0pt, minimum size=15pt, text=red},
+  a/.style={draw=ink, line width=0.9pt, -{Stealth[length=5pt,width=4.4pt]}, shorten >=1.5pt, shorten <=1.5pt}]
+\newcommand\name[2]{\node[tag, text=ink, anchor=base] at (#1,-0.86) {#2};}
+% Close together, so that the numbers can still be read at the width of a phone.
+\node[v] at (0,0) {$1$}; \name{0}{3.1}
+\node[v] (a) at (1.25,0) {$1$}; \node[v] (b) at (2.3,0) {$1$}; \draw[a] (b) -- (a); \name{1.775}{3.2}
+\node[f] (c) at (3.55,0) {$1$}; \node[v] (d) at (4.6,0) {$1$}; \draw[a] (c) -- (d); \name{4.075}{3.3}
+\node[v] at (5.85,0) {$2$}; \name{5.85}{3.4}
+\node[v] (e) at (7.1,0) {$2$}; \node[v] (g) at (8.15,0) {$1$}; \draw[a] (g) -- (e); \name{7.625}{3.5}
+\end{tikzpicture}
+\end{document}

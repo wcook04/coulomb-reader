@@ -1,39 +1,46 @@
 {
  "name": "two-cases",
- "alt": "Two hexagons with the same end points on the upper left and upper right sides and the two end points on the bottom side exchanged: in the first only the two lines for s t_2 cross each other, in the second only the two lines for t_1 s cross each other.",
+ "alt": "Two copies of the hexagon, a disk with three cut corners. In the first, (36)_y lies to the left of (36)_u on the bottom side, and the solid and dashed violet curves for s t_2 cross once while the others do not. In the second the two ends on the bottom side are exchanged, and the curves for t_1 s cross once while the violet ones do not.",
  "steps": [
   {
-   "text": "In both panels the solid red line $(t_1s)_y$ joins the side $(36)$ to the side $(14)$, and the dashed red line $(t_1s)_u$ joins $(36)$ to $(25)$. A disk that contributes $\\hbar\\cdot\\mathrm{id}$ to $t_1s$ is a point on both red lines.",
+   "text": "This is the hexagon of Figure 13. The straight sides $(14)$, $(25)$ and $(36)$ carry the ends of all curves, and the gray arcs carry none. On side $(36)$ the coordinate $\\lambda$ increases to the left, toward arc $1$.",
    "light": [
-    "red"
+    "ink",
+    "faint"
    ]
   },
   {
-   "text": "For $st_2$ the upper ends are exchanged: the solid blue line goes to $(25)$ and the dashed one to $(14)$. As in the original figure, the blue lines start on the side $(36)$ at the same two points as the red ones; the comparison in the last step uses that the order of these two points is the same for both compositions.",
+   "text": "The curves that are not violet belong to $t_1\\circ s$. The solid one, for $y$, joins $(36)$ to $(14)$, and the dashed one, for $u$, joins $(36)$ to $(25)$. A point on both is a cover that carries both maps, and $A$ counts such points.",
    "light": [
-    "lagthree"
+    "ink-b"
    ]
   },
   {
-   "text": "In (a) the point $(36)_y$ lies to the left of $(36)_u$. The two blue lines then have to cross, and the two red lines can be drawn without a crossing.",
+   "text": "For $s\\circ t_2$ the upper ends are exchanged: the solid violet curve goes to $(25)$ and the dashed one to $(14)$. On side $(36)$ all curves start at the same two points.",
    "light": [
-    "lagthree",
+    "nodej"
+   ]
+  },
+  {
+   "text": "In (a), $(36)_y$ lies to the left of $(36)_u$. The solid curve of $t_1\\circ s$ then cuts off a piece of the hexagon at arc $1$ that contains no end of its dashed curve, so $A=0$. The violet curves have to cross, so $B=\\pm1$.",
+   "light": [
+    "nodej",
+    "ink-b",
     "mark"
    ]
   },
   {
-   "text": "In (b) the two points on the side $(36)$ have changed places. Now the two red lines cross and the two blue lines do not.",
+   "text": "In (b) the two ends on side $(36)$ have changed places. Now the curves of $t_1\\circ s$ have to cross, and the violet ones do not: $A=\\pm1$ and $B=0$.",
    "light": [
-    "red",
+    "ink-b",
+    "nodej",
     "mark"
    ]
   },
   {
-   "text": "In either case exactly one of the two compositions has a non-zero intersection number, $\\pm1$ with a sign that depends on orientations. The text concludes that the two numbers differ by $1$, which is the coefficient in the relation $t_1s-st_2=\\hbar\\cdot\\mathrm{id}$, with the orientations chosen accordingly.",
+   "text": "So in both cases exactly one of the two products contains $\\hbar\\cdot\\mathrm{id}$ from this count, and $A-B=\\pm1$. This is the coefficient in $t_1\\circ s-s\\circ t_2=\\pm\\hbar\\cdot\\mathrm{id}$.",
    "light": [
-    "mark",
-    "red",
-    "lagthree"
+    "mark"
    ]
   }
  ]

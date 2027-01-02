@@ -3,9 +3,9 @@
  "alt": "Two crossing strands i with a strand j to the left of the crossing, minus the same with j to the right of the crossing, equals eta times h-bar times three vertical strands, for an arrow from j to i.",
  "steps": [
   {
-   "text": "In each diagram on the left the two strands $(i)$ are straight and cross once.",
+   "text": "The two strands $(i)$ cross once in each diagram on the left, in the same place.",
    "light": [
-    "nodei"
+    "ink"
    ]
   },
   {
@@ -17,14 +17,14 @@
   {
    "text": "On the right all three strands are vertical, and the coefficient is $\\eta\\hbar$. The crossing of the two strands $(i)$ is gone.",
    "light": [
-    "nodei",
+    "ink",
     "nodej"
    ]
   },
   {
-   "text": "The relation gives the error made when a strand $(j)$ is moved across the crossing of two strands $(i)$. The two diagrams on the left are equal when $\\hbar=0$ or $\\eta=0$.",
+   "text": "The relation gives the error made when a strand $(j)$ is moved across the crossing of two strands $(i)$. The two diagrams on the left are equal when $\\hbar=0$ or $\\eta=0$. Figure 3 derives it from relations (b) and (g).",
    "light": [
-    "nodei",
+    "ink",
     "nodej"
    ]
   }

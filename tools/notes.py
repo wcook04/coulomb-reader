@@ -2,7 +2,7 @@
 """Check the notes beside a part of the funnel edition: tools/notes.py PART (or all)."""
 import json, pathlib, re, sys
 R = pathlib.Path(__file__).resolve().parent.parent; E = R/"edition"
-TOPICS = {"strands", "space", "disks", "floer", "counts", "gradings", "mirror"}; SCENES = {"red", "adjacent", "same"}
+TOPICS = {"strands", "space", "disks", "floer", "counts", "gradings", "mirror"}; SCENES = {"red", "adjacent", "same", "cover", "pentagon", "faces", "surfaces", "turns", "points"}
 BANNED = r"\u2014| -- |\bnot (?:just|only|merely)\b|\bnote that\b|\bcrucial|\bkey (?:insight|step|idea|point)\b|\bin essence\b|\bessentially\b|\bintuitively\b|\bthink of\b|\btells us\b|\bencod|\bcaptur|\blives? (?:in|on)\b|\bleverag|\bunlock|\bdelve|\bsimply\b|\bclearly\b|\bobviously\b|\bof course\b|\bit is easy to see\b|\brobust\b|\bin other words\b|\bat its heart\b|\bpowerful\b|\belegant\b|\bbeautiful"
 COMMAND = r"(?:Take|Put|Follow|Write|Compare|Try|Start|Fix|Set|Consider|Suppose|Draw|Imagine|Choose|Place|Move|Replace|Remove|Add|Now|Count|Read|Look|Trace|Test|Keep|Use|Give|Join|Turn|Cut|Rotate)\b"
 STATUS = r"(?:This|It|The statement|The declaration)(?: step)? is (?:stated|proved|not proved|a definition)\b|\bstated and not proved\b"
@@ -35,6 +35,7 @@ def rules(k, n):
             if words(s["text"]) > 45: say(f"a step with {words(s['text'])} words")
     for p in pts:
         if not 1 <= words(p["lead"]) <= 9 or not p["lead"].endswith("."): say(f"the heading “{p['lead']}” is not a noun phrase or a statement of at most nine words")
+        if not p.get("words"): say(f"“{p['lead']}” names no phrase of its passage (words)")
         if not 12 <= words(p["text"]) <= 80: say(f"“{p['lead']}” has {words(p['text'])} words")
         tie = p.get("lean") or {}
         for part in ("says", "differs"):

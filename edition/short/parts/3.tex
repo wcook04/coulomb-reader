@@ -1,12 +1,12 @@
 \section{Cylindrical model for disks in Coulomb branches}\label{s:MCB-quiver}
 
 \psg{3-1}
-This section proves the cylindrical model, with which we count all disks. It describes holomorphic curves in $\MCB(\Gamma,\vec d)$ by the zeros and poles of fiber coordinates $u_{i,\alpha}$ whose sum is the superpotential $\mathcal W$ (Definition~\ref{d:u-variable}, Theorem~\ref{cylindrical model}).
+This section proves the cylindrical model, with which we count all disks. Theorem~\ref{cylindrical model} describes holomorphic curves in $\MCB(\Gamma,\vec d)$ by zeros and poles of fiber coordinates $u_{i,\alpha}$ (Definition~\ref{d:u-variable}), whose sum is the superpotential $\mathcal W$.
 
 \subsection{Quiver gauge theory}
 
 \psg{3.1-1}
-Let $\Gamma$ be a quiver as in Section 1, with vertices $(1),\dots,(r)$, and put $N=N_B\oplus N_F$ as in \eqref{group and rep}. The torus $T=\prod_i(\C^*)^{d_i}$ has coordinates $y_{i,\alpha}$. The flavor torus $T_F=\prod_i(\C^*)^{m_i}$ acts trivially on $N_B$, and $a=(a_{i,\beta})$ sends $f\in\Hom(\C^{m_i},\C^{d_i})$ to $f\,\mathrm{diag}(a_{i,\beta})^{-1}$. Hence the weights of $T\times T_F$ on $N$, which enter the formulas below, are
+Let $\Gamma$ be a quiver as in Section 1, with vertices $(1),\dots,(r)$. Its \emph{framed quiver} has in addition a \emph{framing vertex} $[i]$ of dimension $m_i$ and an arrow $[i]\to(i)$ for each vertex $(i)$. The representations of the framed quiver form the space $N=N_B\oplus N_F$ of \eqref{group and rep}. The flavor torus $T_F$ acts trivially on $N_B$, and $a=(a_{i,\beta})$ sends $f\in\Hom(\C^{m_i},\C^{d_i})$ to $f\,\mathrm{diag}(a_{i,\beta})^{-1}$. In the coordinates of Section 1.1.1 the weights of $T\times T_F$ on $N$ are
 \begin{equation*}
 \frac{y_{j,\beta}}{y_{i,\alpha}}\ \text{ for each arrow }(i)\to(j),\qquad\qquad\frac{y_{i,\alpha}}{a_{i,\beta}}\ \text{ for each arrow }[i]\to(i).
 \end{equation*}
@@ -14,10 +14,13 @@ Let $\Gamma$ be a quiver as in Section 1, with vertices $(1),\dots,(r)$, and put
 \subsection{Examples}\label{ss:example}
 
 \psg{3.2-1}
-The following small quivers illustrate abelianization. Examples~\ref{ex:(1)-(1)}, \ref{ex:[1]-(1)} and~\ref{ex:gl2} are the local models near an internal matter, a framing matter and a root hyperplane, and Section 3.5 reduces Theorem~\ref{cylindrical model intro} to them.
+The following quivers illustrate abelianization. Examples~\ref{ex:(1)-(1)}, \ref{ex:[1]-(1)} and~\ref{ex:gl2} are the local models near an \emph{internal} matter hyperplane (from an arrow $(i)\to(j)$), a \emph{framing} one (from $[i]\to(i)$) and a root hyperplane. Section 3.5 reduces Theorem~\ref{cylindrical model intro} to them. A circle with $d_i$ is a vertex $(i)$, a square with $m_i$ a framing vertex $[i]$. We omit an index with only one value.
+\begin{equation*}
+\shown{quivers}
+\end{equation*}
 
 \psg{3.2-2}
-\begin{example}[One black point]\label{ex:pure-abelian}
+\begin{example}[One vertex, $d=1$]\label{ex:pure-abelian}
 Let $d=1$ and $m=0$. Then $G=GL_1$ and $N=0$, so $T_{G,N}=R_{G,N}=Gr_T$ has the points $\Z$, on which $T(\ocal)$ acts trivially, and
 \begin{equation*}
 \acal^\times(T,0)=K^{T(\ocal)}(Gr_T)=K^T(\pt)\otimes\C[X_*(T)]=\ocal(T\times T^\vee).
@@ -26,7 +29,7 @@ The same holds for $G=T=(\C^*)^n$ and $N=0$.
 \end{example}
 
 \psg{3.2-3}
-\begin{example}[Two joined black points]\label{ex:(1)-(1)}
+\begin{example}[One arrow, $d_1=d_2=1$]\label{ex:(1)-(1)}
 Let $\Gamma$ be $(2)\to(1)$ with $d_1=d_2=1$ and no framing. Then $N=\C$ has the weight $y_1/y_2$, and Proposition~\ref{prop abelian coulomb branch coordinates} gives
 \begin{gather*}
 r_{1,1}r_{-1,-1}=1,\qquad r_{1,0}r_{0,1}=r_{1,1}\Bigl(1-\frac{y_2}{y_1}\Bigr),\\
@@ -46,21 +49,21 @@ r_{1,1}&\mapsto x_1x_2,&r_{-1,-1}&\mapsto x_1^{-1}x_2^{-1}.
 
 \psg{3.2-4}
 The functions of Definition~\ref{d:u-variable} are $u_1=r_{-1,0}=qz$ and $u_2=r_{0,-1}=pz$, so the equation becomes
-\begin{equation*}
+\begin{equation}\tag{11b}\label{eq:arrow-u}
 u_1u_2=z\Bigl(1-\frac{y_2}{y_1}\Bigr),\qquad z=(x_1x_2)^{-1}\in\C^*.
-\end{equation*}
+\end{equation}
 
 \psg{3.2-5}
-\begin{example}[One black and one red point]\label{ex:[1]-(1)}
-Let $d=m=1$. Then $N=\C$ has the weight $y$. With $p=r_1$ and $q=r_{-1}$, Proposition~\ref{prop abelian coulomb branch coordinates} gives
+\begin{example}[One framed vertex, $d=m=1$]\label{ex:[1]-(1)}
+Let $d=m=1$. Then $N=\C$ has the weight $y$. For $p=r_1$ and $q=r_{-1}$ Proposition~\ref{prop abelian coulomb branch coordinates} gives
 \begin{equation*}
 \acal^\times(G,N)=\C[y^{\pm1},p,q]/(pq=1-1/y).
 \end{equation*}
-The fiber over $y=1$ is two lines that meet in a point, and the others are $\C^*$. With a parameter $a\in\C^*$ the equation is $pq=1-a/y$ (Proposition~\ref{prop deformed abelian coulomb branch coordinates}). The part with $p\ne0$ is $\MCB(\Gamma,\vec d)$, and there $q$ is the function $u$ of Definition~\ref{d:u-variable}.
+With a parameter $a\in\C^*$ the equation is $pq=1-a/y$ (Proposition~\ref{prop deformed abelian coulomb branch coordinates}). The part with $p\ne0$ is $\MCB(\Gamma,\vec d)$ by Proposition~\ref{removing framing}, and there $q=u$.
 \end{example}
 
 \psg{3.2-6}
-\begin{example}[Two black points of one vertex]\label{ex:gl2}
+\begin{example}[One vertex, $d=2$]\label{ex:gl2}
 Let $d=2$ and $m=0$. Then $G=GL_2$ and $N=0$, and Proposition~\ref{pure gauge theory coordinates} gives the coordinate ring
 \begin{equation*}
 \C\Bigl[x_1^{\pm1},x_2^{\pm1},y_1^{\pm1},y_2^{\pm1},\frac{x_1-x_2}{y_1-y_2}\Bigr]^{S_2},
@@ -79,8 +82,8 @@ u_1+u_2=x_1^{-1}+\frac{y_1}{x_1x_2}\cdot\frac{x_1-x_2}{y_1-y_2}.
 \end{equation*}
 
 \psg{3.2-8}
-\begin{example}[Three black points]\label{ex:(2)-(1)}
-Here the zeros of Example~\ref{ex:(1)-(1)} and the poles of Example~\ref{ex:gl2} occur together. Let $\Gamma$ be $(2)\to(1)$ with $d_1=2$, $d_2=1$ and no framing. The weights of $N$ are $y_{1,1}/y_2$ and $y_{1,2}/y_2$, with $y_2=y_{2,1}$ and $x_2=x_{2,1}$. Proposition~\ref{p:abelianize} \full[3.2-19]{gives}, for coweights $([n_1,n_2],n)$ of $GL_2\times GL_1$,
+\begin{example}[One arrow, $d_1=2$, $d_2=1$]\label{ex:(2)-(1)}
+Here the zeros of Example~\ref{ex:(1)-(1)} and the poles of Example~\ref{ex:gl2} occur together. Let $\Gamma$ be $(2)\to(1)$ with $d_1=2$, $d_2=1$ and no framing. The weights of $N$ are $y_{1,1}/y_2$ and $y_{1,2}/y_2$. Proposition~\ref{p:abelianize} \full[3.2-19]{gives}, for coweights $([n_1,n_2],n)$ of $GL_2\times GL_1$,
 \begin{align*}
 r_{[1,0],0}&\mapsto\frac{x_{1,1}}{1-y_{1,2}/y_{1,1}}+\frac{x_{1,2}}{1-y_{1,1}/y_{1,2}},\\
 r_{[-1,0],0}&\mapsto\frac{x_{1,1}^{-1}(1-y_2/y_{1,1})}{1-y_{1,1}/y_{1,2}}+\frac{x_{1,2}^{-1}(1-y_2/y_{1,2})}{1-y_{1,2}/y_{1,1}},\\
@@ -98,7 +101,7 @@ We compute $\mathcal W$ on the deformed Coulomb branch $\MCB(G,N)_a$ of Definiti
 \begin{equation*}
 ab:\ocal(\MCB(G,N)_a)\longrightarrow\ocal(T^\vee\times T)_{loc}
 \end{equation*}
-is \full[3.3-5]{injective} for every $a$ by the argument of Section~\ref{localization section}: only weights with $\xi\ne0$ give a factor, and no such factor vanishes identically on $T$.
+is \full[3.3-5]{injective} for every $a$ by the argument of Section~\ref{localization section}, since every factor has $\xi\ne0$ and does not vanish identically on $T$.
 
 \psg{3.3-2}
 \begin{proposition}[Removing the framing]\label{removing framing}
@@ -106,12 +109,12 @@ Let $\mathbf 1$ be the cocharacter of $T$ whose entries are all $1$. For every $
 \begin{equation*}
 \MCB(G,N)_a\RM\{r_{\mathbf 1}=0\}\;\cong\;\MCB(G,N_B).
 \end{equation*}
-It commutes with the maps to $T/W$ and with the maps $ab$. In particular, the left-hand side is independent of $a$.
+It commutes with the maps to $T/W$ and with $ab$. In particular, the left-hand side is independent of $a$.
 \end{proposition}
 
 \psg{3.3-3}
 \begin{proof}
-The central cocharacter $\mathbf 1$ has weight $0$ on $N_B$ and $1$ on $N_F$. Hence Proposition~\ref{p:invert} applies to $G\times T_F$ and the cocharacter $(\mathbf 1,0)$. Its isomorphism, the restriction of classes from $N$ to $N_B$, \full[3.3-8]{preserves supports}. Up to nilpotents the affine Grassmannian of $G\times T_F$ is $Gr_G\times X_*(T_F)$, and over $Gr_G\times\{0\}$ the isomorphism is
+The central cocharacter $\mathbf 1$ has weight $0$ on $N_B$ and $1$ on $N_F$, so Proposition~\ref{p:invert} applies to $G\times T_F$ and $(\mathbf 1,0)$. Its isomorphism, the restriction of classes from $N$ to $N_B$, \full[3.3-8]{preserves supports}. Up to nilpotents the affine Grassmannian of $G\times T_F$ is $Gr_G\times X_*(T_F)$, and over $Gr_G\times\{0\}$ the isomorphism is
 \begin{equation*}
 K^{G(\ocal)\times T_F}(R_{G,N})[r_{\mathbf 1}^{-1}]\cong K^{G(\ocal)\times T_F}(R_{G,N_B})=\acal^\times(G,N_B)\otimes\ocal(T_F).
 \end{equation*}
@@ -119,14 +122,14 @@ The equality holds because $T_F$ acts trivially on $N_B$ and $Gr_G$. The isomorp
 \end{proof}
 
 \psg{3.3-4}
-From now on $a$ and $T_O$ are as in Definition~\ref{def:1.1}. By Proposition~\ref{p:local-geom} for $(G,N_B)$, the part of
-$\MCB(\Gamma,\vec d)$ over $T_O/W$ is $(T^\vee\times T_O)/W$, and a function $f$ restricts there to $ab(f)$. On $\MCB(\Gamma,\vec d)$ the symbol $r_\lambda$ denotes the restriction of the operator of $\MCB(G,N)_a$, which depends on $a$. Let $x_{i,\alpha}=x^{e_{i,\alpha}}$, where the cocharacter $e_{i,\alpha}$ has a single entry $1$ at $(i,\alpha)$. We now compute the operators whose sum is $\mathcal W$.
+From now on $a$ and $T_O$ are as in Definition~\ref{def:1.1}. By Proposition~\ref{p:local-geom} for $(G,N_B)$ the part of
+$\MCB(\Gamma,\vec d)$ over $T_O/W$ is $(T^\vee\times T_O)/W$, and a function $f$ restricts there to $ab(f)$. On $\MCB(\Gamma,\vec d)$ the symbol $r_\lambda$ denotes the restriction of the operator of $\MCB(G,N)_a$, which depends on $a$. Let $e_{i,\alpha}$ be the cocharacter with the single entry $1$ at $(i,\alpha)$, so that $x_{i,\alpha}=x^{e_{i,\alpha}}$.
 
 \psg{3.3-5}
 \begin{proposition}[The terms of $\mathcal W$]\label{p:Pn-class}
-Let $i$ be a vertex with $d_i\ge1$. Put $\omega_{i,1}^\vee=e_{i,1}$, and let $w_0$ reverse the order of the entries at each vertex, so that $-w_0\omega_{i,1}^\vee=-e_{i,d_i}$. The restriction of the monopole operator $r_{-w_0\omega_{i,1}^\vee}$ of $\MCB(G,N)_a$ to $(T^\vee\times T_O)/W$ is
+Let $i$ be a vertex with $d_i\ge1$, and let $-w_0\varpi_{i,1}=-e_{i,d_i}$ be the coweight $-w_0\varpi_1$ of $GL(d_i)$ from Section 2.3. The restriction of the monopole operator $r_{-w_0\varpi_{i,1}}$ of $\MCB(G,N)_a$ to $(T^\vee\times T_O)/W$ is
 \begin{equation}\label{def u coord}
-ab\bigl(r_{-w_0\omega_{i,1}^\vee}\bigr)=\sum_{\alpha=1}^{d_i}x_{i,\alpha}^{-1}\,
+ab\bigl(r_{-w_0\varpi_{i,1}}\bigr)=\sum_{\alpha=1}^{d_i}x_{i,\alpha}^{-1}\,
 \frac{\displaystyle\prod_{j:\,(j)\to(i)}\;\prod_{\beta=1}^{d_j}\Bigl(1-\frac{y_{j,\beta}}{y_{i,\alpha}}\Bigr)\prod_{\beta=1}^{m_i}\Bigl(1-\frac{a_{i,\beta}}{y_{i,\alpha}}\Bigr)}
 {\displaystyle\prod_{1\le\beta\le d_i,\,\beta\ne\alpha}\Bigl(1-\frac{y_{i,\alpha}}{y_{i,\beta}}\Bigr)} .
 \end{equation}
@@ -134,8 +137,8 @@ ab\bigl(r_{-w_0\omega_{i,1}^\vee}\bigr)=\sum_{\alpha=1}^{d_i}x_{i,\alpha}^{-1}\,
 
 \psg{3.3-6}
 \begin{proof}
-We evaluate \eqref{abelianized coordinates} with the factors $1-y^{-\xi}a^{-\zeta}$, which bring $a_{i,\beta}$ into the framing factors. The Weyl orbit of $-e_{i,d_i}$ consists of the $-e_{i,\alpha}$. Since $\Gamma$ has no loops, the weights of $N$ that pair negatively with $-e_{i,\alpha}$ are
-$y_{i,\alpha}/y_{j,\beta}$ for $(j)\to(i)$ and $y_{i,\alpha}/a_{i,\beta}$. They pair to $-1$ and give the numerator. The orbit in $Gr_G$ is the projective space of lines in $\C^{d_i}$. Its tangent weights $y_{i,\beta}/y_{i,\alpha}$, $\beta\ne\alpha$, at the $\alpha$-th axis give the denominator, as in \eqref{FT eq2}.
+We evaluate \eqref{abelianized coordinates} with the factors $1-y^{-\xi}a^{-\zeta}$. The Weyl orbit of $-e_{i,d_i}$ consists of the $-e_{i,\alpha}$. Since $\Gamma$ has no loops, the weights of $N$ that pair negatively with $-e_{i,\alpha}$ are
+$y_{i,\alpha}/y_{j,\beta}$ for $(j)\to(i)$ and $y_{i,\alpha}/a_{i,\beta}$. They pair to $-1$ and give the numerator. The orbit in $Gr_G$ is the projective space of lines in $\C^{d_i}$. Its tangent weights $y_{i,\beta}/y_{i,\alpha}$ with $\beta\ne\alpha$ at the $\alpha$-th axis give the denominator, as in \eqref{FT eq2}.
 \end{proof}
 
 \psg{3.3-7}
@@ -144,9 +147,9 @@ For $y\in T_O$, $1\le i\le r$ and $1\le\alpha\le d_i$ the fiberwise coordinate $
 \end{definition}
 
 \psg{3.3-8}
-The function $u_{i,\alpha}x_{i,\alpha}$ has no zeros or poles on $T_O$, so $(u,y)$ are coordinates on $T^\vee\times T_O$. By definition
+Each factor of $u_{i,\alpha}x_{i,\alpha}$ is invertible on $T_O$, so $(u,y)$ are coordinates on $T^\vee\times T_O$. By definition
 \begin{equation}\label{W from us}
-ab\bigl(r_{-w_0\omega_{i,1}^\vee}\bigr)=\sum_{\alpha=1}^{d_i}u_{i,\alpha},\qquad\text{and hence}\qquad\mathcal W=\sum_{i,\alpha}u_{i,\alpha}=\sum_{i:\,d_i\ge1}r_{-w_0\omega_{i,1}^\vee}.
+ab\bigl(r_{-w_0\varpi_{i,1}}\bigr)=\sum_{\alpha=1}^{d_i}u_{i,\alpha},\qquad\text{and hence}\qquad\mathcal W=\sum_{i,\alpha}u_{i,\alpha}=\sum_{i:\,d_i\ge1}r_{-w_0\varpi_{i,1}}.
 \end{equation}
 
 \psg{3.3-9}
@@ -159,48 +162,47 @@ ab(r_{\mathbf 1})=\prod_{i,\alpha}x_{i,\alpha}.
 
 \psg{3.3-10}
 \begin{proof}
-The orbit of $\mathbf 1$ is a point, and no weight of $N$ pairs negatively with $\mathbf 1$. So Proposition~\ref{p:abelianize} gives one term without factors.
+Since the orbit of $\mathbf 1$ is a point and no weight of $N$ pairs negatively with $\mathbf 1$, Proposition~\ref{p:abelianize} gives one term without factors.
 \end{proof}
 
 \subsection{Some geometry of the deformed Coulomb branch}
 
 \psg{3.4-1}
-The proof of the cylindrical model needs the fibers near the hyperplanes. As in \eqref{e:W-unfold}, we pull $\MCB(G,N)_a$ back to $T$, where the $y_{i,\alpha}$ are functions:
+The proof of the cylindrical model needs the fibers near the hyperplanes. As in \eqref{e:W-unfold}, we pull $\MCB(G,N)_a$ back to $T$:
 \begin{equation}\label{e: deformed W-unfold}
 \begin{tikzcd}
 \widetilde{\MCB}(G,N)_a\ar[r]\ar[d,"\widetilde\mu"]&\MCB(G,N)_a\ar[d,"\mu"]\\
 T\ar[r]&T/W
 \end{tikzcd}
 \end{equation}
-Points of the pull-back are pairs $(m,y)$, and $W$ acts on $y$. By Proposition~\ref{removing framing}, $\widetilde{\MCB}(\Gamma,\vec d)$ is the open subset
+Points of the pull-back are pairs $(m,y)$, and $W$ acts on $y$. By Proposition~\ref{removing framing} $\widetilde{\MCB}(\Gamma,\vec d)$ is the open subset
 $\{r_{\mathbf 1}\ne0\}$.
 
 \psg{3.4-2}
-The root, internal matter and framing matter hyperplanes of Definition~\ref{def:1.1} are the zero sets of
-\begin{equation*}
+The root, internal matter and framing matter hyperplanes are the zero sets of
+\begin{equation}\tag{15–17}
 \begin{aligned}
 \Delta_R&:=\prod_i\prod_{\alpha\neq\alpha'}(y_{i,\alpha}-y_{i,\alpha'}),\\
 \Delta_I&:=\prod_{(i)\to(j)}\prod_{\alpha,\beta}(y_{i,\alpha}-y_{j,\beta}),\\
 \Delta_F&:=\prod_i\prod_{\alpha,\beta}(y_{i,\alpha}-a_{i,\beta}).
 \end{aligned}
-\end{equation*}
+\end{equation}
 \addtocounter{equation}{3}
 
 \psg{3.4-3}
-Over $T_O$ the fibers of $\widetilde\mu$ are $T^\vee$ with the coordinates $x_{i,\alpha}$. Over the hyperplanes they degenerate. Let $V\subset T$ be the complement of all hyperplanes except one, $\widetilde H$. Over $V$ the space $\widetilde{\MCB}(G,N)_a$ has the following fiber coordinates, and one $x_{k,\gamma}\in\C^*$ for each
-other black point.
+Over $T_O$ the fibers of $\widetilde\mu$ are $T^\vee$ with the coordinates $x_{i,\alpha}$, and over the hyperplanes they degenerate. Let $V\subset T$ be the complement of all hyperplanes except one, $\widetilde H$. Over $V$ the space $\widetilde{\MCB}(G,N)_a$ has the following fiber coordinates. Each black point not named there adds one $x_{k,\gamma}\in\C^*$.
 \begin{itemize}
 \item Root, $y_{i,\alpha}=y_{i,\alpha'}$: $x_{i,\alpha},x_{i,\alpha'}\in\C^*$ and $g\in\C$ with $g\,(y_{i,\alpha}-y_{i,\alpha'})=x_{i,\alpha}-x_{i,\alpha'}$.
-\item Internal, $y_{i,\alpha}=y_{j,\beta}$ for an arrow $(i)\to(j)$: $p,q\in\C$ and $z\in\C^*$ with $pqz=1-y_{i,\alpha}/y_{j,\beta}$. Here $p=x_{j,\beta}$, $q=x_{i,\alpha}(1-y_{i,\alpha}/y_{j,\beta})$ and $z=(x_{i,\alpha}x_{j,\beta})^{-1}$.
-\item Framing, $y_{i,\alpha}=a_{i,\beta}$: $p,q\in\C$ with $pq=1-a_{i,\beta}/y_{i,\alpha}$. Here $p=x_{i,\alpha}$ and $q=x_{i,\alpha}^{-1}(1-a_{i,\beta}/y_{i,\alpha})$.
+\item Internal, $y_{i,\alpha}=y_{j,\beta}$ for an arrow $(i)\to(j)$: $p,q\in\C$ and $z\in\C^*$ with $pqz=1-y_{i,\alpha}/y_{j,\beta}$.
+\item Framing, $y_{i,\alpha}=a_{i,\beta}$: $p,q\in\C$ with $pq=1-a_{i,\beta}/y_{i,\alpha}$, where $p=x_{i,\alpha}$.
 \end{itemize}
 
 \psg{3.4-4}
-These are the local models of Proposition~\ref{p:local-geom} \full[3.4-8]{with the parameter $a$}. The first is \eqref{eq:root-model} with $g$ rescaled by $x_{i,\alpha'}/y_{i,\alpha'}$, and the others are Examples~\ref{ex:(1)-(1)} and~\ref{ex:[1]-(1)}. By Proposition~\ref{p:abelianize}
+These are the local models of Proposition~\ref{p:local-geom} \full[3.4-8]{with the parameter $a$}: the first is \eqref{eq:root-model} with $g$ rescaled by $x_{i,\alpha'}/y_{i,\alpha'}$, the second is Example~\ref{ex:(1)-(1)} with $(i)\to(j)$ for $(2)\to(1)$, and the third is Example~\ref{ex:[1]-(1)}. By Proposition~\ref{p:abelianize}
 \begin{equation*}
 r_{\mathbf 1}r_{-\mathbf 1}=\prod_{i,\alpha,\beta}\Bigl(1-\frac{a_{i,\beta}}{y_{i,\alpha}}\Bigr)
 \end{equation*}
-is invertible away from the framing hyperplanes, so there $\widetilde{\MCB}(\Gamma,\vec d)$ is the whole space. In the third chart it is the subset $p\ne0$. There $p$ determines $q$, which gives $T^\vee\times V$.
+is invertible away from the framing hyperplanes, so there $\widetilde{\MCB}(\Gamma,\vec d)$ is the whole space. In the third chart it is the subset $p\ne0$, where $p$ determines $q$, that is, $T^\vee\times V$. We record the ring of functions over $T_O$, which no later proof needs.
 
 \psg{3.4-5}
 \begin{proposition}[Functions over $T_O$]\label{p:u-coord}
@@ -213,18 +215,18 @@ The function $r_{\mathbf 1}$ has no zeros on $\widetilde{\MCB}(G,N)_{a,O}:=\wide
 
 \psg{3.4-6}
 \begin{proof}
-The formula for $r_{\mathbf 1}r_{-\mathbf 1}$ proves the first claim. By Proposition~\ref{p:local-geom} for $(G,N_B)$, $\widetilde{\MCB}(\Gamma,\vec d)_O$ is $T^\vee\times T_O$, which is affine with the first ring. The rings are equal, because the factors $1-y_{j,\beta}/y_{i,\alpha}$, $1-a_{i,\beta}/y_{i,\alpha}$ and $(1-y_{i,\alpha}/y_{i,\beta})^{-1}$ of $u_{i,\alpha}x_{i,\alpha}$ are invertible on $T_O$.
+The formula for $r_{\mathbf 1}r_{-\mathbf 1}$ proves the first claim. By Proposition~\ref{p:local-geom} for $(G,N_B)$ the space is $T^\vee\times T_O$, which is affine with the first ring. The rings are equal because $u_{i,\alpha}x_{i,\alpha}$ is invertible on $T_O$.
 \end{proof}
 
 \subsection{Proof of Theorem \ref{cylindrical model intro}}
 
 \psg{3.5-1}
-Let $C$ be a Riemann surface, possibly with boundary, and $\varphi:C\to T/W$ a holomorphic map. We call $\varphi$ transverse to $(T\setminus T_O)/W$ if every point of $T$ over $\varphi(C)$ lies on at most one hyperplane, and $\varphi$ meets the image of this hyperplane with multiplicity one. At a matter hyperplane the difference of the two sides of its equation has a simple zero. At a root hyperplane $W$ exchanges the two sides, so this difference is defined on $C$ only up to sign, and its square has a simple zero, as for the pair $1\pm\sqrt t$.
+Recall from Section 1.1.2 that a holomorphic map $\varphi:C\to T/W$ from a Riemann surface, possibly with boundary, is transverse to $(T\setminus T_O)/W$ if it meets one hyperplane at a time, with multiplicity one. At a root hyperplane $W$ exchanges the two sides of the equation, so their difference is defined on $C$ only up to sign. There the condition is that its square has a simple zero, as for $y_{i,\alpha},y_{i,\alpha'}=1\pm\sqrt t$ with a coordinate $t$ on $C$.
 
 \psg{3.5-2}
 \begin{theorem}[Cylindrical model for $\MCB(\Gamma,\vec d)$]\label{cylindrical model}
 Let $\Gamma$ have no loops and at most one arrow between two vertices, counting both directions, and let $a$ be as in Definition~\ref{def:1.1}.
-Fix a holomorphic map $C\to T/W=\prod_i\Sym^{d_i}\C^*_y$ that is transverse to $(T\setminus T_O)/W$ and sends the boundary to $T_O/W$, with its covering $S\to C$. Its lifts to $\MCB(\Gamma,\vec d)$ are in bijection with holomorphic maps $\Phi_u:S\to\P^1_u$ that satisfy conditions (0) to (3) of Theorem~\ref{cylindrical model intro}: (1) simple poles at the ramification points; (2) simple zeros where $y=a_{i,\beta}$ on $S_i$; (3) for every pair in $S_{(i)\to(j)}$, a simple zero at one point and a value in $\C^*_u$ at the other; (0) values in $\C^*_u$ elsewhere. On $S_O$ the values of $\Phi_u$ are those of the $u_{i,\alpha}$ on the lift (Lemma~\ref{l:lifts-over-TO}).
+Fix a holomorphic map $\varphi:C\to T/W=\prod_i\Sym^{d_i}\C^*_y$ that is transverse to $(T\setminus T_O)/W$ and sends the boundary to $T_O/W$, with its covering $S\to C$. Its lifts to $\MCB(\Gamma,\vec d)$ are in bijection with holomorphic maps $\Phi_u:S\to\P^1_u$ that satisfy conditions (0) to (3) of Theorem~\ref{cylindrical model intro}. On $S_O$ the values of $\Phi_u$ are those of the $u_{i,\alpha}$ on the lift.
 \end{theorem}
 
 \psg{3.5-3}
@@ -233,23 +235,22 @@ Near a hyperplane we compare $\mathcal M=\MCB(\Gamma,\vec d)$ with the space of 
 
 \psg{3.5-4}
 \step{Reduction to a disk}
-Lifts over $C_O$ correspond to holomorphic maps $\Phi_u:S_O\to\C^*_u$ (Lemma~\ref{l:lifts-over-TO}). We show that a lift extends to $C$ if and only if $\Phi_u$ extends to $S$ with conditions (0) to (3). Extensions are unique, so we may replace $C$ by a small disk $D$ around a point $p\in C\setminus C_O$.
+By Lemma~\ref{l:lifts-over-TO} lifts over $C_O$ correspond to holomorphic maps $\Phi_u:S_O\to\C^*_u$. We show that a lift extends to $C$ if and only if $\Phi_u$ extends to $S$ with conditions (0) to (3). The points of $C\setminus C_O$ are isolated and extensions are unique, so we may replace $C$ by a small disk $D$ around one such point $p$.
 
 \psg{3.5-5}
 \step{Pull-back to $T$}
-The functions $u_{i,\alpha}$ are defined over $T$, so we describe lifts there. Let $\widetilde C$ and $\widetilde{\mathcal M}$ be the pull-backs of $C$ and $\mathcal M$. A lift $f$ defines the $W$-equivariant map $F(z,y)=(f(z),y)$ from $\widetilde C$ to $\widetilde{\mathcal M}$. Conversely, every such $F$ over $T$ \full[3.5-15]{descends to a lift} $f:C\to\widetilde{\mathcal M}/W=\mathcal M$.
+The functions $u_{i,\alpha}$ are defined over $T$, so we describe lifts there. Let $\widetilde C$ and $\widetilde{\mathcal M}$ be the pull-backs of $C$ and $\mathcal M$. A lift $\hat\varphi$ defines the $W$-equivariant map $F(z,y)=(\hat\varphi(z),y)$ from $\widetilde C$ to $\widetilde{\mathcal M}$ over $T$. Conversely, every such $F$ \full[3.5-15]{descends to a lift} $\hat\varphi:C\to\widetilde{\mathcal M}/W=\mathcal M$.
 
 \psg{3.5-6}
-Choose $\tilde p\in T$ over $\varphi(p)$, and let $\widetilde D$ be the component of $\widetilde C$ over $D$ through $(p,\tilde p)$. Its translates under $W$ cover the part over $D$. Hence a lift over $D$ is a map $\widetilde D\to\widetilde{\mathcal M}$ over $T$, equivariant
-under the stabilizer of $\tilde p$. At a matter hyperplane this is trivial and $\widetilde D=D$. At a root hyperplane it is $\{1,\sigma\}$, where $\sigma$ exchanges two coordinates $y_1$ and $y_2$. Put $s=\frac12(y_1-y_2)$. By transversality $t=s^2$ is a coordinate on $D$. The sum $y_1+y_2$ and the other coordinates of $y$ are \full[3.5-14]{functions of $t$}, so $\widetilde D$ is the curve $s^2=t$ with coordinate $s$, and $\sigma$ acts by $s\mapsto-s$.
+Choose $\tilde p\in T$ over $\varphi(p)$, and let $\widetilde D$ be the component of $\widetilde C$ over $D$ through $(p,\tilde p)$. Its translates under $W$ cover the part over $D$, so a lift over $D$ is a map $\widetilde D\to\widetilde{\mathcal M}$ over $T$, equivariant
+under the stabilizer of $\tilde p$. At a matter hyperplane the stabilizer is trivial and $\widetilde D=D$. At a root hyperplane it is $\{1,\sigma\}$, where $\sigma$ exchanges two coordinates $y_1,y_2$. By transversality $t=s^2$ with $s=\frac12(y_1-y_2)$ is a coordinate on $D$. The sum $y_1+y_2$ and the other coordinates are fixed by $\sigma$ and hence \full[3.5-14]{functions of $t$}. So $\widetilde D$ is the curve $s^2=t$ with coordinate $s$, and $\sigma$ acts by $s\mapsto-s$.
 
 \psg{3.5-7}
 \step{Reduction to a small quiver}
-Let $\widetilde H$ be the hyperplane through $\tilde p$, and $\Gamma'$ the quiver of the black and red points in its equation, with torus $T'$. Let $\mathcal M'$ be its Coulomb branch without framing, with pull-back $\widetilde{\mathcal M}'\to T'$. Let $V\subset T$ be the complement of the other hyperplanes. By Section 3.4 the space $\widetilde{\mathcal M}$ over $V$ is \full[3.5-24]{the product} of
-$\widetilde{\mathcal M}'\times_{T'}V$ and a torus with one coordinate $x_{k,\gamma}$ for each other black point. This isomorphism \full[3.5-25]{commutes with $\sigma$}.
+Let $\widetilde H$ be the hyperplane through $\tilde p$, and $\Gamma'$ the quiver of the black and red points in the equation of $\widetilde H$. Let $\mathcal M'$ be the space $\mathcal M$ for $\Gamma'$ and $\widetilde{\mathcal M}'$ the pull-back to its torus $T'$. By Section 3.4 the part of $\widetilde{\mathcal M}$ over the complement $V\subset T$ of the other hyperplanes is \full[3.5-24]{the product} of $\widetilde{\mathcal M}'\times_{T'}V$ and a torus with one coordinate $x_{k,\gamma}$ for each other black point. The isomorphism \full[3.5-25]{commutes with $\sigma$}.
 
 \psg{3.5-8}
-Let $u'_{k,\gamma}$ be the functions of Definition~\ref{d:u-variable} for $\Gamma'$, and $u'_{k,\gamma}=x_{k,\gamma}^{-1}$ for the other black points. By the assumptions on $\Gamma$ and $a$, at most one factor of $u_{k,\gamma}$ has zeros or poles on $V$, and $u'_{k,\gamma}$ contains it. Therefore the $u'_{k,\gamma}$ \full[3.5-28]{define a function} $\Phi'_u$ on $S$ with the same zeros and poles as $\Phi_u$. Hence $\Phi_u$ satisfies (0) to (3) if and only if $\Phi'_u$ does. The quotient $\Phi_u/\Phi'_u$ depends only on $\varphi$, so we can replace $\Phi_u$ by $\Phi'_u$. On the sheet of another black point $\Phi'_u=x_{k,\gamma}^{-1}$ is an arbitrary holomorphic function $D\to\C^*$, which is condition (0). It remains to treat the union $S'\to D$ of the sheets of the black points of $\Gamma'$.
+Let $u'_{k,\gamma}$ be the functions of Definition~\ref{d:u-variable} for $\Gamma'$, and $u'_{k,\gamma}=x_{k,\gamma}^{-1}$ for the other black points. By the assumptions on $\Gamma$ and $a$, at most one factor of $u_{k,\gamma}$ has zeros or poles on $V$, and $u'_{k,\gamma}$ contains it. The $u'_{k,\gamma}$ \full[3.5-28]{define a function} $\Phi'_u$ on $S$, and so the quotient $\Phi_u/\Phi'_u$ is holomorphic without zeros and depends only on $\varphi$. Hence it suffices to prove the theorem for $\Phi'_u$. On the sheet of another black point $\Phi'_u=x_{k,\gamma}^{-1}$ is an arbitrary holomorphic function $D\to\C^*$, which is condition (0). It remains to treat the union $S'\to D$ of the sheets of the black points of $\Gamma'$.
 
 \psg{3.5-9}
 \step{The three small quivers}
@@ -257,11 +258,10 @@ Let $u'_{k,\gamma}$ be the functions of Definition~\ref{d:u-variable} for $\Gamm
 at $p$ and no other zero or pole. These are conditions (0) and (2).
 
 \psg{3.5-10}
-\emph{Two black points joined by an arrow $(i)\to(j)$.} By the equation after Example~\ref{ex:(1)-(1)}, $\mathcal M'$ is given by $u'_iu'_j=zf$ with $z\in\C^*$. Here $f=1-y_i/y_j$ has only a simple zero at $p$. On a lift $u'_i$ and
-$u'_j$ are holomorphic, and their orders add up to $1$ at $p$ and $0$ elsewhere. Hence exactly one of them has a simple zero at $p$, and there are no other zeros. Conversely, such a pair has the unique lift $z=u'_iu'_j/f$. These are conditions (0) and (3).
+\emph{Two black points joined by an arrow $(i)\to(j)$.} By \eqref{eq:arrow-u} $\mathcal M'$ is given by $u'_iu'_j=z\,(1-y_i/y_j)$ with the fiber coordinate $z\in\C^*$, and $1-y_i/y_j$ has only a simple zero at $p$. On a lift $u'_i,u'_j$ are holomorphic, and their orders add up to $1$ at $p$ and $0$ elsewhere. So exactly one has a simple zero at $p$ and neither has another zero. Conversely, such a pair has the unique lift with $z=u'_iu'_j/(1-y_i/y_j)$. These are conditions (0) and (3).
 
 \psg{3.5-11}
-\emph{Two black points of one vertex.} Here $S'=\widetilde D$, and $y_1=y(s)$ is the position of the point $s$. The other point over the same point of $D$ is $-s$, so $y_2=y(-s)$ and $y_1-y_2=2s$. By the root chart an equivariant map $\widetilde D\to\widetilde{\mathcal M}'$ consists of $x_1=X(s)$ and $x_2=X(-s)$ in $\C^*$ and
+\emph{Two black points of one vertex.} Here $S'=\widetilde D$, and $y_1=y(s)$ and $y_2=y(-s)$ are the values of $y$ at the points $\pm s$ over one point of $D$, so $y_1-y_2=2s$. By the root chart an equivariant map $\widetilde D\to\widetilde{\mathcal M}'$ consists of $x_1=X(s)$ and $x_2=X(-s)$ in $\C^*$ and
 \begin{equation*}
 g(s)=\frac{X(s)-X(-s)}{2s}.
 \end{equation*}
@@ -269,6 +269,6 @@ The numerator vanishes at $s=0$, so $g$ is holomorphic, and every holomorphic $X
 \begin{equation*}
 \Phi'_u(s)=X(s)^{-1}\Bigl(1-\frac{y(s)}{y(-s)}\Bigr)^{-1}=-\frac{y(-s)}{2s\,X(s)} .
 \end{equation*}
-Hence the functions $X$ correspond to the functions $\Phi'_u$ with a simple pole at $s=0$ and no other zero or pole. These are conditions (0) and (1), which proves the theorem.
+Hence the $X$ correspond to the $\Phi'_u$ with a simple pole at $s=0$ and no other zero or pole. These are conditions (0) and (1), which proves the theorem.
 \end{proof}
 

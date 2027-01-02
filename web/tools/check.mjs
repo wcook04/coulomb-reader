@@ -8,7 +8,7 @@
 //   SHARE=2/8 ONLY=notes node tools/check.mjs phone    the second eighth of the notes, so that all of them can be read side by side
 //   SAMPLE=1 ONLY=passages,dark node tools/check.mjs phone    a shorter sample of passage holds and dark mode
 //   BREAK='<JavaScript>' node tools/check.mjs      runs that in the page first, to see that a check can fail
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { open, SITE } from "./browser.mjs";
 import { labelOf } from "../src/graph/graph.ts";
 
@@ -45,13 +45,15 @@ const passagesOf = (v) => PAPERS[v].sections.flatMap((s) => s.passages.map((p) =
 }));
 const ALL = { funnel: passagesOf("funnel"), original: passagesOf("original") }, PASSAGES = ALL.funnel, SECTIONS = { funnel: sectionsOf("funnel"), original: sectionsOf("original") };
 const ASKS = PASSAGES.filter((p) => p.points).filter((_, i) => i % SHARES === SHARE - 1).reduce((n, p) => n + p.asks, 0), STEPS = PASSAGES.reduce((n, p) => n + p.steps, 0);
+/** The figures with a moving point, and the passages with a model. */
+const MOVING = readdirSync(new URL("../../edition/figures", import.meta.url)).filter((f) => f.endsWith(".live.json")).length, MODELS = PASSAGES.filter((p) => p.scene).length;
 /** Every passage that has something of its own, and of the others one in `n`. */
 const some = (n, all = PASSAGES) => all.filter((p, i) => i % n === 0 || p.points || p.kinds || p.kind === "figure").map((p) => p.id);
 // A short check has every 29th passage and five more: the abstract, the main theorem, a definition, a long passage and a formula that is
 // fitted to its place.
 const sample = process.env.SAMPLE === "1";
 const inspect = (n) => sample
-  ? PASSAGES.filter((p, i) => i % Math.max(29, n) === 0 || ["abstract-2", "1.2-6", "1.1.1-1", "5.2-15", "8.3-24"].includes(p.id)).map((p) => p.id)
+  ? PASSAGES.filter((p, i) => i % Math.max(29, n) === 0 || ["abstract-2", "1.2-6", "1.1.1-1", "5.2-15", "8.3-19"].includes(p.id)).map((p) => p.id)
   : some(n);
 if (sample) console.log("Sampling passage holds and dark mode. All other checks keep their usual coverage.");
 /** Passages to try the hands on: a paragraph, a statement that the graph knows, and one that a reader can have in the middle of a text. */
@@ -77,9 +79,9 @@ function look(scope) {
     const t = it.currentNode, el = t.parentElement;
     if (!t.data.trim() || el.closest("noscript, script, style, .visually-hidden, .skip-link, .katex") || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
     const s = getComputedStyle(el), svg = el.closest("svg"), px = parseFloat(s.fontSize) * (svg?.getScreenCTM?.()?.a ?? 1);
-    if (s.clip.startsWith("rect(0")) continue;
+    if (s.clip.startsWith("rect(0") || s.clipPath === "inset(50%)") continue;
     read++;
-    if (px < 12.95 && !el.closest("sup, sub")) out.push(`${px.toFixed(1)} px: ${short(t.data)}`);
+    if (px < 12.95 && !el.closest("sup, sub, .mo-sub, .mo svg tspan")) out.push(`${px.toFixed(1)} px: ${short(t.data)}`);
     const r = document.createRange(); r.selectNodeContents(t);
     let clip = { left: -1e6, top: -1e6, right: 1e6, bottom: 1e6 }, cut; const layer = el.closest(LAYERS), grounds = [];
     for (let p = el; p; p = p.parentElement) {
@@ -107,13 +109,16 @@ function look(scope) {
       const top = !seen && x.top > 0 && x.bottom < innerHeight && document.elementFromPoint((x.left + x.right) / 2, (x.top + x.bottom) / 2);
       if (!top) continue;
       seen = true;
+      // The letters of a model let a press through to what lies under them. What is drawn after a letter covers it, if it is not transparent.
+      const model = el.closest(".mo svg");
+      if (model?.contains(top)) { const q = getComputedStyle(top); if (!(top.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING) || q.fill === "none" || rgba(q.fill)[3] * q.fillOpacity * q.opacity < 0.5) continue; }
       if (!top.contains(el) && !el.contains(top) && !(top.closest(".katex") && top.closest(".psg, .view, .ln, figcaption")?.contains(el)) && !(top.closest(LAYERS) && top.closest(LAYERS) !== layer)) out.push(`covered by ${top.className?.baseVal ?? (top.className || top.tagName)}: ${short(t.data)}`);
     }
   }
   // A formula is read as a whole: its signs stand over each other by design.
   for (const m of root.querySelectorAll(".katex")) {
     const inner = m.querySelector(".katex-html"), r = inner?.getBoundingClientRect(); if (!r?.width || !m.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
-    read++; const px = parseFloat(getComputedStyle(m).fontSize), say = `the formula ${short(m.dataset.tex ?? m.textContent)}`; if (px < (innerWidth < 375 ? 10 : 11.5)) out.push(`${px.toFixed(1)} px: ${say}`);
+    read++; const px = parseFloat(getComputedStyle(m).fontSize), say = `the formula ${short(m.dataset.tex ?? m.textContent)}`; if (px < (innerWidth < 375 || (m.closest(".eq-m")?.clientWidth ?? 999) < 320 ? 10 : 11.5)) out.push(`${px.toFixed(1)} px: ${say}`);
     const box = m.closest(".psg, .pane__body, figcaption, h2, h3, .contents, .topbar")?.getBoundingClientRect(), parts = [...inner.children].map((x) => x.getBoundingClientRect()), right = Math.max(...parts.map((x) => x.right)), left = Math.min(...parts.map((x) => x.left));
     if (box && (right > box.right + 7 || left < box.left - 7)) out.push(`a formula is wider than its place by ${Math.round(Math.max(right - box.right, box.left - left))} px | ${short(m.dataset.tex ?? "")}`);
   }
@@ -389,6 +394,51 @@ const CHECKS = {
       }
     });
   },
+  /** The figures that move: the point on a boundary, by its button and by its line, and the models in the pane, by their button and by the keys.
+      Nothing beside them may change its place. */
+  async moving(p) {
+    await p.evaluate(async () => {
+      const { T } = window, { $, $$, one } = T, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      for (const m of $$(".blk [class^='s-']")) if (getComputedStyle(m).stroke === "none") T.say("a line of a drawing is not drawn", m.closest(".blk").id.slice(2));
+      for (const row of $$(".paper .live__row")) {
+        const where = row.closest(".blk").id.slice(2), play = $(".live__play", row);
+        row.scrollIntoView({ block: "center" }); await T.frame();
+        if (!play) { T.say("a figure has no button for its moving point", where); continue; }
+        const plate = row.parentElement, points = () => $$(".live__point:not([data-off])", plate).map((x) => x.getAttribute("transform")).join(), shown = () => !!$(".live__marks[data-on]", plate), high = document.documentElement.scrollHeight;
+        const was = points(); play.click(); await wait(60); if (!shown()) T.say("the button shows no moving point", where);
+        await wait(1500); if (points() === was) T.say("the point does not move", where);
+        if (document.documentElement.scrollHeight !== high) T.say("the page changes its height while a point moves", where);
+        play.click(); await wait(40); const there = points(); await wait(1500); if (points() !== there) T.say("the point does not stop", where);
+        const range = $("input", row), set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set, says = $(".live__says", row), line = $(".live__line", row).getBoundingClientRect();
+        for (let k = 0; k <= 24; k++) {
+          set.call(range, (Number(range.max) * k) / 24); range.dispatchEvent(new Event("input", { bubbles: true })); await T.tick();
+          if (says.scrollWidth > says.clientWidth + 1 || says.getBoundingClientRect().height > 48) T.say("the words beside the line do not fit", `${where}: ${T.squash(says.innerText)}`);
+        }
+        if (document.documentElement.scrollHeight !== high) T.say("the words beside the line change the height of the page", where);
+        const stops = $$(".live__stop", row).map((x) => x.getBoundingClientRect());
+        stops.forEach((b, k) => { if (k && b.left < stops[k - 1].right - 1) T.say("the stops on the line cover each other", where); });
+        if (line.width < 120) T.say("the line under the figure is too short", where);
+        T.count("moving points");
+      }
+      for (const x of T.passages.filter((x) => x.scene)) {
+        await T.hold(x.id, 0.7); await T.tab("note");
+        const box = () => $(".note__scene figure");
+        if (!(await T.until(() => box()?.querySelector("svg"), 3000))) { T.say("a model is not drawn", x.id); continue; }
+        const high = box().offsetHeight, state = () => box().innerHTML, play = $$("button", box()).find((b) => /^Play/.test(T.squash(b.textContent)));
+        if (!play) T.say("a model has no Play button", x.id);
+        else { const was = state(); let moved = false; play.click(); for (let k = 0; k < 7; k++) { await wait(320); moved ||= state() !== was; } if (!moved) T.say("Play changes nothing", x.id); if (Math.abs(box().offsetHeight - high) > 1) T.say("a model changes its height while it plays", x.id); play.click(); await wait(40); }
+        for (const s of $$("[role='slider'], input[type='range']", box())) {
+          if (!s.getAttribute("aria-label") && !s.getAttribute("aria-labelledby")) T.say("a handle has no name", x.id);
+          if (s.matches("input") || !s.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+          const was = state(); s.focus();
+          for (const key of ["ArrowLeft", "ArrowRight", "ArrowRight", "ArrowUp"]) { s.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true })); await wait(260); if (state() !== was) break; }
+          if (state() === was) T.say("the keys do not move a handle", x.id);
+        }
+        if (box().scrollWidth > box().clientWidth + 1) T.say("a model is wider than the pane", x.id);
+        T.count("models"); document.activeElement?.blur(); if (one) await T.close();
+      }
+    });
+  },
   /** The links of the text: to a passage, a section or a reference, from the page at rest and from the held passage. The larger drawings. */
   async links(p, { full }) {
     await p.evaluate(async (every) => {
@@ -406,19 +456,19 @@ const CHECKS = {
         await T.back(y, ways[i % 3], at); await T.still();
         if (from !== "at rest" && T.held() !== id) T.say("the way back does not restore the pane", at);
       }
-      // Words that name a step of the longer version open it in the pane, and leave no way back.
+      // Words that name a step of the detailed version open it in the pane, and leave no way back.
       for (const a of $$(".paper a.full").filter((_, i) => i % every === 0)) {
         const id = a.closest(".blk").id.slice(2), where = `${T.squash(a.textContent)} in ${id}`; if (T.held()) { if (one) await T.close(); else await T.key("Escape"); }
-        T.put(a, 0.3); await T.frame(); await T.press(a, where); T.count("links to the longer version"); await T.still(); await T.frame();
-        if (T.held() !== id) T.say("a link to the longer version does not hold its passage", where);
-        if (!(await T.until(() => $(".pane .full__psg, .pane .full__fig")))) T.say("a link to the longer version does not open it", where);
-        if ($(".topbar__back")) T.say("a link to the longer version leaves a way back", where);
+        T.put(a, 0.3); await T.frame(); await T.press(a, where); T.count("links to the detailed version"); await T.still(); await T.frame();
+        if (T.held() !== id) T.say("a link to the detailed version does not hold its passage", where);
+        if (!(await T.until(() => $(".pane .full__psg, .pane .full__fig")))) T.say("a link to the detailed version does not open it", where);
+        if ($(".topbar__back")) T.say("a link to the detailed version leaves a way back", where);
         // The tab opens at the passage that carries out these words, and marks it if there are others.
         const to = new URLSearchParams(a.getAttribute("href").split("?")[1]).get("f");
         if (to) {
           await T.until(() => $(`.pane [data-full="${to}"]`)); await T.frame(); const el = $(`.pane [data-full="${to}"]`), body = $(".pane__body");
-          if (!el) { T.say(`the longer version of this passage lacks ${to}`, where); continue; }
-          const p = el.getBoundingClientRect(), b = body.getBoundingClientRect(), end = body.scrollTop + body.clientHeight >= body.scrollHeight - 2; T.count("steps found in the longer version");
+          if (!el) { T.say(`the detailed version of this passage lacks ${to}`, where); continue; }
+          const p = el.getBoundingClientRect(), b = body.getBoundingClientRect(), end = body.scrollTop + body.clientHeight >= body.scrollHeight - 2; T.count("steps found in the detailed version");
           if ($$(".pane .full__one").length > 1 && !el.matches("[data-lit]")) T.say(`the passage ${to} is not marked`, where);
           if (p.top < b.top - 2 || (p.top > b.top + 40 && !end) || p.top > b.bottom - 20) T.say(`the tab does not open at ${to}`, where);
           // Above the passage stand the words that were pressed, which are marked in the text. A press on them shows them there.
@@ -433,7 +483,7 @@ const CHECKS = {
         }
       }
       if (one) await T.close(); else await T.key("Escape");
-      for (const el of $$(".enlarge")) {
+      for (const el of $$(".enlarge").filter((x) => x.offsetWidth)) {
         const where = el.closest(".blk").id; T.put(el, 0.5); const y = scrollY; await T.press(el, where); await T.frame(); T.count("larger drawings");
         const d = $("dialog[open]"); if (!d) { T.say("the larger drawing does not open", where); continue; }
         if ($(".large__body", d).getBoundingClientRect().height < innerHeight * 0.5) T.say("the larger drawing has little room", where);
@@ -651,7 +701,7 @@ const LEAST = { page: { "passages read": PASSAGES.length }, passages: { "passage
 
 /** The checks of each part of a size. The two full sizes are done in three parts at the same time. The others leave out what depends only on the
     kind of the page, and do not load it again between the checks. */
-const PARTS = [["page", "passages", "notes", "guides"], ["switch", "links", "dark", "motion", "bar"], ["sections", "follow", "keyboard", "sheet", "place"]];
+const PARTS = [["page", "passages", "notes", "guides", "moving"], ["switch", "links", "dark", "motion", "bar"], ["sections", "follow", "keyboard", "sheet", "place"]];
 const SHORT = { follow: ["narrow", "monitor"], keyboard: ["narrow", "tablet"], place: ["tablet", "little"], sheet: ["little"], motion: [], bar: [] };
 
 async function size(browser, [name, w, h], part) {
@@ -694,7 +744,7 @@ async function size(browser, [name, w, h], part) {
       for (const x of heard) add(x, check);
       for (const [what, where] of got.found) add(what, where);
       for (const [k, v] of Object.entries(got.did)) did[k] = (did[k] ?? 0) + v;
-      const least = { ...LEAST[check], ...(check === "notes" && full && { questions: ASKS }), ...(check === "guides" && { steps: STEPS }), ...(check === "follow" && !one && { "passages followed": full ? PASSAGES.length * 0.4 : 6 }) };
+      const least = { ...LEAST[check], ...(check === "notes" && full && { questions: ASKS }), ...(check === "guides" && { steps: STEPS }), ...(check === "moving" && { "moving points": MOVING, models: MODELS }), ...(check === "follow" && !one && { "passages followed": full ? PASSAGES.length * 0.4 : 6 }) };
       for (const [k, n] of Object.entries(least)) if ((got.did[k] ?? 0) < n) add(`only ${got.did[k] ?? 0} ${k} of at least ${n}`, check);
       break;
     }

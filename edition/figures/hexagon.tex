@@ -1,52 +1,75 @@
-% The compactified moduli space of branched double covers S -> D (Figure 13 of the paper, main.tex:2986-3038).
-% Adapted from the authors' TikZ code. The sides stand in the same order as in the original.
-% Check of the side labels: the covering involution is k -> k+3, so D has the marked points {1,4}, {2,5}, {3,6}.
-%   Branch point -> {1,4}: a bubble with 1, 4 and two nodes; the rest of S is two disks with {2,3} and {5,6}. Same for {2,5}, {3,6}.
-%   Branch point -> segment between {1,4} and {2,5}: the arcs 12 and 45 of S are pinched, so S splits into 234 and 561.
-%   Between {2,5} and {3,6}: 345 and 612. Between {3,6} and {1,4}: 456 and 123.
-%   Each of these three sides must lie between the two sides of its marked points, which holds below (30, 150, 270 degrees).
+% The compactified moduli space of double covers S -> D with one branch point (Figure 13 of the paper, main.tex:2986-3038).
+% GEOMETRY. The space is drawn as what it is: the disk D of positions of z_0, a circle of radius \R, with its three marked points
+% cut off by chords from -30 to 30 degrees around them. So the six corners are those of a regular hexagon, as in two-cases.tex.
+% zeta_12 stands at 150, zeta_23 at 30 and zeta_13 at 270 degrees, so the sides (14), (25), (36) have the places of the original.
+% D is therefore drawn as its mirror image (1,...,6 run counterclockwise on S, and zeta_12, zeta_23, zeta_13 run clockwise here).
+% COLOURS. Arc k of D and the sides of S over it lie on T_k: (34), (61) over arc 1, (12), (45) over arc 2, (23), (56) over arc 3.
+% S. At z_0 = 0 the points 1,...,6 are the corners of a regular hexagon, with 3 at the top as in degenerations-one.tex.
+%   z_0 in the middle of arc 2: (12) and (45) are pinched at q, which leaves (234q) above and (q561) below.
+%   z_0 at zeta_13 with lambda = 1/2: 1, 2 and 4, 5 come together, and q is the centre of the middle disk (3a6b).
 \documentclass[tikz,border=3pt]{standalone}
 \usepackage{figstyle}
-% #1 centre of a component of S, #2 angle, #3 label outside the circle
-\newcommand\bpt[3]{\fill[ink] #1 ++(#2:\r) circle[radius=2pt]; \path #1 ++(#2:\r) node[tag, inner sep=4pt, anchor=#2+180] {$#3$};}
-% the branch point: a filled diamond, so that it differs from the marked points in shape as well as in colour
-\newcommand\branch[1]{\fill[fill=mark] #1 ++(0,3.4pt) -- ++(3.4pt,-3.4pt) -- ++(-3.4pt,-3.4pt) -- ++(-3.4pt,3.4pt) -- cycle;}
+% \seg{centre}{radius}{from angle}{to angle}{role}: a piece of the boundary of a component of S, on the Lagrangian of this role
+\newcommand\seg[5]{\draw[draw=#5, line width=1.3pt, line cap=butt] #1 ++(#3:#2) arc[start angle=#3, end angle=#4, radius=#2];}
+\newcommand\num[4]{\fill[ink] #1 ++(#3:#2) circle[radius=1.9pt]; \path #1 ++(#3:#2) node[tag, inner sep=3.6pt, anchor=#3+180] {$#4$};}
+\newcommand\joined[2]{\draw[guide] #1 -- #2;}
 \begin{document}
 \begin{tikzpicture}
-\def\R{2} \def\r{0.62}
-% ------------------------------------------------------------------------------------------ the hexagon, side = \R
-\draw[outline] (0:\R) \foreach \k in {1,...,5} { -- (60*\k:\R)} -- cycle;
-\foreach \k in {0,...,5} \fill[ink] (60*\k:\R) circle[radius=2pt];
-\node[tag] at (0,0) {$\mathcal M_{\mathcal S\to\mathcal D}$};
-\pgfmathsetmacro\ap{\R*cos(30)} % distance of the middle of a side from the centre
-\node[tag, inner sep=5pt, anchor=west]  at (30:\ap)  {$(25)=(61b)(2a5b)(a34)$};
-\node[tag, inner sep=7.5pt, anchor=south] at (90:\ap)  {$(234q)(q561)$};
-\node[tag, inner sep=5pt, anchor=east]  at (150:\ap) {$(14)=(56b)(1a4b)(a23)$};
-\node[tag, inner sep=5pt, anchor=east]  at (210:\ap) {$(456q)(q123)$};
-\node[tag, inner sep=7.5pt, anchor=north] at (270:\ap) {$(36)=(12b)(3a6b)(a45)$};
-\node[tag, inner sep=5pt, anchor=west]  at (330:\ap) {$(345q)(q612)$};
-% ------------------------------------------------------------------------------- the curve S on the side (456q)(q123)
-\begin{scope}[shift={(-3.9,-2.35)}]
+\def\R{2.1} \def\r{0.5} \def\rs{0.64} \def\col{7.5}
+\pgfmathsetmacro\ap{\R*cos(30)}                         % distance of a cut from the centre
+\coordinate (S) at (5.45,-0.85); \coordinate (T) at (5.45,\R); \coordinate (C) at (5.45,-2.95);
+% ------------------------------------------------------------------------------ from a position of z_0 to the disk S over it
+\joined{(0,0)}{($(S)+(170:\rs+0.42)$)}
+\joined{(0,\R)}{($(T)+(180:\rs+0.42)$)}
+\joined{(0,-\ap)}{($(C)+(-3*\r-0.5,0)$)}
+% --------------------------------------------------------------------------------------- D with its three corners cut off
+\foreach \m/\n in {150/12, 30/23, 270/13}{
+  \draw[hidden] (\m-30:\R) arc[start angle=\m-30, end angle=\m+30, radius=\R];
+  \fill[faint] (\m:\R) circle[radius=1.9pt];}
+\node[tag, inner sep=4pt, anchor=-30] at (150:\R) {$\zeta_{12}$};
+\node[tag, inner sep=4pt, anchor=210] at (30:\R) {$\zeta_{23}$};
+\node[tag, inner sep=4.5pt, anchor=north] at (270:\R) {$\zeta_{13}$};
+\foreach \m/\c in {210/lagone, 90/lagtwo, 330/lagthree} \draw[draw=\c, line width=1.3pt] (\m-30:\R) arc[start angle=\m-30, end angle=\m+30, radius=\R];
+\foreach \m in {150, 30, 270} \draw[ink, line width=1.6pt] (\m-30:\R) -- (\m+30:\R);
+\foreach \k in {0,...,5} \fill[ink] (60*\k:\R) circle[radius=1.9pt];
+\node[tag, inner sep=5pt, anchor=150] at (150:\ap) {$(14)$};
+\node[tag, inner sep=5pt, anchor=30] at (30:\ap) {$(25)$};
+\node[tag, inner sep=7pt, anchor=south] at (270:\ap) {$(36)$};
+\node[tag, text=lagtwo, inner sep=7pt, anchor=north] at (90:\R) {arc $2$};
+\node[tag, text=lagone, inner sep=5pt, anchor=210] at (210:\R) {arc $1$};
+\node[tag, text=lagthree, inner sep=5pt, anchor=330] at (330:\R) {arc $3$};
+\node[tag, anchor=east] at (-1.93,-1.42) {$(456q)(q123)$};
+\node[tag, anchor=west] at (1.93,-1.42) {$(345q)(q612)$};
+\branchpt{(0,0)}{z_0}{180} \branchpt{(0,\R)}{}{0} \branchpt{(0,-\ap)}{}{0}
+% -------------------------------------------------------------------------------------------------- S for z_0 inside
+\fill[disk] (S) circle[radius=\rs];
+\foreach \a/\c in {-30/lagtwo, 30/lagthree, 90/lagone, 150/lagtwo, 210/lagthree, 270/lagone} {\seg{(S)}{\rs}{\a}{\a+60}{\c}}
+\foreach \a/\k in {-30/1, 30/2, 90/3, 150/4, 210/5, 270/6} {\num{(S)}{\rs}{\a}{\k}}
+\branchpt{(S)}{q}{0}
+\node[tag, anchor=west] at (\col,-0.6) {$z_0$ inside:}; \node[tag, anchor=west] at (\col,-1.1) {one disk $\mathcal S$};
+% -------------------------------------------------------------------------------- S for z_0 on arc 2: (234q)(q561)
+\begin{scope}
   \colorlet{ink}{ink-b} \colorlet{disk}{disk-b} \colorlet{mark}{mark-b}
-  \coordinate (L) at (-\r,0); \coordinate (M) at (\r,0);
-  \foreach \c in {L,M} \filldraw[draw=ink, fill=disk] (\c) circle[radius=\r];
-  \bpt{(L)}{90}{1} \bpt{(L)}{180}{2} \bpt{(L)}{270}{3}
-  \bpt{(M)}{270}{4} \bpt{(M)}{0}{5} \bpt{(M)}{90}{6}
-  \branch{(0,0)} \node[tag, text=mark, inner sep=5pt, anchor=west] at (0,0) {$q$};
-  \node[tag] at (0,-1.4) {$(456q)(q123)$}; % names the side of the hexagon to which the drawing belongs
+  \coordinate (Tu) at ($(T)+(0,\r)$); \coordinate (Tl) at ($(T)-(0,\r)$);
+  \fill[disk] (Tu) circle[radius=\r] (Tl) circle[radius=\r];
+  \seg{(Tu)}{\r}{-90}{20}{lagtwo} \seg{(Tu)}{\r}{20}{90}{lagthree} \seg{(Tu)}{\r}{90}{160}{lagone} \seg{(Tu)}{\r}{160}{270}{lagtwo}
+  \seg{(Tl)}{\r}{90}{200}{lagtwo} \seg{(Tl)}{\r}{200}{270}{lagthree} \seg{(Tl)}{\r}{270}{340}{lagone} \seg{(Tl)}{\r}{-20}{90}{lagtwo}
+  \num{(Tu)}{\r}{20}{2} \num{(Tu)}{\r}{90}{3} \num{(Tu)}{\r}{160}{4} \num{(Tl)}{\r}{200}{5} \num{(Tl)}{\r}{270}{6} \num{(Tl)}{\r}{-20}{1}
+  \branchpt{(T)}{}{0} \node[tag, text=mark, inner sep=10pt, anchor=west] at (T) {$q$};
+  \node[tag, anchor=west] at (\col,\R+0.25) {$z_0$ on arc $2$:}; \node[tag, anchor=west] at (\col,\R-0.25) {$(234q)(q561)$};
 \end{scope}
-% -------------------------------------------------------------------------- the curve S on the side (12b)(3a6b)(a45)
-\begin{scope}[shift={(0,-3.9)}]
+% ---------------------------------------------------------------------------- S for z_0 at zeta_13: (12b)(3a6b)(a45)
+\begin{scope}
   \colorlet{ink}{ink-c} \colorlet{disk}{disk-c} \colorlet{mark}{mark-c}
-  \coordinate (L) at (-2*\r,0); \coordinate (C) at (0,0); \coordinate (M) at (2*\r,0);
-  \foreach \c in {L,C,M} \filldraw[draw=ink, fill=disk] (\c) circle[radius=\r];
-  \bpt{(L)}{120}{1} \bpt{(L)}{240}{2}
-  \bpt{(C)}{270}{3} \bpt{(C)}{90}{6}
-  \bpt{(M)}{300}{4} \bpt{(M)}{60}{5}
-  \fill[ink] (-\r,0) circle[radius=2pt] (\r,0) circle[radius=2pt];
-  \node[tag, inner sep=4pt, anchor=east] at (-\r,0) {$b$}; \node[tag, inner sep=4pt, anchor=west] at (\r,0) {$a$};
-  \branch{(0,0)} \node[tag, text=mark, inner sep=4.5pt, anchor=south] at (0,0) {$q$};
-  \node[tag] at (0,-1.4) {$(12b)(3a6b)(a45)$};
+  \coordinate (Cl) at ($(C)-(2*\r,0)$); \coordinate (Cr) at ($(C)+(2*\r,0)$);
+  \foreach \p in {Cl,C,Cr} \fill[disk] (\p) circle[radius=\r];
+  \seg{(Cl)}{\r}{0}{125}{lagone} \seg{(Cl)}{\r}{125}{235}{lagtwo} \seg{(Cl)}{\r}{235}{360}{lagthree}
+  \seg{(C)}{\r}{90}{180}{lagone} \seg{(C)}{\r}{180}{270}{lagthree} \seg{(C)}{\r}{270}{360}{lagone} \seg{(C)}{\r}{0}{90}{lagthree}
+  \seg{(Cr)}{\r}{180}{305}{lagone} \seg{(Cr)}{\r}{-55}{55}{lagtwo} \seg{(Cr)}{\r}{55}{180}{lagthree}
+  \num{(Cl)}{\r}{125}{4} \num{(Cl)}{\r}{235}{5} \num{(C)}{\r}{90}{3} \num{(C)}{\r}{270}{6} \num{(Cr)}{\r}{305}{1} \num{(Cr)}{\r}{55}{2}
+  \nodept{($(C)-(\r,0)$)}{a}{180} \nodept{($(C)+(\r,0)$)}{b}{0}
+  \branchpt{(C)}{}{0} \node[tag, text=mark, inner sep=3.4pt, anchor=south] at (C) {$q$};
+  \node[tag, anchor=west] at (\col,-2.70) {$z_0\to\zeta_{13}$, side $(36)$:}; \node[tag, anchor=west] at (\col,-3.20) {$(12b)(3a6b)(a45)$};
 \end{scope}
 \end{tikzpicture}
 \end{document}

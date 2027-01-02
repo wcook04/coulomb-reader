@@ -39,13 +39,20 @@ const drawings = (): Plugin => {
       const description = join(HERE, "../edition/figures", name + ".json");
       const alt: string | undefined = !name.includes("/") && existsSync(description)
         ? JSON.parse(readFileSync(description, "utf8")).alt : undefined;
-      return [name, { file: relative(folder, file), w, h, alt }];
+      const live = (!name.includes("/") && existsSync(join(LIVE, name + ".live.json"))) || undefined;
+      return [name, { file: relative(folder, file), w, h, alt, live }];
     }));
   return {
     name: "drawings", resolveId: (id) => (id === "virtual:drawings" ? ID : undefined), load: (id) => (id === ID ? `export default ${JSON.stringify(all())}` : undefined),
     configureServer(server) { server.watcher.add(folder); const again = (f: string) => { if (!f.startsWith(folder)) return; const m = server.moduleGraph.getModuleById(ID); if (m) server.moduleGraph.invalidateModule(m); }; for (const e of ["add", "change", "unlink"] as const) server.watcher.on(e, again); },
   };
 };
+/** `virtual:live` has the ways of the moving points, from edition/figures/NAME.live.json (tools/live.py), with their words typeset. */
+const LIVE = process.env.LIVE ?? join(HERE, "../edition/figures");
+const live = (): Plugin => ({
+  name: "live", resolveId: (id) => (id === "virtual:live" ? "\0virtual:live" : undefined),
+  load: (id) => (id === "\0virtual:live" ? `export default ${JSON.stringify(Object.fromEntries(readdirSync(LIVE).filter((f) => f.endsWith(".live.json")).sort().map((f) => [f.slice(0, -10), typesetAll(JSON.parse(readFileSync(join(LIVE, f), "utf8")))])))}` : undefined),
+});
 /** `licences.txt`: the notice of this edition, and the licence of every library and typeface that the page sends to its readers. */
 const licences = (): Plugin => ({
   name: "licences", apply: "build",
@@ -72,7 +79,7 @@ const licences = (): Plugin => ({
 });
 export default defineConfig({
   base: "./",
-  plugins: [notes(), react(), words(), drawings(), licences()],
+  plugins: [notes(), react(), words(), drawings(), live(), licences()],
   build: { outDir: "dist", emptyOutDir: true, target: "es2022" },
   server: { host: "127.0.0.1", port: Number(process.env.PORT ?? 5302), strictPort: true },
 });

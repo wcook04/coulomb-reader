@@ -1,89 +1,91 @@
 % bigon-ii.png and no-bigon.png as panels (a) and (b) (main.tex:1927-1943; Lemma and proof at main.tex:1945-1996).
-% All positions are in one unit \unit, and a Lagrangian meets h = 0 at the position of its point in the strand diagram.
-%   c_1 = c_3 = (p1, p2) = (1.1, 1.7),  c_2 = (q1, q2) = (0, 0.6).
-% Universal cover: T_1: x = p - s h,  T_2: x = q,  T_3: x = p + s h, with one slope s, so all triangles are similar:
-% T_1 and T_2 meet at h = (p-q)/s, T_2 and T_3 at h = -(p-q)/s, T_1 and T_3 at (p,0).
-% (a) f_1 has p = p1, q = q2, width 0.5;  f_2 has p = p2, q = q1, width 1.7. Corresponding corners agree, so f_2 is f_1
-%     followed by the scaling with ratio k = 3.4 about P, where p2 - P = k (p1 - P): P = (3.4*1.1 - 1.7)/2.4 = 0.85, h = 0.
-% (b) f_1 has p = p1, q = q1;  f_2 has p = p2, q = q2. Both widths are 1.1, so f_2 = f_1 + 0.6 (in x), and no value agrees.
+% Above: concat(D_23, D_12). Below: the two triangles in one copy of the universal cover of C^*_z, x = -arg z, h = log|z|.
+% Both use one unit \unit and one position for each point, and a Lagrangian meets h = 0 at the position of its point, so the bars of
+% c_2 stand over the lines T_2 and those of c_1 over e and f. The numbers 1, 2 count strands, as in the text:
+%   c_{1,k} = c_{3,k} = p_k with (p_1, p_2) = (1.3, 1.9);  c_{2,k} = q_k with (q_1, q_2) = (0.6, 0) in (a) and (0, 0.6) in (b).
+% T_{1,k}: x = p_k - s h,  T_{2,k}: x = q_k,  T_{3,k}: x = p_k + s h. Corners of triangle k: (q_k, +-(p_k-q_k)/s) and (p_k, 0).
+% All triangles are similar and corresponding corners agree, so f_2 is f_1 followed by a similarity:
+% (a) widths 0.7 and 1.9: the scaling with ratio r = 1.9/0.7 about P, p_2 - P = r (p_1 - P), h = 0, so f_1 = f_2 = P at one point.
+% (b) widths 1.3 and 1.3: the translation by 0.6, so f_1 and f_2 agree nowhere.
+% The arrows lead from f_1 to f_2 at the three corners. In (a) they turn once around 0 along the boundary, in (b) not at all.
+% The dashed lines e, f are the diagram of the output p_13. The way of the moving point (live=...) is that of two points, one for each
+% strand. All triangles are similar, so equal parts of corresponding sides are values at the same point of the disk.
+% In (b) the triangles overlap where x > q_2, |h| < (p_1 - x)/s: a triangle with the corners (0.6, +-0.7/s), (1.3, 0).
 \documentclass[tikz,border=3pt]{standalone}
 \usepackage{figstyle}
 \begin{document}
-\begin{tikzpicture}
-\def\pa{1.1} \def\pb{1.7} \def\qa{0} \def\qb{0.6}
-\def\unit{1.8}      % cm per unit of position in the universal cover
-\def\slope{1.75}     % slope s in cm of x per cm of h
-\def\half{1.4}      % half the height of a strand diagram
-\newcommand\bars[4]{\objbar{#1}{(#2,#4)}{1}{180}\objbar{#1}{(#3,#4)}{2}{0}}
-% #1, #2 = middle positions of strands 1 and 2
-\newcommand\diagrams[2]{%
-  \draw[strand] (\pa,-\half) to[up] (#1,0) to[up] (\pa,\half);
-  \draw[strand] (\pb,-\half) to[up] (#2,0) to[up] (\pb,\half);
-  \bars{lagone}{\pa}{\pb}{-\half} \bars{lagtwo}{\qa}{\qb}{0} \bars{lagthree}{\pa}{\pb}{\half}
-  \foot{(\pa,-\half)}{i} \foot{(\pb,-\half)}{i}
-  \node[tag, text=lagone] at (-0.95,-\half) {$c_1$};
-  \node[tag, text=lagtwo] at (-0.95,0) {$c_2$};
-  \node[tag, text=lagthree] at (-0.95,\half) {$c_3$};
-  \node[tag] at (0.85,-2.35) {$\mathrm{concat}(D_{23},D_{12})$};
-  \node[tag] at (2.75,0) {$\rightsquigarrow$};
-  \begin{scope}[shift={(2.7,0)}]
-    \draw[strand] (\pa,-\half) -- (\pa,\half); \draw[strand] (\pb,-\half) -- (\pb,\half);
-    \bars{lagone}{\pa}{\pb}{-\half} \bars{lagthree}{\pa}{\pb}{\half}
-    \foot{(\pa,-\half)}{i} \foot{(\pb,-\half)}{i}
-    \node[tag, anchor=east] at (\pa,0) {$e$}; \node[tag, anchor=west] at (\pb,0) {$f$};
-    \node[tag] at (1.4,-2.35) {$D_{13}$};
-  \end{scope}}
-% triangle with T_1, T_3 through #1 and T_2 at #2
-\newcommand\tri[3]{\pgfmathsetmacro\hh{(#2-#3)*\unit/\slope}\path[#1] (#3*\unit,\hh) -- (#3*\unit,-\hh) -- (#2*\unit,0) -- cycle;}
-\newcommand\lagrangians{%
-  \def\xl{-0.65} \def\xr{3.75} \def\htop{2.3}
+\begin{tikzpicture}[rise/.style={out=90, in=-90, looseness=0.8}, fall/.style={out=-90, in=90, looseness=0.8}]
+\def\pa{1.3} \def\pb{1.9}
+\def\unit{1.8}       % cm per unit of position
+\def\slope{1.95}     % slope s in cm of x per cm of h
+\def\half{1.35}      % half the height of a strand diagram
+\def\up{4.6}          % height of c_2 over h = 0
+\def\xl{-0.62} \def\xr{4.15} \def\hbot{-2.1} \def\htop{2.1}
+\newcommand\num[4]{\objbar{#1}{#2}{}{0} \path #2 node[tag, text=#1, inner sep=7pt, anchor=#4+180] {$#3$};}
+% \numv: the same with the number below (270) or above (90) the bar
+\newcommand\numv[4]{\objbar{#1}{#2}{}{0} \path #2 node[tag, text=#1, inner sep=4pt, anchor=#4+180] {$#3$};}
+\newcommand\disp[2]{\draw[draw=mark, line width=0.9pt, -{Stealth[length=5.5pt, width=4.6pt]}, shorten <=3.4pt, shorten >=3.2pt] (#1) -- (#2);}
+% \row = a or b;  #1, #2 = positions q_1, q_2 of c_2;  #3, #4 = place along the half strands at which the letters of strands 1 and 2 stand
+\newcommand\case[4]{%
+  \begin{scope}[x=\unit cm]
+  % strands
+  \begin{scope}[shift={(0,\up)}]
+    \foreach \p/\n in {\pa/e,\pb/f} \draw[hidden] (\p,-\half) -- node[tag, inner sep=3.5pt, anchor=west] {$\n$} (\p,\half);
+    \draw[strand] (\pa,-\half) to[rise] (#1,0) to[rise] (\pa,\half);
+    \draw[strand] (\pb,-\half) to[rise] (#2,0) to[rise] (\pb,\half);
+    \path (\pa,-\half) to[rise] node[pos=#3, tag, inner sep=3.5pt, anchor=north east] {$a$} (#1,0);
+    \path (\pa,\half) to[fall] node[pos=#3, tag, inner sep=3.5pt, anchor=south east] {$d$} (#1,0);
+    \path (\pb,-\half) to[rise] node[pos=#4, tag, inner sep=3.5pt, anchor=south west] {$b$} (#2,0);
+    \path (\pb,\half) to[fall] node[pos=#4, tag, inner sep=3.5pt, anchor=north west] {$c$} (#2,0);
+    \numv{lagone}{(\pa,-\half)}{1}{270} \numv{lagone}{(\pb,-\half)}{2}{270}
+    \numv{lagthree}{(\pa,\half)}{1}{90} \numv{lagthree}{(\pb,\half)}{2}{90}
+    \foreach \p/\q/\s in {\pa/#1/1,\pb/#2/2} {\draw[live=\row.s\s/c1] (\p,-\half) to[rise] (\q,0);
+      \draw[live=\row.s\s/c2] (\q,0) to[rise] (\p,\half); \draw[live=\row.s\s/c3] (\p,\half) -- (\p,-\half);}
+    \node[tag, text=lagone, anchor=east] at (-0.45,-\half) {$c_1$};
+    \node[tag, text=lagtwo, anchor=east] at (-0.45,0) {$c_2$};
+    \node[tag, text=lagthree, anchor=east] at (-0.45,\half) {$c_3$};
+  \end{scope}
+  % the two triangles
+  \pgfmathsetmacro\ha{(\pa-(#1))*\unit/\slope} \pgfmathsetmacro\hb{(\pb-(#2))*\unit/\slope}
+  \coordinate (a) at (#1,\ha); \coordinate (d) at (#1,-\ha); \coordinate (e) at (\pa,0);
+  \coordinate (b) at (#2,\hb); \coordinate (c) at (#2,-\hb); \coordinate (f) at (\pb,0);
+  \fill[disk] (a) -- (d) -- (e) -- cycle; \fill[disk] (b) -- (c) -- (f) -- cycle;
+  \pgfmathsetmacro\qm{max(#1,#2)} \pgfmathsetmacro\hm{(\pa-\qm)*\unit/\slope}
+  \fill[disktwo] (\qm,\hm) -- (\qm,-\hm) -- (\pa,0) -- cycle;
+  \draw[disk boundary, slim] (a) -- (d) -- (e) -- cycle; \draw[disk boundary, slim] (b) -- (c) -- (f) -- cycle;
   \foreach \p/\n in {\pa/1,\pb/2}{
-    \draw[lag one] (\xl,{(\p*\unit-\xl)/\slope}) node[tag, text=lagone, anchor=east] {$\n$} -- (\xr,{(\p*\unit-\xr)/\slope});
-    \draw[lag three] (\xl,{-(\p*\unit-\xl)/\slope}) node[tag, text=lagthree, anchor=east] {$\n$} -- (\xr,{-(\p*\unit-\xr)/\slope});}
-  \foreach \q/\n in {\qa/1,\qb/2}
-    \draw[lag two] (\q*\unit,-\htop) -- (\q*\unit,\htop) node[tag, text=lagtwo, anchor=south] {$\n$};
-  \pgfmathsetmacro\hm{((\pa+\pb)/2*\unit-\xl)/\slope}
-  \node[tag, text=lagone, anchor=east] at (\xl-0.35,\hm) {$T^w_{c_1}$};
-  \node[tag, text=lagthree, anchor=east] at (\xl-0.35,-\hm) {$T^w_{c_3}$};
-  \node[tag, text=lagtwo, anchor=south] at ({(\qa+\qb)/2*\unit},\htop+0.35) {$T^w_{c_2}$};
-  \draw[guide, -{Stealth[length=5pt]}] (4.0,-2.3) -- (4.0,-1.7) node[tag, text=ink, anchor=south] {$\log|z|$};
-  \draw[guide, -{Stealth[length=5pt]}] (4.0,-2.3) -- (3.4,-2.3) node[tag, text=ink, anchor=east] {$\arg z$};}
-\newcommand\corner[4]{\fill[ink] (#1*\unit,#2) circle[radius=2pt]; \path (#1*\unit,#2) node[tag, inner sep=4pt, anchor=#4+180] {$#3$};}
+    \draw[lag one] ({\xl/\unit},{(\p*\unit-\xl)/\slope}) node[tag, text=lagone, anchor=east] {$\n$} -- ({\xr/\unit},{(\p*\unit-\xr)/\slope});
+    \draw[lag three] ({\xl/\unit},{-(\p*\unit-\xl)/\slope}) node[tag, text=lagthree, anchor=east] {$\n$} -- ({\xr/\unit},{-(\p*\unit-\xr)/\slope});}
+  \foreach \q/\n in {#1/1,#2/2} \draw[lag two] (\q,\htop) -- (\q,\hbot) node[tag, text=lagtwo, anchor=north] {$\n$};
+  \pgfmathsetmacro\hl{((\pa+\pb)/2*\unit-\xl)/\slope}
+  \node[tag, text=lagone, anchor=east] at ({(\xl-0.35)/\unit},\hl) {$T^w_{c_1}$};
+  \node[tag, text=lagthree, anchor=east] at ({(\xl-0.35)/\unit},-\hl) {$T^w_{c_3}$};
+  \node[tag, text=lagtwo, anchor=north west] at ({0.6+0.25/\unit},\hbot+0.06) {$T^w_{c_2}$};
+  \disp{a}{b} \disp{d}{c} \disp{e}{f}
+  \foreach \u/\v/\w/\s in {a/d/e/1,b/c/f/2} {\draw[live=\row.y\s/s1] (\u) -- (\v); \draw[live=\row.y\s/s2] (\v) -- (\w);
+    \draw[live=\row.y\s/s3] (\w) -- (\u);}
+  \foreach \v in {a,b,c,d,e,f} \fill[ink] (\v) circle[radius=2pt];
+  \end{scope}}
+\newcommand\at[3]{\node[tag, inner sep=4pt, anchor=#3+180] at (#1) {$#2$};}
+\newcommand\ff{\path (f) ++(2.4pt,9.6pt) node[inner sep=0pt] {$f$};}% in the free sector over f
 % ------------------------------------------------------------------------------------------------------ (a) a bigon
 \begin{scope}
-  \diagrams{\qb}{\qa}
-  \node[tag, anchor=east] at (1.0,-1.05) {$a$}; \node[tag, anchor=west] at (1.62,-0.98) {$b$};
-  \node[tag, anchor=east] at (1.0,1.05) {$d$}; \node[tag, anchor=west] at (1.62,0.98) {$c$};
-  \begin{scope}[shift={(7.4,0)}]
-    \tri{fill=disk}{\pb}{\qa} \tri{disk boundary}{\pb}{\qa} \tri{disk boundary}{\pa}{\qb}
-    \lagrangians
-    \pgfmathsetmacro\hi{(\pa-\qb)*\unit/\slope} \pgfmathsetmacro\ho{(\pb-\qa)*\unit/\slope}
-    \pgfmathsetmacro\ratio{(\pb-\qa)/(\pa-\qb)} \pgfmathsetmacro\fixpt{(\ratio*\pa-\pb)/(\ratio-1)}
-    \corner{\qb}{\hi}{a}{40} \corner{\qb}{-\hi}{d}{-40} \corner{\pa}{0}{e}{90}
-    \corner{\qa}{\ho}{b}{40} \corner{\qa}{-\ho}{c}{-40} \corner{\pb}{0}{f}{90}
-    \fill[fill=mark] (\fixpt*\unit,0) circle[radius=2.2pt];
-    \path (\fixpt*\unit,0) node[tag, text=mark, inner sep=3pt, anchor=east] {$P$};
-  \end{scope}
+  \def\row{a}\colorlet{mark}{mark-c}% a class of its own, like mark-b in (b)
+  \case{0.6}{0}{0.3}{0.3}
+  \num{lagtwo}{(0.6*\unit,\up)}{1}{0} \num{lagtwo}{(0,\up)}{2}{180}
+  \at{a}{a}{50} \path (d) ++(7pt,-4.6pt) node[inner sep=0pt] {$d$}; \at{e}{e}{90} \at{b}{b}{40} \at{c}{c}{-40} \ff
+  \pgfmathsetmacro\ratio{1.9/0.7} \pgfmathsetmacro\fixpt{(\ratio*\pa-\pb)/(\ratio-1)}
+  \fill[fill=mark] (\fixpt*\unit,0) circle[radius=2.4pt] node[tag, text=mark, inner sep=4pt, anchor=east] {$P$};
+  \argaxis{(4.15,-2.1)}
+  \panel{(-1.75,5.85)}{a}
 \end{scope}
-\panel{(-0.95,-2.45)}{a}
 % ---------------------------------------------------------------------------------------------------- (b) no bigon
-\begin{scope}[shift={(0,-6.1)}]
-  \diagrams{\qa}{\qb}
-  \node[tag, anchor=east] at (0.62,-0.85) {$a$}; \node[tag, anchor=west] at (1.56,-0.85) {$b$};
-  \node[tag, anchor=east] at (0.62,0.85) {$d$}; \node[tag, anchor=west] at (1.56,0.85) {$c$};
-  \begin{scope}[shift={(7.4,0)}]
-    \tri{fill=disk}{\pa}{\qa} \tri{fill=disk}{\pb}{\qb} \tri{disk boundary}{\pa}{\qa} \tri{disk boundary}{\pb}{\qb}
-    \lagrangians
-    \pgfmathsetmacro\hi{(\pa-\qa)*\unit/\slope}
-    \corner{\qa}{\hi}{a}{40} \corner{\qa}{-\hi}{d}{-40} \corner{\pa}{0}{e}{270}
-    \corner{\qb}{\hi}{b}{40} \corner{\qb}{-\hi}{c}{-40} \corner{\pb}{0}{f}{90}
-    % P_1 = f_1(p) at (0.25, 0.47 cm), P_2 = f_2(p) = P_1 + (0.6, 0)
-    \draw[draw=mark, line width=0.8pt, -{Stealth[length=5pt]}, shorten >=2.6pt] (0.25*\unit,0.47) -- (0.85*\unit,0.47);
-    \fill[fill=mark] (0.25*\unit,0.47) circle[radius=2.2pt] (0.85*\unit,0.47) circle[radius=2.2pt];
-    \path (0.25*\unit,0.47) node[tag, text=mark, inner sep=4pt, anchor=north] {$P_1$};
-    \path (0.85*\unit,0.47) node[tag, text=mark, inner sep=3pt, anchor=west] {$P_2$};
-  \end{scope}
+\begin{scope}[shift={(7.9,0)}]
+  \def\row{b}\colorlet{mark}{mark-b}% a class of its own, so that the guide can light the arrows of (b) alone
+  \case{0}{0.6}{0.45}{0.45}
+  \num{lagtwo}{(0,\up)}{1}{180} \num{lagtwo}{(0.6*\unit,\up)}{2}{0}
+  \at{a}{a}{40} \at{d}{d}{-40} \at{e}{e}{90} \at{b}{b}{40} \at{c}{c}{-40} \ff
+  \panel{(-1.75,5.85)}{b}
 \end{scope}
-\panel{(-0.95,-8.55)}{b}
 \end{tikzpicture}
 \end{document}

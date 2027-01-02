@@ -230,7 +230,7 @@ def join(items, places, block, errors):
         origins = change.get("from", [])
         for target in change.get("full", []):
             if target not in full:
-                errors.append(f"{i}: missing passage of the longer version {target}")
+                errors.append(f"{i}: missing passage of the detailed version {target}")
         for o in origins:
             if o not in original:
                 errors.append(f"{i}: missing original {o}")

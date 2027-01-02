@@ -1,4 +1,4 @@
-% edition.sty: the form of the PDF of the funnel edition and of the longer version.
+% edition.sty: the form of the PDF of the funnel edition and of the detailed version.
 % tools/text.py reads the mathematical macros of the last part for the website, so each stands at the start of its line.
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{edition}[2026/12/30 The funnel edition of arXiv:2406.04258]
@@ -43,7 +43,7 @@
 \newsavebox{\ed@table}
 % ---- Passages ----
 % \psg{3.2-4} names a place in the PDF, psg.3.2-4. A passage that is not as in the paper has its number in small grey type in the outer margin.
-% In the longer version the number leads to the entry in the list of changes at the end. The funnel edition has no such list, and the number leads
+% In the detailed version the number leads to the entry in the list of changes at the end. The funnel edition has no such list, and the number leads
 % to the passage on the website, where the Changes tab shows both texts and the reason. tools/pdf.sh writes \changed{3.2-4} for each of them into changes.tex.
 \newcommand{\ed@site}{https://wcook04.github.io/coulomb-reader/}
 \def\ed@zero{0}
@@ -88,7 +88,7 @@
 \newtheorem{xremark}[xstatement]{Remark}
 \newcounter{edstep}
 \AtBeginEnvironment{proof}{\setcounter{edstep}{0}}
-% \full[3.2-5]{the words}: the words that name a step, and the passage of the longer version that carries it out. They open it on the website.
+% \full[3.2-5]{the words}: the words that name a step, and the passage of the detailed version that carries it out. They open it on the website.
 % As there, they are black with a dotted line under them.
 \RequirePackage[normalem]{ulem}
 \newcommand{\full}[2][]{\@ifundefined{changerows}{\href{\ed@site\#/\ed@web?t=full\ifx\relax#1\relax\else\&f=#1\fi}{\color{black}\dotuline{#2}}}{#2}}
@@ -116,6 +116,8 @@
 % An added figure is 1a after Figure 1.
 \newenvironment{xfigure}[1][!htbp]{\stepcounter{edadded}\ed@float[!htbp]\ed@figure\addtocounter{figure}{-1}%
   \edef\thefigure{\theed@now\alph{edadded}}\edef\theHfigure{\thefigure}}{\ed@endfloat}
+% A drawing without a number inside the text, in a display of its own. tools/text.py knows it.
+\newcommand{\shown}[1]{\vcenter{\hbox{\includegraphics[scale=0.88]{figures/#1.pdf}}}}
 \newcommand{\theed@now}{\number\numexpr\value{figure}+1\relax}
 
 % ---- First page ----

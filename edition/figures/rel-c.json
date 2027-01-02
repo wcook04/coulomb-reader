@@ -3,13 +3,13 @@
  "alt": "A black strand that crosses a red strand of the same label twice equals eta times two vertical strands with one dot on the black strand.",
  "steps": [
   {
-   "text": "The red strand is labelled $[i]$ and stays vertical. It stands for a framing point at a fixed angle on the circle.",
+   "text": "The red strand is labeled $[i]$ and stays vertical. It stands for a framing point at a fixed angle on the circle.",
    "light": [
     "red"
    ]
   },
   {
-   "text": "The black strand on the left is labelled $(i)$. It starts to the right of the red strand, passes to its left and returns, so the two strands cross twice.",
+   "text": "The black strand on the left is labeled $(i)$. It starts to the right of the red strand, passes to its left and returns, so the two strands cross twice.",
    "light": [
     "ink"
    ]

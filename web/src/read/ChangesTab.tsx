@@ -16,12 +16,13 @@ export function ChangesTab({ seat, change: c, theirs, ours }: { seat: Seat; chan
     const family = [...ours.keys()].filter((x) => x === id || CHANGED[x]?.from.some((y) => c.from.includes(y)));
     return differ(squared(from.map((s) => s.passage.html).join("")), family.map((x) => squared(ours.get(x)!.passage.html)), family.indexOf(id));
   }, [from, ours, id, c]);
+  const grey = d?.theirs.includes('class="ch-else"'), notes = d?.most ? (grey ? CHANGES.mostElsewhere : CHANGES.most) : grey && CHANGES.elsewhere;
   const drawn = from.filter((s) => s.passage.drawings?.length);
   return (
     <div className="view changes">
       <p className="kinds">{c.kinds.map((k) => <span key={k} className="kinds__one">{CHANGES.kinds[k]}</span>)}</p>
       {c.why && <Html as="p" className="changes__why" html={c.why} />}
-      {d?.most && <p className="changes__most">{CHANGES.most}</p>}
+      {notes && <p className="changes__most">{notes}</p>}
       <section>
         <h3 className="view__label"><span>{CHANGES.theirs}</span>{from.map((s) => <a key={s.passage.id} href={`#/${s.passage.id}`}>{s.name}</a>)}</h3>
         {!theirs ? <p className="changes__none" role="status">{CHANGES.loading}</p> : !d ? <p className="changes__none">{CHANGES.new}</p> : <>{drawn.map((s) => <Drawings key={s.passage.id} passage={s.passage} name={s.name} />)}<Html className="changes__text psg" html={d.theirs} /></>}

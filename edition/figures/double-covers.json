@@ -1,40 +1,48 @@
 {
  "name": "double-covers",
- "alt": "A pentagon divided into six numbered regions, surrounded by fifteen small pictures of the disks on its boundary, with a row of six pictures above it, one for each region.",
+ "alt": "A row of six pictures of a folded disk, one for each region, and below it a pentagon divided into six numbered regions, with a picture of the split disk beside the middle of each of its five sides.",
  "steps": [
   {
-   "text": "In the first picture of (a) follow the boundary $1,2,\\dots,6$. It goes twice round the small triangle with corners $1$, $6$ and the intersection of the sides $(12)$ and $(56)$. The disk covers this triangle twice, and the image $y_0$ of the ramification point lies in it. Its position gives region (1).",
+   "text": "In picture (1) follow the boundary from $1$ to $2$ and on to $6$. It goes twice around the small dark triangle, so the disk covers this triangle twice. The circle in it is the critical value $y_0$, and its position gives region (1).",
    "light": [
-    "mark",
-    "disk"
-   ]
-  },
-  {
-   "text": "When $y_0$ reaches the side $(61)$, two slits open on $\\mathcal T_1$, which the text calls a boundary double cusp. Their ends $a$ and $b$, with $a$ to the left of $b$, are the two parameters of region (2). Regions (3) and (4) arise in the same way from the sides $(12)$ and $(56)$.",
-   "light": [
-    "mark",
-    "lagone",
-    "lagtwo",
-    "lagthree"
-   ]
-  },
-  {
-   "text": "In region (5) the slits start at the corner $6$, one on $\\mathcal T_3$ and one on $\\mathcal T_1$. In region (6) they start at the corner $1$, on $\\mathcal T_1$ and $\\mathcal T_2$.",
-   "light": [
-    "mark",
-    "lagone",
-    "lagtwo",
-    "lagthree"
-   ]
-  },
-  {
-   "text": "On a side of the pentagon one slit has reached another side of the disk, at the open mark. At a corner both slits have. On the upper side, for example, the disk splits where $(12)$ meets $(56)$, which separates $6,1$ from $2,3,4,5$.",
-   "light": [
+    "disktwo",
     "mark"
    ]
   },
   {
-   "text": "All five sides are splittings $6=2+4$. The boundary of $\\mathcal M_{\\mathcal S_{(6,0)}\\to\\mathbb C^*_y}$ therefore maps to pentagonal faces of the associahedron, which determines the position of its image in $\\mathcal M_{\\mathcal S_{(6,0)}}$.",
+   "text": "When $y_0$ reaches an edge of the dark triangle, a slit opens there. In pictures (2), (3) and (4) it is the thick line, on $\\mathcal T_1$, $\\mathcal T_2$ and $\\mathcal T_3$. The boundary turns back at its two ends, which are the two parameters.",
+   "light": [
+    "mark",
+    "lagone",
+    "lagtwo",
+    "lagthree"
+   ]
+  },
+  {
+   "text": "In pictures (5) and (6) two slits start at one corner, at $6$ or at $1$. Each has one free end, so there are again two parameters.",
+   "light": [
+    "mark",
+    "lagone",
+    "lagtwo",
+    "lagthree"
+   ]
+  },
+  {
+   "text": "In (b) the lines inside the pentagon show which regions are neighbors. Region (1) is a triangle like the dark one, and (2), (3), (4) border its three edges.",
+   "light": [
+    "ink",
+    "faint"
+   ]
+  },
+  {
+   "text": "Now take the picture beside each side. The slit has reached another side of the disk at the square, and the disk splits there. In the top picture the slit has length zero. At the upper left the slit cuts off $4$ and $5$, which gives $45|6123$.",
+   "light": [
+    "mark",
+    "lagthree"
+   ]
+  },
+  {
+   "text": "The five splittings are five pentagonal faces of the associahedron. They place $\\mathcal M_{\\mathcal S_{6,0}\\to\\mathbb C^*_y}$ in it, as the preceding figure shows. The curve for $y$ joins the corners $(36)_y$ and $(14)_y$.",
    "light": [
     "ink"
    ]

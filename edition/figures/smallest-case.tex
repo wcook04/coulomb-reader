@@ -6,18 +6,29 @@
 \begin{document}
 \begin{tikzpicture}
 \def\turn{2.0}% cm for one turn in y, in the strand diagrams and in the universal cover below them
-\def\L{-1.85} \def\R{0.95} \def\B{-1.5} \def\T{2.5}
+\def\L{-1.85} \def\R{1.05} \def\B{-1.5} \def\T{2.5}
 % y cylinder: T_1 has slope -1/2, T_2 slope 0, T_3 slope 1, and each passes through a lift of the black point at h = 0.
 \def\sOne{-0.5} \def\sThree{1}
 % u cylinder: T_1: x = -0.4 (h - 2), T_2: x = 0, T_3: x = 0.3 (h - 0.9). At h = 2.5 they are at -0.2, 0 and 0.48.
 % The stop covers -0.395 < x < -0.305 and, one turn on, 0.605 < x < 0.695, so no end crosses it.
 \def\uOne{0.8} \def\tOne{-0.4} \def\uThree{-0.27} \def\tThree{0.3}
-% #1 = shift, #2, #3 = lifts of the black point on which T_2 and T_3 start (T_1 starts on 0.5)
+% |a| = 1, so the circle |y| = |a| is h = 0. Faint verticals lead from the bar of each object to its line on that circle.
+\def\HH{0.72}% cm for one unit of h
+\def\DY{-3.1} \def\DU{-7.05}% height of h = 0 in the second and third row
+\tikzset{down/.style={out=-90, in=90}, read/.style={draw=faint, line width=0.9pt, dash pattern=on 0pt off 2.6pt}}
+% #1, #2 = lifts of the black point on which T_2 and T_3 start (T_1 starts on 0.5)
 \newcommand\strands[2]{%
   \draw[red strand] (-1,0) -- (-1,2) (0,0) -- (0,2);
   \draw[strand] (0.5,0) to[up] (#1,1) to[up] (#2,2);
   \objbar{lagone}{(0.5,0)}{\mathcal T_1}{0} \objbar{lagtwo}{(#1,1)}{\mathcal T_2}{180}
   \redfoot{(-1,0)}{i} \redfoot{(0,0)}{i} \foot{(0.5,0)}{i}}
+% the guides, in the coordinates of the first row, and the faint circle
+\newcommand\guides[2]{%
+  \draw[read] (0.5,-0.55) -- (0.5,\DY);
+  \draw[read] (#1,0.88) -- (#1,{\DY+\T*\HH+0.48});
+  \draw[read] (#2,1.88) -- (#2,{abs((#2)-0.5)<0.01 ? 0.12 : \DY});
+  \draw[guide] (\L,\DY) -- (\R,\DY);
+  \node[tag, text=faint, inner sep=4pt, anchor=east] at (\L,\DY) {$|y|=|a|$};}
 \newcommand\cover[2]{%
   % intersection points from the slopes and the lifts
   \pgfmathsetmacro\ha{(#1-0.5)/\sOne}            % 1 = T_1 and T_2, x = #1
@@ -26,6 +37,7 @@
   \pgfmathsetmacro\xc{0.5+\sOne*\hc}
   \coordinate (q1) at (#1,\ha); \coordinate (q2) at (#1,\hb); \coordinate (q3) at (\xc,\hc);
   \fill[disk] (q1) -- (q2) -- (q3) -- cycle;
+  \draw[guide] (\L,0) -- (\R,0);
   \draw[disk boundary] (q1) -- (q2) -- (q3) -- cycle;
   \draw[outline] (\L,\B) -- (\R,\B) (\L,\T) -- (\R,\T);
   \begin{scope}\clip (\L,\B) rectangle (\R,\T);
@@ -34,31 +46,43 @@
     \draw[lag three] ({#2+\sThree*\B},\B) -- ({#2+\sThree*\T},\T);
   \end{scope}
   \draw[disk arrow] (q1) -- (q2); \draw[disk arrow] (q2) -- (q3); \draw[disk arrow] (q3) -- (q1);
-  \pgfmathsetmacro\he{(\R-(#2))/\sThree}
+  \pgfmathsetmacro\he{(\R-(#2))/\sThree}% T_3 ends at the right side in (a) and at the upper end in (b)
   \laglabel{lagone}{({0.5+\sOne*\T},\T)}{\mathcal T_1}{above}
   \laglabel{lagtwo}{(#1,\T)}{\mathcal T_2}{above}
-  \laglabel{lagthree}{(\R,\he)}{\mathcal T_3}{right}}
-\newcommand\ucyl{\flatcyl{-0.5}{\B}{\T} \flatends{u}
+  \ifdim\he pt<\T pt \laglabel{lagthree}{(\R,\he)}{\mathcal T_3}{right}\else \laglabel{lagthree}{({#2+\sThree*\T},\T)}{\mathcal T_3}{above}\fi
+  \node[tag, inner sep=4pt, anchor=east] at (\L,\B) {$y=0$}; \node[tag, inner sep=4pt, anchor=east] at (\L,\T) {$y=\infty$};}
+% \flatcyl with the arrowheads of the two sides at h = 0, clear of the curves
+\newcommand\ucyl{\flatset{-0.5}{\B}{\T} \draw[outline] (-0.5,\B) -- (0.5,\B) (-0.5,\T) -- (0.5,\T);
+  \foreach \e in {-0.5,0.5} \draw[hidden, postaction={decorate}, decoration={markings,
+    mark=at position 0.4 with {\arrow[faint, solid, line width=0.7pt]{Stealth[length=6.5pt, width=6pt, inset=0pt]}}}] (\e,\B) -- (\e,\T);
+  \flatends{u}
   \flatlag[lag one]{\uOne}{\tOne}{\fcB}{\fcT} \flatlag[lag two]{0}{0}{\fcB}{\fcT} \flatlag[lag three]{\uThree}{\tThree}{\fcB}{\fcT}
   \laglabel{lagone}{({\fcx{\uOne}{\tOne}{\fcT}},\fcT)}{\mathcal T_1}{above}
   \laglabel{lagtwo}{(0,\fcT)}{\mathcal T_2}{above}
   \laglabel{lagthree}{({\fcx{\uThree}{\tThree}{\fcT}},\fcT)}{\mathcal T_3}{above}
   \flatstop{-0.35}{0.09}}
+% the map from the second row to the third: the function u on the triangle
+\newcommand\byu{\draw[ink, -{Stealth[length=5pt, width=4.4pt, inset=1pt]}] (0,{\DY+\B*\HH-0.2}) -- node[tag, right] {$u$} (0,{\DU+\T*\HH+0.17});}
+\newcommand\head[2]{\node[tag, anchor=base west, inner sep=0pt] at (-4.85,2.5) {(#1)\enspace$#2$};}
 % ------------------------------------------------------------------------ (a) v_- after v_+: lifts 0.5, -0.5, 0.5
 % 1 = (-0.5, 2), 2 = (-0.5, -1), 3 = (0.5, 0). At h = 0 the triangle is -0.5 < x < 0.5, which contains the lift x = 0 of a.
+\head{a}{v_-\circ v_+} \byu
 \begin{scope}[x=\turn cm]
+  \guides{-0.5}{0.5}
   \strands{-0.5}{0.5}
   \objbar{lagthree}{(0.5,2)}{\mathcal T_3}{0}
-  \sign{(-1.45,1.75)}{v_-\circ v_+}
+  % the way of the moving point: up along the factors 1 and 2, down along the whole strand, which is the product 3
+  \draw[live=a.s/c1] (0.5,0) to[up] (-0.5,1); \draw[live=a.s/c2] (-0.5,1) to[up] (0.5,2);
+  \draw[live=a.s/c3] (0.5,2) to[down] (-0.5,1) to[down] (0.5,0);
 \end{scope}
-\begin{scope}[shift={(0,-3.7)}, x=\turn cm, y=0.75cm]
+\begin{scope}[shift={(0,\DY)}, x=\turn cm, y=\HH cm]
   \cover{-0.5}{0.5}
-  \node[tag, inner sep=4pt, anchor=east] at (\L,\B) {$y=0$}; \node[tag, inner sep=4pt, anchor=east] at (\L,\T) {$y=\infty$};
-  \puncture{(-1,0)}{a}{180} \puncture{(0,0)}{a}{180}
+  \draw[live=a.y/s1] (q1) -- (q2); \draw[live=a.y/s2] (q2) -- (q3); \draw[live=a.y/s3] (q3) -- (q1);
+  \puncture{(-1,0)}{a}{90} \puncture{(0,0)}{a}{90}
   \lagpoint{q1}{1}{35} \lagpoint{q2}{2}{150} \lagpoint{q3}{3}{270}
 \end{scope}
 % u cylinder: 1 = (0, 2), 2 = (0, 0.9). 3 has winding 1: 0.8 - 0.4 h = -0.27 + 0.3 h + 1, h = 0.1, x = 0.76 = -0.24 (mod 1).
-\begin{scope}[shift={(-0.9,-8.2)}, flat, x=3.4cm, y=0.75cm]
+\begin{scope}[shift={(-1,\DU)}, flat, x=3.4cm, y=\HH cm]
   \flatset{-0.5}{\B}{\T}
   \lagmeet{c1}{\uOne}{\tOne}{0}{0}{0} \lagmeet{c2}{0}{0}{\uThree}{\tThree}{0} \lagmeet{c3}{\uOne}{\tOne}{\uThree}{\tThree}{1}
   \flatdisk{\lagat{c3}{-1} -- \lagat{c2}{-1} -- \lagat{c1}{-1} -- \lagat{c3}{0} -- \lagat{c2}{0} -- \lagat{c1}{0}
@@ -70,32 +94,42 @@
   \flatlag[disk arrow]{0}{0}{\lagh{c1}}{\lagh{c2}}
   \flatlag[disk arrow]{\uThree}{\tThree}{\lagh{c2}}{\lagh{c3}}
   \flatlag[disk arrow]{\uOne}{\tOne}{\lagh{c3}}{\lagh{c1}}
-  \lagpoint{c1}{1}{35} \lagpoint{c2}{2}{0} \lagpoint{c3}{3}{270}
+  \flatlag[live=a.u/s1]{0}{0}{\lagh{c1}}{\lagh{c2}}
+  \flatlag[live=a.u/s2]{\uThree}{\tThree}{\lagh{c2}}{\lagh{c3}}
+  \flatlag[live=a.u/s3]{\uOne}{\tOne}{\lagh{c3}}{\lagh{c1}}
+  \lagpoint{c1}{1}{35} \lagpoint{c2}{2}{325} \lagpoint{c3}{3}{270}
+  % the value of u at the point of the triangle over a
+  \draw[draw=red, line width=1pt, -{Stealth[length=5pt, width=4.4pt, inset=1pt]}] (-0.25,\fcB) ++(0,-0.5cm) node[tag, text=red, below, inner sep=1.5pt] {$y=a$} -- ++(0,0.42cm);
 \end{scope}
-\panel{(-0.9,-10.2)}{a}
 % ------------------------------------------------------------------------ (b) v_+ after v_+: lifts 0.5, -0.5, -1.5
 % 1 = (-0.5, 2), 2 = (-0.5, 1), 3 = (-0.167, 1.333). The triangle lies in h >= 1 and contains no lift of a.
-\begin{scope}[shift={(6.9,0)}, x=\turn cm]
+\begin{scope}[shift={(7.9,0)}]
+\colorlet{ink}{ink-b}\colorlet{disk}{disk-b}
+\head{b}{v_+\circ v_+} \byu
+\begin{scope}[x=\turn cm]
+  \guides{-0.5}{-1.5}
   \strands{-0.5}{-1.5}
   \objbar{lagthree}{(-1.5,2)}{\mathcal T_3}{180}
-  \sign{(0.5,1.75)}{v_+\circ v_+}
+  \draw[live=b.s/c1] (0.5,0) to[up] (-0.5,1); \draw[live=b.s/c2] (-0.5,1) to[up] (-1.5,2);
+  \draw[live=b.s/c3] (-1.5,2) to[down] (-0.5,1) to[down] (0.5,0);
 \end{scope}
-\begin{scope}[shift={(6.9,-3.7)}, x=\turn cm, y=0.75cm]
+\begin{scope}[shift={(0,\DY)}, x=\turn cm, y=\HH cm]
   \cover{-0.5}{-1.5}
-  \node[tag, inner sep=4pt, anchor=east] at (\L,\B) {$y=0$}; \node[tag, inner sep=4pt, anchor=east] at (\L,\T) {$y=\infty$};
-  \puncture{(-1,0)}{a}{180} \puncture{(0,0)}{a}{180}
+  \draw[live=b.y/s1] (q1) -- (q2); \draw[live=b.y/s2] (q2) -- (q3); \draw[live=b.y/s3] (q3) -- (q1);
+  \puncture{(-1,0)}{a}{270} \puncture{(0,0)}{a}{270}
   \lagpoint{q1}{1}{35} \lagpoint{q2}{2}{150} \lagpoint{q3}{3}{270}
 \end{scope}
 % u cylinder: 1 and 2 as in (a). 3 has winding 0: 0.8 - 0.4 h = -0.27 + 0.3 h, h = 1.529, x = 0.189.
-\begin{scope}[shift={(6.0,-8.2)}, flat, x=3.4cm, y=0.75cm]
+\begin{scope}[shift={(-1,\DU)}, flat, x=3.4cm, y=\HH cm]
   \flatset{-0.5}{\B}{\T}
   \lagmeet{d1}{\uOne}{\tOne}{0}{0}{0} \lagmeet{d2}{0}{0}{\uThree}{\tThree}{0} \lagmeet{d3}{\uOne}{\tOne}{\uThree}{\tThree}{0}
   \flatdisk{\lagat{d1}{0} -- \lagat{d2}{0} -- \lagat{d3}{0} -- cycle}
   \draw[disk boundary] (d1) -- (d2) -- (d3) -- cycle;
   \ucyl
   \draw[disk arrow] (d1) -- (d2); \draw[disk arrow] (d2) -- (d3); \draw[disk arrow] (d3) -- (d1);
+  \draw[live=b.u/s1] (d1) -- (d2); \draw[live=b.u/s2] (d2) -- (d3); \draw[live=b.u/s3] (d3) -- (d1);
   \lagpoint{d1}{1}{35} \lagpoint{d2}{2}{150} \lagpoint{d3}{3}{270}
 \end{scope}
-\panel{(6.0,-10.2)}{b}
+\end{scope}
 \end{tikzpicture}
 \end{document}

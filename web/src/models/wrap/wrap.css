@@ -1,0 +1,46 @@
+/* The wrapped curves. The colours are the roles of edition/figures/figstyle.sty. */
+.wr-picture { touch-action: pan-y; }
+.wr-picture[data-scene="turns"] { cursor: ew-resize; }
+.wr-rim { stroke: var(--fig-ink); stroke-width: 1.25; fill: none; }
+.wr-side { stroke: var(--fig-faint); stroke-width: 1; stroke-dasharray: 3.5 3; }
+.wr-same { fill: var(--fig-faint); }
+.wr-level { stroke: var(--fig-faint); stroke-width: 1; }
+.mo svg .wr-end { fill: var(--ink-2); }
+.mo svg.wr-picture[data-narrow] .wr-end { font-size: 13.5px; }
+.wr-one, .wr-two { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.wr-one { stroke: var(--fig-lagone); } .wr-two { stroke: var(--fig-lagthree); }
+.wr-path { stroke-width: 4.5; stroke-linecap: round; }
+.wr-head { fill: var(--fig-ink); stroke: var(--surface); stroke-width: 1; paint-order: stroke; }
+.mo svg .wr-T { font-size: 17px; }
+.mo svg .wr-T--one { fill: color-mix(in oklab, var(--fig-lagone) 82%, var(--ink)); } .mo svg .wr-T--two { fill: color-mix(in oklab, var(--fig-lagthree) 82%, var(--ink)); }
+.wr-low { font-size: 12px; } .wr-lower { font-size: 10.5px; } 
+.wr-red { stroke: var(--fig-red); stroke-width: 2.25; } .mo svg .wr-redname { fill: var(--fig-red); }
+.wr-stop { fill: var(--fig-stop); } .mo svg .wr-stopname { fill: var(--fig-stop); }
+.wr-point { fill: var(--fig-ink); }
+/* The ends that turn, and can be dragged. */
+.wr-tip { fill: var(--mo-ground); stroke: var(--fig-lagone); stroke-width: 2.25; }
+
+.wr-slide { flex: 1; min-width: 0; touch-action: pan-y; cursor: ew-resize; }
+.wr-track { stroke: var(--rule-strong); stroke-width: 3; stroke-linecap: round; }
+.wr-done { stroke: var(--fig-lagone); stroke-width: 3; stroke-linecap: round; }
+.wr-tick { stroke: var(--ink-3); stroke-width: 1; }
+.mo svg .wr-count { fill: var(--ink-2); }
+.wr-knob { --knob: var(--fig-lagone); cursor: ew-resize; }
+
+.wr-strip { fill: transparent; cursor: pointer; }
+.wr-pick { transition: r 140ms var(--ease-out); }
+.wr-mark { cursor: ns-resize; } .wr-mark path { fill: var(--fig-mark); }
+.wr-picture[data-pressed] .mo-knob:focus-visible .mo-reach { stroke: none; }
+.wr-strand { fill: none; stroke: var(--fig-ink); stroke-width: 2.75; stroke-linecap: round; }
+.wr-strand--back { stroke-width: 2; stroke-dasharray: 4 3.5; stroke-linecap: butt; }
+.wr-hidden { fill: none; stroke: var(--fig-faint); stroke-width: 1; stroke-dasharray: 3.5 3; }
+.wr-dot { fill: var(--fig-dot); stroke: var(--surface); stroke-width: 1.5; transition: fill 140ms var(--ease-out); }
+.wr-dot[data-back="true"] { fill: color-mix(in oklab, var(--fig-dot) 58%, var(--surface)); }
+.wr-bar { stroke-width: 5; } .wr-bar--one { stroke: var(--fig-lagone); } .wr-bar--two { stroke: var(--fig-lagthree); }
+.wr-row { flex-wrap: nowrap; align-items: flex-start; }
+.wr-row .mo-says { flex: 1; margin-top: 0; }
+.mo svg .wr-chosen { fill: var(--fig-mark); }
+.wr-hint { color: var(--ink-2); }
+/* The letters do not make a line of the sentence higher. */
+.mo:is([data-scene="turns"], [data-scene="points"]) .mo-says :is(i, sub) { line-height: 0; }
+.mo:is([data-scene="turns"], [data-scene="points"]) .mo-says sub { font-size: 0.72em; }

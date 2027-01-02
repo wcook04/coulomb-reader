@@ -1,63 +1,79 @@
 % wrapping-base.png and wrapping-fiber.png in one figure (Figure 6 of the paper, main.tex:2064-2080; text at main.tex:2043-2062).
-% x = -arg/(2 pi) in turns, h = log|y| or log|u|. Wrapped: x = x0 + s h with s = -0.42 on both cylinders. T_{c_2} is not wrapped.
+% x = -arg/(2 pi) in turns, h = log|y| or log|u|. T_{c_2} is not wrapped.
+% y cylinder: T_{c_1}^w is the line x = x0 + s h, which turns at both ends.
+% u cylinder: T_{c_1}^w is x = x0 + s f(h) with f(h) = (h - sqrt(h^2+d^2))/2, which is near 0 for h > 0 and near h for h < 0. So it
+% keeps its argument towards u = infinity, where the stop is, and turns only towards u = 0. f(h) = v has the solution h = v - d^2/(4v).
 \documentclass[tikz,border=3pt]{standalone}
 \usepackage{figstyle}
 \newcommand\Tone{\mathcal T_{c_1}} \newcommand\Tonew{\mathcal T^{w}_{c_1}} \newcommand\Ttwo{\mathcal T_{c_2}}
-\newcommand\wraparrow[1]{\draw[ink, -{Stealth[length=6pt, width=5pt, inset=1.2pt]}] (#1-0.28,0) -- (#1+0.28,0);}
+\tikzset{motion/.style={draw=lagone, line width=0.9pt, -{Stealth[length=5.5pt, width=5pt, inset=1.2pt]}}}
+\newcommand\wraparrow[1]{\draw[ink, -{Stealth[length=6pt, width=5pt, inset=1.2pt]}] (#1-0.4,0.3) -- (#1+0.4,0.3);
+  \node[tag, anchor=south, yshift=1.5pt] at (#1,0.3) {wrap};}
 \begin{document}
 \begin{tikzpicture}
-\def\s{-0.42}
+\def\W{2.5}% width of a turn in cm
+\def\H{1.8}
 % ------------------------------------------------------------------------------------------------ (a) the y cylinder
 % Order of the arguments as in the original: a_1 > T_{c_1} > a_2 > T_{c_2}, so from left to right a_1, T_{c_1}, a_2, T_{c_2}.
-\def\yOne{-0.08} \def\yTwo{0.28}
-\begin{scope}[flat, x=2.3cm]
-  \flatcyl{-0.5}{-1.9}{1.9} \flatends{y}
+\def\yOne{-0.10} \def\yTwo{0.30} \def\aOne{-0.30} \def\aTwo{0.10} \def\sy{-0.45}
+\begin{scope}[flat, x=\W cm]
+  \flatcyl{-0.5}{-\H}{\H} \flatends{y}
   \flatlag[lag one]{\yOne}{0}{\fcB}{\fcT}
   \flatlag[lag three]{\yTwo}{0}{\fcB}{\fcT}
-  \puncture{(-0.27,0)}{a_1}{270} \puncture{(0.10,0)}{a_2}{90}
+  \draw[motion] (\yOne,1.4) -- (\yOne-0.24,1.4);
+  \draw[motion] (\yOne,-1.4) -- (\yOne+0.24,-1.4);
+  \puncture{(\aOne,0)}{a_1}{270} \puncture{(\aTwo,0)}{a_2}{270}
   \laglabel{lagone}{(\yOne,\fcB)}{\Tone}{below}
   \laglabel{lagthree}{(\yTwo,\fcB)}{\Ttwo}{below}
 \end{scope}
-\wraparrow{1.55}
-% T_{c_1}^w: x = -0.08 - 0.42 h, at its old place for h = 0, hence still between a_1 and a_2, which both have h = 0.
-% It meets T_{c_2} (x = 0.28 + n) at h = -(0.36 + n)/0.42: n = 0 gives h = -0.857, n = -1 gives h = 1.524; the others lie outside.
-\begin{scope}[shift={(3.1,0)}, flat, x=2.3cm]
-  \flatcyl{-0.5}{-1.9}{1.9}
-  \flatlag[lag one]{\yOne}{\s}{\fcB}{\fcT}
+\wraparrow{2.02}
+% T_{c_1}^w: x = -0.10 - 0.45 h, at its old place for h = 0, hence still between a_1 and a_2, which both have h = 0.
+% It meets T_{c_2} (x = 0.30 + n) at h = -(0.40 + n)/0.45: n = 0 gives h = -0.889, n = -1 gives h = 1.333; the others lie outside.
+% Its lower end has x = -0.29, clear of the foot x = -0.10 of the faint line, so that the name T_{c_1}^w does not stand under that line.
+\begin{scope}[shift={(4.04,0)}, flat, x=\W cm]
+  \flatset{-0.5}{-\H}{\H}
+  \draw[guide] (\yOne,\fcB) -- (\yOne,\fcT);
+  \flatcyl{-0.5}{-\H}{\H}
+  \flatlag[lag one]{\yOne}{\sy}{\fcB}{\fcT}
   \flatlag[lag three]{\yTwo}{0}{\fcB}{\fcT}
-  \puncture{(-0.27,0)}{a_1}{270} \puncture{(0.10,0)}{a_2}{90}
-  \lagmeet{y0}{\yOne}{\s}{\yTwo}{0}{0} \lagmeet{y1}{\yOne}{\s}{\yTwo}{0}{-1}
+  \puncture{(\aOne,0)}{}{270} \puncture{(\aTwo,0)}{}{90}
+  \lagmeet{y0}{\yOne}{\sy}{\yTwo}{0}{0} \lagmeet{y1}{\yOne}{\sy}{\yTwo}{0}{-1}
   \lagpoint{y0}{}{0} \lagpoint{y1}{}{0}
-  \laglabel{lagone}{({\fcx{\yOne}{\s}{\fcB}},\fcB)}{\Tonew}{below}
+  \laglabel{lagone}{({\fcx{\yOne}{\sy}{\fcB}},\fcB)}{\Tonew}{below}
   \laglabel{lagthree}{(\yTwo,\fcB)}{\Ttwo}{below}
 \end{scope}
-\panel{(1.55,-3.05)}{a}
+\panel{(2.02,-2.95)}{a}
 % ------------------------------------------------------------------------------------------------ (b) the u cylinder
-% Both Lagrangians have arg u = 0. As in the original they are drawn apart, T_{c_1} on the side of the stop.
-% The stop covers -0.345 < x < -0.255. T_{c_1} and T_{c_1}^w both reach h = 1.9 at x = -0.17, to the right of it.
-\def\uOne{-0.17} \def\uTwo{0.08}
-\pgfmathsetmacro\uOnew{\uOne-(\s)*1.9}
-\begin{scope}[shift={(6.85,0)}, flat, x=2.3cm]
-  \flatcyl{-0.5}{-1.9}{1.9} \flatends{u}
+% Both Lagrangians have arg u = 0. As in the original they are drawn apart, T_{c_1} on the side of the stop (-0.375 < x < -0.285).
+\def\uOne{-0.17} \def\uTwo{0.07} \def\su{-0.85} \def\d{0.5}
+\begin{scope}[shift={(7.88,0)}, flat, x=\W cm]
+  \flatcyl{-0.5}{-\H}{\H} \flatends{u}
   \flatlag[lag one]{\uOne}{0}{\fcB}{\fcT}
   \flatlag[lag three]{\uTwo}{0}{\fcB}{\fcT}
-  \flatstop{-0.30}{0.09}
+  \draw[motion] (\uOne,-1.4) -- (\uOne+0.17,-1.4);
+  \flatstop{-0.33}{0.09}
   \laglabel{lagone}{(\uOne,\fcB)}{\Tone}{below}
   \laglabel{lagthree}{(\uTwo,\fcB)}{\Ttwo}{below}
 \end{scope}
-\wraparrow{8.4}
-% T_{c_1}^w: x = -0.17 - 0.42 (h - 1.9). It meets T_{c_2} (x = 0.08 + n) at h = 1.9 - (0.25 + n)/0.42:
-% n = 0 gives h = 1.305, n = 1 gives h = -1.076; n = 2 lies below the lower end, n < 0 beyond the stop.
-\begin{scope}[shift={(9.95,0)}, flat, x=2.3cm]
-  \flatcyl{-0.5}{-1.9}{1.9}
-  \flatlag[lag one]{\uOnew}{\s}{\fcB}{\fcT}
+\wraparrow{9.9}
+% The upper end of T_{c_1}^w is moved by 0.03 of a turn towards the stop: the argument does not decrease at infinity. So x = xc + s f(h) with
+% xc = -0.20 - s f(1.8). It meets T_{c_2} (x = 0.07 + n) where f = (0.07 - xc + n)/s: n = 0 gives h = -0.174, n = 1 gives h = -1.487.
+\pgfmathsetmacro\xc{\uOne-0.03-\su*(\H-sqrt(\H*\H+\d*\d))/2}
+\begin{scope}[shift={(11.92,0)}, flat, x=\W cm]
+  \flatset{-0.5}{-\H}{\H}
+  \draw[guide] (\uOne,\fcB) -- (\uOne,\fcT);
+  \flatcyl{-0.5}{-\H}{\H}
+  \begin{scope}\clip (\fcL,\fcB) ++(0,-4pt) rectangle ([yshift=4pt]\fcL+1,\fcT);
+    \foreach \n in {0,-1,-2} \draw[lag one] plot[domain=\fcB:\fcT, samples=121] ({\xc+\n+\su*(\x-sqrt(\x*\x+\d*\d))/2},\x);
+  \end{scope}
   \flatlag[lag three]{\uTwo}{0}{\fcB}{\fcT}
-  \flatstop{-0.30}{0.09}
-  \lagmeet{u0}{\uOnew}{\s}{\uTwo}{0}{0} \lagmeet{u1}{\uOnew}{\s}{\uTwo}{0}{1}
-  \lagpoint{u0}{}{0} \lagpoint{u1}{}{0}
-  \laglabel{lagone}{({\fcx{\uOnew}{\s}{\fcB}},\fcB)}{\Tonew}{below}
+  \flatstop{-0.33}{0.09}
+  \foreach \n in {0,1}{ \pgfmathsetmacro\v{(\uTwo-(\xc)+\n)/(\su)}
+    \coordinate (u\n) at (\uTwo,{\v-\d*\d/(4*\v)}); \lagpoint{u\n}{}{0} }
+  \pgfmathsetmacro\xe{\xc+\su*(\fcB-sqrt(\fcB*\fcB+\d*\d))/2-1}
+  \laglabel{lagone}{(\xe,\fcB)}{\Tonew}{below}
   \laglabel{lagthree}{(\uTwo,\fcB)}{\Ttwo}{below}
 \end{scope}
-\panel{(8.4,-3.05)}{b}
+\panel{(9.9,-2.95)}{b}
 \end{tikzpicture}
 \end{document}

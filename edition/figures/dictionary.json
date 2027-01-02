@@ -1,16 +1,17 @@
 {
  "name": "dictionary",
- "alt": "Four rows that pair a strand picture with a cylinder: points on a circle with vertical lines, a strand that crosses a red strand with an intersection point of two lines, a bigon with a triangle that contains the red point a, and a dotted strand with a loop that goes once around the u cylinder.",
+ "alt": "Four panels that pair a strand picture with a cut-open cylinder: points on a circle with vertical lines; a strand that crosses a red strand with a path from c1 up to the intersection point p and down to c2; a strand that crosses the red strand twice with a triangle that contains the red point a; and a strand with a dot with a loop that goes once around the u cylinder, also shown on the uncut cylinder.",
  "steps": [
   {
-   "text": "In (a) each black point of the circle becomes a vertical line in $\\mathbb C^*_y$ at the same argument. The red point becomes the point $a$. The $u$ coordinates lie on one ray, whatever the configuration is.",
+   "text": "In (a) cut the circle $|y|=|a|$ open: it becomes the faint line. Each black point becomes a vertical line in $\\mathbb C^*_y$ at its argument, and the red point becomes $a$. Every $u_\\alpha$ lies on one ray, for every configuration.",
    "light": [
-    "lagone",
-    "red"
+    "lagthree",
+    "red",
+    "faint"
    ]
   },
   {
-   "text": "In (b) follow $\\mathcal T^w_{c_1}$ from the height of $a$ up to $p$, then $\\mathcal T_{c_2}$ down to the same height. The argument changes from the position of $c_1$ to that of $c_2$, and this change is the strand on the left.",
+   "text": "In (b) follow the thick path from $c_1$ on the faint line up $\\mathcal T^w_{c_1}$ to $p$, and down $\\mathcal T_{c_2}$ to $c_2$. The argument passes that of $a$ once, as the strand on the left crosses the red strand once.",
    "light": [
     "lagone",
     "lagthree",
@@ -18,29 +19,62 @@
    ]
   },
   {
-   "text": "In (c) the strand passes to the other side of the red strand and returns. The triangle with corners $1$, $2$, $3$ covers $a$, and such a triangle meets the matter divisor.",
-   "light": [
-    "red",
-    "disk",
-    "diskedge"
-   ]
-  },
-  {
-   "text": "In (d) follow the arrows from $(0)$ along $\\mathcal T_c^w$ to $(1)$ and back along $\\mathcal T_c$. This loop goes once clockwise around $u=0$, and one turn is one dot.",
+   "text": "In (d) follow the thick path from $(0)$ along $\\mathcal T_c^w$ to $(1)$ and back up $\\mathcal T_c$. On the uncut cylinder one sees that it goes once around. The argument, which increases to the left, falls by $2\\pi$: one clockwise turn around $0$ in the $u$-plane, which is one dot.",
    "light": [
     "lagone",
     "lagthree",
-    "mark",
+    "mark-b",
     "dot"
    ]
   },
   {
-   "text": "Rows (a), (b) and (d) give the objects and the morphisms. Row (c) shows the disk that produces relation (c) of Figure 1, with the factor $\\eta$. Disks for two adjacent vertices, which also have the factor $\\eta$, and disks that meet the root divisor, which have the factor $\\hbar$, are not shown.",
+   "text": "In (c) the strand crosses the red strand and returns. The triangle has its sides on the Lagrangians of the three bars. Corners $1$ and $2$ are the two crossings that are composed, $3$ is their product, and the triangle covers $a$.",
+   "light": [
+    "red",
+    "disk",
+    "diskedge",
+    "lagtwo"
+   ]
+  },
+  {
+   "text": "Panels (a), (b) and (d) give the objects and the morphisms. Composition counts triangles as in (c). This one covers $a$, so it meets the matter divisor and gives the factor $\\eta$ of relation (c) in Figure 1.",
    "light": [
     "ink",
     "disk",
     "dot"
    ]
   }
- ]
+ ],
+ "live": {
+  "name": "the triangle in (c)",
+  "closed": true,
+  "stops": [
+   {
+    "n": "1",
+    "say": "$1\\in\\mathcal T_1\\cap\\mathcal T_2$, the lower factor"
+   },
+   {
+    "n": "2",
+    "say": "$2\\in\\mathcal T_2\\cap\\mathcal T_3$, the upper factor"
+   },
+   {
+    "n": "3",
+    "say": "$3\\in\\mathcal T_1\\cap\\mathcal T_3$, the product"
+   }
+  ],
+  "sides": [
+   {
+    "role": "lagtwo",
+    "say": "$\\mathcal T_2$, from $1$ to $2$"
+   },
+   {
+    "role": "lagthree",
+    "say": "$\\mathcal T_3$, from $2$ to $3$"
+   },
+   {
+    "role": "lagone",
+    "say": "$\\mathcal T_1$, from $3$ to $1$"
+   }
+  ]
+ }
 }

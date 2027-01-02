@@ -1,40 +1,49 @@
 {
  "name": "wrapping",
- "alt": "On the y cylinder and on the u cylinder, two vertical lines before wrapping; after wrapping one of them is a sloping line that goes round the cylinder and meets the other in two points, and on the u cylinder its upper end stays beside the stop.",
+ "alt": "On the y cylinder and on the u cylinder, two vertical lines before the wrapping. Afterwards one of them goes round the y cylinder towards both ends. On the u cylinder it stays almost vertical near the stop at the upper end and goes round only towards the lower end. On each cylinder it meets the other line in two points.",
  "steps": [
   {
-   "text": "Before the wrapping, $\\arg y$ or $\\arg u$ is constant on each Lagrangian, so each is a vertical line. In (a) the two lines have different arguments and do not meet. In (b) both are the ray $\\arg u=0$; they are drawn slightly apart so that both can be seen.",
+   "text": "Before the wrapping $\\arg y$ or $\\arg u$ is constant on each Lagrangian, so each is a vertical line. In (a) the arguments differ. In (b) both are the ray $\\arg u=0$, drawn apart so that both can be seen.",
    "light": [
     "lagone",
     "lagthree"
    ]
   },
   {
-   "text": "In (a) the wrapped Lagrangian $\\mathcal T^w_{c_1}$ turns towards larger $\\arg y$ as $|y|$ increases and towards smaller $\\arg y$ as $|y|$ decreases. It still passes between the removed points $a_1$ and $a_2$, because the isotopy does not cross them.",
+   "text": "The small arrows show which ends of $\\mathcal T_{c_1}$ will turn. A positive wrapping increases the argument at $\\infty$, to the left, and decreases it at $0$, to the right. In (b) only the end at $u=0$ has an arrow.",
    "light": [
-    "lagone",
-    "red"
+    "lagone"
    ]
   },
   {
-   "text": "In (b) there is a stop on the end $u=\\infty$. The upper end of $\\mathcal T^w_{c_1}$ cannot pass it, so all the turns are made towards $u=0$.",
+   "text": "In (a) $\\mathcal T^w_{c_1}$ turns towards both ends. In the middle it crosses its former place, the faint line, and still passes between the removed points $a_1$ and $a_2$, because the isotopy does not cross them.",
    "light": [
     "lagone",
-    "stop"
+    "red",
+    "faint"
    ]
   },
   {
-   "text": "The dots are the points of $\\mathcal T^w_{c_1}\\cap\\mathcal T_{c_2}$. A larger wrapping adds points near both ends $y=0$ and $y=\\infty$ in (a), and only near the end $u=0$ in (b).",
+   "text": "In (b) the upper end may only approach the stop and never pass it. So $\\mathcal T^w_{c_1}$ stays close to its former place near $u=\\infty$, and all full turns are made towards $u=0$.",
    "light": [
-    "ink"
+    "lagone",
+    "stop",
+    "faint"
    ]
   },
   {
-   "text": "The figure illustrates $\\mathcal T^w_{c_1}>\\mathcal T_{c_2}$: by Definition 5.2 the relation means that the two Lagrangians meet transversely and that their Floer complex is concentrated in degree $0$, and it is required in every $y$ factor and in every $u$ factor. Section 5.3 assigns a weighted taut strands diagram to every intersection point: the strands come from the $y$ factors and the weights from the $u$ factors.",
+   "text": "The black points are the points of $\\mathcal T^w_{c_1}\\cap\\mathcal T_{c_2}$. A larger wrapping adds points near both ends in (a), and only near $u=0$ in (b).",
    "light": [
+    "ink",
+    "lagthree"
+   ]
+  },
+  {
+   "text": "These are the points that generate the Floer complexes. Because $\\mathcal T^w_{c_1}>\\mathcal T_{c_2}$ in every factor, all of them have degree $0$. Section 5.3 reads a strand off the $y$ factor of each point and its weight off the $u$ factor.",
+   "light": [
+    "ink",
     "lagone",
-    "lagthree",
-    "ink"
+    "lagthree"
    ]
   }
  ]

@@ -1,4 +1,4 @@
-// The Longer version tab: the passages of the longer text in which the steps of this passage are carried out.
+// The Detailed version tab: the passages of the detailed text in which the steps of this passage are carried out.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { FULL } from "../copy";
 import type { FullPart, Passage } from "../types";
@@ -7,14 +7,14 @@ import { headed } from "./headed";
 import { Html } from "./Html";
 
 const asked = new Map<string, Promise<FullPart>>();
-/** Section 3 of the longer version holds the passages 3.2-4 and 3.5-1, and 0 the title page. It is loaded when the tab first needs it. */
+/** Section 3 of the detailed version holds the passages 3.2-4 and 3.5-1, and 0 the title page. It is loaded when the tab first needs it. */
 const partOf = (id: string) => (/^\d+/.exec(id)?.[0] ?? "0");
 const load = (n: string) => {
   if (!asked.has(n)) asked.set(n, fetch(`${import.meta.env.BASE_URL}data/full/${n}.json`).then((r) => { if (!r.ok) throw new Error(`${r.status} full/${n}.json`); return r.json() as Promise<FullPart>; }).catch((e: unknown) => { asked.delete(n); throw e; }));
   return asked.get(n)!;
 };
 
-/** The words of a passage that name a step, and the passage of the longer version that carries it out. */
+/** The words of a passage that name a step, and the passage of the detailed version that carries it out. */
 export interface Step { from: string; html: string }
 export const stepsIn = (html: string): Step[] => [...html.matchAll(/<a class="full" href="[^"]*[;?&]f=([^"&]+)"[^>]*>(.*?)<\/a>/gs)].map((m) => ({ from: m[1], html: m[2] }));
 

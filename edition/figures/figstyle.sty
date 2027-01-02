@@ -17,6 +17,7 @@
 %   lagthree  T_3, the TOP object                              \draw[lag three] ...    (blue in the original)
 %             A product of two objects only (T_1^w and T_2, no composition) uses lagone (bottom) and lagthree (top).
 %   disk      area of a holomorphic disk                       \flatdisk{...}   \fill[disk] (0,0) -- (1,0) -- (1,1) -- cycle;
+%   disktwo   the part of a disk that covers its image twice, diskthree three times. Say so in the caption where they occur
 %   diskedge  its boundary, a wide band UNDER the Lagrangians  \draw[disk boundary] (p1) -- (p2);
 %   dot       a dot on a strand                                \sdot{(0,1)}
 %   mark      the one thing a panel is about                   \draw[marked] ...       \lagpoint[mark]{p}{p}{0}
@@ -72,6 +73,13 @@
 %                                            because TikZ does not translate names. A disk that covers an end: see bigon-red.tex
 %   \flatstop{-0.45}{0.09}                   the stop: a solid block on the end u=infinity, centre and width in turns, labelled
 %   \puncture{(0.1,0)}{a}{0}                 framing point, a red cross with label a at angle 0 (label may be empty)
+%   \level{0}{|y|=1}                         a faint line at height h, with its label to the right of the strip: the circle from which a
+%                                            strand is read. Draw it before the Lagrangians
+%   \postick{lagone}{(0.1,0)}{c_1}{45}       a short upright tick at a point of that line, the position of a strand, label at angle 45
+%   \branchpt{(0.1,0)}{q}{0}                 the branch point of a double cover or its image: an open circle in the colour mark
+%   \nodept{(0.1,0)}{a}{0}                   a node where a disk breaks: a filled square in the colour mark
+%   \argaxis{(-1,0)}                         a small cross of axes: arg to the left, log|.| upwards (for the first cylinder of a figure)
+%   \draw[disk boundary, slim]               a narrower band (2.6pt) where two lines of a Lagrangian run close together
 %   \hole{(0.1,0)}{0}{0}                     any other point removed from a surface, an open circle
 %   Order of drawing: \flatdisk, disk boundary, \flatcyl, Lagrangians, disk arrow, points, labels. \fcL, \fcB, \fcT are set by
 %   \flatset{-0.5}{-1.6}{1.6}, which draws nothing; call it first when something must lie under the cylinder.
@@ -102,6 +110,8 @@
 \definecolor{lagtwo}{HTML}{2FA57A}
 \definecolor{lagthree}{HTML}{1C40A6}
 \definecolor{disk}{HTML}{FCF0B4}
+\definecolor{disktwo}{HTML}{F8DF86}
+\definecolor{diskthree}{HTML}{EFC95A}
 \definecolor{diskedge}{HTML}{F0C63A}
 \definecolor{dot}{HTML}{050507}
 \definecolor{mark}{HTML}{A8107E}
@@ -130,6 +140,7 @@
   lag three/.style={draw=lagthree, line width=1.2pt},
   marked/.style={draw=mark, line width=1.5pt},
   disk boundary/.style={draw=diskedge, line width=4.6pt},
+  slim/.style={line width=2.6pt},
   disk arrow/.style={draw=none, postaction={decorate}, decoration={markings,
     mark=at position 0.5 with {\arrow[ink, line width=0.8pt]{Stealth[length=6pt, width=5pt, inset=1.2pt]}}}},
   over/.style={preaction={draw=paper, line width=4.6pt, line cap=butt}},
@@ -137,7 +148,13 @@
   flat/.style={x=3.6cm, y=1cm},
   behind/.style={line cap=butt, dash pattern=on 2.4pt off 1.8pt},
   tag/.style={inner sep=2.6pt, outer sep=0pt, font=\normalsize},
+  live/.code args={#1/#2}{\ifdefined\LIVE \fs@live{#1}{#2}\pgfkeysalso{draw=fs@live, line width=0.2pt, overlay, decorate=false}\else\pgfkeysalso{draw=none, overlay}\fi},
 }
+
+% The way that the website's moving point takes, for tools/live.py: \draw[live=b/s1] ... is invisible in the figure. See the head of that tool
+\newcount\fs@id
+\newcommand\fs@live[2]{\global\advance\fs@id1 \pgfmathtruncatemacro\fs@hi{\fs@id/250}\pgfmathtruncatemacro\fs@lo{mod(\fs@id,250)}%
+  \definecolor{fs@live}{RGB}{\fs@lo,\fs@hi,253}\typeout{LIVE \the\fs@id\space#1\space#2}}
 
 % strands
 \newcommand\foot[3][ink]{\node[tag, text=#1, anchor=north, yshift=-1.5pt] at #2 {$(#3)$\strut};}
@@ -193,6 +210,16 @@
   \fill[stop] ({(#1)-(#2)/2},\fcT) ++(0,-2.4pt) rectangle ++(#2,0) ++(0,4.8pt) rectangle ++(-#2,-4.8pt);}
 \newcommand\puncture[3]{\draw[draw=red, line width=1.5pt] #1 ++(-2.7pt,-2.7pt) -- ++(5.4pt,5.4pt) ++(-5.4pt,0) -- ++(5.4pt,-5.4pt);
   \path #1 node[tag, inner sep=5pt, text=red, anchor=#3+180] {$#2$};}
+\newcommand\level[2]{\draw[guide] (\fcL,{#1}) -- (\fcL+1,{#1}); \node[tag, text=faint, anchor=west, inner xsep=7pt] at (\fcL+1,{#1}) {$#2$};}
+\newcommand\postick[4]{\draw[draw=#1, line width=1.6pt, line cap=butt] #2 ++(0,-3.4pt) -- ++(0,6.8pt);
+  \path #2 node[tag, text=#1, inner sep=4.6pt, anchor=#4+180] {$#3$};}
+\newcommand\branchpt[3]{\filldraw[draw=mark, fill=paper, line width=1.3pt] #1 circle[radius=2.5pt];
+  \path #1 node[tag, text=mark, inner sep=4.2pt, anchor=#3+180] {$#2$};}
+\newcommand\nodept[3]{\fill[fill=mark] #1 ++(-2.3pt,-2.3pt) rectangle ++(4.6pt,4.6pt);
+  \path #1 node[tag, text=mark, inner sep=4.2pt, anchor=#3+180] {$#2$};}
+\newcommand\argaxis[1]{\begin{scope}[shift={#1}, x=1cm, y=1cm, every path/.style={draw=faint, line width=0.7pt, -{Stealth[length=4pt,width=3.6pt]}}]
+  \draw (0,0) -- (-0.62,0) node[tag, text=faint, anchor=east, inner sep=1.5pt, font=\small] {$\arg$};
+  \draw (0,0) -- (0,0.62) node[tag, text=faint, anchor=south, inner sep=1.5pt, font=\small] {$\log|\cdot|$};\end{scope}}
 \newcommand\hole[3]{\filldraw[draw=ink, fill=paper, line width=0.9pt] #1 circle[radius=2.2pt];
   \path #1 node[tag, inner sep=5pt, anchor=#3+180] {$#2$};}
 

@@ -24,6 +24,7 @@ export const TOUR = {
   changes: { title: "See what changed", body: "Both versions, with the reason." },
   authors: { title: "Read the authors’ paper", body: "The switch keeps your place." },
   figure: { title: "Read a figure", body: "Each step lights its marks." },
+  point: { title: "Follow the boundary", body: "One point in every panel." },
   /** The same steps for a finger. */
   touch: { longer: { title: "Tap dotted words", body: "The step opens in full." }, phrase: { title: "Tap a marked phrase", body: "Its Lean statement opens." } },
   open: "How to use this page: a short tour",
@@ -47,22 +48,24 @@ export const READ = {
   /** In place of the page after an error. */
   stopped: "This page has stopped working.", reload: "Reload it", instead: "or read the", stoppedPdf: "PDF",
 } as const;
+/** The point that moves along a boundary in all panels of a figure. */
+export const LIVE = { play: (what: string) => `Go round ${what}`, stop: "Stop", place: (what: string) => `Place on ${what}` } as const;
 /** The left column. */
 export const CONTENTS = { label: "Sections and topics", topics: "Topics", tip: "Sections and topics", keep: "Keep the list open", shut: "Keep the list closed", topicTip: "Go to the next passage on this topic", count: (i: number, n: number) => (i ? `${i} of ${n}` : String(n)) } as const;
 /** The pane beside the text. */
 export const PANE = {
-  label: "About the selected passage", tabs: "What to show for this passage", tab: { note: "Explanation", full: "Longer version", graph: "Graph", changes: "Changes", lean: "Lean" } satisfies Record<Tab, string>, /** Its name where the pane is narrow. */ short: { full: "Longer" } as Partial<Record<Tab, string>>,
+  label: "About the selected passage", tabs: "What to show for this passage", tab: { note: "Explanation", full: "Detailed version", graph: "Graph", changes: "Changes", lean: "Lean" } satisfies Record<Tab, string>, /** Its name where the pane is narrow. */ short: { full: "Detailed" } as Partial<Record<Tab, string>>,
   open: (place: string) => `Select ${place}`, step: (n: number) => `Show step ${n} in the figure`, source: (n: number) => `Source ${n}`, sources: "Sources",
   redrawn: "The figure in the funnel edition",
   back: (place: string) => `Go to ${place}`, mode: "What the pane follows", auto: "Auto select", manual: "Manual",
   autoTip: "The pane follows the text as you scroll", manualTip: "The pane stays on this passage", close: "Close the pane", notes: "Explanation",
   to: "Refers to", from: "Referred to in", cited: "Cited in", uncited: "No passage of this text cites this work.", beside: (section: string) => `Other passages in ${section}`, near: (section: string) => `Statements and figures in Section ${section}`,
 } as const;
-/** The Longer version tab. */
-export const FULL = { pdf: (page: number) => `Longer version (PDF), page ${page}`, loading: "Loading the longer version", failed: "The longer version did not load. The PDF has it.", words: "Show these words in the passage", open: "Show this in the longer version" } as const;
+/** The Detailed version tab. */
+export const FULL = { pdf: (page: number) => `Detailed version (PDF), page ${page}`, loading: "Loading the detailed version", failed: "The detailed version did not load. The PDF has it.", words: "Show these words in the passage", open: "Show this in the detailed version" } as const;
 /** The Changes tab. */
 export const CHANGES = {
-  why: "What changed", theirs: "Authors’ paper", ours: "Funnel edition", loading: "Loading the authors’ text", new: "The authors’ paper has no passage here.", most: "Almost all the words differ, so the differences are not marked.",
+  why: "What changed", theirs: "Authors’ paper", ours: "Funnel edition", loading: "Loading the authors’ text", new: "The authors’ paper has no passage here.", most: "Almost all the words differ, so the differences are not marked.", mostElsewhere: "Almost all the words differ. Only those that went into another passage of the funnel edition are marked, in grey.", elsewhere: "Grey words went into another passage of the funnel edition.",
   kinds: { same: "Unchanged", reworded: "Reworded", correction: "Correction", "added step": "Added step", "definition added": "Added definition", "example added": "Added example", "figure redrawn": "Figure redrawn", moved: "Moved", "reference made exact": "Exact reference" } satisfies Record<ChangeKind, string>,
 } as const;
 /** For a page without JavaScript, and for a link to the site. */

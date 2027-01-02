@@ -1,0 +1,40 @@
+/* The hexagon and the double cover. The colours are those of Figure 13: arc k and the sides of S over it have the colour of T_k. */
+.cv-picture { touch-action: pan-y; }
+.cv-one { --lag: var(--fig-lagone); } .cv-two { --lag: var(--fig-lagtwo); } .cv-three { --lag: var(--fig-lagthree); }
+.cv-side { fill: none; stroke: var(--lag); stroke-width: 2.75; stroke-linejoin: round; transition: stroke-width 160ms var(--ease-out); }
+.cv-side.is-on { stroke-width: 4.5; }
+.cv-fill { fill: var(--fig-disk); }
+.cv-ground { fill: var(--ink); opacity: 0.045; }
+.cv-cut { stroke: var(--ink); stroke-width: 2; transition: stroke-width 160ms var(--ease-out); }
+.cv-cut.is-on { stroke-width: 3.75; }
+.cv-hidden { fill: none; stroke: var(--fig-faint); stroke-width: 1; stroke-dasharray: 3 3; }
+.cv-zeta { fill: var(--fig-faint); }
+.cv-dot { fill: var(--ink); }
+.cv-ray { fill: none; stroke: var(--fig-mark); stroke-width: 1.5; }
+.mo svg .cv-arcname { fill: color-mix(in oklab, var(--lag) 62%, var(--ink)); }
+.mo svg .cv-mark { fill: var(--fig-mark); }
+.mo svg .cv-name { font-size: 18px; fill: var(--ink-2); }
+.cv-cutname { transition: opacity 120ms var(--ease-out); }
+.cv-cutname.is-under { opacity: 0.12; }
+.cv-q { fill: var(--mo-ground); stroke: var(--fig-mark); stroke-width: 2.5; }
+.mo svg text.cv-mark { stroke: none; }
+.mo svg .is-out text.cv-mark { stroke: var(--mo-ground); }
+.cv-node { opacity: 0; transition: opacity 160ms var(--ease-out); pointer-events: none; }
+.cv-node.is-on { opacity: 1; }
+.cv-node rect, .mo svg .cv-node text { fill: var(--fig-mark); }
+.cv-halo { fill: var(--fig-mark); opacity: 0.2; transition: opacity 160ms var(--ease-out); }
+.cv-knob:hover .cv-halo, .cv-knob[data-held] .cv-halo { opacity: 0.38; }
+.cv-beside { transition: transform 140ms var(--ease-out); pointer-events: none; }
+.cv-cover { outline: none; }
+.cv-probe { fill: var(--lit); stroke: var(--mo-ground); stroke-width: 1.5; opacity: 0; pointer-events: none; }
+.cv-probe.is-on { opacity: 1; }
+.cv-picture[data-pressed] .mo-knob:focus-visible .mo-reach { stroke: none; }
+.cv-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-top: 0.25rem; }
+.cv-foot .mo-says { flex: 1; min-width: 0; margin-top: 0; }
+.cv-foot .mo-play { margin-top: 0.25rem; }
+.cv-math { white-space: nowrap; }
+.cv-foot :is(.cv-math, .mo-it, .mo-cal) { line-height: 0; }
+.cv .mo-says .cv-math, .cv .mo-says .mo-cal { font-family: KaTeX_Main, var(--font-serif); }
+.cv .mo-says .mo-cal { font-family: KaTeX_Caligraphic, var(--font-serif); }
+.cv .mo-says sub { font-size: 0.72em; line-height: 0; vertical-align: -0.2em; }
+@media (prefers-reduced-motion: reduce) { .cv-beside, .cv-side, .cv-cut, .cv-node, .cv-cutname, .cv-halo { transition: none; } }

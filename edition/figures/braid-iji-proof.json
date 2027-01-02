@@ -1,38 +1,48 @@
 {
  "name": "braid-iji-proof",
- "alt": "Five equations between strand diagrams, one per line: the braid relation for strands i, j, i, the same relation composed with a crossing, the same after a triple-point move, an equation with four dotted diagrams, and the relation that moves a dot through a crossing of two strands i, multiplied by eta.",
+ "alt": "Five equations between strand diagrams, one per line: the braid relation for strands i, j, i, the same relation composed with a crossing, the same after a triple-point move, an equation with four dotted diagrams, and the relation that moves a dot through a crossing of two strands i, multiplied by eta. A triangle in line 2 and two bigons in line 3 are shaded.",
  "steps": [
   {
-   "text": "Line 1 is relation (d). The strand $(j)$ passes to the left of the crossing of the two strands $(i)$ in the first diagram and to the right of it in the second.",
+   "text": "Line 1 is relation (d). The violet strand $(j)$ passes to the left of the crossing of the two strands $(i)$ in the first diagram and to the right of it in the second.",
    "light": [
+    "nodej",
+    "ink"
+   ]
+  },
+  {
+   "text": "In line 2 every diagram has one more crossing of $(j)$ and $(i)$ at the bottom. By hypothesis this crossing is not a zero-divisor, so line 2 implies line 1.",
+   "light": [
+    "ink",
     "nodej"
    ]
   },
   {
-   "text": "In line 2 every diagram has one more crossing of $(j)$ and $(i)$ at the bottom. By hypothesis this crossing is not a zero divisor, so line 2 implies line 1.",
+   "text": "The shaded triangle in line 2 lies between three crossings. The triple-point move turns it over. In line 3 the two strands $(i)$ of that diagram cross to the right of $(j)$, at the bottom.",
    "light": [
-    "nodei",
+    "disk-b",
+    "ink",
     "nodej"
    ]
   },
   {
-   "text": "In line 3 each of the two diagrams on the left contains a bigon between $(j)$ and the strand $(i)$ from the middle foot. It lies below the crossing of the strands $(i)$ in the first diagram and above it in the second.",
+   "text": "In line 3 each shaded bigon lies between $(j)$ and a strand $(i)$. Relation (b) replaces it by two terms, which stand below it in line 4.",
    "light": [
-    "nodei",
+    "disk-c",
+    "ink",
     "nodej"
    ]
   },
   {
-   "text": "Relation (b) replaces each bigon by two terms, one with a dot on $(i)$ and one with a dot on $(j)$. The dot on $(j)$ passes the crossing with $(i)$ freely, so the second and fourth terms of line 4 cancel.",
+   "text": "In line 4 the second and the fourth term have the dot on $(j)$. This dot passes the crossing of $(j)$ and $(i)$, so the two terms are equal. Their signs are opposite and they cancel.",
    "light": [
     "dot",
     "nodej"
    ]
   },
   {
-   "text": "Line 5 holds by relation (g), so line 1 holds. A functor that respects isotopies, the triple-point move between the orders $(j),(i),(i)$ and $(i),(i),(j)$, relations (b) and (g), and the passage of a dot through a crossing of $(j)$ and $(i)$, and sends that crossing to a morphism that is not a zero divisor, therefore respects relation (d).",
+   "text": "Line 5 holds by relation (g), so line 1 holds. A functor that respects the other relations therefore respects (d), if it sends the crossing of $(j)$ and $(i)$ to a morphism that is not a zero-divisor.",
    "light": [
-    "nodei",
+    "ink",
     "nodej",
     "dot"
    ]

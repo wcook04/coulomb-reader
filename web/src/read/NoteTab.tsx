@@ -1,7 +1,7 @@
 // The Explanation tab: a moving picture, how to read a figure, explanations of quoted phrases, and questions with short answers.
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CHANGES, PANE } from "../copy";
-import { Strands } from "../parts";
+import { Model } from "../parts";
 import { hold, showAnswer } from "../place";
 import { reducedMotion } from "../theme";
 import type { Note, Passage, Row, Source, Step } from "../types";
@@ -124,7 +124,7 @@ export function NoteTab({ note: n, at, here, redrawn, onLean, onLocate, selected
   const answer = (r: Row) => <div className="ask__a"><p><Said html={defined(r.html, n.symbols, here)} source={r.source} cites={cites} /></p></div>;
   return (
     <div className="view note" ref={root}>
-      {n.scene && <div className="note__scene"><Strands scene={n.scene} /></div>}
+      {n.scene && <div className="note__scene"><Model key={n.scene} scene={n.scene} /></div>}
       {redrawn && <figure className="note__redrawn"><figcaption className="view__label">{PANE.redrawn}</figcaption><Drawings passage={redrawn.passage} at={at} name={redrawn.name} /></figure>}
       {!!n.guide?.length && <Guide steps={n.guide} at={at} here={here} />}
       {!!n.points.length && <ul className="bullets" data-one={n.points.length === 1 || undefined}>

@@ -1,5 +1,5 @@
 // The three scenes: where the strands start and end, how far their middle points go, and the words under each result.
-import type { Scene } from "../types";
+import type { StrandScene as Scene } from "../types";
 import { common, lifts, type Strand } from "./model";
 
 export interface SceneData {

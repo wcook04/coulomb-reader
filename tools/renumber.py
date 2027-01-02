@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Give the added statements and formulas of a text the numbers that they have in the longer version: renumber.py FOLDER (a copy of the parts of either text).
+"""Give the added statements and formulas of a text the numbers that they have in the detailed version: renumber.py FOLDER (a copy of the parts of either text).
 
-In the longer version the added statements after Lemma 4.2 are 4.2a, 4.2b, ... The funnel edition keeps only some of them. \\setcounter before each makes the letters agree.
+In the detailed version the added statements after Lemma 4.2 are 4.2a, 4.2b, ... The funnel edition keeps only some of them. \\setcounter before each makes the letters agree.
 A numbered formula that the paper does not have gets a tag, so that every formula after it keeps the paper's number.
 """
 import pathlib, re, sys

@@ -76,7 +76,7 @@ export function showLean(at: string, point?: string): void {
   chosen = "lean";
   set({ v: was.v, at, t: "lean", point, answer: was.at === at ? was.answer : undefined });
 }
-/** The longer version, at the passage that carries out the pressed words. */
+/** The detailed version, at the passage that carries out the pressed words. */
 export function showFull(at: string, from?: string): void {
   const was = current(), same = was.at === at;
   chosen = "full";

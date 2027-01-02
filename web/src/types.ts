@@ -34,7 +34,10 @@ export interface Note {
   /** Points about the text, each with a bold opening. */ points: Point[];
   /** Up to three questions with short answers, closed at first. */ rows?: Row[];
 }
-export type Scene = "red" | "adjacent" | "same";
+/** Three scenes of src/strands, and the models of src/models: the branch point of a double cover, the pentagon of maps, the associahedron with its
+    faces or with two surfaces in it, and the wrapping of a Lagrangian with its turns or with its intersection points. */
+export type StrandScene = "red" | "adjacent" | "same";
+export type Scene = StrandScene | "cover" | "pentagon" | "faces" | "surfaces" | "turns" | "points";
 export interface Point { lead: string; text: string; /** Words of the passage, exactly as they stand there. */ words?: string; quote?: string; originalWords?: Record<string, string>; originalQuotes?: Record<string, string>; source?: Source; lean?: Pick<LeanItem, "name" | "says" | "differs"> }
 /** One step in reading a figure. `light` names the roles of edition/figures/figstyle.sty that stay clear while it is pointed at. */
 export interface Step { text: string; light: string[] }
@@ -42,7 +45,7 @@ export interface Row { q: string; html: string; source?: Source }
 export interface Source { title: string; who: string; where?: string; to: string }
 
 /** How a passage of the funnel edition came from the paper: content/changes.json, by the id of the passage. */
-export interface Change { /** Passages of the original text, in order. */ from: string[]; kinds: ChangeKind[]; /** One or two sentences of HTML. */ why: string; /** Passages of the longer version that carry this one out, in order. */ full?: string[] }
+export interface Change { /** Passages of the original text, in order. */ from: string[]; kinds: ChangeKind[]; /** One or two sentences of HTML. */ why: string; /** Passages of the detailed version that carry this one out, in order. */ full?: string[] }
 export type ChangeKind = "same" | "reworded" | "correction" | "added step" | "definition added" | "example added" | "figure redrawn" | "moved" | "reference made exact";
 
 /** The proof map: content/graph.json. */
@@ -62,9 +65,9 @@ export interface LeanItem {
   /** Identity of the point, even if two phrases concern the same declaration. */ tie?: string; quote?: string; /** The quotation belongs to the other edition. */ funnelAt?: string;
 }
 
-/** The passages of one section of the longer version by their ids: public/data/full/N.json. Their links lead to places of the funnel edition. */
+/** The passages of one section of the detailed version by their ids: public/data/full/N.json. Their links lead to places of the funnel edition. */
 export type FullPart = Record<string, Omit<Passage, "id">>;
 
 export type Tab = "note" | "full" | "graph" | "changes" | "lean";
 /** The text, the passage that is held, the tab and its selected phrase, answer or step. */
-export interface Place { v?: Version; at?: string; t?: Tab; point?: string; answer?: string; /** The passage of the longer version at which that tab opens. */ from?: string }
+export interface Place { v?: Version; at?: string; t?: Tab; point?: string; answer?: string; /** The passage of the detailed version at which that tab opens. */ from?: string }

@@ -943,7 +943,7 @@ def DotPairAt {c : Config (oneVertex 2)} (ε : RootSign (oneVertex 2) stop)
       muCoeff η ħ ε A B C twoSwap left D = output a D ∧
       muCoeff η ħ ε A B C right twoSwap D = output b D
 
-/-- Example 8.5a of the longer version, for a given choice of orientation signs. Two
+/-- Example 8.5a of the detailed version, for a given choice of orientation signs. Two
 positions realize the two correction pairs with a common sign, and the dotted crossing
 fails the two-sided continuation test. The geometric assertion is not proved here. -/
 def DotPositions (ε : RootSign (oneVertex 2) stop) (c : Config (oneVertex 2)) : Prop :=

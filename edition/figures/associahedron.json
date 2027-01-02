@@ -1,35 +1,35 @@
 {
  "name": "associahedron",
- "alt": "Front and back views of a solid with six pentagonal and three square faces, each face labelled by a splitting of the points 1 to 6, beside the two types of degenerate disk.",
+ "alt": "Front and back views of a solid with six pentagonal faces and three square faces in heavy outline, each face labelled by a splitting of the points 1 to 6, beside the two types of degenerate disk.",
  "steps": [
   {
-   "text": "A generic disk in $\\mathcal M_{\\mathcal S_{6,0}}$ has six marked points on its boundary, and three parameters remain after automorphisms. The boundary of the space consists of disks that have split in two at a node, as in (c).",
+   "text": "Begin with (c). On the boundary of $\\mathcal M_{\\mathcal S_{6,0}}$ the disk has split in two at a node, the small square. Either two marked points separate from four, as above, or three from three, as below.",
    "light": [
-    "ink",
+    "disk",
     "mark"
    ]
   },
   {
-   "text": "The front square in (a) is the splitting $123|456$, the lower disk of (c). The two other squares are visible in (b), $345|612$ at the left and $234|561$ at the right.",
+   "text": "Find both types in (a). The heavy square in front is $123|456$, the lower disk of (c). The pentagon $12|3456$ at the upper right is the upper disk.",
    "light": [
     "ink"
    ]
   },
   {
-   "text": "Three pentagons, $12|3456$, $34|5612$ and $56|1234$, meet at the top vertex. The other three, $23|4561$, $45|6123$ and $61|2345$, meet at the bottom vertex. The map $k\\mapsto k+3$ exchanges the two groups.",
+   "text": "Turn the solid by $180^\\circ$ to get (b): the corners $L$ and $R$ change sides. Now the other two squares, $345|612$ and $234|561$, are visible, and the pentagons $34|5612$ and $61|2345$.",
    "light": [
     "ink"
    ]
   },
   {
-   "text": "Two faces share an edge when both nodes can occur on one disk. For example $12|3456$ and $45|6123$ meet in an edge, and $12|3456$ and $23|4561$ do not meet.",
+   "text": "Two faces share an edge when both splittings can occur on one disk. In (a) $12|3456$ and $45|6123$ meet in the edge that ends at $R$. The faces $12|3456$ and $23|4561$ do not meet.",
    "light": [
     "ink",
     "faint"
    ]
   },
   {
-   "text": "The figure identifies every boundary face of $\\mathcal M_{\\mathcal S_{6,0}}$ with a splitting. The images of $\\mathcal M_{\\mathcal S\\to\\mathcal D}$ and $\\mathcal M_{\\mathcal S_{(6,0)}\\to\\mathbb C^*_y}$ are then placed in it by matching their boundary degenerations with these faces.",
+   "text": "So every face has a name that can be read off from a degenerate disk. The next figure uses this: a surface in the associahedron is placed by the splittings on its boundary.",
    "light": [
     "ink"
    ]

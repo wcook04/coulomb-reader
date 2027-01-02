@@ -1,0 +1,42 @@
+/* The pentagon of Figure 12. The colours are the roles of the figure: the three Lagrangians, the tones of the disk, and `mark` for the
+   critical value, the turning points and the nodes. */
+.pg-picture { touch-action: manipulation; }
+.pg-region { fill: transparent; stroke: var(--fig-faint); stroke-width: 1; cursor: pointer; }
+.pg-region.is-on { fill: color-mix(in oklab, var(--fig-mark) 13%, transparent); }
+.pg-outline { fill: none; stroke-width: 2; stroke-linejoin: round; pointer-events: none; }
+.pg-side { stroke-width: 4.5; stroke-linecap: round; opacity: 0; pointer-events: none; }
+.pg-picture text { pointer-events: none; }
+.mo svg .pg-number { stroke: none; }
+.mo svg .pg-end.is-on { fill: var(--fig-mark); }
+
+.pg-piece { opacity: 0; transition: opacity 160ms var(--ease-out); }
+.pg-side.is-on { opacity: 1; }
+.pg-piece.is-on { opacity: 0.3; }
+.pg-way { stroke-width: 1.4; stroke-dasharray: 2.5 3.5; }
+.pg-edge { stroke-width: 2; stroke-linecap: round; }
+.pg-slit { stroke-width: 5.5; stroke-linecap: round; }
+.pg-none { stroke: none; }
+.mo svg .pg-on { stroke: none; }
+.mo svg .pg-name { fill: var(--fig-mark); font-size: 17px; opacity: 0; transition: opacity 120ms var(--ease-out); }
+.mo svg .pg-name.is-on { opacity: 1; }
+.mo svg .pg-lag { font-size: 17px; }
+.mo svg .pg-lag.f-lagone { fill: color-mix(in oklab, var(--fig-lagone) 80%, var(--ink)); }
+.mo svg .pg-lag.f-lagtwo { fill: color-mix(in oklab, var(--fig-lagtwo) 62%, var(--ink)); }
+.mo svg .pg-lag.f-lagthree { fill: color-mix(in oklab, var(--fig-lagthree) 80%, var(--ink)); }
+
+.pg .mo-knob * { touch-action: none; }
+/* The halo belongs to what can be dragged. */
+.pg-halo { opacity: 0.2; transition: opacity 120ms var(--ease-out); }
+.mo-knob:is(:hover, [data-held]) > .pg-halo { opacity: 0.38; }
+.pg-dot { stroke: var(--mo-ground); stroke-width: 1.5; }
+.pg-node { visibility: hidden; stroke: var(--mo-ground); stroke-width: 1.5; }
+.pg .is-off { visibility: hidden; pointer-events: none; }
+.pg .mo-knob.is-node:not(.is-off) > .pg-node { visibility: visible; }
+.pg .is-under > :is(.pg-dot, .pg-halo), .pg .is-node > .pg-dot, .pg-y.is-node > .mo-ring { visibility: hidden; }
+.pg-picture[data-pressed] .mo-knob:focus-visible .mo-reach { stroke: none; }
+
+.pg-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.9rem; margin-top: 0.6rem; }
+.pg-foot .mo-says { flex: 1; min-width: 0; margin-top: 0.25rem; text-wrap: pretty; }
+/* No height of its own, so that a line with a letter in it is as high as a line without one. */
+.pg-math { font-family: KaTeX_Main, var(--font-serif); line-height: 0; white-space: nowrap; }
+.pg-math sub { font-size: 0.72em; line-height: 0; }

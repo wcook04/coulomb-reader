@@ -1,0 +1,18 @@
+/* What the models share. The colours are the roles of edition/figures/figstyle.sty, from src/styles/figures.css: use var(--fig-lagone) and
+   so on, and never a colour of your own. Each model has its own file with a prefix of its own. */
+.mo { --mo-ground: var(--surface); width: 100%; min-width: 0; margin: 0; color: var(--ink); font-family: var(--font-sans); }
+.mo svg { display: block; overflow: visible; user-select: none; -webkit-user-select: none; }
+.mo svg text { fill: var(--ink); font-family: KaTeX_Main, var(--font-serif); font-size: 15px; paint-order: stroke; stroke: var(--mo-ground); stroke-width: 4px; stroke-linejoin: round; }
+.mo .mo-it { font-family: KaTeX_Math, var(--font-serif); font-style: italic; }
+.mo .mo-cal { font-family: KaTeX_Caligraphic, var(--font-serif); }
+.mo .mo-sub { font-size: 0.72em; }
+.mo-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.5rem; }
+.mo-play { flex: none; min-height: 2.25rem; }
+.mo-play svg { fill: currentColor; }
+.mo-says { margin-top: 0.5rem; font-size: 1.0625rem; line-height: 1.45; }
+/* A thing that can be dragged: a ring on the ground, 44 px to take hold of, with the page's focus colour. */
+.mo-knob { outline: none; cursor: grab; }
+.mo-knob[data-held] { cursor: grabbing; }
+.mo-reach { fill: transparent; }
+.mo-ring { fill: var(--mo-ground); stroke: var(--knob, var(--fig-mark)); stroke-width: 3; }
+.mo-knob:focus-visible .mo-reach { stroke: var(--lit); stroke-width: 2; }

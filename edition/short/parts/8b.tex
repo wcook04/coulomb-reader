@@ -1,7 +1,7 @@
 \subsection{KLRW relations from disk counts II: root divisor}\label{s: klrw from disk 2}
 
 \psg{8.3-1}
-We prove relations (f) and (g) of Figure~\ref{fig:KLRW} up to a sign, which Section 8.4 removes. The coefficient of $\hbar$ in each product of (f) counts double covers of a triangle that carry two maps $y$ and $u$. The double covers form a hexagon, and each map exists along a curve in it, so we count intersections of two curves (Figure~\ref{fig:2-cases}). Between the two products one end of each curve moves to another side, which changes the number by $\pm1$. The next lemma excludes all other terms by degree.
+We prove relations (f) and (g) of Figure~\ref{fig:KLRW} up to a sign, which Section 8.4 removes. The coefficient of $\hbar$ in each product of (f) counts double covers of a triangle that carry the maps $y$ and $u=\Phi_u$ of the cylindrical model. The double covers form a hexagon, and each map exists along a curve in it, so we count intersections of two curves (Figure~\ref{fig:2-cases}, at the end of the proof). Between the two products one end of each curve moves to another side, which changes the number by $\pm1$. The next lemma excludes all other terms by degree.
 
 \psg{8.3-2}
 \begin{xlemma}[Homogeneous elements of low degree]\label{l:little-room}
@@ -9,18 +9,18 @@ Assume transversality and gluing (Remark~\ref{rem:scope}(1)). Let $x\in HW(\tcal
 \begin{enumerate}
 \item If $x\in\fcal_k$ has $q$-degree less than $-k$, then $x=0$.
 \item Let $x\in\fcal_0$. At most one $w\in\pcal(c_1,c_2)$ with weights $0$ and without crossings of equal labels has the $q_i$-degrees of $x$. If there is none, or if $w$ has larger $q$-degree than $x$, then $x=0$. If both $q$-degrees are equal, $x=\beta\,w$ with $\beta\in\C[\hbar,\eta]$.
-\item Let two linear combinations of compositions of elementary diagrams, each with $m$ crossings of equal labels, agree in $\mathrm{KLRW}$ for $\hbar=0$. Then they differ in $HW$ by an element of $\fcal_{m-1}$, where $\fcal_{-1}=0$.
+\item If two linear combinations of chains of elementary diagrams, each with $m$ crossings of equal labels, agree in $\mathrm{KLRW}$ for $\hbar=0$, they differ in $HW$ by an element of $\fcal_{m-1}$, where $\fcal_{-1}=0$.
 \end{enumerate}
 \end{xlemma}
 
 \psg{8.3-3}
 \begin{proof}
-(1) By Corollary~\ref{c:GrHW}, $\mathrm{gr}_l\,HW$ is free on diagrams with $l$ crossings of equal labels. Only these crossings have negative $q$-degree, namely $-1$. (2) Strands $(i)$ that do not cross each other all shift the points $(i)$ by the same number of places, which the $q_i$-degree determines. Each dot adds $1$ to the $q$-degree. (3) is Corollary~\ref{stage 2: graded level}.
+(1) By Corollary~\ref{c:GrHW}, $\mathrm{gr}_l\,HW$ is free on diagrams with $l$ crossings of equal labels. Only these crossings have negative $q$-degree, $-1$, so $x=0$ in $\mathrm{gr}_k$, then in $\mathrm{gr}_{k-1}$, and so on. (2) Strands $(i)$ that do not cross each other all shift the points $(i)$ by the same number of positions, which the $q_i$-degree determines. So $x$ combines copies of $w$ with dots, each dot of $q$-degree $1$. (3) is Corollary~\ref{stage 2: graded level}.
 \end{proof}
 
 \psg{8.3-4}
 \begin{xproposition}[A dot and a crossing with the same label]\label{p:dot-crossing}
-Let $s$ be an elementary crossing of two strands $(i)$, and let $\mathrm{id}$ be the diagram without crossings obtained from $s$ by resolving its crossing. Let $t_1$ and $t_2$ be the vertical diagrams with one dot, at the left and at the right of the two places that $s$ exchanges. Assume transversality and gluing (Remark~\ref{rem:scope}(1)). There is a sign $\varepsilon(s)\in\{1,-1\}$ such that in $\acal$
+Let $s$ be an elementary crossing of two strands $(i)$, and let $\mathrm{id}$ be the diagram obtained from $s$ by resolving its crossing (the identity if $s\in\End(\tcal_c)$). Let $t_1$ and $t_2$ be the vertical diagrams, at either end of $s$, with one dot, respectively at the left and right of the two positions that $s$ exchanges. Assume transversality and gluing (Remark~\ref{rem:scope}(1)). There is a sign $\varepsilon(s)\in\{1,-1\}$ such that in $\acal$
 \begin{equation*}
 t_1\circ s-s\circ t_2=\varepsilon(s)\,\hbar\cdot\mathrm{id},\qquad s\circ t_1-t_2\circ s=\varepsilon(s)\,\hbar\cdot\mathrm{id}.
 \end{equation*}
@@ -29,7 +29,7 @@ t_1\circ s-s\circ t_2=\varepsilon(s)\,\hbar\cdot\mathrm{id},\qquad s\circ t_1-t_
 \psg{8.3-5}
 \begin{proof}
 \step{Two integers}
-The diagram $\mathrm{id}$ is invertible by Lemma~\ref{l:little-room}(3). Composing with its inverse, we \full[8.3-9]{may assume} that $s\in\End(\tcal_c)$, where $\mathrm{id}$ is the identity. Let $\tcal_1>\tcal_2>\tcal_3$ be versions of $\tcal_c$, wrapped far enough for the products $t_1\circ s$ and $s\circ t_2$. Both concatenations are the taut crossing $X$ with weight $1$ on the strand that ends on the left. Triangles that avoid the root divisor give $X$ with coefficient $1$ (Proposition~\ref{p:stage2, taut composition}).
+The diagram $\mathrm{id}$ is invertible by Lemma~\ref{l:little-room}(3). Composing with its inverse, we \full[8.3-9]{may assume} that $s\in\End(\tcal_c)$, where $\mathrm{id}$ is the identity. Let $\tcal_1>\tcal_2>\tcal_3$ be versions of $\tcal_c$, wrapped far enough for $t_1\circ s$ and $s\circ t_2$. Both concatenations are the taut crossing $X$ with weight $1$ on the strand that ends on the left. Triangles away from the root divisor give $X$ with coefficient $1$ (Proposition~\ref{p:stage2, taut composition}).
 
 \psg{8.3-6}
 Any other output has lost the crossing (Lemma~\ref{l:root-count}) and has degrees $0$ like $X$, so it is $\mathrm{id}$ by Lemma~\ref{l:little-room}(2). Its triangles meet the root divisor once and do \full[8.3-12]{not meet the matter divisor}, since no other crossing is lost. Hence
@@ -40,36 +40,39 @@ We show that $A-B=\pm1$.
 
 \psg{8.3-7}
 \step{Two strands}
-Only the strands of $s$ change places along $\d\D$, so the simple branch point $q$ of the covering lies on their component $\S$. This is a disk, as its Euler characteristic is $2\cdot1-1=1$. The other components are copies of $\D$ with one map each (Lemma~\ref{lm: obvious-disk-1}), so we omit other strands.
+Only the strands of $s$ change places along $\d\D$, so their component $\S$ of the covering contains the only ramification point $q$ of $\S\to\D$ (unrelated to the $q$-degree). As $\S$ has Euler characteristic $2\cdot1-1=1$, it is a disk. The other components are copies of $\D$ with one map each (Lemma~\ref{lm: obvious-disk-1}), so we omit them.
 
 \psg{8.3-8}
 For $p_1\in\tcal_1\cap\tcal_2$ and $p_2\in\tcal_2\cap\tcal_3$ let
 \begin{equation*}
 \mcal_{\S\to\D\times\C^*_y\times\P^1_u}(p_1,p_2;\mathrm{id})
 \end{equation*}
-be the space of double covers $\S\to\D$ and holomorphic maps $y$ and $u$ with these corners and boundary on the $\tcal_k$, where $u$ has a simple pole at $q$ and no other poles or zeros. Its signed count is $A$ for $(s,t_1)$ and $B$ for $(t_2,s)$. As $s,t_1,t_2,\mathrm{id}$ are robust, their classes do not depend on the wrapping. So $A-B$, the coefficient of $\hbar\cdot\mathrm{id}$ in $t_1\circ s-s\circ t_2$, is \full[8.3-48]{the same for all wrappings}, unlike $A$ and $B$, and we may choose the curves.
+be the space of double covers $\S\to\D$ with holomorphic maps $y,u$ that have these corners and boundary on the $\tcal_k$, where $u$ has a simple pole at $q$ and no other poles or zeros (Theorem~\ref{cylindrical model}). Its signed count is $A$ for $(s,t_1)$ and $B$ for $(t_2,s)$. As $s,t_1,t_2,\mathrm{id}$ are robust, their classes do not depend on the wrapping. So $A-B$, the coefficient of $\hbar\cdot\mathrm{id}$ in $t_1\circ s-s\circ t_2$, is \full[8.3-48]{the same for all wrappings}, and we may choose the curves.
 
 \psg{8.3-9}
 \step{The hexagon}
-The marked points of $\S$ are numbered counterclockwise, with $1,4$ over the corner $\zeta_{12}$ in $\tcal_1\cap\tcal_2$, $2,5$ over $\zeta_{23}$ and $3,6$ over $\zeta_{13}$. The cover is \full[8.3-19]{determined by the image} $z_0\in\D$ of $q$.
+We number the marked points of $\S$ counterclockwise, with $1,4$ over $\zeta_{12}$, $2,5$ over $\zeta_{23}$ and $3,6$ over $\zeta_{13}$ (Section 5.2). The cover is \full[8.3-19]{determined by the image} $z_0\in\D$ of $q$.
 
 \psg{8.3-10}
-If $z_0\to\zeta_{13}$, then $1,2$ come together, and so do $4,5$. Hence $\S$ splits into three disks joined at nodes $a$ and $b$, and $q$, $3$ and $6$ lie on the middle one. These limits form a side, called $(36)$ (Figure~\ref{fig:MSD}). Likewise $\zeta_{12}$ and $\zeta_{23}$ give $(14)$ and $(25)$. Listed by marked points and nodes in cyclic order, the disks are
+An automorphism of $\D$ moves $z_0$ to the center. If $z_0\to\zeta_{13}$, this automorphism brings $\zeta_{12},\zeta_{23}$ together, and above them $1,2$ and $4,5$. Hence $\S$ splits into three disks joined at nodes $a,b$, and $q,3,6$ lie on the middle one. These limits form a side of the hexagon, side $(36)$, named after the marked points on the middle disk (Figure~\ref{fig:MSD}). Likewise $\zeta_{12}$ and $\zeta_{23}$ give $(14)$ and $(25)$. Listed by marked points and nodes in cyclic order, the disks are
 \begin{equation*}
 (36):\ (12b),(3a6b),(a45);\qquad(14):\ (56b),(1a4b),(a23);\qquad(25):\ (61b),(2a5b),(a34).
 \end{equation*}
-If $z_0$ tends to the interior of an arc, $\S$ splits at $q$ into two disks. The compactification is therefore a hexagon with sides
+\cite[Figure 9]{Tian-Yuan} names these sides by the points that come together: $(12)(45),\ (23)(56),\ (34)(61)$. If $z_0$ tends to the interior of arc $k$, the side of $\D$ on $\tcal_k$, $\S$ splits at $q$ into two disks. So the compactification is a hexagon with cyclically ordered sides
 \begin{equation*}
-(14),\ (234q)(q561),\ (25),\ (345q)(q612),\ (36),\ (456q)(q123)
+(14),\ (234q)(q561)_{k=2},\ (25),\ (345q)(q612)_{k=3},\ (36),\ (456q)(q123)_{k=1}.
 \end{equation*}
-in cyclic order.
 
 \psg{8.3-11}
-The two curves of the next step have ends on $(36)$, and the order of these ends decides the count in Step 8. Their position is given by $\lambda\in(0,1)$, the limit of the harmonic measure of arc $1$, the side of $\D$ on $\tcal_1$, seen from $z_0$. This is its share of the circle after an automorphism of $\D$ has moved $z_0$ to the center. It increases toward $(14)$, because at that end of $(36)$ the point $z_0$ comes to lie on arc $1$.
+\begin{figure}\setcounter{figure}{12}
+\drawing{hexagon}
+\caption{The hexagon $\mathcal M_{\mathcal S\to\mathcal D}$: the disk $\mathcal D$ of positions of $z_0$, in mirror image, with its corners $\zeta_{12},\zeta_{23},\zeta_{13}$ cut off. Right: the double cover $\mathcal S$ for three positions. Colors mark arc $k$ on $\mathcal T_k$ and the sides of $\mathcal S$ above it. Brackets list the points and nodes on each component.}
+\label{fig:MSD}
+\end{figure}
 
 \psg{8.3-12}
 \step{Two curves}
-In the following diagram arrows forget data, squares are fiber products and numbers are \full[8.3-26]{real dimensions}:
+In this diagram arrows forget data, squares are fiber products and numbers are \full[8.3-26]{real dimensions}:
 \begin{equation*}
 \begin{tikzcd}[column sep=small]
  & \mcal_{\S\to\D\times\C^*_y\times\P^1_u}\ (0)\ar[ld]\ar[rd] & \\
@@ -78,99 +81,69 @@ In the following diagram arrows forget data, squares are fiber products and numb
  & \mcal_{\S}\ (5) &
 \end{tikzcd}
 \end{equation*}
-Disks in $\mcal_\S$ have six marked points on the boundary and one inside, so $\dim\mcal_\S=6+2-3=5$. The inner point is $q$ for double covers, the pole for $u$, and any point for $y$. Double covers have the two parameters of $z_0$. The maps $y$ and $u$ have one parameter for each corner with an angle greater than $\pi$ and two for each critical point inside. In Figures~\ref{fig:ts} and~\ref{fig:st} the maps $y$ have no such corner and one critical point. This gives two, and the inner point adds two. The maps $u$ have two critical points in Figure~\ref{fig:ts}, and one critical point and two such corners in Figure~\ref{fig:st}. This gives four. So each curve has dimension $2+4-5=1$, and their intersection has dimension $1+1-2=0$.
+Disks in $\mcal_\S$ have six boundary marked points and one inside, so $\dim\mcal_\S=6+2-3=5$. The inner point is $q$ for double covers, the pole for $u$, and any point for $y$. Double covers have the two parameters of $z_0$. Maps $y$ and $u$ have one for each corner with an angle greater than $\pi$, the length of a slit (Section~\ref{s:bigon-red}), and two for each critical point inside, its critical value. So $y$ has four, from one critical point and the free inner point, and $u$ has four, from two critical points (Figure~\ref{fig:ts}) or from one critical point and two such corners (Figure~\ref{fig:st}). Hence the curves have dimension $2+4-5=1$, and their intersection $1+1-2=0$.
 
 \psg{8.3-13}
-The proof does not use this paragraph, which illustrates the curve for $y$. Without the inner point, the curve is the fiber product of $\mcal_{\S_{6,0}\to\C^*_y}$ and $\mcal_{\S\to\D}$ over the associahedron $\mcal_{\S_{6,0}}$ (Figure~\ref{fig:associahedron}), the three-dimensional space of disks with six marked points. For $t_1\circ s$ the maps $y$ form a \full[8.3-43]{pentagon with six regions} (Figures~\ref{fig: embed to ms } and~\ref{fig:ms60tocy}). In region (1) a map has a critical value inside its image, and in the others the boundary of $\S$ turns back at two points. The pentagon meets the hexagon in the curve for $y$.
-
-\psg{8.3-14}
-\begin{figure}
-\drawing{associahedron}
-\caption{The associahedron $\mathcal M_{\mathcal S_{6,0}}$ (a) from the front and (b) from behind. Each face carries the splitting of the marked points on it: $2+4$ on the six pentagons and $3+3$ on the three squares. (c) The degenerate disks for two faces.}
-\label{fig:associahedron}
-\end{figure}
-
-\psg{8.3-15}
-\begin{figure}
-\drawing{slices}
-\caption{Two surfaces in the associahedron, drawn schematically: (a) the hexagon $\mathcal M_{\mathcal S\to\mathcal D}$, with three sides on edges of the associahedron; (b) the pentagon $\mathcal M_{\mathcal S_{6,0}\to\mathbb C^*_y}$ for $t_1\circ s$. Each side of the pentagon lies in the face whose splitting is written beside it.}
-\label{fig: embed to ms }
-\end{figure}
-
-\psg{8.3-16}
 Inside the hexagon
 \begin{equation*}
 \mcal_{\S\to\D\times\C^*_y\times\P^1_u}(p_1,p_2;\mathrm{id})=\mcal_{\S\to\D\times\C^*_y}(p_1,p_2;\mathrm{id})\cap\mcal_{\S\to\D\times\P^1_u}(p_1,p_2;\mathrm{id}).
 \end{equation*}
-For generic curves we assume transversality and gluing for both spaces and for their intersection (Remark~\ref{rem:scope}(1)). Then the ends of the two curves determine $A$ and $B$. The same method is used in \cite[Lemma 3.5]{Tian-Yuan}, without a pole.
+For generic curves we assume transversality and gluing for these spaces (Remark~\ref{rem:scope}(1)). Then the ends of the two curves determine $A,B$ (Step 8). The same method is used in \cite[Lemma 3.5]{Tian-Yuan}, without a pole.
 
-\psg{8.3-17}
+\psg{8.3-14}
+\begin{figure}
+\drawing{dot-crossing-one}
+\caption{The term $\hbar\cdot\mathrm{id}$ in $t_1\circ s$. (a) The diagrams. (b) The image of $\mathcal S$ in $\mathbb C^*_y$, (c) in $\mathbb C^*_u$, with $q$ at $u=\infty$. Darker areas are covered twice, in (c) the triangle at $1$ and $6$ three times. The numbers are the marked points of $\mathcal S$, arrows orient its boundary. Dashed sides are identified.}
+\label{fig:ts}
+\end{figure}
+
+\psg{8.3-15}
+\begin{figure}
+\drawing{dot-crossing-two}
+\caption{The term $\hbar\cdot\mathrm{id}$ in $s\circ t_2$, drawn as in Figure~\ref{fig:ts}. The points $1,2$ and $4,5$ have exchanged lines on $\mathcal T_2$. In (c) the angles at $3$ and $5$ exceed $\pi$.}
+\label{fig:st}
+\end{figure}
+
+\psg{8.3-16}
 \step{The ends for $y$}
-We find these ends in coordinates. Points of $\C^*_y$ are written as $(\phi,\rho)$ with $\phi=-\arg y$, increasing to the right in the figures, and $\rho=\log|y|$. Each $\tcal_k$ has a left and a right line (Figures~\ref{fig:ts} and~\ref{fig:st}):
+We write points of $\C^*_y$ as $(\phi,\rho)=(-\arg y,\log|y|)$, with $\phi$ increasing to the right in the figures. Each $\tcal_k$ has a left and a right line (Figures~\ref{fig:ts} and~\ref{fig:st}):
 \begin{equation*}
-\tcal_1:\ \phi=-M\rho,\ \ \phi=\phi_0-M\rho;\qquad\tcal_2:\ \phi=-\phi_2,\ \ \phi=\phi_0-\phi_2;\qquad\tcal_3:\ \phi=N\rho,\ \ \phi=\phi_0+N\rho,
+\tcal_1:\ \phi=-\mu_1\rho,\ \ \phi=\phi_0-\mu_1\rho;\qquad\tcal_2:\ \phi=-\phi_2,\ \ \phi=\phi_0-\phi_2;\qquad\tcal_3:\ \phi=\mu_3\rho,\ \ \phi=\phi_0+\mu_3\rho,
 \end{equation*}
-with $M,N>0$ and $0<\phi_0<\phi_2$. The left lines of $\tcal_1$ and $\tcal_3$ meet at $6=(0,0)$, their right lines at $3=(\phi_0,0)$. The points $1,2,4,5$ lie on $\tcal_2$. In $t_1\circ s$ the points $1,4$ belong to $s$ and $2,5$ to $t_1$. In $s\circ t_2$ they belong to $t_2$ and $s$. At points of $s$ a left line meets a right one, and at points of $t_1,t_2$ two left or two right lines meet. The boundary of $\S$ runs from $5$ to $6$ on $\tcal_3$ and from $6$ to $1$ on $\tcal_1$, so $5$ and $1$ lie on the left lines through $6$. This gives the table:
+with $\mu_1,\mu_3>0$ and $0<\phi_0<\phi_2$. The left lines of $\tcal_1$ and $\tcal_3$ meet at $6=(0,0)$, their right lines at $3=(\phi_0,0)$. The boundary of $\S$ runs from $5$ to $6$ on $\tcal_3$ and from $6$ to $1$ on $\tcal_1$, so $5,1$ lie on the left lines through $6$, and $2,4$ on the right lines through $3$. Points $1,4$ belong to the input $p_1$ and $2,5$ to $p_2$. At points of $s$ a left line meets a right one, at points of $t_1,t_2$ two left or two right lines meet:
 \begin{equation*}
 \begin{array}{l|cc}
 &t_1\circ s&s\circ t_2\\\hline
+\text{inputs }p_1,\,p_2&s,\,t_1&t_2,\,s\\
 \text{on }\phi=\phi_0-\phi_2&1,2&4,5\\
 \text{on }\phi=-\phi_2&4,5&1,2\\
 \text{weight }1\text{ (all others }0)&5&4
 \end{array}
 \end{equation*}
 
-\psg{8.3-18}
-\begin{figure}
-\drawing{double-covers}
-\caption{The space $\mathcal M_{\mathcal S_{6,0}\to\mathbb C^*_y}$ for $t_1\circ s$. (a) A disk from each of the regions (1) to (6). Filled marks are the critical value $y_0$ in (1) and the turning points of the boundary in the others ($a,b$ in (2)). (b) The pentagon with the disks on its boundary, which split at the open marks.}
-\label{fig:ms60tocy}
-\end{figure}
-
-\psg{8.3-19}
-\begin{figure}
-\drawing{hexagon}
-\caption{The hexagon $\mathcal M_{\mathcal S\to\mathcal D}$ of double covers with one branch point. Each side is labeled by the components of the degenerate disk $\mathcal S$, with nodes $a$ and $b$ or the node $q$. The degenerate disk is drawn for two of the sides; the diamond is the branch point $q$.}
-\label{fig:MSD}
-\end{figure}
-
-\psg{8.3-20}
-\begin{figure}
-\drawing{dot-crossing-one}
-\caption{The term $\hbar\cdot\mathrm{id}$ in $t_1\circ s$. (a) The diagrams. (b) The image of $\mathcal S$ in $\mathbb C^*_y$. (c) Its image in $\mathbb C^*_u$, which covers the end $u=\infty$ once. The numbers are the marked points of $\mathcal S$, and the arrows orient its boundary. Dashed sides are identified.}
-\label{fig:ts}
-\end{figure}
-
-\psg{8.3-21}
-\begin{figure}
-\drawing{dot-crossing-two}
-\caption{The term $\hbar\cdot\mathrm{id}$ in $s\circ t_2$, drawn as in Figure~\ref{fig:ts}. In (b) the points $1,2$ and $4,5$ have exchanged lines on $\mathcal T_2$.}
-\label{fig:st}
-\end{figure}
-
-\psg{8.3-22}
-Since $\log y$ is bounded, the maps $y$ have limits. Where $\S$ splits at $q$, and at the corners of the hexagon, $q$ joins two sides of $\S$ that lie on the two $y$-curves of one $\tcal_k$. These are disjoint, so the ends lie inside $(36)$, $(14)$ and $(25)$. There the middle component is a parallelogram, whose boundary must run counterclockwise, so up on the right.
+\psg{8.3-17}
+As $\log y$ \full[8.3-54]{is bounded}, the maps $y$ have limits. Where $\S$ splits at $q$, and at the corners of the hexagon, $q$ joins two sides of $\S$ that lie on the two $y$-curves of one $\tcal_k$. These curves are disjoint, so the ends lie inside the sides $(36),(14),(25)$. There the middle component is a parallelogram between lines of two $\tcal_k$, and its boundary must run counterclockwise, so up on the right.
 \begin{itemize}
-\item On $(36)$ the corners $3,a,6,b$ are the right, top, left and bottom one. Both products have an end here.
+\item On $(36)$ the corners $3,a,6,b$ are right, top, left and bottom. Both products have an end here.
 \item On $(14)$ the boundary runs up $\tcal_2$ from $1$ to $a$. So $1$ must lie on the right line $\phi=\phi_0-\phi_2$, as in $t_1\circ s$ only.
 \item On $(25)$ it runs up $\tcal_2$ from $a$ to $5$. So $5$ must lie on the right line, as in $s\circ t_2$ only.
 \end{itemize}
 
-\psg{8.3-23}
-Each counterclockwise parallelogram gives one end, $(36)_y$, $(14)_y$ or $(25)_y$. Its point $q$ is the \emph{center}, the fixed point of the automorphism that exchanges opposite corners. On $(36)$ only $\tcal_1$ and $\tcal_3$ enter, so $(36)_y$ is common to both products. If the slopes change only for $0\le\phi\le\phi_0$, it can be \full[8.3-58]{any point of $(36)$} and the other ends stay.
+\psg{8.3-18}
+Each counterclockwise parallelogram gives one end, $(36)_y,(14)_y$ or $(25)_y$, with $q$ at the fixed point of the automorphism that exchanges opposite corners. On $(36)$ only $\tcal_1,\tcal_3$ enter, so $(36)_y$ is common to both products. By changing slopes only for $0\le\phi\le\phi_0$ we can move it to \full[8.3-58]{any point of side $(36)$}, while the other ends stay.
 
-\psg{8.3-24}
+\psg{8.3-19}
 \begin{figure}
 \drawing{degenerations-one}
-\caption{Four ends for $t_1\circ s$, two for $y$ and two for $u$: (a) $(36)_y$, (b) $(14)_y$, (c) $(25)_u$, (d) $(36)_u$. From left to right: the degenerate disk $\mathcal S$, the image of its boundary, and the images of its three components. The middle component is a parallelogram in (a) and (b) and contains $u=\infty$ in (c) and (d).}
+\caption{Four ends for $t_1\circ s$: (a) $(36)_y$, (b) $(14)_y$, (c) $(36)_u$, (d) $(25)_u$. Left to right: the degenerate disk $\mathcal S$ with nodes $a,b$, the image of its boundary, the images of its components at different scales. The middle one is a parallelogram around $q$ in (a), (b) and contains $u=\infty$ in (c), (d). Framed components recur in Figure~\ref{fig:st-degen}.}
 \label{fig:ts-degen}
 \end{figure}
 
-\psg{8.3-25}
+\psg{8.3-20}
 \step{The ends for $u$}
-These ends lie inside $(36)$, $(14)$ and $(25)$. If $\S$ splits at $q$ into two disks, they are joined before the limit by \full[8.3-73]{a long strip near $u=\infty$}, a double cover of a half-disk with $q$ at its center. The curves are rays there, with arguments in $[0,\epsilon)$. In a strip of width $1$ the slope of the mean of $\log|u|$ is the change of $\arg u$ across it. As $q$ is a pole, this is within $\epsilon$ of $2\pi k$ before $q$ and of $2\pi(k-1)$ after it, with $k\in\Z$. The parts before and after $q$ are equally long and the mean is bounded at both ends, so the slopes are nearly opposite, which no $k$ allows. \full[8.3-69]{Similar arguments} exclude corners of the hexagon, nodes with $u=\infty$ and components with $u\equiv\infty$.
+These ends lie inside the sides $(36),(14),(25)$. If $\S$ splits at $q$ into two disks, they are joined before the limit by \full[8.3-73]{a long strip near $u=\infty$}, a double cover of a half-disk with $q$ at its center. There the curves are rays with arguments in $[0,\epsilon)$. In a strip of width $1$ the slope of the mean of $\log|u|$ is the change of $\arg u$ across it. Since $q$ is a pole, this slope is within $\epsilon$ of $2\pi k$ before $q$ and of $2\pi(k-1)$ after it, with $k\in\Z$. The parts before and after $q$ are equally long and the mean is bounded at both ends, so the two slopes add up to almost $0$. But $2\pi k+2\pi(k-1)$ is an odd multiple of $2\pi$. \full[8.3-69]{Similar arguments} exclude corners of the hexagon, nodes with $u=\infty$ and components with $u\equiv\infty$.
 
-\psg{8.3-26}
+\psg{8.3-21}
 Let $w_p$ be the weight of the point $p$. The pole lies on the middle component, so $u$ has no zeros or poles on the outer triangles. There the weight at $\tcal_1\cap\tcal_3$ is the sum of the two others:
 \begin{equation*}
 \begin{array}{lll}
@@ -188,73 +161,100 @@ Weights are $\ge0$, and $w_3=w_6=0$. Hence $w_5=1$ excludes $(14)$ for $t_1\circ
 \end{array}
 \end{equation*}
 
-\psg{8.3-27}
+\psg{8.3-22}
 \begin{figure}
 \drawing{degenerations-two}
-\caption{Four ends for $s\circ t_2$, arranged as in Figure~\ref{fig:ts-degen}: (a) $(36)_y$, (b) $(25)_y$, (c) $(36)_u$, (d) $(14)_u$. The middle components in (a) and (c) are those of the ends on $(36)$ for $t_1\circ s$.}
+\caption{Four ends for $s\circ t_2$, drawn as in Figure~\ref{fig:ts-degen}: (a) $(36)_y$, (b) $(25)_y$, (c) $(36)_u$, (d) $(14)_u$. The framed middle components, for the ends on $(36)$, are the same in both figures.}
 \label{fig:st-degen}
 \end{figure}
 
-\psg{8.3-28}
-\step{The ends for $u$ on $(36)$}
-Let $E$ be the set of these ends, the maps $u$ on $(3a6b)$ whose pole is the fixed point of the automorphism that exchanges opposite corners. We show that it has signed number $\pm1$. Only $\tcal_1$, $\tcal_3$, $w_a=1$ and $w_b=0$ enter, so $E$ is common to both products. We place the $u$-curves with $a$ and $b$ below $3$ and $6$, where $u=\infty$ is at the top (Figure~\ref{fig:cuts}(a)). As $u$ has one pole and no zeros, it is \full[8.3-82]{injective}. Its image is the region above the boundary curve, cut open along two segments: at $3$ and $6$, where the angles exceed $\pi$, the boundary can first run up along $\tcal_1$ or $\tcal_3$ and return.
+\psg{8.3-23}
+\step{The ends for $u$ on side $(36)$}
+Let $(36)_u$ be the set of these ends, the maps $u$ on $(3a6b)$ whose pole is the fixed point of the automorphism that exchanges opposite corners. We show that it has signed number $\pm1$. Only $\tcal_1,\tcal_3$ and $w_a=1,\ w_b=0$ enter, so $(36)_u$ is common to both products. Since $A-B$ does not depend on the wrapping (Step 2), we may place the $u$-curves with $a,b$ below $3,6$, with $u=\infty$ at the top (Figure~\ref{fig:cuts}(a)). As $u$ has one pole and no zeros, it is \full[8.3-82]{injective}. Its image is the region above the boundary curve, with two slits: at $3$ and $6$, where the angles exceed $\pi$, the boundary can first run up along $\tcal_1$ or $\tcal_3$ and return.
 
-\psg{8.3-29}
-Let $\ell_3$ be the length of the cut at $3$, negative if it lies on $\tcal_3$, and $\ell_6$ the same for $6$. These numbers determine $u$ and are free as long as the cuts do not cross. So they are coordinates on the space of maps $u$ on $(3a6b)$, a plane region (Figure~\ref{fig:cuts}(b)). Let $\omega_{3a}$ be the harmonic measure of the side from $3$ to $a$, seen from the pole, and likewise for the other sides. The pole is the fixed point exactly if opposite sides have equal measures, so $E$ is given by
+\psg{8.3-24}
+Let $\ell_3$ be the length of the slit at $3$, negative on $\tcal_3$, and $\ell_6$ the same for $6$. These numbers determine $u$ and are free while the slits do not cross, so they identify the space of maps $u$ on $(3a6b)$ with a plane region (Figure~\ref{fig:cuts}(b)). Let $\omega_{3a}$ be the harmonic measure of the side from $3$ to $a$ seen from the pole, its share of the circle when the pole is at the center, and likewise for the other sides. The pole is the fixed point exactly if opposite sides have equal measures, so $(36)_u$ is given by
 \begin{equation*}
-F=(\omega_{3a}-\omega_{6b},\ \omega_{b3}-\omega_{a6})=0 .
+\Omega=(\omega_{3a}-\omega_{6b},\ \omega_{b3}-\omega_{a6})=0 .
 \end{equation*}
-The signed number of zeros of $F$ is the number of turns of $F$ around $0$ along a large curve near the boundary of the region, where a cut is very long or the cuts almost meet.
+The signed number of zeros of $\Omega$ is the number of its turns around $0$ along a curve near the boundary of the region, where a slit is very long or the slits almost meet.
 
-\psg{8.3-30}
+\psg{8.3-25}
 \begin{xfigure}
 \drawing{cuts}
-\caption{The cuts in Step 7. (a) The image of $u$ and the possible cuts at $3$ and $6$. (b) The region of the signed lengths $\ell_3,\ell_6$, with the cuts at its numbered corners. (c) The path of $F$ along its boundary.}
+\caption{The slits in Step 7. (a) The image of $u$ and slits at $3,6$ along $\mathcal T_1$ $(+)$ or $\mathcal T_3$ $(-)$. (b) The region of the signed lengths $\ell_3,\ell_6$, with the slits at its corners I to IV (beyond IV they would cross). (c) The path of $\Omega$ along its boundary, constant on sides. I and III pass closer to $0$ than drawn.}
 \label{fig:cuts}
 \end{xfigure}
 
-\psg{8.3-31}
-The sides $(3a)$ and $(6b)$ lie on $\tcal_1$, and $(b3)$ and $(a6)$ on $\tcal_3$. A cut is part of the side next to it on the same Lagrangian. If one cut alone becomes infinitely long, the measure of its side tends to $1$, which gives the four values of $F$ in Figure~\ref{fig:cuts}(b). At the corners $1$ to $3$ of the region both cuts are long. As $w_b=0$, $w_a=1$ and all rays have arguments in $[0,\epsilon)$, they bound a narrow sector above $b$ and one of almost a full turn above $a$.
+\psg{8.3-26}
+A slit on $\tcal_1$ is part of the side $(3a)$ or $(6b)$, and one on $\tcal_3$ part of $(b3)$ or $(a6)$. If one slit alone becomes infinitely long, the measure of this side tends to $1$, which gives the four values of $\Omega$ in Figure~\ref{fig:cuts}(b). At corners I to III of the region both slits are long. As $w_b=0,\ w_a=1$ and all rays have arguments in $[0,\epsilon)$, the slits bound a narrow sector above $b$ and a wide one above $a$. The measure at the bottom of a sector decays with its depth, faster in the narrow one.
 
-\psg{8.3-32}
+\psg{8.3-27}
 \begin{itemize}
-\item At corner $1$ both cuts lie on $\tcal_1$. The narrow sector ends at $(b3)$ and the wide one at $(a6)$. So $\omega_{b3}$ is \full[8.3-85]{much smaller} than $\omega_{a6}$ where $\omega_{3a}=\omega_{6b}$, and $F$ passes below $0$.
-\item At corner $2$ the cuts are part of $(b3)$ and $(6b)$, which have almost all the measure. So $F$ stays in the second quadrant.
-\item At corner $3$ both cuts lie on $\tcal_3$. The narrow sector ends at $(6b)$ and the wide one at $(3a)$, so $F$ passes to the right of $0$.
-\item At corner $4$ the cuts meet and separate $6$, $b$ and $3$ from the pole. So $F=(\omega_{3a},-\omega_{a6})$ stays in the fourth quadrant.
+\item At I both slits lie on $\tcal_1$. The narrow sector ends at $(b3)$, the wide one at $(a6)$. So $\omega_{b3}$ is \full[8.3-85]{much smaller} than $\omega_{a6}$ where $\omega_{3a}=\omega_{6b}$, and $\Omega$ passes below $0$.
+\item At II the slits are part of $(b3)$ and $(6b)$, which have almost all the measure, so $\Omega$ stays in the second quadrant.
+\item At III both slits lie on $\tcal_3$. The narrow sector ends at $(6b)$, the wide one at $(3a)$, so $\Omega$ passes to the right of $0$.
+\item At IV the slits meet and separate $6,b,3$ from the pole. So $\Omega=(\omega_{3a},-\omega_{a6})$ stays in the fourth quadrant.
 \end{itemize}
-So $F$ turns by $-\pi-\frac\pi2-\pi+\frac\pi2=-2\pi$ (Figure~\ref{fig:cuts}(c)), and $E$ has \full[8.3-86]{signed number} $\pm1$.
+Therefore $\Omega$ turns by $-\pi-\frac\pi2-\pi+\frac\pi2=-2\pi$ (Figure~\ref{fig:cuts}(c)), and $(36)_u$ has \full[8.3-86]{signed number} $\pm1$.
 
-\psg{8.3-33}
+\psg{8.3-28}
 \step{Comparison}
-Apart from circles, which do not contribute, the curve for $y$ is an arc. We may take it without self-crossings, so it cuts the hexagon into two parts. The curve for $u$ leaves a part only by crossing the arc. So up to sign the intersection number is the signed number of ends for $u$ on the boundary of either part.
+The curve for $y$ has two ends, so it is an arc, apart from circles, which do not contribute. As only its ends matter, we may take it embedded, and it cuts the hexagon into two parts. The curve for $u$ leaves a part only by crossing the arc. So up to sign the intersection number is the signed number of ends for $u$ on the boundary of the hexagon in either part.
 
-\psg{8.3-34}
-By Steps 2 and 5 we can choose $\lambda$ larger at $(36)_y$ than on $E$, which is drawn as one point $(36)_u$ in Figure~\ref{fig:2-cases}(a).
+\psg{8.3-29}
+We order the points of side $(36)$ by $\lambda\in(0,1)$, the limit for $z_0\to\zeta_{13}$ of the harmonic measure of arc $1$, seen from $z_0$. Here $\lambda$ increases toward $(14)$, since at that end $z_0$ comes to lie on arc $1$.
+
+\psg{8.3-30}
+As $A-B$ does not depend on the curves (Step 2) and $(36)_y$ can be any point of side $(36)$ (Step 5), we choose $\lambda$ larger at $(36)_y$ than on $(36)_u$ (Figure~\ref{fig:2-cases}(a), where $(36)_u$ is one point).
 \begin{itemize}
-\item For $t_1\circ s$ follow the boundary from $(36)_y$ to $(14)_y$ with $\lambda$ increasing. We pass the rest of $(36)$, the side $(456q)(q123)$ and a part of $(14)$, and no end for $u$. So $A=0$.
-\item For $s\circ t_2$ follow it from $(36)_y$ to $(25)_y$ with $\lambda$ decreasing. We pass $E$, the side $(345q)(q612)$ and a part of $(25)$, where no end for $u$ lies. So $B=\pm1$.
+\item For $t_1\circ s$ the boundary from $(36)_y$ to $(14)_y$, with $\lambda$ increasing, meets neither $(36)_u$ nor $(25)$, so it contains no end for $u$, and $A=0$.
+\item For $s\circ t_2$ the boundary from $(36)_y$ to $(25)_y$, with $\lambda$ decreasing, contains $(36)_u$ and does not meet $(14)$, so $B=\pm1$.
 \end{itemize}
-Hence $\varepsilon(s):=A-B=\pm1$. If $\lambda$ is smaller at $(36)_y$ than on $E$, the same argument gives $A=\pm1$ and $B=0$ (Figure~\ref{fig:2-cases}(b)).
+Hence $\varepsilon(s):=A-B=\pm1$. For the other order the same argument gives $A=\pm1$ and $B=0$ (Figure~\ref{fig:2-cases}(b)).
 
-\psg{8.3-35}
+\psg{8.3-31}
 \begin{figure}
 \drawing{two-cases}
-\caption{The curves in the hexagon for $y$ (solid) and for $u$ (dashed), in red for $t_1\circ s$ and in blue for $s\circ t_2$. Only the order of their ends has a meaning. The circle marks the counted intersection: (a) $A=0$, $B=\pm1$; (b) $A=\pm1$, $B=0$.}
+\caption{The curves in the hexagon for $y$ (solid) and $u$ (dashed), violet for $s\circ t_2$ and the others for $t_1\circ s$. Only the order of their ends on side $(36)$ along $\lambda$ has a meaning. The circle marks the counted intersection: (a) $A=0$, $B=\pm1$; (b) $A=\pm1$, $B=0$.}
 \label{fig:2-cases}
 \end{figure}
 
-\psg{8.3-36}
+\psg{8.3-32}
 \step{The second equation}
-By (a) and (g) for $\hbar=0$ and Lemma~\ref{l:little-room}(3), $s\circ s\in\fcal_1$ and $s\circ t_1-t_2\circ s\in\fcal_0$. The first has $q$-degree $-2$ and the second has all degrees $0$, so by Lemma~\ref{l:little-room}(1) and~(2) they are $0$ and $\beta\cdot\mathrm{id}$ with $\beta\in\C[\hbar,\eta]$. Composing the second and the first equation with $s$ gives
+By (a) and (g) for $\hbar=0$ and Lemma~\ref{l:little-room}(3), $s\circ s\in\fcal_1$ and $s\circ t_1-t_2\circ s\in\fcal_0$. The first has $q$-degree $-2$ and the second has all degrees $0$, so by Lemma~\ref{l:little-room}(1) and~(2) they are $0$ and $\beta\cdot\mathrm{id}$. Composing $s\circ t_1-t_2\circ s=\beta\cdot\mathrm{id}$ and the first equation of the proposition with $s$ gives
 \begin{equation*}
 \begin{aligned}
 \beta\,s&=(s\circ t_1-t_2\circ s)\circ s=s\circ t_1\circ s,\\
 \varepsilon(s)\,\hbar\,s&=s\circ(t_1\circ s-s\circ t_2)=s\circ t_1\circ s.
 \end{aligned}
 \end{equation*}
-Since $HW(\tcal_c,\tcal_c)$ is free and $s\ne0$, $\beta=\varepsilon(s)\,\hbar$.
+As $HW(\tcal_c,\tcal_c)$ is free and $s\ne0$, $\beta=\varepsilon(s)\,\hbar$.
 \end{proof}
+
+\psg{8.3-33}
+\textbf{The curve for $y$.} Without the inner point, this curve is the fiber product of $\mcal_{\S_{6,0}\to\C^*_y}$ and $\mcal_{\S\to\D}$ over the associahedron $\mcal_{\S_{6,0}}$ (Figure~\ref{fig:associahedron}), the three-dimensional space of disks with six marked points. For $t_1\circ s$ the maps $y$ form a \full[8.3-43]{pentagon with six regions} (Figures~\ref{fig: embed to ms } and~\ref{fig:ms60tocy}), which meets the hexagon in this curve.
+
+\psg{8.3-34}
+\begin{figure}\setcounter{figure}{9}
+\drawing{associahedron}
+\caption{The associahedron $\mathcal M_{\mathcal S_{6,0}}$ (a) from the front and (b) from behind, with the same corners $L,R$. Each face carries its splitting of the marked points: $2+4$ on the six pentagons and $3+3$ on the three squares (heavy). (c) The degenerate disks for two faces, with the node as a square.}
+\label{fig:associahedron}
+\end{figure}
+
+\psg{8.3-35}
+\begin{figure}
+\drawing{slices}
+\caption{Two surfaces in the associahedron, drawn schematically: (a) the hexagon $\mathcal M_{\mathcal S\to\mathcal D}$, with three sides on edges of the associahedron; (b) the pentagon $\mathcal M_{\mathcal S_{6,0}\to\mathbb C^*_y}$ for $t_1\circ s$, each side in the face whose splitting is written beside it. They meet in the curve for $y$.}
+\label{fig: embed to ms }
+\end{figure}
+
+\psg{8.3-36}
+\begin{figure}
+\drawing{double-covers}
+\caption{The space $\mathcal M_{\mathcal S_{6,0}\to\mathbb C^*_y}$ for $t_1\circ s$. (a) A disk from each region, covering the darker triangle twice. Marks are the critical value $y_0$ in (1) and turning points of the boundary in the others; thick lines are passed more than once. (b) The pentagon with the disks at the middles of its sides, split at the squares. The curve for $y$ ends at $(36)_y,(14)_y$.}
+\label{fig:ms60tocy}
+\end{figure}
 
 \subsection{Proof of Main theorem \ref{main theorem}}
 
@@ -269,22 +269,22 @@ Let $\psi:\mathrm{FreeElem}\to\acal$ be the $\C[\hbar,\eta]$-linear functor with
 with $\varepsilon(D)$ as in Proposition~\ref{p:dot-crossing}. We check the relations (1) to (4) of Definition~\ref{def:relation-list}, first for the classes $[D]$. Let $m$ be the number of crossings of equal labels on each side of a relation, without its terms with $\hbar$.
 
 \psg{8.4-2}
-\step{Relations (2) and (3)}
-For $m=0$ the two sides agree by Lemma~\ref{l:little-room}(3). This covers (b) and (c) of Figure~\ref{fig:KLRW} and item (3). In (a) the product lies in $\fcal_1$ and has $q$-degree $-2$, so it is $0$ by Lemma~\ref{l:little-room}(1). Proposition~\ref{p:dot-crossing}, multiplied by $\varepsilon(s)$, gives (f) and (g) for $\psi$.
+\step{Relations (a) to (c), (f), (g) and moves of two strands}
+For $m=0$ the two sides agree by Lemma~\ref{l:little-room}(3). This covers (b), (c) and item (3). In (a) the product lies in $\fcal_1$ and has $q$-degree $-2$, so it is $0$ by Lemma~\ref{l:little-room}(1). Proposition~\ref{p:dot-crossing}, multiplied by $\varepsilon(s)$, gives (f) and (g) for $\psi$.
 
 \psg{8.4-3}
-\step{Relations (1) and (4)}
-For $m>0$ the two sides differ by some $x\in\fcal_{m-1}$. By Lemma~\ref{l:little-room}(1), $x=0$ if its $q$-degree is less than $-(m-1)$. This degree is $-m$, plus $1$ for each dot and $\frac12$ for each other crossing of interacting strands. So $x=0$ unless these contributions add up to at least $1$. A relation (1) has at most two elementary diagrams on each side and a relation (4) three crossings. So two cases remain, both with $m=1$ and $q$-degree $0$: a dot $t$ on a third strand passes $s$, or a third strand crosses two strands $(i)$ and interacts with them.
+\step{Isotopies and triple-point moves}
+For $m>0$ the two sides differ by some $x\in\fcal_{m-1}$. Its $q$-degree is $-m$, plus $1$ for each dot and $\frac12$ for each other crossing of interacting strands. By Lemma~\ref{l:little-room}(1), $x=0$ unless these contributions add up to at least $1$. In the isotopies (1) only one elementary diagram besides a crossing $s$ of equal labels can contribute, and only a dot contributes $1$. In the moves (4) the two crossings besides $s$ must both contribute $\frac12$. So two cases remain, both with $m=1$ and $q$-degree $0$: a dot $t_3$ on a third strand passes $s$, or a third strand crosses two strands $(i)$ and interacts with them.
 
 \psg{8.4-4}
-In the first case $t\circ s-s\circ t=\beta\cdot\mathrm{id}$ by Lemma~\ref{l:little-room}(2), where again $s\in\End(\tcal_c)$. Since $s\circ s=0$, composing with $s$ on either side gives $s\circ t\circ s=\beta\,s=-s\circ t\circ s$, so $\beta=0$. In the second case the third strand passes from one side of the strands $(i)$ to the other. The diagram $w$ of Lemma~\ref{l:little-room}(2) then has both its crossings with them, so $w$ has $q$-degree $1$. Since $x$ has $q$-degree $0$, $x=0$.
+In the first case $t_3\circ s-s\circ t_3=\beta\cdot\mathrm{id}$ by Lemma~\ref{l:little-room}(2), where again $s\in\End(\tcal_c)$. Since $s\circ s=0$, composing with $s$ on either side gives $s\circ t_3\circ s=\beta\,s=-s\circ t_3\circ s$, so $\beta=0$. In the second case the third strand passes from one side of the strands $(i)$ to the other, as (d) and (e) are excluded. The diagram $w$ of Lemma~\ref{l:little-room}(2) then contains both crossings of this strand and has a larger $q$-degree than $x$, namely $1$, so $x=0$.
 
 \psg{8.4-5}
 \step{The signs}
-Under $\psi$ each side of (1) and (4) is multiplied by the signs $\varepsilon$ of its crossings of equal labels, and we show that these products agree. Let $s,s'$ be the crossings of the same two strands $(i)$ in a relation $R=R'$, and $R_0,R_0'$ its sides with $s,s'$ resolved. If a dot on one of these two strands passes the other strands freely, moving it through both sides gives $\pm\varepsilon(s)\,\hbar R_0=\pm\varepsilon(s')\,\hbar R_0'$ with the same sign $\pm$. By the free moves \full[8.3-98]{$R_0=R_0'\ne0$}, so $\varepsilon(s)=\varepsilon(s')$.
+Under $\psi$ each side of relations (1) and (4) is multiplied by the signs $\varepsilon$ of its crossings of equal labels. We show that these products agree. Let $s,s'$ be the crossings of the same two strands $(i)$ in a relation $R=R'$, and $R_0,R_0'$ its sides with $s,s'$ resolved. If no third strand $(i)$ crosses these two, we move a dot on one of them from the top of $R$ and $R'$ to the bottom. By Proposition~\ref{p:dot-crossing} and relations (1) and (3) this adds only a term with $s$ or $s'$ resolved, so $\pm\varepsilon(s)\,\hbar R_0=\pm\varepsilon(s')\,\hbar R_0'$ with the same sign $\pm$. By the relations already proved \full[8.3-98]{$R_0=R_0'\ne0$}, so $\varepsilon(s)=\varepsilon(s')$.
 
 \psg{8.4-6}
-Now let three strands $A,B,C$ with the label $(i)$ end at the places $1,2,3$ and cross pairwise. The relation is $s_1s_2s_1=s_2s_1s_2$, where $s_k$ is the crossing at the places $k,k+1$. We move a dot down along $A$. At the crossings with $B$ and with $C$ it leaves a term without this crossing. The term without the crossing of $A$ and $C$ contains $s_ks_k=0$. The other term is $\pm\hbar\,s_2s_1$ on both sides of the relation, with the sign of the crossing of $A$ and $B$. The two signs therefore agree. A dot on $C$ shows this for the crossing of $B$ and $C$, and \full[8.3-100]{a dot on $C$ in the two products $s_2s_1$} then shows it for the crossing of $A$ and $C$.
+Now let three strands $A,B,C$ with the label $(i)$ end at positions $1,2,3$ and cross pairwise. The relation is $\tau_1\tau_2\tau_1=\tau_2\tau_1\tau_2$, where $\tau_k$ crosses the strands in positions $k,k+1$. We show that the crossing of each pair has the same sign on both sides. Moving a dot down along $A$ gives two correction terms. The one without the crossing $AC$ contains $\tau_k\tau_k=0$. The one without $AB$ is $\pm\hbar\,\tau_2\tau_1$ on both sides, with the sign of $AB$, so the two signs agree. A dot on $C$ shows this for $BC$, and \full[8.3-100]{a dot on $C$ in the two products $\tau_2\tau_1$} then shows it for $AC$.
 
 \psg{8.4-7}
 \step{The braid relations}

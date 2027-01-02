@@ -1,42 +1,147 @@
 {
  "name": "degenerations-one",
- "alt": "Four rows, one for each of the cases (36) and (14) on the y cylinder and (25) and (36) on the u cylinder, each showing a chain of three disks, the image of its boundary on three pairs of Lagrangians, and the two triangles and the middle region into which the image breaks.",
+ "alt": "Four rows, for the ends (36) and (14) on the y cylinder and (36) and (25) on the u cylinder. Each row shows a chain of three disks, the image of its boundary on three pairs of Lagrangians, and the images of the three disks. The outer two are triangles. The middle one is a parallelogram with q at its center in the upper two rows, and a region that contains u = infinity in the lower two.",
  "steps": [
   {
-   "text": "The squares are the nodes $a$ and $b$. At each end of a family the disk with corners $1,\\dots,6$ breaks into a chain of three disks. The outer two carry two numbered points each, and the middle one carries the two points in the name of the case together with the branch point $q$.",
+   "text": "Begin with the chains on the left. The disk with corners $1,\\dots,6$ has split at the nodes $a$ and $b$ into three disks. The middle one carries $q$ and the two points that name the end, for example $3$ and $6$.",
    "light": [
-    "mark"
+    "mark",
+    "ink"
    ]
   },
   {
-   "text": "In (a) the node $a$ is an intersection of the lines through $3,4$ and through $5,6$, and $b$ of the lines through $2,3$ and through $6,1$. The middle disk $(3a6b)$ is a quadrilateral with all four corners on $\\mathcal T_1\\cap\\mathcal T_3$. Its modulus fixes the position of $(36)_y$ on the side $(36)$ of the hexagon in Figure 13.",
+   "text": "The color of an arc tells on which $\\mathcal T_k$ it lies. In (a) the four arcs of the middle disk lie on $\\mathcal T_1$ and $\\mathcal T_3$ alternately. The second column shows all arcs as one closed curve, which passes twice through $a$ and through $b$.",
    "light": [
-    "mark",
     "lagone",
+    "lagtwo",
     "lagthree"
    ]
   },
   {
-   "text": "In (b) both nodes lie on $\\mathcal T_1\\cap\\mathcal T_2$, and the middle disk is the quadrilateral $(1a4b)$. This is the other end $(14)_y$ of the one-parameter family of maps to $\\mathcal D\\times\\mathbb C^*_y$.",
+   "text": "In (a) and (b) the image of the middle disk is a parallelogram, and its boundary runs counterclockwise. The point $q$ is the center, the fixed point of the symmetry that exchanges opposite corners.",
    "light": [
     "mark",
-    "lagone",
-    "lagtwo"
+    "disk"
    ]
   },
   {
-   "text": "In (c) and (d) the middle disk covers the end $u=\\infty$. It has two corners with interior angle greater than $\\pi$, at $2$ and $b$ in (c) and at $3$ and $6$ in (d). The boundary can be cut further at these corners, and this freedom is used to place $q$ over $u=\\infty$.",
+   "text": "In (c) and (d) the image of the middle disk contains $u=\\infty$, the image of $q$. Two of its angles exceed $\\pi$, at $3,6$ in (c) and at $2,b$ in (d). The slits there give $u$ its two parameters.",
    "light": [
-    "disk",
-    "diskedge"
+    "mark",
+    "disk"
    ]
   },
   {
-   "text": "The figure gives the ends of both families for $t_1\\circ s$: the family for $y$ ends on the sides $(36)$ and $(14)$ of the hexagon, and the family for $u$ on the sides $(36)$ and $(25)$. The order of $(36)_y$ and $(36)_u$ on their common side then decides whether the intersection number of the two curves is $0$ or $\\pm1$.",
+   "text": "For $t_1\\circ s$ the maps $y$ end on the sides $(36)$ and $(14)$ of the hexagon, the maps $u$ on $(36)$ and $(25)$. Only $(36)$, framed here, has ends of both. Their order there decides the intersection number.",
    "light": [
     "ink",
-    "mark"
+    "faint"
    ]
   }
- ]
+ ],
+ "live": {
+  "name": "the boundary of $\\mathcal S$",
+  "closed": true,
+  "sheets": 2,
+  "stops": [
+   {
+    "n": "1",
+    "say": "the marked point $1$"
+   },
+   {
+    "n": "",
+    "say": "$\\mathcal T_2$, between $1$ and $2$"
+   },
+   {
+    "n": "2",
+    "say": "the marked point $2$"
+   },
+   {
+    "n": "",
+    "say": "$\\mathcal T_3$, between $2$ and $3$"
+   },
+   {
+    "n": "3",
+    "say": "the marked point $3$"
+   },
+   {
+    "n": "",
+    "say": "$\\mathcal T_1$, between $3$ and $4$"
+   },
+   {
+    "n": "4",
+    "say": "the marked point $4$"
+   },
+   {
+    "n": "",
+    "say": "$\\mathcal T_2$, between $4$ and $5$"
+   },
+   {
+    "n": "5",
+    "say": "the marked point $5$"
+   },
+   {
+    "n": "",
+    "say": "$\\mathcal T_3$, between $5$ and $6$"
+   },
+   {
+    "n": "6",
+    "say": "the marked point $6$"
+   },
+   {
+    "n": "",
+    "say": "$\\mathcal T_1$, between $6$ and $1$"
+   }
+  ],
+  "sides": [
+   {
+    "role": "lagtwo",
+    "say": "$\\mathcal T_2$, from $1$ to $2$"
+   },
+   {
+    "role": "lagtwo",
+    "say": "$\\mathcal T_2$, from $1$ to $2$"
+   },
+   {
+    "role": "lagthree",
+    "say": "$\\mathcal T_3$, from $2$ to $3$"
+   },
+   {
+    "role": "lagthree",
+    "say": "$\\mathcal T_3$, from $2$ to $3$"
+   },
+   {
+    "role": "lagone",
+    "say": "$\\mathcal T_1$, from $3$ to $4$"
+   },
+   {
+    "role": "lagone",
+    "say": "$\\mathcal T_1$, from $3$ to $4$"
+   },
+   {
+    "role": "lagtwo",
+    "say": "$\\mathcal T_2$, from $4$ to $5$"
+   },
+   {
+    "role": "lagtwo",
+    "say": "$\\mathcal T_2$, from $4$ to $5$"
+   },
+   {
+    "role": "lagthree",
+    "say": "$\\mathcal T_3$, from $5$ to $6$"
+   },
+   {
+    "role": "lagthree",
+    "say": "$\\mathcal T_3$, from $5$ to $6$"
+   },
+   {
+    "role": "lagone",
+    "say": "$\\mathcal T_1$, from $6$ to $1$"
+   },
+   {
+    "role": "lagone",
+    "say": "$\\mathcal T_1$, from $6$ to $1$"
+   }
+  ]
+ }
 }

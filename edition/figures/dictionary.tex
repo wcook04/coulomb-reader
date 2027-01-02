@@ -1,94 +1,134 @@
 % Not in the paper. The four entries of the dictionary between strand diagrams and (C*_y, C*_u); main.tex:717-757, 1837-1841,
-% 1999-2017, 2083-2107. x = -arg/(2 pi) in turns, h = log|y| or log|u|. All cylinders have the same scale.
+% 1999-2017, 2083-2107. x = -arg/(2 pi) in turns, h = log|y| or log|u|, with |a| = 1, so the circle |y| = |a| is h = 0.
+% All cylinders have the same scale, and the strands have the horizontal scale of the cylinders: one turn is 3 cm.
 \documentclass[tikz,border=3pt]{standalone}
 \usepackage{figstyle}
 \newcommand\Tw[1]{\mathcal T^{w}_{#1}}
-\newcommand\both[1]{\draw[ink, {Stealth[length=6pt, width=5pt, inset=1.2pt]}-{Stealth[length=6pt, width=5pt, inset=1.2pt]}] (1.75,#1) -- (2.55,#1);}
+% the double arrow between a diagram and its cylinder, at the height of the middle of the row
+\newcommand\both[1]{\draw[ink, {Stealth[length=5pt, width=4.4pt, inset=1pt]}-{Stealth[length=5pt, width=4.4pt, inset=1pt]}] #1 ++(-0.28,0) -- ++(0.56,0);}
+% \cyl{L}{u}: \flatcyl on -H < h < H, with the arrowheads of the two sides above the middle, where the circle |y| = |a| ends
+\def\H{1.6}
+\def\c{0.16667}% positions of the strands in (b) and (c), 0.5 cm from a
+\newcommand\cyl[2]{\flatset{#1}{-\H}{\H}%
+  \draw[outline] (#1,-\H) -- (#1+1,-\H) (#1,\H) -- (#1+1,\H);
+  \foreach \e in {0,1} \draw[hidden, postaction={decorate}, decoration={markings,
+    mark=at position 0.79 with {\arrow[faint, solid, line width=0.7pt]{Stealth[length=6.5pt, width=6pt, inset=0pt]}}}]
+    (#1+\e,-\H) -- (#1+\e,\H);
+  \flatends{#2}}
+\newcommand\circleofa{\draw[guide] (\fcL,0) -- (\fcL+1,0); \node[tag, text=faint, inner sep=4pt, anchor=east] at (\fcL,0) {$|y|=|a|$};}
 \begin{document}
 \begin{tikzpicture}
-% every cylinder: one turn 3.4 cm, -1.6 < h < 1.6 with 0.7 cm for one unit of h
-\tikzset{cyl/.style={flat, x=3.4cm, y=0.7cm}}
+\tikzset{cyl/.style={flat, x=3cm, y=0.7cm},
+  end name/.style={anchor=base, inner sep=0pt, yshift=6pt}, end name below/.style={anchor=base, inner sep=0pt, yshift=-11pt},% names on one line, whatever their indices
+  down/.style={out=-90, in=90}, way/.style={line width=2pt}, rest/.style={line width=0.8pt}}% the part of a Lagrangian that is followed, and the rest of it
+\def\XY{3.3}% left side of the cylinders in the left half
+\def\XX{7.85}% middle of the strand diagram in the right half
+\def\XU{10.8}% left side of the cylinders in the right half
+\def\Xl{-1.55}% panel letters
 % --------------------------------------------------------------------------------- (a) a configuration and T_c
 % arg y = 208.8, 108, 18 degrees for theta_1, a, theta_2, that is x = -0.58, -0.3, -0.05 in the strip -0.8 < x < 0.2.
-\begin{scope}[shift={(0,0)}]
-  \draw[outline] (0,0) circle[radius=0.75];
-  \fill[ink] (208.8:0.75) circle[radius=2.6pt] (18:0.75) circle[radius=2.6pt];
-  \node[tag] at (208.8:1.12) {$\theta_1$}; \node[tag] at (18:1.12) {$\theta_2$};
-  \fill[red] (108:0.75) circle[radius=2.6pt]; \node[tag, text=red] at (108:1.1) {$\arg a$};
+\draw[outline] (0,0) circle[radius=0.75];
+\fill[ink] (208.8:0.75) circle[radius=2.6pt] (18:0.75) circle[radius=2.6pt];
+\node[tag] at (208.8:1.1) {$\theta_1$}; \node[tag] at (18:1.1) {$\theta_2$};
+\fill[red] (108:0.75) circle[radius=2.6pt]; \node[tag, text=red] at (108:1.06) {$\arg a$};
+\both{(1.6,0)}
+\begin{scope}[shift={(\XY+2.4,0)}, cyl]
+  \flatset{-0.8}{-\H}{\H} \circleofa \cyl{-0.8}{y}
+  \flatlag[lag three]{-0.58}{0}{\fcB}{\fcT} \flatlag[lag three]{-0.05}{0}{\fcB}{\fcT}
+  \puncture{(-0.3,0)}{a}{270}
+  \laglabel{lagthree}{(-0.58,\fcT)}{\theta_1}{above} \laglabel{lagthree}{(-0.05,\fcT)}{\theta_2}{above}
 \end{scope}
-\both{0}
-\begin{scope}[shift={(6.5,0)}, cyl]
-  \flatcyl{-0.8}{-1.6}{1.6} \flatends{y}
-  \flatlag[lag one]{-0.58}{0}{\fcB}{\fcT} \flatlag[lag one]{-0.05}{0}{\fcB}{\fcT}
-  \puncture{(-0.3,0)}{a}{0}
-  \laglabel{lagone}{(-0.58,\fcT)}{\arg y_1=\theta_1}{above} \laglabel{lagone}{(-0.05,\fcT)}{\arg y_2=\theta_2}{above}
-\end{scope}
-\begin{scope}[shift={(10.3,0)}, cyl]
-  \flatcyl{-0.5}{-1.6}{1.6} \flatends{u}
-  \flatlag[lag one]{0}{0}{\fcB}{\fcT}
-  \laglabel{lagone}{(0.03,\fcT)}{\arg u_\alpha=0}{above}
+\argaxis{(8.35,-0.3)}
+\begin{scope}[shift={(\XU+1.5,0)}, cyl]
+  \cyl{-0.5}{u}
+  \flatlag[lag three]{0}{0}{\fcB}{\fcT}
+  \laglabel{lagthree}{(0.06,\fcT)}{\arg u_\alpha=0}{end name}
   \flatstop{-0.30}{0.09}
 \end{scope}
-\panel{(-1.75,-0.1)}{a}
+\panel{(\Xl,1)}{a}
 % --------------------------------------------------------------------------------- (b) a taut diagram and an intersection point
-% c_1 at x = 0.15, c_2 at x = -0.15, a at x = 0. T^w: x = 0.15 - 0.4 h meets x = -0.15 at h = 0.75; the next ones have h = -1.75 and 3.25.
-\begin{scope}[shift={(0,-4.4)}]
+% c_1 at x = 1/6, c_2 at x = -1/6, a at x = 0. T^w: x = 1/6 - 0.36 h meets x = -1/6 at h = 0.93; the next ones have h = -1.85 and 3.70, outside the strip.
+\begin{scope}[shift={(0,-3.45)}]
+\begin{scope}[shift={(0,-1)}]
   \draw[red strand] (0,0) -- (0,2); \draw[strand] (0.5,0) -- (-0.5,2);
   \objbar{lagone}{(0.5,0)}{c_1}{0} \objbar{lagthree}{(-0.5,2)}{c_2}{180}
   \redfoot{(0,0)}{i} \foot{(0.5,0)}{i}
 \end{scope}
-\both{-3.4}
-\begin{scope}[shift={(5.48,-3.4)}, cyl]
-  \flatcyl{-0.5}{-1.6}{1.6} \flatends{y}
-  \flatlag[lag one]{0.15}{-0.4}{\fcB}{\fcT} \flatlag[lag three]{-0.15}{0}{\fcB}{\fcT}
-  \puncture{(0,0)}{a}{270}
-  \lagmeet{p}{0.15}{-0.4}{-0.15}{0}{0} \lagpoint[mark]{p}{p}{20}
-  \laglabel{lagone}{({\fcx{0.15}{-0.4}{\fcB}},\fcB)}{\Tw{c_1}}{below}
-  \laglabel{lagthree}{(-0.15,\fcT)}{\mathcal T_{c_2}}{above}
+\both{(1.6,0)}
+\begin{scope}[shift={(\XY+1.5,0)}, cyl]
+  \flatset{-0.5}{-\H}{\H} \circleofa \cyl{-0.5}{y}
+  \lagmeet{p}{\c}{-0.36}{-\c}{0}{0}
+  \flatlag[lag one, rest]{\c}{-0.36}{\fcB}{\fcT} \flatlag[lag three, rest]{-\c}{0}{\fcB}{\fcT}
+  \draw[lag one, way] (\c,0) -- (p); \draw[lag three, way] (p) -- (-\c,0);
+  \draw[disk arrow] (\c,0) -- (p); \draw[disk arrow] (p) -- (-\c,0);
+  \postick{lagone}{(\c,0)}{c_1}{70} \postick{lagthree}{(-\c,0)}{c_2}{225}
+  \puncture{(0,0)}{a}{270} \lagpoint[mark]{p}{p}{45}
+  \laglabel{lagone}{({\fcx{\c}{-0.36}{\fcT}},\fcT)}{\Tw{c_1}}{end name}
+  \laglabel{lagthree}{(-\c,\fcT)}{\mathcal T_{c_2}}{end name}
 \end{scope}
-\panel{(-1.75,-3.5)}{b}
+\panel{(\Xl,1)}{b}
 % --------------------------------------------------------------------------------- (c) a bigon and a triangle that covers a
-% T_1: x = 0.15 - 0.34 h, T_2: x = -0.15, T_3: x = 0.15 + 0.23 h. 1: h = 0.882, 2: h = -1.304, 3: h = 0. At h = 0: -0.15 < x < 0.15.
-\begin{scope}[shift={(0,-7.8)}]
+% T_1: x = 1/6 - 0.28 h, T_2: x = -1/6, T_3: x = 1/6 + 0.25 h. 1: h = 1.19, 2: h = -1.33, 3: h = 0. At h = 0: -1/6 < x < 1/6.
+% The strip -0.355 < x < 0.645 contains the three lines from end to end, so none of them is cut at a dashed side.
+\begin{scope}[shift={(\XX,-1)}]
   \draw[red strand] (0,0) -- (0,2); \draw[strand] (0.5,0) to[up] (-0.5,1) to[up] (0.5,2);
   \objbar{lagone}{(0.5,0)}{\mathcal T_1}{0} \objbar{lagtwo}{(-0.5,1)}{\mathcal T_2}{180} \objbar{lagthree}{(0.5,2)}{\mathcal T_3}{0}
   \redfoot{(0,0)}{i} \foot{(0.5,0)}{i}
+  % the way of the moving point: up along the factors 1 and 2, down along the whole strand, which is the product 3
+  \draw[live=s/c1] (0.5,0) to[up] (-0.5,1); \draw[live=s/c2] (-0.5,1) to[up] (0.5,2);
+  \draw[live=s/c3] (0.5,2) to[down] (-0.5,1) to[down] (0.5,0);
 \end{scope}
-\both{-6.8}
-\begin{scope}[shift={(5.378,-6.8)}, cyl]
-  \flatset{-0.47}{-1.6}{1.6}
-  \lagmeet{b1}{0.15}{-0.34}{-0.15}{0}{0} \lagmeet{b2}{-0.15}{0}{0.15}{0.23}{0} \lagmeet{b3}{0.15}{-0.34}{0.15}{0.23}{0}
+\both{(\XX+1.5,0)}
+\begin{scope}[shift={(\XU+1.065,0)}, cyl]
+  \flatset{-0.355}{-\H}{\H}
+  \lagmeet{b1}{\c}{-0.28}{-\c}{0}{0} \lagmeet{b2}{-\c}{0}{\c}{0.25}{0} \lagmeet{b3}{\c}{-0.28}{\c}{0.25}{0}
   \flatdisk{\lagat{b1}{0} -- \lagat{b2}{0} -- \lagat{b3}{0} -- cycle}
   \draw[disk boundary] (b1) -- (b2) -- (b3) -- cycle;
-  \flatcyl{-0.47}{-1.6}{1.6} \flatends{y}
-  \flatlag[lag one]{0.15}{-0.34}{\fcB}{\fcT} \flatlag[lag two]{-0.15}{0}{\fcB}{\fcT} \flatlag[lag three]{0.15}{0.23}{\fcB}{\fcT}
+  \cyl{-0.355}{y}
+  \flatlag[lag one]{\c}{-0.28}{\fcB}{\fcT} \flatlag[lag two]{-\c}{0}{\fcB}{\fcT} \flatlag[lag three]{\c}{0.25}{\fcB}{\fcT}
   \draw[disk arrow] (b1) -- (b2); \draw[disk arrow] (b2) -- (b3); \draw[disk arrow] (b3) -- (b1);
+  \draw[live=y/s1] (b1) -- (b2); \draw[live=y/s2] (b2) -- (b3); \draw[live=y/s3] (b3) -- (b1);
   \puncture{(0,0)}{a}{180}
-  \lagpoint{b1}{1}{20} \lagpoint{b2}{2}{180} \lagpoint{b3}{3}{0}
-  \laglabel{lagone}{({\fcx{0.15}{-0.34}{\fcT}},\fcT)}{\mathcal T_1}{above}
-  \laglabel{lagtwo}{(-0.15,\fcT)}{\mathcal T_2}{above}
-  \laglabel{lagthree}{({\fcx{0.15}{0.23}{\fcT}},\fcT)}{\mathcal T_3}{above}
+  \lagpoint{b1}{1}{20} \lagpoint{b2}{2}{160} \lagpoint{b3}{3}{270}
+  \laglabel{lagone}{({\fcx{\c}{-0.28}{\fcT}},\fcT)}{\mathcal T_1}{above, xshift=-2pt}
+  \laglabel{lagtwo}{(-\c,\fcT)}{\mathcal T_2}{above}
+  \laglabel{lagthree}{({\fcx{\c}{0.25}{\fcT}},\fcT)}{\mathcal T_3}{above}
 \end{scope}
-\panel{(-1.75,-6.9)}{c}
+\panel{(\XX-0.95,1)}{c}
+\end{scope}
 % --------------------------------------------------------------------------------- (d) a dot and one turn in u
 % T^w: x = -0.17 - 0.5 (h - 1.6), T: x = 0, as in (a). They meet at h = 1.26 (winding 0) and h = -0.74 (winding 1); winding 2 has h = -2.74.
 % The stop covers -0.345 < x < -0.255; T^w ends at x = -0.17, to the right of it.
-\begin{scope}[shift={(0,-11.2)}]
+\begin{scope}[shift={(0,-6.9)}]
+\colorlet{mark}{mark-b}
+\begin{scope}[shift={(0,-1)}]
   \draw[strand] (0,0) -- (0,2); \sdot{(0,1)}
   \objbar{lagone}{(0,0)}{c}{0} \objbar{lagthree}{(0,2)}{c}{0}
   \foot{(0,0)}{i}
 \end{scope}
-\both{-10.2}
-\begin{scope}[shift={(5.48,-10.2)}, cyl]
-  \flatcyl{-0.5}{-1.6}{1.6} \flatends{u}
-  \flatlag[lag one]{0.63}{-0.5}{\fcB}{\fcT} \flatlag[lag three]{0}{0}{\fcB}{\fcT}
-  \flatstop{-0.30}{0.09}
+\both{(1.6,0)}
+\begin{scope}[shift={(\XY+1.5,0)}, cyl]
+  \cyl{-0.5}{u}
   \lagmeet{u0}{0.63}{-0.5}{0}{0}{0} \lagmeet{u1}{0.63}{-0.5}{0}{0}{1}
+  \flatlag[lag one, rest]{0.63}{-0.5}{\fcB}{\fcT} \flatlag[lag three, rest]{0}{0}{\fcB}{\fcT}
+  \flatlag[lag one, way]{0.63}{-0.5}{\lagh{u0}}{\lagh{u1}} \flatlag[lag three, way]{0}{0}{\lagh{u1}}{\lagh{u0}}
+  \flatstop{-0.30}{0.09}
   \flatlag[disk arrow]{0.63}{-0.5}{\lagh{u0}}{\lagh{u1}} \flatlag[disk arrow]{0}{0}{\lagh{u1}}{\lagh{u0}}
   \lagpoint{u0}{(0)}{215} \lagpoint[mark]{u1}{(1)}{215}
-  \laglabel{lagone}{({\fcx{0.63}{-0.5}{\fcB}},\fcB)}{\Tw{c}}{below}
-  \laglabel{lagthree}{(0,\fcB)}{\mathcal T_{c}}{below}
+  \laglabel{lagone}{({\fcx{0.63}{-0.5}{\fcB}},\fcB)}{\Tw{c}}{end name below}
+  \laglabel{lagthree}{(0,\fcB)}{\mathcal T_{c}}{end name below}
 \end{scope}
-\panel{(-1.75,-10.3)}{d}
+% the same two curves on the cylinder that is not cut; the curves are those of the strip, h in the same scale
+\sign{(\XY+3.65,0)}{=}
+\begin{scope}[shift={(\XY+5.3,0)}]
+  \pgfmathsetmacro\q{0.7}
+  \roundcyl{0.95}{-\H*\q}{\H*\q}
+  \roundlag[lag one, rest]{0.63}{-0.5/\q}{-\H*\q}{\H*\q} \roundlag[lag three, rest]{0}{0}{-\H*\q}{\H*\q}
+  \roundlag[lag one, way]{0.63}{-0.5/\q}{\lagh{u1}*\q}{\lagh{u0}*\q} \roundlag[lag three, way]{0}{0}{\lagh{u1}*\q}{\lagh{u0}*\q}
+  \roundstop{-0.30}{0.09}
+  \fill[ink] \roundpt{0}{\lagh{u0}*\q} circle[radius=2pt]; \fill[fill=mark] \roundpt{0}{\lagh{u1}*\q} circle[radius=2pt];
+\end{scope}
+\panel{(\Xl,1)}{d}
+\end{scope}
 \end{tikzpicture}
 \end{document}

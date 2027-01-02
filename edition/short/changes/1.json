@@ -7,7 +7,7 @@
    "moved",
    "reworded"
   ],
-  "why": "Says at the start why these categories are studied, what the cylindrical version adds, and what is proved. The prediction from mirror symmetry is named, as in the abstract.",
+  "why": "Says at the start what the algebras are, why they are studied and what is proved. The prediction from mirror symmetry is named, as in the abstract.",
   "full": [
    "1-1"
   ]
@@ -94,7 +94,7 @@
    "reworded",
    "reference made exact"
   ],
-  "why": "Says which references categorify one half of the quantum group and which ones its modules, with the places. As in the paper, links in $\\mathbb R^3$ and in $\\mathbb R^2\\times S^1$ are named separately, each with its reference.",
+  "why": "Says which references categorify one half of the quantum group and which ones its modules, with the places, and whose signs the relations have. As in the paper, links in $\\mathbb R^3$ and in $\\mathbb R^2\\times S^1$ are named separately, each with its reference.",
   "full": [
    "1-9"
   ]
@@ -122,7 +122,7 @@
    "reference made exact",
    "added step"
   ],
-  "why": "Introduces the two Coulomb branches together with the generic form of the multiplicative one, which the rest of the introduction uses. The examples of additive Coulomb branches are left to the references.",
+  "why": "Introduces the two Coulomb branches with their names from gauge theory, together with the generic form of the multiplicative one, which the rest of the introduction uses. The examples of additive Coulomb branches are left to the references.",
   "full": [
    "1-11",
    "1-12"
@@ -137,7 +137,7 @@
    "reworded",
    "definition added"
   ],
-  "why": "Says how the red points enter: the space does not depend on them, and the superpotential does, through the parameters $a$.",
+  "why": "Says how the red points enter: the space does not depend on them. They are the arguments of the parameters $a$ of the superpotential.",
   "full": [
    "1-13"
   ]
@@ -215,7 +215,7 @@
    "added step",
    "reference made exact"
   ],
-  "why": "The change from $x$ to $u$ multiplies by an invertible function on $T_O$. The proof then gives the reason why $\\mathcal W$ extends: at each vertex the sum of the $u$ is one monopole operator, which is regular on the deformed space. The cited section of Finkelberg and Tsymbaliuk states its formula for quivers of type ADE.",
+  "why": "The change from $x$ to $u$ multiplies by an invertible function on $T_O$. The proof then gives the reason why $\\mathcal W$ extends: at each vertex the sum of the $u$ is a monopole operator, which is regular on the deformed space. The cited section of Finkelberg and Tsymbaliuk states its formula for quivers of type ADE.",
   "full": [
    "1.1.1-7",
    "1.1.1-8"
@@ -230,7 +230,7 @@
    "reworded",
    "reference made exact"
   ],
-  "why": "Says what depends on $a$, as the paper does, and names the sources of the superpotential, with the sections of the two physics references.",
+  "why": "Says what depends on $a$, as the paper does, and names the two physics references for the superpotential, with their sections.",
   "full": [
    "1.1.1-9",
    "1.1.1-10"
@@ -246,7 +246,7 @@
    "reworded",
    "reference made exact"
   ],
-  "why": "Announces the two steps of the description of holomorphic curves and names the source of the first, with its section. The assumption on the boundary of $C$ is that of Section 3.5. It holds for all disks of the article, whose boundaries lie on Lagrangians over $T_O/W$.",
+  "why": "Says first why maps with boundary over $T_O/W$ matter, then announces the two steps of their description, and names the source of the first, with its section. The assumption on the boundary of $C$ is that of Section 3.5.",
   "full": [
    "1.1.2-1"
   ]
@@ -259,7 +259,7 @@
    "correction",
    "added step"
   ],
-  "why": "The paper asks only that $S\\to C$ is a cover with simple ramification. The lemma adds that $S$ is embedded in $C\\times X$: two sheets of $S$ that cross give a map that is not transverse to the double point locus. It also writes out that at most one ramification point lies over each point of $C$.",
+  "why": "The paper asks only that $S\\to C$ is a cover with simple ramification. The lemma adds that $S$ is embedded in $C\\times X$: two sheets of $S$ that cross give a map that is not transverse to the diagonal. It also writes out that at most one ramification point lies over each point of $C$.",
   "full": [
    "1.1.2-2",
    "1.1.2-3"
@@ -274,7 +274,7 @@
    "reworded",
    "definition added"
   ],
-  "why": "Says what the points of $S_i$ over a point of $C$ are, and that at most one ramification point of $S$ lies over each point of $C$. This follows from transversality, and the paper says it after the next lemma, for the points over all hyperplanes.",
+  "why": "Says what the points of $S_i$ over a point of $C$ are, and names the projection $y$ and the part of $S$ over $T_O/W$, which the next statements use.",
   "full": [
    "1.1.2-4",
    "1.1.2-5"
@@ -303,7 +303,7 @@
    "reworded",
    "definition added"
   ],
-  "why": "The three sets of marked points are defined by formulas. What transverse means is said here, as in Section 3.5.",
+  "why": "The three sets of marked points are defined by formulas. What transverse means is said here, as in Section 3.5, and written out at a root hyperplane, where the map $C\\to T/W$ does not give the single coordinates.",
   "full": [
    "1.1.2-7",
    "1.1.2-8"
@@ -317,7 +317,7 @@
   "kinds": [
    "correction"
   ],
-  "why": "Condition (3) is stated as in the paper's Theorem 3.11. The form printed here, that the product of the two values has a simple zero, also allows a double zero at one point and a pole at the other. Condition (0) covers every point of $S$ that takes no part in a collision, also over the points of $C$ outside $C_O$.",
+  "why": "Condition (3) is stated as in the paper's Theorem 3.11. The form printed here, that the product of the two values has a simple zero, also allows a double zero at one point and a pole at the other. Condition (0) covers all other points of $S$. The boundary of $C$ goes to $T_O/W$, as in Theorem 3.11.",
   "full": [
    "1.1.2-9"
   ]
@@ -330,7 +330,7 @@
    "added step",
    "reference made exact"
   ],
-  "why": "The equations of the three small quivers are written out, so that the poles and zeros of the theorem can be read off, and the first case says why the disk stays in the space where $u_1$ has a pole. The function $x$ is a unit in the first two cases, and only the product of the two $x$ in the third. The local reduction is Section 5 of the reference; the paper cites Section 6.",
+  "why": "The equations of the three small quivers are written out, so that the poles and zeros of the theorem can be read off, and the first case says why the disk stays in the space where $u_1$ has a pole. The local reduction is Section 5 of the reference; the paper cites Section 6.",
   "full": [
    "1.1.2-10"
   ]
@@ -342,7 +342,7 @@
   "kinds": [
    "reworded"
   ],
-  "why": "Same content.",
+  "why": "Names the theory of the first two references, higher-dimensional Heegaard Floer homology.",
   "full": [
    "1.1.2-11"
   ]
@@ -358,7 +358,7 @@
   "kinds": [
    "reworded"
   ],
-  "why": "The Lagrangian is defined directly from a configuration $c$, an object of KLRW. The paper writes $\\mathcal T_\\theta$ in the introduction and $\\mathcal T_c$ in Section 5.",
+  "why": "The Lagrangian is defined directly from a configuration $c$, an object of KLRW, and its name in the work of the first author is given. The paper writes $\\mathcal T_\\theta$ in the introduction and $\\mathcal T_c$ in Section 5.",
   "full": [
    "1.2-1",
    "1.2-2"
@@ -372,7 +372,7 @@
    "reworded",
    "added step"
   ],
-  "why": "The product form is written out. It does not extend over the hyperplanes. For the whole space the paper uses, in Section 5.5, a Kähler form that comes from the affine variety, and compares the two. That $\\mathcal T_c$ is Lagrangian for such a form is not proved, and the disk counts use only that it is totally real.",
+  "why": "The product form is written out, with the reason why $\\mathcal T_c$ is Lagrangian for it. This form does not extend over the hyperplanes. For the whole space the paper uses, in Section 5.5, a Kähler form that comes from the affine variety, and compares the two. The disk counts use only that $\\mathcal T_c$ is totally real.",
   "full": [
    "1.2-3"
   ]
@@ -395,7 +395,7 @@
    "definition added",
    "moved"
   ],
-  "why": "The morphism spaces, the ring of coefficients, the weights of disks and the place where their signs are chosen. The weights stand in Section 8 of the paper. The divisors are reduced, which fixes the powers of $\\hbar$ and $\\eta$. The category has the name $\\mathcal A$, as in Section 8.",
+  "why": "The morphism spaces, the ring of coefficients, the weights of triangles and the place where their signs are chosen. The weights stand in Section 8 of the paper. The divisors are reduced, which fixes the powers of $\\hbar$ and $\\eta$.",
   "full": [
    "1.2-4"
   ]
@@ -434,7 +434,7 @@
    "reference made exact",
    "added step"
   ],
-  "why": "Says first which assumption the proof uses besides smoothness. The remark on smoothness has its two references: the first identifies the space with the trigonometric open zastava, an open subset of a space of based maps to the flag variety, and the second proves that space smooth. The degrees of the morphisms are added from Sections 5.1 and 5.3.",
+  "why": "Says first which assumption the proof uses besides smoothness. The remark on smoothness has its two references: the first identifies the space with the trigonometric open zastava, an open subset of a space of based maps to the flag variety, and the second proves that space smooth. The degrees of the morphisms are added from Sections 5.1 and 5.3, and the category has the name $\\mathcal A$, as in Section 8.",
   "full": [
    "1.2-6"
   ]
@@ -455,7 +455,7 @@
   "kinds": [
    "example added"
   ],
-  "why": "The smallest case of the theorem. The directions of the wrapping are stated, and the two winding numbers are defined, with the reason why $n\\ge0$.",
+  "why": "The smallest case of the theorem. The directions of the wrapping are stated, and the two winding numbers are defined by a loop, with the reason why $n\\ge0$.",
   "full": [
    "1.2-8"
   ]
@@ -465,7 +465,7 @@
   "kinds": [
    "example added"
   ],
-  "why": "The one disk of this case, which gives relation (c). The number of dots of the product follows from the argument principle.",
+  "why": "The one disk of this case, which gives relation (c). The number of dots of the product follows from the argument principle, applied to $u$ along the boundary of the disk.",
   "full": [
    "1.2-9"
   ]
@@ -488,7 +488,7 @@
    "reworded",
    "added step"
   ],
-  "why": "Starts with the idea that the paper states after the theorem: the cylindrical model turns all counts into counts in a cylinder. Then come the first two stages, each with what it proves.",
+  "why": "Goes through the sections in order. The cylindrical model turns disk counts into counts in cylinders, as the paper says after the theorem. Then come the first two stages, each with the relations that it gives.",
   "full": [
    "1-16",
    "1.2-12",
@@ -503,7 +503,7 @@
    "reworded",
    "added step"
   ],
-  "why": "The last stage. It says that the proof compares filtered categories. Continuation maps can add terms with a factor $\\hbar$ to an intersection point, which is why a filtration is needed.",
+  "why": "The last stage, with the reason why the products respect the filtration by crossings of equal labels, and the relations that need a disk count or a further argument.",
   "full": [
    "1.2-13",
    "1.2-14"
@@ -517,10 +517,9 @@
    "reworded",
    "added step"
   ],
-  "why": "Says how relation (f) is obtained from two one-dimensional families in a hexagon of double covers, and that (g) follows from (f). The paper's outline only says that all calculations are reduced to disk counts in a cylinder.",
+  "why": "Says how relation (f) is obtained from two one-dimensional families in a hexagon of double covers, that (g) follows from (f), and why (d) and (e) follow. The paper's outline only says that all calculations are reduced to disk counts in a cylinder.",
   "full": [
-   "1.2-13",
-   "1.2-14"
+   "1.2-13"
   ]
  },
  "1.2-15": {
@@ -545,7 +544,7 @@
    "reference made exact",
    "added step"
   ],
-  "why": "The analogue of $\\mathcal T_c$ is written as the open ray $\\mathbb R_{>0}e^{i\\theta}$; the printed $\\mathbb R e^{i\\theta}$ contains $0$, which is not in $\\mathbb C^*$. The paper says that $\\mathcal W$ is not a fibration at infinity and has no critical points. The smallest example shows the first for one quiver, so the passage says that $\\mathcal W$ need not be one. The second is proved over $T_O/W$ only, where $\\mathcal W$ is a sum of coordinates, and is not used. The equivariant potential has no critical points for some data, for example for one black point, no red points and $\\Lambda_1\\ne0$, so the passage says that it can have them.",
+  "why": "The analogue of $\\mathcal T_c$ is written as the open ray $\\mathbb R_{>0}e^{i\\theta}$; the printed $\\mathbb R e^{i\\theta}$ contains $0$, which is not in $\\mathbb C^*$. The paper says that $\\mathcal W$ is not a fibration at infinity and has no critical points. The smallest example shows the first for one quiver, so the passage says that $\\mathcal W$ need not be one. The second is proved over $T_O/W$ only, where $\\mathcal W$ is a sum of coordinates, and is not used. The equivariant potential has no critical points for some data, so the passage says that its thimbles need not include all $\\mathcal T_c$.",
   "full": [
    "1.2-11",
    "1.2-16"
@@ -561,7 +560,7 @@
    "added step",
    "reference made exact"
   ],
-  "why": "The words on the missing grading are limited to the first constructions, because Cheng later constructed a second grading for the invariant of Seidel and Smith. The target space is named: it is a deformation of the additive Coulomb branch, by the second reference. Theorem 1.1 of the first embeds it in a Hilbert scheme of points.",
+  "why": "The words on the missing grading are limited to the first constructions, because Cheng later constructed a second grading, up to an overall shift, for the invariant of Seidel and Smith. The target space is named: it is a deformation of the additive Coulomb branch, by the second reference. Theorem 1.1 of the first embeds it in a Hilbert scheme of points.",
   "full": [
    "1.3-1",
    "1.3-6"
@@ -576,7 +575,7 @@
    "reworded",
    "definition added"
   ],
-  "why": "The degree of a path is defined, and the functions of both kinds of gradings are named. The passage starts from a function, because not every divisor on an affine variety is the zero divisor of one function.",
+  "why": "The degree is defined by the loop of an intersection point, and the functions of both kinds of gradings are named. The passage starts from a function, because not every divisor on an affine variety is the zero divisor of one function.",
   "full": [
    "1.3-2",
    "1.3-3",
@@ -589,7 +588,7 @@
    "added step",
    "example added"
   ],
-  "why": "Gives all degrees, which the paper lists in Section 6. The degree given by $f_0$ is an integer. It agrees with the degree of KLRW diagrams, where a crossing with a red strand has degree $\\frac12$, up to a combination of the $q_i$ with coefficients in $\\frac12\\mathbb Z$.",
+  "why": "Gives all degrees, which the paper lists in Section 6, and compares them with the usual ones, which are twice as large. The degree given by $f_0$ is an integer. It agrees with the degree of KLRW diagrams up to a combination of the $q_i$ with coefficients in $\\frac12\\mathbb Z$.",
   "full": [
    "1.3-5"
   ]
@@ -602,7 +601,7 @@
    "reworded",
    "added step"
   ],
-  "why": "Adds the later theorem of LePage and Shende, which uses the results of this paper. The place in the reference on link homology is given; the computation there that belongs to this setting is for $\\mathfrak{su}_2$.",
+  "why": "Adds the later theorem of LePage and Shende, which uses the results of this paper. The place in the reference on link homology is given, with what is computed there; the computation that belongs to this setting is for $\\mathfrak{su}_2$.",
   "full": [
    "1.3-7"
   ]
@@ -617,7 +616,7 @@
    "reworded",
    "reference made exact"
   ],
-  "why": "The paper says that the identification was proposed in three articles of the first author and conjectured in the second of them. The place is given.",
+  "why": "The paper says that the identification was proposed in three articles of the first author and conjectured in the second of them. The present version of that article states it with a reference to this paper, and the place is given.",
   "full": [
    "1-14",
    "1.4-1",
@@ -634,7 +633,7 @@
    "reworded",
    "reference made exact"
   ],
-  "why": "The paper says that the endomorphism algebra of the tilting bundle coincides with the cylindrical KLRW algebra; Lemma 6.34 of the last reference gives a Morita equivalence, which is what the formula uses. The lemma needs a quiver that is a tree, and resolutions are known to exist for type ADE, so $\\Gamma$ is taken of this type. The formula is written with the derived category and the values $\\hbar=\\eta=1$, and $\\mathrm{Perf}$ denotes the closure under shifts, cones and direct summands. It needs the assumption (1) and the comparison (2) of Remark 1.7a, which this edition adds.",
+  "why": "The paper says that the endomorphism algebra of the tilting bundle coincides with the cylindrical KLRW algebra; Lemma 6.34 of the last reference gives a Morita equivalence, which is what the formula uses. The passage speaks of a Morita equivalence with the category KLRW, whose morphisms form this algebra. The lemma needs a quiver that is a tree, and resolutions are known to exist for type ADE, so $\\Gamma$ is taken of this type. The formula is written with the derived category and the values $\\hbar=\\eta=1$, and $\\mathrm{Perf}$ denotes the closure under shifts, cones and direct summands. It needs the assumption (1) and the comparison (2) of Remark 1.7a, which this edition adds.",
   "full": [
    "1.4-2",
    "1.4-3"
@@ -642,6 +641,7 @@
  },
  "1.4-3": {
   "from": [
+   "o1.1.1-8",
    "o1.4-5",
    "o1.4-6",
    "o1.4-7",
@@ -653,7 +653,7 @@
    "reference made exact",
    "added step"
   ],
-  "why": "The potential is stated with its constants. The passage says that its logarithms define a covering, whose deck transformations are expected to be mirror to a torus action, and names the references that establish this for the grading of KLRW.",
+  "why": "The potential is stated with its constants, and $\\mathcal W$ is its single-valued part. The passage says that the logarithms define a covering, whose deck transformations are expected to be mirror to a torus action, and names the references that establish this for the grading of KLRW.",
   "full": [
    "1.4-4",
    "1.4-5",
@@ -669,7 +669,7 @@
    "reworded",
    "reference made exact"
   ],
-  "why": "Names the theorems of the two articles that are used.",
+  "why": "Names the spaces, the theorems of the two articles that are used, and the method of their proof.",
   "full": [
    "1.4-8",
    "1.4-9"
@@ -683,7 +683,7 @@
    "reworded",
    "reference made exact"
   ],
-  "why": "The B-side is described as in Theorem 1.4 of the reference: the fiber over $1$ of a map from the mirror to a torus. The paper describes it as the core of a certain conical Lagrangian inside the mirror. The use of [17] and the place of the fiber, in the mirror multiplicative Coulomb branch, are those of the paper.",
+  "why": "Names the principle behind the statement, that the Fukaya category commutes with reduction by a torus. The B-side is described as in Theorem 1.4 of the reference: the fiber over $1$ of a map from the mirror to a torus. The paper describes it as the core of a certain conical Lagrangian inside the mirror.",
   "full": [
    "1.4-10"
   ]

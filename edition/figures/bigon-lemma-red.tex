@@ -1,45 +1,56 @@
-% bigon-with-red.png (main.tex:2005-2010; Lemma and proof at main.tex:1999-2012).
-% A Lagrangian meets h = 0 at the position of its point in the strand diagram: c_1 = c_3 = p = 1.35, c_2 = q = 0,
-% red line and framing point at r = 0.65, with |a| = 1. In the universal cover T_1: x = p - s h, T_2: x = q, T_3: x = p + s h.
-% p_12 = (q, (p-q)/s),  p_23 = (q, -(p-q)/s),  p_13 = (p, 0). At h = 0 the disk is the segment q < x < p, which contains r.
+% bigon-with-red.png (main.tex:2005-2010; Lemma and proof at main.tex:1999-2012) as panel (a); panel (b), without a bigon, is added.
+% Left: concat(D_23, D_12) and the red line. Right: the triangle in the universal cover of C^*_z, x = -arg z, h = log|z|, with |a| = 1.
+% The faint line is |z| = |a|; the caption names it.
+% Both use one position for each point, and a Lagrangian meets h = 0 at the position of its point:
+%   c_1 = c_3 = p = 1.35,  c_2 = q = 0,  theta_a = r = 0.65 in (a) and -0.45 in (b). Only r differs between the panels.
+% The dashed line is D_13, the diagram of p_13. live=... is the way of the website's moving point: D_12, D_23, back along D_13.
+% T_1: x = p - s h,  T_2: x = q,  T_3: x = p + s h. Corners: p_12 = (q, (p-q)/s),  p_23 = (q, -(p-q)/s),  p_13 = (p, 0).
+% At h = 0 the triangle is the segment q < x < p. It contains r in (a) and not in (b). The other lifts of a are whole turns away, outside
+% the drawing, if a turn is longer than 2.3 units (the drawing shows -0.6 < x < 1.7).
 \documentclass[tikz,border=3pt]{standalone}
 \usepackage{figstyle}
 \begin{document}
-\begin{tikzpicture}
-\def\posp{1.35} \def\posq{0} \def\posr{0.65}
-\def\unit{1.8} \def\slope{1.75} \def\half{1.2}
-% concatenation
-\draw[red strand] (\posr,-\half) -- (\posr,\half);
-\draw[strand] (\posp,-\half) to[up] (\posq,0) to[up] (\posp,\half);
-\objbar{lagone}{(\posp,-\half)}{c_1}{0} \objbar{lagtwo}{(\posq,0)}{c_2}{180} \objbar{lagthree}{(\posp,\half)}{c_3}{0}
-\redfoot{(\posr,-\half)}{i} \foot{(\posp,-\half)}{i}
-\node[tag, anchor=west] at (1.25,-0.7) {$D_{12}$}; \node[tag, anchor=west] at (1.25,0.7) {$D_{23}$};
-\node[tag] at (0.85,-2.15) {$\mathrm{concat}(D_{23},D_{12})$};
-\node[tag] at (2.65,0) {$\rightsquigarrow$};
-% taut diagram
-\begin{scope}[shift={(2.8,0)}]
-  \draw[red strand] (\posr,-\half) -- (\posr,\half); \draw[strand] (\posp,-\half) -- (\posp,\half);
-  \objbar{lagone}{(\posp,-\half)}{c_1}{0} \objbar{lagthree}{(\posp,\half)}{c_3}{0}
-  \redfoot{(\posr,-\half)}{i} \foot{(\posp,-\half)}{i}
-  \node[tag] at (1,-2.15) {$D_{13}$};
-\end{scope}
-% universal cover of C^*
-\begin{scope}[shift={(7.3,0)}]
-  \pgfmathsetmacro\hgt{(\posp-\posq)*\unit/\slope} \def\xl{-0.65} \def\xr{3.2} \def\htop{1.9}
-  \coordinate (A) at (\posq*\unit,\hgt); \coordinate (B) at (\posq*\unit,-\hgt); \coordinate (C) at (\posp*\unit,0);
+\begin{tikzpicture}[rise/.style={out=90, in=-90, looseness=0.8}]
+\def\posp{1.35} \def\posq{0}
+\def\unit{1.6} \def\slope{1.75} \def\half{1.2}
+\def\xl{-0.55} \def\xr{2.65} \def\htop{1.6}
+% \row = a or b;  #1 = position of a, #2 = side of the label c_2
+\newcommand\case[2]{%
+  \draw[hidden] (\posp,-\half) -- node[tag, inner sep=2.5pt, anchor=west] {$D_{13}$} (\posp,\half);
+  \draw[red strand] (#1,-\half) -- (#1,\half);
+  \draw[strand] (\posp,-\half) to[rise] (\posq,0);
+  \draw[strand] (\posq,0) to[rise] (\posp,\half);
+  \node[tag, inner sep=0pt] at (0.22,-0.87) {$D_{12}$}; \node[tag, inner sep=0pt] at (0.22,0.87) {$D_{23}$};
+  \draw[live=\row.s/c1] (\posp,-\half) to[rise] (\posq,0); \draw[live=\row.s/c2] (\posq,0) to[rise] (\posp,\half);
+  \draw[live=\row.s/c3] (\posp,\half) -- (\posp,-\half);
+  \objbar{lagone}{(\posp,-\half)}{c_1}{0} \objbar{lagtwo}{(\posq,0)}{c_2}{#2} \objbar{lagthree}{(\posp,\half)}{c_3}{0}
+  \node[tag, text=red, anchor=north, yshift=-1pt] at (#1,-\half) {$\theta_a$};
+  \node[tag] at (2.42,0) {$\longleftrightarrow$};
+  \begin{scope}[shift={(3.95,0)}, x=\unit cm]
+  \pgfmathsetmacro\hgt{(\posp-\posq)*\unit/\slope}
+  \coordinate (A) at (\posq,\hgt); \coordinate (B) at (\posq,-\hgt); \coordinate (C) at (\posp,0);
   \fill[disk] (A) -- (B) -- (C) -- cycle;
-  \draw[disk boundary] (A) -- (B) -- (C) -- cycle;
-  \draw[lag one] (\xl,{(\posp*\unit-\xl)/\slope}) node[tag, text=lagone, anchor=east] {$T^w_{c_1}$} -- (\xr,{(\posp*\unit-\xr)/\slope});
-  \draw[lag three] (\xl,{-(\posp*\unit-\xl)/\slope}) node[tag, text=lagthree, anchor=east] {$T^w_{c_3}$} -- (\xr,{-(\posp*\unit-\xr)/\slope});
-  \draw[lag two] (\posq*\unit,-\htop) -- (\posq*\unit,\htop) node[tag, text=lagtwo, anchor=south] {$T^w_{c_2}$};
-  \path[disk arrow] (A) -- (B); \path[disk arrow] (B) -- (C); \path[disk arrow] (C) -- (A);
-  \puncture{(\posr*\unit,0)}{a}{180}
-  \fill[ink] (A) circle[radius=2pt] (B) circle[radius=2pt] (C) circle[radius=2pt];
-  \node[tag, inner sep=4pt, anchor=south west] at (A) {$p_{12}$};
-  \node[tag, inner sep=4pt, anchor=north west] at (B) {$p_{23}$};
-  \node[tag, inner sep=9pt, anchor=south] at (C) {$p_{13}$};
-  \draw[guide, -{Stealth[length=5pt]}] (3.6,-1.8) -- (3.6,-1.2) node[tag, text=ink, anchor=south] {$\log|z|$};
-  \draw[guide, -{Stealth[length=5pt]}] (3.6,-1.8) -- (3.0,-1.8) node[tag, text=ink, anchor=east] {$\arg z$};
+  \draw[disk boundary, slim] (A) -- (B) -- (C) -- cycle;
+  \draw[guide] ({-0.85/\unit},0) -- ({\xr/\unit},0);
+  \draw[lag one] ({\xl/\unit},{(\posp*\unit-\xl)/\slope}) node[tag, text=lagone, anchor=east] {$T^w_{c_1}$} -- ({\xr/\unit},{(\posp*\unit-\xr)/\slope});
+  \draw[lag three] ({\xl/\unit},{-(\posp*\unit-\xl)/\slope}) node[tag, text=lagthree, anchor=east] {$T^w_{c_3}$} -- ({\xr/\unit},{-(\posp*\unit-\xr)/\slope});
+  \draw[lag two] (\posq,-\htop) -- (\posq,\htop) node[tag, text=lagtwo, anchor=south] {$T^w_{c_2}$};
+  \puncture{(#1,0)}{a}{90}
+  \draw[live=\row.y/s1] (A) -- (B); \draw[live=\row.y/s2] (B) -- (C); \draw[live=\row.y/s3] (C) -- (A);
+  \foreach \v in {A,B,C} \fill[ink] (\v) circle[radius=2pt];
+  \node[tag, inner sep=3.5pt, anchor=south west] at (A) {$p_{12}$};
+  \node[tag, inner sep=3.5pt, anchor=north west] at (B) {$p_{23}$};
+  \node[tag, inner sep=7pt, anchor=south] at (C) {$p_{13}$};
+  \end{scope}}
+% ------------------------------------------------------------------------------------------------------ (a) a bigon
+\def\row{a}
+\case{0.65}{180}
+\argaxis{(6.35,-1.7)}
+\panel{(2.3,-2.1)}{a}
+% ---------------------------------------------------------------------------------------------------- (b) no bigon
+\begin{scope}[shift={(7.8,0)}]
+  \def\row{b}\case{-0.45}{0}
+  \panel{(2.3,-2.1)}{b}
 \end{scope}
 \end{tikzpicture}
 \end{document}

@@ -1,53 +1,67 @@
 % intersection-strands-2.png (Figure 7(b) of the paper, main.tex:2116-2132; construction of D(p) at main.tex:2083-2096).
 % x = -arg/(2 pi) in turns, h = log|y| or log|u|. c_1 = c_2 = {1, 2}; point 1 has the larger argument, so it lies on the left.
 % alpha = (line 1 of T_{c_1}^w) with (line 2 of T_{c_2}); beta = (line 2 of T_{c_1}^w) with (line 1 of T_{c_2}).
+% The paths of the construction, from the circle h = 0 to alpha or beta and back, are drawn thick.
 \documentclass[tikz,border=3pt]{standalone}
 \usepackage{figstyle}
+\usetikzlibrary{decorations.pathreplacing}
 \newcommand\Tonew{\mathcal T^{w}_{c_1}} \newcommand\Ttwo{\mathcal T_{c_2}}
+\tikzset{path/.style={line width=2.3pt}, rest/.style={line width=0.9pt}}
+\newcommand\family[4]{% colour, x of line 1, x of line 2, name
+  \laglabel{#1}{({#2},\fcT)}{1}{above} \laglabel{#1}{({#3},\fcT)}{2}{above}
+  \draw[draw=#1, line width=0.7pt, decorate, decoration={brace, amplitude=3pt}] ({#2-0.03},\fcT+0.46) -- ({#3+0.03},\fcT+0.46);
+  \node[tag, text=#1, anchor=south, inner sep=1.5pt] at ({(#2+#3)/2},\fcT+0.58) {$#4$};}
 % \pairs{c}{s}: lines x = -c + s h, x = c + s h of T_{c_1}^w and x = -c, x = c of T_{c_2}; alpha at h = 2c/s, beta at h = -2c/s
 \newcommand\pairs[3]{%
-  \flatlag[lag one]{-#1}{#2}{\fcB}{\fcT} \flatlag[lag one]{#1}{#2}{\fcB}{\fcT}
-  \flatlag[lag three]{-#1}{0}{\fcB}{\fcT} \flatlag[lag three]{#1}{0}{\fcB}{\fcT}
   \lagmeet{#3a}{-#1}{#2}{#1}{0}{0} \lagmeet{#3b}{#1}{#2}{-#1}{0}{0}
+  \flatlag[lag one, rest]{-#1}{#2}{\fcB}{\fcT} \flatlag[lag one, rest]{#1}{#2}{\fcB}{\fcT}
+  \flatlag[lag three, rest]{-#1}{0}{\fcB}{\fcT} \flatlag[lag three, rest]{#1}{0}{\fcB}{\fcT}
+  \flatlag[lag one, path]{-#1}{#2}{0}{\lagh{#3a}} \flatlag[lag three, path]{#1}{0}{\lagh{#3a}}{0}
+  \flatlag[lag one, path]{#1}{#2}{0}{\lagh{#3b}} \flatlag[lag three, path]{-#1}{0}{\lagh{#3b}}{0}
+  \flatlag[disk arrow]{-#1}{#2}{0}{\lagh{#3a}} \flatlag[disk arrow]{#1}{0}{\lagh{#3a}}{0}
+  \flatlag[disk arrow]{#1}{#2}{0}{\lagh{#3b}} \flatlag[disk arrow]{-#1}{0}{\lagh{#3b}}{0}
+  \flatlag[live=#31/s1]{-#1}{#2}{0}{\lagh{#3a}} \flatlag[live=#31/s2]{#1}{0}{\lagh{#3a}}{0}
+  \flatlag[live=#32/s1]{#1}{#2}{0}{\lagh{#3b}} \flatlag[live=#32/s2]{-#1}{0}{\lagh{#3b}}{0}
+  \fill[ink] (-#1,0) circle[radius=2pt] (#1,0) circle[radius=2pt];
   \lagpoint[mark]{#3a}{\alpha}{200} \lagpoint[mark]{#3b}{\beta}{20}
-  \laglabel{lagone}{({-#1+(#2)*\fcT},\fcT)}{1}{above} \laglabel{lagone}{({#1+(#2)*\fcT},\fcT)}{2}{above}
-  \laglabel{lagthree}{(-#1,\fcT)}{1}{above} \laglabel{lagthree}{(#1,\fcT)}{2}{above}
-  \laglabel{lagone}{({(#2)*\fcB},\fcB)}{\Tonew}{below} \laglabel{lagthree}{(0,\fcB)}{\Ttwo}{below}}
+  \family{lagone}{-#1+(#2)*\fcT}{#1+(#2)*\fcT}{\Tonew} \family{lagthree}{-#1}{#1}{\Ttwo}}
 \begin{document}
 \begin{tikzpicture}
+\def\B{-1.75} \def\T{1.35}% not symmetric, so that the arrowheads of the dashed sides do not lie on the level h = 0
 % ------------------------------------------------------------------------------------------------ the strand diagram
 \def\c{0.10}% wider apart than on the cylinders y and u, for legibility
-\begin{scope}[shift={(0,-1.1)}]
+\begin{scope}[shift={(0,-1.0)}]
   \pgfmathsetmacro\slope{2*\c/2.2}
   \roundcyl{0.95}{0}{2.2}
   \roundlag[strand]{-\c}{\slope}{0}{2.2} \roundlag[strand]{\c}{-\slope}{0}{2.2}
+  \roundlag[live=a1/s1]{-\c}{\slope}{0}{2.2} \roundlag[live=a2/s1]{\c}{-\slope}{0}{2.2}% a1, b1, c1: alpha;  a2, b2, c2: beta
   \objbar{lagone}{\roundpt{-\c}{0}}{1}{270} \objbar{lagone}{\roundpt{\c}{0}}{2}{270}
   \objbar{lagthree}{\roundpt{-\c}{2.2}}{}{90} \objbar{lagthree}{\roundpt{\c}{2.2}}{}{90}
-  \path \roundpt{-\c}{2.2} node[tag, text=lagthree, anchor=south, yshift=2pt] {$1$};
-  \path \roundpt{\c}{2.2} node[tag, text=lagthree, anchor=south, yshift=2pt] {$2$};
+  \path ({\rcx{-\c}},2.43) node[tag, text=lagthree, anchor=south] {$1$};
+  \path ({\rcx{\c}},2.43) node[tag, text=lagthree, anchor=south] {$2$};
   \node[tag, text=lagone, anchor=east] at (-1.05,0) {$c_1$};
   \node[tag, text=lagthree, anchor=east] at (-1.05,2.2) {$c_2$};
   \path \roundpt{-0.068}{1.72} node[tag, text=mark, anchor=east] {$\beta$};
   \path \roundpt{0.068}{1.72} node[tag, text=mark, anchor=west] {$\alpha$};
   \path \roundpt{-0.046}{0.86} node[tag, anchor=east] {$(0)$};
   \path \roundpt{0.046}{0.86} node[tag, anchor=west] {$(0)$};
-  \node[tag] at (0,-1.2) {$D(p)$};
+  \node[tag] at (0,-1.1) {$D(p)$};
 \end{scope}
-\draw[ink, {Stealth[length=6pt, width=5pt, inset=1.2pt]}-{Stealth[length=6pt, width=5pt, inset=1.2pt]}] (1.4,0) -- (2.2,0);
+\draw[ink, {Stealth[length=6pt, width=5pt, inset=1.2pt]}-{Stealth[length=6pt, width=5pt, inset=1.2pt]}] (1.3,0.1) -- (2.1,0.1);
 % ------------------------------------------------------------------------------------------------ the y cylinder
-% c = 0.08, s = -0.15: alpha at h = -1.067, beta at h = 1.067. The lines of T_{c_1}^w end at x = -0.365, -0.205 (top) and
-% 0.205, 0.365 (bottom).
-\begin{scope}[shift={(5.0,0)}, flat, x=3.4cm]
-  \flatcyl{-0.5}{-1.9}{1.9} \flatends{y}
-  \pairs{0.08}{-0.15}{y}
+% c = 0.09, s = -0.20: alpha at h = -0.9, beta at h = 0.9.
+\begin{scope}[shift={(5.018,0)}, flat, x=3.4cm]% the strip begins at -0.52 and stands under that of strands-points-one
+  \flatset{-0.52}{\B}{\T} \level{0}{|y|=1}
+  \flatcyl{-0.52}{\B}{\T} \flatends{y}
+  \pairs{0.09}{-0.20}{b}
 \end{scope}
 % ------------------------------------------------------------------------------------------------ the u cylinder
-% The same lines. The upper ends x = -0.365, -0.205 lie to the right of the stop
-% (-0.505 < x < -0.435), so all four intersection points have winding number 0.
-\begin{scope}[shift={(10.0,0)}, flat, x=3.4cm]
-  \flatcyl{-0.60}{-1.9}{1.9} \flatends{u}
-  \pairs{0.08}{-0.15}{u}
-  \flatstop{-0.47}{0.07}
+% The same lines. The upper ends x = -0.360, -0.180 lie to the right of the stop (-0.51 < x < -0.44), so the paths make no turn.
+\begin{scope}[shift={(10.918,0)}, flat, x=3.4cm]
+  \flatset{-0.52}{\B}{\T} \level{0}{|u|=1}
+  \flatcyl{-0.52}{\B}{\T} \flatends{u}
+  \pairs{0.09}{-0.20}{c}
+  \flatstop{-0.475}{0.07}
 \end{scope}
 \end{tikzpicture}
 \end{document}

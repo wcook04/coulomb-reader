@@ -4,7 +4,7 @@
 :root[data-theme="dark"] { --fig-lagone: #dba25a; --fig-lagtwo: #56cba0; --fig-lagthree: #84aef5; --fig-red: #ff7079; --fig-diskedge: #e0b33a; --fig-mark: #f794d6; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fig-lagone: #dba25a; --fig-lagtwo: #56cba0; --fig-lagthree: #84aef5; --fig-red: #ff7079; --fig-diskedge: #e0b33a; --fig-mark: #f794d6; } }
 
-.st { --st-ground: var(--surface); width: 100%; min-width: 0; margin: 0; color: var(--ink); font-family: var(--font-sans); }
+.st { --st-ground: var(--surface); container: st / inline-size; width: 100%; min-width: 0; margin: 0; color: var(--ink); font-family: var(--font-sans); }
 .st-1 { --lag: var(--fig-lagone); } .st-2 { --lag: var(--fig-lagtwo); } .st-3 { --lag: var(--fig-lagthree); }
 .st-picture { display: block; overflow: visible; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .st-picture text { font-family: KaTeX_Main, var(--font-serif); font-size: 15px; paint-order: stroke; stroke: var(--st-ground); stroke-width: 4px; stroke-linejoin: round; }
@@ -54,6 +54,8 @@
 .st-picture:not([data-pressed]) .st-knob:focus-visible .st-reach { stroke: var(--lit); stroke-width: 2; }
 
 .st-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.5rem; }
+/* In a narrow pane the longest sum leaves no room for the button, which then always has a row of its own. */
+@container st (max-width: 21.5rem) { .st-sum { flex-basis: 100%; } }
 .st-sum, .st-result { display: flex; align-items: center; gap: 0.5rem; }
 .st-result { animation: st-in 200ms var(--ease-out); }
 @keyframes st-in { from { opacity: 0; } }
@@ -63,4 +65,6 @@
 .st-eta sup { font-size: 0.7em; line-height: 0; }
 .st-play { flex: none; min-height: 2.25rem; }
 .st-play svg { fill: currentColor; }
+.st-says .st-math { line-height: 0; }
 .st-says { min-height: 2.9em; margin-top: 0.5rem; font-size: 1.0625rem; line-height: 1.45; }
+@container st (max-width: 19rem) { .st-says { min-height: 4.35em; } }

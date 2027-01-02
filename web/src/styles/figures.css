@@ -2,18 +2,18 @@
    line. By day the colours are close to those of the PDF. At night they are lighter versions with the same hue. */
 :root {
   --fig-ink: #1b1b1f; --fig-faint: #8b8790; --fig-red: var(--red-point); --fig-nodei: #0a2e47; --fig-nodej: #8a63c4;
-  --fig-lagone: #7e4408; --fig-lagtwo: #1f8f68; --fig-lagthree: #1c40a6; --fig-disk: #fae38c; --fig-diskedge: #e6b524;
+  --fig-lagone: #7e4408; --fig-lagtwo: #1f8f68; --fig-lagthree: #1c40a6; --fig-disk: #fae38c; --fig-disktwo: #f3cc5c; --fig-diskthree: #e3ab2e; --fig-diskedge: #e6b524;
   --fig-dot: #050507; --fig-mark: #a8107e; --fig-stop: #45454d; --fig-paper: var(--ground);
 }
 :root[data-theme="dark"] {
   --fig-ink: #f2e6d4; --fig-faint: #8d8799; --fig-nodei: #9fd0f5; --fig-nodej: #b793ee;
-  --fig-lagone: #dfa05a; --fig-lagtwo: #4fd3a2; --fig-lagthree: #8fabff; --fig-disk: #57481d; --fig-diskedge: #b8902a;
+  --fig-lagone: #dfa05a; --fig-lagtwo: #4fd3a2; --fig-lagthree: #8fabff; --fig-disk: #57481d; --fig-disktwo: #7c6322; --fig-diskthree: #a88427; --fig-diskedge: #b8902a;
   --fig-dot: #fff6e6; --fig-mark: #ff80d5; --fig-stop: #bcb8c6;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --fig-ink: #f2e6d4; --fig-faint: #8d8799; --fig-nodei: #9fd0f5; --fig-nodej: #b793ee;
-    --fig-lagone: #dfa05a; --fig-lagtwo: #4fd3a2; --fig-lagthree: #8fabff; --fig-disk: #57481d; --fig-diskedge: #b8902a;
+    --fig-lagone: #dfa05a; --fig-lagtwo: #4fd3a2; --fig-lagthree: #8fabff; --fig-disk: #57481d; --fig-disktwo: #7c6322; --fig-diskthree: #a88427; --fig-diskedge: #b8902a;
     --fig-dot: #fff6e6; --fig-mark: #ff80d5; --fig-stop: #bcb8c6;
   }
 }
@@ -34,7 +34,8 @@
 :root[data-theme="dark"] .drawing[data-sheet] img { mix-blend-mode: multiply; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .drawing[data-sheet] { background: #f3ede1; } :root:not([data-theme="light"]) .drawing[data-sheet] img { mix-blend-mode: multiply; } }
 
-/* A drawing at its own size, in a window of its own that moves in both directions. */
+/* A drawing as large as the window allows, in a window of its own. It is never smaller than its own size, so a narrow window moves in
+   both directions. */
 .large { width: calc(100vw - 1.5rem); max-width: none; height: calc(100dvh - 1.5rem); max-height: none; padding: 0; border: 1px solid var(--rule-strong); border-radius: 12px; background: var(--surface); color: var(--ink); }
 .large[open] { display: flex; flex-direction: column; }
 .large::backdrop { background: rgb(12 8 18 / 0.55); }
@@ -42,18 +43,58 @@
 .large__body { flex: 1; min-height: 0; overflow: auto; padding: 1.4rem; }
 .large .drawings { width: max-content; min-width: 100%; }
 .large .plate, .large .drawing { max-width: none; }
+.large .drawing:not([data-sheet]) { width: calc(var(--own) * 1.35) !important; }
+/* One drawing is as large as the window shows it whole. Where that would hardly enlarge it, it is half as large again and moves up and down. */
+.large [data-one] .drawing { --whole: calc((100dvh - 15rem) * var(--ratio)); --half: calc(var(--own) * 1.5); width: max(var(--own), min(calc(100vw - 5rem), max(var(--whole), clamp(0px, (var(--own) * 1.1 - var(--whole)) * 9999, var(--half))))) !important; }
+.large .control { font-family: var(--font-sans); }
+.large .fig__caption { position: sticky; left: 0; max-width: min(56rem, calc(100vw - 5rem)); margin: 1.4rem auto 0; }
 
-.f-ink { fill: var(--fig-ink); } .s-ink { stroke: var(--fig-ink); }
-.f-faint { fill: var(--fig-faint); } .s-faint { stroke: var(--fig-faint); }
-.f-red { fill: var(--fig-red); } .s-red { stroke: var(--fig-red); }
-.f-nodei { fill: var(--fig-nodei); } .s-nodei { stroke: var(--fig-nodei); }
-.f-nodej { fill: var(--fig-nodej); } .s-nodej { stroke: var(--fig-nodej); }
-.f-lagone { fill: var(--fig-lagone); } .s-lagone { stroke: var(--fig-lagone); }
-.f-lagtwo { fill: var(--fig-lagtwo); } .s-lagtwo { stroke: var(--fig-lagtwo); }
-.f-lagthree { fill: var(--fig-lagthree); } .s-lagthree { stroke: var(--fig-lagthree); }
-.f-disk { fill: var(--fig-disk); } .s-disk { stroke: var(--fig-disk); }
-.f-diskedge { fill: var(--fig-diskedge); } .s-diskedge { stroke: var(--fig-diskedge); }
-.f-dot { fill: var(--fig-dot); } .s-dot { stroke: var(--fig-dot); }
-.f-mark { fill: var(--fig-mark); } .s-mark { stroke: var(--fig-mark); }
-.f-stop { fill: var(--fig-stop); } .s-stop { stroke: var(--fig-stop); }
-.f-paper { fill: var(--fig-paper); } .s-paper { stroke: var(--fig-paper); }
+/* The point that moves along a boundary in all panels (src/read/Follow.tsx), and the line under the figure. */
+.drawing[data-live] { position: relative; }
+.live__marks { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 220ms var(--ease-out); }
+.live__marks[data-on] { opacity: 1; }
+.live__marks [data-off] { display: none; }
+.live__point circle { fill: var(--side); stroke: var(--fig-paper); stroke-width: 1.4; transition: fill 120ms linear; }
+.live__point .live__halo { stroke: none; opacity: 0.28; }
+.live__other circle { fill: var(--fig-paper); stroke: var(--fig-ink); stroke-width: 1.5; }
+.live__trail { fill: none; stroke: var(--fig-ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; }
+.live__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.1rem; width: 100%; justify-content: center; min-height: 2.4rem; margin-top: 0.9rem; font: 1rem/1.35 var(--font-sans); cursor: default; }
+.live__play { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid var(--rule-strong); border-radius: 50%; background: none; color: var(--ink-2); cursor: pointer; }
+.live__play:hover { color: var(--ink); background: color-mix(in oklab, var(--ink) 8%, transparent); }
+.live__play svg { fill: currentColor; }
+.live__line { flex: 1 1 13rem; max-width: 19rem; position: relative; height: 2.2rem; margin: 0 0.6rem; }
+.live__side { position: absolute; top: calc(50% - 2px); height: 4px; background: var(--side); }
+.live__stop { position: absolute; top: 50%; display: grid; place-items: center; min-width: 1.35em; height: 1.35em; padding: 0 0.15em; transform: translate(-50%, -50%); border-radius: 1em; background: var(--fig-paper); color: var(--ink); font-family: KaTeX_Main, var(--font-serif); line-height: 1; white-space: nowrap; }
+/* A place without a number, such as a node inside a side, is seen only while the point is there. */
+.live__stop[data-plain] { min-width: 0.7em; height: 0.7em; padding: 0; }
+.live__stop[data-plain]:not([data-here]) { background: none; }
+.live__thumb { position: absolute; top: 50%; width: 1.5rem; height: 1.5rem; margin: -0.75rem; border: 2px solid var(--side); border-radius: 50%; opacity: 0; transition: opacity 160ms var(--ease-out); pointer-events: none; }
+/* At a corner the ring is as wide as the name of the corner. */
+.live__stop[data-here] { box-shadow: 0 0 0 2px var(--ink); }
+.live__thumb[data-on] { opacity: 1; background: color-mix(in oklab, var(--side) 22%, transparent); }
+.live__line input { position: absolute; inset: 0 -0.75rem; width: calc(100% + 1.5rem); height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.live__line:has(input:focus-visible) { outline: 2px solid var(--lit); outline-offset: 0.35rem; border-radius: 4px; }
+/* The words stand beside the line, or in a narrow column under it. */
+.live__says { display: grid; max-width: 100%; padding-right: 3px; align-items: center; color: var(--ink-2); min-height: 1.35em; }
+.live__says p { grid-area: 1 / 1; margin: 0; }
+.live__unsaid { visibility: hidden; }
+.live__row[data-under] .live__says { text-align: center; }
+@media (max-width: 40em) { .live__line { max-width: none; } .live__says { flex-basis: 100%; } }
+
+/* The second selector is for a drawing that stands inside the text like a formula: KaTeX takes the lines away from the paths it contains. */
+.f-ink { fill: var(--fig-ink); } .s-ink, .katex svg .s-ink { stroke: var(--fig-ink); }
+.f-faint { fill: var(--fig-faint); } .s-faint, .katex svg .s-faint { stroke: var(--fig-faint); }
+.f-red { fill: var(--fig-red); } .s-red, .katex svg .s-red { stroke: var(--fig-red); }
+.f-nodei { fill: var(--fig-nodei); } .s-nodei, .katex svg .s-nodei { stroke: var(--fig-nodei); }
+.f-nodej { fill: var(--fig-nodej); } .s-nodej, .katex svg .s-nodej { stroke: var(--fig-nodej); }
+.f-lagone { fill: var(--fig-lagone); } .s-lagone, .katex svg .s-lagone { stroke: var(--fig-lagone); }
+.f-lagtwo { fill: var(--fig-lagtwo); } .s-lagtwo, .katex svg .s-lagtwo { stroke: var(--fig-lagtwo); }
+.f-lagthree { fill: var(--fig-lagthree); } .s-lagthree, .katex svg .s-lagthree { stroke: var(--fig-lagthree); }
+.f-disk { fill: var(--fig-disk); } .s-disk, .katex svg .s-disk { stroke: var(--fig-disk); }
+.f-disktwo { fill: var(--fig-disktwo); } .s-disktwo, .katex svg .s-disktwo { stroke: var(--fig-disktwo); }
+.f-diskthree { fill: var(--fig-diskthree); } .s-diskthree, .katex svg .s-diskthree { stroke: var(--fig-diskthree); }
+.f-diskedge { fill: var(--fig-diskedge); } .s-diskedge, .katex svg .s-diskedge { stroke: var(--fig-diskedge); }
+.f-dot { fill: var(--fig-dot); } .s-dot, .katex svg .s-dot { stroke: var(--fig-dot); }
+.f-mark { fill: var(--fig-mark); } .s-mark, .katex svg .s-mark { stroke: var(--fig-mark); }
+.f-stop { fill: var(--fig-stop); } .s-stop, .katex svg .s-stop { stroke: var(--fig-stop); }
+.f-paper { fill: var(--fig-paper); } .s-paper, .katex svg .s-paper { stroke: var(--fig-paper); }

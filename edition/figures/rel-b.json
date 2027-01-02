@@ -3,14 +3,21 @@
  "alt": "A strand j and a strand i that cross twice equal eta times the vertical strands with a dot on i, minus eta times the vertical strands with a dot on j, for an arrow from j to i.",
  "steps": [
   {
-   "text": "The strand $(j)$ starts at the left and the strand $(i)$ at the right. They cross twice. The labels are joined by an arrow $(j)\\to(i)$.",
+   "text": "The strand labeled $(j)$ is drawn in violet, the strand labeled $(i)$ in black. The two labels are joined by an arrow $(j)\\to(i)$.",
    "light": [
-    "nodei",
+    "ink",
     "nodej"
    ]
   },
   {
-   "text": "In each diagram on the right both strands are vertical, and one of them carries a dot. The dot on $(i)$, the vertex at the head of the arrow, has the coefficient $\\eta$. The dot on $(j)$, the vertex at the tail, has the coefficient $-\\eta$.",
+   "text": "On the left the two strands cross twice and bound a bigon. On the right both are vertical.",
+   "light": [
+    "ink",
+    "nodej"
+   ]
+  },
+  {
+   "text": "Each diagram on the right has one dot. The dot on $(i)$, the vertex at the head of the arrow, has the coefficient $\\eta$. The dot on $(j)$, the vertex at the tail, has the coefficient $-\\eta$.",
    "light": [
     "dot"
    ]
@@ -18,7 +25,7 @@
   {
    "text": "The relation replaces a bigon between strands with adjacent labels by two diagrams without crossings. At $\\eta=0$ the left side is zero.",
    "light": [
-    "nodei",
+    "ink",
     "nodej",
     "dot"
    ]

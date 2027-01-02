@@ -1,6 +1,8 @@
 % Figure 16 of the paper (t1-s=id,degen.png, main.tex:3071-3076; text at main.tex:3189-3195): the ends of the two families for t_1 s.
 \documentclass[tikz,border=3pt]{standalone}
 \usepackage{figstyle}
+% ONE GRID FOR FIGURES 16 AND 17: the two files have the same macros and the same order of rows, (36)_y, the other end for y, (36)_u, the
+% other end for u. Columns: the chain of three disks S, the image of its boundary, the images of the left, middle and right disk.
 % LINES. In every panel T_1: x = x0 - M t (zeta: x0 = 0, eps: x0 = e), T_3: x = x0 + N t (delta: x0 = 0, gamma: x0 = e),
 % T_2: x = -k and x = e - k. Here x is the horizontal coordinate (minus the argument) and t is a height in which every line is straight.
 % Edges of the hexagon: 12 on alpha (T_2), 23 on gamma (T_3), 34 on eps (T_1), 45 on beta (T_2), 56 on delta (T_3), 61 on zeta (T_1).
@@ -10,66 +12,117 @@
 %   (36): a = eps.delta: t = e/(M+N) for y, (e-1)/(M+N) for u;   b = zeta.gamma: t = -e/(M+N)   [T_1 and T_3 only]
 %   (14): a = eps.alpha: t = (e-alpha)/M,    b = zeta.beta: t = -beta/M
 %   (25): a = gamma.beta: t = (beta-e)/N,    b = delta.alpha: t = alpha/N
-% y panels: lengths in cm, page height = t, a part of the universal cover.
-% u panels: lengths in turns, page height = -1.65 ln(1 - t/0.6), increasing in t. The scale is stretched so that the lines tend to
-% vertical lines at u = infinity, as in the original; intersections and their order do not depend on it.
-\newcommand\setY{\def\smp{2}\def\M{1.6}\def\N{1.6}\def\e{0.95}\def\k{1.4}\def\Hof##1{(##1)}\def\Tof##1{(##1)}\tikzset{row/.style={x=1cm,y=0.8cm}}}
-\newcommand\setU{\def\smp{17}\def\M{1}\def\N{0.8}\def\e{0.14}\def\k{0.22}\def\Hof##1{(-1.65*ln(1-(##1)/0.6))}\def\Tof##1{(0.6-0.6*exp(-(##1)/1.65))}\tikzset{row/.style={x=3cm,y=0.76cm}}}
+% y rows: lengths in cm, page height = t, a part of the universal cover.
+% u rows: lengths in turns. Page height h = -C ln(1 - t/s) for t > 0 and C' asinh(t/d) for t < 0 with C' = C d/s, so that the two parts
+% have the same slope at t = 0. The map is increasing, so intersections and their order do not depend on it. It gives room near 3 and 6, and the lines
+% become steep toward u = infinity, as in the original.
+\newcommand\setY{\def\smp{2}\def\M{1.733}\def\N{1.733}\def\e{1.04}\def\k{1.46}\def\Hof##1{(##1)}\def\Tof##1{(##1)}\tikzset{row/.style={x=1cm,y=1cm}}}
+\def\uC{1.65}\def\us{0.5}\def\ud{0.25}\pgfmathsetmacro\uCC{\uC*\ud/\us}
+\newcommand\asinhof[1]{ln((#1)+sqrt((#1)*(#1)+1))}
+\newcommand\setU{\def\smp{41}\def\M{1}\def\N{0.9}\def\e{0.13}\def\k{0.22}%
+  \def\Hof##1{((##1)>0 ? -\uC*ln(1-max(##1,0)/\us) : -\uCC*\asinhof{-min(##1,0)/\ud})}%
+  \def\Tof##1{((##1)>0 ? \us-\us*exp(-max(##1,0)/\uC) : \ud*sinh(min(##1,0)/\uCC))}\tikzset{row/.style={x=3.5cm,y=1cm}}}
 \newcommand\place[3]{\coordinate (#1) at ({#2},{\Hof{#3}});}
 % one edge, drawn with the page height as parameter (\Tof is the inverse of \Hof): role, x0, slope, first t, last t.   \dx is the lift (in turns) by which a copy is moved
 \def\dx{0}
 \newcommand\curve[4]{\pgfextra{\pgfmathsetmacro\hA{\Hof{#3}}\pgfmathsetmacro\hB{\Hof{#4}}} plot[domain=\hA:\hB, samples={\ifdim#2pt=0pt 2\else\smp\fi}] ({(#1)+(#2)*\Tof{\x}+\dx},{\x})}
-\newcommand\band[5]{\draw[disk boundary] \curve{#2}{#3}{#4}{#5};}
+\newcommand\band[5]{\draw[disk boundary, slim] \curve{#2}{#3}{#4}{#5};}
 \newcommand\lagr[5]{\draw[#1] \curve{#2}{#3}{#4}{#5};}
+\newcommand\rest[5]{\draw[#1, line width=0.45pt] \curve{#2}{#3}{#4}{#5};}% a Lagrangian away from the boundary of S
 \newcommand\area[5]{ \pgfextra{\pgfmathsetmacro\hA{\Hof{#4}}\pgfmathsetmacro\hB{\Hof{#5}}} -- plot[domain=\hA:\hB, samples={\ifdim#3pt=0pt 2\else\smp\fi}] ({(#2)+(#3)*\Tof{\x}+\dx},{\x})}
-% corners: black disc 1..6, coloured square for the nodes a, b
-\newcommand\pt[3]{\fill[ink] (#1) circle[radius=1.9pt]; \path (#1) node[tag, inner sep=3.6pt, anchor=#3+180] {$#2$};}
-% the same with a smaller distance and a horizontal shift #4, for the point 6 on the u cylinder, where the lines are close together
-\newcommand\ptnear[4]{\fill[ink] (#1) circle[radius=1.9pt]; \path (#1) node[tag, inner sep=2.7pt, xshift=#4, anchor=#3+180] {$#2$};}
-\newcommand\nd[3]{\fill[fill=mark] (#1) ++(-2.1pt,-2.1pt) rectangle ++(4.2pt,4.2pt); \path (#1) node[tag, inner sep=3.6pt, text=mark, anchor=#3+180] {$#2$};}
-% a triangle in the universal cover; #1 = its three edges
-\newcommand\tri[2]{\let\E\area \fill[disk] #2 #1 -- cycle; \let\E\band #1 \let\E\lagr #1}
-% chain of three disks: outer left top, left bottom, middle top, middle bottom, right top, right bottom, left node, right node
-\newcommand\chain[8]{\def\r{0.46}
-  \draw[outline] (-2*\r,0) circle[radius=\r] (0,0) circle[radius=\r] (2*\r,0) circle[radius=\r];
+% The way of the website's moving point (tools/live.py). Each side of the hexagon has two halves, so that the point reaches a node in all panels
+% at the same time: side k (k = 1: from 1 to 2, and so on) is s(2k-1), from its corner to the node, and s(2k), from the node to the next corner.
+% A side without a node is halved at its middle. \sideof finds k and the heights t of its two corners from the line on which an edge lies.
+\newcommand\halves[1]{\pgfmathtruncatemacro\sA{2*mod((#1)-1,6)+1}\pgfmathtruncatemacro\sB{\sA+1}}
+\newcommand\sideof[2]{\pgfmathsetmacro\xA{#2-\e}\pgfmathsetmacro\xA{abs(\xA-round(\xA))<0.01}\pgfmathsetmacro\xB{#2-(\be)}\pgfmathsetmacro\xB{abs(\xB-round(\xB))<0.01}%
+  \csname on #1\endcsname\halves{\sK}}
+\expandafter\def\csname on lag one\endcsname{\ifdim\xA pt>0pt \def\sK{3}\def\tF{0}\let\tG\td\else\def\sK{6}\def\tF{0}\let\tG\ta\fi}
+\expandafter\def\csname on lag two\endcsname{\ifdim\xB pt>0pt \def\sK{4}\let\tF\td\let\tG\te\else\def\sK{1}\let\tF\ta\let\tG\tb\fi}
+\expandafter\def\csname on lag three\endcsname{\ifdim\xA pt>0pt \def\sK{2}\let\tF\tb\def\tG{0}\else\def\sK{5}\let\tF\te\def\tG{0}\fi}
+\newcommand\liv[5]{\ifdefined\LIVE\livedge{#1}{#2}{#3}{#4}{#5}\fi}
+\newcommand\livedge[5]{\sideof{#1}{#2}\pgfmathtruncatemacro\hF{abs(#4-(\tF))<0.002}\pgfmathtruncatemacro\hG{abs(#5-(\tG))<0.002}%
+  \ifnum\hF=1 \ifnum\hG=1 \pgfmathsetmacro\tH{\Tof{((\Hof{#4})+(\Hof{#5}))/2}}\draw[live=\rw.\pn/s\sA] \curve{#2}{#3}{#4}{\tH};\draw[live=\rw.\pn/s\sB] \curve{#2}{#3}{\tH}{#5};%
+    \else\draw[live=\rw.\pn/s\sA] \curve{#2}{#3}{#4}{#5};\fi\else\draw[live=\rw.\pn/s\sB] \curve{#2}{#3}{#4}{#5};\fi}
+\def\hp{0.56}\tikzset{head/.style={draw=none, postaction={decorate}, decoration={markings, mark=at position \hp with {\arrow[ink, line width=0.7pt]{Stealth[length=5pt, width=4.2pt, inset=1pt]}}}}}
+\newcommand\heads[5]{\draw[head] \curve{#2}{#3}{#4}{#5};}
+% corners: black disc 1..6, coloured square for the nodes a, b.  \ptat and \ndat take the centre of the label as an offset in cm
+\newcommand\pt[3]{\fill[ink] (#1) circle[radius=1.8pt]; \path (#1) node[tag, inner sep=3.4pt, anchor=#3+180] {$#2$};}
+\newcommand\ptat[3]{\fill[ink] (#1) circle[radius=1.8pt]; \path (#1) ++#3 node[tag, inner sep=0pt] {$#2$};}
+\newcommand\nd[3]{\nodept{(#1)}{}{0}\path (#1) node[tag, inner sep=3.8pt, text=mark, anchor=#3+180] {$#2$};}
+\newcommand\ndat[3]{\nodept{(#1)}{}{0}\path (#1) ++#3 node[tag, inner sep=0pt, text=mark] {$#2$};}
+\newcommand\tri[2]{\let\E\area \fill[disk] #2 #1 -- cycle; \let\E\band #1 \let\E\lagr #1 \let\E\liv #1}
+% an outer disk, scaled to the same size in every row: centre of its column, x from, x to, t from, t to, unit of x in cm, contents
+\def\maxw{1.3}\def\maxh{1.75}
+\newcommand\sidedisk[7]{\pgfmathsetmacro\hA{\Hof{#4}}\pgfmathsetmacro\hB{\Hof{#5}}%
+  \pgfmathsetmacro\sc{min(\maxw/(abs((#3)-(#2))*#6),\maxh/abs(\hB-\hA))}%
+  \begin{scope}[shift={(#1,0.1)}, x={\sc*#6*1cm}, y={\sc*1cm}, shift={({-((#2)+(#3))/2},{-(\hA+\hB)/2})}]#7\end{scope}}
+\newcommand\triple[2]{\node[tag, anchor=base] at (#1,\low) {$(#2)$};}% \low is the line of the names in a row
+% 6 on the u cylinder is named from above, because the lines through 3 leave no room beside it
+\newcommand\sixfar{\fill[ink] (6) circle[radius=1.8pt]; \draw[guide] (6) ++(0.025cm,0.11cm) -- ++(0.12cm,0.66cm); \path (6) ++(0.17cm,0.93cm) node[tag, inner sep=0pt] {$6$};}
+% the chain of three disks. Each arc has the colour of the Lagrangian on which it lies.
+\def\r{0.46}
+\newcommand\arcs[3]{\draw[#1] (#2:\r) arc[start angle=#2, end angle=#3, radius=\r];}
+\newcommand\chain[9]{% labels: left top, left bottom, middle top, middle bottom, right top, right bottom, left node, right node; #9 = arcs
+  \foreach \x in {-2*\r,0,2*\r} \fill[disk] (\x,0) circle[radius=\r];
+  #9
   \coordinate (c1) at ($(-2*\r,0)+(125:\r)$); \coordinate (c2) at ($(-2*\r,0)+(235:\r)$);
   \coordinate (c3) at (0,\r); \coordinate (c4) at (0,-\r);
   \coordinate (c5) at ($(2*\r,0)+(55:\r)$); \coordinate (c6) at ($(2*\r,0)+(-55:\r)$);
   \coordinate (c7) at (-\r,0); \coordinate (c8) at (\r,0);
   \pt{c1}{#1}{135}\pt{c2}{#2}{225}\pt{c3}{#3}{90}\pt{c4}{#4}{270}\pt{c5}{#5}{45}\pt{c6}{#6}{-45}
-  \nd{c7}{#7}{180}\nd{c8}{#8}{0}
-  \filldraw[draw=ink, fill=paper, line width=0.8pt] (0,0) circle[radius=1.8pt]; \path (0,0) node[tag, inner sep=3pt, anchor=south] {$q$};}
-\newcommand\case[3]{\node[tag, anchor=base west] at (0,#3) {(#1)\quad $#2$};}
-\newcommand\triple[2]{\node[tag, anchor=base] at #1 {$(#2)$};}
-% main drawing for y: box of the plane, all six lines; #1 = edges of the degenerate disk
-\newcommand\mainY[1]{\begin{scope}\clip (-1.75,-1.7) rectangle (1.65,1.7);
-    \let\E\band #1
-    \foreach \z in {0,\e} {\lagr{lag one}{\z}{-\M}{-1.8}{1.8} \lagr{lag two}{\z-\k}{0}{-1.8}{1.8} \lagr{lag three}{\z}{\N}{-1.8}{1.8}}
+  \nd{c7}{#7}{180}\nd{c8}{#8}{0} \branchpt{(0,0)}{}{0} \node[tag, text=mark, inner sep=0pt] at (0.02,0.24) {$q$};}
+% colours of: left disk top, left, bottom; middle disk upper left, lower left, lower right, upper right; right disk bottom, right, top
+\newcommand\arcsof[9]{\begin{scope}[shift={(-2*\r,0)}]\arcs{#1}{0}{125}\arcs{#2}{125}{235}\arcs{#3}{235}{360}\end{scope}%
+  \arcs{#4}{90}{180}\arcs{#5}{180}{270}\arcs{#6}{270}{360}\arcs{#7}{0}{90}%
+  \begin{scope}[shift={(2*\r,0)}]\arcs{#8}{180}{305}\arcs{#9}{-55}{55}}
+\newcommand\lastarc[1]{\arcs{#1}{55}{180}\end{scope}}
+% the same way on the chain: #1 = number of the side from the middle disk over its left node to the left disk, here the side of its upper left arc
+\newcommand\warc[4]{\halves{#1}\draw[live=\rw.s/s#2] (#3:\r) arc[start angle=#3, end angle=#4, radius=\r];}
+\newcommand\chainway[1]{\warc{#1}{\sA}{90}{180}\warc{#1+2}{\sB}{180}{270}\warc{#1+3}{\sA}{270}{360}\warc{#1+5}{\sB}{0}{90}%
+  \begin{scope}[shift={(-2*\r,0)}]\warc{#1}{\sB}{0}{125}\warc{#1+1}{\sA}{125}{180}\warc{#1+1}{\sB}{180}{235}\warc{#1+2}{\sA}{235}{360}\end{scope}%
+  \begin{scope}[shift={(2*\r,0)}]\warc{#1+3}{\sB}{180}{305}\warc{#1+4}{\sA}{-55}{0}\warc{#1+4}{\sB}{0}{55}\warc{#1+5}{\sA}{55}{180}\end{scope}}
+\newcommand\chainof[2]{\begin{scope}[shift={(1.24,-0.12)}]\csname chain#1\endcsname\chainway{#2}\end{scope}}
+\expandafter\newcommand\csname chain36\endcsname{\chain{4}{5}{3}{6}{2}{1}{a}{b}{\arcsof{lag one}{lag two}{lag three}{lag one}{lag three}{lag one}{lag three}{lag one}{lag two}\lastarc{lag three}}}
+\expandafter\newcommand\csname chain14\endcsname{\chain{5}{6}{4}{1}{3}{2}{b}{a}{\arcsof{lag two}{lag three}{lag one}{lag two}{lag one}{lag two}{lag one}{lag two}{lag three}\lastarc{lag one}}}
+\expandafter\newcommand\csname chain25\endcsname{\chain{3}{4}{2}{5}{1}{6}{a}{b}{\arcsof{lag three}{lag one}{lag two}{lag three}{lag two}{lag three}{lag two}{lag three}{lag one}\lastarc{lag two}}}
+\def\top{1.15}\newcommand\case[2]{\node[tag, anchor=base west, inner sep=0pt] at (0,\top) {(#1)\enspace $#2$};}
+% main drawing for y: a box of the plane with all six lines; #1 = edges of the degenerate disk.  \yB is the lower side of the box
+\newcommand\mainY[1]{\begin{scope}\clip (-1.76,\yB) rectangle (1.22,\yB+2.6);
+    \foreach \z in {0,\e} {\rest{lag one}{\z}{-\M}{-2}{2} \rest{lag two}{\z-\k}{0}{-2}{2} \rest{lag three}{\z}{\N}{-2}{2}}
+    \let\E\band #1 \let\E\lagr #1 \def\pn{y}\let\E\liv #1
   \end{scope}
-  \laglabel{lagone}{(-1.75,1.4)}{\mathcal T_1}{left} \laglabel{lagtwo}{({\e/2-\k},1.7)}{\mathcal T_2}{above}
-  \laglabel{lagthree}{(1.65,0.74)}{\mathcal T_3}{right}}
-% u cylinder: strip -0.53 < x < 0.47, from t = -1.9 (bottom) to t = 0.39 (top)
-\pgfmathsetmacro\uB{-1.65*ln(1+1.9/0.6)} \pgfmathsetmacro\uT{-1.65*ln(1-0.39/0.6)}
-\newcommand\mainU[1]{\flatset{-0.53}{\uB}{\uT}
-  \begin{scope}\clip (-0.53,\uB) rectangle (0.47,\uT);
-    \foreach \dx in {-1,0,1} {\let\E\band #1}
-    \foreach \z in {0,\e} {\foreach \dx in {-2,-1,0} {\lagr{lag one}{\z}{-\M}{-1.9}{0.39}} \foreach \dx in {0,1} {\lagr{lag three}{\z}{\N}{-1.9}{0.39}}}
-    \foreach \z in {0,\e} {\lagr{lag two}{\z-\k}{0}{-1.9}{0.39}}
+  \laglabel{lagtwo}{({\e/2-\k},\yB+2.6)}{\mathcal T_2}{above} \laglabel{lagone}{(-1.76,\yOne)}{\mathcal T_1}{left} \laglabel{lagthree}{(-1.76,\yThree)}{\mathcal T_3}{left}}
+% u cylinder: strip -0.53 < x < 0.47, from \uB to \uT
+\def\uL{-0.53}
+\newcommand\mainU[1]{\flatset{\uL}{\uB}{\uT}
+  \begin{scope}\clip (\uL,\uB) rectangle (\uL+1,\uT);
+    \foreach \z in {0,\e} {\foreach \dx in {-2,-1,0} {\rest{lag one}{\z}{-\M}{\tLo}{\tHi}} \foreach \dx in {0,1,2} {\rest{lag three}{\z}{\N}{\tLo}{\tHi}}}
+    \foreach \z in {0,\e} {\rest{lag two}{\z-\k}{0}{\tLo}{\tHi}}
+    \foreach \dx in {-1,0,1} {\let\E\band #1} \foreach \dx in {-1,0,1} {\let\E\lagr #1} \def\pn{u}\foreach \dx in {-1,0,1} {\let\E\liv #1}
   \end{scope}
-  \flatcyl{-0.53}{\uB}{\uT} \flatends{u}
-  \fill[stop] (-0.51,\uT) ++(0,-2.4pt) rectangle ++(0.08,4.8pt);
-  \node[tag, text=stop, anchor=south, yshift=1pt] at (-0.47,\uT) {stop};
-  \laglabel{lagone}{(-0.30,\uT)}{\mathcal T_1}{above} \laglabel{lagtwo}{(-0.13,\uT)}{\mathcal T_2}{above} \laglabel{lagthree}{(0.39,\uT)}{\mathcal T_3}{above}}
-% middle component on the u cylinder: #1 = its edges over one turn, #2 = its first corner; the area reaches u = infinity
-\newcommand\midU[3]{\flatset{-0.53}{\uB}{\uT}
-  \begin{scope}\clip (-0.53,\uB) rectangle (0.47,\uT);
+  \flatcyl{\uL}{\uB}{\uT} \flatends{u}
+  \fill[stop] (\uL+0.02,\uT) ++(0,-2.4pt) rectangle ++(0.07,4.8pt);
+  \node[tag, text=stop, anchor=south west, inner xsep=0pt, yshift=1pt] at (\uL-0.07,\uT) {stop};
+  \laglabel{lagone}{({\e/2-\tHi},\uT)}{\mathcal T_1}{above} \laglabel{lagtwo}{({\e/2-\k},\uT)}{\mathcal T_2}{above} \laglabel{lagthree}{({\e/2+\N*\tHi},\uT)}{\mathcal T_3}{above}}
+% middle component on the u cylinder: #1 = its edges over one turn, #2 = its first corner, #3 = edges with an arrowhead
+\newcommand\midU[3]{\flatset{\uL}{\uB}{\uT}
+  \begin{scope}\clip (\uL,\uB) rectangle (\uL+1,\uT);
     \let\E\area
     \fill[disk] ({#2-2},\uT) \pgfextra{\def\dx{-2}} #1 \pgfextra{\def\dx{-1}} #1 \pgfextra{\def\dx{0}} #1 \pgfextra{\def\dx{1}} #1 -- ({#2+2},\uT) -- cycle;% one path over four turns, so without a seam
     \def\dx{0}
     \foreach \dx in {-1,0} {\let\E\band #1}
-    \foreach \dx in {-1,0} {\let\E\lagr #1}
+    \foreach \dx in {-1,0} {\let\E\lagr #1} \def\pn{m2}\foreach \dx in {-1,0} {\let\E\liv #1}
+    \let\E\heads #3
   \end{scope}
-  \flatcyl{-0.53}{\uB}{\uT}}
+  \flatcyl{\uL}{\uB}{\uT}
+  \branchpt{(\uL+0.5,\uT)}{}{0} \node[tag, text=mark, anchor=south, inner sep=4.5pt] at (\uL+0.5,\uT) {$q$};}
+% the component that Figures 16 and 17 share
+\newcommand\frameY{\draw[guide, rounded corners=3pt] (9.85,-1.62) rectangle (13.25,1.55);}
+\newcommand\frameU{\draw[guide, rounded corners=3pt] (9.85,-2.9) rectangle (13.25,2.76);}
+\newcommand\heading[1]{\node[tag, anchor=base] at (1.24,#1) {$\mathcal S$}; \node[tag, anchor=base] at (5.82,#1) {image of $\partial\mathcal S$};
+  \node[tag, anchor=base] at (11.55,#1) {images of the three disks};}
+\def\cA{8.81}\def\cM{11.55}\def\cB{14.36}
+\def\yB{-1.0}\def\yOne{1.3}\def\yThree{-0.9}\def\uB{-2.3}\def\uT{2.25}\def\uS{0.025}\pgfmathsetmacro\tLo{\ud*sinh(\uB/\uCC)}\pgfmathsetmacro\tHi{\us-\us*exp(-\uT/\uC)}
 \begin{document}
 \begin{tikzpicture}
 % t_1 s: the dot is at 5, so w = 1 at 5 on the u cylinder. alpha: x = e - k (right), beta: x = -k (left).
@@ -77,109 +130,78 @@
   \pgfmathsetmacro\al{\e-\k}\pgfmathsetmacro\be{-\k}
   \pgfmathsetmacro\ta{-\al/\M}\pgfmathsetmacro\tb{(\al-\e)/\N}\pgfmathsetmacro\td{(\e-\be)/\M}\pgfmathsetmacro\te{(\be-#1)/\N}
   \place{1}{\al}{\ta}\place{2}{\al}{\tb}\place{3}{\e}{0}\place{4}{\be}{\td}\place{5}{\be}{\te}\place{6}{0}{0}}
+\heading{1.8}
 % ---------------------------------------------------------------------- (a) (36)_y
 \begin{scope}[shift={(0,0)}]
-\setY \points{0}
+\setY \def\low{-1.45} \points{0}
 \pgfmathsetmacro\tA{\e/(\M+\N)}\pgfmathsetmacro\tB{-\e/(\M+\N)}
-\case{a}{(36)_y}{1.15}
-\begin{scope}[shift={(1.5,0)}]\chain{4}{5}{3}{6}{2}{1}{a}{b}\end{scope}
-\begin{scope}[shift={(5.1,0)}, row] \points{0}\place{a}{\N*\tA}{\tA}\place{b}{-\M*\tB}{\tB}
+\def\rw{a}\case{a}{(36)_y}\chainof{36}{3}
+\begin{scope}[shift={(5.82,{-\yB-1.4})}, row] \points{0}\place{a}{\N*\tA}{\tA}\place{b}{-\M*\tB}{\tB}
   \mainY{\E{lag two}{\be}{0}{\td}{\te}\E{lag three}{0}{\N}{\te}{\tA}\E{lag one}{\e}{-\M}{\tA}{\td}\E{lag one}{\e}{-\M}{0}{\tA}\E{lag three}{0}{\N}{\tA}{0}\E{lag one}{0}{-\M}{0}{\tB}\E{lag three}{\e}{\N}{\tB}{0}\E{lag two}{\al}{0}{\ta}{\tb}\E{lag three}{\e}{\N}{\tb}{\tB}\E{lag one}{0}{-\M}{\tB}{\ta}}
-  \pt{4}{4}{45} \pt{5}{5}{-45} \pt{3}{3}{0} \pt{2}{2}{-45} \pt{1}{1}{200} \pt{6}{6}{90} \nd{a}{a}{90} \nd{b}{b}{270} 
+  \ptat{4}{4}{(0.2cm,0.19cm)}\pt{5}{5}{-35}\ptat{3}{3}{(0.37cm,0)}\pt{2}{2}{-35}\pt{1}{1}{205}\ptat{6}{6}{(0,0.27)}\nd{a}{a}{90}\nd{b}{b}{270}
 \end{scope}
-\begin{scope}[shift={(8.9,0)}, row] \points{0}\place{a}{\N*\tA}{\tA}\place{b}{-\M*\tB}{\tB}
-  \tri{\E{lag two}{\be}{0}{\td}{\te}\E{lag three}{0}{\N}{\te}{\tA}\E{lag one}{\e}{-\M}{\tA}{\td}}{({\be+(0)*(\td)+(0)},{\Hof{\td}})}
-  \pt{4}{4}{90} \pt{5}{5}{270} \nd{a}{a}{0} 
-  \triple{(-0.6,-2.05)}{a45}
-\end{scope}
-\begin{scope}[shift={(10.1,0)}, row] \points{0}\place{a}{\N*\tA}{\tA}\place{b}{-\M*\tB}{\tB}
-  \tri{\E{lag one}{\e}{-\M}{0}{\tA}\E{lag three}{0}{\N}{\tA}{0}\E{lag one}{0}{-\M}{0}{\tB}\E{lag three}{\e}{\N}{\tB}{0}}{({\e+(-\M)*(0)+(0)},{\Hof{0}})}
-  \pt{3}{3}{0} \nd{a}{a}{90} \pt{6}{6}{180} \nd{b}{b}{270} 
-  \triple{(0.47,-2.05)}{3a6b}
-\end{scope}
-\begin{scope}[shift={(12.5,0)}, row] \points{0}\place{a}{\N*\tA}{\tA}\place{b}{-\M*\tB}{\tB}
-  \tri{\E{lag two}{\al}{0}{\ta}{\tb}\E{lag three}{\e}{\N}{\tb}{\tB}\E{lag one}{0}{-\M}{\tB}{\ta}}{({\al+(0)*(\ta)+(0)},{\Hof{\ta}})}
-  \pt{1}{1}{90} \pt{2}{2}{270} \nd{b}{b}{0} 
-  \triple{(0,-2.05)}{12b}
-\end{scope}
+\def\pn{m1}\sidedisk{\cA}{\be}{\N*\tA}{\te}{\td}{1}{\points{0}\place{a}{\N*\tA}{\tA}\place{b}{-\M*\tB}{\tB}\tri{\E{lag two}{\be}{0}{\td}{\te}\E{lag three}{0}{\N}{\te}{\tA}\E{lag one}{\e}{-\M}{\tA}{\td}}{({(\be)+(0)*(\td)},{\Hof{\td}})}\pt{4}{4}{180}\pt{5}{5}{180}\nd{a}{a}{0}}
+\triple{\cA}{a45}
+\def\pn{m3}\sidedisk{\cB}{\al}{-\M*\tB}{\tb}{\ta}{1}{\points{0}\place{a}{\N*\tA}{\tA}\place{b}{-\M*\tB}{\tB}\tri{\E{lag two}{\al}{0}{\ta}{\tb}\E{lag three}{\e}{\N}{\tb}{\tB}\E{lag one}{0}{-\M}{\tB}{\ta}}{({(\al)+(0)*(\ta)},{\Hof{\ta}})}\pt{1}{1}{180}\pt{2}{2}{180}\nd{b}{b}{0}}
+\triple{\cB}{12b}
+{\def\maxw{2.3}\def\maxh{1.9}\def\pn{m2}\sidedisk{\cM}{0}{\e}{\tB}{\tA}{1}{\points{0}\place{a}{\N*\tA}{\tA}\place{b}{-\M*\tB}{\tB}\tri{\E{lag one}{\e}{-\M}{0}{\tA}\E{lag three}{0}{\N}{\tA}{0}\E{lag one}{0}{-\M}{0}{\tB}\E{lag three}{\e}{\N}{\tB}{0}}{({(\e)+(-\M)*(0)},{\Hof{0}})}\let\E\heads \E{lag one}{\e}{-\M}{0}{\tA}\E{lag three}{0}{\N}{\tA}{0}\E{lag one}{0}{-\M}{0}{\tB}\E{lag three}{\e}{\N}{\tB}{0}\branchpt{({(\N*\tA+-\M*\tB)/2},{(\tA+\tB)/2})}{}{0}\path ({(\N*\tA+-\M*\tB)/2},{(\tA+\tB)/2}) ++(0.24,0) node[tag, text=mark, inner sep=0pt] {$q$};\pt{3}{3}{0}\nd{a}{a}{90}\pt{6}{6}{180}\nd{b}{b}{270}}}
+\triple{\cM}{3a6b}
+\frameY
 \end{scope}
 % ---------------------------------------------------------------------- (b) (14)_y
-\begin{scope}[shift={(0,-3.3)}]
-\setY \points{0}
+\begin{scope}[shift={(0,-3.2)}]
+\setY \def\low{-1.45} \points{0}
 \pgfmathsetmacro\tA{(\e-\al)/\M}\pgfmathsetmacro\tB{-\be/\M}
-\case{b}{(14)_y}{1.15}
-\begin{scope}[shift={(1.5,0)}]\chain{5}{6}{4}{1}{3}{2}{b}{a}\end{scope}
-\begin{scope}[shift={(5.1,0)}, row] \points{0}\place{a}{\al}{\tA}\place{b}{\be}{\tB}
+\def\rw{b}\case{b}{(14)_y}\chainof{14}{4}
+\begin{scope}[shift={(5.82,{-\yB-1.4})}, row] \points{0}\place{a}{\al}{\tA}\place{b}{\be}{\tB}
   \mainY{\E{lag three}{0}{\N}{\te}{0}\E{lag one}{0}{-\M}{0}{\tB}\E{lag two}{\be}{0}{\tB}{\te}\E{lag two}{\al}{0}{\ta}{\tA}\E{lag one}{\e}{-\M}{\tA}{\td}\E{lag two}{\be}{0}{\td}{\tB}\E{lag one}{0}{-\M}{\tB}{\ta}\E{lag two}{\al}{0}{\tA}{\tb}\E{lag three}{\e}{\N}{\tb}{0}\E{lag one}{\e}{-\M}{0}{\tA}}
-  \pt{4}{4}{45} \pt{5}{5}{-45} \pt{3}{3}{0} \pt{2}{2}{-45} \pt{1}{1}{45} \pt{6}{6}{0} \nd{a}{a}{45} \nd{b}{b}{215} 
+  \ptat{4}{4}{(0.2cm,0.19cm)}\pt{5}{5}{-35}\ptat{3}{3}{(0.37cm,0)}\pt{2}{2}{-35}\pt{1}{1}{205}\ptat{6}{6}{(0.37cm,0)}\ndat{a}{a}{(0.19cm,0.17cm)}\ndat{b}{b}{(-0.21cm,-0.12cm)}
 \end{scope}
-\begin{scope}[shift={(8.9,0)}, row] \points{0}\place{a}{\al}{\tA}\place{b}{\be}{\tB}
-  \tri{\E{lag three}{0}{\N}{\te}{0}\E{lag one}{0}{-\M}{0}{\tB}\E{lag two}{\be}{0}{\tB}{\te}}{({0+(\N)*(\te)+(0)},{\Hof{\te}})}
-  \nd{b}{b}{90} \pt{5}{5}{270} \pt{6}{6}{0} 
-  \triple{(-0.8,-2.05)}{56b}
+\def\pn{m1}\sidedisk{\cA}{\be}{0}{\te}{\tB}{1}{\points{0}\place{a}{\al}{\tA}\place{b}{\be}{\tB}\tri{\E{lag three}{0}{\N}{\te}{0}\E{lag one}{0}{-\M}{0}{\tB}\E{lag two}{\be}{0}{\tB}{\te}}{({(0)+(\N)*(\te)},{\Hof{\te}})}\nd{b}{b}{180}\pt{5}{5}{180}\pt{6}{6}{0}}
+\triple{\cA}{56b}
+\def\pn{m3}\sidedisk{\cB}{\al}{\e}{\tb}{\tA}{1}{\points{0}\place{a}{\al}{\tA}\place{b}{\be}{\tB}\tri{\E{lag two}{\al}{0}{\tA}{\tb}\E{lag three}{\e}{\N}{\tb}{0}\E{lag one}{\e}{-\M}{0}{\tA}}{({(\al)+(0)*(\tA)},{\Hof{\tA}})}\nd{a}{a}{180}\pt{2}{2}{180}\pt{3}{3}{0}}
+\triple{\cB}{a23}
+{\def\maxw{2.3}\def\maxh{1.9}\def\pn{m2}\sidedisk{\cM}{\be}{\al}{\ta}{\td}{1}{\points{0}\place{a}{\al}{\tA}\place{b}{\be}{\tB}\tri{\E{lag two}{\al}{0}{\ta}{\tA}\E{lag one}{\e}{-\M}{\tA}{\td}\E{lag two}{\be}{0}{\td}{\tB}\E{lag one}{0}{-\M}{\tB}{\ta}}{({(\al)+(0)*(\ta)},{\Hof{\ta}})}\let\E\heads \E{lag two}{\al}{0}{\ta}{\tA}\E{lag one}{\e}{-\M}{\tA}{\td}\E{lag two}{\be}{0}{\td}{\tB}\E{lag one}{0}{-\M}{\tB}{\ta}\branchpt{({(\al+\be)/2},{(\tA+\tB)/2})}{}{0}\path ({(\al+\be)/2},{(\tA+\tB)/2}) ++(0.24,0) node[tag, text=mark, inner sep=0pt] {$q$};\pt{1}{1}{0}\nd{a}{a}{0}\pt{4}{4}{180}\nd{b}{b}{180}}}
+\triple{\cM}{1a4b}
 \end{scope}
-\begin{scope}[shift={(11.35,0)}, row] \points{0}\place{a}{\al}{\tA}\place{b}{\be}{\tB}
-  \tri{\E{lag two}{\al}{0}{\ta}{\tA}\E{lag one}{\e}{-\M}{\tA}{\td}\E{lag two}{\be}{0}{\td}{\tB}\E{lag one}{0}{-\M}{\tB}{\ta}}{({\al+(0)*(\ta)+(0)},{\Hof{\ta}})}
-  \pt{1}{1}{270} \nd{a}{a}{0} \pt{4}{4}{90} \nd{b}{b}{180} 
-  \triple{(-0.9,-2.05)}{1a4b}
-\end{scope}
-\begin{scope}[shift={(12.35,0)}, row] \points{0}\place{a}{\al}{\tA}\place{b}{\be}{\tB}
-  \tri{\E{lag two}{\al}{0}{\tA}{\tb}\E{lag three}{\e}{\N}{\tb}{0}\E{lag one}{\e}{-\M}{0}{\tA}}{({\al+(0)*(\tA)+(0)},{\Hof{\tA}})}
-  \nd{a}{a}{90} \pt{2}{2}{270} \pt{3}{3}{0} 
-  \triple{(0.2,-2.05)}{a23}
-\end{scope}
-\end{scope}
-% ---------------------------------------------------------------------- (c) (25)_u
-\begin{scope}[shift={(0,-6.95)}]
-\setU \points{1}
-\pgfmathsetmacro\tA{(\be-\e)/\N}\pgfmathsetmacro\tB{\al/\N}
-\case{c}{(25)_u}{1.15}
-\begin{scope}[shift={(1.5,0)}]\chain{3}{4}{2}{5}{1}{6}{a}{b}\end{scope}
-\begin{scope}[shift={(4.75,0)}, row] \points{1}\place{a}{\be}{\tA}\place{b}{\al}{\tB}
-  \mainU{\E{lag three}{\e}{\N}{\tA}{0}\E{lag one}{\e}{-\M}{0}{\td}\E{lag two}{\be}{0}{\td}{\tA}\E{lag two}{\be}{0}{\tA}{\te}\E{lag three}{0+1}{\N}{\te}{\tB}\E{lag two}{\al+1}{0}{\tB}{\tb}\E{lag three}{\e+1}{\N}{\tb}{\tA}\E{lag one}{0}{-\M}{0}{\ta}\E{lag two}{\al}{0}{\ta}{\tB}\E{lag three}{0}{\N}{\tB}{0}}
-  \pt{4}{4}{180} \pt{5}{5}{45} \pt{3}{3}{0} \pt{2}{2}{-45} \pt{1}{1}{200} \ptnear{6}{6}{90}{-0.5pt} \nd{a}{a}{-45} \nd{b}{b}{150} 
-\end{scope}
-\begin{scope}[shift={(7.5,0)}, row] \points{1}\place{a}{\be}{\tA}\place{b}{\al}{\tB}
-  \tri{\E{lag three}{\e}{\N}{\tA}{0}\E{lag one}{\e}{-\M}{0}{\td}\E{lag two}{\be}{0}{\td}{\tA}}{({\e+(\N)*(\tA)+(0)},{\Hof{\tA}})}
-  \pt{4}{4}{90} \nd{a}{a}{270} \pt{3}{3}{0} 
-  \triple{(0,\uB-0.45)}{a34}
-\end{scope}
-\begin{scope}[shift={(10.4,0)}, row] \points{1}\place{a}{\be}{\tA}\place{b}{\al}{\tB}
-  \midU{\E{lag two}{\be}{0}{\tA}{\te}\E{lag three}{0+1}{\N}{\te}{\tB}\E{lag two}{\al+1}{0}{\tB}{\tb}\E{lag three}{\e+1}{\N}{\tb}{\tA}}{\be+(0)*(\tA)}{}
-  \nd{a}{a}{205} \pt{5}{5}{180} \nd{b}{b}{90} \pt{2}{2}{0} 
-  \triple{(-0.05,\uB-0.45)}{2a5b}
-\end{scope}
-\begin{scope}[shift={(13.1,0)}, row] \points{1}\place{a}{\be}{\tA}\place{b}{\al}{\tB}
-  \tri{\E{lag one}{0}{-\M}{0}{\ta}\E{lag two}{\al}{0}{\ta}{\tB}\E{lag three}{0}{\N}{\tB}{0}}{({0+(-\M)*(0)+(0)},{\Hof{0}})}
-  \pt{1}{1}{90} \nd{b}{b}{270} \pt{6}{6}{0} 
-  \triple{(0,\uB-0.45)}{61b}
-\end{scope}
-\end{scope}
-% ---------------------------------------------------------------------- (d) (36)_u
-\begin{scope}[shift={(0,-10.85)}]
-\setU \points{1}
+% ---------------------------------------------------------------------- (c) (36)_u
+\begin{scope}[shift={(0,-7.8)}]
+\setU \def\hp{0.42}\def\low{-2.74}\def\top{2.1}\def\maxh{2.5} \points{1}
 \pgfmathsetmacro\tA{(\e-1)/(\M+\N)}\pgfmathsetmacro\tB{-\e/(\M+\N)}
-\case{d}{(36)_u}{1.15}
-\begin{scope}[shift={(1.5,0)}]\chain{4}{5}{3}{6}{2}{1}{a}{b}\end{scope}
-\begin{scope}[shift={(4.75,0)}, row] \points{1}\place{a}{\N*\tA}{\tA}\place{b}{-\M*\tB}{\tB}
+\def\rw{c}\case{c}{(36)_u}\chainof{36}{3}
+\begin{scope}[shift={(6.0,\uS)}, row] \points{1}\place{a}{\N*\tA}{\tA}\place{b}{-\M*\tB}{\tB}
   \mainU{\E{lag two}{\be}{0}{\td}{\te}\E{lag three}{0+1}{\N}{\te}{\tA}\E{lag one}{\e}{-\M}{\tA}{\td}\E{lag one}{\e}{-\M}{0}{\tA}\E{lag three}{0+1}{\N}{\tA}{0}\E{lag one}{0+1}{-\M}{0}{\tB}\E{lag three}{\e+1}{\N}{\tB}{0}\E{lag two}{\al}{0}{\ta}{\tb}\E{lag three}{\e}{\N}{\tb}{\tB}\E{lag one}{0}{-\M}{\tB}{\ta}}
-  \pt{4}{4}{180} \pt{5}{5}{45} \pt{3}{3}{0} \pt{2}{2}{-45} \pt{1}{1}{200} \ptnear{6}{6}{90}{-0.5pt} \nd{a}{a}{90} \nd{b}{b}{270} 
+  \ptat{4}{4}{(-0.19cm,-0.05cm)}\ptat{5}{5}{(-0.19cm,0.14cm)}\ptat{3}{3}{(0.27cm,0.07cm)}\ptat{2}{2}{(0.17cm,-0.2cm)}\ptat{1}{1}{(-0.19cm,-0.03cm)}\sixfar\nd{a}{a}{90}\ndat{b}{b}{(0.02cm,-0.26cm)}
 \end{scope}
-\begin{scope}[shift={(7.25,0)}, row] \points{1}\place{a}{\N*\tA}{\tA}\place{b}{-\M*\tB}{\tB}
-  \tri{\E{lag two}{\be}{0}{\td}{\te}\E{lag three}{0+1}{\N}{\te}{\tA}\E{lag one}{\e}{-\M}{\tA}{\td}}{({\be+(0)*(\td)+(0)},{\Hof{\td}})}
-  \place{a}{1+\N*\tA}{\tA}\nd{a}{a}{0}\pt{4}{4}{90} \pt{5}{5}{270} 
-  \triple{(0.15,\uB-0.45)}{a45}
+\def\pn{m1}\sidedisk{\cA}{\be}{\N*\tA+1}{\te}{\td}{3.5}{\points{1}\place{a}{\N*\tA}{\tA}\place{b}{-\M*\tB}{\tB}\place{a}{1+\N*\tA}{\tA}\tri{\E{lag two}{\be}{0}{\td}{\te}\E{lag three}{0+1}{\N}{\te}{\tA}\E{lag one}{\e}{-\M}{\tA}{\td}}{({(\be)+(0)*(\td)},{\Hof{\td}})}\pt{4}{4}{180}\pt{5}{5}{180}\nd{a}{a}{0}}
+\triple{\cA}{a45}
+\def\pn{m3}\sidedisk{\cB}{\al}{-\M*\tB}{\tb}{\ta}{3.5}{\points{1}\place{a}{\N*\tA}{\tA}\place{b}{-\M*\tB}{\tB}\tri{\E{lag two}{\al}{0}{\ta}{\tb}\E{lag three}{\e}{\N}{\tb}{\tB}\E{lag one}{0}{-\M}{\tB}{\ta}}{({(\al)+(0)*(\ta)},{\Hof{\ta}})}\pt{1}{1}{180}\pt{2}{2}{180}\nd{b}{b}{0}}
+\triple{\cB}{12b}
+\begin{scope}[shift={(11.64,\uS)}, row, x=3cm] \points{1}\place{a}{\N*\tA}{\tA}\place{b}{-\M*\tB}{\tB}
+  \midU{\E{lag one}{\e}{-\M}{0}{\tA}\E{lag three}{0+1}{\N}{\tA}{0}\E{lag one}{0+1}{-\M}{0}{\tB}\E{lag three}{\e+1}{\N}{\tB}{0}}{\e}{\E{lag three}{0}{\N}{\tA}{0}\E{lag one}{\e}{-\M}{0}{\tA}}
+  \pt{3}{3}{50}\nd{a}{a}{270}\pt{6}{6}{130}\nd{b}{b}{270}
 \end{scope}
-\begin{scope}[shift={(11.2,0)}, row] \points{1}\place{a}{\N*\tA}{\tA}\place{b}{-\M*\tB}{\tB}
-  \midU{\E{lag one}{\e}{-\M}{0}{\tA}\E{lag three}{0+1}{\N}{\tA}{0}\E{lag one}{0+1}{-\M}{0}{\tB}\E{lag three}{\e+1}{\N}{\tB}{0}}{\e+(-\M)*(0)}{}
-  \pt{3}{3}{90} \nd{a}{a}{270} \pt{6}{6}{90} \nd{b}{b}{270} 
-  \triple{(-0.05,\uB-0.45)}{3a6b}
+\triple{\cM}{3a6b}
+\frameU
 \end{scope}
-\begin{scope}[shift={(13.2,0)}, row] \points{1}\place{a}{\N*\tA}{\tA}\place{b}{-\M*\tB}{\tB}
-  \tri{\E{lag two}{\al}{0}{\ta}{\tb}\E{lag three}{\e}{\N}{\tb}{\tB}\E{lag one}{0}{-\M}{\tB}{\ta}}{({\al+(0)*(\ta)+(0)},{\Hof{\ta}})}
-  \pt{1}{1}{90} \pt{2}{2}{270} \nd{b}{b}{0} 
-  \triple{(0,\uB-0.45)}{12b}
+% ---------------------------------------------------------------------- (d) (25)_u
+\begin{scope}[shift={(0,-13.47)}]
+\setU \def\hp{0.42}\def\low{-2.74}\def\top{2.1}\def\maxh{2.5} \points{1}
+\pgfmathsetmacro\tA{(\be-\e)/\N}\pgfmathsetmacro\tB{\al/\N}
+\def\rw{d}\case{d}{(25)_u}\chainof{25}{2}
+\begin{scope}[shift={(6.0,\uS)}, row] \points{1}\place{a}{\be}{\tA}\place{b}{\al}{\tB}
+  \mainU{\E{lag three}{\e}{\N}{\tA}{0}\E{lag one}{\e}{-\M}{0}{\td}\E{lag two}{\be}{0}{\td}{\tA}\E{lag two}{\be}{0}{\tA}{\te}\E{lag three}{0+1}{\N}{\te}{\tB}\E{lag two}{\al+1}{0}{\tB}{\tb}\E{lag three}{\e+1}{\N}{\tb}{\tA}\E{lag one}{0}{-\M}{0}{\ta}\E{lag two}{\al}{0}{\ta}{\tB}\E{lag three}{0}{\N}{\tB}{0}}
+  \ptat{4}{4}{(-0.19cm,-0.05cm)}\ptat{5}{5}{(-0.19cm,0.14cm)}\ptat{3}{3}{(0.27cm,0.07cm)}\ptat{2}{2}{(0.17cm,-0.2cm)}\ptat{1}{1}{(-0.19cm,-0.02cm)}\sixfar\ndat{a}{a}{(0.22cm,-0.09cm)}\ndat{b}{b}{(-0.19cm,0.05cm)}
 \end{scope}
+\def\pn{m1}\sidedisk{\cA}{\be}{\e}{\tA}{\td}{3.5}{\points{1}\place{a}{\be}{\tA}\place{b}{\al}{\tB}\tri{\E{lag three}{\e}{\N}{\tA}{0}\E{lag one}{\e}{-\M}{0}{\td}\E{lag two}{\be}{0}{\td}{\tA}}{({(\e)+(\N)*(\tA)},{\Hof{\tA}})}\pt{4}{4}{180}\nd{a}{a}{180}\pt{3}{3}{0}}
+\triple{\cA}{a34}
+\def\pn{m3}\sidedisk{\cB}{\al}{0}{\tB}{\ta}{3.5}{\points{1}\place{a}{\be}{\tA}\place{b}{\al}{\tB}\tri{\E{lag one}{0}{-\M}{0}{\ta}\E{lag two}{\al}{0}{\ta}{\tB}\E{lag three}{0}{\N}{\tB}{0}}{({(0)+(-\M)*(0)},{\Hof{0}})}\pt{1}{1}{180}\nd{b}{b}{180}\pt{6}{6}{0}}
+\triple{\cB}{61b}
+\begin{scope}[shift={(11.64,\uS)}, row, x=3cm] \points{1}\place{a}{\be}{\tA}\place{b}{\al}{\tB}
+  \midU{\E{lag two}{\be}{0}{\tA}{\te}\E{lag three}{0+1}{\N}{\te}{\tB}\E{lag two}{\al+1}{0}{\tB}{\tb}\E{lag three}{\e+1}{\N}{\tb}{\tA}}{\be}{\E{lag two}{\be}{0}{\tA}{\te}\E{lag three}{0+1}{\N}{\te}{\tB}}
+  \ndat{a}{a}{(-0.2cm,-0.1cm)}\pt{5}{5}{180}\nd{b}{b}{90}\ptat{2}{2}{(0.21cm,0.03cm)}
+\end{scope}
+\triple{\cM}{2a5b}
 \end{scope}
 \end{tikzpicture}
 \end{document}

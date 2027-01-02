@@ -1,110 +1,108 @@
 % Derivation of relation (d) of Figure 1 from relations (b) and (g), arrow (j) -> (i). Replaces braid-iji-proof.png (main.tex:1761-1766).
 % One equation per line; the reason for each step stands between the two lines that it connects.
+% Shading: disk-b (triangle of the triple-point move) and disk-c (bigons) look alike and can be lit separately on the website.
 % Every line, and every single replacement of a diagram, was checked in the polynomial representation
 %   (i over j to the left: 1; to the right: eta (x - y); crossing of two strands i: hbar times the divided difference).
 \documentclass[tikz,border=3pt]{standalone}
 \usepackage{figstyle}
 % every sign is centred as if it were an eta, so that = and - stand at the same height (as in rel-d.tex to rel-g.tex)
 \newcommand\evensign[2]{\sign{#1}{\smash{#2}\vphantom{\eta}}}
-\newcommand\paren[2]{\node[tag, inner sep=0pt] at #1 {$\left#2\vphantom{\rule[-0.95cm]{0pt}{2cm}}\right.$};}
-\newcommand\parenr[1]{\node[tag, inner sep=0pt] at #1 {$\left.\vphantom{\rule[-0.95cm]{0pt}{2cm}}\right)$};}
-% number of a line, and the reason between two lines
-\newcommand\lineno[2]{\node[tag, anchor=east] at (-0.6,#1) {#2};}
-\newcommand\reason[2]{\node[tag] at (8.53,#1) {$\Updownarrow$};
-  \node[tag, anchor=west, align=left, text width=3.92cm] at (8.72,#1) {\raggedright #2\par};}
-\newcommand\feet{\foot[nodej]{(0,0)}{j} \foot[nodei]{(0.5,0)}{i} \foot[nodei]{(1,0)}{i}}
-\newcommand\feetiji{\foot[nodei]{(0,0)}{i} \foot[nodej]{(0.5,0)}{j} \foot[nodei]{(1,0)}{i}}
-% In lines 2 to 5 the strands start at j: x = 0, a: x = 0.5, b: x = 1 and end at j: x = 0.5, a: x = 1, b: x = 0.
-% Total height 2; the crossing D of j and a that is composed below fills heights 0 to 0.7.
-\newcommand\crossingD{% the right side of lines 2 to 5
-  \draw[strand j] (0,0) to[up] (0.5,0.9) -- (0.5,2);
-  \draw[strand i] (0.5,0) to[up] (0,0.9) -- (0,2) (1,0) -- (1,2);
-  \feet}
-\newcommand\firstdiagram{% a and b cross at (0.5,1.35), j passes to the left of that crossing
-  \draw[strand j] (0,0) to[up] (0.5,0.7) to[up] (0,1.35) to[up] (0.5,2);
-  \draw[strand i] (0.5,0) to[up] (0,0.7) to[up] (1,2) (1,0) -- (1,0.7) to[up] (0,2);
-  \feet}
-% lines 4 and 5: straight strands j: x = h/4, a: x = 0.5 + h/4, b: x = 1 - h/2.
-% a and b meet at (2/3,2/3), j and b at (1/3,4/3). Dots at h = 0.3 (below both crossings) and h = 1.7 (above both).
-\newcommand\straight{\draw[strand j] (0,0) -- (0.5,2); \draw[strand i] (0.5,0) -- (1,2) (1,0) -- (0,2); \feet}
+% HEIGHTS h are counted in units of 0.66 cm (y below). Line 1 is rel-d.tex itself, h from 0 to 2. In lines 2 to 5 h runs from 0 to 2.8:
+% the crossing D that is composed below fills 0 to 0.8, and in line 2 the diagrams of line 1 stand on it unchanged, moved up by 0.8.
+\newcommand\rs{0.65}   % distance between neighbouring feet
+% \go{x0}{h0}{x1}{h1}: on from (x0,h0) to (x1,h1), vertical at both ends. Written with controls, so that it may be stretched
+\newcommand\go[4]{.. controls (#1,{0.5*(#2)+0.5*(#4)}) and (#3,{0.5*(#2)+0.5*(#4)}) .. (#3,#4)}
+% In lines 2 to 5 the strands start at j: 0, a: \rs, b: 2\rs and end at j: \rs, a: 2\rs, b: 0. D takes j to \rs and a to 0.
+% First diagram: j goes back to 0 and passes to the left of the crossing of a and b. Second: j goes on to 2\rs.
+\newcommand\jD{(0,0) \go{0}{0}{\rs}{0.8}}
+\newcommand\jl{\jD \go{\rs}{0.8}{0}{1.8} \go{0}{1.8}{\rs}{2.8}}
+\newcommand\jr{\jD \go{\rs}{0.8}{2*\rs}{1.8} \go{2*\rs}{1.8}{\rs}{2.8}}
+\newcommand\aD{(\rs,0) \go{\rs}{0}{0}{0.8}}
+\newcommand\aX{\aD \go{0}{0.8}{2*\rs}{2.8}}
+\newcommand\bX{({2*\rs},0) -- ({2*\rs},0.8) \go{2*\rs}{0.8}{0}{2.8}}
+\newcommand\feet{\foot[nodej]{(0,0)}{j} \foot{(\rs,0)}{i} \foot{({2*\rs},0)}{i}}
+\newcommand\feetiji{\foot{(0,0)}{i} \foot[nodej]{(\rs,0)}{j} \foot{({2*\rs},0)}{i}}
+% SHADING. What lies to the right of a (\rightof) and to the left of j and b (\leftof) is exactly the bigon or triangle
+\newcommand\rightof[1]{\clip #1 -- (9,2.8) -- (9,0) -- cycle;}
+\newcommand\leftof[1]{\clip #1 -- (-9,2.8) -- (-9,0) -- cycle;}
+\newcommand\firstdiagram[1]{#1\draw[strand j] \jl; \draw[strand] \aX; \draw[strand] \bX; \feet}
+\newcommand\crossingD{\draw[strand j] \jD -- (\rs,2.8); \draw[strand] \aD -- (0,2.8) ({2*\rs},0) -- ({2*\rs},2.8); \feet}
+% COLUMNS. In lines 4 and 5 the terms begin at 0, \cp, 2\cp, 3\cp. In lines 1 to 3 each diagram stands midway above its two terms of line 4,
+% so at \cp/2 and 5\cp/2. The right side begins at \cc. ROWS: \Ra, \Rb, \Rc, \Rd and 0 are the heights of the feet in cm.
+\newcommand\cp{2} \newcommand\cc{8.95}
+\newcommand\first[1]{\begin{scope}[shift={(\cp/2,0)}] #1 \end{scope}}
+\newcommand\second[1]{\begin{scope}[shift={(2.5*\cp,0)}] #1 \end{scope}}
+\newcommand\signs[1]{\evensign{({1.5*\cp+\rs},#1)}{-} \equal{#1}}
+\newcommand\equal[1]{\evensign{(8.25,#1)}{=\,\eta\hbar}}
+\newcommand\third[1]{\begin{scope}[shift={(\cc,0)}] #1 \end{scope}}
+\newcommand\row[2]{\begin{scope}[shift={(0,#1)}, y=0.66cm] #2 \end{scope}}
+\newcommand\lineno[2]{\node[tag] at (-1.05,#1) {#2};}
+% the name of an equation stands at its right, #1 = height of its middle
+\newcommand\name[2]{\node[tag, anchor=west, align=left] at ({\cc+2*\rs+0.45},#1) {#2};}
+% the reason for the next line stands between the lines, below the one whose feet are at height #1
+\newcommand\reason[2]{\node[tag] at (-1.05,{#1-0.82}) {$\Updownarrow$}; \node[tag, anchor=west] at (-0.6,{#1-0.82}) {\strut #2};}
+\newcommand\gap{1.145}
+\newcommand\paren[2]{\node[tag, inner sep=0pt] at #1 {$\left#2\vphantom{\rule[-0.85cm]{0pt}{1.8cm}}\right.$};}
+\newcommand\parenr[1]{\node[tag, inner sep=0pt] at #1 {$\left.\vphantom{\rule[-0.85cm]{0pt}{1.8cm}}\right)$};}
 \begin{document}
 \begin{tikzpicture}
-% ---------------------------------------------------------------- line 1: relation (d), diagrams of height 1.3
-\begin{scope}[shift={(0,12)}]
-  \lineno{0.65}{1}
-  \draw[strand j] (0.5,0) to[up] (0,0.65) to[up] (0.5,1.3);
-  \draw[strand i] (0,0) to[up] (1,1.3) (1,0) to[up] (0,1.3);
-  \feetiji
-  \evensign{(2.1,0.65)}{-}
-  \begin{scope}[shift={(3.2,0)}]
-    \draw[strand j] (0.5,0) to[up] (1,0.65) to[up] (0.5,1.3);
-    \draw[strand i] (0,0) to[up] (1,1.3) (1,0) to[up] (0,1.3);
-    \feetiji
-  \end{scope}
-  \evensign{(6.5,0.65)}{=\,\eta\hbar}
-  \begin{scope}[shift={(7.1,0)}]
-    \draw[strand j] (0.5,0) -- (0.5,1.3);
-    \draw[strand i] (0,0) -- (0,1.3) (1,0) -- (1,1.3);
-    \feetiji
-  \end{scope}
-\end{scope}
-\node[tag, anchor=west] at (8.72,12.9) {arrow $(j)\to(i)$};
-\reason{11.47}{compose below with the crossing of $(j)$ and $(i)$, which is not a zero divisor}
+\pgfmathsetmacro\Rd{2.8*0.66+\gap} \pgfmathsetmacro\Rc{2*\Rd} \pgfmathsetmacro\Rb{3*\Rd} \pgfmathsetmacro\Ra{4*\Rd}
+% ---------------------------------------------------------------- line 1: relation (d)
+\newcommand\twoi{\draw[strand] (0,0) \go{0}{0}{2*\rs}{2} ({2*\rs},0) \go{2*\rs}{0}{0}{2};}
+\row{\Ra}{
+  \lineno{1}{1} \name{1}{relation (d)}
+  \first{\draw[strand j] (\rs,0) \go{\rs}{0}{0}{1} \go{0}{1}{\rs}{2}; \twoi \feetiji}
+  \signs{1}
+  \second{\draw[strand j] (\rs,0) \go{\rs}{0}{2*\rs}{1} \go{2*\rs}{1}{\rs}{2}; \twoi \feetiji}
+  \third{\draw[strand j] (\rs,0) -- (\rs,2); \draw[strand] (0,0) -- (0,2) ({2*\rs},0) -- ({2*\rs},2); \feetiji}}
+\reason{\Ra}{compose below with the crossing of $(j)$ and $(i)$, which is not a zero-divisor}
 % ---------------------------------------------------------------- line 2: relation (d) composed with D
-\begin{scope}[shift={(0,9)}]
-  \lineno{1}{2}
-  \firstdiagram
-  \evensign{(2.1,1)}{-}
-  \begin{scope}[shift={(3.2,0)}]
-    \draw[strand j] (0,0) to[up] (0.5,0.7) to[up] (1,1.35) to[up] (0.5,2);
-    \draw[strand i] (0.5,0) to[up] (0,0.7) to[up] (1,2) (1,0) -- (1,0.7) to[up] (0,2);
-    \feet
-  \end{scope}
-  \evensign{(6.5,1)}{=\,\eta\hbar}
-  \begin{scope}[shift={(7.1,0)}] \crossingD \end{scope}
-\end{scope}
-\reason{8.47}{triple-point move, without correction term: in the second diagram the crossing of the strands $(i)$ moves to the right of~$(j)$}
-% ---------------------------------------------------------------- line 3: the bigon in the second diagram is visible
-\begin{scope}[shift={(0,6)}]
-  \lineno{1}{3}
-  \firstdiagram
-  \evensign{(2.1,1)}{-}
-  \begin{scope}[shift={(3.2,0)}]
-    % a and b cross once, near h = 0.45; then b crosses j once and a crosses j twice, with b always to the left of a
-    \draw[strand j] (0,0) to[up] (0.8,1.45) to[up] (0.5,2);
-    \draw[strand i] (1,0) to[up] (0,1.45) -- (0,2);
-    \draw[strand i] (0.5,0) to[up] (0.95,0.75) to[up] (0.3,1.45) to[up] (1,2);
-    \feet
-  \end{scope}
-  \evensign{(6.5,1)}{=\,\eta\hbar}
-  \begin{scope}[shift={(7.1,0)}] \crossingD \end{scope}
-\end{scope}
-\reason{5.47}{relation (b) for the bigon in each diagram on the left}
+\row{\Rb}{
+  \lineno{1.4}{2}
+  \first{\firstdiagram{}}
+  \signs{1.4}
+  \second{
+    \begin{scope} \rightof{\aX} \leftof{\jr} \leftof{\bX} \fill[disk-b] (0,0) rectangle ({2*\rs},2.8); \end{scope}
+    \draw[strand j] \jr; \draw[strand] \aX; \draw[strand] \bX; \feet}
+  \third{\crossingD}}
+\reason{\Rb}{triple-point move in the second diagram, without correction term}
+% ---------------------------------------------------------------- line 3: both bigons are visible
+% second diagram: a and b cross near h = 0.4, b crosses j near h = 0.85 and goes to 0; j and a then bound a bigon, widest at h = 1.9
+\newcommand\jT{(0,0) \go{0}{0}{1.15}{1.9} \go{1.15}{1.9}{\rs}{2.8}}
+\newcommand\aT{(\rs,0) \go{\rs}{0}{2*\rs}{0.65} \go{2*\rs}{0.65}{0.5}{1.9} \go{0.5}{1.9}{2*\rs}{2.8}}
+\newcommand\bT{({2*\rs},0) \go{2*\rs}{0}{0}{1.5} -- (0,2.8)}
+\row{\Rc}{
+  \lineno{1.4}{3}
+  \first{\firstdiagram{\begin{scope} \rightof{\aX} \leftof{\jl} \fill[disk-c] (0,0) rectangle (\rs,2.8); \end{scope}}}
+  \signs{1.4}
+  \second{
+    \begin{scope} \rightof{\aT} \leftof{\jT} \fill[disk-c] (0,0) rectangle ({2*\rs},2.8); \end{scope}
+    \draw[strand j] \jT; \draw[strand] \bT; \draw[strand] \aT; \feet}
+  \third{\crossingD}}
+\reason{\Rc}{relation (b) for the shaded bigons}
 % ---------------------------------------------------------------- line 4: four terms
-\begin{scope}[shift={(0,3)}]
-  \lineno{1}{4}
-  \evensign{(-0.38,1)}{\eta} \paren{(-0.17,1)}{(}
-  \straight \sdot{(0.575,0.3)}
-  \evensign{(1.3,1)}{-}
-  \begin{scope}[shift={(1.6,0)}] \straight \sdot{(0.075,0.3)} \end{scope}
-  \evensign{(2.9,1)}{-}
-  \begin{scope}[shift={(3.2,0)}] \straight \sdot{(0.925,1.7)} \end{scope}
-  \evensign{(4.5,1)}{+}
-  \begin{scope}[shift={(4.8,0)}] \straight \sdot{(0.425,1.7)} \end{scope}
-  \parenr{(5.97,1)} \evensign{(6.5,1)}{=\,\eta\hbar}
-  \begin{scope}[shift={(7.1,0)}] \crossingD \end{scope}
-\end{scope}
-\reason{2.47}{a dot on $(j)$ passes a crossing with $(i)$: terms 2 and 4 cancel}
-% ---------------------------------------------------------------- line 5: eta times relation (g), composed with a crossing
-\begin{scope}[shift={(0,0)}]
-  \lineno{1}{5}
-  \evensign{(-0.3,1)}{\eta}
-  \straight \sdot{(0.575,0.3)}
-  \evensign{(2.1,1)}{{}-\eta}
-  \begin{scope}[shift={(3.2,0)}] \straight \sdot{(0.925,1.7)} \end{scope}
-  \evensign{(6.5,1)}{=\,\eta\hbar}
-  \begin{scope}[shift={(7.1,0)}] \crossingD \end{scope}
-\end{scope}
-\node[tag, anchor=west, align=left, text width=3.92cm] at (8.72,0.65) {\raggedright holds by relation (g), multiplied by $\eta$ and composed above with a crossing of $(j)$ and $(i)$\par};
+% straight strands, t = h/2.8: j is x = \rs t, a is \rs(1+t), b is 2\rs(1-t). a and b meet at t = 1/3, j and b at t = 2/3.
+% Dots at t = 1/7 (below both crossings) and t = 6/7 (above both).
+\newcommand\straight{\draw[strand j] (0,0) -- (\rs,2.8); \draw[strand] (\rs,0) -- ({2*\rs},2.8) ({2*\rs},0) -- (0,2.8); \feet}
+\newcommand\term[2]{\begin{scope}[shift={(#1*\cp,0)}] \straight \sdot{#2} \end{scope}}
+\row{\Rd}{
+  \lineno{1.4}{4}
+  \evensign{(-0.55,1.4)}{\eta} \paren{(-0.3,1.4)}{(}
+  \term{0}{({8*\rs/7},0.4)} \evensign{({\cp/2+\rs},1.4)}{-}
+  \term{1}{({\rs/7},0.4)} \evensign{({1.5*\cp+\rs},1.4)}{-}
+  \term{2}{({13*\rs/7},2.4)} \evensign{({2.5*\cp+\rs},1.4)}{+}
+  \term{3}{({6*\rs/7},2.4)} \parenr{({3*\cp+2*\rs+0.3},1.4)}
+  \equal{1.4}
+  \third{\crossingD}}
+\reason{\Rd}{a dot on $(j)$ passes a crossing with $(i)$, so the second and the fourth term cancel}
+% ---------------------------------------------------------------- line 5: the first and the third term stay in place
+\row{0}{
+  \lineno{1.4}{5} \name{1.4}{relation (g), times $\eta$ and\\composed above with a\\crossing of $(j)$ and $(i)$}
+  \evensign{(-0.3,1.4)}{\eta}
+  \term{0}{({8*\rs/7},0.4)}
+  \evensign{({\cp+\rs},1.4)}{{}-\eta}
+  \term{2}{({13*\rs/7},2.4)}
+  \equal{1.4}
+  \third{\crossingD}}
 \end{tikzpicture}
 \end{document}

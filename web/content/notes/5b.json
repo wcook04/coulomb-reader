@@ -3,39 +3,39 @@
   "topic": "floer",
   "points": [
    {
-    "lead": "Why the stop is moved.",
-    "words": "the stop in each $\\C^*_u$ lies at $\\arg u=\\epsilon$",
-    "text": "The stop is a point on the circle at infinity that the end of a Lagrangian may not touch or cross. It lies where the potential goes to infinity through positive real values. For $\\wcal=u$ this is the direction $\\arg u=0$, in which the rays $u>0$ of $\\tcal_c$ end. For $e^{-\\sqrt{-1}\\epsilon}u$ it is the direction $\\arg u=\\epsilon$, so the rays end just before the stop.",
+    "lead": "Position of the stop.",
+    "words": "just beyond the end of",
+    "text": "The perturbation moves the stop off the end of $\\tcal_c$. A stop is a point at infinity that the end of a Lagrangian may not cross, and it lies where the potential tends to $+\\infty$ through real values. For $u$ this is the direction $\\arg u=0$, in which the rays of $\\tcal_c$ end, and for $e^{-\\sqrt{-1}\\epsilon}u$ it is $\\arg u=\\epsilon$.",
     "lean": {
      "name": "Coulomb.Wrapped.straight",
-     "says": "If $0\\lt\\epsilon\\lt2\\pi$, then the product of rays is itself a wrapped version of $\\tcal_c$. The argument of each $u$ is constantly $0$, which lies between $\\epsilon-2\\pi$ and $\\epsilon$.",
-     "differs": "The condition $0\\lt\\epsilon$ in Lean is the reason for moving the stop: for $\\epsilon=0$ the ray would end at the stop. The text takes $\\epsilon$ small."
+     "says": "For $0\\lt \\epsilon\\lt 2\\pi$ the product of rays $\\tcal_c$ is itself a wrapped version: the argument of each $u$ is constantly $0$, which lies between $\\epsilon-2\\pi$ and $\\epsilon$.",
+     "differs": "For $\\epsilon=0$ the ray of $u$ would end at the stop. This is why the text moves the stop and why Lean assumes $0\\lt \\epsilon$."
     },
     "originalWords": {
      "o5.3-2": "We make such a perturbation"
     }
    },
    {
-    "lead": "Which ends may turn.",
-    "words": "The potential $\\wcal=\\sum_{i,\\alpha}u_{i,\\alpha}$",
-    "text": "Morphisms are computed after the ends of the rays have been turned around the cylinders. The potential restricts this turning. In $\\C^*_u$ the function $\\wcal=u$ goes to infinity only at the end $u=\\infty$, so only this end has a stop, and the end of a ray there turns by less than $\\epsilon$. The end $u=0$ and both ends of each $\\C^*_y$ turn freely.",
+    "lead": "The ends without a stop.",
+    "words": "is perturbed to",
+    "text": "Only the end $u=\\infty$ of each $\\C^*_u$ has a stop, because $\\wcal$ is unbounded only as $u\\to\\infty$. The end $u=0$ and both ends of $\\C^*_y$ may turn without bound. This is why a strand can turn any number of times in either direction, while its number of dots is never negative (<a class=\"ref\" href=\"#/5.3-16\">proof of Proposition 5.10</a>).",
     "lean": {
      "name": "Coulomb.Wrapped",
-     "says": "A wrapped version is given by the arguments of its curves, smooth functions of the logarithmic radius that are constant near both ends. The argument at $u=\\infty$ lies between $\\epsilon-2\\pi$ and $\\epsilon$, and the curves of $y$ avoid collisions. No other bound is required.",
-     "differs": "In Lean the stop is this bound, for each coordinate $u$ separately. The paper starts from the sum $\\wcal$ and then uses the same bound in each cylinder."
+     "says": "A wrapped version is given by argument functions, constant near both ends, such that the argument at $u=\\infty$ lies between $\\epsilon-2\\pi$ and $\\epsilon$ and the curves of $y$ avoid the removed positions.",
+     "differs": "In Lean the stop is this bound for each $u$ separately. The paper starts from the sum $\\wcal$ and then uses the same bound in each cylinder."
     },
     "originalWords": {
      "o5.3-1": "partial wrapping associated to the potential"
     }
    },
    {
-    "lead": "The two ends turn in opposite directions.",
+    "lead": "Positive turning at the two ends.",
     "words": "decreases it at $0$",
-    "text": "An isotopy of the ends is positive if $\\rho\\,\\dot\\theta>0$, where $\\rho$ is the logarithm of the radius and $\\dot\\theta$ the angular velocity. This is the direction of the Reeb flow, the rotation at infinity that belongs to the form $\\rho\\,d\\theta$. At the outer end $\\rho$ is positive, so $\\theta$ increases. At the inner end $\\rho$ is negative, so $\\theta$ decreases. A wrapped ray therefore has a larger argument at the outer end than at the inner end.",
+    "text": "Both directions follow one rule: after a positive wrapping a ray has a larger argument at $\\infty$ than at $0$. With $\\rho=\\log|\\cdot|$ an isotopy is positive if $\\rho\\,\\dot\\theta>0$ at the ends, where $\\dot\\theta$ is the angular velocity. This is the direction of the Reeb flow, the rotation at infinity that belongs to the form $\\rho\\,d\\theta$.",
     "lean": {
      "name": "Coulomb.WrappingIsotopy",
-     "says": "An isotopy from the rays to a wrapped version. As time passes, the argument of each curve never increases near the inner end and never decreases near the outer end.",
-     "differs": "In Lean these directions are part of the definition of the isotopy. The text derives them from the symplectic form, and the derivation is not in Lean."
+     "says": "An isotopy through wrapped versions from the rays to a given one. As time passes, the argument of each curve never increases near the inner end and never decreases near the outer end.",
+     "differs": "In Lean these directions are part of the definition. The text derives them from the symplectic form."
     },
     "originalWords": {
      "o5.3-2": "with respect to the Reeb flow"
@@ -45,11 +45,11 @@
   "rows": [
    {
     "q": "Is a stop for the sum the same as a stop in each cylinder?",
-    "html": "For one black point it is, because then $\\wcal=u$. For several black points this is not proved. The sum can stay bounded while two coordinates go to infinity, for example $u_1=R$ and $u_2=1-R$ with sum $1$. The paper works with a stop in each cylinder. That this gives the usual partially wrapped category is part of the comparison in <a class=\"ref\" href=\"#/1.2-8\">Remark 1.7a</a>(2)."
+    "html": "For one black point it is, because then $\\wcal=u$. For several it is not proved, since the sum can stay bounded while two coordinates go to infinity, for example $u_1=R$ and $u_2=1-R$. The paper works with a stop in each cylinder, and the comparison is part of <a class=\"ref\" href=\"#/1.2-8\">Remark 1.7a</a>(2)."
    },
    {
-    "q": "Does every point of the curve have to turn in this direction?",
-    "html": "No, the direction is prescribed only at the ends. Between the ends the curve may move either way, as long as the Lagrangian stays in $T^\\vee\\times T_O$. The standard wrappings use this freedom: at the radii of the red points the curves of $y$ turn only by a small angle (<a class=\"ref\" href=\"#/5.3-5\">Section 5.3</a>)."
+    "q": "What changes if the stop is put at $\\arg u=-\\epsilon$?",
+    "html": "Nothing in the morphism spaces. The end at $u=\\infty$ may then turn by almost a full turn, up to $2\\pi-\\epsilon$. Since the two arguments at this end still differ by less than $2\\pi$, the numbers of clockwise turns that occur are again $0,1,2,\\dots$"
    }
   ],
   "symbols": [
@@ -66,12 +66,7 @@
    {
     "symbol": "\\tcal_c",
     "id": "1.2-1",
-    "meaning": "The Lagrangian of the configuration $c$: a product of rays, with each $y$ at the angle of its black point and each $u$ positive."
-   },
-   {
-    "symbol": "T^\\vee\\times T_O",
-    "id": "1.1.1-4",
-    "meaning": "The part of $T^\\vee\\times T$ over the positions without collisions of interacting points."
+    "meaning": "The Lagrangian of $c$: a product of rays, $y$ at the angles of the black points and $u$ positive."
    },
    {
     "symbol": "\\rho",
@@ -101,41 +96,40 @@
    {
     "lead": "Products of curves as the definition.",
     "words": "product of curves",
-    "text": "A general isotopy may turn one coordinate by an angle that depends on the others, and then its result is not a product of curves. The authors offer products of curves as the definition of wrapping, and this edition adopts it. Whether the category obtained in this way is a full subcategory of the usual partially wrapped category is left open in <a class=\"ref\" href=\"#/1.2-8\">Remark 1.7a</a>(2).",
+    "text": "Only products of curves are allowed as wrappings. This is a restriction, because a general isotopy may turn one coordinate by an angle that depends on the others. The authors offer products of curves as their definition of wrapping. Whether they give a full subcategory of the usual partially wrapped category is left open in <a class=\"ref\" href=\"#/1.2-8\">Remark 1.7a</a>(2).",
     "originalWords": {
      "o5.3-1": "view this as our definition of wrapping"
     }
    },
    {
-    "lead": "Why the isotopy is part of the data.",
-    "words": "an isotopy from the rays of $\\tcal_c$",
-    "text": "A curve in the cylinder determines its argument only up to a multiple of $2\\pi$. The isotopy fixes this multiple, because it follows the argument as a real number, starting from the angle of the ray. These real numbers are needed later: the turns and the dots of a strand are differences of arguments, divided by $2\\pi$ (<a class=\"ref\" href=\"#/5.3-12\">Section 5.3</a>).",
+    "lead": "Arguments as real numbers.",
+    "words": "an isotopy from the rays of",
+    "text": "The isotopy belongs to the data because a curve alone determines its argument only up to multiples of $2\\pi$. Followed from the angle of the ray, the argument becomes a real number. The turns and the dots of a strand are differences of these real numbers, divided by $2\\pi$ (<a class=\"ref\" href=\"#/5.3-12\">Section 5.3</a>).",
     "lean": {
      "name": "Coulomb.WrappingIsotopy",
-     "says": "An isotopy from the rays to a wrapped version, smooth in time and radius. The curves form a wrapped version at every time, and as time passes their ends turn only in the permitted directions.",
-     "differs": "The conditions are those of the text. Lean gives the curves by their arguments and keeps the numbers of the black points, while the text passes to the quotient by $W$."
+     "says": "An isotopy from the rays to a wrapped version, smooth in time and radius, through wrapped versions whose ends turn only in the permitted directions.",
+     "differs": "Lean gives the curves by their arguments and keeps the numbers of the black points. The text passes to the quotient by $W$."
     },
     "originalWords": {
      "o5.3-3": "positived wrapped versions"
     }
    },
    {
-    "lead": "No collisions during the wrapping.",
-    "words": "the product lies in $T^\\vee\\times T_O$",
-    "text": "This condition concerns the curves of $y$. Curves whose vertices are equal or joined by an arrow have to be disjoint, and a curve of vertex $i$ may not pass through a red point of $i$. A curve has one point at each radius, so it can hit a red point only at the radius of that point. At other radii all curves can be turned together as far as needed.",
+    "lead": "Collisions with red points.",
+    "words": "the product lies in",
+    "text": "Condition (3) keeps interacting $y$-curves disjoint, and a common rotation of all $y$-curves preserves this. So only the red points limit such a rotation. Each of them does so only at its own radius, because a $y$-curve has one point at each radius.",
     "lean": {
      "name": "Coulomb.Wrapped",
-     "says": "At each radius of a wrapped version, the difference of the arguments of two interacting black points lies between the same neighbouring multiples of $2\\pi$ as for the rays, so the points never coincide. At the radius of a red point the same holds for that point and each black point of its vertex.",
-     "differs": "Lean compares the wrapped curves directly with the rays. An isotopy without collisions then exists by linear interpolation of the arguments, as `Coulomb.SameSide.interpolate` shows for one difference."
+     "says": "At each radius the arguments of two interacting black points differ by a number between the same neighbouring multiples of $2\\pi$ as on the rays. The same holds for a red point at its own radius.",
+     "differs": "Lean compares the wrapped curves directly with the rays. An isotopy without collisions then exists by linear interpolation of the arguments (`Coulomb.SameSide.interpolate`)."
     }
    }
   ],
-  "rows": [],
   "symbols": [
    {
     "symbol": "\\tcal_c",
     "id": "1.2-1",
-    "meaning": "The Lagrangian of the configuration $c$: a product of rays, with each $y$ at the angle of its black point and each $u$ positive."
+    "meaning": "The Lagrangian of $c$: a product of rays, $y$ at the angles of the black points and $u$ positive."
    },
    {
     "symbol": "\\tcal^w_c",
@@ -173,26 +167,26 @@
   "topic": "floer",
   "points": [
    {
-    "lead": "Degree zero leaves only the product.",
+    "lead": "An ordinary category.",
     "words": "have degree $0$",
-    "text": "In one cylinder the order $T_1>T_2$ says that the degree is $0$ at each meeting (Definition 5.2). The operation $\\mu_1$ is the differential of the Floer complex, $\\mu_2$ is the product, and the others are higher products. On inputs of degree $0$ the output of $\\mu_k$ has degree $2-k$, and there are points of this degree only for $k=2$. So the differential is zero, and the points are a basis of the cohomology.",
+    "text": "Since all morphisms have degree $0$, the Lagrangians $\\tcal_c$ form an ordinary linear category, as the objects of KLRW do. The differential $\\mu_1$ vanishes, so the intersection points themselves are a basis of the Floer cohomology.",
     "lean": {
      "name": "Coulomb.slope_degree",
-     "says": "The degree of a meeting point of two curves with different slopes $a$ and $b$ is $\\lfloor(\\arctan b-\\arctan a)/\\pi\\rfloor+1$. This number is $0$ if $b\\lt a$ and $1$ if $a\\lt b$.",
-     "differs": "This is the degree in one cylinder. The number $a$ is the slope of the first curve, the derivative of its argument in the logarithmic radius, and $b$ is that of the second. The sum over the cylinders is only in the text."
+     "says": "At a meeting point of curves with slopes $a\\ne b$, the number $\\lfloor(\\arctan b-\\arctan a)/\\pi\\rfloor+1$ is $0$ if $b\\lt a$ and $1$ if $a\\lt b$.",
+     "differs": "This is the degree in one cylinder, where $a$ is the slope of the first curve. The sum over the cylinders is only in the text."
     },
     "originalWords": {
      "o5.4-12": "where all the intersections have zero cohomological degree"
     }
    },
    {
-    "lead": "Which curves are compared.",
-    "words": "for each vertex $i$ and all $\\alpha,\\beta$",
-    "text": "An intersection point gives two meeting points of curves for each strand, one in a cylinder of $y$ and one in a cylinder of $u$. A strand joins a point of $c_1$ to a point of $c_2$ of the same vertex, and every such pair is possible. So the order is required for all pairs $\\alpha,\\beta$ at one vertex. Curves of different vertices are never paired, and nothing is required of them.",
+    "lead": "Pairs of the same vertex.",
+    "words": "for each vertex",
+    "text": "The order is required for all pairs $\\alpha,\\beta$, because a strand may join any point of $c_1$ to any point of $c_2$ with the same vertex. Curves of different vertices may cross in the cylinder, but an intersection point of the Lagrangians never pairs them, so nothing is required of them.",
     "lean": {
      "name": "Coulomb.Positive",
-     "says": "For any two strands of equal label, the argument has the larger derivative on the first curve wherever the curves meet, in $\\C^*_y$ and in $\\C^*_u$. Near $u=\\infty$ the argument of $u$ is larger on the first curve.",
-     "differs": "The condition near $u=\\infty$ is added in Lean. The text compares only the derivatives at the meeting points."
+     "says": "For any two strands of equal label, the argument has the larger derivative on the first curve wherever the curves meet, in $\\C^*_y$ and in $\\C^*_u$.",
+     "differs": "Lean also asks that the argument of $u$ near $u=\\infty$ is larger on the first curve. The text compares only derivatives at meeting points."
     },
     "originalWords": {
      "o5.3-3": "for each node $(i) \\in \\Gamma$"
@@ -202,7 +196,7 @@
   "rows": [
    {
     "q": "Why does $T_1>T_2>T_3$ also require $T_1>T_3$?",
-    "html": "The relation $>$ is not transitive, so $T_1>T_3$ does not follow from the other two relations. Two curves that never meet satisfy it automatically. For example, let $T_1$ and $T_2$ have the constant arguments $0$ and $1$. Let the argument on $T_3$ increase from $-\\frac12$ to $\\frac12$. Then $T_2$ meets neither $T_1$ nor $T_3$, so $T_1>T_2$ and $T_2>T_3$ hold. But $T_1$ and $T_3$ meet with the larger derivative on $T_3$."
+    "html": "Because the relation $>$ is not transitive: two curves that never meet satisfy it automatically. Let $T_1$ and $T_2$ have the constant arguments $0$ and $1$, and let the argument on $T_3$ increase from $-\\frac12$ to $\\frac12$. Then $T_2$ meets neither of the others, so $T_1>T_2$ and $T_2>T_3$ hold. But $T_1$ and $T_3$ meet, with the larger derivative on $T_3$."
    }
   ],
   "symbols": [
@@ -237,23 +231,28 @@
   "topic": "floer",
   "points": [
    {
-    "lead": "Why the ends turn without bound.",
-    "words": "the arguments at the ends, as real numbers",
-    "text": "Every strand diagram has to appear at some stage. A strand with $k$ turns needs a point in $\\C^*_y$ where the arguments differ by $2\\pi k$, and $k$ can be any integer. So both ends in $\\C^*_y$ have to turn without bound. A strand with $n$ dots needs $n$ clockwise turns, which are made at the end $u=0$. At $u=\\infty$ no turns are needed, because the number of dots is never negative.",
+    "lead": "Three ends with infinite limits.",
+    "words": "if the arguments at the ends",
+    "text": "The limits are chosen so that every strand diagram appears at some stage. A strand with $k$ turns needs a point of $\\C^*_y$ where the two arguments differ by $2\\pi k$, so both ends of $\\C^*_y$ have to turn without bound. A strand with $n$ dots needs $n$ clockwise turns in $\\C^*_u$, which are made at $u=0$.",
     "lean": {
      "name": "Coulomb.CofinalWrapping.exhausts",
-     "says": "Let every stage of a cofinal sequence be in the order $>$ with the unwrapped Lagrangian of a second configuration. A diagram that occurs as an intersection point at one stage occurs at all later stages, and every diagram occurs from some stage on.",
-     "differs": "Lean defines a cofinal sequence by the order and by the limits of the arguments, and the arguments at the ends move in one direction. The isotopy between the stages is not part of its definition."
+     "says": "If every stage is in the order $>$ with the unwrapped Lagrangian of a second configuration, a diagram that occurs at one stage occurs at all later ones, and every diagram occurs from some stage on.",
+     "differs": "A cofinal sequence in Lean consists of its stages, their order and the limits at the ends. The isotopy between the stages is not part of it."
     },
     "originalWords": {
      "o5.3-1": "A cofinal sequence of wrappings"
     }
+   },
+   {
+    "lead": "Cofinality in the general theory.",
+    "words": "cofinal in each factor",
+    "text": "This condition concerns only the ends of the curves in each cylinder. In the theory of Ganatra, Pardon and Shende a cofinal family has to be compared with all positive isotopies of the Lagrangian, also those that are no products. That the standard sequence is cofinal in their sense is not proved (<a class=\"ref\" href=\"#/5.5-7\">Section 5.5</a>)."
    }
   ],
   "rows": [
    {
     "q": "Why do the ends at $u=\\infty$ move at all?",
-    "html": "Without this movement there would be no points without dots. Such a point is a meeting in $\\C^*_u$ where the two arguments, which both start from $0$, are equal. There the argument on the curve that is wrapped further, minus the other argument, passes $0$ upwards as the radius grows. So this difference has to be positive at $u=\\infty$. A small positive angle is enough, and the end stays before the stop at $\\epsilon$."
+    "html": "Because otherwise no intersection point would have zero dots. Such a point is a meeting in $\\C^*_u$ at which the two arguments, followed as real numbers from the ray $\\arg u=0$, are equal. There the first argument minus the second increases with the radius, so this difference has to be positive at $u=\\infty$. A small angle is enough, and the end stays before the stop."
    }
   ],
   "symbols": [
@@ -283,47 +282,31 @@
   "topic": "floer",
   "points": [
    {
-    "lead": "The two terms of the rotation.",
-    "words": "$\\chi_0,\\chi_1$ are nondecreasing functions",
-    "text": "The functions $\\chi_0$ and $\\chi_1$ rise from $-1$ at small radii to $1$ at large radii. So $2\\pi t\\,\\chi_1$ makes $t$ turns at each end of $\\C^*_y$, in opposite directions. In $\\C^*_u$ the minimum with $0$ keeps the turns at $u=0$ and removes those at $u=\\infty$, where the stop is. The second term is a small rotation, which separates curves that start at the same angle.",
-    "lean": {
-     "name": "Coulomb.exists_positive_straight",
-     "says": "For any two configurations and every $N$ the first Lagrangian can be wrapped so that it is in the order $>$ with the unwrapped second one. All diagrams with at most $N$ turns and $N$ dots on each strand then occur.",
-     "differs": "Lean constructs one wrapping for each $N$. The text gives one formula for all stages, and each stage continues the isotopy of the one before."
-    }
-   },
-   {
-    "lead": "No full turns near the red points.",
-    "words": "Since $\\chi_1=0$ near all $\\log|a_{i,\\beta}|$",
-    "text": "A full turn at the radius of a red point would carry the curves of $y$ of the same vertex across that point, and the Lagrangian would leave $T^\\vee\\times T_O$. So the full turns are made only at larger and at smaller radii. At the radii of the red points only the small rotation is left. It is smaller than the angle between a black point and any red point, so no collision occurs.",
-    "lean": {
-     "name": "Coulomb.Wrapped.exists_base",
-     "says": "Take two wrapped versions whose $y$-curves of equal label are disjoint or differ by a constant argument. For each $N$, one rotation of all $y$-curves of the first avoids the red points of their vertices and gives the order $>$ and meetings with all turns from $-N$ to $N$.",
-     "differs": "Here $>$ compares the rotated curves with those of the second version. Lean finds a rotation for each $N$ separately. The text uses one family of rotations, so that every stage continues the one before."
-    }
-   },
-   {
-    "lead": "Curves that start at the same angle.",
-    "words": "curves that start together become disjoint",
-    "text": "For morphisms from $\\tcal_c$ to itself one compares curves that start at the same angle. The rotations of two stages $N'>N$ differ by $2\\pi(N'-N)\\chi_1+(b(N')-b(N))\\chi_0$. Where $\\chi_1=0$, only the second term separates the curves. As the radius grows, the first term never decreases, and $\\chi_0$ is chosen with positive derivative wherever two stages can meet. So the difference increases at each meeting, which gives transversality and the order $>$.",
+    "lead": "The small angle.",
+    "words": "rotated by two terms",
+    "text": "The small angle makes curves that start together meet transversely and in the right order. Two stages $N'>N$ differ by the rotation $2\\pi(N'-N)\\chi_1+(b(N')-b(N))\\chi_0$. Here $\\chi_1$ never decreases, and $\\chi_0$ is strictly increasing wherever curves of the two stages can meet. So this difference increases at every meeting, which is the order $>$.",
     "lean": {
      "name": "Coulomb.deriv_step_pos",
-     "says": "The smooth step function used in Lean, which rises from $0$ to $1$ on an interval, has positive derivative at every interior point of the interval.",
-     "differs": "If $s$ is such a step function, then $2s-1$ can serve as $\\chi_0$. The positive derivative excludes a tangency of the two curves."
+     "says": "The smooth step function used in Lean, which rises from $0$ to $1$ on an interval, has positive derivative inside the interval.",
+     "differs": "For such a step $s$ the function $2s-1$ can serve as $\\chi_0$. The positive derivative excludes a tangency of the two curves."
     }
-   }
-  ],
-  "rows": [
+   },
    {
-    "q": "Why is the sequence built for only finitely many configurations at a time?",
-    "html": "The small rotation has to be smaller than every angle between two different points of the configurations and of $F$. For finitely many points there is a smallest such angle, and $b$ is chosen below it. For all configurations together there is no smallest angle, because two points can be arbitrarily close. <a class=\"ref\" href=\"#/5.3-8\">Section 5.3</a> says that all choices of $b$ give the same category."
+    "lead": "Full turns away from the red points.",
+    "words": "cross none",
+    "text": "A full turn at the radius of a red point would carry the curves of its vertex across that point. Therefore $\\chi_1$ is $0$ near these radii, and full turns are made only at others. Near the red points the curves turn by at most $b$, which is smaller than the distance from any black point to a red one.",
+    "lean": {
+     "name": "Coulomb.Wrapped.exists_base",
+     "says": "Let $y$-curves of equal label of two wrapped versions be disjoint or parallel. For each $N$, a common rotation of the first curves avoids the red points and gives $>$ and every number of turns from $-N$ to $N$.",
+     "differs": "Lean finds a rotation for each $N$ separately. In the text every stage continues the one before."
+    }
    }
   ],
   "symbols": [
    {
     "symbol": "\\chi_1",
     "id": "5.3-5",
-    "meaning": "A function of the logarithmic radius that rises from $-1$ to $1$ and is $0$ near the red points. It gives the full turns."
+    "meaning": "A function of the logarithmic radius from $-1$ to $1$, equal to $0$ near the red points. It gives turns."
    },
    {
     "symbol": "\\chi_0",
@@ -391,30 +374,30 @@
   "topic": "floer",
   "points": [
    {
-    "lead": "Comparing two stages of the wrapping.",
-    "words": "gives a map $p\\mapsto p\\circ e$",
-    "text": "A morphism from $\\tcal_{c_1}$ to $\\tcal_{c_2}$ will be represented by elements at different stages of the wrapping of $\\tcal_{c_1}$. Multiplication by the continuation element $e$ carries an element of one stage to a later stage. If $p$ starts at the earlier copy of $\\tcal_{c_1}$, then $p\\circ e$ starts at the later copy. This product is defined because $e$ is a morphism from the later copy to the earlier copy, where $p$ starts.",
+    "lead": "From one stage to a later one.",
+    "words": "gives the map",
+    "text": "The map $p\\mapsto p\\circ e$ replaces the first Lagrangian by a copy that is wrapped further. If $p$ is a morphism from $\\tcal^w_c$, then $p\\circ e$ is one from $\\tcal^{w'}_c$, because $e$ is a morphism from the later copy to the earlier one. In the limit the two elements $p$ and $p\\circ e$ are the same morphism.",
     "lean": {
      "name": "Coulomb.ContStep",
-     "says": "A combination of intersection points is multiplied by the point of the identity diagram, using weighted counts of triangles. Multiplication on one side leads to a further wrapping of the first Lagrangian, on the other side to an earlier wrapping of the second.",
+     "says": "A combination of intersection points is multiplied by the point of the identity diagram. On one side this wraps the first Lagrangian further, on the other it replaces the second by an earlier wrapping.",
      "differs": "Lean uses the point of the identity diagram from the start. In the text $e$ comes from the isotopy, and <a class=\"ref\" href=\"#/5.4-9\">Section 5.4</a> proves that it is this point."
     }
    },
    {
     "lead": "The unit after a short isotopy.",
-    "words": "this is the unit of the Floer cohomology",
-    "text": "A short isotopy turns the two ends of each curve slightly in opposite directions, so each curve meets its own copy once. The turn is too small to reach another curve. So the two copies of $\\tcal^w_c$ meet in only one point, and the complex has dimension one. The unit $e$, which acts as the identity morphism, is then a nonzero multiple of this point. <a class=\"ref\" href=\"#/5.4-9\">Section 5.4</a> shows that the factor is $1$.",
+    "words": "For a short isotopy",
+    "text": "Short means that no end turns as far as the angle to another ray of $c$, or as far as a full turn. Then each $y$-curve meets only its own copy, and only once, because its two ends turn in opposite directions. So $\\tcal^{w'}_c$ and $\\tcal^w_c$ have one common point, and $e$ is a nonzero multiple of it.",
     "lean": {
      "name": "Coulomb.WDiag.one",
      "says": "The identity diagram: every strand ends at the point at which it starts, and it has no turns and no dots.",
-     "differs": "This is the diagram of the one intersection point. That this point is the continuation element, with coefficient $1$, is proved in the text only."
+     "differs": "That the continuation element is the point with this diagram, with coefficient $1$, is proved in the text only."
     }
    }
   ],
   "rows": [
    {
     "q": "How does a count of disks give an element of $CF(\\tcal^{w'}_c,\\tcal^w_c)$?",
-    "html": "The corner of such a disk lies at an intersection point of $\\tcal^{w'}_c$ and $\\tcal^w_c$, and these points are the basis of $CF(\\tcal^{w'}_c,\\tcal^w_c)$. In $e$ each point has as its coefficient the signed number of disks with their corner there. For the product the disks have three corners, two for the factors and one for the output. Here the only corner is the output, so no factors are needed."
+    "html": "The corner of each disk lies at an intersection point, and these points are the basis of $CF(\\tcal^{w'}_c,\\tcal^w_c)$. The coefficient of a point in $e$ is the signed number of disks with their corner at it."
    }
   ],
   "symbols": [
@@ -454,47 +437,41 @@
   "topic": "floer",
   "points": [
    {
-    "lead": "Morphisms in the limit.",
-    "words": "the maps $p\\mapsto p\\circ e$",
-    "text": "One stage of the wrapping gives only finitely many intersection points, but there are infinitely many diagrams. So a morphism is a combination of points at some stage, and is identified with its images at all later stages. The map $p\\mapsto p\\circ e$ sends a point to the point with the same diagram (<a class=\"ref\" href=\"#/5.4-10\">Section 5.4</a>). Every diagram occurs at some stage, so the weighted taut diagrams from $c_1$ to $c_2$ are a basis of the limit.",
+    "lead": "Morphisms as classes of points.",
+    "words": "for a standard sequence and the maps",
+    "text": "A morphism is a finite combination of intersection points at some stage, identified with its images at all later stages. Since $p\\mapsto p\\circ e$ keeps the diagram of a point (<a class=\"ref\" href=\"#/5.4-10\">Section 5.4</a>), the weighted taut diagrams from $c_1$ to $c_2$ are a basis of the limit. One stage contains only finitely many of them.",
     "lean": {
      "name": "Coulomb.IsWrappedModel",
-     "says": "A linear category with objects $\\tcal_c$ is called a wrapped model under these conditions. Every morphism is a combination of intersection points for some wrapping, and products are weighted counts of triangles. Two combinations give the same morphism only if continuation maps relate them.",
-     "differs": "Lean does not form the limit but lists the properties that the limit has. The list also covers Sections 7 and 8, where triangles may pass through positions in which black points meet red points or each other."
+     "says": "A linear category is a wrapped model if its morphisms are combinations of intersection points for some wrapping, its products are weighted counts of triangles, and continuation maps relate any two representatives of a morphism.",
+     "differs": "Lean lists the properties of the limit and does not form it. The list also covers Sections 7 and 8, where triangles may meet the divisors."
     }
    },
    {
-    "lead": "Both factors need the same middle Lagrangian.",
-    "words": "is the class of $z'\\circ x'$",
-    "text": "The product $z'\\circ x'$ counts triangles, and a triangle has its boundary on three Lagrangians, one for each object. So both factors must use the same copy of $\\tcal_{c_2}$, here $\\tcal^{(N)}_{c_2}$. The three Lagrangians also have to stand in the order $>$, so $\\tcal_{c_1}$ is wrapped further than this copy, which is the condition $N'>N$. Multiplication by $e_2$ moves the target of $x'$ back to $\\tcal_{c_2}$.",
+    "lead": "The order of the three Lagrangians.",
+    "words": "So we represent",
+    "text": "The condition $N'>N$ puts the Lagrangians in the order $\\tcal^{(N')}_{c_1}>\\tcal^{(N)}_{c_2}>\\tcal_{c_3}$. In this order all corners of a triangle have degree $0$, and every cylinder contains exactly one triangle with two given corners (<a class=\"ref\" href=\"#/5.2-5\">Lemma 5.3</a>). The product can then be computed cylinder by cylinder.",
     "lean": {
      "name": "Coulomb.IsWrappedModel.comp_eval",
-     "says": "In a wrapped model, a category in which products are weighted counts of triangles, take three Lagrangians in general position and a combination of intersection points for each factor. The composition of the two morphisms is represented by the weighted count of triangles.",
-     "differs": "Lean starts with representatives on three common Lagrangians. The text explains how to find them by wrapping the first Lagrangian further."
+     "says": "In a wrapped model, take three Lagrangians in general position and a combination of intersection points for each factor. The composition of the two morphisms is represented by the weighted count of triangles.",
+     "differs": "Lean starts with representatives on three common Lagrangians. The text finds them by wrapping the first Lagrangian further."
     }
    },
    {
-    "lead": "More dots in the product.",
-    "words": "for all sufficiently large $N'$",
-    "text": "In Section 5 every $N'>N$ for which $x'$ exists gives the same product. In Section 7 a triangle may meet the matter divisor, where a black point meets a red point of its vertex or a black point across an arrow. Each meeting adds one dot to the product. One stage has only points with a bounded number of dots, so the product may need a larger $N'$ than its factors (<a class=\"ref\" href=\"#/7-4\">Section 7</a>).",
+    "lead": "Larger stages for products.",
+    "words": "for all large $N'$",
+    "text": "In Section 5 the stage $N'$ has to be large only so that $\\xi$ is represented by a point $p$ on the copy $\\tcal^{(N)}_{c_2}$. In Section 7 a product can need a later stage than its factors: each meeting of a triangle with the matter divisor adds one dot, while the points of one stage have a bounded number of dots (<a class=\"ref\" href=\"#/7-4\">Section 7</a>).",
     "lean": {
      "name": "Coulomb.wt_eq_add_matterNo",
-     "says": "For one black point and any number of red points: the number of dots of the output of a triangle is the sum of those of the inputs, plus the number of points where the triangle meets the matter divisor.",
-     "differs": "This formula explains why the output has more dots. The choice of a stage that is large enough is made in the text."
+     "says": "For one black point and any number of red points, the output of a triangle has the dots of both inputs and one more for each meeting with the matter divisor.",
+     "differs": "This is where the additional dots in Section 7 come from. The choice of a stage that is large enough is made in the text."
     }
-   }
-  ],
-  "rows": [
-   {
-    "q": "Can a morphism be an infinite sum of diagrams?",
-    "html": "No. Every morphism is given at one stage $N$, and each stage has only finitely many intersection points. So a morphism is a finite combination of diagrams. The same holds in the KLRW category, and the two sides can be compared diagram by diagram."
    }
   ],
   "symbols": [
    {
     "symbol": "\\tcal_c",
     "id": "1.2-1",
-    "meaning": "The Lagrangian of the configuration $c$: a product of rays, with each $y$ at the angle of its black point and each $u$ positive."
+    "meaning": "The Lagrangian of $c$: a product of rays, $y$ at the angles of the black points and $u$ positive."
    },
    {
     "symbol": "CF",
@@ -512,19 +489,29 @@
     "meaning": "The continuation element from the wrapped copy $\\tcal^{(N)}_{c_2}$ to $\\tcal_{c_2}$."
    },
    {
-    "symbol": "x'",
-    "id": "5.3-7",
-    "meaning": "A representative of $x$ that ends at the wrapped copy $\\tcal^{(N)}_{c_2}$."
-   },
-   {
-    "symbol": "z'",
-    "id": "5.3-7",
-    "meaning": "A representative of $z$ that starts at the wrapped copy $\\tcal^{(N)}_{c_2}$."
-   },
-   {
     "symbol": "\\tcal^{(N)}_{c_1}",
     "id": "5.3-5",
     "meaning": "The Lagrangian of $c_1$ after the wrapping of stage $N$."
+   },
+   {
+    "symbol": "\\xi",
+    "meaning": "A morphism from $\\tcal_{c_1}$ to $\\tcal_{c_2}$, a class in the limit.",
+    "id": "5.3-7"
+   },
+   {
+    "symbol": "\\xi'",
+    "meaning": "A morphism from $\\tcal_{c_2}$ to $\\tcal_{c_3}$, a class in the limit.",
+    "id": "5.3-7"
+   },
+   {
+    "symbol": "p",
+    "meaning": "A representative of $\\xi$ for which the second Lagrangian is the wrapped copy $\\tcal^{(N)}_{c_2}$.",
+    "id": "5.3-7"
+   },
+   {
+    "symbol": "p'",
+    "meaning": "A representative of $\\xi'$ for which the first Lagrangian is the wrapped copy $\\tcal^{(N)}_{c_2}$.",
+    "id": "5.3-7"
    }
   ],
   "uses": [
@@ -542,22 +529,21 @@
   "topic": "floer",
   "points": [
    {
-    "lead": "Why the comparison is an isomorphism.",
-    "words": "but all choices give the same category",
-    "text": "Two choices of $b$ give two limits, and products with continuation elements map one to the other. In Sections 5 and 7 this map sends each diagram to itself. In Section 8 it sends a diagram to itself plus diagrams with fewer crossings of equal labels. If the diagrams are ordered by the number of these crossings, the map is triangular with $1$ on the diagonal. So it is invertible.",
+    "lead": "Comparison of two choices.",
+    "words": "Different finite sets of configurations",
+    "text": "Two choices of $b$ give two limits, and products with continuation elements map one to the other. In Sections 5 and 7 this map sends each diagram to itself. In Section 8 it sends a diagram to itself plus diagrams with fewer crossings of equal labels. So it is triangular with $1$ on the diagonal, and hence invertible.",
     "lean": {
      "name": "Coulomb.crossLT_zero",
-     "says": "No diagram has fewer than zero crossings of equal labels, so the space of morphisms spanned by such diagrams is zero.",
-     "differs": "This is the last step of the argument for Section 8. Each correction has fewer crossings than the diagram before it, so after finitely many steps no correction is left. The comparison map itself is not in Lean."
+     "says": "The diagrams with fewer than zero crossings of equal labels span the zero space of morphisms.",
+     "differs": "The number of crossings cannot be negative, so the corrections in Section 8 stop after finitely many steps when the map is inverted. The map itself is not in Lean."
     }
    },
    {
-    "lead": "Why the comparison needs associativity.",
-    "words": "In Section 8 this uses",
-    "text": "The comparison also has to respect composition. To show this, one moves the brackets in products of three factors, two morphisms and a continuation element. In Section 5 the products are those of strand diagrams, which are associative. In Section 8 associativity is proved by comparing the two ends of families of disks with four marked points. Some of these disks meet the root divisor, and for them transversality and gluing are assumed."
+    "lead": "Associativity for three factors.",
+    "words": "this uses associativity",
+    "text": "The comparison respects composition because brackets can be moved in products of two morphisms and a continuation element. In Section 5 the products are those of strand diagrams, which are associative. In Section 8 associativity is proved with families of disks, and for those that meet the root divisor transversality and gluing are assumed."
    }
   ],
-  "rows": [],
   "symbols": [
    {
     "symbol": "b",
@@ -568,7 +554,7 @@
   "uses": [
    {
     "id": "5.3-7",
-    "why": "The category and the composition $z\\circ x$ are defined there."
+    "why": "The category and the composition $\\xi'\\circ\\xi$ are defined there."
    },
    {
     "id": "5.3-5",
@@ -582,35 +568,35 @@
  },
  "5.3-9": {
   "topic": "floer",
+  "scene": "turns",
   "points": [
    {
-    "lead": "Only one end is stopped.",
-    "words": "the thick segment is the stop",
-    "text": "Followed downwards from the stop, the wrapped curve in (b) moves to the right, so it turns clockwise. The strand has no dot at the first meeting with $\\mathcal T_{c_2}$, and every further meeting adds one. A meeting with a negative number of dots would lie beyond the stop, and the curve ends before it. In (a) there is no stop, so further wrapping adds meetings near both ends.",
+    "lead": "Weights in panel (b).",
+    "words": "Small arrows mark the ends that turn",
+    "text": "The two marks in (b) have the weights $0$ and $1$, from top to bottom, because between them the brown curve makes one clockwise turn. A point with a negative number of dots would need a turn past the stop.",
     "lean": {
      "name": "Coulomb.Wrapped.exists_fibre",
-     "says": "For given curves in $\\C^*_u$ and each $N$ there is a curve that ends before the stop, is in the order $>$ with all of them, and meets each of them with $0,1,\\dots,N$ clockwise turns.",
-     "differs": "Panel (b) shows the case $N=1$ with one given curve, a ray. In Lean the given curves may be wrapped themselves."
+     "says": "For given curves in $\\C^*_u$ and each $N$ there is a curve that ends before the stop, is in the order $>$ with all of them, and meets each of them after $0,1,\\dots,N$ clockwise turns.",
+     "differs": "Panel (b) is the case $N=1$ with one ray as the given curve."
     },
     "originalWords": {
      "o5.3-4": "Fiberwise $\\C^*_u$ wrapping"
     }
    },
    {
-    "lead": "How the order appears in the drawing.",
-    "words": "a positive wrapping",
-    "text": "On its way up the wrapped curve leans to the left, so its argument grows with the radius. On $\\mathcal T_{c_2}$, which is vertical, the argument is constant. So at every meeting the argument has the larger derivative on $\\mathcal T^w_{c_1}$. This is the order $\\mathcal T^w_{c_1}>\\mathcal T_{c_2}$ of <a class=\"ref\" href=\"#/5.3-3\">Section 5.3</a>, and therefore all the marked points have degree $0$.",
+    "lead": "Order and slope.",
+    "words": "Positive wrapping of",
+    "text": "All marked points have degree $0$, because $\\mathcal T^w_{c_1}$ leans to the left on its way up. Its argument therefore grows with the modulus, while the argument on $\\mathcal T_{c_2}$ is constant. This is the order $\\mathcal T^w_{c_1}>\\mathcal T_{c_2}$ of <a class=\"ref\" href=\"#/5.3-3\">Section 5.3</a>.",
     "lean": {
      "name": "Coulomb.Positive",
-     "says": "For any two strands of equal label, the argument has the larger derivative on the first curve wherever the curves meet, in $\\C^*_y$ and in $\\C^*_u$. Near $u=\\infty$ the argument of $u$ is larger on the first curve.",
-     "differs": "The figure shows one curve of each Lagrangian. In (b) the upper end of the wrapped curve lies to the left of $\\mathcal T_{c_2}$, which is the condition near $u=\\infty$."
+     "says": "For any two strands of equal label, the argument has the larger derivative on the first curve wherever the curves meet. Near $u=\\infty$ the argument of $u$ is larger on the first curve.",
+     "differs": "The figure shows one curve of each Lagrangian. In (b) the condition at $u=\\infty$ says that the brown curve ends to the left of the blue one."
     },
     "originalWords": {
      "o5.3-4": "Base factor $\\C^*_y$ wrapping"
     }
    }
   ],
-  "rows": [],
   "symbols": [
    {
     "symbol": "\\mathcal T_{c_1}",
@@ -646,32 +632,38 @@
   ],
   "guide": [
    {
-    "text": "In (a) on the left, the brown line is a ray of $\\mathcal T_{c_1}$ and the blue line a ray of $\\mathcal T_{c_2}$. The argument is constant on each of them, so they are vertical.",
+    "text": "On the left in (a), the brown line is a ray of $\\mathcal T_{c_1}$ and the blue line a ray of $\\mathcal T_{c_2}$. The argument is constant on a ray, so both are vertical.",
     "light": [
      "lagone",
      "lagthree"
     ]
    },
    {
-    "text": "In (a) on the right, the brown curve runs to the left upwards and to the right downwards, each time across a dashed side. At the height of the red crosses $a_1,a_2$ it is where the ray was, so it still passes between them.",
+    "text": "The small arrows show how the ends of the brown ray will turn: to the left at $y=\\infty$ and to the right at $y=0$. In (b) only the end at $u=0$ has an arrow.",
     "light": [
-     "lagone",
-     "red"
+     "lagone"
     ]
    },
    {
-    "text": "The black marks are the intersection points. Between the two marks in (a) the brown curve goes once around the cylinder, so their strands differ by one turn.",
+    "text": "On the right in (a), the two ends have turned in opposite directions, so the brown curve crosses its former place, the faint line. It still passes between $a_1$ and $a_2$, because the isotopy never crosses a removed point.",
+    "light": [
+     "lagone",
+     "red",
+     "faint"
+    ]
+   },
+   {
+    "text": "On the right in (b), the upper end stays beside the stop. So the brown curve makes all its full turns towards $u=0$.",
+    "light": [
+     "lagone",
+     "stop"
+    ]
+   },
+   {
+    "text": "The black marks are the intersections. Press Play in the model: for $c_1=c_2$, one full turn gives three points in the cylinder of $y$ and two in that of $u$, and two full turns give five and three.",
     "light": [
      "ink",
      "lagthree"
-    ]
-   },
-   {
-    "text": "In (b) on the right, the upper end stays beside the stop. At the upper mark the brown curve has made no full turn, at the lower mark one clockwise turn. The number of these turns is the weight, the number of dots.",
-    "light": [
-     "stop",
-     "lagone",
-     "ink"
     ]
    }
   ]
@@ -680,27 +672,26 @@
   "topic": "floer",
   "points": [
    {
-    "lead": "Counting the points at stage $N$.",
-    "words": "the solutions of",
-    "text": "The rotation $h_N$ rises from just below $-2\\pi N$ to just above $2\\pi N$, and it is strictly increasing between its constant ends. So it takes every value $2\\pi k$ with $|k|\\le N$ once. The rotation $h^-_N$ also starts just below $-2\\pi N$, but it ends between $0$ and $\\epsilon$. So the multiples of $2\\pi$ among its values are $0,-2\\pi,\\dots,-2\\pi N$. This gives $(2N+1)(N+1)$ points: $6$ at the first stage and $15$ at the second.",
+    "lead": "Number of points at stage $N$.",
+    "words": "are the solutions",
+    "text": "Stage $N$ has $(2N+1)(N+1)$ points, which is $6$ for $N=1$ and $15$ for $N=2$. The rotation $h_N$ rises from just below $-2\\pi N$ to just above $2\\pi N$ and takes each multiple of $2\\pi$ between them once. The rotation $h^-_N$ ends below $\\epsilon$, so the only multiples of $2\\pi$ among its values are $0,-2\\pi,\\dots,-2\\pi N$.",
     "lean": {
      "name": "Coulomb.CofinalWrapping.stage_counts",
-     "says": "Take one black and one red point, and suppose that stage $N$ has the end angles of the standard sequence and the order $>$ with the rays. Then $(2N+1)(N+1)$ diagrams occur as intersection points, and $(N+1)^2$ of them satisfy $n+|k|\\le N$.",
-     "differs": "The first number is the count for the ranges in the text. Lean uses only the diagrams with $n+|k|\\le N$ as basis elements. In Section 7 a product can have more dots than its two factors together, and the condition is imposed so that its diagram still occurs as an intersection point."
+     "says": "For one black and one red point, at a stage with the end angles of the standard sequence, $(2N+1)(N+1)$ diagrams occur as intersection points, and $(N+1)^2$ of them are admitted as basis elements.",
+     "differs": "Lean admits only the diagrams with $n+|k|\\le N$. In Section 7 a product can gain a dot for two crossings that it loses, and the bound leaves room for such dots."
     }
    },
    {
-    "lead": "From the rotation to the strand.",
+    "lead": "The strand of $(k,n)$.",
     "words": "the points $(k,n)$",
-    "text": "At $p_y$ the wrapped curve has been turned by $2\\pi k$ relative to the ray. The strand is given by the path that follows the isotopy from the ray to the wrapped curve, runs along this curve to $p_y$ and returns along the ray. So this path goes $k$ times around the cylinder. At $p_u$ the curve has been turned by $-2\\pi n$, which is $n$ clockwise turns around $u=0$, and these are the dots.",
+    "text": "The point $(k,n)$ belongs to the strand with $k$ turns and $n$ dots. At $p_y$ the wrapped curve is $2\\pi k$ ahead of the ray, so a path along the curve to $p_y$ and back along the ray goes $k$ times around the cylinder. The same path in $\\C^*_u$ makes $n$ clockwise turns around $u=0$.",
     "lean": {
      "name": "Coulomb.oneStrandEquiv",
      "says": "For one vertex with one black point, the weighted taut diagrams correspond one to one to pairs of an integer, the number of turns, and a natural number, the number of dots.",
-     "differs": "Lean lists all diagrams here, for any number of red points and without a wrapping. As $N$ grows, the points of the text give all of them."
+     "differs": "Lean lists all diagrams, without a wrapping. The points of the text give all of them as $N$ grows."
     }
    }
   ],
-  "rows": [],
   "symbols": [
    {
     "symbol": "h_N",
@@ -758,41 +749,33 @@
   "topic": "strands",
   "points": [
    {
-    "lead": "The same matching for $y$ and $u$.",
+    "lead": "One permutation for $y$ and $u$.",
     "words": "for a unique $\\sigma\\in W$",
-    "text": "The curves of $y$ of $\\tcal^w_{c_2}$ with the same vertex are disjoint. So the position $y$ of a black point shows on which of them it lies, and this determines $\\sigma$. In the quotient by $W$ the coordinates $y$ and $u$ of a black point are always permuted together. So the same $\\sigma$ says which curves meet in the cylinders of $u$, where the curves need not be disjoint.",
+    "text": "The positions $y$ alone determine $\\sigma$, because the $y$-curves of $\\tcal^w_{c_2}$ with the same vertex are disjoint. The $u$-curves could not determine it, since they all start from the same ray. But $W$ permutes the coordinates $y$ and $u$ of the black points together, so the same $\\sigma$ says which curves meet in $\\C^*_u$.",
     "lean": {
      "name": "Coulomb.unique_matching",
-     "says": "Let one set be given for each black point, such that sets of the same vertex are disjoint. If the points $y$ lie in these sets after the permutation $\\sigma$ and also after the permutation $\\tau$, then $\\sigma=\\tau$.",
-     "differs": "This is the uniqueness in the text, and it uses only the coordinates $y$. That some $\\sigma$ exists follows from the definition of the quotient and is not part of the Lean statement."
+     "says": "Let one set be given for each black point, disjoint for points of the same vertex. If the positions $y$ lie in these sets after the permutation $\\sigma$ and also after $\\tau$, then $\\sigma=\\tau$.",
+     "differs": "That some $\\sigma$ exists follows from the definition of the quotient."
     },
     "originalWords": {
      "o5.3-6": "for some $\\sigma \\in \\bfW$"
     }
    },
    {
-    "lead": "Why the path includes the isotopies.",
+    "lead": "The two pieces from the isotopies.",
     "words": "We obtain the paths",
-    "text": "The strand has to begin at a point of $c_1$ and end at a point of $c_2$. The wrapped curves may meet the circle $|y|=1$ at angles different from those of $c_1$ and $c_2$, since the wrapping can turn them there. So the first piece of the path leads from the point of $c_1$ to the first wrapped curve, and the last piece leads from the second wrapped curve to the point of $c_2$.",
+    "text": "The first and the last piece make the path run from a point of $c_1$ to a point of $c_2$, as a strand has to. The wrapping can move the points at which the curves cross the circle $|y|=1$, so without these pieces the ends of the strand would depend on the wrapping.",
     "lean": {
      "name": "Coulomb.MeetsAt",
-     "says": "At an intersection point, the argument of $y$ on the curve of $c_1$ is that on the matched curve of $c_2$ plus $2\\pi$ times the number of turns. For $u$, the difference of these arguments is $-2\\pi$ times the number of dots.",
-     "differs": "Lean follows the arguments as real numbers from the angles of the rays. This contains the same information as the path, and no circle has to be chosen."
+     "says": "At an intersection point, the argument of $y$ on the first curve is that on the matched second curve plus $2\\pi$ times the number of turns. For $u$, $2\\pi$ times the number of dots is subtracted.",
+     "differs": "Lean follows the arguments as real numbers from the angles of the rays, which contains the same information as the path."
     },
     "originalWords": {
-     "o5.3-5": "how to assign a weighted taut strand diagram"
-    }
-   },
-   {
-    "lead": "The end of the path.",
-    "words": "$(c_1)_{i,\\alpha}\\xrightarrow{\\text{isotopy}}(c_1)^w_{i,\\alpha}\\xrightarrow{\\ \\tcal^w_{c_1}\\ }p_{y,(i,\\alpha)}\\xrightarrow{\\ \\tcal^w_{c_2}\\ }(c_2)^w_{\\sigma(i,\\alpha)}\\xrightarrow{\\text{isotopy}}(c_2)_{\\sigma(i,\\alpha)} .$",
-    "text": "In the last two places of the path the authors print the point of $c_2$ with the number of the starting point. The point $p_{y,(i,\\alpha)}$ lies on the curve of $c_2$ with the number $\\sigma(i,\\alpha)$, so a path along this curve can only lead to the point with that number. The authors use $\\sigma$ in their formula for $p$ and for the strand, and this edition also writes it in the path.",
-    "originalWords": {
+     "o5.3-5": "how to assign a weighted taut strand diagram",
      "o5.3-6": "are induced by Lagrangian isotopy"
     }
    }
   ],
-  "rows": [],
   "symbols": [
    {
     "symbol": "\\sigma",
@@ -830,38 +813,37 @@
   "topic": "strands",
   "points": [
    {
-    "lead": "Dots are clockwise turns.",
-    "words": "number of clockwise turns around $u=0$",
-    "text": "All curves in $\\C^*_u$ start from the ray $u>0$, so the path is a loop at $u=1$. At $u=\\infty$ the stop keeps the two arguments less than one turn apart. At each meeting the argument grows faster on the curve of $c_1$. So towards $u=0$ this curve can pass the other one only clockwise, and the weight is never negative. The authors print “counter-clockwise”, which would give negative weights, so this edition writes “clockwise”.",
+    "lead": "Dots as clockwise turns.",
+    "words": "number of clockwise turns around",
+    "text": "A dot on a strand is one clockwise turn in $\\C^*_u$. All $u$-curves start from the same ray $u>0$, so the path closes up to a loop and has a whole number of turns. For one black point, the points with the vertical strand and $0,1,2,\\dots$ clockwise turns are the powers $1,\\delta,\\delta^2,\\dots$ of the dot $\\delta$ (<a class=\"ref\" href=\"#/1-7\">Section 1</a>).",
     "lean": {
      "name": "Coulomb.MeetsAt",
-     "says": "At an intersection point, the argument of $u$ on the curve of $c_1$ is the one on the matched curve of $c_2$ minus $2\\pi$ times the weight of the strand, which is a natural number.",
-     "differs": "The minus sign means that clockwise turns are counted, as in this edition. That the number of clockwise turns is never negative is the separate theorem `Coulomb.Positive.clockwise_nonneg`."
+     "says": "At an intersection point, the argument of $u$ on the first curve is that on the matched second curve minus $2\\pi$ times the weight, which is a natural number.",
+     "differs": "In Lean the weight is a natural number by definition. That the number of clockwise turns is never negative is the theorem `Coulomb.Positive.clockwise_nonneg`."
     },
     "originalWords": {
      "o5.3-6": "winding counter-clockwise around $u=0$"
     }
    },
    {
-    "lead": "Why straight strands form no bigon.",
+    "lead": "Crossings of straight strands.",
     "words": "cross at most once",
-    "text": "If two strands formed a bigon, then two of their lifts to $\\R\\times[0,1]$ would cross twice (<a class=\"ref\" href=\"#/4.1-6\">Lemma 4.2a</a>). The lifts of straight strands are straight lines, and two different lines cross at most once. On the cylinder two strands may still cross several times, if one turns more often than the other. Each crossing then belongs to a different pair of lifts, where pairs that differ by a common shift count as one.",
+    "text": "Two strands on the cylinder can cross several times although the diagram is taut, for example if one of them turns three times and the other does not turn. Each crossing then belongs to another pair of lifts. A bigon needs two crossings of the same two lifts, and two straight lines cross at most once.",
     "lean": {
      "name": "Coulomb.Diag.cross",
-     "says": "The number of crossings of two strands, computed from their ends and turns: it is the number of multiples of $2\\pi$ between the difference of their arguments at the bottom and the difference at the top.",
-     "differs": "Lean takes this number as the definition. In the text it is the number of crossings of the two straight strands."
+     "says": "The number of crossings of two strands is the number of multiples of $2\\pi$ between the difference of their arguments at the bottom and that at the top.",
+     "differs": "Lean takes this number as the definition. In the text it counts the crossings of the two straight strands."
     },
     "originalWords": {
      "o5.3-6": "determines a straight-line strand"
     }
    }
   ],
-  "rows": [],
   "symbols": [
    {
     "symbol": "D(p)",
     "id": "5.3-12",
-    "meaning": "The strand diagram of the intersection point $p$: turns are read in the cylinders of $y$, weights in those of $u$."
+    "meaning": "The strand diagram of $p$, with turns from the cylinders of $y$ and weights from those of $u$."
    }
   ],
   "uses": [
@@ -877,28 +859,29 @@
  },
  "5.3-13": {
   "topic": "strands",
+  "scene": "points",
   "points": [
    {
-    "lead": "One strand with three possible weights.",
-    "words": "The numbers in brackets",
-    "text": "An intersection point consists of a point in $\\C^*_y$ and a point in $\\C^*_u$, and for one strand the two can be chosen independently. In (a) the point $p_y$ can be combined with each of the three points in $\\C^*_u$. This gives three intersection points with the same strand, of weight $0$, $1$ and $2$. The diagram on the left belongs to the choice $p_u$.",
+    "lead": "The nine intersection points in (a).",
+    "words": "The other intersection points",
+    "text": "Panel (a) contains nine intersection points, because each of the three points in $\\C^*_y$ can be combined with each of the three in $\\C^*_u$. The point in $\\C^*_y$ determines the strand and the one in $\\C^*_u$ its weight.",
     "lean": {
      "name": "Coulomb.MeetsAt",
-     "says": "A point lies on both Lagrangians if, for each strand, the arguments of $y$ on the two curves differ by a multiple of $2\\pi$, and so do those of $u$. Both conditions use the same matching, and the radii $|y|$ and $|u|$ are independent.",
-     "differs": "In (a) there is one strand, so only one matching is possible. At the three points in $\\C^*_u$ the arguments of $u$ differ by $0$, $-2\\pi$ and $-4\\pi$, which gives the weights $0$, $1$ and $2$."
+     "says": "A point lies on both Lagrangians if, for each strand, the arguments of $y$ and of $u$ on the two matched curves differ by multiples of $2\\pi$. The radii $|y|$ and $|u|$ are independent.",
+     "differs": "In (a) there is one strand, so only one pair of curves. At the three points in $\\C^*_u$ the arguments of $u$ differ by $0$, $-2\\pi$ and $-4\\pi$."
     },
     "originalWords": {
      "o5.3-9": "one strands winding around in the base and in the fiber"
     }
    },
    {
-    "lead": "The two matchings in (b).",
-    "words": "The unmarked points",
-    "text": "In each cylinder both curves of $\\mathcal T^w_{c_1}$ meet both rays of $\\mathcal T_{c_2}$, which gives four points. An intersection point of the Lagrangians uses every curve once. So it consists either of $\\alpha$ and $\\beta$, which exchange the numbers $1$ and $2$, or of the two unmarked points, which keep them. The choice is the same in both cylinders, because $y$ and $u$ of a black point are permuted together.",
+    "lead": "The two intersection points in (b).",
+    "words": "The other points give two vertical strands",
+    "text": "The four meetings in each cylinder of (b) form two intersection points, because an intersection point uses every curve once. One is $\\{\\alpha,\\beta\\}$, which exchanges the numbers $1$ and $2$. The other consists of the two black marks, which keep them. The curves are paired in the same way in both cylinders, since $y$ and $u$ are permuted together.",
     "lean": {
      "name": "Coulomb.Diag.act",
-     "says": "The upper end of a strand has the same vertex as its lower end. The permutation of this vertex, applied to the number of the lower end, gives the number of the upper end.",
-     "differs": "For the diagram in (b) this permutation exchanges $1$ and $2$. For the two unmarked points it is the identity."
+     "says": "The upper end of a strand has the same vertex as its lower end, and its number is given by the permutation of this vertex.",
+     "differs": "For the point $\\{\\alpha,\\beta\\}$ this permutation exchanges $1$ and $2$. For the point that consists of the two black marks it is the identity."
     },
     "originalWords": {
      "o5.3-9": "two strands crossing"
@@ -907,8 +890,8 @@
   ],
   "rows": [
    {
-    "q": "Why does the path in (a) start at the top of the cylinder?",
-    "html": "In this drawing the isotopy does not move the end $y=\\infty$. So the wrapped curve still has the angle of $c_1$ there, and the path can start on this end. The path in <a class=\"ref\" href=\"#/5.3-11\">Section 5.3</a> starts on the circle $|y|=1$. The isotopy moves the part of the ray between this circle and the end $y=\\infty$ to the wrapped curve, so the two paths can be deformed into each other. Both paths therefore give the same strand."
+    "q": "Which strands belong to the two black marks in $\\C^*_y$ in (a)?",
+    "html": "The mark just below the circle $|y|=1$ gives the strand that runs from $c_1$ directly to the right to $c_2$. The upper one gives a strand that runs to the left, most of the way around the cylinder, because the brown curve leans to the left on its way up."
    }
   ],
   "symbols": [
@@ -950,7 +933,7 @@
   ],
   "guide": [
    {
-    "text": "In (a) on the left, the strand starts at $c_1$ and goes a little more than once around the cylinder to $c_2$. The number $(2)$ is its weight, the number of dots.",
+    "text": "On the left in (a), the strand leads from $c_1$ to $c_2$ and goes a little more than once around the cylinder. Its weight $2$ stands in brackets.",
     "light": [
      "ink",
      "lagone",
@@ -958,7 +941,7 @@
     ]
    },
    {
-    "text": "In (a) in the middle, the brown curve starts at $c_1$ on the upper end. On its way down it meets the blue ray once and then again at $p_y$. The path from $c_1$ to $p_y$ gives the strand.",
+    "text": "In the middle, the thick path runs from $c_1$ down the brown curve to $p_y$ and up the blue ray to $c_2$. It turns as the strand does. Press Play below the figure to follow it in both cylinders.",
     "light": [
      "lagone",
      "lagthree",
@@ -966,7 +949,7 @@
     ]
    },
    {
-    "text": "In (a) on the right, the brown curve starts beside the stop. It meets the blue ray after $0$, $1$ and $2$ clockwise turns. The third meeting is $p_u$, so the weight is $2$.",
+    "text": "On the right in (a), the brown curve meets the blue ray after $0$, $1$ and $2$ clockwise turns. The third meeting is $p_u$, so the weight is $2$.",
     "light": [
      "lagone",
      "stop",
@@ -974,18 +957,18 @@
     ]
    },
    {
-    "text": "In (b) on the left, two strands cross and exchange the points $1$ and $2$. The strand marked $\\alpha$ goes from $1$ to $2$, and the strand marked $\\beta$ goes from $2$ to $1$.",
-    "light": [
-     "ink",
-     "mark"
-    ]
-   },
-   {
-    "text": "In (b) in both cylinders, $\\alpha$ is where brown curve $1$ meets blue ray $2$, and $\\beta$ is where brown curve $2$ meets blue ray $1$. In $\\C^*_u$ the blue rays have the same argument but are drawn apart.",
+    "text": "In both cylinders of (b), $\\alpha$ lies on brown curve $1$ and blue ray $2$, and $\\beta$ on brown curve $2$ and blue ray $1$. So the strands exchange $1$ and $2$, and they cross once.",
     "light": [
      "mark",
      "lagone",
      "lagthree"
+    ]
+   },
+   {
+    "text": "In the model, choose other intersection points: the one in the cylinder of $y$ changes the turns of the strand, and the one in the cylinder of $u$ its number of dots.",
+    "light": [
+     "mark",
+     "ink"
     ]
    }
   ]
@@ -996,11 +979,11 @@
    {
     "lead": "What determines an intersection point.",
     "words": "is an injection",
-    "text": "An intersection point consists of one point in each cylinder. The strands of its diagram say which curve of $\\tcal^w_{c_1}$ is matched with which curve of $\\tcal^w_{c_2}$. Their turns and weights say by which multiple of $2\\pi$ the arguments differ there. Because $\\tcal^w_{c_1}$ is wrapped further, this difference is increasing wherever the two curves meet. So it takes each multiple of $2\\pi$ at most once, and the diagram determines the point in every cylinder.",
+    "text": "The diagram determines the point, because each cylinder has at most one meeting with given data. The strands say which curves are matched, and the turns and weights say by which multiple of $2\\pi$ their arguments differ. Wrapping $\\tcal_{c_1}$ further than $\\tcal_{c_2}$ ensures that each multiple occurs only once.",
     "lean": {
      "name": "Coulomb.isInter_unique",
-     "says": "If $\\tcal^w_{c_1}>\\tcal^w_{c_2}$, then two intersection points with the same weighted diagram have the same $|y|$ and the same $|u|$ for every strand. It holds for every quiver and any number of strands.",
-     "differs": "This is the injectivity in the proposition. Lean describes a point by its radii. The arguments of $y$ and $u$ then follow, because each curve is a graph over the radius."
+     "says": "If $\\tcal^w_{c_1}>\\tcal^w_{c_2}$, two intersection points with the same weighted diagram have the same $|y|$ and $|u|$ for every strand, for every quiver and any number of strands.",
+     "differs": "The arguments of $y$ and $u$ follow from the radii, because each curve is a graph over the radius."
     },
     "originalWords": {
      "o5.3-8": "natural injection",
@@ -1008,23 +991,17 @@
     }
    },
    {
-    "lead": "Every diagram is an intersection point.",
-    "words": "is realized by some wrapping",
-    "text": "A strand with $k$ turns and $n$ dots needs a point in $\\C^*_y$ where the two arguments differ by $2\\pi k$, and a point in $\\C^*_u$ where they differ by $-2\\pi n$. A diagram has finitely many strands. So all these differences are reached after enough wrapping of $\\tcal_{c_1}$. Together with the injection, this makes the weighted taut diagrams a complete list of the intersection points for all wrappings.",
+    "lead": "The basis in the limit.",
+    "words": "realized by some wrapping",
+    "text": "All wrappings together give exactly the basis that KLRW has for $\\hbar=\\eta=0$ (<a class=\"ref\" href=\"#/4.2-1\">Proposition 4.3</a>). One wrapping gives only finitely many diagrams, since its ends have turned through a finite angle, while a strand can have any number of turns and dots.",
     "lean": {
      "name": "Coulomb.exists_isInter",
-     "says": "Assume that the stop, the direction at $u=\\infty$ that the curves may not cross, has an angle between $0$ and $2\\pi$. Then for every weighted diagram there are wrapped versions with $\\tcal^w_{c_1}>\\tcal^w_{c_2}$ that have an intersection point with this diagram.",
-     "differs": "This is the sentence about realization, for one diagram at a time. The statement about a whole cofinal sequence is a separate theorem, `Coulomb.CofinalWrapping.exhausts`."
+     "says": "If the angle of the stop lies between $0$ and $2\\pi$, then for every weighted diagram there are wrapped versions $\\tcal^w_{c_1}>\\tcal^w_{c_2}$ with an intersection point that has this diagram.",
+     "differs": "This is one diagram at a time. For a whole sequence there is `Coulomb.CofinalWrapping.exhausts`."
     },
     "originalWords": {
      "o5.3-8": "realized by some wrapping"
     }
-   }
-  ],
-  "rows": [
-   {
-    "q": "Why does one wrapping not give all diagrams?",
-    "html": "The ends of a wrapped curve have turned through a finite angle, so the difference of two arguments is bounded and contains only finitely many multiples of $2\\pi$. A strand can go around the cylinder any number of times and can carry any number of dots. So $\\pcal(c_1,c_2)$ is infinite as soon as there is one black point, and only the limit over wrappings contains all of it."
    }
   ],
   "symbols": [
@@ -1036,7 +1013,7 @@
    {
     "symbol": "D(p)",
     "id": "5.3-12",
-    "meaning": "The strand diagram of the intersection point $p$: turns are read in the cylinders of $y$, weights in those of $u$."
+    "meaning": "The strand diagram of $p$, with turns from the cylinders of $y$ and weights from those of $u$."
    },
    {
     "symbol": "\\tcal^w_{c_1}",
@@ -1070,30 +1047,30 @@
   "topic": "floer",
   "points": [
    {
-    "lead": "At most one point for each multiple.",
+    "lead": "At most one point for each $k$.",
     "words": "each $k$ occurs at most once",
-    "text": "The order $\\tcal^w_{c_1}>\\tcal^w_{c_2}$ says that $g_1$ has the larger slope wherever the two curves meet. So at each meeting the difference $g_1-g_2$ passes upwards through a multiple $2\\pi k$. Between two upward passages through $2\\pi k$, the difference would have to come down to $2\\pi k$, and at that point its derivative would not be positive. So each multiple is reached once or never.",
+    "text": "The difference $g_1-g_2$ takes the value $2\\pi k$ at most once, because it can pass this value only upwards. To return to it from above, the difference would have to come down to $2\\pi k$, and its derivative would not be positive there. At values that are no multiple of $2\\pi$ the difference may decrease.",
     "lean": {
      "name": "Coulomb.eq_of_zero_of_deriv_pos",
      "says": "A differentiable function on the real line whose derivative is positive at each of its zeros has at most one zero.",
-     "differs": "The passage uses this for the function $g_1-g_2-2\\pi k$. The function may decrease between its zeros, in Lean as in the text."
+     "differs": "The passage uses this for the function $g_1-g_2-2\\pi k$."
     }
    },
    {
-    "lead": "Which numbers of turns occur.",
-    "words": "the range condition",
-    "text": "Near the two ends the arguments are constant, so $g_1-g_2$ has a first and a last value. Neither is a multiple of $2\\pi$. Otherwise the curves would coincide near that end, and there $g_1-g_2$ is constant, so its derivative is not positive. If the value $2\\pi k$ is reached, it is passed once and upwards, so it lies between the first and the last value. Conversely, a continuous function takes every value between these two.",
+    "lead": "The end values of the difference.",
+    "words": "it occurs exactly if the",
+    "text": "Only the constant values of $g_1-g_2$ near the two ends matter. A value that is passed once and upwards lies between the first and the last value, and a continuous function takes every value between them. No end value is a multiple of $2\\pi$: the curves would then coincide near that end, while their derivatives differ wherever they meet.",
     "lean": {
      "name": "Coulomb.curveRange_iff",
-     "says": "Let a differentiable function be equal to $a$ far to the left and to $b$ far to the right, and let its derivative be positive wherever its value is $t$. Then it takes the value $t$ if and only if $a\\lt t\\lt b$.",
-     "differs": "This is the range condition, with $g_1-g_2$ as the function and $t=2\\pi k$. Lean states it for one function and does not mention the cylinder."
+     "says": "Let a differentiable function equal $a$ far to the left and $b$ far to the right, with positive derivative wherever its value is $t$. It takes the value $t$ if and only if $a\\lt t\\lt b$.",
+     "differs": "The passage uses this for $g_1-g_2$ and $t=2\\pi k$."
     }
    }
   ],
   "rows": [
    {
     "q": "Why does the integer $k$ count the turns of the path?",
-    "html": "On the universal cover the path follows the curve $g_1$ from the angle $\\theta_1$ to the meeting point. There the argument is $g_1(\\rho)=g_2(\\rho)+2\\pi k$. The path returns along the second curve, which on this sheet is the graph of $g_2+2\\pi k$. Before the wrapping this curve was the ray at the angle $\\theta_2+2\\pi k$, so the path ends there. In $\\C^*_y$ this path is the strand of the diagram."
+    "html": "Because the path returns on a lift of the second curve that is shifted by $2\\pi k$. It follows $g_1$ from the angle $\\theta_1$ to the meeting point, where $g_1=g_2+2\\pi k$. The graph of $g_2+2\\pi k$ comes from the ray at $\\theta_2+2\\pi k$, so the path ends at this angle."
    }
   ],
   "symbols": [
@@ -1143,30 +1120,14 @@
   "topic": "floer",
   "points": [
    {
-    "lead": "Why the weight is never negative.",
+    "lead": "The stop and the sign of the weight.",
     "words": "the weight $-k$",
-    "text": "At $u=\\infty$ the argument of a curve starts at $0$, never decreases and may not cross the stop. So both arguments there lie in $[0,\\epsilon)$, and their difference is smaller than $\\epsilon\\lt2\\pi$. By Step 1 the difference passes $2\\pi k$ upwards, so $2\\pi k$ is smaller than its value at $u=\\infty$. Hence $k\\le0$. The weight counts clockwise turns, so it is $-k$.",
+    "text": "The stop excludes negative weights. At a meeting of weight $-1$ the first curve would be a full turn ahead. It would be even further ahead at $u=\\infty$, because the difference of the arguments passes $2\\pi$ only upwards, but there it is ahead by less than $\\epsilon$. Without the stop every integer would occur, as for the turns in $\\C^*_y$.",
     "lean": {
      "name": "Coulomb.Positive.clockwise_nonneg",
-     "says": "Let $\\tcal^w_{c_1}>\\tcal^w_{c_2}$, and take two strands with the same vertex. If their curves in $\\C^*_u$ meet where the arguments differ by $-2\\pi n$ with an integer $n$, then $n\\ge0$.",
-     "differs": "In Lean the argument at $u=\\infty$ may lie anywhere between $\\epsilon-2\\pi$ and $\\epsilon$, and the order requires the curve that is wrapped further to have the larger argument there. The text takes both values in $[0,\\epsilon)$."
+     "says": "If $\\tcal^w_{c_1}>\\tcal^w_{c_2}$ and two $u$-curves of the same vertex meet where their arguments differ by $-2\\pi n$ with an integer $n$, then $n\\ge0$.",
+     "differs": "Lean allows arguments between $\\epsilon-2\\pi$ and $\\epsilon$ at $u=\\infty$, with the first curve ahead. The text has both in $[0,\\epsilon)$."
     }
-   },
-   {
-    "lead": "From the diagram back to the point.",
-    "words": "The diagram determines $\\sigma$ and all $k$",
-    "text": "The ends of the strands give the matching $\\sigma$, which says which two curves have to be compared in each cylinder. The turns of a strand give $k$ in the cylinder of $y$, and its weight gives $-k$ in the cylinder of $u$. By Step 1 each cylinder has at most one meeting point with this $k$. So at most one intersection point has the diagram $D(p)$.",
-    "lean": {
-     "name": "Coulomb.isInter_unique",
-     "says": "If $\\tcal^w_{c_1}>\\tcal^w_{c_2}$, then two intersection points with the same matching, turns and weights have the same radii $|y|$ and $|u|$ for every strand.",
-     "differs": "This is the conclusion of the passage. In Lean the weights of a diagram are natural numbers by definition. That the integer $-k$ is never negative is the separate theorem `Coulomb.Positive.clockwise_nonneg`."
-    }
-   }
-  ],
-  "rows": [
-   {
-    "q": "Why are both angles $0$ in a cylinder of $u$?",
-    "html": "Every Lagrangian $\\tcal_c$ is the product of the rays with $u>0$ and rays in the cylinders of $y$. Only the angles in $y$ depend on the configuration. So in $\\C^*_u$ both curves are obtained by turning the ends of the same ray, and the path of an intersection point is a closed loop. This is why it gives a whole number of turns, the weight."
    }
   ],
   "symbols": [
@@ -1174,11 +1135,6 @@
     "symbol": "\\epsilon",
     "id": "5.3-1",
     "meaning": "The angle of the stop, a small positive number. Curves in $\\C^*_u$ may not turn past it at $u=\\infty$."
-   },
-   {
-    "symbol": "D(p)",
-    "id": "5.3-12",
-    "meaning": "The strand diagram of the intersection point $p$: turns are read in the cylinders of $y$, weights in those of $u$."
    },
    {
     "symbol": "\\sigma",
@@ -1202,30 +1158,24 @@
   "topic": "strands",
   "points": [
    {
-    "lead": "One stage that works for all strands.",
-    "words": "As $N$ grows",
-    "text": "For a given diagram the range condition asks for one value $2\\pi k$ in each cylinder. In a cylinder of $y$ every value is reached after enough turns. In a cylinder of $u$ the interval grows to $(-\\infty,\\epsilon)$ with $\\epsilon>0$, so all $k\\le0$ are reached, also $k=0$. There are finitely many cylinders and the intervals only grow, so from some stage on the condition holds in all of them.",
+    "lead": "One stage for all strands.",
+    "words": "so the diagram occurs for all large",
+    "text": "One stage works for the whole diagram, because it has finitely many strands and the intervals only grow with $N$. For a strand without dots, where $k=0$ in $\\C^*_u$, the interval has to end above $0$.",
     "lean": {
      "name": "Coulomb.CofinalWrapping.exhausts",
-     "says": "Take a cofinal sequence in which every stage is wrapped further than the unwrapped rays of $\\tcal_{c_2}$. A diagram that occurs at one stage occurs at all later stages, and every weighted diagram occurs from some stage on.",
-     "differs": "This is the second statement of the proposition. Lean assumes, as the text does, that the angles at the ends move in one direction as $N$ grows. They tend to the stop at $u=\\infty$ and are unbounded at the other ends."
+     "says": "For a cofinal sequence wrapped further than the rays of $\\tcal_{c_2}$, a diagram that occurs at one stage occurs at all later ones, and every weighted diagram occurs from some stage on.",
+     "differs": "Lean assumes, as the text does, that the angles at the ends move in one direction as $N$ grows."
     }
    },
    {
     "lead": "A diagram as a list of integers.",
     "words": "is given by $\\sigma$ and all $k$",
-    "text": "In a taut diagram two lifted strands cross at most once. So they cross exactly when their order at the top is opposite to that at the bottom, which depends only on their ends. Diagrams with the same crossings in a different order are related by triple-point moves (Lemma 4.2a, <a class=\"ref\" href=\"#/4.1-6\">Section 4.1</a>). So a permutation, a number of turns and a weight for each strand describe the diagram completely.",
+    "text": "A permutation and two integers for each strand, its turns and its weight, determine a taut diagram completely. Two lifts cross exactly when their order at the top differs from that at the bottom, so the ends determine the crossings. Diagrams with the same crossings in another order are equivalent (<a class=\"ref\" href=\"#/4.1-6\">Lemma 4.2a</a>).",
     "lean": {
      "name": "Coulomb.WDiag",
-     "says": "A weighted taut diagram is recorded as a permutation of the strands of each vertex, an integer for each strand, its number of turns, and a natural number for each strand, its weight.",
-     "differs": "Lean takes this list of integers as the definition of a diagram. That each class of drawn diagrams corresponds to exactly one list follows from Lemma 4.2a in the text, and is not part of the definition."
+     "says": "A weighted taut diagram is a permutation for each vertex, an integer for each strand, its number of turns, and a natural number for each strand, its weight.",
+     "differs": "Lean takes this list as the definition. That it describes the equivalence classes of drawn diagrams is Lemma 4.2a in the text."
     }
-   }
-  ],
-  "rows": [
-   {
-    "q": "At which stage does a given diagram appear?",
-    "html": "In the standard sequence a diagram occurs at stage $N$ if and only if the argument changes by at most $2\\pi N$ along each strand, in either direction, and each weight is at most $N$. For one black point and $c_1=c_2$ these are the strands with at most $N$ turns and at most $N$ dots (<a class=\"ref\" href=\"#/5.3-10\">Example 5.9c</a>)."
    }
   ],
   "symbols": [
@@ -1274,26 +1224,26 @@
   "topic": "counts",
   "points": [
    {
-    "lead": "The product as a count of triangles.",
-    "words": "products of intersection points",
-    "text": "The product counts holomorphic triangles, which are maps from a disk. Three arcs of the boundary go to the Lagrangians, and the points between them go to the two factors and the output. The coefficient of the output is the signed number of such maps. In the whole Coulomb branch a triangle has a factor $\\eta$ or $\\hbar$ for each collision of points that interact. Over $T_O$ there are no collisions, so these factors do not appear.",
+    "lead": "Triangles without factors.",
+    "words": "Products of intersection points",
+    "text": "In this section a product depends only on which triangles exist, since each of them counts with $+1$. In the whole Coulomb branch a triangle has a factor $\\eta$ or $\\hbar$ for each point of the disk at which interacting points collide. Over $T_O$ there are no collisions, so these factors do not appear.",
     "lean": {
      "name": "Coulomb.muCoeff",
-     "says": "The coefficient of an output is the sum over all holomorphic triangles with the given corners. Each contributes a sign times $\\eta^m\\hbar^r$, where $m$ and $r$ count its meetings with the matter and the root divisor.",
-     "differs": "Lean defines the count on the whole Coulomb branch. In this section both divisors are removed, so only triangles with $m=r=0$ count. In Lean such a triangle has the sign $+1$."
+     "says": "The coefficient of an output is the sum, over the triangles with the given corners, of a sign times $\\eta^m\\hbar^r$, where $m$ and $r$ count the meetings with the matter and the root divisor.",
+     "differs": "Lean defines the count on the whole Coulomb branch. In this section only triangles with $m=r=0$ count, and their sign is $+1$."
     },
     "originalWords": {
      "o5.4-5": "counting disks $\\D$ with three boundary marked points"
     }
    },
    {
-    "lead": "The question in terms of diagrams.",
+    "lead": "At most one output.",
     "words": "follow the rule",
-    "text": "By Proposition 5.10 the intersection points are labelled by weighted taut diagrams. So the product of two points can be described by saying which diagrams appear in it. <a class=\"ref\" href=\"#/5.4-2\">Proposition 5.11</a> gives the answer: at most one diagram appears, with coefficient $1$. It is obtained by stacking the two diagrams and pulling the strands straight.",
+    "text": "The product of two intersection points is one point or zero, just as the product of two weighted taut diagrams is one diagram or zero for $\\hbar=\\eta=0$. The output is found by stacking the two diagrams and pulling the strands straight (<a class=\"ref\" href=\"#/5.4-2\">Proposition 5.11</a>).",
     "lean": {
      "name": "Coulomb.nonempty_of_muCoeff_ne_zero",
-     "says": "If the coefficient of a diagram in the product of two intersection points is not zero, then there is at least one holomorphic triangle with these three corners.",
-     "differs": "This is one direction only. In general triangles with opposite signs could cancel. Proposition 5.11 excludes this here, because it finds at most one triangle."
+     "says": "If the coefficient of a diagram in the product of two intersection points is not zero, then there is a holomorphic triangle with these three corners.",
+     "differs": "In general triangles with opposite signs could cancel. Proposition 5.11 excludes this here, because it finds at most one triangle."
     },
     "originalWords": {
      "o5.4-1": "the correspondence with intersection points",
@@ -1304,7 +1254,7 @@
   "rows": [
    {
     "q": "Why do the triangles not carry a factor for their area?",
-    "html": "The area can be absorbed into the intersection points. The symplectic form of a cylinder is $d\\lambda$ for a one-form $\\lambda$, and on each contractible curve $\\lambda$ is the differential of a function. By Stokes' theorem the area of a triangle is a sum of three numbers, one for each corner. If a triangle of area $A$ counts with $q^A$ for a formal variable $q$, then multiplying each intersection point by a power of $q$ removes this factor.",
+    "html": "Because the area can be absorbed into the basis. Write the symplectic form of a cylinder as $d\\lambda$. On each contractible curve $\\lambda$ is the differential of a function, so by Stokes' theorem the area of a triangle is $a(p_{12})+a(p_{23})-a(p_{13})$ for numbers $a(p)$ that belong to the intersection points. If each basis vector $p$ is multiplied by a suitable factor that depends on $a(p)$, the areas cancel in all products.",
     "source": {
      "title": "A beginner's introduction to Fukaya categories",
      "who": "D. Auroux",
@@ -1322,7 +1272,7 @@
    {
     "symbol": "\\eta",
     "id": "1.2-4",
-    "meaning": "The factor for each time that a black point meets a red point of its vertex or a black point across an arrow."
+    "meaning": "The factor for each meeting of a disk with the matter divisor."
    },
    {
     "symbol": "\\hbar",
@@ -1349,50 +1299,50 @@
   "topic": "strands",
   "points": [
    {
-    "lead": "Only one possible output.",
-    "words": "$D_{13}$ is the straightening",
-    "text": "In each cylinder the two inputs are the corners of exactly one triangle, by Lemma 5.3. Together these triangles form one map from the disk, so there is only one candidate for the output. In each cylinder the turns of the two inputs add. This gives strands with the ends and turns of the stacked diagram and with the sum of the weights, which is the straightened diagram in condition (1).",
+    "lead": "One candidate for the output.",
+    "words": "is the straightening of",
+    "text": "There is only one candidate for the output, because each cylinder contains exactly one triangle with the two given corners (<a class=\"ref\" href=\"#/5.2-5\">Lemma 5.3</a>). Along each strand the turns of the inputs add, and so do the weights. So the output has the ends, turns and weights of the stacked diagram.",
     "lean": {
      "name": "Coulomb.Stage1",
-     "says": "For three Lagrangians in the order $>$ and two intersection points as inputs, there is exactly one triangle that misses both divisors if the output is as in (1) and no bigon of the kinds (2), (3), (4) is removed. Otherwise there is none.",
-     "differs": "This is the proposition as a count of triangles without signs. The text also shows that the triangle has the sign $+1$, so that the product is the point itself."
+     "says": "For three Lagrangians in the order $>$, two inputs and an output, exactly one triangle with these corners misses both divisors if all of (1), (2), (3) and (4) hold. Otherwise there is none.",
+     "differs": "This counts triangles without signs. The text also shows that the sign is $+1$."
     },
     "originalWords": {
      "o5.4-4": "is the straightening out of"
     }
    },
    {
-    "lead": "Why a removed bigon gives zero.",
+    "lead": "A removed bigon as a collision.",
     "words": "black strands with the same label",
-    "text": "Suppose that two strands cross in $D_{12}$ and cross back in $D_{23}$. Then the two triangles in the cylinder of $y$ have the same value $y$ at some point of the disk (<a class=\"ref\" href=\"#/5.2-20\">Lemma 5.7</a>). If the strands have the same label, this position is not in $T_O$. So the only candidate is not a map to $(T^\\vee\\times T_O)/W$, and there is no triangle to count.",
+    "text": "If two strands cross in $D_{12}$ and cross back in $D_{23}$, their triangles in the cylinder of $y$ have the same value at some point of the disk (<a class=\"ref\" href=\"#/5.2-20\">Lemma 5.7</a>). For equal labels this position is not in $T_O$. So the only candidate leaves the space, and there is no triangle to count.",
     "lean": {
      "name": "Coulomb.pairComposition_of_diagonal",
-     "says": "Assume Lemma 5.3, that two inputs determine one triangle, and Lemma 5.7, that a common value occurs exactly when a bigon is removed. Then exactly one pair of triangles has $y_1\\ne y_2$ everywhere if no bigon is removed, and none otherwise.",
-     "differs": "Lean proves this step for two strands whose curves are disjoint, and only for the coordinates $y$. The two lemmas are hypotheses and are not proved in Lean. The proposition is about any number of strands and also about the coordinates $u$."
+     "says": "Assume Lemmas 5.3 and 5.7. Then exactly one pair of triangles with the given inputs has $y_1\\ne y_2$ everywhere if no bigon is removed, and none otherwise.",
+     "differs": "Lean takes the two lemmas as hypotheses and treats two strands and their coordinates $y$ only. The proposition is about all strands and both coordinates."
     },
     "originalWords": {
      "o5.4-4": "black strands of same label"
     }
    },
    {
-    "lead": "The same rule as for diagrams.",
-    "words": "Otherwise $p_{23}\\circ p_{12}=0$",
-    "text": "For $\\hbar=\\eta=0$ the relations (a), (b) and (c) of <a class=\"ref\" href=\"#/1-4\">Figure 1</a> say that a double crossing is zero for exactly the pairs of strands in (2), (3) and (4). So products of strand diagrams follow the same rule as products of intersection points (<a class=\"ref\" href=\"#/4.2-5\">Lemma 4.4</a>). <a class=\"ref\" href=\"#/5.4-7\">Theorem 5.12</a> puts the two rules together.",
+    "lead": "Relations (a), (b) and (c).",
+    "words": "Otherwise",
+    "text": "The conditions (2), (3) and (4) correspond to the relations (a), (b) and (c) of <a class=\"ref\" href=\"#/1-4\">Figure 1</a> for $\\hbar=\\eta=0$, which say that a double crossing of such strands is zero. So diagrams and intersection points multiply by the same rule (<a class=\"ref\" href=\"#/4.2-5\">Lemma 4.4</a>), which is used in the proof of <a class=\"ref\" href=\"#/5.4-7\">Theorem 5.12</a>.",
     "lean": {
      "name": "Coulomb.ZeroProduct",
-     "says": "In the KLRW category over $\\C$ with $\\hbar=\\eta=0$, the product of two weighted taut diagrams is the straightened diagram with the weights added, which is not zero, if no bigon of the three kinds is removed. Otherwise the product is zero.",
-     "differs": "This is Lemma 4.4, the rule for diagrams. The proposition in this passage is the rule for triangles."
+     "says": "In KLRW over $\\C$ with $\\hbar=\\eta=0$, the product of two weighted taut diagrams is the straightened diagram, which is not zero, if no bigon of the three kinds is removed. Otherwise it is zero.",
+     "differs": "This is Lemma 4.4, the rule for diagrams. The proposition is the rule for triangles."
     }
    }
   ],
   "rows": [
    {
     "q": "What if the two strands do not interact?",
-    "html": "Then removing this bigon does not make the product zero. For example, let the vertices of two black strands be different and not joined by an arrow. Their triangles may have a common value $y$ at some point of the disk, but $T_O$ contains the positions in which such points coincide. So the disk still lies in the space and counts with coefficient $1$."
+    "html": "Then a bigon between them may be removed and the product is not zero. If the vertices of two black strands are different and not joined by an arrow, $T_O$ contains the positions with $y_1=y_2$. So the disk still lies in the space and counts."
    },
    {
     "q": "What does the proposition give for one black and one red strand?",
-    "html": "It gives the ring $\\C[\\delta,v_+,v_-]/(v_+v_-)$, the example of <a class=\"ref\" href=\"#/1-7\">Section 1</a> at $\\hbar=\\eta=0$. Let $(k,n)$ be the strand with $k$ turns and $n$ dots, so that $\\delta=(0,1)$ and $v_\\pm=(\\pm1,0)$. If $k$ and $l$ do not have opposite signs, the product of $(k,n)$ and $(l,n^\\prime)$ is $(k+l,n+n^\\prime)$. If they have opposite signs, the strand crosses the red strand and crosses back, and the product is $0$."
+    "html": "It gives the ring $\\C[\\delta,v_+,v_-]/(v_+v_-)$, the example of <a class=\"ref\" href=\"#/1-7\">Section 1</a> at $\\hbar=\\eta=0$. Let $(k,n)$ be the strand with $k$ turns and $n$ dots. The product of $(k,n)$ and $(l,n')$ is $(k+l,n+n')$, unless $k$ and $l$ have opposite signs. In that case the strand crosses the red strand and crosses back, and the product is $0$."
    }
   ],
   "symbols": [
@@ -1420,11 +1370,6 @@
     "symbol": "T_O",
     "id": "1.1.1-2",
     "meaning": "The positions in which no black point meets a point that it interacts with."
-   },
-   {
-    "symbol": "v_\\pm",
-    "id": "1-7",
-    "meaning": "The strand without dots that goes once around the cylinder, in the positive or negative direction."
    },
    {
     "symbol": "\\delta",
@@ -1461,13 +1406,13 @@
   "topic": "disks",
   "points": [
    {
-    "lead": "Why the covering splits.",
+    "lead": "Black points with fixed numbers.",
     "words": "$S_i$ consists of $d_i$ copies of $\\dcal$",
-    "text": "Over a point $z$ of the disk, the points of $S_i$ stand for the $d_i$ black points of vertex $i$. Two of them come together only where the disk meets the root divisor, and this divisor is removed. So the covering has no branch points. A covering of a disk without branch points consists of separate copies of the disk. The black points can therefore be numbered consistently over the whole disk.",
+    "text": "The black points can be numbered over the whole disk, because two of them with the same vertex never come together when the root divisor is removed. In Section 8 the divisor is put back. Then the covering can have branch points, the numbers cannot be kept, and such disks give the terms with $\\hbar$ (<a class=\"ref\" href=\"#/8.3-1\">Section 8.3</a>).",
     "lean": {
      "name": "Coulomb.rootFn",
-     "says": "The function on the disk whose value at $z$ is the product, over the vertices, of the discriminants of the polynomials with the roots $y_{i,\\alpha}(z)$. It is zero exactly where two black points of one vertex coincide.",
-     "differs": "The covering is unramified where this function is not zero. Lean describes a disk by these polynomials and does not form the covering. That the covering splits is not stated in Lean."
+     "says": "The product, over the vertices, of the discriminants of the polynomials with the roots $y_{i,\\alpha}(z)$. It is zero exactly where two black points of one vertex coincide.",
+     "differs": "Lean describes a disk by the polynomials and does not form the covering."
     },
     "originalWords": {
      "o5.4-6": "a unramified cover of degree $d_i$",
@@ -1477,21 +1422,15 @@
    {
     "lead": "Conditions at each point of the disk.",
     "words": "that avoids the hyperplanes",
-    "text": "The conditions on $y$ say together that the position $y(z)$ lies in $T_O$ for every $z$ in the disk. They compare two components at the same $z$. The images of two components in the cylinder may overlap, as long as the common values are taken at different points $z$. For two points of one vertex the authors therefore use an embedding into $\\dcal\\times\\C^*_y$, where $z$ is recorded together with $y$.",
+    "text": "The conditions compare two components at the same point $z$ of the disk. The images of two components in the cylinder may overlap, as long as the common values are taken at different points $z$. For two points of one vertex the condition says that the disk in the symmetric product avoids the diagonal.",
     "lean": {
      "name": "Coulomb.matterFn",
-     "says": "The function on the disk that is zero exactly where a black point meets a red point of its vertex, or where two black points whose vertices are joined by an arrow have the same position.",
-     "differs": "This function has no zeros exactly when the conditions for arrows and for red points hold. The condition for two points of one vertex says that the function for the root divisor, `Coulomb.rootFn`, has no zeros."
+     "says": "The function on the disk that is zero exactly where a black point meets a red point of its vertex, or where two black points joined by an arrow have the same position.",
+     "differs": "It has no zeros exactly if (ii) and (iii) hold. Condition (i) says that `Coulomb.rootFn` has no zeros."
     },
     "originalWords": {
      "o5.4-6": "is an embedding"
     }
-   }
-  ],
-  "rows": [
-   {
-    "q": "Why is a covering used if it always splits here?",
-    "html": "The same theorem is used later, when the divisors are put back. A disk that meets the root divisor has a covering with branch points, and its black points cannot be numbered over the whole disk. Such disks give the terms with $\\hbar$ (<a class=\"ref\" href=\"#/8.3-1\">Section 8.3</a>). In the space of this section they do not exist, and a disk is a list of maps to cylinders."
    }
   ],
   "symbols": [
@@ -1533,8 +1472,8 @@
   ],
   "uses": [
    {
-    "id": "3.5-2",
-    "why": "Theorem 3.11 describes holomorphic maps to the Coulomb branch by coverings of the disk with functions $y$ and $u$."
+    "id": "1.1.2-4",
+    "why": "Lemma 1.4 describes holomorphic maps to $(T^\\vee\\times T_O)/W$ by coverings of the disk with functions $y$ and $u$."
    }
   ]
  },
@@ -1542,49 +1481,43 @@
   "topic": "disks",
   "points": [
    {
-    "lead": "The candidate triangle.",
+    "lead": "Existence of $f$.",
     "words": "together these form $f$",
-    "text": "The hyperplanes consist of the positions in which two points that interact meet. They are removed in $T_O$ and not in $T$, so the map $f$ to $T^\\vee\\times T$ exists for any two inputs. Step 3 decides whether it avoids the hyperplanes, and Step 4 shows that it then counts with coefficient $1$. If $f$ meets a hyperplane, the product is zero.",
+    "text": "The map $f$ exists for any two inputs, because the hyperplanes are not removed from its target $T^\\vee\\times T$. Its boundary avoids them, since all three Lagrangians lie over $T_O$, so the output always has a diagram. Only interior points of the disk can meet a hyperplane, and Step 3 decides when this happens.",
     "lean": {
      "name": "Coulomb.SingleDisk.remove",
-     "says": "Suppose that exactly one disk has the given inputs, and that it meets the removed set if and only if a statement $A$ holds. Then no disk with these inputs avoids the removed set if $A$ holds, and exactly one does if $A$ is false.",
-     "differs": "This is the logic of Steps 2 and 3. In the text the removed set is the union of the hyperplanes, and $A$ says that a bigon between interacting strands is removed. Lean allows any condition on the disk in place of the inputs."
+     "says": "Suppose that exactly one disk has the given inputs, and that it meets a set exactly if $A$ holds. Then one disk avoids the set if $A$ is false, and none if $A$ holds.",
+     "differs": "In Steps 2 and 3 the set is the union of the hyperplanes, and $A$ says that a bigon is removed. Lean takes both facts as hypotheses."
     },
     "originalWords": {
      "o5.4-7": "We only need to show"
     }
    },
    {
-    "lead": "A numbering that follows the strands.",
+    "lead": "Numbers carried along the strands.",
     "words": "Number the points",
-    "text": "In the quotient by $W$ the black points of one vertex have no numbers. We number the points of $c_2$ and carry the numbers along the strands of $D_{12}$ down to $c_1$ and along those of $D_{23}$ up to $c_3$. Then each strand keeps its number, and in each cylinder only three curves have to be considered. Another numbering of $c_2$ gives the same disk in the quotient.",
+    "text": "Every strand can keep one number. Each point of $c_1$ and of $c_3$ gets the number of the point of $c_2$ to which $D_{12}$ or $D_{23}$ joins it. Then the triangle in a cylinder with the number $(i,\\alpha)$ has its sides on the three curves with this number. Another numbering of $c_2$ gives the same disk in the quotient by $W$.",
     "lean": {
      "name": "Coulomb.unorderedComposition_of_pair",
-     "says": "For two strands of one vertex: if the product rule holds when both strands keep their numbers, then it holds for every matching of the points of the three configurations.",
-     "differs": "Lean proves this reduction for two strands and their coordinates $y$. It does not contain the step that every triangle in the quotient by $W$ comes from a triangle with numbered points."
+     "says": "For two strands of one vertex, if the product rule holds when both strands keep their numbers, then it holds for every matching of the points.",
+     "differs": "Lean treats two strands and their coordinates $y$. That every triangle in the quotient comes from numbered points is not in Lean."
     },
     "originalWords": {
      "o5.4-2": "is a lift of $c$"
     }
    },
    {
-    "lead": "Why turns and dots add.",
-    "words": "the turns of the input paths add",
-    "text": "The disk has no holes, so each triangle lifts to the universal cover. Let the inputs have $k$ and $l$ turns. The lift can be chosen so that its three sides lie on the lifted curves that come from the rays at $\\theta_1$, $\\theta_2+2\\pi k$ and $\\theta_3+2\\pi(k+l)$. The output is the corner between the sides of $c_1$ and $c_3$, so it has $k+l$ turns. In $\\C^*_u$ the numbers of dots are $-k$, $-l$ and $-(k+l)$.",
+    "lead": "Turns on the universal cover.",
+    "words": "the turns of the input paths",
+    "text": "Turns add because the triangle lifts to the universal cover. If the inputs have $k$ and $l$ turns, its sides lie on the lifts that start at $\\theta_1$, $\\theta_2+2\\pi k$ and $\\theta_3+2\\pi(k+l)$. The output is the corner between the first and the third side. In $\\C^*_u$ the numbers of dots add in the same way.",
     "lean": {
      "name": "Coulomb.IsTriangle.oneStrand_output",
-     "says": "Take one vertex with one black point and any number of red points. For every holomorphic triangle the turns of the inputs add. The output has the dots of both inputs and one more for each meeting with the matter divisor.",
-     "differs": "In this section the matter divisor is removed, so the last term is absent and both turns and dots add. The text treats every strand of a larger diagram in the same way."
+     "says": "For one vertex with one black point, the turns of the inputs of a triangle add, and the output has the dots of both inputs and one more for each meeting with the matter divisor.",
+     "differs": "In this section the matter divisor is removed, so the last term is absent. The text treats every strand of a larger diagram."
     },
     "originalWords": {
      "o5.4-8": "with weights added on the corresponding strands"
     }
-   }
-  ],
-  "rows": [
-   {
-    "q": "Why does the output have a diagram even if $f$ meets a hyperplane?",
-    "html": "Because the output is always an intersection point of $\\tcal^w_{c_1}$ and $\\tcal^w_{c_3}$ in $(T^\\vee\\times T_O)/W$, and Proposition 5.10 applies to these points. All three Lagrangians lie over $T_O$, so the boundary of $f$ avoids the hyperplanes, and only interior points of the disk can meet them. Whether the triangle $f$ is counted is a separate question, which Step 3 answers."
    }
   ],
   "symbols": [
@@ -1592,11 +1525,6 @@
     "symbol": "f",
     "id": "5.4-4",
     "meaning": "The map $\\dcal\\to T^\\vee\\times T$ made of one triangle in each cylinder."
-   },
-   {
-    "symbol": "\\dcal",
-    "id": "5.2-2",
-    "meaning": "The closed unit disk with three marked points on its boundary."
    },
    {
     "symbol": "W",
@@ -1668,24 +1596,24 @@
   "points": [
    {
     "lead": "Why a bigon forces a collision.",
-    "words": "the components then agree somewhere on $\\dcal$",
-    "text": "For a pair of lifts let $h$ be the difference of the logarithms of the two components, which collide where $h=0$. Where $h$ is purely imaginary on the side of $\\tcal^w_{c_k}$, both components have the same radius. So the order of the lifted points of $c_k$ gives the sign of $\\operatorname{Im}h$. A bigon means that only the order for $c_2$ is reversed. Then $h$ goes once around $0$ along the boundary, so it has a zero inside.",
+    "words": "the components then agree",
+    "text": "A removed bigon makes the difference $h$ of the logarithms of the two components wind once around $0$ along the boundary, so $h$ has a zero in the disk. On arc $k$ the loop passes $0$ only above or only below, according to the order of the two points of $c_k$. For a bigon only the order at $c_2$ is different. Without a bigon $h$ does not wind (<a class=\"ref\" href=\"#/5.2-26\">proof of Lemma 5.7</a>).",
     "lean": {
      "name": "Coulomb.DiagonalCriterion",
-     "says": "Take two strands whose curves are disjoint throughout the wrapping, and a triangle for each strand with given inputs. The two triangles have the same value at some point of the disk if and only if two lifts of the strands cross and cross back.",
-     "differs": "This is Lemma 5.7 for the coordinates $y$ of two strands. The passage applies it to every pair of strands with equal labels or with labels joined by an arrow."
+     "says": "For two strands whose curves are disjoint during the wrapping, the two triangles have the same value at some point of the disk if and only if two lifts of the strands cross and cross back.",
+     "differs": "This is Lemma 5.7 for two strands. The passage applies it to every pair of strands that interact."
     },
     "originalWords": {
      "o5.4-9": "follows from Lemma 5.7"
     }
    },
    {
-    "lead": "A red point as a fixed strand.",
+    "lead": "A red point as a constant component.",
     "words": "Lemma 5.8 gives $\\text{(iii)}\\Leftrightarrow\\text{(4)}$",
-    "text": "The argument for a red point is the same, with the constant $a_{i,\\beta}$ in place of the second component. The difference of the logarithms of $y$ and $a_{i,\\beta}$ goes around $0$ along the boundary exactly when the black strand crosses a lift of the red strand and crosses back. Then the triangle covers the point $a_{i,\\beta}$, which is removed, and does not count.",
+    "text": "For a red point the second component is the constant $a_{i,\\beta}$, and the same argument applies. The triangle covers $a_{i,\\beta}$ exactly when the black strand crosses a lift of the red strand and crosses back. In the example of <a class=\"ref\" href=\"#/1-7\">Section 1</a> this is the relation $v_-\\circ v_+=0$ for $\\eta=0$.",
     "lean": {
      "name": "Coulomb.RedComposition",
-     "says": "Take a triangle in one cylinder on three curves that avoid a red point during the wrapping. The triangle covers the red point if and only if the strand crosses a lift of the red strand and crosses back.",
+     "says": "For three curves that avoid a red point during the wrapping, the triangle covers the red point if and only if the strand crosses a lift of the red strand and crosses back.",
      "differs": "This is Lemma 5.8 for one strand and one red point. The passage uses it for each strand and each red point of its vertex."
     },
     "originalWords": {
@@ -1693,20 +1621,14 @@
     }
    },
    {
-    "lead": "Why the wrapping must avoid collisions.",
+    "lead": "Order of the curves during the wrapping.",
     "words": "are disjoint during the isotopy",
-    "text": "The wrapped versions stay in $T^\\vee\\times T_O$ while the ends are turned. So two curves in $\\C^*_y$ whose labels are equal or joined by an arrow never touch during the wrapping. At equal radius their arguments are therefore in the same order as the two black points. If the curves could touch, this order could be reversed. Then the diagram would no longer determine the order of the arguments along the boundary of the triangle.",
+    "text": "The curves of two interacting strands never touch during the wrapping, so at every radius their arguments stay in the order of the two black points from which they start. Hence the diagrams show which curve is ahead on each side of the triangles, and this decides whether these have a common value.",
     "lean": {
      "name": "Coulomb.Wrapped",
-     "says": "A wrapped version of $\\tcal_c$ consists of two argument functions for each strand, constant near both ends. Curves of strands that interact keep the order of their black points at every radius, and no curve crosses a red point of its vertex.",
-     "differs": "Lean states the order at the end of the wrapping. The text requires that the curves are disjoint at every time, which gives the same order."
+     "says": "At every radius the curves of two interacting strands keep the order of their black points, and no curve crosses a red point of its vertex.",
+     "differs": "Lean states the order at the end of the wrapping. The text requires disjoint curves at every time, which gives the same order."
     }
-   }
-  ],
-  "rows": [
-   {
-    "q": "Why does $h$ go around $0$ when there is a bigon?",
-    "html": "Let $h$ be the first logarithm minus the second. Let the first strand have the smaller argument for $c_2$ only. Then $h$ crosses the imaginary axis below $0$ on the side of $c_2$ and above $0$ elsewhere. The order $>$ puts $h$ left of the axis at $p_{12}$ and right of it at $p_{23}$. So $h$ passes below $0$ and returns above. Without a bigon this does not happen (<a class=\"ref\" href=\"#/5.2-26\">proof of Lemma 5.7</a>)."
    }
   ],
   "symbols": [
@@ -1729,21 +1651,6 @@
     "symbol": "a_{i,\\beta}",
     "id": "1.1.1-2",
     "meaning": "The nonzero complex number whose argument is red point number $\\beta$ of vertex $i$."
-   },
-   {
-    "symbol": "T_O",
-    "id": "1.1.1-2",
-    "meaning": "The positions in which no black point meets a point that it interacts with."
-   },
-   {
-    "symbol": "p_{12}",
-    "id": "5.4-2",
-    "meaning": "The first input, the corner of the triangle between the sides of $c_1$ and $c_2$."
-   },
-   {
-    "symbol": "p_{23}",
-    "id": "5.4-2",
-    "meaning": "The second input, the corner of the triangle between the sides of $c_2$ and $c_3$."
    }
   ],
   "uses": [
@@ -1769,30 +1676,30 @@
   "topic": "counts",
   "points": [
    {
-    "lead": "Why the triangle counts exactly once.",
-    "words": "The linearized operator at $f$",
-    "text": "The linearized operator describes first-order deformations of $f$ whose boundary stays on the Lagrangians and whose corners stay fixed. If it is an isomorphism, there are no such deformations, the triangle is isolated, and it contributes $+1$ or $-1$. The boundary conditions concern each coordinate separately. So the operator is a direct sum of one operator for each cylinder, and it is enough to know these.",
+    "lead": "An isolated triangle.",
+    "words": "is regular",
+    "text": "Regular means that the linearized operator is surjective. Its index is $0$, because all corners have degree $0$, so it is then also injective: $f$ has no first-order deformation with the same corners and boundary conditions. Hence $f$ is isolated and counts with $+1$ or $-1$. The operator is a direct sum because each coordinate has its own boundary condition.",
     "lean": {
      "name": "Coulomb.TangentOn",
-     "says": "This definition says when a first-order deformation of a disk is tangent to a Lagrangian at a boundary point. For each strand the velocities of $\\log y$ and $\\log u$ must have the direction of the tangent lines of the two curves.",
-     "differs": "This is the boundary condition of the linearized operator, one equation for each coordinate. That the operator is an isomorphism is not stated in this definition."
+     "says": "A first-order deformation is tangent to a Lagrangian at a boundary point if, for each strand, the velocities of $\\log y$ and $\\log u$ have the directions of the tangent lines of the two curves.",
+     "differs": "This is the boundary condition of the operator. That the operator is an isomorphism is not part of the definition."
     }
    },
    {
-    "lead": "The sign.",
-    "words": "all signs are $+1$",
-    "text": "The sign of $f$ is the product of the signs in the cylinders. Each intersection point is a basis vector that is fixed only up to sign. By <a class=\"ref\" href=\"#/5.2-8\">Remark 5.3a</a> these signs can be chosen so that every triangle in a cylinder has the sign $+1$. The same remark shows that this choice does not depend on the order of the cylinders. Hence the coefficient of the output is $1$.",
+    "lead": "The sign as a product.",
+    "words": "All signs are $+1$",
+    "text": "The sign of $f$ is $+1$ because it is the product of the signs in the cylinders. Each intersection point is a basis vector that is fixed only up to sign. By <a class=\"ref\" href=\"#/5.2-8\">Remark 5.3a</a> these signs can be chosen so that every triangle in a cylinder counts with $+1$. The order of the cylinders does not matter, because all degrees are $0$.",
     "lean": {
      "name": "Coulomb.RootSign",
-     "says": "A choice of a further factor $\\pm1$ in the sign of each disk on three given Lagrangians. For disks that do not meet the root divisor it must be $+1$, and for the others it is free.",
-     "differs": "The disks of this section meet neither divisor, so in Lean their sign is $+1$ by definition. In the text this follows from the choice of orientations in Remark 5.3a."
+     "says": "A choice of a factor $\\pm1$ for each disk on three given Lagrangians. It is $+1$ for disks that do not meet the root divisor and free for the others.",
+     "differs": "In Lean the disks of this section have the sign $+1$ by definition. In the text this follows from the choice of orientations in Remark 5.3a."
     }
    }
   ],
   "rows": [
    {
     "q": "Why is the operator in one cylinder an isomorphism?",
-    "html": "Its kernel is zero and its index is $0$, so its cokernel is zero too. An element of the kernel is a holomorphic function that is zero at the corners and has boundary values along the tangent lines of the curves. By <a class=\"ref\" href=\"#/5.2-8\">Remark 5.3a</a> only the function $0$ has these properties. The index is the dimension of the kernel minus that of the cokernel, and it is $0$ because all corners have degree $0$."
+    "html": "Because its kernel and its index are both zero. An element of the kernel is a holomorphic function that vanishes at the corners and has boundary values along the tangent lines of the curves. By <a class=\"ref\" href=\"#/5.2-8\">Remark 5.3a</a> only the function $0$ has these properties."
    }
   ],
   "symbols": [
@@ -1817,13 +1724,13 @@
   "topic": "floer",
   "points": [
    {
-    "lead": "The first stage of the main theorem.",
-    "words": "a fully faithful $\\C$-linear functor",
-    "text": "For $\\hbar=\\eta=0$ both sides have the same basis and the same rule for products. The weighted taut diagrams are a basis of the morphisms of KLRW, by Proposition 4.3, and they label the intersection points, by Proposition 5.10. The product of two basis elements is the straightened diagram or zero. For diagrams this is Lemma 4.4, and for triangles it is Proposition 5.11.",
+    "lead": "Equal bases and equal products.",
+    "words": "a fully faithful",
+    "text": "The functor exists because both sides have the same basis and the same product rule. Weighted taut diagrams are a basis of KLRW (<a class=\"ref\" href=\"#/4.2-1\">Proposition 4.3</a>) and label the intersection points (<a class=\"ref\" href=\"#/5.3-14\">Proposition 5.10</a>). Two basis elements multiply to the straightened diagram or to zero, by Lemma 4.4 for diagrams and by Proposition 5.11 for triangles.",
     "lean": {
      "name": "Coulomb.OpenTorusEmbedding",
-     "says": "The statement concerns a given $\\C$-linear category with an object for each configuration and a morphism for each intersection point. It asks for a full and faithful linear functor from KLRW at $\\hbar=\\eta=0$ that sends each diagram to the morphism of its intersection point.",
-     "differs": "The statement can hold only if products in the given category match those of diagrams. Lean leaves this category open, because its library has no Fukaya category. The text defines the category by intersection points and triangles in Definition 5.9b."
+     "says": "The condition on a linear category, with objects for configurations and morphisms for intersection points, that a full and faithful linear functor from KLRW at $\\hbar=\\eta=0$ sends each diagram to its point.",
+     "differs": "It can hold only if the products in the given category match those of diagrams. Lean leaves this category open, because its library has no Fukaya category."
     },
     "originalWords": {
      "o5.4-11": "fully faithful functor"
@@ -1833,18 +1740,18 @@
   "rows": [
    {
     "q": "How does this lead to the main theorem?",
-    "html": "The Lagrangians and their intersection points stay the same when the divisors are put back, and only new triangles are added. <a class=\"ref\" href=\"#/7-6\">Theorem 7.1</a> puts back the matter divisor. Triangles that meet it give the terms with $\\eta$. <a class=\"ref\" href=\"#/1.2-6\">Theorem 1.7</a> puts back the root divisor, which gives the terms with $\\hbar$. In both cases the terms without these factors are the products of this theorem."
+    "html": "The Lagrangians and their intersection points stay the same when the divisors are put back, and only new triangles are added. <a class=\"ref\" href=\"#/7-6\">Theorem 7.1</a> puts back the matter divisor, which gives the terms with $\\eta$, and <a class=\"ref\" href=\"#/1.2-6\">Theorem 1.7</a> the root divisor, which gives those with $\\hbar$. The terms without these factors are the products of this theorem."
    },
    {
     "q": "Why is no smoothness assumed here?",
-    "html": "Because $(T^\\vee\\times T_O)/W$ is smooth for every quiver. In $T_O$ the black points of one vertex have distinct positions, so every permutation in $W$ except the identity moves each point of $T^\\vee\\times T_O$. Smoothness of the whole Coulomb branch is a hypothesis of the main theorem, and it matters only when the divisors are put back."
+    "html": "Because $(T^\\vee\\times T_O)/W$ is smooth for every quiver. Over $T_O$ the black points of one vertex have distinct positions, so $W$ acts freely. Smoothness of the whole Coulomb branch is a hypothesis of the main theorem, and it matters only when the divisors are put back."
    }
   ],
   "symbols": [
    {
     "symbol": "\\tcal_c",
     "id": "1.2-1",
-    "meaning": "The Lagrangian of the configuration $c$: a product of rays, with each $y$ at the angle of its black point and each $u$ positive."
+    "meaning": "The Lagrangian of $c$: a product of rays, $y$ at the angles of the black points and $u$ positive."
    },
    {
     "symbol": "F",
@@ -1854,7 +1761,7 @@
    {
     "symbol": "\\wcal",
     "id": "1.1.1-4",
-    "meaning": "The superpotential, the sum of the coordinates $u$. It fixes the stop, the direction at $u=\\infty$ that wrapped curves may not cross."
+    "meaning": "The superpotential, the sum of the coordinates $u$. It fixes the stop at $u=\\infty$."
    },
    {
     "symbol": "T_O",
@@ -1892,20 +1799,19 @@
   "topic": "floer",
   "points": [
    {
-    "lead": "What is left to show.",
-    "words": "the images have union $\\C\\pcal(c_1,c_2)$",
-    "text": "Each stage $N$ gives a finite-dimensional subspace of $\\C\\pcal(c_1,c_2)$. A finite combination of diagrams lies in one of these subspaces, because each of its diagrams occurs from some stage on. So the morphism space should be all of $\\C\\pcal(c_1,c_2)$. But the morphism space is defined as a limit over maps between the stages. Step 2 has to show that these maps send each point to the point with the same diagram.",
+    "lead": "Maps between the stages.",
+    "words": "the images have union",
+    "text": "The union alone does not determine the morphism space, because a limit also depends on the maps between the stages. If these maps sent some points to zero, for example, the limit would be smaller than $\\C\\pcal(c_1,c_2)$. Step 2 shows that they send each point to the point with the same diagram.",
     "lean": {
      "name": "Coulomb.exists_positive_straight",
-     "says": "For two configurations and every number $N$ there is a wrapped version of $\\tcal_{c_1}$, wrapped further than $\\tcal_{c_2}$, whose intersection points with $\\tcal_{c_2}$ include all diagrams with at most $N$ turns and at most $N$ dots on each strand.",
-     "differs": "So every finite set of diagrams occurs together for one wrapping. Lean says nothing here about the maps between different wrappings."
+     "says": "For every $N$ there is a wrapped version of $\\tcal_{c_1}$ whose intersection points with $\\tcal_{c_2}$ include all diagrams with at most $N$ turns and at most $N$ dots on each strand.",
+     "differs": "The maps between different wrappings are not part of the statement."
     },
     "originalWords": {
      "o5.4-12": "Using also Proposition 5.10, we have"
     }
    }
   ],
-  "rows": [],
   "symbols": [
    {
     "symbol": "\\C\\pcal(c_1,c_2)",
@@ -1920,7 +1826,7 @@
    {
     "symbol": "D(p)",
     "id": "5.3-12",
-    "meaning": "The strand diagram of the intersection point $p$: turns are read in the cylinders of $y$, weights in those of $u$."
+    "meaning": "The strand diagram of $p$, with turns from the cylinders of $y$ and weights from those of $u$."
    },
    {
     "symbol": "N",
@@ -1943,43 +1849,39 @@
   "topic": "floer",
   "points": [
    {
-    "lead": "What the step has to exclude.",
-    "words": "the inclusions of these subspaces",
-    "text": "The morphism space is a limit over further and further wrapping, and the map from one stage to the next multiplies by the continuation element $e$. In general $e$ could be a combination of several intersection points or a multiple of one, and then a point need not go to the point with the same diagram. So Step 2 first determines $e$ and then computes $p\\circ e$.",
+    "lead": "The point $p_0$ for a short isotopy.",
+    "words": "only $p_0$ satisfies the range condition",
+    "text": "After a short isotopy $\\tcal_c$ and its wrapped copy meet only in $p_0$. Any other diagram has a strand that leads to another point of $c$, makes a turn or carries a dot. Each of these requires one curve to turn against the other by at least the angle between two points of $c$ or by a full turn.",
     "lean": {
-     "name": "Coulomb.WDiag.one",
-     "says": "The identity diagram: every strand ends at the point where it starts, makes no turn and carries no dot.",
-     "differs": "The point $p_0$ of the passage has this diagram. The definition contains only the diagram. That the continuation element is this point is proved in the text."
+     "name": "Coulomb.CofinalWrapping.range_iff",
+     "says": "At a stage wrapped further than the rays of a second Lagrangian, a weighted diagram occurs if and only if the angles required by each strand lie strictly between those at the ends of its curves.",
+     "differs": "In the passage the second Lagrangian may be wrapped too. The conclusion for short isotopies is not stated separately in Lean."
     },
     "originalWords": {
      "o5.4-13": "compatible with the natural inclusions"
     }
    },
    {
-    "lead": "A short isotopy leaves one point.",
-    "words": "only $p_0$ satisfies the range condition",
-    "text": "At an intersection point with another diagram, some strand would lead to a different point of $c_1$, make a turn, or carry a dot. For this the isotopy would have to turn one curve relative to the other by at least the distance between two points of $c_1$, or by a full turn. If the ends are turned by less, only $p_0$ remains. So $e$ is a multiple of $p_0$.",
-    "lean": {
-     "name": "Coulomb.CofinalWrapping.range_iff",
-     "says": "Take a stage of a cofinal sequence that is wrapped further than the unwrapped rays of a second Lagrangian. A weighted diagram occurs if and only if the required angles of every strand lie strictly between the angles at the ends of the curves.",
-     "differs": "This is the range condition that the passage uses. In the passage the second Lagrangian may be wrapped too. The conclusion for short isotopies is not stated separately in Lean."
-    }
-   },
-   {
-    "lead": "Why the coefficient is $1$.",
-    "words": "$\\lambda=1$ because $e\\circ e=e\\ne0$",
-    "text": "The product $p_0\\circ p_0$ involves three copies of the Lagrangian and so three continuation elements: those of two short isotopies and that of the two together, which is still short. All three are multiples of $p_0$ with the same number $\\lambda$, because one short isotopy can be deformed into another. The third element is the product of the other two, so $\\lambda p_0=(\\lambda p_0)\\circ(\\lambda p_0)=\\lambda^2p_0$. A unit is not zero, so $\\lambda\\ne0$ and hence $\\lambda=1$.",
+    "lead": "The value of $\\lambda$.",
+    "words": "So $\\lambda=1$",
+    "text": "The theorem needs only $\\lambda\\ne0$, because the points of each stage could be rescaled until the maps become inclusions. That $\\lambda=1$ follows from three continuation elements, those of two successive short isotopies and that of both together. All three are $\\lambda p_0$, and the third is the product of the others.",
     "lean": {
      "name": "Coulomb.continuation_scalar",
      "says": "A complex number $\\lambda\\ne0$ with $\\lambda=\\lambda^2$ is equal to $1$.",
-     "differs": "This is the last line of the argument. The two facts about isotopies that give $\\lambda\\ne0$ and $\\lambda=\\lambda^2$ are not in Lean."
+     "differs": "The facts about isotopies that give $\\lambda\\ne0$ and $\\lambda=\\lambda^2$ are not in Lean."
     }
    }
   ],
   "rows": [
    {
-    "q": "Does the theorem need $\\lambda=1$?",
-    "html": "No. It needs only that $\\lambda$ is not zero. If the continuation elements were nonzero multiples of the points $p_0$, the intersection points at each stage could be rescaled so that the maps between the stages become the inclusions. With $\\lambda=1$ no rescaling is needed, and an intersection point corresponds exactly to its diagram."
+    "q": "Why is $\\lambda$ the same for all short isotopies?",
+    "html": "Because one short isotopy can be deformed into any other while $p_0$ stays the only common point of the two copies. Such a deformation gives an isomorphism of Floer cohomology, which carries continuation elements to continuation elements. It also carries $p_0$ to $p_0$, since the point and its orientation vary continuously.",
+    "source": {
+     "title": "Covariantly functorial wrapped Floer theory on Liouville sectors",
+     "who": "S. Ganatra, J. Pardon and V. Shende",
+     "where": "Lemma 3.21",
+     "to": "https://arxiv.org/abs/1706.03152"
+    }
    }
   ],
   "symbols": [
@@ -1997,11 +1899,6 @@
     "symbol": "\\lambda",
     "id": "5.4-9",
     "meaning": "The coefficient of $p_0$ in the continuation element of a short isotopy."
-   },
-   {
-    "symbol": "N",
-    "id": "5.3-5",
-    "meaning": "The stage of the wrapping: in the standard sequence every end except $u=\\infty$ has made about $N$ turns."
    }
   ],
   "uses": [
@@ -2019,33 +1916,27 @@
   "topic": "strands",
   "points": [
    {
-    "lead": "Further wrapping keeps the diagram.",
+    "lead": "Points with equal diagrams.",
     "words": "Stacking on vertical strands",
-    "text": "The map between two stages sends $p$ to $p\\circ e$, which lies on the Lagrangian that is wrapped further. The point $p\\circ e$ can have other radii than $p$, but it has the same diagram, and by Proposition 5.11 its coefficient is $1$. So two points at different stages give the same element of the limit exactly when their diagrams are equal. This is why the limit has one basis element for each diagram.",
+    "text": "Two intersection points at different stages give the same morphism exactly when their diagrams are equal. The point $p\\circ e$ lies on a Lagrangian that is wrapped further and can have other radii than $p$, but its diagram is $D(p)$. So the limit has one basis element for each diagram.",
     "lean": {
      "name": "Coulomb.stage2Coeff_one_left",
-     "says": "For every quiver and every weighted diagram $D$, the product of the identity diagram and $D$ in the product rule for $\\hbar=0$, $\\eta=1$ has the coefficient $1$ at $D$ and $0$ at every other diagram.",
-     "differs": "The text has $\\eta=0$. This makes no difference here, because stacking on vertical strands removes no bigon and so gives no factor $\\eta$. Lean treats the rule for diagrams and not the points."
+     "says": "For $\\hbar=0$ and $\\eta=1$, the product of the identity diagram and a weighted diagram $D$ has the coefficient $1$ at $D$ and $0$ at every other diagram.",
+     "differs": "The text has $\\eta=0$. This changes nothing, because stacking on vertical strands removes no bigon and gives no factor $\\eta$."
     }
    },
    {
-    "lead": "Two spaces with one basis.",
-    "words": "canonical isomorphisms",
-    "text": "The space in the middle has the weighted taut diagrams as its basis. On the left a diagram goes to the morphism of KLRW that it represents, by Proposition 4.3. On the right it goes to the class of the intersection point with this diagram, at any stage at which it occurs. Neither map depends on a choice. This compares vector spaces only, and Step 3 compares the products.",
+    "lead": "Why the two isomorphisms are canonical.",
+    "words": "gives canonical isomorphisms",
+    "text": "Neither isomorphism depends on a choice. On the left a diagram goes to the morphism that it represents, on the right to the class of the point with this diagram at any stage. For $\\hbar\\ne0$ neither has a canonical analogue: the basis of KLRW depends on the order of dots and crossings, and further wrapping can add terms with $\\hbar$ (<a class=\"ref\" href=\"#/8-2\">Section 8</a>).",
     "lean": {
      "name": "Coulomb.ZeroBasis",
-     "says": "For $\\hbar=\\eta=0$ over $\\C$, the morphisms between two configurations in KLRW are isomorphic to the vector space with the weighted diagrams as a basis. Every word of elementary diagrams that represents $D$ goes to the basis element $D$.",
-     "differs": "This is the isomorphism on the left. The one on the right is about Floer theory and is not part of this statement."
+     "says": "For $\\hbar=\\eta=0$ over $\\C$, the morphisms of KLRW between two configurations are isomorphic to the vector space on the weighted diagrams. Every word of elementary diagrams that represents $D$ goes to $D$.",
+     "differs": "This is the isomorphism on the left. The one on the right is about Floer theory."
     },
     "originalWords": {
      "o5.4-13": "canonical vector space isomorphism"
     }
-   }
-  ],
-  "rows": [
-   {
-    "q": "Does this also hold for $\\hbar\\ne0$?",
-    "html": "Not in this form. For $\\hbar\\ne0$ the basis of KLRW depends on choices, for example on whether a dot is placed above or below a crossing. Further wrapping can send a diagram to itself plus correction terms. Each correction term is a multiple of $\\hbar$ times a diagram in which fewer pairs of strands of equal label cross (<a class=\"ref\" href=\"#/8-2\">Section 8</a>). This is why the proof of the main theorem needs a further argument there."
    }
   ],
   "symbols": [
@@ -2062,7 +1953,7 @@
    {
     "symbol": "D(p)",
     "id": "5.3-12",
-    "meaning": "The strand diagram of the intersection point $p$: turns are read in the cylinders of $y$, weights in those of $u$."
+    "meaning": "The strand diagram of $p$, with turns from the cylinders of $y$ and weights from those of $u$."
    },
    {
     "symbol": "\\hbar",
@@ -2095,32 +1986,21 @@
   "points": [
    {
     "lead": "From two diagrams to a functor.",
-    "words": "it corresponds to $D_{23}\\circ D_{12}$",
-    "text": "Products are linear in each factor, and the diagrams are a basis. So it is enough to compare the products of two diagrams, for which Proposition 5.11 and Lemma 4.4 give the same rule. This rule depends only on the diagrams, so larger $N$ and $N'$ give the same product. Hence $c\\mapsto\\tcal_c$ respects all products and is a functor. By the isomorphisms (21) it is full and faithful.",
-    "lean": {
-     "name": "Coulomb.ZeroProduct",
-     "says": "In the KLRW category over $\\C$ with $\\hbar=\\eta=0$, the product of two weighted taut diagrams is the straightened diagram with the weights added if no bigon between interacting strands is removed. Otherwise it is zero.",
-     "differs": "This is Lemma 4.4, one of the two rules that are compared. The other one, Proposition 5.11, is the statement `Coulomb.Stage1`."
-    },
+    "words": "it corresponds to",
+    "text": "It is enough to compare products of two diagrams, because products are linear in each factor and the diagrams are a basis. Since the two products agree, $c\\mapsto\\tcal_c$ is a functor. By the isomorphisms of <a class=\"ref\" href=\"#/5.4-10\">Step 2</a> it is full and faithful.",
     "originalWords": {
      "o5.4-14": "this carries composition in the KLRW category"
     }
    },
    {
-    "lead": "Why $N$ is chosen before $N^\\prime$.",
+    "lead": "The order of $N$ and $N'$.",
     "words": "for large $N$ and then large $N'$",
-    "text": "A triangle needs three Lagrangians, each wrapped further than the next. Here $\\tcal_{c_3}$ is not wrapped at all. The Lagrangian of $c_2$ is wrapped far enough for the diagram $D_{23}$ to occur, which fixes $N$. The Lagrangian of $c_1$ must then be wrapped so much further that $D_{12}$ occurs as an intersection with the wrapped Lagrangian of $c_2$. So $N^\\prime$ depends on $N$.",
+    "text": "The stage $N$ is chosen first, so that $D_{23}$ occurs on the unwrapped $\\tcal_{c_3}$. This fixes the copy $\\tcal^{(N)}_{c_2}$. Then $\\tcal_{c_1}$ is wrapped so much further that $D_{12}$ occurs on this copy, and therefore $N'$ depends on $N$.",
     "lean": {
      "name": "Coulomb.IsWrappedModel.comp_eval",
-     "says": "Take a linear category given by intersection points and triangles, and three Lagrangians in general position. If the wrapping at $u=0$ is large enough for the intersection points in two combinations, their product is given by the weighted counts of triangles.",
-     "differs": "General position includes the order $>$ and that no triangle has a first-order deformation. Lean assumes that both factors are given on one such triple of Lagrangians. The passage shows how to find a triple for two given diagrams."
+     "says": "In a wrapped model, for three Lagrangians in general position, the composition of two combinations of intersection points is given by the weighted counts of triangles.",
+     "differs": "Lean assumes that both factors are given on one triple of Lagrangians. The passage finds such a triple."
     }
-   }
-  ],
-  "rows": [
-   {
-    "q": "Why is the point $e_2\\circ p_{12}$ needed?",
-    "html": "A morphism from $\\tcal_{c_1}$ to $\\tcal_{c_2}$ is represented by an intersection point with the unwrapped $\\tcal_{c_2}$. The point $p_{12}$ lies on the wrapped version $\\tcal^{(N)}_{c_2}$. Multiplying by the continuation element $e_2$ gives the corresponding point on $\\tcal_{c_2}$. It has the same diagram, so $p_{12}$ does represent the morphism with the diagram $D_{12}$."
    }
   ],
   "symbols": [
@@ -2171,7 +2051,7 @@
    },
    {
     "id": "5.4-10",
-    "why": "The isomorphisms (21) identify morphisms on both sides with combinations of diagrams."
+    "why": "The isomorphisms of Step 2 identify morphisms on both sides with combinations of diagrams."
    },
    {
     "id": "5.3-7",
@@ -2183,33 +2063,33 @@
   "topic": "space",
   "points": [
    {
-    "lead": "Why the structures are compared.",
-    "words": "We compare the Liouville structure",
-    "text": "In the general theory the wrapped Fukaya category takes a limit over all positive motions of the boundary of a Lagrangian. A motion is positive if a one-form $\\lambda$, which belongs to the Liouville structure, is positive on its velocity. The Lagrangians $\\tcal_c$ are wrapped in the cylinders of $T^\\vee\\times T$, while the main theorem concerns $\\MCB(\\Gamma,\\vec d)$. So one has to know how the one-forms of these spaces are related.",
+    "lead": "The question behind the comparison.",
+    "words": "we compare the Liouville structure",
+    "text": "One would like to know whether products of curves give the usual partially wrapped Fukaya category. That category uses all positive isotopies of the boundary, and the one-form of the Liouville structure says which isotopies are positive. The $\\tcal_c$ are wrapped with the form of $T^\\vee\\times T$, while the main theorem concerns $\\MCB(\\Gamma,\\vec d)$, so the two forms have to be compared.",
     "originalWords": {
      "o5.5-1": "our wrapping prescription above"
     }
    },
    {
-    "lead": "The meaning of cofinal.",
-    "words": "Cofinality can therefore be tested",
-    "text": "A family $L_t$ is cofinal in the sense of [20] if every positive motion of the boundary can be continued to a member of the family. Then the limit over all motions can be computed with this one family. In <a class=\"ref\" href=\"#/5.3-4\">Section 5.3</a> cofinal means only that the ends of the curves turn as far as they are allowed to. Whether such a sequence is also cofinal in the sense of [20] is the open question."
+    "lead": "Cofinal families.",
+    "words": "the sufficient condition for cofinality",
+    "text": "A family is cofinal if every positive isotopy of the boundary can be continued to a member of the family. Such a family alone computes the limit over all positive isotopies. In contrast, <i>cofinal in each factor</i> in <a class=\"ref\" href=\"#/5.3-4\">Section 5.3</a> is a condition on the ends of the curves in the cylinders."
    },
    {
-    "lead": "What Theorem 5.12 uses instead.",
-    "words": "No later proof uses it",
-    "text": "The category in Theorem 5.12 is defined with one chosen sequence of wrappings (<a class=\"ref\" href=\"#/5.3-7\">Definition 5.9b</a>). Its morphisms are intersection points of these curves, and its products count holomorphic triangles, which depend on the complex structure. No Liouville form occurs in these definitions. The comparison concerns a further question, whether the chosen sequence gives the same morphisms as all positive motions together.",
+    "lead": "Theorem 5.12 without Liouville forms.",
+    "words": "No later proof uses",
+    "text": "Theorem 5.12 does not depend on the comparison, because its category is defined with one chosen sequence of wrappings (<a class=\"ref\" href=\"#/5.3-7\">Definition 5.9b</a>). Its products count holomorphic triangles, which depend only on the complex structure and the curves.",
     "lean": {
      "name": "Coulomb.Stage1",
-     "says": "Take three wrapped Lagrangians, each wrapped further than the next, and two inputs. Exactly one triangle avoids the hyperplanes if the output is the stacked diagram with added weights, and if stacking creates no removable double crossing of strands that interact. Otherwise there is none.",
-     "differs": "This is the count of triangles behind Theorem 5.12. Its statement contains the curves and the triangles, and no Liouville structure."
+     "says": "For three wrapped Lagrangians in the order $>$ and two inputs, exactly one triangle avoids the hyperplanes if the output is the stacked diagram and no bigon between interacting strands is removed. Otherwise there is none.",
+     "differs": "This is the count behind Theorem 5.12. It contains curves and triangles, and no Liouville structure."
     }
    }
   ],
   "rows": [
    {
     "q": "What is a Liouville structure?",
-    "html": "It is a one-form $\\lambda$ on a compact domain whose derivative $d\\lambda$ is a symplectic form. The vector field $X$ with $d\\lambda(X,\\cdot)=\\lambda$ has to point outwards along the boundary. An example in the cylinder $\\C^*$ is $\\lambda=\\rho\\,d\\theta$ on the domain $|\\rho|\\le1$, where $\\rho=\\log|z|$ and $\\theta=\\arg z$. There $X=\\rho\\,\\partial_\\rho$. On the boundary $\\lambda$ is a contact form, and it measures the speed of the boundary of a Lagrangian."
+    "html": "It is a one-form $\\lambda$ on a compact domain such that $d\\lambda$ is symplectic and the vector field $X$ with $d\\lambda(X,\\cdot)=\\lambda$ points outwards along the boundary. In $\\C^*$ an example is $\\lambda=\\rho\\,d\\theta$ on $|\\rho|\\le1$, where $\\rho=\\log|z|$, $\\theta=\\arg z$ and $X=\\rho\\,\\partial_\\rho$. On the boundary $\\lambda$ is a contact form, and it measures the speed of the boundary of a Lagrangian."
    }
   ],
   "symbols": [
@@ -2236,12 +2116,17 @@
    {
     "symbol": "\\tcal_c",
     "id": "1.2-1",
-    "meaning": "The Lagrangian of the configuration $c$: a product of rays, with each $y$ at the angle of its black point and each $u$ positive."
+    "meaning": "The Lagrangian of $c$: a product of rays, $y$ at the angles of the black points and $u$ positive."
    },
    {
     "symbol": "\\epsilon",
-    "id": "5.5-3",
-    "meaning": "A positive number. Lemma 5.13 compares two one-forms where a function $f$ has $|f|\\ge\\epsilon$. It is not the angle of the stop."
+    "id": "5.5-1",
+    "meaning": "A positive lower bound for $|f|$. In Section 5.3 the same letter is the angle of the stop."
+   },
+   {
+    "symbol": "f",
+    "meaning": "The function whose zeros are the divisor that is removed.",
+    "id": "5.5-1"
    }
   ],
   "uses": [
@@ -2260,33 +2145,33 @@
   "points": [
    {
     "lead": "A compact domain in place of $Z$.",
-    "words": "For $C$ above all critical values",
-    "text": "Outside $\\{\\phi\\le C\\}$ the function $\\phi$ has no critical points, so its gradient flow identifies this outer part with the boundary times $[0,\\infty)$. The completion attaches an end of the same shape, so it is diffeomorphic to $Z$. The symplectic forms differ. On $Z$ the form $d\\lambda_Z$ is, up to a factor, the Fubini-Study form of projective space, for which an algebraic variety has finite volume. The attached end has infinite volume.",
+    "words": "above all critical values of",
+    "text": "The domain $\\{\\phi\\le C\\}$ has the topology of $Z$, because $\\phi$ has no critical points outside it and its gradient flow identifies the rest with the boundary times $[0,\\infty)$. The completion has another symplectic form than $Z$. On $Z$ the form $d\\lambda_Z$ is a multiple of the Fubini-Study form, with finite volume, while the completion has infinite volume.",
     "lean": {
      "name": "Coulomb.algebraicPotential",
      "says": "For a map $\\xi$ into a normed space, the function $\\log(1+\\|\\xi(x)\\|^2)$.",
-     "differs": "This is the function $\\phi$ of the text, if $\\xi$ is the inclusion of $Z$ in $\\C^M$. Lean does not ask that the image is closed, and it contains neither the domain $\\{\\phi\\le C\\}$ nor its completion."
+     "differs": "This is $\\phi$ if $\\xi$ is the inclusion of $Z$ in $\\C^M$. The domain $\\{\\phi\\le C\\}$ and its completion are not in Lean."
     }
    },
    {
-    "lead": "Positive motion at the two ends.",
+    "lead": "Positive isotopies in $\\C^*$.",
     "words": "$\\lambda_Z=-d\\phi\\circ J$",
-    "text": "A motion of the boundary is positive if $\\lambda_Z$ is positive on its velocity. In $\\C^*$ let $\\rho=\\log|z|$ and $\\theta=\\arg z$. Since $J$ sends $\\partial_\\theta$ to $-\\partial_\\rho$, we get $\\lambda_Z=\\phi^\\prime(\\rho)\\,d\\theta$ if $\\phi$ depends only on $\\rho$. The function $\\phi$ grows towards both ends, so $\\phi^\\prime$ is positive near $\\infty$ and negative near $0$. So a positive motion increases the argument at $\\infty$ and decreases it at $0$, like wrapping.",
+    "text": "This one-form gives the directions of wrapping that Section 5.3 uses. In $\\C^*$ let $\\phi$ depend only on $\\rho=\\log|z|$. Then $\\lambda_Z=\\phi'(\\rho)\\,d\\theta$ with $\\theta=\\arg z$. Since $\\phi$ grows towards both ends, $\\phi'$ is positive near $\\infty$ and negative near $0$, so a positive isotopy increases the argument at $\\infty$ and decreases it at $0$.",
     "lean": {
      "name": "Coulomb.liouvilleForm",
      "says": "For a real function $\\phi$, a field $J$ of maps of tangent vectors and a tangent vector $v$ at $x$, the number $-d\\phi_x(J_xv)$.",
-     "differs": "This is the formula of the text in local coordinates. Lean does not require that $J$ is a complex structure or that $d\\lambda_Z$ is a symplectic form."
+     "differs": "Lean does not require that $J$ is a complex structure or that $d\\lambda_Z$ is a symplectic form."
     }
    }
   ],
   "rows": [
    {
     "q": "Why must $Z$ be closed in $\\C^M$?",
-    "html": "Closedness makes the domains $\\{\\phi\\le C\\}$ compact. For example, the inclusion of $\\C^*$ in $\\C$ is an embedding that is not closed. There $\\{\\phi\\le C\\}$ is a disk without its centre, which is not compact. The embedding $z\\mapsto(z,z^{-1})$ is closed. A bound for $|z|^2+|z|^{-2}$ keeps $z$ away from $0$ and from $\\infty$, so $\\{\\phi\\le C\\}$ is a compact annulus."
+    "html": "Closedness makes the domains $\\{\\phi\\le C\\}$ compact. The inclusion of $\\C^*$ in $\\C$ is not closed, and for it $\\{\\phi\\le C\\}$ is a disk without its centre. The embedding $z\\mapsto(z,z^{-1})$ is closed, and for it $\\{\\phi\\le C\\}$ is a compact annulus."
    },
    {
     "q": "Why is there a number $C$ above all critical values of $\\phi$?",
-    "html": "The critical points of $\\phi$ lie in a compact set, so $\\phi$ is bounded on them. This follows from the <a class=\"ref\" href=\"#/5.5-4\">proof of Lemma 5.13</a> with $f=1$. Then nothing is removed from $Z$, and the function $\\psi$ of that proof is $\\phi$ plus a constant. So $\\psi$ and $\\phi$ have the same critical points, and the proof shows that these lie in a compact set."
+    "html": "Because the critical points of $\\phi$ lie in a compact set, on which $\\phi$ is bounded. Near the divisor that compactifies $Z$, $\\phi$ grows logarithmically and has no critical points. This is the case $f=1$ of the <a class=\"ref\" href=\"#/5.5-4\">proof of Lemma 5.13</a>, in which nothing is removed from $Z$."
    }
   ],
   "symbols": [
@@ -2329,11 +2214,11 @@
    {
     "lead": "The new end at the divisor.",
     "words": "an isotopy of Liouville structures",
-    "text": "Near a zero of $f$ the function $\\phi$ that defines $\\lambda_Z$ stays bounded. So if $\\{\\phi\\le C\\}$ contains zeros of $f$, it is no longer compact after their removal, and $\\phi$ does not define a Liouville domain in the complement. The lemma instead deforms the structure of the complement until it equals $\\lambda_Z$ on $\\overline Z$ wherever $|f|\\ge\\epsilon$. Inside $\\overline Z$ the two structures then differ only in the region $|f|\\lt\\epsilon$.",
+    "text": "Removing the zeros of $f$ gives the space a new end, so $\\phi$ alone does not define a Liouville domain in $U$: near a zero of $f$ it stays bounded, and $\\{\\phi\\le C\\}$ is no longer compact there. By the lemma the structure of $U$ can be deformed until, inside $\\overline Z$, it differs from $\\lambda_Z$ only where $|f|\\lt \\epsilon$.",
     "lean": {
      "name": "Coulomb.divisorPath_forms",
-     "says": "Let $\\phi_U$ be the function of the complement $U$, and let $\\chi$ be a function of one variable that vanishes up to $\\log(1/\\epsilon)$. Where $|f|\\ge\\epsilon$, the one-form of $(1-t)\\phi_U+t(\\phi+\\chi(-\\log|f|))$ is $(1-t)\\lambda_U+t\\lambda_Z$. All functions are assumed differentiable there.",
-     "differs": "At $t=1$ this is the equality of forms in the lemma. The proof in the text uses this path of functions in the opposite direction. That each of them defines a Liouville domain is not in Lean."
+     "says": "Let $\\chi$ vanish up to $\\log(1/\\epsilon)$. Where $|f|\\ge\\epsilon$, the one-form of $(1-t)\\phi_U+t(\\phi+\\chi(-\\log|f|))$ is $(1-t)\\lambda_U+t\\lambda_Z$, if all functions are differentiable.",
+     "differs": "At $t=1$ this is the equality in the lemma. That each of these functions defines a Liouville domain is not in Lean."
     },
     "originalWords": {
      "o5.5-2": "an isotopy of Liouville structures"
@@ -2342,18 +2227,18 @@
    {
     "lead": "The common part of the boundary.",
     "words": "lies in the boundary of the domain",
-    "text": "Lagrangians are wrapped by moving their boundaries inside the boundary of the domain. To compare wrappings in the two spaces, one needs that the same motion takes place in both boundaries. For example, let $Z=\\C$ and $f(z)=z$. The domain of $Z$ is a disk, and that of the complement is an annulus with the same outer circle. Its inner circle lies in the region $|f|\\lt\\epsilon$.",
+    "text": "The last sentence is needed because Lagrangians are wrapped by moving their boundaries, so the same isotopy has to take place in both boundaries. For $Z=\\C$ and $f(z)=z$, the domain of $Z$ is a disk and that of $U$ an annulus with the same outer circle. Its inner circle lies where $|f|\\lt \\epsilon$.",
     "lean": {
      "name": "Coulomb.divisor_boundary",
-     "says": "The proof of the lemma uses the domain $\\{\\phi+\\chi(-\\log|f|)\\le C\\}$ in the complement, where $\\chi\\ge0$ vanishes up to $\\log(1/\\epsilon)$. If $\\phi$ is continuous, every boundary point of $\\{\\phi\\le C\\}$ with $|f|\\ge\\epsilon$ is a boundary point of this domain.",
-     "differs": "This is the last sentence of the lemma for the domains of its proof. Lean treats topological boundaries and does not use that $C$ is larger than the critical values."
+     "says": "If $\\phi$ is continuous and $\\chi\\ge0$ vanishes up to $\\log(1/\\epsilon)$, every boundary point of $\\{\\phi\\le C\\}$ with $|f|\\ge\\epsilon$ is a boundary point of $\\{\\phi+\\chi(-\\log|f|)\\le C\\}$ in the complement.",
+     "differs": "Lean treats topological boundaries and does not use that $C$ is larger than the critical values."
     }
    }
   ],
   "rows": [
    {
     "q": "What is an isotopy of Liouville structures?",
-    "html": "It is a smooth family of Liouville domains. Such a domain is a compact manifold with a one-form $\\lambda$ for which $d\\lambda$ is symplectic and the vector field $X$ with $d\\lambda(X,\\cdot)=\\lambda$ points outwards along the boundary. The completions of the domains in the family are related by symplectomorphisms that preserve the one-forms up to exact one-forms. So these completions have equivalent wrapped Fukaya categories."
+    "html": "It is a smooth family of Liouville domains, which are defined beside <a class=\"ref\" href=\"#/5.5-1\">Section 5.5</a>. Their completions are related by symplectomorphisms that preserve the one-forms up to exact one-forms. So they have equivalent wrapped Fukaya categories."
    }
   ],
   "symbols": [
@@ -2375,7 +2260,7 @@
    {
     "symbol": "\\epsilon",
     "id": "5.5-3",
-    "meaning": "A positive number. The two one-forms are compared where $|f|\\ge\\epsilon$. In Section 5.3 the same letter is the angle of the stop."
+    "meaning": "A positive lower bound for $|f|$. In Section 5.3 the same letter is the angle of the stop."
    },
    {
     "symbol": "\\overline Z",
@@ -2409,44 +2294,29 @@
   "topic": "space",
   "points": [
    {
-    "lead": "No critical points near the divisor.",
+    "lead": "Critical points near the divisor.",
     "words": "critical points in one compact set",
-    "text": "Adding a divisor $D$, locally given by $z_1\\cdots z_r=0$, makes $U$ compact. Near $D$ one has $d\\psi_t=-\\sum_ic_i\\,d\\log|z_i|$ up to a bounded form, and $\\sum_ic_i$ has a positive lower bound. If a point moves away from $D$ so that every $\\log|z_i|$ grows at rate $1$, the sum lowers $\\psi_t$ at the rate $\\sum_ic_i$. Near $D$ this motion is slow, so the bounded form contributes almost nothing. So all critical points lie in one compact set.",
+    "text": "Near the ends of $U$ no $\\psi_t$ has a critical point. If $U$ is compactified by a divisor, locally $z_1\\cdots z_r=0$, then near it $d\\psi_t=-\\sum_ic_i\\,d\\log|z_i|$ up to a bounded form, and $\\sum_ic_i$ has one positive lower bound for all $t$. So $\\psi_t$ decreases along the radial field with $d\\log|z_i|=1$ for all $i$, on which the bounded form tends to $0$.",
     "lean": {
      "name": "Coulomb.logCoeff_lower",
-     "says": "Let $0\\le t\\le1$ and $k'\\ge1$, and let $c=(1-t)(2k+sb)+2tk'$. If $k\\ge1$ and $sb\\ge-1$, then $c\\ge\\min(1,\\nu)$. The same bound holds if $k=0$, $b\\ge1$ and $s=\\nu>0$.",
-     "differs": "This is the bound for one coefficient $c_i$. Here $2k$ and $2k'$ are the coefficients of $-\\log|z_i|$ in $\\phi$ and $\\phi'$, $b$ is the order of $f$, and $s$ is the slope of $\\chi$. The divisor $D$ is not in Lean."
+     "says": "Let $c_i=(1-t)(2k+sb)+2tk'$ with $0\\le t\\le1$ and $k'\\ge1$. Then $c_i\\ge\\min(1,\\nu)$ in two cases: $k\\ge1$ and $sb\\ge-1$, or $k=0$, $b\\ge1$ and $s=\\nu>0$.",
+     "differs": "Along $z_i=0$, $\\phi$ and $\\phi'$ grow like $2k$ and $2k'$ times $\\log\\frac1{|z_i|}$. There $f$ has order $b$, negative for a pole, and $\\chi$ has slope $s$, finally $\\nu$."
     }
    },
    {
-    "lead": "Compact sublevel sets.",
-    "words": "and exhausting",
-    "text": "Exhausting means that every set $\\{\\psi_t\\le C\\}$ is compact in $U$. A bound for $\\psi$ bounds both of its summands, because neither is negative. The bound for $\\phi$ gives a compact subset of $Z$, and that for $\\chi(-\\log|f|)$ keeps $f$ away from $0$. So $\\{\\psi\\le2C\\}$ is compact, and so is $\\{\\phi'\\le2C\\}$. Since $\\psi,\\phi'\\ge0$, the bound $\\psi_t\\le C$ gives $\\psi\\le2C$ for $t\\le\\frac12$ and $\\phi'\\le2C$ for $t\\ge\\frac12$. So $\\{\\psi_t\\le C\\}$ is compact too."
-   },
-   {
-    "lead": "Equality of the forms, also at $|f|=\\epsilon$.",
-    "words": "$\\psi=\\phi$ where $|f|\\ge\\epsilon$",
-    "text": "The one-forms contain first derivatives, so the derivatives of $\\phi$ and $\\psi$ have to agree as well. They do, also where $|f|=\\epsilon$. The smooth function $\\chi$ is zero on $(-\\infty,\\log(1/\\epsilon)]$, so its derivative is zero at the end point $\\log(1/\\epsilon)$ too. For the statement of the lemma about boundaries the values are enough. If $\\phi=C$ and $|f|\\ge\\epsilon$ at a point of $Z$, then $\\psi=C$ there, so this point lies in the boundary of $\\{\\psi\\le C\\}$.",
-    "lean": {
-     "name": "Coulomb.divisorPotential_form",
-     "says": "At a point with $|f|\\ge\\epsilon>0$, the functions $\\phi$ and $\\phi+\\chi(-\\log|f|)$ have the same one-form. Lean assumes that $\\chi$ vanishes up to $\\log(1/\\epsilon)$ and that $\\phi$, $\\log|f|$ and $\\chi$ are differentiable there.",
-     "differs": "This is the equality $\\lambda_Z=\\widetilde\\lambda_U$ of the text, at one point and in local coordinates. The Liouville domains and the isotopy are not in Lean."
-    }
-   },
-   {
-    "lead": "Why the sum is still plurisubharmonic.",
+    "lead": "Convexity of $\\chi$.",
     "words": "$\\log|f|$ is pluriharmonic",
-    "text": "The form $d\\lambda$ of $\\lambda=-d\\psi\\circ J$ is a Kähler form if $\\psi$ is strictly plurisubharmonic, that is, if its Laplacian is positive on every small holomorphic disk. On such a disk $h=-\\log|f|$ is harmonic, because it is the real part of $-\\log f$. So the Laplacian of $\\chi(h)$ is $\\chi^{\\prime\\prime}(h)\\,|\\nabla h|^2$. It is not negative, because $\\chi$ is convex. Hence adding $\\chi(h)$ to $\\phi$ keeps the Laplacian positive."
+    "text": "Adding $\\chi(-\\log|f|)$ keeps $\\phi$ strictly plurisubharmonic, which is what makes $-d(d\\psi\\circ J)$ a Kähler form. On a small holomorphic disk the function $h=-\\log|f|$ is harmonic, so the Laplacian of $\\chi(h)$ is $\\chi''(h)\\,|\\nabla h|^2$. This is not negative, because $\\chi$ is convex."
    }
   ],
   "rows": [
    {
     "q": "Why must the slope of $\\chi$ be positive in the end, and small?",
-    "html": "Near zeros of $f$ where $\\phi$ is bounded, only the added term grows, so its slope $\\nu$ near $+\\infty$ has to be positive. The slope is small because of the poles of $f$ at infinity. Along a component $z=0$ at infinity $\\phi$ grows like $2k\\log\\frac1{|z|}$ with an integer $k\\ge1$ if $f$ has a pole of order $b$ there. Where zeros of $f$ meet this component, the added term can fall like $\\nu b\\log\\frac1{|z|}$. For $\\nu b\\le1$ the sum still grows."
+    "html": "Positive, because near zeros of $f$ where $\\phi$ is bounded only the added term grows. Small, because $f$ can have a pole of some order $b$ along a component of the divisor at infinity. If $z=0$ is a local equation of this component, $\\phi$ grows there at least like $2\\log\\frac1{|z|}$. Near zeros of $f$ that meet the component, the added term can fall like $\\nu b\\log\\frac1{|z|}$, where $\\nu$ is the final slope. For $\\nu b\\le1$ the sum still grows."
    },
    {
     "q": "Why are the sets $\\{\\psi_t\\le C\\}$ Liouville domains?",
-    "html": "For the form $-d\\psi_t\\circ J$ the Liouville vector field is the gradient of $\\psi_t$ in the Kähler metric. So it points out of $\\{\\psi_t\\le C\\}$ along the boundary, where $\\psi_t$ has no critical points because $C$ exceeds the critical values. The domain is compact, since $\\psi_t$ is exhausting. The same $C$ serves for all $t$, so the domains form a smooth family."
+    "html": "Because they are compact, which is the meaning of exhausting, and the Liouville vector field points outwards along their boundary. This field is the gradient of $\\psi_t$, which does not vanish on the boundary, since $C$ exceeds all critical values. One $C$ serves for all $t$, so the domains form a smooth family."
    }
   ],
   "symbols": [
@@ -2473,12 +2343,12 @@
    {
     "symbol": "\\chi",
     "id": "5.5-4",
-    "meaning": "A convex function of one variable that is zero up to $\\log(1/\\epsilon)$ and then grows, in the end with a small constant slope."
+    "meaning": "A convex function, zero up to $\\log(1/\\epsilon)$ and in the end of small constant slope."
    },
    {
     "symbol": "\\epsilon",
     "id": "5.5-3",
-    "meaning": "A positive number. The two one-forms are compared where $|f|\\ge\\epsilon$. In Section 5.3 the same letter is the angle of the stop."
+    "meaning": "A positive lower bound for $|f|$. In Section 5.3 the same letter is the angle of the stop."
    },
    {
     "symbol": "\\psi",
@@ -2509,11 +2379,6 @@
     "symbol": "\\widetilde\\lambda_U",
     "id": "5.5-3",
     "meaning": "The deformed one-form on $U$, computed from $\\psi$."
-   },
-   {
-    "symbol": "D",
-    "id": "5.5-4",
-    "meaning": "A divisor that is added to $U$ to make it compact."
    }
   ],
   "uses": [
@@ -2531,13 +2396,13 @@
   "topic": "floer",
   "points": [
    {
-    "lead": "What the corollary transfers.",
+    "lead": "Use of the corollary.",
     "words": "if and only if it does",
-    "text": "The corollary moves the criterion from a space in which it can be computed to one in which it is needed. For $Z=T^\\vee\\times T$ the form $\\lambda_Z$ is given by explicit functions of $|u|$ and $|y|$, so the speeds of the ends of a curve can be computed. If the family stays where $|f|\\ge\\epsilon$, the result also holds in the space without the hyperplanes.",
+    "text": "The speeds of the ends of a curve can be computed for $Z=T^\\vee\\times T$, where $\\lambda_Z$ is given by explicit functions of $|u|$ and $|y|$. If the family stays where $|f|\\ge\\epsilon$, the corollary gives the criterion also for the deformed form on the complement of the hyperplanes, which contains the Lagrangians.",
     "lean": {
      "name": "Coulomb.boundaryCofinality_iff",
-     "says": "Let a moving family lie in two boundaries, and let both forms give its points the same speed. If allowed positive functions on each boundary extend to the other, the family satisfies the criterion on one side exactly if it does on the other.",
-     "differs": "This is the corollary without its geometry. In the text the common boundary and the equal speeds come from Lemma 5.13, and positive functions extend from one boundary to the other through $Z$. In Lean these are hypotheses."
+     "says": "Let a family lie in two boundaries, with equal speeds for both forms. If positive functions extend from each boundary to the other, the family satisfies the criterion for both forms or for neither.",
+     "differs": "In the text the common boundary and the equal speeds come from Lemma 5.13, and functions extend through $Z$. In Lean these are hypotheses."
     },
     "originalWords": {
      "o5.5-3": "iff it does with respect to"
@@ -2546,7 +2411,7 @@
    {
     "lead": "One bound for the whole family.",
     "words": "$L_t\\subset\\overline Z\\cap\\{|f|\\ge\\epsilon\\}$",
-    "text": "The number $\\epsilon$ is chosen first, and all $L_t$ have to satisfy $|f|\\ge\\epsilon$ with this same number. For each single compact $L_t$ that avoids the divisor such a bound exists, because $|f|$ has a positive minimum on it. The minima may tend to zero as $t$ grows, and then the corollary does not apply. This happens for the standard sequence if two black points interact (<a class=\"ref\" href=\"#/5.5-7\">Section 5.5</a>).",
+    "text": "The same $\\epsilon$ has to serve for all $L_t$. Each single compact $L_t$ that avoids the divisor has a positive minimum of $|f|$, but these minima may tend to zero as $t$ grows. This happens for the standard sequence if two black points interact, so the corollary does not apply to it (<a class=\"ref\" href=\"#/5.5-7\">Section 5.5</a>).",
     "originalWords": {
      "o5.5-3": "$L_t \\subset \\bar{Z} \\cap \\{|f| \\ge \\epsilon\\}$"
     }
@@ -2555,7 +2420,7 @@
   "rows": [
    {
     "q": "Is there a case in which the standard sequence keeps $|f|$ bounded below?",
-    "html": "Yes, for one black point. Let $b(t)$ be the small extra angle by which its curve is rotated, and suppose that $b(t)$ stays below half the angle to the nearest red point. Then $f$ is a product of factors $1-a/y$. In a fixed neighbourhood of $|y|=|a|$ the curve rotates by at most $b(t)$, so $\\arg(a/y)$ stays away from $0$. All full turns take place outside it, where $|a/y|$ stays away from $1$."
+    "html": "Yes, for one black point. Then $f$ is a product of factors $1-a/y$. Near the radius $|y|=|a|$ the curve turns only by the small angle $b(t)$. If $b(t)$ stays below half the angle to the nearest red point, $\\arg(a/y)$ stays away from $0$ there. All full turns are made at other radii, where $|a/y|$ stays away from $1$."
    }
   ],
   "symbols": [
@@ -2572,7 +2437,7 @@
    {
     "symbol": "\\epsilon",
     "id": "5.5-3",
-    "meaning": "A positive number. The two one-forms are compared where $|f|\\ge\\epsilon$. In Section 5.3 the same letter is the angle of the stop."
+    "meaning": "A positive lower bound for $|f|$. In Section 5.3 the same letter is the angle of the stop."
    },
    {
     "symbol": "f",
@@ -2631,40 +2496,46 @@
   "topic": "floer",
   "points": [
    {
-    "lead": "A distance that every boundary point travels.",
-    "words": "the minimal speed of $\\partial L_t$",
-    "text": "A contact form $\\alpha$ on the boundary is $\\lambda_Z$ times a positive function. It measures the speed of each boundary point, and the minimum is the speed of the slowest one. If the integral is infinite, every point travels infinitely far. The choice of $\\alpha$ matters near a stop, a place that the motion may not cross. An angle $\\theta$ that increases to the stop at $\\theta_s$ travels a finite distance for $d\\theta$ and an infinite distance for $d\\theta/(\\theta_s-\\theta)$.",
+    "lead": "An infinite distance, also at a stop.",
+    "words": "The criterion asks that",
+    "text": "The criterion asks that every boundary point travels infinitely far, measured by a contact form that may be chosen. So it can hold at a stop too: an angle $\\theta$ that increases to a stop at $\\theta_s$ travels a finite distance for $d\\theta$, but an infinite one for $d\\theta/(\\theta_s-\\theta)$.",
     "lean": {
      "name": "Coulomb.BoundaryCofinality",
-     "says": "There is a function, from a given class and positive on the boundary, with this property. The speeds multiplied by it have a minimum on $\\partial L_t$ at each time $t\\ge0$, and the integral of this minimum over $[0,T]$ tends to infinity with $T$.",
-     "differs": "This is the criterion of the text, and the function is the factor that turns $\\lambda_Z$ into $\\alpha$. Lean takes the speeds and the class of functions as inputs. That the criterion implies cofinality comes from the cited lemma and is not in Lean."
+     "says": "Some allowed positive function has this property: the speeds multiplied by it have a minimum on $\\partial L_t$ at each $t\\ge0$, and the integral of this minimum over $[0,T]$ tends to infinity with $T$.",
+     "differs": "The function is the factor that turns $\\lambda_Z$ into $\\alpha$. That the criterion implies cofinality comes from the cited lemma and is not in Lean."
+    },
+    "source": {
+     "title": "Sectorial descent for wrapped Fukaya categories",
+     "who": "S. Ganatra, J. Pardon and V. Shende",
+     "where": "Lemma 2.2",
+     "to": "https://arxiv.org/abs/1809.03427"
     }
    },
    {
     "lead": "The boundary near the divisor.",
     "words": "lie in both boundaries",
-    "text": "The boundary of the domain of the complement also has a part near the divisor, where $|f|\\lt\\epsilon$ and the function that defines the domain can differ from $\\phi$. All $\\partial L_t$ lie where $|f|\\ge\\epsilon$, so no point of this part enters the minimum over $\\partial L_t$. At the points of $\\partial L_t$ the two one-forms agree and give the same speeds. So the minimum is the same in both spaces at every time.",
+    "text": "The part of the boundary near the divisor, where the two one-forms can differ, does not enter the criterion, because the minimum is taken over $\\partial L_t$ only. All $\\partial L_t$ lie where $|f|\\ge\\epsilon$.",
     "lean": {
      "name": "Coulomb.transfer_minimum_speed",
-     "says": "Let the family lie in the first boundary, and let both forms give its points the same speed. If allowed positive functions extend from the first boundary to the second, a function and its extension give the same minimal speed at every time.",
-     "differs": "This is the argument of the text in one direction. In Lean the extension of functions is a hypothesis. The longer version proves it by extending them to $Z$."
+     "says": "Let the family lie in the first boundary, with equal speeds for both forms. If positive functions extend to the second boundary, a function and its extension give the same minimal speed at every time.",
+     "differs": "This is the argument in one direction, with the extension of functions as a hypothesis."
     }
    },
    {
-    "lead": "The multiple of the contact form.",
+    "lead": "Extension of the contact form.",
     "words": "so the same integrals occur",
-    "text": "The criterion allows any positive multiple of the contact form, so a multiple chosen on one boundary has to be carried to the other. A positive function on the first boundary is $e^g$ for a smooth function $g$. This boundary is a closed submanifold, so $g$ extends to a smooth function on $Z$. Then $e^g$ is positive everywhere, also on the second boundary, and it is unchanged on $\\partial L_t$.",
+    "text": "A contact form chosen on one boundary has to be carried to the other. It is $e^g\\lambda_Z$ for a smooth function $g$ on the first boundary, which is a closed submanifold, so $g$ extends to a smooth function on $Z$. Then $e^g$ is positive on the second boundary too, and it is unchanged on $\\partial L_t$.",
     "lean": {
      "name": "Coulomb.ExtendsMultiplier",
-     "says": "This is a property of two sets $A$ and $B$, each with a class of allowed functions. Every allowed function for $A$ that is positive on $A$ agrees on $A$ with an allowed function for $B$ that is positive on $B$.",
-     "differs": "With the two boundaries as $A$ and $B$, this is the extension of a positive function through $Z$. The definition leaves open which functions are allowed. In the proof they are the smooth ones."
+     "says": "For two sets $A$ and $B$ with classes of allowed functions: every allowed function that is positive on $A$ agrees on $A$ with an allowed function that is positive on $B$.",
+     "differs": "With the two boundaries as $A$ and $B$, this is the extension of $e^g$ through $Z$. The definition leaves open which functions are allowed."
     }
    }
   ],
   "rows": [
    {
     "q": "Does the standard sequence satisfy the criterion in one cylinder $\\C^*_y$?",
-    "html": "Yes. At time $t$ the curve in $\\C^*_y$ has turned at $\\infty$ by $2\\pi t+b(t)$ and at $0$ by the opposite angle, where $b(t)$ is a small increasing angle (<a class=\"ref\" href=\"#/5.3-5\">Section 5.3</a>). Measured by $d\\theta$ at $\\infty$ and by $-d\\theta$ at $0$, both ends have the speed $2\\pi+b^\\prime(t)\\ge2\\pi$, so the integral is infinite. That the sequence is cofinal in the space without the hyperplanes is not proved (<a class=\"ref\" href=\"#/5.5-7\">Section 5.5</a>)."
+    "html": "Yes. At time $t$ the curve has turned at $\\infty$ by $2\\pi t+b(t)$ and at $0$ by the opposite angle (<a class=\"ref\" href=\"#/5.3-5\">Section 5.3</a>). Measured by $d\\theta$ and by $-d\\theta$, both ends have the speed $2\\pi+b'(t)\\ge2\\pi$, so the integral is infinite."
    }
   ],
   "symbols": [
@@ -2679,14 +2550,9 @@
     "meaning": "A smooth affine algebraic variety, that is, a closed submanifold of $\\C^M$ given by polynomial equations."
    },
    {
-    "symbol": "\\phi",
-    "id": "5.5-2",
-    "meaning": "The function $\\log(1+|z|^2)$ on $Z\\subset\\C^M$, which grows towards infinity and defines the Liouville structure."
-   },
-   {
     "symbol": "\\epsilon",
     "id": "5.5-3",
-    "meaning": "A positive number. The two one-forms are compared where $|f|\\ge\\epsilon$. In Section 5.3 the same letter is the angle of the stop."
+    "meaning": "A positive lower bound for $|f|$. In Section 5.3 the same letter is the angle of the stop."
    },
    {
     "symbol": "f",
@@ -2724,49 +2590,44 @@
   "topic": "space",
   "points": [
    {
-    "lead": "Why two curves come close.",
-    "words": "$|f|$ has no common positive lower bound",
-    "text": "At stage $t$ a curve makes about $2t$ turns in a fixed interval of $\\log|y|$, so some full turn takes only a length of about $1/t$. Put two interacting points $y$ and $y^\\prime$ at the radius where this turn begins. If only $y$ moves outwards, its argument takes every value, also that of $y^\\prime$. Then $y/y^\\prime$ is nearly $1$, so one factor of $f$ is nearly $0$. The others are bounded."
+    "lead": "Why $|f|$ comes close to $0$.",
+    "words": "no common positive lower bound along",
+    "text": "The coordinates $y$ and $y'$ of two interacting points vary independently along curves that become steep. At stage $t$ a curve makes about $2t$ turns in a fixed interval of $\\log|y|$, so some full turn takes a length of about $1/t$ at most. On this turn $y'$ reaches the argument of $y$ at nearly the same radius, so the factor $1-y/y'$ of $f$ is nearly $0$.",
+    "lean": {
+     "name": "Coulomb.wallProduct",
+     "says": "The product of $1-y_p/y_q$ over ordered pairs of black points of one vertex and over pairs joined by an arrow, and of $1-a/y_p$ over the red points $a$ of the vertex of $p$.",
+     "differs": "This is $f$ for numbered black points. Lean does not state its zeros or its invariance under $W$."
+    }
    },
    {
-    "lead": "Two deformations of one structure.",
+    "lead": "Two applications of the lemma.",
     "words": "The lemma applies",
-    "text": "The space $(T^\\vee\\times T_O)/W$ is the Coulomb branch without the hyperplanes. It is also $T^\\vee\\times T$ without the hyperplanes, divided by $W$. In this second case all functions in the proof are chosen invariant under $W$, so the isotopy descends to the quotient. The two deformed structures agree with those of the Coulomb branch and of the cylinders where $|f|\\ge\\epsilon$. Both are isotopic to the original structure, hence to each other.",
+    "text": "The lemma is applied twice to the structure $\\lambda_U$ of $U=(T^\\vee\\times T_O)/W$: with $Z$ the Coulomb branch, and with $Z=T^\\vee\\times T$, where all functions are chosen invariant under $W$. Each time $\\lambda_U$ is isotopic to a form that agrees with $\\lambda_Z$ on $\\overline Z$ where $|f|\\ge\\epsilon$. So the two deformed forms are isotopic to each other.",
     "lean": {
      "name": "Coulomb.divisorPotential_form",
-     "says": "Where $|f|\\ge\\epsilon$, adding $\\chi(-\\log|f|)$ to $\\phi$ does not change the one-form, if $\\chi$ vanishes up to $\\log(1/\\epsilon)$ and all functions are differentiable there.",
-     "differs": "This applies to both cases of the text, once with the $\\phi$ of the Coulomb branch and once with the $\\phi$ of the cylinders. The division by $W$ and the isotopies are not in Lean."
+     "says": "Where $|f|\\ge\\epsilon$, adding $\\chi(-\\log|f|)$ to $\\phi$ does not change the one-form, if $\\chi$ vanishes up to $\\log(1/\\epsilon)$ and all functions are differentiable.",
+     "differs": "This applies to both cases, each with its own $\\phi$. The quotient by $W$ and the isotopies are not in Lean."
     }
    },
    {
     "lead": "Lagrangian for which form.",
-    "words": "This edition does not prove that $\\tcal_c$ is Lagrangian",
-    "text": "For the cylinders the function $\\phi$ depends only on $|u|$ and $|y|$, so $\\lambda_Z$ is a combination of $d\\arg u$ and $d\\arg y$, which vanish on $\\tcal_c$. On the Coulomb branch, with one black and one red point, $\\phi$ can contain the absolute value of $x=u^{-1}(1-a/y)$. This absolute value depends on $\\arg y$, so this reasoning fails. The isotopy carries $\\tcal_c$ to a Lagrangian for the other form, which need not be $\\tcal_c$ itself.",
+    "words": "This edition does not prove that",
+    "text": "For the cylinders $\\tcal_c$ is Lagrangian, because $\\phi$ depends only on $|u|$ and $|y|$, so $\\lambda_Z$ is a combination of $d\\arg u$ and $d\\arg y$, which vanish on $\\tcal_c$. On the Coulomb branch $\\phi$ can contain the absolute value of $x=u^{-1}(1-a/y)$. This depends on $\\arg y$, so the same reason does not apply.",
     "lean": {
      "name": "Coulomb.Wrapped.isLagrangianEmbedding_lift",
-     "says": "In the logarithmic coordinates $\\log y$ and $\\log u$, every wrapped version of $\\tcal_c$ is Lagrangian for the product Kähler form.",
-     "differs": "This is the known case, for the form of Section 1.2 on the cylinders. Lean contains no Kähler form on the Coulomb branch."
-    }
-   },
-   {
-    "lead": "A product with one factor for each collision.",
-    "words": "The hyperplanes are the zeros of",
-    "text": "Each factor is zero exactly when two points that interact have the same position. For two black points of one vertex both orders occur, which gives the factor $(1-y_1/y_2)(1-y_2/y_1)$. Exchanging their numbers exchanges these two factors. It also permutes the factors for arrows and for red points. So $f$ does not depend on the numbering and is a function on the quotient by $W$.",
-    "lean": {
-     "name": "Coulomb.wallProduct",
-     "says": "The product of $1-y_p/y_q$ over ordered pairs of different black points of one vertex and over pairs joined by an arrow from $p$ to $q$, and of $1-a/y_p$ over red points $a$ of the vertex of $p$.",
-     "differs": "This is the function $f$ of the text, for numbered black points. Lean does not state its zeros or its invariance under $W$."
+     "says": "In the coordinates $\\log y$ and $\\log u$, every wrapped version of $\\tcal_c$ is Lagrangian for the product Kähler form.",
+     "differs": "This is the case of the cylinders, with the form of Section 1.2. Lean contains no Kähler form on the Coulomb branch."
     }
    }
   ],
   "rows": [
    {
     "q": "Does this show that the standard sequence is not cofinal?",
-    "html": "No, it leaves the question open. <a class=\"ref\" href=\"#/5.5-5\">Corollary 5.14</a> needs one bound $|f|\\ge\\epsilon$ for all $t$, and the standard sequence has none if two black points interact. So the corollary cannot transfer the criterion from the cylinders to the space without hyperplanes. The theorems of this edition do not depend on the answer, because their category is defined with the standard sequence (<a class=\"ref\" href=\"#/5.3-7\">Definition 5.9b</a>). The authors offer this definition as an alternative."
+    "html": "No, it leaves the question open. The criterion of <a class=\"ref\" href=\"#/5.5-5\">Corollary 5.14</a> needs one bound $|f|\\ge\\epsilon$ for all $t$, which the standard sequence does not have if two black points interact."
    },
    {
     "q": "Can $\\tcal_c$ fail to be Lagrangian on the Coulomb branch?",
-    "html": "Yes, for some embeddings. An example that is not in the text has a black point at the angle $0$ and the red point $a=\\sqrt{-1}$. The functions $x^{\\pm1}$ and $y^{\\pm1}$ embed this Coulomb branch. On $\\tcal_c$ the angle of $y$ is constant, so the one-form is $A\\,d\\arg x$, where $A$ is the derivative of $\\phi$ in $\\log|x|$. The angle of $x=u^{-1}(1-a/y)$ depends only on $y$ there, while $A$ also changes with $u$. So $dA\\wedge d\\arg x$ is not zero."
+    "html": "Yes, for some embeddings. Take a black point at the angle $0$ and the red point $a=\\sqrt{-1}$, with the embedding by $x^{\\pm1}$ and $y^{\\pm1}$. On $\\tcal_c$ the one-form is $A\\,d\\arg x$, where $A$ is the derivative of $\\phi$ in $\\log|x|$. The angle of $x=u^{-1}(1-a/y)$ depends only on $y$, while $A$ also changes with $u$, so $dA\\wedge d\\arg x$ is not zero."
    }
   ],
   "symbols": [
@@ -2798,7 +2659,7 @@
    {
     "symbol": "\\tcal_c",
     "id": "1.2-1",
-    "meaning": "The Lagrangian of the configuration $c$: a product of rays, with each $y$ at the angle of its black point and each $u$ positive."
+    "meaning": "The Lagrangian of $c$: a product of rays, $y$ at the angles of the black points and $u$ positive."
    },
    {
     "symbol": "y_{i,\\alpha}",
@@ -2813,7 +2674,7 @@
    {
     "symbol": "\\epsilon",
     "id": "5.5-3",
-    "meaning": "A positive number. The two one-forms are compared where $|f|\\ge\\epsilon$. In Section 5.3 the same letter is the angle of the stop."
+    "meaning": "A positive lower bound for $|f|$. In Section 5.3 the same letter is the angle of the stop."
    },
    {
     "symbol": "\\lambda_Z",
@@ -2829,6 +2690,16 @@
     "symbol": "c",
     "id": "4.1-1",
     "meaning": "A configuration of black points: distinct points on the circle, away from the red points, $d_i$ of them labelled $i$."
+   },
+   {
+    "symbol": "\\overline Z",
+    "id": "5.5-3",
+    "meaning": "The compact domain $\\{\\phi\\le C\\}$ in $Z$, on which the Liouville structure of $Z$ is given."
+   },
+   {
+    "symbol": "\\lambda_U",
+    "id": "5.5-3",
+    "meaning": "The one-form of an algebraic Liouville structure of $U$."
    }
   ],
   "uses": [

@@ -1,16 +1,16 @@
 {
  "name": "dot-crossing-two",
- "alt": "Three panels: a dot on the right strand followed by a crossing, with two vertical strands as output; a hexagon with corners 1 to 6 on the y cylinder; and its image on the u cylinder, which contains the whole end u = infinity.",
+ "alt": "Three panels. A dot on the right strand followed by a crossing, with two vertical strands as output. A hexagon with corners 1 to 6 on the y cylinder, whose boundary goes round twice, so that a triangle at 5 and 6 is covered twice. Its image on the u cylinder, covered up to twice, with the whole end u = infinity, where q is marked.",
  "steps": [
   {
-   "text": "Read (a) from bottom to top. Here the dot comes first: $t_2$ consists of the strands $1$ and $4$, with the dot on $4$, and the crossing $s$ consists of the strands $2$ and $5$. The output is again the identity, with strands $6$ and $3$.",
+   "text": "In (a) the dot comes first: $t_2$ consists of the strands $1$ and $4$, with the dot on $4$, and $s$ consists of $2$ and $5$. The output is again the identity, with strands $6$ and $3$.",
    "light": [
     "ink",
     "dot"
    ]
   },
   {
-   "text": "The lines in (b) and (c) are the same as in the figure for $t_1\\circ s$. Only the choice of the intersection points $1,2,4,5$ has changed: $1$ and $2$ now lie on the left line of $\\mathcal T_2$, and $4$ and $5$ on the right one.",
+   "text": "The lines in (b) and (c) are the same as in the figure for $t_1\\circ s$. Only the points $1,2,4,5$ have moved: $1$ and $2$ now lie on the left line of $\\mathcal T_2$, and $4$ and $5$ on the right one.",
    "light": [
     "lagone",
     "lagtwo",
@@ -18,27 +18,93 @@
    ]
   },
   {
-   "text": "In (b) follow the arrows through $1,2,3,4,5,6$ and back to $1$. The boundary goes round twice before it closes, so the small triangle in the middle is covered twice.",
+   "text": "In (b) follow the arrows through $1,2,3,4,5,6$ and back to $1$. The boundary again goes round twice before it closes. So the triangle at $5$ and $6$ is covered twice.",
    "light": [
+    "diskedge",
+    "disktwo"
+   ]
+  },
+  {
+   "text": "In (c) the point $4$ carries the dot and lies one turn lower on $\\mathcal T_1$. The edge from $3$ to $4$ therefore crosses the dashed side. The covered area lies above it and contains the end $u=\\infty$, the image of $q$.",
+   "light": [
+    "lagone",
+    "disk",
+    "diskedge",
+    "mark"
+   ]
+  },
+  {
+   "text": "In (c) the boundary turns to the right at $3$ and at $5$, so the angles there are greater than $\\pi$. Each of these corners gives one of the four parameters of $u$, the length of a slit. The critical point of $u$ gives the other two.",
+   "light": [
+    "ink",
+    "diskedge",
+    "disktwo"
+   ]
+  },
+  {
+   "text": "The signed number of disks with these two images, in which $q$ is both the pole of $u$ and the ramification point of $\\mathcal S\\to\\mathcal D$, is $B$, the coefficient of $\\hbar\\cdot\\mathrm{id}$ in $s\\circ t_2$. The relation between a dot and a crossing needs $A-B$.",
+   "light": [
+    "mark",
     "disk",
     "diskedge"
    ]
-  },
-  {
-   "text": "In (c) the point $4$ carries the dot and lies one turn lower on $\\mathcal T_1$. The edge from $3$ to $4$ therefore crosses the dashed side, and the region above the boundary contains the whole end $u=\\infty$.",
-   "light": [
-    "disk",
-    "diskedge",
-    "lagone"
-   ]
-  },
-  {
-   "text": "The signed number of disks with these projections that send the branch point of $\\mathcal S\\to\\mathcal D$ to $u=\\infty$ is the coefficient of $\\hbar\\cdot id$ in $s\\circ t_2$. The text shows that, for a generic choice of positions, exactly one of $t_1\\circ s$ and $s\\circ t_2$ has this term, and that the number for $t_1\\circ s$ minus the number for $s\\circ t_2$ is $1$. This gives the term $\\hbar\\cdot id$ in the relation between a dot and a crossing.",
-   "light": [
-    "disk",
-    "diskedge",
-    "dot"
-   ]
   }
- ]
+ ],
+ "live": {
+  "name": "the boundary of $\\mathcal S$",
+  "closed": true,
+  "sheets": 2,
+  "stops": [
+   {
+    "n": "1",
+    "say": "$1$, a strand of $t_2$"
+   },
+   {
+    "n": "2",
+    "say": "$2$, a strand of $s$"
+   },
+   {
+    "n": "3",
+    "say": "$3$, a strand of $\\mathrm{id}$"
+   },
+   {
+    "n": "4",
+    "say": "$4$, the strand of $t_2$ with the dot"
+   },
+   {
+    "n": "5",
+    "say": "$5$, a strand of $s$"
+   },
+   {
+    "n": "6",
+    "say": "$6$, a strand of $\\mathrm{id}$"
+   }
+  ],
+  "sides": [
+   {
+    "role": "lagtwo",
+    "say": "$\\mathcal T_2$, from $1$ to $2$"
+   },
+   {
+    "role": "lagthree",
+    "say": "$\\mathcal T_3$, from $2$ to $3$"
+   },
+   {
+    "role": "lagone",
+    "say": "$\\mathcal T_1$, from $3$ to $4$"
+   },
+   {
+    "role": "lagtwo",
+    "say": "$\\mathcal T_2$, from $4$ to $5$"
+   },
+   {
+    "role": "lagthree",
+    "say": "$\\mathcal T_3$, from $5$ to $6$"
+   },
+   {
+    "role": "lagone",
+    "say": "$\\mathcal T_1$, from $6$ to $1$"
+   }
+  ]
+ }
 }

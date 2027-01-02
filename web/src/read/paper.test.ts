@@ -25,7 +25,7 @@ describe("names", () => {
 describe("the abstract on the page", () => {
   it("keeps a selectable credit and names the abstract separately", () => {
     const after = file("funnel").sections[0];
-    expect(after.passages[1].html).toMatch(/^<p>Quiver Hecke algebras, or KLRW algebras/);
+    expect(after.passages[1].html).toMatch(/^<p>Quiver Hecke algebras and their generalizations, the KLRW algebras/);
     expect(seats(file("funnel")).get("abstract-1")?.name).toBe("About this edition");
     expect(file("original").sections[0].passages).toHaveLength(1);
   });

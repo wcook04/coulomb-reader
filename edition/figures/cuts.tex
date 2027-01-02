@@ -1,18 +1,18 @@
-% The two cuts in the proof of Lemma l:middle-fiber (Section 8.3, parts/8b.tex, passages 8.3-81 to 8.3-86). New in this edition.
-% LINES as in degenerations-one.tex, panel (d), third drawing: T_1 is x = x0 - M t, T_3 is x = x0 + N t, with x in turns and t a height
+% The two slits in Step 7 of Section 8.3, for the ends (36)_u. New in this edition.
+% LINES as in degenerations-one.tex, panel (c), middle component: T_1 is x = x0 - M t, T_3 is x = x0 + N t, with x in turns and t a height
 % in which every line is straight. Page height = -ln(1 - t/\s), increasing in t, so all lines tend to vertical lines at u = infinity.
 %   3: t = 0, x = e.   6: t = 0, x = 0.   a: t = (e-1)/(M+N), x = N t.   b: t = -e/(M+N), x = -M t.
-%   Cut at 3: along T_1 x = e - M t, along T_3 x = e + N t.  Cut at 6: along T_1 x = -M t, along T_3 x = N t   (t > 0).
-%   The cut at 3 along T_1 meets the cut at 6 along T_3 at t = e/(M+N), above b. No other two meet.
-% (b) The plane of the signed lengths l_3, l_6, drawn as a square whose sides are at infinity. If the two cuts of the lower right quadrant
-%   meet at the lengths L_3, L_6, the part l_3 > L_3, l_6 < -L_6 is missing. Its two edges are the pairs where one cut ends on the other.
-% (c) |F_1| + |F_2| <= 1. Arc 4 has F = (w_3a, -w_a6) with w_3a + w_a6 = 1, a straight segment; arc 2 is close to a segment.
-%   Arcs 1 and 3 pass close to 0. Their distance from 0 is enlarged in the drawing; the sides on which they pass it are exact.
+%   Slit at 3: along T_1 x = e - M t, along T_3 x = e + N t.  Slit at 6: along T_1 x = -M t, along T_3 x = N t   (t > 0).
+%   The slit at 3 along T_1 meets the slit at 6 along T_3 at t = e/(M+N), above b. No other two meet.
+% (b) The plane of the signed lengths l_3, l_6, drawn as a square whose sides are at infinity. If the two slits of the lower right quadrant
+%   meet at the lengths L_3, L_6, the part l_3 > L_3, l_6 < -L_6 is missing (dashed). Its two edges are the pairs where one slit ends on the other.
+% (c) |Omega_1| + |Omega_2| <= 1. Arc IV has Omega = (w_3a, -w_a6) with w_3a + w_a6 = 1, a straight segment; arc II is close to a segment.
+%   Arcs I and III pass close to 0. Their distance from 0 is enlarged in the drawing; the sides on which they pass it are exact.
 \documentclass[tikz,border=3pt]{standalone}
 \usepackage{figstyle}
 \def\M{1} \def\N{0.8}
 \tikzset{cut one/.style={draw=lagone, line width=2.8pt, line cap=butt}, cut three/.style={draw=lagthree, line width=2.8pt, line cap=butt},
-  path of F/.style={draw=mark, line width=1.4pt},
+  path of Omega/.style={draw=mark, line width=1.4pt},
   way/.style={draw=none, postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow[draw=mark, fill=mark, line width=0.8pt]{Stealth[length=7pt, width=6pt, inset=1.2pt]}}}}}
 \newcommand\Hof[1]{(-ln(1-(#1)/\s))}
 \newcommand\Tof[1]{(\s-\s*exp(-(#1)))}
@@ -27,62 +27,69 @@
 \newcommand\zigzag[2]{\begin{scope}\clip (\fcL,\fcB) rectangle (\fcL+1,\uT);
   \draw[#1] \curve{\e-1}{-\M}{0}{\tA}; \draw[#2] \curve{0}{\N}{\tA}{0}; \draw[#1] \curve{0}{-\M}{0}{\tB};
   \draw[#2] \curve{\e}{\N}{\tB}{0}; \draw[#1] \curve{\e}{-\M}{0}{\tA};\end{scope}}
-\newcommand\num[2]{\path #1 node[circle, draw=mark, fill=paper, text=mark, line width=0.8pt, inner sep=1.1pt, font=\normalsize] {#2};}
-% small sketch: centre, style/x0/slope of the cut at 3, the same for the cut at 6, last t of both cuts
-\newcommand\sketch[4]{\begin{scope}[shift={#1}, x=1.36cm, y=0.38cm] \setup{0.27}{0.19}{0.172} \flatset{-0.5}{-1.3}{\uT}
-  \begin{scope}[shift={(0,-0.53)}] \region \zigzag{outline}{outline}
-  \begin{scope}\clip (\fcL,\fcB) rectangle (\fcL+1,\uT); #2{#4} #3{#4}\end{scope}\end{scope}\end{scope}}
+\newcommand\num[2]{\path #1 node[draw=mark, fill=paper, text=mark, line width=0.8pt, rounded corners=3pt, inner xsep=2.6pt, inner ysep=2.4pt, font=\normalsize] {#2};}
+% small drawing of (a) without its lowest part: centre, slit at 3, slit at 6, last t of both slits; the numbers 6 and 3 stand under the two peaks
+\newcommand\sketch[4]{\begin{scope}[shift={#1}, x=2.03cm, y=0.56cm] \setup{0.27}{0.17}{0.155} \flatset{-0.47}{-1.45}{\uT}
+  \begin{scope}[shift={(0,-0.5)}] \region \zigzag{lag one}{lag three}
+  \begin{scope}\clip (\fcL,\fcB) rectangle (\fcL+1,\uT); #2{#4} #3{#4}\end{scope}
+  \fill[ink] (0,0) circle[radius=1.8pt] (\e,0) circle[radius=1.8pt];
+  \node[tag, inner sep=0pt] at (0,-0.66) {$6$}; \node[tag, inner sep=0pt] at (\e,-0.66) {$3$};\end{scope}\end{scope}}
 \newcommand\threeone[1]{\draw[cut one] \curve{\e}{-\M}{0}{#1};}   \newcommand\threethree[1]{\draw[cut three] \curve{\e}{\N}{0}{#1};}
 \newcommand\sixone[1]{\draw[cut one] \curve{0}{-\M}{0}{#1};}      \newcommand\sixthree[1]{\draw[cut three] \curve{0}{\N}{0}{#1};}
 \begin{document}
 \begin{tikzpicture}
 % ---------------------------------------------------------------------- (a) the image of u
-\begin{scope}[shift={(2.38,0)}, x=3.5cm, y=1cm]
-  \setup{0.19}{0.15}{0.13} \flatset{-0.68}{-1.85}{\uT}
+\begin{scope}[shift={(2.38,0.03)}, x=3.5cm, y=1.3cm]
+  \setup{0.21}{0.15}{0.13} \flatset{-0.68}{-1.85}{\uT}
   \region
-  \draw[lag one, line width=0.7pt, behind] \curve{\e}{-\M}{0}{\tT} \curve{0}{-\M}{0}{\tT};
-  \draw[lag three, line width=0.7pt, behind] \curve{\e}{\N}{0}{\tT} \curve{0}{\N}{0}{\tT};
+  \draw[lag one, line width=0.6pt, behind] \curve{\e}{-\M}{0}{\tT} \curve{0}{-\M}{0}{\tT};
+  \draw[lag three, line width=0.6pt, behind] \curve{\e}{\N}{0}{\tT} \curve{0}{\N}{0}{\tT};
   \flatcyl{-0.68}{-1.85}{\uT} \flatends{u}
   \zigzag{lag one}{lag three}
-  \def\tS{0.072} \threeone{\tS}\threethree{\tS}\sixone{\tS}\sixthree{\tS}
-  \lagpoint{\e,0}{}{270} \lagpoint{0,0}{}{270} \node[tag, inner sep=0pt] at (0.002,-0.36) {$6$}; \node[tag, inner sep=0pt] at ({\e+0.004},-0.36) {$3$};
-  \lagpoint{{\N*\tA},{\Hof{\tA}}}{a}{270} \lagpoint{{-\M*\tB},{\Hof{\tB}}}{b}{270}
-  \node[text=lagone, inner sep=0pt] at (-0.095,0.27) {$\boldsymbol{+}$}; \node[text=lagthree, inner sep=0pt] at (0.058,0.07) {$\boldsymbol{-}$};
-  \node[text=lagone, inner sep=0pt] at (0.132,0.07) {$\boldsymbol{+}$};  \node[text=lagthree, inner sep=0pt] at (0.284,0.27) {$\boldsymbol{-}$};
-  \node[tag, text=lagthree] at (-0.06,-0.95) {$\mathcal T_3$}; \node[tag, text=lagone] at (0.2,-0.95) {$\mathcal T_1$};
-  \draw[guide, <->, >={Stealth[length=4pt, width=4pt]}] ({-\M*\tT},{\uT+0.13}) -- ({\e+\N*\tT},{\uT+0.13});
-  \draw[guide, <->, >={Stealth[length=4pt, width=4pt]}] (-0.68,{\uT+0.13}) -- ({-\M*\tT-0.01},{\uT+0.13});
-  \node[tag, anchor=south] at ({(\e+(\N-\M)*\tT)/2},{\uT+0.13}) {$<\epsilon$};
-  \node[tag, anchor=south] at (-0.41,{\uT+0.13}) {$>2\pi-\epsilon$};
+  \def\tS{0.076} \threeone{\tS}\threethree{\tS}\sixone{\tS}\sixthree{\tS}
+  \lagpoint{0,0}{}{270} \lagpoint{\e,0}{}{270} \node[tag, inner sep=0pt] at (0.002,-0.3) {$6$}; \node[tag, inner sep=0pt] at ({\e+0.002},-0.3) {$3$};
+  \nodept{({\N*\tA},{\Hof{\tA}})}{a}{270} \nodept{({-\M*\tB},{\Hof{\tB}})}{b}{270}
+  \node[tag, text=lagthree, anchor=west, inner sep=0pt] at (-0.13,-1.2) {$\mathcal T_3\,(-)$}; \node[tag, text=lagone, anchor=west, inner sep=0pt] at (-0.655,-1.5) {$\mathcal T_1\,(+)$};
+  \draw[guide, <->, >={Stealth[length=4pt, width=4pt]}] ({-\M*\tT},{\uT+0.11}) -- ({\e+\N*\tT},{\uT+0.11});
+  \draw[guide, <->, >={Stealth[length=4pt, width=4pt]}] (-0.68,{\uT+0.11}) -- ({-\M*\tT-0.01},{\uT+0.11});
+  \node[tag, anchor=south] at ({(\e+(\N-\M)*\tT)/2},{\uT+0.11}) {$<\epsilon$};
+  \node[tag, anchor=south] at (-0.41,{\uT+0.11}) {$>2\pi-\epsilon$};
 \end{scope}
-\panel{(-0.85,2.32)}{a}
-% ---------------------------------------------------------------------- (b) the signed lengths of the cuts
-\begin{scope}[shift={(6.35,0.08)}] \def\S{1.85} \def\K{0.36}
-  \draw[guide, ->, >={Stealth[length=5pt, width=4pt]}] (-\S,0) -- (\S-0.08,0);
-  \draw[guide, ->, >={Stealth[length=5pt, width=4pt]}] (0,-\S) -- (0,\S-0.08);
-  \sketch{(1.09,1.05)}{\threeone}{\sixone}{\tT} \sketch{(-1.03,1.05)}{\threethree}{\sixone}{\tT}
-  \sketch{(-1.03,-1.0)}{\threethree}{\sixthree}{\tT} \sketch{(1.17,-1.14)}{\threeone}{\sixthree}{\tX}
-  \draw[path of F] (\S,-\K) -- (\S,\S) -- (-\S,\S) -- (-\S,-\S) -- (\K,-\S) -- (\K,-\K) -- cycle;
-  \draw[way=0.6] (\S,-\K) -- (\S,\S); \draw[way=0.6] (\S,\S) -- (-\S,\S); \draw[way=0.6] (-\S,\S) -- (-\S,-\S); \draw[way=0.4] (-\S,-\S) -- (\K,-\S);
-  \num{(\S,\S)}{1} \num{(-\S,\S)}{2} \num{(-\S,-\S)}{3} \num{(\K,-\K)}{4}
-  \node[tag] at (1.55,0.2) {$\ell_3$}; \node[tag] at (0.235,1.6) {$\ell_6$};
-  \node[tag, inner sep=4pt, anchor=south] at (0,\S) {$F=(-1,0)$}; \node[tag, inner sep=4pt, anchor=north] at (-0.7,-\S) {$F=(0,-1)$};
-  \node[tag, anchor=west, align=center] at (\S,1.1) {$F=$\\$(1,0)$}; \node[tag, anchor=east, align=center] at (-\S,1.1) {$F=$\\$(0,1)$};
+\panel{(-0.72,3.0)}{a}
+% ---------------------------------------------------------------------- (b) the signed lengths of the slits
+\begin{scope}[shift={(7.47,0)}] \def\S{2.56} \def\K{0.3}
+  \draw[hidden] (\K,-\S) -- (\S,-\S) -- (\S,-\K);
+  \draw[guide, ->, >={Stealth[length=5pt, width=4pt]}] (-\S,0) -- (\S-0.1,0);
+  \draw[guide, ->, >={Stealth[length=5pt, width=4pt]}] (0,-\S) -- (0,\S-0.1);
+  \sketch{(1.19,1.34)}{\threeone}{\sixone}{\tT} \sketch{(-1.45,1.34)}{\threethree}{\sixone}{\tT}
+  \sketch{(-1.45,-1.31)}{\threethree}{\sixthree}{\tT} \sketch{(1.39,-1.53)}{\threeone}{\sixthree}{\tX}
+  \draw[path of Omega] (\S,-\K) -- (\S,\S) -- (-\S,\S) -- (-\S,-\S) -- (\K,-\S) -- (\K,-\K) -- cycle;
+  \draw[way=0.56] (\S,-\K) -- (\S,\S); \draw[way=0.55] (\S,\S) -- (-\S,\S); \draw[way=0.55] (-\S,\S) -- (-\S,-\S); \draw[way=0.55] (-\S,-\S) -- (\K,-\S);
+  \num{(\S,\S)}{I} \num{(-\S,\S)}{II} \num{(-\S,-\S)}{III} \num{(\K,-\K)}{IV}
+  \node[tag, inner sep=3pt, anchor=south east] at (\S,0.02) {$\ell_3$}; \node[tag, inner sep=1.5pt, anchor=north east] at (-0.02,\S-0.1) {$\ell_6$};
+  \node[tag, inner sep=5pt, anchor=south] at (0,\S) {$\Omega=(-1,0)$}; \node[tag, inner sep=5pt, anchor=north] at (-1.18,-\S) {$(0,-1)$};
+  \node[tag, inner sep=5pt, anchor=west] at (\S,1.18) {$(1,0)$}; \node[tag, inner sep=5pt, anchor=east] at (-\S,0) {$(0,1)$};
+  % The way of the moving point. A corner of the square is an arc in (c) and a side of the square a point there: Omega is constant along a side and
+  % moves at a corner. The corner IV stands for the two edges beside the missing part.
+  \draw[live=b/s1] (\S,\S) -- (-\S,\S); \draw[live=b/s2] (-\S,\S) -- (-\S,-\S); \draw[live=b/s3] (-\S,-\S) -- (\K,-\S);
+  \draw[live=b/c4] (\K,-\S) -- (\K,-\K) -- (\S,-\K); \draw[live=b/s4] (\S,-\K) -- (\S,\S);
 \end{scope}
-\panel{(3.95,2.32)}{b}
-% ---------------------------------------------------------------------- (c) the path of F
-\begin{scope}[shift={(11.3,0.08)}, x=1.4cm, y=1.4cm]
-  \draw[guide] (-1.2,0) -- (1.2,0) (0,-1.15) -- (0,1.15);
+\panel{(4.2,3.0)}{b}
+% ---------------------------------------------------------------------- (c) the path of Omega
+\begin{scope}[shift={(12.68,0.3)}, x=1.45cm, y=1.45cm]
+  \draw[guide] (-1.18,0) -- (1.18,0) (0,-1.18) -- (0,1.18);
   \newcommand\arcone{(1,0) .. controls (0.5,-0.37) and (-0.5,-0.37) .. (-1,0)}
   \newcommand\arcthree{(0,1) .. controls (0.37,0.5) and (0.37,-0.5) .. (0,-1)}
-  \draw[path of F] \arcone -- (0,1) \arcthree -- (1,0);
-  \draw[way=0.62] \arcone; \draw[way=0.7] (-1,0) -- (0,1); \draw[way=0.42] \arcthree; \draw[way=0.8] (0,-1) -- (1,0);
-  \num{(-0.56,-0.215)}{1} \num{(-0.5,0.5)}{2} \num{(0.215,0.56)}{3} \num{(0.5,-0.5)}{4}
+  \draw[path of Omega] \arcone -- (0,1) \arcthree -- (1,0);
+  \draw[way=0.59] \arcone; \draw[way=0.75] (-1,0) -- (0,1); \draw[way=0.44] \arcthree; \draw[way=0.82] (0,-1) -- (1,0);
+  \num{(-0.442,-0.233)}{I} \num{(-0.5,0.5)}{II} \num{(0.215,0.56)}{III} \num{(0.5,-0.5)}{IV}
   \foreach \p in {(1,0),(-1,0),(0,1),(0,-1)} \fill[fill=mark] \p circle[radius=2pt];
   \fill[ink] (0,0) circle[radius=2.4pt]; \node[tag, inner sep=4pt, anchor=south east] at (0,0) {$0$};
-  \node[tag, anchor=south] at (1.02,0.03) {$(1,0)$}; \node[tag, anchor=south east] at (-0.93,0.03) {$(-1,0)$};
+  \node[tag, anchor=south] at (1,0.04) {$(1,0)$}; \node[tag, anchor=north] at (-1.02,-0.13) {$(-1,0)$};
   \node[tag, anchor=south west] at (0.03,1) {$(0,1)$}; \node[tag, anchor=north west] at (0.03,-1) {$(0,-1)$};
+  \draw[live=c/c1] \arcone; \draw[live=c/c2] (-1,0) -- (0,1); \draw[live=c/c3] \arcthree; \draw[live=c/c4] (0,-1) -- (1,0);
 \end{scope}
-\panel{(9.55,2.32)}{c}
+\node[tag, inner sep=0pt, anchor=base, font=\small] at (12.72,-2.4) {$\Omega=(\omega_{3a}-\omega_{6b},\,\omega_{b3}-\omega_{a6})$};
+\panel{(11.15,3.0)}{c}
 \end{tikzpicture}
 \end{document}

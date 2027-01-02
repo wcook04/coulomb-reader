@@ -3,45 +3,74 @@
   "topic": "gradings",
   "points": [
    {
-    "lead": "Degrees as a test for outputs.",
-    "words": "exclude outputs of disks",
-    "text": "Products and maps between wrappings preserve the degrees, with $\\hbar$ and $\\eta$ in degree $0$. So degrees add up from inputs to outputs. For example, a crossing of two strands of one vertex has $q$-degree $-1$, and a map between two wrappings sends it to an element of the same degree. A diagram without such crossings has degree at least $0$, so $\\hbar$ times such a diagram cannot occur in this element.",
-    "lean": {
-     "name": "Coulomb.TriangleDegrees",
-     "says": "For every triangle between three wrapped Lagrangians in positive order that is transverse to the divisors, twice the $q$-degree of the output is the sum of those of the two inputs. The same holds for the $q_i$-degree of every vertex $i$.",
-     "differs": "This is the part of Proposition 6.0c about products. Lean uses twice the $q$-degree, because the $q$-degree can be half an integer."
-    }
+    "lead": "Degrees exclude outputs.",
+    "words": "excludes many outputs of disks",
+    "text": "A diagram can occur in a product only if its degrees are the sums of those of the factors. For example, a crossing of equal labels has $q$-degree $-1$ (<a class=\"ref\" href=\"#/6-5\">rule 2</a>), so its square has degree $-2$. A diagram with at most one such crossing has degree at least $-1$ and cannot occur there."
    },
    {
-    "lead": "Why the degree does not depend on a choice.",
+    "lead": "Closing the path.",
     "words": "contractible Lagrangian",
-    "text": "The path $\\gamma_p$ from $\\mathcal T_c$ to itself need not be closed, and turns are counted along closed paths. So its ends are joined by a path inside $\\mathcal T_c$. Two such joining paths differ by a loop in $\\mathcal T_c$. This loop can be contracted, because $\\mathcal T_c$ is a product of rays, so $f$ does not turn along it. The authors express this by the isomorphism $H^1(M;\\Z)\\cong H^1(M,L;\\Z)$ for a contractible $L$.",
+    "text": "The degree does not depend on how the ends of $\\gamma_p$ are joined inside $\\mathcal T_c$. Two joining paths differ by a loop, which can be contracted because $\\mathcal T_c$ is a product of rays, so $f$ does not turn along it. The paper expresses this by the isomorphism $H^1(M;\\Z)\\cong H^1(M,L;\\Z)$ for a contractible Lagrangian $L$ in $M$.",
     "originalWords": {
      "o6-1": "contractible Lagrangian"
     }
    },
    {
-    "lead": "Why degrees add in products.",
+    "lead": "Degrees add along a triangle.",
     "words": "a $\\Z$-graded algebra",
-    "text": "The boundary of a holomorphic triangle runs through the corners of the two inputs, and it returns through the corner of the output. Up to homotopy it consists of the paths of the inputs and the path of the output taken backwards. The function $f$ has no zeros on the triangle, so it does not turn along the boundary. Hence the degree of the output is the sum of the degrees of the inputs.",
+    "text": "Products respect the grading because $f$ has no zeros on a holomorphic triangle and therefore does not turn along its boundary. Up to homotopy this boundary consists of the paths of the two inputs, followed by the path of the output taken backwards.",
     "lean": {
      "name": "Coulomb.turns_of_ne_zero",
      "says": "A continuous complex function without zeros on the closed unit disk does not turn around $0$ along the unit circle.",
-     "differs": "Applied to $f$ on the triangle, this says that $f$ does not turn along its boundary. The homotopy between the paths and the boundary is not in Lean."
+     "differs": "The homotopy between the boundary of the triangle and the three paths is not in Lean."
     }
    }
   ],
   "rows": [
    {
-    "q": "What is this grading for a ray in $\\C^*$?",
-    "html": "It is the grading of Laurent polynomials by the exponent. Let $L$ be a ray in $\\C^*$ and $f(z)=z$. A wrapped copy of $L$ meets $L$ in points that differ by their numbers of turns. Let $z^k$ be the point with $k$ turns, which has degree $k$. By <a class=\"ref\" href=\"#/5.2-5\">Lemma 5.3</a> two inputs determine one triangle, and its output has the sum of the turns. So $z^kz^l=z^{k+l}$, and $\\End(L)$ is the ring of Laurent polynomials."
+    "q": "What is this grading for a ray $L$ in $\\C^*$ and $f(z)=z$?",
+    "html": "It is the grading of Laurent polynomials by the exponent. A wrapped copy of $L$ meets $L$ in points $z^k$, where $k$ is the number of turns and also the degree. By <a class=\"ref\" href=\"#/5.2-5\">Lemma 5.3</a> two inputs $z^k$ and $z^l$ determine one triangle. Its output has $k+l$ turns, so the product is $z^{k+l}$."
+   },
+   {
+    "q": "Is this degree the cohomological degree of Floer theory?",
+    "html": "No, it is a second grading. All intersection points of two of these Lagrangians have cohomological degree $0$ if the first is wrapped further than the second (<a class=\"ref\" href=\"#/5.3-3\">Section 5.3</a>), while their numbers of turns differ."
    },
    {
     "q": "Are the chosen branches of $\\arg f$ compatible with products?",
-    "html": "Yes, because one argument is chosen for each Lagrangian. In a product of morphisms $\\mathcal T_{c_1}\\to\\mathcal T_{c_2}\\to\\mathcal T_{c_3}$ the choice on $\\mathcal T_{c_2}$ is subtracted at the end of the first path and added at the start of the second. So it cancels, and the degrees of the factors still add up to the degree of the product. Independent shifts for each pair of Lagrangians would not have this property."
+    "html": "Yes, because one branch is chosen for each Lagrangian. In a product of morphisms $\\mathcal T_{c_1}\\to\\mathcal T_{c_2}\\to\\mathcal T_{c_3}$ the branch on $\\mathcal T_{c_2}$ is subtracted at the end of the first path and added at the start of the second, so it cancels."
    }
   ],
   "symbols": [
+   {
+    "symbol": "\\mathcal T_c",
+    "id": "1.2-1",
+    "meaning": "The Lagrangian of the configuration $c$: each $y$ on the ray of its black point, each $u$ positive."
+   },
+   {
+    "symbol": "\\mathcal T^w_{c_1}>\\mathcal T^w_{c_2}",
+    "id": "5.3-3",
+    "meaning": "The first Lagrangian is wrapped further than the second."
+   },
+   {
+    "symbol": "p",
+    "id": "6-1",
+    "meaning": "An intersection point of the two wrapped Lagrangians."
+   },
+   {
+    "symbol": "\\gamma_p",
+    "id": "6-1",
+    "meaning": "The path from $\\mathcal T_{c_1}$ along its isotopy to $p$, and back along the isotopy of $\\mathcal T_{c_2}$ to $\\mathcal T_{c_2}$."
+   },
+   {
+    "symbol": "f",
+    "id": "6-1",
+    "meaning": "A continuous function without zeros on the Coulomb branch."
+   },
+   {
+    "symbol": "\\deg_f(\\gamma_p)",
+    "id": "6-1",
+    "meaning": "The number of counterclockwise turns of $f$ around $0$ along $\\gamma_p$, closed inside the Lagrangian."
+   },
    {
     "symbol": "L",
     "id": "6-1",
@@ -50,22 +79,7 @@
    {
     "symbol": "M",
     "id": "6-1",
-    "meaning": "The symplectic manifold that contains $L$. In this section it is $\\MCB(\\Gamma,\\vec d)$."
-   },
-   {
-    "symbol": "\\gamma_p",
-    "id": "6-1",
-    "meaning": "The path from $\\mathcal T_{c_1}$ along its isotopy to $p$, and from $p$ back along the isotopy of $\\mathcal T_{c_2}$ to $\\mathcal T_{c_2}$."
-   },
-   {
-    "symbol": "\\End(L)",
-    "id": "6-1",
-    "meaning": "The morphisms from $L$ to itself. They are spanned by intersection points, and the product counts triangles."
-   },
-   {
-    "symbol": "\\mathcal T_c",
-    "id": "1.2-1",
-    "meaning": "The Lagrangian of the configuration $c$: a product of rays, with each $y$ at the angle of its black point and each $u$ positive."
+    "meaning": "The symplectic manifold that contains $L$, in this section $\\MCB(\\Gamma,\\vec d)$."
    },
    {
     "symbol": "q",
@@ -76,26 +90,6 @@
     "symbol": "q_i",
     "id": "6-5",
     "meaning": "The grading by the number of turns of the strands labelled $i$."
-   },
-   {
-    "symbol": "\\hbar",
-    "id": "1-4",
-    "meaning": "The formal parameter of the correction terms in relations (d) to (g)."
-   },
-   {
-    "symbol": "\\eta",
-    "id": "1-4",
-    "meaning": "The formal parameter of relations (b) to (e), which involve a red strand or black strands with labels joined by an arrow."
-   },
-   {
-    "symbol": "p",
-    "id": "6-1",
-    "meaning": "An intersection point of the two wrapped Lagrangians."
-   },
-   {
-    "symbol": "\\deg_f(\\gamma_p)",
-    "id": "6-1",
-    "meaning": "The number of counterclockwise turns of $f$ around $0$ along $\\gamma_p$, after its ends are joined inside the Lagrangian."
    }
   ],
   "uses": [
@@ -117,26 +111,26 @@
   "topic": "gradings",
   "points": [
    {
-    "lead": "Why the functions must not vanish.",
+    "lead": "Functions that are allowed.",
     "words": "have no zeros",
-    "text": "The degree counts turns of $f$ around $0$, so $f$ must not vanish on the path. For degrees to add in products, $f$ must not vanish inside the disks either. The coordinates $u$ have zeros and poles where points collide, so they are unsuitable. The products $f_i$ of the positions are never zero. By Proposition 3.6 the Coulomb branch is the part of a larger space where $r_{\\mathbf 1}\\ne0$, so $f_0$ has no zeros on it.",
+    "text": "The functions must have no zeros on the whole Coulomb branch, also where points collide, because holomorphic triangles can pass through the matter and root divisors over these collisions. In <a class=\"ref\" href=\"#/1.2-9\">Example 1.7b</a> the functions $f_0=x$ and $f_1=y$ are allowed. The function $u=x^{-1}(1-a/y)$ is not allowed, since it vanishes at $y=a$.",
     "lean": {
      "name": "Coulomb.coulombRing_eq_adjoin_of_one",
      "says": "For one vertex with one black point and any number of red points, the ring of functions of the Coulomb branch is generated by $x^{\\pm1}$ and $y^{\\pm1}$.",
-     "differs": "In this case $f_0=x$ and $f_1=y$, so both functions have inverses and no zeros. For general quivers the text takes the inverse of $f_0$ from Proposition 3.6."
+     "differs": "In this case $f_0=x$ and $f_1=y$ are invertible. For general quivers the text uses <a class=\"ref\" href=\"#/3.3-2\">Proposition 3.6</a>."
     },
     "originalWords": {
      "o6-2": "we have a monopole operator"
     }
    },
    {
-    "lead": "What the functions count.",
+    "lead": "What the degrees count.",
     "words": "equivariant $q_i$-gradings",
-    "text": "The argument of $f_i$ is the sum of the arguments of the positions $y_{i,\\alpha}$, so $\\deg_{f_i}$ is the total number of turns of the strands labelled $i$. The function $f_0$ is the product of all $x_{i,\\alpha}$, and $x_{i,\\alpha}$ is $u_{i,\\alpha}^{-1}$ times a function of the positions. A dot stands for one clockwise turn of some $u_{i,\\alpha}$, so it gives one counterclockwise turn of $f_0$. Crossings contribute further turns.",
+    "text": "The $q_i$-degree is the total number of turns of the strands labelled $i$, because the argument of $f_i$ is the sum of the arguments of the $y_{i,\\alpha}$. Each dot adds $1$ to the $q$-degree, since a dot is a clockwise turn of some $u_{i,\\alpha}$ and $f_0$ contains the factor $u_{i,\\alpha}^{-1}$.",
     "lean": {
      "name": "Coulomb.vertexProduct_ne_zero",
-     "says": "If all positions of black points are nonzero, then the product of the positions of the black points of vertex $i$ is nonzero.",
-     "differs": "This is the statement for the functions $f_i$. Collisions are allowed, in Lean as in the text."
+     "says": "If all positions of black points are nonzero, then the product of the positions for vertex $i$ is nonzero.",
+     "differs": "This is the statement for $f_i$. Collisions are allowed, as in the text."
     },
     "originalWords": {
      "o6-2": "equivariant $q_i$-grading"
@@ -146,7 +140,7 @@
   "rows": [
    {
     "q": "Why is the grading by $q_i$ called equivariant?",
-    "html": "The name refers to the mirror side, where a torus acts. In the equivariant potential (<a class=\"ref\" href=\"#/1.4-3\">Section 1.4</a>) constant multiples of $\\log f_i$ and $\\log f_0$ are added to the superpotential, and such terms correspond to the action of this torus. The function $\\log f_i$ has many values. Along a closed path it changes by $2\\pi\\sqrt{-1}$ times the number of turns of $f_i$, which is the $q_i$-degree. So the grading by $q_i$ belongs to the term $\\log f_i$."
+    "html": "It should come from a torus action on the mirror. The logarithms of $f_i$ and $f_0$ in the equivariant potential (<a class=\"ref\" href=\"#/1.4-3\">Section 1.4</a>) define a covering of the Coulomb branch, and its deck transformations are expected to be mirror to this action. Along a closed path $\\log f_i$ changes by $2\\pi\\sqrt{-1}$ times the $q_i$-degree, so this degree belongs to the deck transformation that the path defines."
    }
   ],
   "symbols": [
@@ -158,12 +152,12 @@
    {
     "symbol": "f_0",
     "id": "6-2",
-    "meaning": "The product of all $x_{i,\\alpha}$, a function without zeros on the Coulomb branch. Up to a correction it gives the grading by $q$."
+    "meaning": "The product of all $x_{i,\\alpha}$, a function without zeros on the Coulomb branch."
    },
    {
     "symbol": "r_{\\mathbf 1}",
     "id": "3.3-2",
-    "meaning": "The monopole operator of the cocharacter $\\mathbf 1$. It equals the product of all $x_{i,\\alpha}$."
+    "meaning": "The monopole operator of the cocharacter $\\mathbf 1$, whose entries are all $1$."
    },
    {
     "symbol": "y_{i,\\alpha}",
@@ -179,6 +173,11 @@
     "symbol": "x_{i,\\alpha}",
     "id": "1.1.1-5",
     "meaning": "A coordinate on the dual torus. The coordinate $u_{i,\\alpha}$ is $x_{i,\\alpha}^{-1}$ times a function of $y$."
+   },
+   {
+    "symbol": "a",
+    "id": "1.1.1-2",
+    "meaning": "The position in $\\C^*$ of a red point."
    },
    {
     "symbol": "q",
@@ -210,42 +209,47 @@
   "topic": "gradings",
   "points": [
    {
-    "lead": "Where the formula comes from.",
+    "lead": "Derivation of the formula.",
     "words": "Proposition 3.9 and (12) give",
-    "text": "Proposition 3.9 says that $f_0$ is the product of all $x_{i,\\alpha}$. By (12), $u_{i,\\alpha}$ is $x_{i,\\alpha}^{-1}$ times a quotient of factors in the positions. Solving for $x_{i,\\alpha}$ and multiplying over all black points gives (22). Two black points of one vertex contribute two factors, because each of them has the other in the denominator of its $u$. This is why the last product runs over ordered pairs.",
+    "text": "Formula (22) is (12) solved for $x_{i,\\alpha}$ and multiplied over all black points, because $f_0$ is the product of all $x_{i,\\alpha}$. The last product runs over ordered pairs, since each of two black points of one vertex has the other in the denominator of its $u$.",
     "lean": {
      "name": "Coulomb.uRat_eq",
-     "says": "For each black point, $u$ is $x^{-1}$ times the product of the factors for incoming arrows and red points, divided by the product of the factors for the other black points of its vertex.",
-     "differs": "This is formula (12), from which the text derives (22). The product over all black points is a further step, which this identity does not contain."
+     "says": "For each black point, $u$ is $x^{-1}$ times the factors for incoming arrows and red points, divided by the factors for the other black points of its vertex.",
+     "differs": "This is (12). The product over all black points is not part of it."
     }
    },
    {
     "lead": "Zeros and poles at a collision.",
     "words": "On $(T^\\vee\\times T_O)/W$",
-    "text": "The factors of (22) have zeros and poles where points collide. They cancel, because $f_0$ has neither on the Coulomb branch. Where a black point meets a red point $a$, both $1-a/y$ and $u$ have a simple zero. Across an arrow, $1-y_j/y_i$ and exactly one of $u_i$ and $u_j$ have a simple zero. Where two black points of one vertex meet, the last product has a double pole, which the simple zeros of $u_1^{-1}$ and $u_2^{-1}$ cancel.",
+    "text": "Zeros and poles in (22) cancel where points collide, because $f_0$ is regular and nonzero there. At $y=a$ the factor $1-a/y$ has a simple zero and $u^{-1}$ a simple pole. The same holds for an arrow, with one of $u_i$, $u_j$. At $y_1=y_2$ for one vertex the last product has a double pole and $u_1^{-1}u_2^{-1}$ a double zero.",
     "lean": {
      "name": "Coulomb.rootProd",
      "says": "For a black point $p$, the product of $1-y_p/y_q$ over all other black points $q$ of its vertex.",
-     "differs": "This is the denominator of $u_p$. It is the source of the pole of $u_p$ at a collision with $q$. The cancellation itself is not in Lean."
+     "differs": "This is the denominator of $u_p$ and the source of its poles. The cancellation is not in Lean."
     }
    }
   ],
   "rows": [
    {
-    "q": "What are the rules 1 to 4 under the braces?",
-    "html": "They are the contributions to the $q$-degree of a diagram that are listed in <a class=\"ref\" href=\"#/6-5\">Section 6</a>. A dot counts $1$ (rule 1), a crossing of equal labels $-1$ (rule 2), and a crossing of a black strand with a red strand of its label, or of black strands whose labels are joined by an arrow, $\\frac12$ (rules 3 and 4). The turns of the factors for rules 3 and 4 agree with these rules only after a <a class=\"ref\" href=\"#/6-6\">correction by the functions $f_i$</a>."
+    "q": "Do the factors turn as often as the rules under the braces say?",
+    "html": "For rules 1 and 2 they do, for rules 3 and 4 only after a correction. If a black strand goes once around and crosses the red strand of $a$, the factor $1-a/y$ turns $0$ times or once, depending on the direction. Rule 3 gives $\\frac12$ in both directions. The <a class=\"ref\" href=\"#/6-6\">correction</a> by the functions $f_i$ removes this difference."
    }
   ],
   "symbols": [
    {
     "symbol": "f_0",
     "id": "6-2",
-    "meaning": "The product of all $x_{i,\\alpha}$, a function without zeros on the Coulomb branch. Up to a correction it gives the grading by $q$."
+    "meaning": "The product of all $x_{i,\\alpha}$, a function without zeros on the Coulomb branch."
    },
    {
     "symbol": "u_{i,\\alpha}",
     "id": "1.1.1-5",
     "meaning": "The coordinate on the fibre of the Coulomb branch that belongs to black point number $\\alpha$ of vertex $i$."
+   },
+   {
+    "symbol": "x_{i,\\alpha}",
+    "id": "1.1.1-5",
+    "meaning": "A coordinate on the dual torus. The coordinate $u_{i,\\alpha}$ is $x_{i,\\alpha}^{-1}$ times a function of $y$."
    },
    {
     "symbol": "y_{i,\\alpha}",
@@ -255,7 +259,12 @@
    {
     "symbol": "a_{i,\\beta}",
     "id": "1.1.1-2",
-    "meaning": "The nonzero complex number whose argument is red point number $\\beta$ of vertex $i$."
+    "meaning": "The position in $\\C^*$ of red point number $\\beta$ of vertex $i$."
+   },
+   {
+    "symbol": "a",
+    "id": "1.1.1-2",
+    "meaning": "The position in $\\C^*$ of a red point."
    },
    {
     "symbol": "T^\\vee\\times T_O",
@@ -265,12 +274,12 @@
    {
     "symbol": "W",
     "id": "5.1-1",
-    "meaning": "The group that permutes the numbers of the black points of each vertex."
+    "meaning": "The group that permutes the black points of each vertex."
    },
    {
-    "symbol": "a",
-    "id": "1.1.1-2",
-    "meaning": "The nonzero complex number whose argument is the red point."
+    "symbol": "f_i",
+    "id": "6-2",
+    "meaning": "The product of the positions $y_{i,\\alpha}$ of the black points of vertex $i$."
    }
   ],
   "uses": [
@@ -292,13 +301,13 @@
   "topic": "gradings",
   "points": [
    {
-    "lead": "The rules fix the branches.",
-    "words": "add up to the $q$-degree",
-    "text": "Between different Lagrangians $\\mathcal T_c$ and $\\mathcal T_{c'}$ the degree of a path depends on the branches of $\\arg f$ chosen on them. Another branch adds the same integer to the degrees of all morphisms from $\\mathcal T_c$ to $\\mathcal T_{c'}$. So without a choice these degrees are defined only up to a common integer, and the authors call them a torsor. The rules give every diagram one degree, and <a class=\"ref\" href=\"#/6-8\">Definition 6.0a</a> makes the corresponding choice for paths.",
+    "lead": "Branches that agree with the rules.",
+    "words": "rules 1 to 5",
+    "text": "For $c\\ne c'$ the degree of a path depends on the branches of $\\arg f$ on $\\mathcal T_c$ and $\\mathcal T_{c'}$. Other branches add one common integer to the degrees of all morphisms from the first to the second, so the paper speaks of a torsor. <a class=\"ref\" href=\"#/6-8\">Definition 6.0a</a> makes the choice for which the degrees agree with rules 1 to 6.",
     "lean": {
      "name": "Coulomb.correctedDegree_shift",
-     "says": "The degree of a path is its change of argument, minus the chosen argument at the end, plus that at the start, divided by $2\\pi$. Raising these choices by $2\\pi m$ at the start and $2\\pi n$ at the end adds $m-n$.",
-     "differs": "This is the effect of another choice, computed with real numbers. That two choices on one Lagrangian differ by a constant follows from continuity and is not in Lean."
+     "says": "If the chosen arguments are raised by $2\\pi m$ at the start of a path and by $2\\pi n$ at its end, the degree rises by $m-n$.",
+     "differs": "Lean computes with real numbers. That two branches on one Lagrangian differ by a constant is not in Lean."
     },
     "originalWords": {
      "o6-4": "a torsor for the grading space"
@@ -306,12 +315,12 @@
    },
    {
     "lead": "No choice for endomorphisms.",
-    "words": "rule 6 to the $q_i$-degree",
-    "text": "For a path from $\\mathcal T_c$ to itself the same branch of $\\arg f$ is used at the start and at the end. Raising it by $2\\pi$ adds and subtracts one turn, so the degree does not change. For a diagram from $c$ to $c$ this means that the $q_i$-degree is the total number of turns of the strands labelled $i$. It does not depend on the angle at which rule 6 counts them.",
+    "words": "its $q_i$-degree that by rule 6",
+    "text": "For a diagram from $c$ to itself the degrees do not depend on the branch, because it is added at the start of the path and subtracted at the end. The angle $\\theta_0$ enters only through the branch of $\\arg f_i$. So the $q_i$-degree is the total number of turns of the strands labelled $i$ for every $\\theta_0$.",
     "lean": {
      "name": "Coulomb.correctedDegree_closed",
-     "says": "If the chosen argument has the same value at the start and at the end, then the degree is the change of argument divided by $2\\pi$.",
-     "differs": "This is the case in which the path is closed. The text allows any two endpoints on $\\mathcal T_c$ and closes the path inside $\\mathcal T_c$."
+     "says": "If the chosen argument has the same value at the start and at the end, the degree is the change of argument divided by $2\\pi$.",
+     "differs": "The text allows two different ends on $\\mathcal T_c$ and joins them inside $\\mathcal T_c$."
     },
     "originalWords": {
      "o6-3": "has well-defined"
@@ -321,16 +330,6 @@
   "rows": [],
   "symbols": [
    {
-    "symbol": "\\mathcal T_c",
-    "id": "1.2-1",
-    "meaning": "The Lagrangian of the configuration $c$: a product of rays, with each $y$ at the angle of its black point and each $u$ positive."
-   },
-   {
-    "symbol": "\\arg f",
-    "id": "6-1",
-    "meaning": "A continuous choice of the argument of $f$, as a real function on one Lagrangian."
-   },
-   {
     "symbol": "q",
     "id": "6-5",
     "meaning": "The grading in which a dot has degree $1$ and a crossing of equal labels degree $-1$."
@@ -339,6 +338,21 @@
     "symbol": "q_i",
     "id": "6-5",
     "meaning": "The grading by the number of turns of the strands labelled $i$."
+   },
+   {
+    "symbol": "\\mathcal T_c",
+    "id": "1.2-1",
+    "meaning": "The Lagrangian of the configuration $c$: each $y$ on the ray of its black point, each $u$ positive."
+   },
+   {
+    "symbol": "\\arg f",
+    "id": "6-1",
+    "meaning": "A continuous choice of the argument of $f$ on one Lagrangian, also called a branch."
+   },
+   {
+    "symbol": "\\theta_0",
+    "id": "6-5",
+    "meaning": "A fixed angle that is no red point. Turns of strands are counted by their passages through it."
    }
   ],
   "uses": [
@@ -360,30 +374,30 @@
   "topic": "gradings",
   "points": [
    {
-    "lead": "How the values fit the relations.",
+    "lead": "Degree $0$ for $\\hbar$ and $\\eta$.",
     "words": "black strands with the same label",
-    "text": "The <a class=\"ref\" href=\"#/1-4\">relations</a> are homogeneous with $\\hbar$ and $\\eta$ in degree $0$ and a dot in degree $1$. A double crossing of the kind in rule 3 or 4 equals $\\eta$ times diagrams with one dot. So its two crossings have total degree $1$, that is, $\\frac12$ each. A dot that passes a crossing of equal labels adds $\\hbar$ times vertical strands, so dot and crossing have total degree $0$.",
+    "text": "With these values for dots and crossings the <a class=\"ref\" href=\"#/1-4\">relations</a> are homogeneous only if $\\hbar$ and $\\eta$ have degree $0$. In (f) a dot and a crossing have degree $1-1=0$, and the other side is $\\hbar$ times vertical strands. In (c) two crossings have degree $\\frac12+\\frac12$, and the other side is $\\eta$ times a dot.",
     "lean": {
      "name": "Coulomb.WDiag.twiceQ",
-     "says": "Twice the $q$-degree of a weighted diagram: twice the number of dots, minus twice the number of crossings of equal labels, plus the number of crossings across an arrow and of crossings with a red strand of the same label.",
-     "differs": "These are rules 1 to 5, multiplied by $2$ so that all numbers are integers. Lean defines the degree for diagrams in which no two strands cross more often than their ends and turns require. The relations are not part of the definition."
+     "says": "Twice the $q$-degree of a weighted diagram: $2$ for each dot, $-2$ for each crossing of equal labels, $1$ for each crossing across an arrow or with a red strand of the same label.",
+     "differs": "These are rules 1 to 5 for taut diagrams. The relations are not part of the definition."
     }
    },
    {
-    "lead": "The number of turns, counted at one angle.",
+    "lead": "Turns counted at one angle.",
     "words": "passes a fixed $\\theta_0\\in S^1\\setminus F$",
-    "text": "A strand that goes once around the cylinder passes $\\theta_0$ once more in one direction than in the other. So the $q_i$-degree counts the turns of the strands labelled $i$. For a strand whose ends are at different angles it also depends on the choice of $\\theta_0$. A black point may lie at $\\theta_0$ itself. The last sentence of the rule then decides on which side it counts.",
+    "text": "For a strand that returns to its starting angle, the passages through $\\theta_0$, counted with sign, give its number of turns, whatever $\\theta_0$ is. A strand that covers only an arc counts $1$ or $-1$ if $\\theta_0$ lies on this arc, and $0$ otherwise. The degree of such a strand depends on $\\theta_0$.",
     "lean": {
      "name": "Coulomb.Diag.vertexDegree",
-     "says": "Lift each strand labelled $i$ to the real line. Its lower end lies in an interval $[\\theta_0+2\\pi k,\\theta_0+2\\pi(k+1))$ and its upper end in one with the index $k^\\prime$. The $q_i$-degree is the sum of the differences $k^\\prime-k$ over these strands.",
-     "differs": "This is rule 6. The intervals contain their lower ends, which gives the convention for points at $\\theta_0$. Lean allows every angle $\\theta_0$, also one of a red point."
+     "says": "Number the intervals between the points $\\theta_0+2\\pi k$. The $q_i$-degree adds, over the lifted strands labelled $i$, the interval number of the upper end minus that of the lower end.",
+     "differs": "Each interval contains its lower end, as the text prescribes for points at $\\theta_0$. Lean also allows $\\theta_0$ to be the angle of a red point."
     }
    }
   ],
   "rows": [
    {
-    "q": "What is the degree of one full turn of a strand?",
-    "html": "Let one vertex have $d$ black and $m$ red points, and let one black strand without dots go once around while the others are vertical. It crosses each red strand once and each other black strand once. So its $q$-degree is $\\frac m2-(d-1)$, for both directions. Its $q_1$-degree is $1$ or $-1$, according to the direction."
+    "q": "What are the degrees of one full turn of a strand?",
+    "html": "The $q$-degree is $\\frac m2-(d-1)$ in both directions, if $\\Gamma$ has one vertex, with $d$ black and $m$ red points, and the other strands are vertical. The turning strand crosses each of the $m$ red strands and each of the $d-1$ other black strands once. Its $q_1$-degree is $1$ or $-1$, depending on the direction."
    }
   ],
   "symbols": [
@@ -395,7 +409,7 @@
    {
     "symbol": "\\theta_0",
     "id": "6-5",
-    "meaning": "A fixed angle that is no red point. The turns of strands are counted by their passages through it."
+    "meaning": "A fixed angle that is no red point. Turns of strands are counted by their passages through it."
    },
    {
     "symbol": "F",
@@ -415,12 +429,12 @@
    {
     "symbol": "\\hbar",
     "id": "1-4",
-    "meaning": "The formal parameter of the correction terms in relations (d) to (g)."
+    "meaning": "The formal parameter of relations (d) to (g). In a product it counts meetings with the root divisor."
    },
    {
     "symbol": "\\eta",
     "id": "1-4",
-    "meaning": "The formal parameter of relations (b) to (e), which involve a red strand or black strands with labels joined by an arrow."
+    "meaning": "The formal parameter of relations (b) to (e). In a product it counts meetings with the matter divisor."
    }
   ],
   "uses": [
@@ -438,23 +452,23 @@
   "topic": "gradings",
   "points": [
    {
-    "lead": "Why $f_0$ alone does not give the rules.",
+    "lead": "Why $f_0$ needs a correction.",
     "words": "while $f_0$ gives $(0,1,1)$",
-    "text": "Let $v_\\pm$ be the strand without dots that goes around once, in the positive or negative direction. In the example $f_0=u^{-1}(1-a/y)$. The path of $v_+$ can be kept where $|y|\\ge|a|$. There $1-a/y$ has positive real part, so it does not turn. The path of $v_-$ can be kept where $|y|\\le|a|$. There $1-a/y=-\\frac ay(1-\\frac ya)$ turns once, because $a/y$ does. The function $f_1=y$ turns $1$ and $-1$ times. Adding half of its turns gives both strands the degree $\\frac12$.",
+    "text": "Without a correction the two directions have different degrees. In the example $f_0=u^{-1}(1-a/y)$, and $u$ does not turn. The path of $v_+$ can be kept at $|y|\\ge|a|$, where $1-a/y$ does not turn, and that of $v_-$ at $|y|\\le|a|$, where it turns once. Since $f_1=y$ turns $1$ and $-1$ times, the corrected degrees are $0+\\frac12$ and $1-\\frac12$.",
     "lean": {
      "name": "Coulomb.sinh_factor",
      "says": "For every complex number $Z$, $1-e^{-Z}=e^{-Z/2}\\cdot2\\sinh(Z/2)$.",
-     "differs": "This is the identity of the text. For $Z=\\log y_i-\\log y_j$ the factor $e^{-Z/2}$ is $y_i^{-1/2}y_j^{1/2}$. Collecting these powers to form $f_i^{e_i/2}$ is not in Lean."
+     "differs": "This is the identity of the text. Collecting the factors $e^{-Z/2}$ to form the powers $f_i^{e_i/2}$ is not in Lean."
     }
    },
    {
-    "lead": "One factor for each rule.",
-    "words": "symmetric in the ends of an arrow",
-    "text": "Each factor on the right gives one rule. The factor $u^{-1}$ turns once for each dot. When the strands of two points cross, $\\operatorname{Im}Z$ for the difference $Z$ of their logarithms passes a multiple of $2\\pi$, so $s(Z)$ changes its half plane. By <a class=\"ref\" href=\"#/6-9\">Lemma 6.0b</a> this is half a counterclockwise turn. The order of the points does not matter, since $s(-Z)=-s(Z)$. So arrows and red points give $\\frac12$, and $s(Z)^{-2}$ gives $-1$.",
+    "lead": "One factor for each pair of points.",
+    "words": "symmetric in the ends of arrows",
+    "text": "Each pair of interacting points has one factor $s(Z)$, which vanishes where the points meet and only changes its sign when they are exchanged. By <a class=\"ref\" href=\"#/6-9\">Lemma 6.0b</a> it makes half a turn at each crossing. So the exponent $1$ gives $\\frac12$ for arrows and red points, and the exponent $-2$ gives $-1$ for equal labels.",
     "lean": {
      "name": "Coulomb.sinh_pair",
      "says": "For every complex number $Z$, $(1-e^Z)(1-e^{-Z})=-(2\\sinh(Z/2))^2$.",
-     "differs": "This gives the factor $s(Z)^{-2}$ for two black points of one vertex. Their exponential factors cancel, so such pairs do not contribute to $e_i$."
+     "differs": "This gives the factor $s(Z)^{-2}$ for equal labels. The exponential factors cancel, so these pairs do not occur in $e_i$."
     },
     "originalWords": {
      "o6-5": "rule 1 comes from the factor"
@@ -463,15 +477,23 @@
   ],
   "rows": [
    {
-    "q": "Why does the exponent $e_i$ count red points and arrows at $i$?",
-    "html": "The number $-e_i/2$ is the power of each coordinate $y_{i,\\alpha}$ that is split off in the calculation. A factor $1-y^\\prime/y$ is $s(\\log y-\\log y^\\prime)$ times $y^{-1/2}(y^\\prime)^{1/2}$. So $y_{i,\\alpha}$ gets the power $-\\frac12$ from each red point of $i$ and from each black point at the tail of an arrow into $i$. It gets $+\\frac12$ from each black point at the head of an arrow out of $i$. The factor $f_i^{e_i/2}$ on the left cancels these powers."
+    "q": "Why does $e_i$ count red points of $i$ and black points across arrows?",
+    "html": "These points determine the power of $y_{i,\\alpha}$ that the identity splits off as part of $e^{-Z/2}$. A red point of $i$, or a black point at the tail of an arrow into $i$, gives $y_{i,\\alpha}^{-1/2}$. A black point at the head of an arrow out of $i$ gives $y_{i,\\alpha}^{1/2}$, because $Y_{i,\\alpha}$ is subtracted in $Z$. The exponents add up to $-e_i/2$, and $f_i^{e_i/2}$ cancels this power."
+   },
+   {
+    "q": "In what sense is (22b) an equation, if logarithms and square roots have several values?",
+    "html": "It is an equation along paths. If values are chosen at the start, both sides continue along every path over $T_O$ with a constant quotient. So their arguments change by the same amount, and the degree uses only these changes."
+   },
+   {
+    "q": "Does the $q$-degree change when an arrow of $\\Gamma$ is reversed?",
+    "html": "No. In the factors of (22b) for this arrow $Z$ is replaced by $-Z$, and $s(-Z)=-s(Z)$. So the right side, as a function of the $u$ and $y$, changes only by a constant factor, which does not affect turns. On the left side the change of the numbers $e_i$ compensates that of $f_0$."
    }
   ],
   "symbols": [
    {
     "symbol": "f_0",
     "id": "6-2",
-    "meaning": "The product of all $x_{i,\\alpha}$, a function without zeros on the Coulomb branch. Up to a correction it gives the grading by $q$."
+    "meaning": "The product of all $x_{i,\\alpha}$, a function without zeros on the Coulomb branch."
    },
    {
     "symbol": "f_i",
@@ -481,12 +503,12 @@
    {
     "symbol": "e_i",
     "id": "6-6",
-    "meaning": "The number of red points of $i$ and black points at tails of arrows into $i$, minus black points at heads of arrows out of $i$."
+    "meaning": "Red points of $i$ plus black points at tails of incoming arrows, minus black points at heads of outgoing arrows."
    },
    {
     "symbol": "s(Z)",
     "id": "6-6",
-    "meaning": "The function $2\\sinh(Z/2)$ of a difference $Z$ of two logarithms. It is zero where the two points coincide."
+    "meaning": "The function $2\\sinh(Z/2)$. It is zero exactly where $Z$ is a multiple of $2\\pi\\sqrt{-1}$."
    },
    {
     "symbol": "Y",
@@ -494,9 +516,24 @@
     "meaning": "The logarithm of a coordinate $y$. It is defined up to multiples of $2\\pi\\sqrt{-1}$."
    },
    {
+    "symbol": "Z",
+    "id": "6-6",
+    "meaning": "The difference of the logarithms of the positions of two points that interact. One may be red."
+   },
+   {
     "symbol": "u_{i,\\alpha}",
     "id": "1.1.1-5",
     "meaning": "The coordinate on the fibre of the Coulomb branch that belongs to black point number $\\alpha$ of vertex $i$."
+   },
+   {
+    "symbol": "a_{i,\\beta}",
+    "id": "1.1.1-2",
+    "meaning": "The position in $\\C^*$ of red point number $\\beta$ of vertex $i$."
+   },
+   {
+    "symbol": "a",
+    "id": "1.1.1-2",
+    "meaning": "The position in $\\C^*$ of a red point."
    },
    {
     "symbol": "m_i",
@@ -514,19 +551,14 @@
     "meaning": "The strand without dots that goes once around the cylinder, in the positive or negative direction."
    },
    {
-    "symbol": "Z",
-    "id": "6-6",
-    "meaning": "The difference $\\log y-\\log y^\\prime$ for two points that interact. One of them may be a red point."
-   },
-   {
-    "symbol": "a",
-    "id": "1.1.1-2",
-    "meaning": "The nonzero complex number whose argument is the red point."
-   },
-   {
     "symbol": "\\delta",
     "id": "1-7",
     "meaning": "The vertical strand with one dot."
+   },
+   {
+    "symbol": "T_O",
+    "id": "1.1.1-2",
+    "meaning": "The positions in which no black point meets a point that it interacts with."
    }
   ],
   "uses": [
@@ -548,62 +580,57 @@
   "topic": "gradings",
   "points": [
    {
-    "lead": "Why the factor stays in a half plane.",
-    "words": "$\\operatorname{Im}Z\\notin2\\pi\\Z$ is constant",
-    "text": "The imaginary part of $s(Z)$ is $2\\cosh(\\frac12\\operatorname{Re}Z)\\sin(\\frac12\\operatorname{Im}Z)$. Here $\\operatorname{Im}Z$ is the difference of the angles of two points of $c$ or of a black and a red point. These points are distinct, so $\\operatorname{Im}Z$ is no multiple of $2\\pi$, and the sine is not zero. So the imaginary part of $s(Z)$ keeps its sign while the radii vary, and $\\kappa(Z)$ stays between $-\\frac\\pi2$ and $\\frac\\pi2$.",
+    "lead": "No choice of a branch for $\\kappa$.",
+    "words": "because $\\operatorname{Im}Z\\notin2\\pi\\Z$",
+    "text": "On one Lagrangian $s(Z)$ stays in the upper or in the lower half plane, so $\\kappa(Z)$ needs no choice of a branch. The imaginary part of $s(Z)$ is $2\\cosh(\\frac12\\operatorname{Re}Z)\\sin(\\frac12\\operatorname{Im}Z)$. Here the sine is a nonzero constant, because $\\operatorname{Im}Z$ is the difference of the fixed angles of two distinct points, one of which may be red.",
     "lean": {
      "name": "Coulomb.endpointAngle",
      "says": "For $s=2\\sinh(Z/2)$, the number $\\arg s-\\frac\\pi2$ if $s$ has a positive imaginary part, and $\\arg s+\\frac\\pi2$ otherwise.",
-     "differs": "This is the angle $\\kappa(Z)$ of the text. Lean defines it for every complex number $Z$. The text uses it where the imaginary part of $s$ is not zero."
+     "differs": "This is $\\kappa(Z)$ where the imaginary part of $s$ is not zero, the only case in the text."
     }
    },
    {
     "lead": "Why half-integers occur.",
-    "words": "We subtract these angles",
-    "text": "After subtracting $\\kappa(Z)$, the argument of each factor $s(Z)$ on $\\mathcal T_c$ is $\\frac\\pi2$ or $-\\frac\\pi2$, and the sign depends on $c$. So along a path between two Lagrangians the corrected argument changes by a multiple of $\\pi$, that is, by half turns. For example, a strand that crosses one red strand of its label has $q$-degree $\\frac12$. Factors for equal labels have the exponent $-2$ and give whole turns.",
+    "words": "we subtract the variation of the argument",
+    "text": "After the subtraction the $q$-degree takes values in $\\frac12\\Z$. On $\\mathcal T_c$ the corrected argument of $s(Z)$ is $\\frac\\pi2$ or $-\\frac\\pi2$ up to full turns, and the sign depends on $c$. So along a path between two Lagrangians it changes by a multiple of $\\pi$, which is a number of half turns.",
     "lean": {
      "name": "Coulomb.correctedDegree_half_integral",
-     "says": "If the change of argument along a path, corrected by the chosen arguments at its two ends, is $\\pi m$ with an integer $m$, then twice the degree is $m$.",
-     "differs": "This is only the division by $2\\pi$ at the end of the argument. That the corrected change is a multiple of $\\pi$ is a hypothesis in Lean. The text obtains it from the factors $s(Z)$."
+     "says": "If the change of an argument, corrected at both ends of the path, is $\\pi m$ with an integer $m$, then twice the degree is $m$.",
+     "differs": "That the corrected change is a multiple of $\\pi$ is a hypothesis in Lean."
     }
    }
   ],
-  "rows": [
-   {
-    "q": "Where is it used that the ends of a path may move?",
-    "html": "It is used in the <a class=\"ref\" href=\"#/6-12\">proof of Lemma 6.0b</a>, which computes how far a factor $s(Z)$ turns along $\\gamma_p$. There the ends are moved so that the two points whose logarithms have the difference $Z$ are at equal radii while the curves are wrapped and unwrapped. Then $\\kappa(Z)=0$ at both ends, and $\\operatorname{Im}Z$ meets no multiple of $2\\pi$ during these two parts. So $s(Z)$ can change its half plane only on the part of $\\gamma_p$ that runs along the wrapped curves to $p$ and back."
-   }
-  ],
+  "rows": [],
   "symbols": [
    {
     "symbol": "\\kappa(Z)",
     "id": "6-7",
-    "meaning": "The angle from the imaginary axis to $s(Z)$, measured in the half plane that contains $s(Z)$."
+    "meaning": "The angle from the imaginary axis to $s(Z)$, in the half plane that contains $s(Z)$."
    },
    {
     "symbol": "s(Z)",
     "id": "6-6",
-    "meaning": "The function $2\\sinh(Z/2)$ of a difference $Z$ of two logarithms. It is zero where the two points coincide."
+    "meaning": "The function $2\\sinh(Z/2)$. It is zero exactly where $Z$ is a multiple of $2\\pi\\sqrt{-1}$."
    },
    {
-    "symbol": "\\gamma_p",
-    "id": "6-1",
-    "meaning": "The path from $\\mathcal T_{c_1}$ along its isotopy to $p$, and from $p$ back along the isotopy of $\\mathcal T_{c_2}$ to $\\mathcal T_{c_2}$."
+    "symbol": "Z",
+    "id": "6-6",
+    "meaning": "The difference of the logarithms of the positions of two points that interact. One may be red."
    },
    {
     "symbol": "\\mathcal T_c",
     "id": "1.2-1",
-    "meaning": "The Lagrangian of the configuration $c$: a product of rays, with each $y$ at the angle of its black point and each $u$ positive."
+    "meaning": "The Lagrangian of the configuration $c$: each $y$ on the ray of its black point, each $u$ positive."
+   },
+   {
+    "symbol": "\\gamma_p",
+    "id": "6-1",
+    "meaning": "The path from $\\mathcal T_{c_1}$ along its isotopy to $p$, and back along the isotopy of $\\mathcal T_{c_2}$ to $\\mathcal T_{c_2}$."
    },
    {
     "symbol": "q",
     "id": "6-5",
     "meaning": "The grading in which a dot has degree $1$ and a crossing of equal labels degree $-1$."
-   },
-   {
-    "symbol": "Z",
-    "id": "6-6",
-    "meaning": "The difference $\\log y-\\log y^\\prime$ for two points that interact. One of them may be a red point."
    },
    {
     "symbol": "p",
@@ -622,47 +649,32 @@
   "topic": "gradings",
   "points": [
    {
-    "lead": "The correction at the ends.",
+    "lead": "End terms of the $q$-degree.",
     "words": "runs over the factors $s(Z)^{n_Z}$",
-    "text": "The first two terms of $\\deg_q$ are the change of the argument of the left side of (22b). On $\\mathcal T_c$ this argument varies only through the factors $s(Z)^{n_Z}$, and $A_c$ is the sum of their variable parts $n_Z\\kappa(Z)$. The formula subtracts $A_{c'}$ at the end of the path and adds $A_c$ at the start. So the degree does not depend on where in the two Lagrangians the path begins and ends.",
+    "text": "The degree does not depend on where in the two Lagrangians the path begins and ends. By (22b) the first two terms of $\\deg_q$ are the change of the argument of $\\prod u_{i,\\alpha}^{-1}\\prod s(Z)^{n_Z}$. On $\\mathcal T_c$ only the factors $s(Z)$ turn, and $A_c$ is the sum of their variations, so the end terms remove them.",
     "lean": {
      "name": "Coulomb.qPathDegree",
-     "says": "The change of $\\arg f_0$, plus half the sum of $e_i$ times the changes of $\\arg f_i$, minus $A_{c'}$ at the end, plus $A_c$ at the start, divided by $2\\pi$.",
-     "differs": "This is the formula of the text. The changes of argument are inputs in Lean, and an end is given by the logarithms of the radii of its positions."
+     "says": "The number $\\deg_q$ of the definition, for given changes of $\\arg f_0$ and $\\arg f_i$ along the path.",
+     "differs": "The changes of argument are inputs in Lean. An end of the path is given by the logarithms of the absolute values of its positions."
     }
    },
    {
     "lead": "Angles measured from $\\theta_0$.",
     "words": "the change along $\\gamma$",
-    "text": "On $\\mathcal T_c$ the argument of $f_i$ is the sum of the angles of the black points of vertex $i$. These are taken in $[\\theta_0,\\theta_0+2\\pi)$. A strand that does not pass $\\theta_0$ changes its angle by the difference of the two chosen numbers, so it has degree $0$. At $\\theta_0$ the chosen number jumps by $2\\pi$, while the argument along the path is continuous. So each passage adds $1$ or $-1$, as in rule 6.",
+    "text": "A strand that does not pass $\\theta_0$ has $q_i$-degree $0$, also if it ends at another angle. For example, if it goes from $\\theta$ to $\\theta'$ in $(\\theta_0,\\theta_0+2\\pi)$, its argument changes by $\\theta'-\\theta$, and the end terms $B$ subtract the same difference.",
     "lean": {
      "name": "Coulomb.vertexPathDegree",
-     "says": "The change of $\\arg f_i$, minus the sum of the angles of the black points of vertex $i$ at the end, plus this sum at the start, divided by $2\\pi$. All angles are taken in $[\\theta_0,\\theta_0+2\\pi)$.",
-     "differs": "This is the formula of the text. The change of argument is an input, and Lean allows every angle $\\theta_0$."
+     "says": "The number $\\deg_{q_i}$ of the definition, for a given change of $\\arg f_i$ along the path.",
+     "differs": "The change of argument is an input in Lean, and $\\theta_0$ may also be the angle of a red point."
     }
    }
   ],
   "rows": [],
   "symbols": [
    {
-    "symbol": "s(Z)",
-    "id": "6-6",
-    "meaning": "The function $2\\sinh(Z/2)$ of a difference $Z$ of two logarithms. It is zero where the two points coincide."
-   },
-   {
-    "symbol": "Z",
-    "id": "6-6",
-    "meaning": "The difference $\\log y-\\log y^\\prime$ for two points that interact. One may be a red point. It is not the variety of Section 5.5."
-   },
-   {
-    "symbol": "\\kappa(Z)",
-    "id": "6-7",
-    "meaning": "The angle from the imaginary axis to $s(Z)$, measured in the half plane that contains $s(Z)$."
-   },
-   {
-    "symbol": "n_Z",
-    "id": "6-8",
-    "meaning": "The exponent of $s(Z)$ in (22b): $1$ for an arrow or a red point, $-2$ for two black points of one vertex."
+    "symbol": "\\mathcal T_c",
+    "id": "1.2-1",
+    "meaning": "The Lagrangian of the configuration $c$: each $y$ on the ray of its black point, each $u$ positive."
    },
    {
     "symbol": "A_c",
@@ -677,12 +689,12 @@
    {
     "symbol": "e_i",
     "id": "6-6",
-    "meaning": "The number of red points of $i$ and black points at tails of arrows into $i$, minus black points at heads of arrows out of $i$."
+    "meaning": "Red points of $i$ plus black points at tails of incoming arrows, minus black points at heads of outgoing arrows."
    },
    {
     "symbol": "f_0",
     "id": "6-2",
-    "meaning": "The product of all $x_{i,\\alpha}$, a function without zeros on the Coulomb branch. Up to a correction it gives the grading by $q$."
+    "meaning": "The product of all $x_{i,\\alpha}$, a function without zeros on the Coulomb branch."
    },
    {
     "symbol": "f_i",
@@ -690,19 +702,44 @@
     "meaning": "The product of the positions $y_{i,\\alpha}$ of the black points of vertex $i$."
    },
    {
-    "symbol": "\\theta_0",
-    "id": "6-5",
-    "meaning": "A fixed angle that is no red point. The turns of strands are counted by their passages through it."
+    "symbol": "\\Delta_\\gamma",
+    "id": "6-8",
+    "meaning": "The change along the path $\\gamma$."
    },
    {
-    "symbol": "\\mathcal T_c",
-    "id": "1.2-1",
-    "meaning": "The Lagrangian of the configuration $c$: a product of rays, with each $y$ at the angle of its black point and each $u$ positive."
+    "symbol": "n_Z",
+    "id": "6-8",
+    "meaning": "The exponent of $s(Z)$ in (22b): $1$ for an arrow or a red point, $-2$ for equal labels."
+   },
+   {
+    "symbol": "s(Z)",
+    "id": "6-6",
+    "meaning": "The function $2\\sinh(Z/2)$. It is zero exactly where $Z$ is a multiple of $2\\pi\\sqrt{-1}$."
+   },
+   {
+    "symbol": "Z",
+    "id": "6-6",
+    "meaning": "The difference of the logarithms of the positions of two points that interact. One may be red."
+   },
+   {
+    "symbol": "\\kappa(Z)",
+    "id": "6-7",
+    "meaning": "The angle from the imaginary axis to $s(Z)$, in the half plane that contains $s(Z)$."
    },
    {
     "symbol": "\\theta_{i,\\alpha}",
     "id": "6-8",
     "meaning": "The angle of black point number $\\alpha$ of vertex $i$ in $c$, taken in $[\\theta_0,\\theta_0+2\\pi)$."
+   },
+   {
+    "symbol": "\\theta_0",
+    "id": "6-5",
+    "meaning": "A fixed angle that is no red point. Turns of strands are counted by their passages through it."
+   },
+   {
+    "symbol": "u_{i,\\alpha}",
+    "id": "1.1.1-5",
+    "meaning": "The coordinate on the fibre of the Coulomb branch that belongs to black point number $\\alpha$ of vertex $i$."
    }
   ],
   "uses": [
@@ -728,28 +765,43 @@
   "topic": "gradings",
   "points": [
    {
-    "lead": "Each crossing adds $+\\pi$ to the argument.",
+    "lead": "Half a turn for each crossing.",
     "words": "$\\Delta_{\\gamma_p}\\arg s(Z)-\\kappa(Z(\\gamma_p(1)))+\\kappa(Z(\\gamma_p(0)))=\\pi m .$",
-    "text": "The zeros of $s$ are the points $2\\pi\\sqrt{-1}\\,l$ with $l\\in\\Z$. At a crossing $Z$ passes beside one of these zeros, going up or down. By the order of the wrapped Lagrangians, it passes on the right when it goes up, and on the left when it goes down, as the <a class=\"ref\" href=\"#/6-11\">proof</a> shows. Both motions are half a turn counterclockwise around the zero, so each crossing adds $\\pi$.",
+    "text": "At each crossing $s(Z)$ makes half a turn counterclockwise, whether $\\operatorname{Im}Z$ increases or decreases. Where the strands cross, $Z$ passes beside one of the zeros $2\\pi\\sqrt{-1}\\,l$ of $s$. By the <a class=\"ref\" href=\"#/6-11\">proof</a> it goes up on the right of the zero or down on its left, and both motions are counterclockwise.",
     "lean": {
      "name": "Coulomb.FactorTurns",
-     "says": "Let $\\mathcal T^w_{c_1}>\\mathcal T^w_{c_2}$. For two black strands with equal labels or labels joined by an arrow, or a black and a red strand of one vertex, the argument of $2\\sinh(Z/2)$ changes by $\\pi m$ after the change of $\\kappa$ is subtracted.",
-     "differs": "This is the lemma for one choice of isotopies, in which the angles move linearly from $\\mathcal T_c$ to the wrapped version. The text allows every isotopy of Section 5.3. In both, the ends of the path may have any radii."
+     "says": "The formula of the lemma, for two black strands with equal labels or labels joined by an arrow, and for a black and a red strand with the same label.",
+     "differs": "Lean uses isotopies in which the angles move linearly. The text allows every isotopy of Section 5.3."
     }
    },
    {
-    "lead": "The strands of one factor.",
+    "lead": "One black and one red strand.",
     "words": "the strands compared in a factor $s(Z)$",
-    "text": "Each factor $s(Z)$ of (22b) belongs to two points that interact: two black points of one vertex, two black points joined by an arrow, or a black and a red point of one vertex. Here $Z$ is the difference of the logarithms of their positions. The strands of the two points cross where $\\operatorname{Im}Z$ is a multiple of $2\\pi$. Strands that do not interact have no factor, so their crossings have degree $0$, as in rule 5."
+    "text": "Let $a>0$, and let the black strand go from $-t$ to $t$ with $0\\lt t\\lt\\pi$, so $m=1$. If $|y|=a$ at both ends, $s(Z)$ goes from the negative to the positive imaginary axis. The order of the Lagrangians gives $|y|>a$ at $p$ (<a class=\"ref\" href=\"#/6-11\">proof</a>), so $s(Z)$ passes through the right half plane and turns by $\\pi$."
    }
   ],
   "rows": [
    {
     "q": "How can two strands of a taut diagram cross more than once?",
-    "html": "They can cross again after a turn around the cylinder. A black strand that goes twice around the cylinder crosses a red strand twice, and no bigon is formed. On the universal cover the red strand has one lift for each turn, and the black strand crosses two different lifts once each. All these crossings have the same direction, so the number $m$ counts them without cancellation."
+    "html": "They can cross again after a turn around the cylinder. A black strand that goes around twice crosses a red strand twice without a bigon, because on the universal cover it crosses two different lifts of the red strand. All these crossings have the same direction, so $m$ counts them without cancellation."
    }
   ],
   "symbols": [
+   {
+    "symbol": "\\mathcal T^w_{c_1}>\\mathcal T^w_{c_2}",
+    "id": "5.3-3",
+    "meaning": "The first Lagrangian is wrapped further than the second."
+   },
+   {
+    "symbol": "p",
+    "id": "6-1",
+    "meaning": "An intersection point of the two wrapped Lagrangians."
+   },
+   {
+    "symbol": "\\gamma_p",
+    "id": "6-1",
+    "meaning": "The path from $\\mathcal T_{c_1}$ along its isotopy to $p$, and back along the isotopy of $\\mathcal T_{c_2}$ to $\\mathcal T_{c_2}$."
+   },
    {
     "symbol": "s(Z)",
     "id": "6-6",
@@ -758,32 +810,32 @@
    {
     "symbol": "Z",
     "id": "6-6",
-    "meaning": "The difference of the logarithms of the positions of the two strands, as complex numbers."
+    "meaning": "The difference of the logarithms of the positions of two points that interact. One may be red."
    },
    {
-    "symbol": "\\kappa",
+    "symbol": "\\kappa(Z)",
     "id": "6-7",
-    "meaning": "The signed angle from the imaginary half-axis in the same half plane, upper or lower, to $s(Z)$. It is $0$ if $\\operatorname{Re}Z=0$."
-   },
-   {
-    "symbol": "\\gamma_p",
-    "id": "6-1",
-    "meaning": "The path from $\\mathcal T_{c_1}$ along its isotopy to $p$, and from $p$ back along the isotopy of $\\mathcal T_{c_2}$ to $\\mathcal T_{c_2}$."
+    "meaning": "The angle from the imaginary axis to $s(Z)$, in the half plane that contains $s(Z)$."
    },
    {
     "symbol": "D(p)",
     "id": "5.3-12",
-    "meaning": "The strand diagram of the intersection point $p$: turns are read in the cylinders of $y$, weights in those of $u$."
+    "meaning": "The diagram of the intersection point $p$. The turns of $y$ give the strands, those of $u$ the weights."
    },
    {
     "symbol": "m",
     "id": "6-9",
-    "meaning": "The number of crossings of the two strands in the taut diagram, for both directions counted as positive."
+    "meaning": "The number of crossings of the two strands in the taut diagram, in either direction."
    },
    {
-    "symbol": "p",
-    "id": "6-1",
-    "meaning": "An intersection point of the two wrapped Lagrangians."
+    "symbol": "a",
+    "id": "1.1.1-2",
+    "meaning": "The position in $\\C^*$ of a red point."
+   },
+   {
+    "symbol": "l",
+    "id": "6-10",
+    "meaning": "The number of a zero $2\\pi\\sqrt{-1}\\,l$ of $s$, and of the interval $(2\\pi l,2\\pi l+2\\pi)$ that begins there."
    }
   ],
   "uses": [
@@ -805,37 +857,32 @@
   "topic": "gradings",
   "points": [
    {
-    "lead": "Why $\\operatorname{Im}Z$ stays between two multiples.",
+    "lead": "One integer $k$ for the isotopy.",
     "words": "avoids the simple zeros",
-    "text": "Where $\\operatorname{Re}Z=0$, the two points have the same absolute value. If $\\operatorname{Im}Z$ were a multiple of $2\\pi$ there, the two points would coincide. This is excluded, because a factor $s(Z)$ belongs to two points that interact, and over $T_O$ such points never meet. Here $\\operatorname{Im}Z$ is a continuous function of the common radius and the time, which vary in a connected set. So it cannot pass from one interval to another.",
+    "text": "One $k$ serves the whole isotopy, because the points with $\\operatorname{Re}Z=0$ form a connected set. Each curve is a graph over $\\log|\\cdot|$, so a point is given by the time and the logarithms of its radii, which satisfy one linear equation. On this set $\\operatorname{Im}Z$ is continuous and avoids $2\\pi\\Z$, so it stays in one interval.",
     "lean": {
      "name": "Coulomb.sameSide_on_connected",
-     "says": "A continuous real function on a connected set that never takes a value in $2\\pi\\Z$ has all its values between the same two neighbouring multiples of $2\\pi$.",
-     "differs": "This is the general fact behind the passage, with $\\operatorname{Im}Z$ as the function. That $\\operatorname{Im}Z$ avoids the multiples of $2\\pi$ is a hypothesis in Lean. In the text it follows from the definition of wrapped versions."
+     "says": "A continuous real function on a connected set that takes no value in $2\\pi\\Z$ has all its values between the same two neighbouring multiples of $2\\pi$.",
+     "differs": "Lean assumes that the function avoids these multiples. In the text this follows from <a class=\"ref\" href=\"#/5.3-2\">Definition 5.9a</a>."
     }
    },
    {
     "lead": "Crossings counted by intervals.",
     "words": "$m=|k'-k|$",
-    "text": "Two strands cross where their angles agree modulo $2\\pi$, that is, where $\\operatorname{Im}Z$ is a multiple of $2\\pi$. Along straight strands $\\operatorname{Im}Z$ is a linear function of the height. It starts in the interval with number $k$ and ends in the interval with number $k'$. So it passes each multiple of $2\\pi$ between the two intervals once, and there are $|k'-k|$ of them.",
+    "text": "The number $|k'-k|$ counts the crossings of the two strands in the taut diagram. The difference $\\operatorname{Im}Z$ of their angles starts in interval $k$ on $\\mathcal T_{c_1}$ and ends in interval $k'$ on $\\mathcal T_{c_2}$. Along straight strands it is linear in the height, so it passes each multiple of $2\\pi$ in between once.",
     "lean": {
      "name": "Coulomb.Diag.cross",
-     "says": "The number of crossings of two black strands is the number of multiples of $2\\pi$ that separate the difference of their arguments at the bottom from the difference at the top.",
-     "differs": "Lean takes this number as the definition of the crossings, and the text derives it from straight strands. `Coulomb.Diag.crossRed` is the same for a black and a red strand. The isotopies of the passage do not occur in this definition."
+     "says": "The number of crossings of two black strands is the number of multiples of $2\\pi$ between the difference of their angles at the bottom and that at the top.",
+     "differs": "Lean takes this number as the definition, and the text derives it from straight strands. For a red strand it is `Coulomb.Diag.crossRed`."
     }
    }
   ],
   "rows": [],
   "symbols": [
    {
-    "symbol": "s(Z)",
+    "symbol": "Z",
     "id": "6-6",
-    "meaning": "The function $2\\sinh(Z/2)$. It is zero exactly where $Z$ is a multiple of $2\\pi\\sqrt{-1}$."
-   },
-   {
-    "symbol": "\\gamma_p",
-    "id": "6-1",
-    "meaning": "The path from $\\mathcal T_{c_1}$ along its isotopy to $p$, and from $p$ back along the isotopy of $\\mathcal T_{c_2}$ to $\\mathcal T_{c_2}$."
+    "meaning": "The difference of the logarithms of the positions of two points that interact. One may be red."
    },
    {
     "symbol": "Y_a",
@@ -843,9 +890,9 @@
     "meaning": "The logarithm of the position of strand $a$ along the path. It is constant if $a$ is red."
    },
    {
-    "symbol": "k,k'",
-    "id": "6-10",
-    "meaning": "The numbers of the intervals of length $2\\pi$ that contain $\\operatorname{Im}Z$ on the first and on the second isotopy."
+    "symbol": "s(Z)",
+    "id": "6-6",
+    "meaning": "The function $2\\sinh(Z/2)$. It is zero exactly where $Z$ is a multiple of $2\\pi\\sqrt{-1}$."
    },
    {
     "symbol": "T_O",
@@ -853,9 +900,29 @@
     "meaning": "The positions in which no black point meets a point that it interacts with."
    },
    {
+    "symbol": "k,k'",
+    "id": "6-10",
+    "meaning": "The numbers of the intervals of length $2\\pi$ that contain $\\operatorname{Im}Z$ on the first and second isotopy."
+   },
+   {
+    "symbol": "l",
+    "id": "6-10",
+    "meaning": "The number of a zero $2\\pi\\sqrt{-1}\\,l$ of $s$, and of the interval $(2\\pi l,2\\pi l+2\\pi)$ that begins there."
+   },
+   {
     "symbol": "m",
     "id": "6-9",
-    "meaning": "The number of crossings of the two strands in the taut diagram, for both directions counted as positive."
+    "meaning": "The number of crossings of the two strands in the taut diagram, in either direction."
+   },
+   {
+    "symbol": "\\gamma_p",
+    "id": "6-1",
+    "meaning": "The path from $\\mathcal T_{c_1}$ along its isotopy to $p$, and back along the isotopy of $\\mathcal T_{c_2}$ to $\\mathcal T_{c_2}$."
+   },
+   {
+    "symbol": "p",
+    "id": "6-1",
+    "meaning": "An intersection point of the two wrapped Lagrangians."
    }
   ],
   "uses": [
@@ -869,57 +936,67 @@
   "topic": "gradings",
   "points": [
    {
-    "lead": "Comparison at the radius of strand $a$.",
+    "lead": "Comparison at the radius $\\rho_a$.",
     "words": "where the curves of $a$ meet",
-    "text": "Let $g_a,g_b$ be the lifted arguments on the curves of $a$ and $b$ in $\\mathcal T^w_{c_1}$, and $g'_a,g'_b$ those in $\\mathcal T^w_{c_2}$. For a red strand $a$ let $g_a=g'_a=\\operatorname{Im}Y_a$. At the radius $\\rho_a$ the difference $g_b-g_a$ lies in the interval number $k$, and $g'_b-g'_a$ lies in the interval number $k'>k$. So $g_b-g_a\\lt g'_b-g'_a$. The curves of $a$ meet there, so $g_a=g'_a$, and $g_b\\lt g'_b$ remains.",
+    "text": "The inequality $k'>k$ says that at $\\rho_a$ the angle of $b$ minus that of $a$ is larger on $\\mathcal T^w_{c_2}$ than on $\\mathcal T^w_{c_1}$. The curves of $a$ meet there, so the angle of $a$ is the same on both, and that of $b$ alone is larger on $\\mathcal T^w_{c_2}$. For a red $a$ the angle is constant, and $\\rho_a=\\operatorname{Re}Y_a$.",
     "lean": {
      "name": "Coulomb.MeetsAt",
-     "says": "At an intersection point of two wrapped Lagrangians, the arguments of $y$ on the two curves of a strand differ by $2\\pi$ times its number of turns, and those of $u$ by $-2\\pi$ times its weight.",
-     "differs": "This is the equality $g_a=g'_a$, up to full turns. In the proof the lifts pass through $p$, so the angles are equal there. Lean keeps the angles as they come from the wrapping, and the multiple of $2\\pi$ stays in the formula."
+     "says": "At an intersection point of two wrapped Lagrangians, the angles of $y$ on the two curves of a strand differ by $2\\pi$ times its number of turns, those of $u$ by $-2\\pi$ times its weight.",
+     "differs": "The text follows the angles continuously through $p$, so they are equal there. Lean keeps the multiple of $2\\pi$."
     }
    },
    {
-    "lead": "The curves of strand $b$ meet once.",
-    "words": "only to the left of $\\rho_b$",
-    "text": "The order of the wrapped Lagrangians says that $g_b-g'_b$ has positive derivative wherever it is zero. So it has at most one zero, where it passes from negative to positive. The curves of $b$ meet at $p$, so this zero is $\\rho_b$. Since $g_b-g'_b$ is negative at $\\rho_a$, the radius $\\rho_a$ lies below $\\rho_b$.",
+    "lead": "The curves of $b$ cross once.",
+    "words": "the curves of $b$ meet only at $\\rho_b$",
+    "text": "The lifted curves of $b$ meet only once, because the angle on $\\mathcal T^w_{c_1}$ minus the angle on $\\mathcal T^w_{c_2}$ increases wherever it is zero. So this difference is negative for radii below $\\rho_b$ and positive above. The <a class=\"ref\" href=\"#/5.2-6\">proof of Lemma 5.3</a> uses the same fact for the curves in one cylinder.",
     "lean": {
      "name": "Coulomb.lifted_radius_sign",
-     "says": "Let $g(\\rho_b)=g'(\\rho_b)+2\\pi n$, and let $g$ have the larger slope wherever $g-g'$ is a multiple of $2\\pi$. If $g\\lt g'+2\\pi n$ at $\\rho_a$, then $\\rho_b>\\rho_a$. If $g>g'+2\\pi n$ at $\\rho_a$, then $\\rho_b\\lt\\rho_a$.",
-     "differs": "This is the step for strand $b$, in both cases of the passage. Lean starts from the inequality of the angles at $\\rho_a$. How it follows from $k\\lt k'$ is explained only in the text."
+     "says": "Two lifted curves meet at $\\rho_b$, and the first has the larger slope at every meeting. If it has the smaller angle at $\\rho_a$, then $\\rho_a\\lt\\rho_b$, and if the larger, $\\rho_a>\\rho_b$.",
+     "differs": "Lean starts from the inequality of the angles at $\\rho_a$. That it follows from $k\\lt k'$ is shown only in the text."
     }
    }
   ],
   "rows": [
    {
     "q": "Why does the proof need the sign of $\\operatorname{Re}Z$?",
-    "html": "The sign says on which side $Z$ passes the zeros $2\\pi\\sqrt{-1}\\,l$ of $s$. Going up on the right of a zero adds $\\pi$ to $\\arg s(Z)$, while going up on the left would subtract $\\pi$. The numbers $k$ and $k'$ say only how many zeros are passed, and whether $Z$ goes up or down. Together with the sign of $\\operatorname{Re}Z$ at $p$ they determine the change of $\\arg s(Z)$, as the <a class=\"ref\" href=\"#/6-12\">last part of the proof</a> shows."
+    "html": "The sign says on which side $Z$ passes the zeros of $s$. Going up on the right of a zero adds $\\pi$ to $\\arg s(Z)$, while going up on the left subtracts $\\pi$. The numbers $k$ and $k'$ give only the number of zeros and the direction. So without the order of the two wrapped Lagrangians a crossing could also contribute $-\\pi$."
    }
   ],
   "symbols": [
    {
+    "symbol": "\\rho_a,\\rho_b",
+    "id": "6-11",
+    "meaning": "The logarithms of the absolute values of the positions of the strands $a$ and $b$ at $p$."
+   },
+   {
     "symbol": "Z",
+    "id": "6-6",
+    "meaning": "The difference of the logarithms of the positions of two points that interact. One may be red."
+   },
+   {
+    "symbol": "Y_a",
     "id": "6-10",
-    "meaning": "The difference of the logarithms of the positions of the two strands, as complex numbers."
+    "meaning": "The logarithm of the position of strand $a$ along the path. It is constant if $a$ is red."
    },
    {
     "symbol": "k,k'",
     "id": "6-10",
-    "meaning": "The numbers of the intervals of length $2\\pi$ that contain $\\operatorname{Im}Z$ on the first and on the second isotopy."
+    "meaning": "The numbers of the intervals of length $2\\pi$ that contain $\\operatorname{Im}Z$ on the first and second isotopy."
    },
    {
-    "symbol": "g_a,g_b",
-    "id": "6-11",
-    "meaning": "The arguments along the lifted curves of the two strands on the first Lagrangian, as functions of the logarithmic radius."
-   },
-   {
-    "symbol": "g'_a,g'_b",
-    "id": "6-11",
-    "meaning": "The same functions for the second Lagrangian. The prime is not a derivative."
+    "symbol": "\\mathcal T^w_{c_1}>\\mathcal T^w_{c_2}",
+    "id": "5.3-3",
+    "meaning": "The first Lagrangian is wrapped further than the second."
    },
    {
     "symbol": "p",
     "id": "6-1",
     "meaning": "An intersection point of the two wrapped Lagrangians."
+   },
+   {
+    "symbol": "s(Z)",
+    "id": "6-6",
+    "meaning": "The function $2\\sinh(Z/2)$. It is zero exactly where $Z$ is a multiple of $2\\pi\\sqrt{-1}$."
    }
   ],
   "uses": [
@@ -937,30 +1014,25 @@
   "topic": "gradings",
   "points": [
    {
-    "lead": "The change of the argument.",
-    "words": "only the zeros contribute",
-    "text": "Let $\\operatorname{Re}Z\\ge0$ along the path, and write $s(Z)=e^{Z/2}(1-e^{-Z})$. The second factor stays in the right half plane, because $|e^{-Z}|\\le1$ and $e^{-Z}\\ne1$. At $Z=\\sqrt{-1}\\,t$ with $t\\in(2\\pi l,2\\pi l+2\\pi)$ its argument is $\\frac\\pi2+\\pi l-\\frac t2$, and that of $e^{Z/2}$ is $\\frac t2$. The sum $\\frac\\pi2+\\pi l$ depends only on the interval. Along the path $l$ changes from $k$ to $k'$, so $\\arg s(Z)$ changes by $\\pi(k'-k)$.",
+    "lead": "The half-circles checked by a formula.",
+    "words": "Only these change",
+    "text": "Let $\\operatorname{Re}Z\\ge0$. Since $s(Z)=e^{Z/2}(1-e^{-Z})$, $\\arg s(Z)$ is $\\frac12\\operatorname{Im}Z$ plus an angle between $-\\frac\\pi2$ and $\\frac\\pi2$. At $Z=\\sqrt{-1}\\,t$ with $t$ in $(2\\pi l,2\\pi l+2\\pi)$ the sum is $\\frac\\pi2+\\pi l$. So from interval $k$ to interval $k'$ the argument changes by $\\pi(k'-k)$. For $\\operatorname{Re}Z\\le0$ the same formula for $-Z$ gives $\\pi(k-k')$.",
     "lean": {
-     "name": "Coulomb.sinh_factor",
-     "says": "For every complex number $Z$, $1-e^{-Z}=e^{-Z/2}\\cdot2\\sinh(Z/2)$.",
-     "differs": "This is the factorization $s(Z)=e^{Z/2}(1-e^{-Z})$, solved for the second factor. The bound for the argument of $1-e^{-Z}$ and the change of $\\arg s(Z)$ are not part of this statement."
+     "name": "Coulomb.OneFactor",
+     "says": "Let a path of $Z$ between points of the imaginary axis rise with $\\operatorname{Re}Z\\ge0$ or fall with $\\operatorname{Re}Z\\le0$. Then the argument of $2\\sinh(Z/2)$ increases by $\\pi$ for each zero between its ends.",
+     "differs": "Lean assumes the side on which the path runs and that $s(Z)$ has no zero on it."
     }
-   },
-   {
-    "lead": "The other direction.",
-    "words": "together $\\pi m$",
-    "text": "If $\\operatorname{Re}Z\\le0$, the same computation applies to $-Z$, whose real part is not negative. Its imaginary part runs from the interval with number $-k-1$ to the one with number $-k'-1$. So the argument changes by $\\pi(k-k')$, which is not negative because $k'\\le k$. The constant factor $-1$ does not affect the change. Both cases together give $\\pi|k'-k|=\\pi m$."
    },
    {
     "lead": "Ends with equal radii.",
     "words": "we may assume that $\\operatorname{Re}Z=\\kappa(Z)=0$",
-    "text": "The left side of <a class=\"ref\" href=\"#/6-9\">Lemma 6.0b</a> does not change when an end of $\\gamma_p$ moves inside its Lagrangian. So one can choose ends at which the two strands have the same radius, and keep the radii equal along the isotopies. There $Z=\\sqrt{-1}\\,t$ with a real number $t$. Then $s(Z)=2\\sqrt{-1}\\sin(t/2)$ lies on the imaginary axis, and $\\kappa$ is $0$."
+    "text": "The two strands can be given equal radii during both isotopies. The ends of the path may move without changing the left side of <a class=\"ref\" href=\"#/6-9\">Lemma 6.0b</a>, and the radii are free coordinates on each Lagrangian of an isotopy. Then $\\operatorname{Re}Z=0$, so $s(Z)$ lies on the imaginary axis and $\\kappa(Z)=0$."
    }
   ],
   "rows": [
    {
     "q": "Why can $\\operatorname{Re}Z$ keep one sign between the isotopies?",
-    "html": "The logarithms of the radii are free coordinates on each wrapped Lagrangian. At the end of the first isotopy $\\operatorname{Re}Z=0$. From there to $p$ all these logarithms can move linearly, so $\\operatorname{Re}Z$ goes linearly from $0$ to its value at $p$ and keeps one sign. The part of the path from $p$ to the second isotopy is treated in the same way. Each wrapped Lagrangian is contractible, so replacing the path by this one does not change the turning of $s(Z)$."
+    "html": "The logarithms of the radii are free coordinates on each wrapped Lagrangian. So they can move linearly to their values at $p$, and $\\operatorname{Re}Z$ then goes linearly from $0$ to its value at $p$. On the second Lagrangian it returns to $0$ in the same way. The new path is homotopic to the old one, because each wrapped Lagrangian is contractible."
    }
   ],
   "symbols": [
@@ -971,23 +1043,33 @@
    },
    {
     "symbol": "Z",
-    "id": "6-10",
-    "meaning": "The difference of the logarithms of the positions of the two strands, as complex numbers."
+    "id": "6-6",
+    "meaning": "The difference of the logarithms of the positions of two points that interact. One may be red."
+   },
+   {
+    "symbol": "\\kappa(Z)",
+    "id": "6-7",
+    "meaning": "The angle from the imaginary axis to $s(Z)$, in the half plane that contains $s(Z)$."
    },
    {
     "symbol": "k,k'",
     "id": "6-10",
-    "meaning": "The numbers of the intervals of length $2\\pi$ that contain $\\operatorname{Im}Z$ on the first and on the second isotopy."
+    "meaning": "The numbers of the intervals of length $2\\pi$ that contain $\\operatorname{Im}Z$ on the first and second isotopy."
    },
    {
     "symbol": "l",
-    "id": "6-12",
-    "meaning": "The number of the interval $(2\\pi l,2\\pi l+2\\pi)$ that contains $t$."
+    "id": "6-10",
+    "meaning": "The number of a zero $2\\pi\\sqrt{-1}\\,l$ of $s$, and of the interval $(2\\pi l,2\\pi l+2\\pi)$ that begins there."
+   },
+   {
+    "symbol": "m",
+    "id": "6-9",
+    "meaning": "The number of crossings of the two strands in the taut diagram, in either direction."
    },
    {
     "symbol": "\\gamma_p",
     "id": "6-1",
-    "meaning": "The path from $\\mathcal T_{c_1}$ along its isotopy to $p$, and from $p$ back along the isotopy of $\\mathcal T_{c_2}$ to $\\mathcal T_{c_2}$."
+    "meaning": "The path from $\\mathcal T_{c_1}$ along its isotopy to $p$, and back along the isotopy of $\\mathcal T_{c_2}$ to $\\mathcal T_{c_2}$."
    },
    {
     "symbol": "p",
@@ -995,9 +1077,9 @@
     "meaning": "An intersection point of the two wrapped Lagrangians."
    },
    {
-    "symbol": "\\kappa",
-    "id": "6-7",
-    "meaning": "The signed angle from the imaginary half-axis in the same half plane, upper or lower, to $s(Z)$. It is $0$ if $\\operatorname{Re}Z=0$."
+    "symbol": "\\mathcal T_c",
+    "id": "1.2-1",
+    "meaning": "The Lagrangian of the configuration $c$: each $y$ on the ray of its black point, each $u$ positive."
    }
   ],
   "uses": [
@@ -1021,60 +1103,65 @@
    {
     "lead": "Degrees read from the diagram.",
     "words": "the rules give $D(p)$ the degrees",
-    "text": "The degrees of an intersection point are defined by the turning of the functions $f_0$ and $f_i$ along the path $\\gamma_p$. Part 1 says that no path is needed. The $q$-degree is a sum over the dots and crossings of the diagram, and the $q_i$-degree counts the passages of strands labelled $i$ through a fixed angle. So a diagram and its intersection point have the same degrees.",
+    "text": "The degrees of an intersection point can be read from its diagram, without following $f_0$ and the $f_i$ along $\\gamma_p$. For example, a point whose diagram has two dots and one crossing of equal labels has $q$-degree $2-1=1$.",
     "lean": {
      "name": "Coulomb.DiagramPathDegrees",
-     "says": "Let $\\mathcal T^w_{c_1}>\\mathcal T^w_{c_2}$, and let an intersection point have the diagram $D$. Along its path $f_0$ and the $f_i$ have continuous arguments, and the degrees computed from them are those that the rules give to $D$.",
-     "differs": "This is part 1 for isotopies that move the angles linearly, with ends at radius $1$. The text allows all isotopies of Section 5.3. Lean uses twice the $q$-degree, so that all numbers are integers."
+     "says": "Part 1 of the proposition: the degrees computed from the arguments of $f_0$ and the $f_i$ along the path of an intersection point are those of its diagram.",
+     "differs": "Lean uses isotopies in which the angles move linearly, ends at radius $1$, and twice the $q$-degree."
     }
    },
    {
-    "lead": "Restrictions on the output of a product.",
-    "words": "preserve all degrees",
-    "text": "A diagram occurs in a product only if its degrees are the sums of those of the two factors. This excludes many outputs without finding disks. Only crossings of equal labels have negative $q$-degree. So a diagram with at most $n$ such crossings has $q$-degree at least $-n$. Hence a homogeneous combination of such diagrams with smaller $q$-degree is $0$, which Section 8 uses in <a class=\"ref\" href=\"#/8.3-2\">Lemma 8.7a</a>.",
+    "lead": "Vanishing by degree.",
+    "words": "degrees add in products",
+    "text": "A homogeneous combination of diagrams with at most $n$ crossings of equal labels is $0$ if its $q$-degree is less than $-n$. The reason is that only these crossings have negative degree, so each such diagram has $q$-degree at least $-n$. Section 8.3 excludes correction terms in this way (<a class=\"ref\" href=\"#/8.3-2\">Lemma 8.7a</a>).",
     "lean": {
      "name": "Coulomb.TriangleDegrees",
-     "says": "For three wrapped Lagrangians, each wrapped further than the next, and every holomorphic triangle that is transverse to the divisors, the degrees of the output are the sums of the degrees of the two inputs.",
-     "differs": "This is the part of the proposition about products, for one triangle at a time. The part about continuation maps is the separate statement `Coulomb.ContinuationDegrees`."
+     "says": "For a transverse holomorphic triangle between three wrapped Lagrangians, each wrapped further than the next, the degrees of the output are the sums of the degrees of the inputs.",
+     "differs": "This is the statement about products, for one triangle at a time. The statement for continuation maps is `Coulomb.ContinuationDegrees`."
     }
-   },
-   {
-    "lead": "Why $\\hbar$ and $\\eta$ have degree $0$.",
-    "words": "With $\\deg\\hbar=\\deg\\eta=0$",
-    "text": "The factors $\\hbar$ and $\\eta$ count meetings of a disk with the divisors. The functions $f_0$ and $f_i$ have no zeros there, so a meeting does not change degrees. The relations of <a class=\"ref\" href=\"#/1-4\">Figure 1</a> agree. A dot and a crossing of equal labels have total degree $1-1=0$, like the term with $\\hbar$ in relation (f). A double crossing with a red strand has degree $\\frac12+\\frac12$, like the dot in the term with $\\eta$."
    }
   ],
   "rows": [
    {
-    "q": "Why does part 3 contain $\\frac12\\sum_ie_i\\deg_{f_i}$?",
-    "html": "The term cancels a turning of $f_0$ that comes from neither dots nor crossings. In <a class=\"ref\" href=\"#/6-3\">formula (22)</a> each arrow and each red point gives factors of the form $1-e^{-Z}=e^{-Z/2}s(Z)$. The part $e^{-Z/2}$ turns whenever the angles of the two points change, even without a crossing. By <a class=\"ref\" href=\"#/6-6\">formula (22b)</a> multiplication of $f_0$ by all $f_i^{e_i/2}$ cancels these parts. Then only the factors $u^{-1}$, which count dots, and $s(Z)$, which count crossings, remain."
+    "q": "Is there a version of the $q$-grading with integer values?",
+    "html": "Yes, on $\\End(\\mathcal T_c)$. By part 3 the number $\\deg_q-\\frac12\\sum_ie_i\\deg_{q_i}$ is the number of turns of $f_0$, hence an integer. For one black and one red point it gives $v_+$ and $v_-$ the degrees $0$ and $1$, so the two directions are no longer treated alike (<a class=\"ref\" href=\"#/6-6\">Section 6</a>)."
    }
   ],
   "symbols": [
    {
-    "symbol": "\\deg_q",
-    "id": "6-8",
-    "meaning": "The grading in which a dot has degree $1$ and a crossing of equal labels degree $-1$."
+    "symbol": "\\mathcal T^w_{c_1}>\\mathcal T^w_{c_2}",
+    "id": "5.3-3",
+    "meaning": "The first Lagrangian is wrapped further than the second."
    },
    {
-    "symbol": "\\deg_{q_i}",
-    "id": "6-8",
-    "meaning": "The grading by the number of turns of the strands labelled $i$."
-   },
-   {
-    "symbol": "D(p)",
-    "id": "5.3-12",
-    "meaning": "The strand diagram of the intersection point $p$: turns are read in the cylinders of $y$, weights in those of $u$."
+    "symbol": "p",
+    "id": "6-1",
+    "meaning": "An intersection point of the two wrapped Lagrangians."
    },
    {
     "symbol": "\\gamma_p",
     "id": "6-1",
-    "meaning": "The path from $\\mathcal T_{c_1}$ along its isotopy to $p$, and from $p$ back along the isotopy of $\\mathcal T_{c_2}$ to $\\mathcal T_{c_2}$."
+    "meaning": "The path from $\\mathcal T_{c_1}$ along its isotopy to $p$, and back along the isotopy of $\\mathcal T_{c_2}$ to $\\mathcal T_{c_2}$."
+   },
+   {
+    "symbol": "D(p)",
+    "id": "5.3-12",
+    "meaning": "The diagram of the intersection point $p$. The turns of $y$ give the strands, those of $u$ the weights."
+   },
+   {
+    "symbol": "\\deg_q",
+    "id": "6-8",
+    "meaning": "The $q$-degree of a path. A dot has degree $1$ and a crossing of equal labels degree $-1$."
+   },
+   {
+    "symbol": "\\deg_{q_i}",
+    "id": "6-8",
+    "meaning": "The $q_i$-degree of a path, which counts the turns of the strands labelled $i$."
    },
    {
     "symbol": "f_0",
     "id": "6-2",
-    "meaning": "The product of all $x_{i,\\alpha}$, a function without zeros on the Coulomb branch. Up to a correction it gives the grading by $q$."
+    "meaning": "The product of all $x_{i,\\alpha}$, a function without zeros on the Coulomb branch."
    },
    {
     "symbol": "f_i",
@@ -1084,17 +1171,22 @@
    {
     "symbol": "e_i",
     "id": "6-6",
-    "meaning": "An integer for vertex $i$: red points and black points on incoming arrows count $1$, those on outgoing arrows $-1$."
+    "meaning": "Red points of $i$ plus black points at tails of incoming arrows, minus black points at heads of outgoing arrows."
    },
    {
     "symbol": "\\hbar",
-    "id": "1.2-4",
-    "meaning": "The factor for each meeting of a disk with the root divisor."
+    "id": "1-4",
+    "meaning": "The formal parameter of relations (d) to (g). In a product it counts meetings with the root divisor."
    },
    {
     "symbol": "\\eta",
-    "id": "1.2-4",
-    "meaning": "The factor for each meeting of a disk with the matter divisor."
+    "id": "1-4",
+    "meaning": "The formal parameter of relations (b) to (e). In a product it counts meetings with the matter divisor."
+   },
+   {
+    "symbol": "v_\\pm",
+    "id": "1-7",
+    "meaning": "The strand without dots that goes once around the cylinder, in the positive or negative direction."
    }
   ],
   "uses": [
@@ -1116,57 +1208,67 @@
   "topic": "gradings",
   "points": [
    {
-    "lead": "A crossing contributes $\\frac12$ or $-1$.",
-    "words": "the factors contribute",
-    "text": "By Lemma 6.0b the argument of $s(Z)$ changes by $\\pi m$ after the correction at the ends, which is $\\frac m2$ turns. A red point or an arrow gives the factor $s(Z)$, and with it $\\frac12$ for each crossing. For two black points of one vertex both ordered pairs occur in the denominator of $f_0$. Since $s(-Z)=-s(Z)$, they give $-s(Z)^{-2}$, and with it $-1$ for each crossing.",
-    "lean": {
-     "name": "Coulomb.WDiag.twiceQ",
-     "says": "Twice the $q$-degree of a weighted diagram: $2$ for each dot, $-2$ for each crossing of black strands of one vertex, and $1$ for each crossing across an arrow or with a red strand of the same vertex.",
-     "differs": "These are the rules for dots and crossings in the <a class=\"ref\" href=\"#/6-5\">list of degrees</a>, multiplied by $2$ so that all numbers are integers. That they give the turning of $f_0$ is the separate statement `Coulomb.DiagramPathDegrees`."
-    }
+    "lead": "A dot has degree one.",
+    "words": "definition of weights",
+    "text": "The factor $u^{-1}$ turns once counterclockwise for each dot, because the weight $w$ is the number of clockwise turns of $u$ along the path of the strand. At both ends of the path $u$ is positive, so these are whole turns and no end term is needed."
    },
    {
-    "lead": "Passages through a fixed angle.",
-    "words": "After subtraction of the end terms $B$",
-    "text": "The argument of $f_i$ is the sum of the arguments of all strands labelled $i$. Let a strand start at $\\theta$ and end at $\\theta'+2\\pi k$, where $\\theta$ and $\\theta'$ lie in $[\\theta_0,\\theta_0+2\\pi)$. Then $k$ is its number of passages through $\\theta_0$, counted with sign. The degree subtracts the term $B$ of the end configuration and adds that of the start. Their difference is the sum of all $\\theta'-\\theta$, so only the integers $k$ remain.",
+    "lead": "Passages through $\\theta_0$.",
+    "words": "With the end terms $B$",
+    "text": "The end terms leave only the signed number of passages through $\\theta_0$. Let a lifted strand go from $\\theta$ to $\\theta'+2\\pi k$, with $\\theta$ and $\\theta'$ in $[\\theta_0,\\theta_0+2\\pi)$. Its argument changes by $\\theta'-\\theta+2\\pi k$, and the end terms remove $\\theta'-\\theta$, so $k$ remains.",
     "lean": {
      "name": "Coulomb.Diag.cutCount",
-     "says": "Divide the real line at the points $\\theta_0+2\\pi j$. The count of a strand is the number of the interval in which its lifted angle ends, minus the number of the one in which it starts.",
-     "differs": "This is the number $k$ of passages through $\\theta_0$. An angle equal to $\\theta_0$ belongs to the interval that begins there. In the text such an endpoint counts as slightly larger, which is the same. The sum over the strands of one vertex is `Coulomb.Diag.vertexDegree`."
+     "says": "Divide the real line at the points $\\theta_0+2\\pi j$ and number the intervals. A strand counts the number of the interval in which its lifted angle ends, minus that of the one in which it starts.",
+     "differs": "This is the number $k$ for one strand. The sum over the strands of one vertex is `Coulomb.Diag.vertexDegree`."
     }
-   },
-   {
-    "lead": "A dot has degree one.",
-    "words": "the definition of weights",
-    "text": "The weight $w$ is the number of clockwise turns of $u$ around $0$ along the path of the strand. The function $f_0$ contains the factor $u^{-1}$, which turns in the opposite direction, so its argument increases by $2\\pi w$. At both ends of the path $u$ is positive, so these are whole turns and no correction is needed. This gives degree $1$ for each dot."
    }
   ],
   "rows": [
    {
     "q": "Does the $q_i$-degree depend on the angle $\\theta_0$?",
-    "html": "For a diagram from $c$ to itself it does not. There the ends contribute nothing, and the $q_i$-degree is the total number of turns of the strands labelled $i$. For different configurations $c$ and $c'$ another angle $\\theta_0$ can change the degree. The change is the same integer for all diagrams from $c$ to $c'$, because only the end terms $B$ change. So differences of degrees do not depend on $\\theta_0$."
+    "html": "Only for diagrams from $c$ to a different $c'$. In <a class=\"ref\" href=\"#/6-8\">Definition 6.0a</a> the angle $\\theta_0$ occurs only in the end terms $B$, which depend on $c$ and $c'$ and not on the diagram. So another $\\theta_0$ adds the same integer to the degrees of all diagrams from $c$ to $c'$. For $c=c'$ the two end terms cancel."
    }
   ],
   "symbols": [
+   {
+    "symbol": "w",
+    "id": "6-5",
+    "meaning": "The weight of a black strand, which is its number of dots."
+   },
+   {
+    "symbol": "u_{i,\\alpha}",
+    "id": "1.1.1-5",
+    "meaning": "The coordinate on the fibre of the Coulomb branch that belongs to black point number $\\alpha$ of vertex $i$."
+   },
    {
     "symbol": "s(Z)",
     "id": "6-6",
     "meaning": "The function $2\\sinh(Z/2)$. It is zero exactly where $Z$ is a multiple of $2\\pi\\sqrt{-1}$."
    },
    {
-    "symbol": "w",
-    "id": "6-14",
-    "meaning": "The weight of the strand, which is its number of dots."
+    "symbol": "Z",
+    "id": "6-6",
+    "meaning": "The difference of the logarithms of the positions of two points that interact. One may be red."
    },
    {
     "symbol": "m",
     "id": "6-9",
-    "meaning": "The number of crossings of the two strands in the taut diagram, for both directions counted as positive."
+    "meaning": "The number of crossings of the two strands in the taut diagram, in either direction."
+   },
+   {
+    "symbol": "B_{c,i}",
+    "id": "6-8",
+    "meaning": "The sum of the angles of the black points of vertex $i$, all taken in $[\\theta_0,\\theta_0+2\\pi)$."
+   },
+   {
+    "symbol": "\\theta_0",
+    "id": "6-5",
+    "meaning": "A fixed angle that is no red point. Turns of strands are counted by their passages through it."
    },
    {
     "symbol": "f_0",
     "id": "6-2",
-    "meaning": "The product of all $x_{i,\\alpha}$, a function without zeros on the Coulomb branch. Up to a correction it gives the grading by $q$."
+    "meaning": "The product of all $x_{i,\\alpha}$, a function without zeros on the Coulomb branch."
    },
    {
     "symbol": "f_i",
@@ -1174,14 +1276,9 @@
     "meaning": "The product of the positions $y_{i,\\alpha}$ of the black points of vertex $i$."
    },
    {
-    "symbol": "\\theta_0",
+    "symbol": "q_i",
     "id": "6-5",
-    "meaning": "A fixed angle on the circle, away from the red points, at which turns of the strands are counted."
-   },
-   {
-    "symbol": "B",
-    "id": "6-8",
-    "meaning": "For a configuration and a vertex $i$, the sum of the angles of the black points of $i$, taken in $[\\theta_0,\\theta_0+2\\pi)$."
+    "meaning": "The grading by the number of turns of the strands labelled $i$."
    }
   ],
   "uses": [
@@ -1208,46 +1305,46 @@
   "points": [
    {
     "lead": "Disks that meet the divisors.",
-    "words": "A function without zeros does not turn",
-    "text": "The boundary of a triangle follows the paths of the two inputs and then the path of the output backwards. So the turns of $f_0$ and $f_i$ along the paths of the inputs add up to the turns along the path of the output. This holds also for a disk that meets the matter divisor or the root divisor, because $f_0$ and the $f_i$ have no zeros there either.",
+    "words": "they do not turn along it",
+    "text": "Degrees add also for triangles that meet the matter or the root divisor, because $f_0$ and the $f_i$ have no zeros on these divisors. Such a triangle contributes its output with a factor $\\eta$ or $\\hbar$ for each meeting. So products respect the grading if $\\eta$ and $\\hbar$ have degree $0$.",
     "lean": {
      "name": "Coulomb.turns_of_ne_zero",
-     "says": "A continuous function without zeros on the closed disk does not turn around $0$ along the boundary circle.",
-     "differs": "This is the first statement of the passage, applied to $f_0$ and $f_i$ on the disk. That the boundary is composed of the paths of the inputs and the output is not part of this statement."
+     "says": "A continuous complex function without zeros on the closed disk does not turn around $0$ along the boundary circle.",
+     "differs": "This applies to $f_0$ and $f_i$ on a triangle. That its boundary is homotopic to the three paths is not part of the statement."
     }
    },
    {
-    "lead": "End terms at the common Lagrangian.",
-    "words": "the end terms cancel in products",
-    "text": "In a product the path of the first factor ends on $\\mathcal T_{c_2}$, and the path of the second factor starts there. The first degree subtracts the end term of $\\mathcal T_{c_2}$ and the second adds it. The two paths may end and start at different points. A path inside $\\mathcal T_{c_2}$ joins these points, and it changes the argument by exactly the difference of the two end terms.",
+    "lead": "The common Lagrangian of two factors.",
+    "words": "and the end terms cancel",
+    "text": "The degrees add even if the path of the first input ends at one point of $\\mathcal T_{c_2}$ and that of the second starts at another. A path inside $\\mathcal T_{c_2}$ joins these two points, and along it the argument changes by exactly the difference of the two end terms.",
     "lean": {
      "name": "Coulomb.correctedDegree_add",
-     "says": "A corrected degree is the change of an argument, minus a number for the end, plus a number for the start, divided by $2\\pi$. If the end number of one path is the start number of the next, the corrected degrees add up.",
-     "differs": "This is the cancellation of the end terms. In the text the two paths may meet $\\mathcal T_{c_2}$ at different points. Joining these points inside $\\mathcal T_{c_2}$ is not part of the Lean statement."
+     "says": "If the number subtracted at the end of one path is the number added at the start of the next, the corrected degrees of the two paths add up.",
+     "differs": "In the text the two paths may meet $\\mathcal T_{c_2}$ at different points. Joining these points is not in Lean."
     }
    },
    {
-    "lead": "Wrapping further keeps the degrees.",
+    "lead": "Degrees in the limit.",
     "words": "so $\\deg p=0$",
-    "text": "The <a class=\"ref\" href=\"#/5.3-6\">continuation element</a> is a morphism between two wrappings of one Lagrangian. Multiplication by it sends the morphisms computed with the earlier wrapping to those for the further one. Every intersection point $p$ in the continuation element has degree $0$, so this multiplication keeps all degrees. Hence the $q$-degree and the $q_i$-degrees are also defined in the limit over all wrappings, which gives the morphisms of the Fukaya category.",
+    "text": "The degrees are well defined on the morphisms of the Fukaya category, which are limits over wrappings. Passing to a further wrapping is multiplication by the <a class=\"ref\" href=\"#/5.3-6\">continuation element</a>. Every intersection point in this element has degree $0$, so the multiplication keeps all degrees.",
     "lean": {
      "name": "Coulomb.ContinuationDegrees",
      "says": "If a holomorphic disk has its boundary on the moving Lagrangian of a positive isotopy and one corner with diagram $D$, then the $q$-degree and all $q_i$-degrees of $D$ are $0$.",
-     "differs": "This is the last sentence of the passage, for disks that are transverse to the divisors. Lean considers one disk at a time and does not form the continuation element, which is a sum over such disks."
+     "differs": "Lean considers transverse disks one at a time and does not form the continuation element."
     }
    }
   ],
   "rows": [
    {
-    "q": "Does degree $0$ force $p$ to be the identity diagram?",
-    "html": "No. Take two black points of one vertex with no other point on an arc between them. They can exchange places along this arc, in opposite directions, and their strands cross once. With one dot on a strand the $q$-degree is $-1+1=0$, and the $q_i$-degree is $0$ too. The function $h_i$ excludes this diagram in <a class=\"ref\" href=\"#/7.1-11\">the proof of Lemma 7.3a</a>. It turns once for each crossing of equal labels, but not along the boundary of a disk that avoids the root divisor."
+    "q": "Is the identity the only diagram from $c$ to $c$ with all degrees $0$?",
+    "html": "No. If two neighbouring black points of vertex $i$ exchange places with one crossing and one dot, the $q$-degree is $-1+1=0$, and all $q_i$-degrees are $0$. The <a class=\"ref\" href=\"#/7.1-11\">proof of Lemma 7.3a</a> excludes it by the function $h_i$, which vanishes only on the root divisor. Along the path of a diagram $h_i$ turns once for each crossing of two strands $(i)$. It does not turn along the boundary of a disk that avoids this divisor."
    }
   ],
   "symbols": [
    {
     "symbol": "f_0",
     "id": "6-2",
-    "meaning": "The product of all $x_{i,\\alpha}$, a function without zeros on the Coulomb branch. Up to a correction it gives the grading by $q$."
+    "meaning": "The product of all $x_{i,\\alpha}$, a function without zeros on the Coulomb branch."
    },
    {
     "symbol": "f_i",
@@ -1262,7 +1359,27 @@
    {
     "symbol": "\\gamma_p",
     "id": "6-1",
-    "meaning": "The path from $\\mathcal T_{c_1}$ along its isotopy to $p$, and from $p$ back along the isotopy of $\\mathcal T_{c_2}$ to $\\mathcal T_{c_2}$."
+    "meaning": "The path from $\\mathcal T_{c_1}$ along its isotopy to $p$, and back along the isotopy of $\\mathcal T_{c_2}$ to $\\mathcal T_{c_2}$."
+   },
+   {
+    "symbol": "\\mathcal T_c",
+    "id": "1.2-1",
+    "meaning": "The Lagrangian of the configuration $c$: each $y$ on the ray of its black point, each $u$ positive."
+   },
+   {
+    "symbol": "\\hbar",
+    "id": "1-4",
+    "meaning": "The formal parameter of relations (d) to (g). In a product it counts meetings with the root divisor."
+   },
+   {
+    "symbol": "\\eta",
+    "id": "1-4",
+    "meaning": "The formal parameter of relations (b) to (e). In a product it counts meetings with the matter divisor."
+   },
+   {
+    "symbol": "q",
+    "id": "6-5",
+    "meaning": "The grading in which a dot has degree $1$ and a crossing of equal labels degree $-1$."
    },
    {
     "symbol": "h_i",

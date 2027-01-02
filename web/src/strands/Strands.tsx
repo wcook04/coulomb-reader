@@ -2,7 +2,7 @@
 // width; a movement writes their places straight into the SVG (`draw`), and only a change of the result is drawn by React.
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import "katex/dist/katex.min.css";
-import type { Scene } from "../types";
+import type { StrandScene as Scene } from "../types";
 import { bezier, centre, corners, lifts, slopes, type Pt, type Strand } from "./model";
 import { count, keep, SCENES, sentence, spoken, type SceneData } from "./scenes";
 import "./strands.css";

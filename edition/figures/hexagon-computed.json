@@ -1,41 +1,42 @@
 {
  "name": "hexagon-computed",
- "alt": "Two triangles with cut corners, each with two solid and two dashed computed curves that start on the bottom side, and below each an enlarged strip along that side. In the first the solid point on the bottom side is left of the dashed one and only the two blue curves, for s t_2, cross; in the second the order is reversed and only the two red curves, for t_1 s, cross.",
+ "alt": "Two triangles whose corners, labeled arc 1, arc 2 and arc 3, are cut off, each with two solid and two dashed computed curves that start on the bottom side, and below each an enlarged strip along that side. In the first the solid curves start to the left of the dashed ones and only the two blue curves, for s t_2, cross; in the second the order is reversed and only the two red curves, for t_1 s, cross.",
  "steps": [
   {
-   "text": "A point of the hexagon is a triple $(\\omega_1,\\omega_2,\\omega_3)$ of harmonic measures with sum $1$, which fixes the position of the branch point. On the side $(36)$ at the bottom $\\omega_2=0$, on the side $(14)$ at the left $\\omega_3=0$, and on the side $(25)$ at the right $\\omega_1=0$. The three short sides, where the corners are cut off, are the other three sides of Figure 13.",
+   "text": "A point is given by the harmonic measures $(\\omega_1,\\omega_2,\\omega_3)$ of the three arcs, seen from the branch point, with sum $1$. On side $(36)$ at the bottom $\\omega_2=0$. The short sides belong to the arcs: near arc $k$ the measure $\\omega_k$ is almost $1$.",
    "light": [
-    "ink"
+    "ink",
+    "faint"
    ]
   },
   {
-   "text": "The red lines belong to $t_1s$. The solid one, for the base, runs from $(36)_y$ to the side $(14)$, and the dashed one, for the fiber, from $(36)_u$ to the side $(25)$. These are the sides that Figure 18 predicts.",
+   "text": "The red curves belong to $t_1\\circ s$. The solid one, for $y$, runs from $(36)_y$ to side $(14)$, and the dashed one, for $u$, from $(36)_u$ to side $(25)$. These are the sides in Figure 18.",
    "light": [
     "red"
    ]
   },
   {
-   "text": "The blue lines belong to $st_2$, and their upper ends are exchanged: the solid line runs to $(25)$ and the dashed one to $(14)$. On the side $(36)$ they start at the same two points as the red lines.",
+   "text": "The blue curves belong to $s\\circ t_2$, and their upper ends are exchanged: the solid one runs to $(25)$ and the dashed one to $(14)$. On side $(36)$ they start at the same two points as the red curves.",
    "light": [
     "lagthree"
    ]
   },
   {
-   "text": "In (a) the value of $\\omega_1$ at $(36)_y$ is $0.777$ and at $(36)_u$ it is $0.539$, so $(36)_y$ lies to the left. The two blue lines meet once, at $(\\omega_1,\\omega_2,\\omega_3)=(0.570,\\,0.016,\\,0.414)$, and the two red lines do not meet. The strip below shows this point with its height multiplied by $7$.",
+   "text": "In (a), $\\omega_1$ is $0.777$ at $(36)_y$ and $0.539$ at $(36)_u$, so $(36)_y$ lies to the left. The blue curves meet once, at $(0.570,\\,0.016,\\,0.414)$, and the red ones do not. The strip shows this point with its height multiplied by $7$.",
    "light": [
     "lagthree",
     "mark"
    ]
   },
   {
-   "text": "In (b) only the lines in the base have changed. Now $\\omega_1=0.237$ at $(36)_y$, which lies to the right of $(36)_u$. The two red lines meet once, at $(0.427,\\,0.041,\\,0.532)$, and the two blue lines do not meet.",
+   "text": "In (b) only the lines for $y$ have changed. Now $\\omega_1=0.237$ at $(36)_y$, which lies to the right of $(36)_u$. The red curves meet once, at $(0.427,\\,0.041,\\,0.532)$, and the blue ones do not.",
    "light": [
     "red",
     "mark"
    ]
   },
   {
-   "text": "In both cases exactly one of the two products has an intersection, and it is a single point. This is the alternative that Figure 18 derives from the ends of the curves, here for two particular choices of lines.",
+   "text": "In both cases exactly one of the two products has an intersection, and it is a single point. Figure 18 derives this from the ends of the curves; here the curves themselves are computed for two particular choices of lines.",
    "light": [
     "mark",
     "red",

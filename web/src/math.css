@@ -27,7 +27,7 @@ p > .eq:last-child { margin-bottom: 0.2em; }
 
 /* The authors' diagrams, in the colour of the text. */
 .katex svg.cd { position: static; display: inline-block; vertical-align: middle; max-width: 100%; fill: none; stroke: none; overflow: visible; }
-.katex svg.cd path { stroke: revert-layer; }
+.katex svg.cd path:not([class^="s-"]) { stroke: revert-layer; }
 :root { --paper-red: #c42313; --paper-blue: #2447c4; }
 :root[data-theme="dark"] { --paper-red: #ff8a78; --paper-blue: #94adff; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper-red: #ff8a78; --paper-blue: #94adff; } }

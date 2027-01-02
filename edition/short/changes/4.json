@@ -7,7 +7,7 @@
   "kinds": [
    "reworded"
   ],
-  "why": "Announces the three cases at the start and names the statement by which each later section recognizes the category. The printed text announces the cases at three places.",
+  "why": "Announces the three bases at the start and names the statement by which each later section identifies its category of Lagrangians. The printed text announces the cases at three places.",
   "full": [
    "4-1"
   ]
@@ -149,7 +149,7 @@
    "reworded",
    "added step"
   ],
-  "why": "Defines $\\mathrm{KLRW}_{\\hbar=0}$ and says why an equivalence class of weighted taut diagrams gives one morphism. Collects the values of the bigons in relations (a), (b) and (c), and the value $1$ for the pairs that Figure~\\ref{fig:KLRW} does not list.",
+  "why": "Defines $\\mathrm{KLRW}_{\\hbar=0}$ and says why an equivalence class of weighted taut diagrams gives one morphism. Collects the values of the bigons in relations (a), (b) and (c), and the value $1$ for the pairs that Figure~\\ref{fig:KLRW} does not list. Compares the value for an arrow with the polynomial $Q_{ij}$ of KLR algebras, and says that $y$ in a diagram is a dot, since $y$ is also a coordinate on the Coulomb branch.",
   "full": [
    "4.1-31",
    "4.1-32",
@@ -250,7 +250,7 @@
    "reworded",
    "added step"
   ],
-  "why": "The isomorphism is one of $\\mathbb C[\\eta]$-modules; the paper states it as one of vector spaces. The printed proof shows that the diagrams span and that equivalent diagrams are equal. Linear independence over $\\mathbb C[\\eta]$ is contained in the proof of Proposition~\\ref{taut strands at zero}.",
+  "why": "The isomorphism is one of $\\mathbb C[\\eta]$-modules; the paper states it as one of vector spaces. The printed proof shows that the diagrams span and that equivalent diagrams are equal. Linear independence over $\\mathbb C[\\eta]$ is contained in the proof of Proposition~\\ref{taut strands at zero}, which is written over this ring.",
   "full": [
    "4.2-21",
    "4.2-22"
@@ -288,7 +288,7 @@
   "kinds": [
    "reworded"
   ],
-  "why": "Elementary diagrams are elements of $\\mathcal P(c,c')$, which identifies the two kinds of elementary diagrams of the paper. The morphism spaces are free modules. The index $i$ in the product is written $l$, because $i$ is a vertex.",
+  "why": "Says first what the chains are for. Elementary diagrams are elements of $\\mathcal P(c,c')$, which identifies the two kinds of elementary diagrams of the paper. The morphism spaces are free modules. The index $i$ in the product is written $l$, because $i$ is a vertex.",
   "full": [
    "4.3-3",
    "4.3-4",
@@ -303,7 +303,7 @@
   "kinds": [
    "added step"
   ],
-  "why": "The surjectivity is a statement of the paper. The reason and the place where the functor is used are added.",
+  "why": "The surjectivity is a statement of the paper. The reason is added.",
   "full": [
    "4.3-6"
   ]
@@ -364,7 +364,7 @@
    "added step",
    "definition added"
   ],
-  "why": "Says at the start that the filtration reduces the general case to $\\hbar=0$. Adds the reason for the definition of $\\mathrm{cross}(D)$: every term with $\\hbar$ in Figure~\\ref{fig:KLRW} has one crossing of equal labels fewer than the other terms of its relation. The notation $\\tau_k$, $y_k$ for crossings and dots by position is added, with relations (a), (f) and (g) as formulas; the proofs of Proposition~\\ref{p:basis-hbar} and Lemma~\\ref{lm: short-cut} use it.",
+  "why": "Says at the start that the filtration reduces the general case to $\\hbar=0$. Adds the reason for the definition of $\\mathrm{cross}(D)$: every term with $\\hbar$ in Figure~\\ref{fig:KLRW} has one crossing of equal labels fewer than the other terms of its relation. The notation $\\tau_k$, $y_k$ for crossings and dots by position is added, with relations (a), (f) and (g) as formulas, which are the nilHecke relations of Khovanov and Lauda with $\\hbar$ in place of $1$; the proofs of Proposition~\\ref{p:basis-hbar} and Lemma~\\ref{lm: short-cut} use it.",
   "full": [
    "4.4-1",
    "4.4-2",
@@ -393,7 +393,7 @@
   "kinds": [
    "reworded"
   ],
-  "why": "The reason, which is the printed proof, stands in the statement.",
+  "why": "The printed proof, that the number of crossings is additive under stacking, stands in the sentence before the statement.",
   "full": [
    "4.4-11",
    "4.4-12"
@@ -418,7 +418,7 @@
   "kinds": [
    "added step"
   ],
-  "why": "The basis theorem over $\\mathbb C[\\hbar,\\eta]$. The printed proof of Lemma~\\ref{lm:GrKLRW} uses it in the sentence that begins with `One can check'.",
+  "why": "The basis theorem over $\\mathbb C[\\hbar,\\eta]$, for the whole morphism space and for each step of the filtration. The printed proof of Lemma~\\ref{lm:GrKLRW} uses it in the sentence that begins with `One can check'.",
   "full": [
    "4.4-15"
   ]
@@ -442,7 +442,7 @@
   "kinds": [
    "added step"
   ],
-  "why": "Defines a category in which the classes of diagrams are independent by definition, so that the taut diagrams will be seen to be linearly independent.",
+  "why": "Adapts the polynomial representation of KLR algebras to the cylinder. The classes of diagrams are independent in the target category by definition, which will show that the taut diagrams are linearly independent.",
   "full": [
    "4.4-18",
    "4.4-19"
@@ -556,7 +556,7 @@
   "kinds": [
    "added step"
   ],
-  "why": "Proof of part (2) for KLRW, by comparison of leading terms. It is written for every filtered category, because the proof of the main theorem uses the same fact for the category to which Lemma~\\ref{lm: short-cut} is applied.",
+  "why": "Proof of part (2) for KLRW, by comparison of leading terms. The last sentence says for which filtered categories the argument holds, because the proof of the main theorem uses it for the category to which Lemma~\\ref{lm: short-cut} is applied.",
   "full": [
    "4.4-45",
    "4.5-4",
@@ -569,7 +569,7 @@
   "kinds": [
    "added step"
   ],
-  "why": "Says what the section compares, before the lemma that makes it possible.",
+  "why": "Says what Lemma~\\ref{lm: short-cut} and Proposition~\\ref{p: KLRW recog} are for in Section 8: the first leaves fewer relations to check when a functor is defined, the second shows that the functor is an equivalence.",
   "full": [
    "4.5-1"
   ]
@@ -582,7 +582,7 @@
    "reworded",
    "definition added"
   ],
-  "why": "Says that $R$ is a commutative ring, that the functor is $R$-linear, that the filtration consists of submodules, and that identities lie in $\\mathcal F_0$, which makes the associated graded a category.",
+  "why": "Says that $R$ is a commutative ring, that the functor is $R$-linear, that the filtration consists of submodules, and that identities lie in $\\mathcal F_0$, which makes the associated graded a category. The functor goes from $\\mathcal B$ to $\\mathcal A$, so that $\\mathcal A$ is the target here as in Lemma~\\ref{lm: short-cut} and Proposition~\\ref{p: KLRW recog}.",
   "full": [
    "4.5-1",
    "4.5-2"

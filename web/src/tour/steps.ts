@@ -121,6 +121,16 @@ export const STEPS: TourStep[] = [
     demo: [{ press: [".step:nth-child(2) .step__n"], wait: 500, hold: 1300 }, { press: [".step:nth-child(3) .step__n"], hold: 1700 }],
     leave: ['.step__n[aria-pressed="true"]'],
   },
+  {
+    id: "point",
+    ...TOUR.point,
+    at: "#/1.2-11",
+    target: ["#p-1\\.2-11 .live__row"],
+    sides: ["below", "left", "above"],
+    also: [["#p-1\\.2-11 .drawings"]],
+    demo: [{ press: ["#p-1\\.2-11 .live__play"], wait: 500, hold: 4200 }],
+    leave: ["#p-1\\.2-11 .live__play[data-playing]"],
+  },
 ];
 
 const fingers = TOUR.touch as Partial<Record<string, { title: string; body: string }>>;
@@ -132,5 +142,5 @@ export const TOUCH_STEPS: TourStep[] = STEPS.map((step) => ({ ...step, ...finger
     subject, the card covers the text above it, which is then not lit. A figure and its steps leave no room for the card but the foot. */
 export const NARROW_STEPS: TourStep[] = TOUCH_STEPS.map((step) => {
   const sheet = step.target[0] === ".pane";
-  return { ...step, link: undefined, linkWords: undefined, also: sheet ? undefined : step.also, edge: sheet ? "top" : step.id === "figure" ? "foot" : undefined };
+  return { ...step, link: undefined, linkWords: undefined, also: sheet ? undefined : step.also, edge: sheet ? "top" : step.id === "figure" || step.id === "point" ? "foot" : undefined };
 });

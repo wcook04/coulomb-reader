@@ -1,110 +1,152 @@
 % The hexagon that contributes hbar id to s t_2: s-t2=id.png, Figure fig:st (main.tex:3055-3064).
-% T_1 > T_2 > T_3, each the product of two parallel lines: T_k = T_k^left x T_k^right. Every line is x = x0 + s h (mod 1),
-% with x = -arg/(2 pi) and h = log|y| or log|u|. One turn is 3.95 cm wide in (b) and (c); both show -2.3 <= h <= 2.3.
+% LINES. In both cylinders x = -arg/(2 pi), h = height on the page, and with a = \pa, b = \pb (0 < a < b)
+%   T_1: x = -F1(h), a-F1(h)     T_2: x = -b, a-b     T_3: x = F3(h), a+F3(h)     (left line, right line; modulo 1)
+% F1, F3 increase and vanish at h = 0, so 6 = (0,0) and 3 = (a,0). On the y cylinder they are linear. On the u cylinder they are
+% gentle near h = 0 and steep below: a turn of T_3 and of T_1 fits under 3 and 6, and the triangles at 1, 5, 6 stay large.
+% All corners are computed from the inverse functions \Gone, \Gthr. Covering numbers were computed as winding numbers of the
+% boundary, with 0 at the lower end, and compared with the tones at 20000 points of each cylinder: (b) 0, 1, 2; (c) 0, 1, 2.
 \documentclass[tikz,border=3pt]{standalone}
 \usepackage{figstyle}
-% a bar with its name for the pair of points on which an object sits
 \newcommand\pairbar[3]{\objbar{#1}{(0,#2)}{}{0} \objbar{#1}{(0.65,#2)}{}{0}
   \node[tag, text=#1, inner sep=0pt, anchor=east] at (-0.3,#2) {$\mathcal T_{#3}$};}
 \newcommand\num[3]{\path #1 node[tag, inner sep=4.5pt, anchor=#3+180] {$#2$};}
-% an arrowhead at a chosen fraction #1 of the edge
-\tikzset{arrow at/.style={draw=none, postaction={decorate}, decoration={markings,
-  mark=at position #1 with {\arrow[ink, line width=0.8pt]{Stealth[length=6pt, width=5pt, inset=1.2pt]}}}}}
-\newcommand\farlabel[3]{\path (#1) node[tag, inner sep=7.5pt, anchor=#3+180] {$#2$};}
+\tikzset{declare function={
+  yF(\h)=0.17*\h;
+  uFone(\h)=(\h>0)*0.255*\h+(\h<=0)*(0.255*\h-0.067*\h*\h);
+  uFthr(\h)=(\h>0)*0.28*(1-exp(-max(\h,0)/1.4))+(\h<=0)*(0.2*\h-0.1195*\h*\h);
+  uGone(\v)=(\v>0)*\v/0.255+(\v<=0)*(0.255-sqrt(0.065025+0.268*max(-\v,0)))/0.134;
+  uGthr(\v)=(0.2-sqrt(0.04-0.478*min(\v,0)))/0.239;
+  nul(\h)=0;}}
+% the curve x = #2 + sign*F(h) from height #4 to #5, with its translates, cut to the strip; #3 = signed name of F
+\newcommand\wrap[5]{\pgfmathsetmacro\hA{#4}\pgfmathsetmacro\hB{#5}\begin{scope}\clip (\fcL,\fcB) ++(0,-4pt) rectangle ([yshift=4pt]\fcL+1,\fcT);
+  \foreach \n in {-2,...,2} \draw[#1] plot[domain=\hA:\hB, samples=61] ({(#2)+\n+#3(\x)},\x);\end{scope}}
+\newcommand\piece[4]{plot[domain=#3:#4, samples=41] ({(#1)#2(\x)},\x)}
+\newcommand\topiece[4]{-- plot[domain=#3:#4, samples=41] ({(#1)#2(\x)},\x)}
+% an arrowhead on that curve at height #4, pointing up (#5 = 1) or down (#5 = -1)
+\newcommand\head[4]{\draw[draw=none, postaction={decorate}, decoration={markings, mark=at position 0.5 with
+  {\arrow[ink, line width=0.8pt]{Stealth[length=5.6pt, width=4.8pt, inset=1.1pt]}}}] ({(#1)#2(#3-#4*0.12)},{#3-#4*0.12}) -- ({(#1)#2(#3+#4*0.12)},{#3+#4*0.12});}
+\tikzset{thin lag/.style={line width=0.7pt}}
+% all six lines, thin; #1, #2 = F1, F3
+\newcommand\lines[2]{\foreach \p in {0,\pa} {\wrap{lag one, thin lag}{\p}{-#1}{\fcB}{\fcT} \wrap{lag two, thin lag}{\p-\pb}{nul}{\fcB}{\fcT}
+  \wrap{lag three, thin lag}{\p}{#2}{\fcB}{\fcT}}
+  \laglabel{lagone}{({\pa/2-#1(\fcT)},\fcT)}{\mathcal T_1}{above} \laglabel{lagtwo}{({\pa/2-\pb},\fcT)}{\mathcal T_2}{above}
+  \laglabel{lagthree}{({\pa/2+#2(\fcT)},\fcT)}{\mathcal T_3}{above}}
+\newcommand\onstrip[1]{\begin{scope}\clip (\fcL,\fcB) rectangle (\fcL+1,\fcT); #1\end{scope}}
 \begin{document}
 \begin{tikzpicture}
 % ------------------------------------------------------------------------------------------------ (a) the composition
 \begin{scope}[shift={(0,-1.2)}]
   % t_2 (a dot on the right strand) from T_1 to T_2, then s from T_2 to T_3
   \draw[strand] (0.65,0) -- (0.65,1.2) -- (0,2.4); \draw[strand] (0,0) -- (0,1.2) -- (0.65,2.4);
+  \draw[live=a/c1] (0,0) -- (0,1.2); \draw[live=a/c2] (0,1.2) -- (0.65,2.4);
+  \draw[live=a/c4] (0.65,0) -- (0.65,1.2); \draw[live=a/c5] (0.65,1.2) -- (0,2.4);
   \sdot{(0.65,0.6)}
   \num{(0,0.6)}{1}{180} \num{(0.65,0.6)}{4}{0} \num{(0.16,1.5)}{2}{170} \num{(0.49,1.5)}{5}{10}
   \pairbar{lagone}{0}{1} \pairbar{lagtwo}{1.2}{2} \pairbar{lagthree}{2.4}{3}
   \foot{(0,0)}{i} \foot{(0.65,0)}{i}
-  \sign{(1.3,1.2)}{\ni\,\hbar}
-  \begin{scope}[shift={(1.85,0)}]
+  \sign{(1.28,1.2)}{\ni\,\hbar}
+  \begin{scope}[shift={(1.8,0)}]
     \draw[strand] (0,0) -- (0,2.4); \draw[strand] (0.65,0) -- (0.65,2.4);
+    \draw[live=a/c3] (0.65,2.4) -- (0.65,0); \draw[live=a/c6] (0,2.4) -- (0,0);
     \num{(0,1.2)}{6}{0} \num{(0.65,1.2)}{3}{0}
     \foreach \p in {0,0.65} { \objbar{lagone}{(\p,0)}{}{0} \objbar{lagthree}{(\p,2.4)}{}{0} \foot{(\p,0)}{i} }
   \end{scope}
 \end{scope}
-\panel{(1.25,-3.0)}{a}
+\panel{(1.22,-3.0)}{a}
 % ------------------------------------------------------------------------------------------------- (b) the y cylinder
-% T_1: x = 0.05 - 0.178 h and 0.16 - 0.178 h.  T_2: x = -0.16 and -0.05.  T_3: x = 0.05 + 0.178 h and 0.16 + 0.178 h.
-% 1 = (-0.16, 1.180), 2 = (-0.16, -1.798), 3 = (0.16, 0), 4 = (-0.05, 1.180), 5 = (-0.05, -0.562), 6 = (0.05, 0).
-% The triangle with vertices 5, 6 and (-0.05, 0.562) is covered twice.
-\begin{scope}[shift={(5.61,0)}, flat, x=3.95cm]
-  \def\sOne{-0.178} \def\sThree{0.178} \def\gL{-0.16} \def\gR{-0.05} \def\aL{0.05} \def\aR{0.16}
-  \flatset{-0.42}{-2.3}{2.3}
-  \lagmeet{p1}{\aL}{\sOne}{\gL}{0}{0}
-  \lagmeet{p2}{\gL}{0}{\aR}{\sThree}{0}
-  \lagmeet{p3}{\aR}{\sOne}{\aR}{\sThree}{0}
-  \lagmeet{p4}{\aR}{\sOne}{\gR}{0}{0}
-  \lagmeet{p5}{\aL}{\sThree}{\gR}{0}{0}
-  \lagmeet{p6}{\aL}{\sOne}{\aL}{\sThree}{0}
-  % one closed path that goes round twice; the nonzero rule fills every region it encloses
-  \flatdisk{\lagat{p1}{0} -- \lagat{p2}{0} -- \lagat{p3}{0} -- \lagat{p4}{0} -- \lagat{p5}{0} -- \lagat{p6}{0} -- cycle}
-  \draw[disk boundary] (p1) -- (p2) -- (p3) -- (p4) -- (p5) -- (p6) -- cycle;
-  \flatcyl{-0.42}{-2.3}{2.3} \flatends{y}
-  \foreach \p in {\aL,\aR} { \flatlag[lag one]{\p}{\sOne}{\fcB}{\fcT} \flatlag[lag three]{\p}{\sThree}{\fcB}{\fcT} }
-  \foreach \p in {\gL,\gR} { \flatlag[lag two]{\p}{0}{\fcB}{\fcT} }
-  \flatlag[disk arrow]{\gL}{0}{\lagh{p1}}{\lagh{p2}}
-  \flatlag[arrow at=0.75]{\aR}{\sThree}{\lagh{p2}}{\lagh{p3}}
-  \flatlag[disk arrow]{\aR}{\sOne}{\lagh{p3}}{\lagh{p4}}
-  \flatlag[arrow at=0.3]{\gR}{0}{\lagh{p4}}{\lagh{p5}}
-  \flatlag[arrow at=0.5]{\aL}{\sThree}{\lagh{p5}}{\lagh{p6}}
-  \flatlag[arrow at=0.3]{\aL}{\sOne}{\lagh{p6}}{\lagh{p1}}
-  \laglabel{lagone}{({(\aL+\aR)/2+\sOne*\fcT},\fcT)}{\mathcal T_1}{above}
-  \laglabel{lagtwo}{({(\gL+\gR)/2},\fcT)}{\mathcal T_2}{above}
-  \laglabel{lagthree}{({(\aL+\aR)/2+\sThree*\fcT},\fcT)}{\mathcal T_3}{above}
-  \lagpoint{p1}{1}{180} \lagpoint{p2}{2}{180} \lagpoint{p3}{3}{0} \lagpoint{p4}{4}{30} \lagpoint{p5}{5}{160} \lagpoint{p6}{6}{0}
+\begin{scope}[shift={(5.8,0)}, flat, x=4.55cm]
+  \def\pa{0.12}\def\pb{0.23}
+  \flatset{-0.44}{-2.3}{2.3}
+  \pgfmathsetmacro\hone{(\pb)/0.17}
+  \pgfmathsetmacro\htwo{(-\pa-\pb)/0.17}
+  \pgfmathsetmacro\hfour{(\pb)/0.17}
+  \pgfmathsetmacro\hfive{(\pa-\pb)/0.17}
+  \pgfmathsetmacro\hd{(-\pb)/0.17}
+  \pgfmathsetmacro\he{(\pb-\pa)/0.17}
+  \onstrip{\fill[disk] ({-\pb},\hone) -- ({-\pb},\htwo) -- ({\pa},0) -- ({\pa-\pb},\hfour) -- ({\pa-\pb},\he) -- cycle;}
+  \onstrip{\fill[disktwo] ({\pa-\pb},\he) -- ({\pa-\pb},\hfive) -- (0,0) -- cycle;}
+  \wrap{disk boundary, slim}{-\pb}{nul}{\hone}{\htwo}
+  \wrap{disk boundary, slim}{\pa}{yF}{\htwo}{0}
+  \wrap{disk boundary, slim}{\pa}{-yF}{0}{\hfour}
+  \wrap{disk boundary, slim}{\pa-\pb}{nul}{\hfour}{\hfive}
+  \wrap{disk boundary, slim}{0}{yF}{\hfive}{0}
+  \wrap{disk boundary, slim}{0}{-yF}{0}{\hone}
+  \flatcyl{\fcL}{\fcB}{\fcT} \flatends{y}
+  \lines{yF}{yF}
+  \wrap{lag two}{-\pb}{nul}{\hone}{\htwo}
+  \wrap{lag three}{\pa}{yF}{\htwo}{0}
+  \wrap{lag one}{\pa}{-yF}{0}{\hfour}
+  \wrap{lag two}{\pa-\pb}{nul}{\hfour}{\hfive}
+  \wrap{lag three}{0}{yF}{\hfive}{0}
+  \wrap{lag one}{0}{-yF}{0}{\hone}
+  \head{-\pb}{+nul}{0}{-1}
+  \head{\pa}{+yF}{\htwo/2-0.15}{1}
+  \head{\pa}{-yF}{\hfour/2+0.05}{1}
+  \head{\pa-\pb}{+nul}{0}{-1}
+  \head{0}{+yF}{\hfive/2+0.05}{1}
+  \head{0}{-yF}{\hone-0.33}{1}
+  \wrap{live=b/s1}{-\pb}{nul}{\hone}{\htwo}
+  \wrap{live=b/s2}{\pa}{yF}{\htwo}{0}
+  \wrap{live=b/s3}{\pa}{-yF}{0}{\hfour}
+  \wrap{live=b/s4}{\pa-\pb}{nul}{\hfour}{\hfive}
+  \wrap{live=b/s5}{0}{yF}{\hfive}{0}
+  \wrap{live=b/s6}{0}{-yF}{0}{\hone}
+  \coordinate (p1) at ({-\pb},\hone); \lagpoint{p1}{1}{180}
+  \coordinate (p2) at ({-\pb},\htwo); \lagpoint{p2}{2}{180}
+  \coordinate (p3) at ({\pa},0); \lagpoint{p3}{3}{0}
+  \coordinate (p4) at ({\pa-\pb},\hfour); \lagpoint{p4}{4}{40}
+  \coordinate (p5) at ({\pa-\pb},\hfive); \lagpoint{p5}{5}{160}
+  \coordinate (p6) at ({0},0); \lagpoint{p6}{6}{0}
 \end{scope}
-\panel{(5.93,-3.0)}{b}
+\panel{(6.07,-3.0)}{b}
 % ------------------------------------------------------------------------------------------------- (c) the u cylinder
-% T_1: x = 0.15 - 0.46 (h - 1.4) and 0.25 - 0.46 (h - 1.4).  T_2: x = -0.05 and 0.05.
-% T_3: x = 0.15 + 0.35 (h - 1.4) and 0.25 + 0.35 (h - 1.4).
-% 1 = (-0.05, 1.835), 2 = (-0.05, 0.543), 3 = (0.25, 1.4), 5 = (0.05, 1.114), 6 = (0.15, 1.4), all with winding 0;
-% 4 = (0.05, -0.339) lies one turn lower on T_1: 0.05 + 1 = 0.25 - 0.46 (h - 1.4).
-% At the top T_1 is at x = -0.264 and -0.164, T_3 at 0.465 and 0.565, the stop from -0.40 to -0.32, that is from
-% 0.60 to 0.68 (mod 1). No Lagrangian crosses the stop.
-\begin{scope}[shift={(10.98,0)}, flat, x=3.95cm]
-  \def\sOne{-0.46} \def\sThree{0.35} \def\gL{-0.05} \def\gR{0.05}
-  \pgfmathsetmacro\aL{0.15-\sOne*1.4} \pgfmathsetmacro\aR{0.25-\sOne*1.4}
-  \pgfmathsetmacro\cL{0.15-\sThree*1.4} \pgfmathsetmacro\cR{0.25-\sThree*1.4}
-  \flatset{-0.42}{-2.3}{2.3}
-  \lagmeet{q1}{\aL}{\sOne}{\gL}{0}{0}
-  \lagmeet{q2}{\gL}{0}{\cR}{\sThree}{0}
-  \lagmeet{q3}{\aR}{\sOne}{\cR}{\sThree}{0}
-  \lagmeet{q4}{\aR}{\sOne}{\gR}{0}{1}
-  \lagmeet{q5}{\cL}{\sThree}{\gR}{0}{0}
-  \lagmeet{q6}{\aL}{\sOne}{\cL}{\sThree}{0}
-  % lower edge of the region: T_1^right for one whole turn down to 4, then T_2^right, but between T_2^left and 3 the
-  % region also has the triangle under T_1^right that is bounded by T_2^left and T_3^right
-  \pgfmathsetmacro\hc{\lagh{q4}-1/\sOne}
-  \flatdisk{(\gR,\hc) -- (\gR+1,\lagh{q4}) -- (\gR+1,\hc) -- (\gR+2,\lagh{q4}) -- (\gR+2,\fcT) -- (\gR,\fcT) -- cycle}
-  \flatdisk{\lagat{q2}{0} -- \lagat{q3}{0} -- (\lagx{q3},\fcT) -- (\lagx{q2},\fcT) -- cycle}
-  \flatlag[disk boundary]{\gL}{0}{\lagh{q1}}{\lagh{q2}}
-  \flatlag[disk boundary]{\cR}{\sThree}{\lagh{q2}}{\lagh{q3}}
-  \flatlag[disk boundary]{\aR}{\sOne}{\lagh{q3}}{\lagh{q4}}
-  \flatlag[disk boundary]{\gR}{0}{\lagh{q4}}{\lagh{q5}}
-  \flatlag[disk boundary]{\cL}{\sThree}{\lagh{q5}}{\lagh{q6}}
-  \flatlag[disk boundary]{\aL}{\sOne}{\lagh{q6}}{\lagh{q1}}
-  \flatcyl{-0.42}{-2.3}{2.3} \flatends{u}
-  \foreach \p in {\aL,\aR} { \flatlag[lag one]{\p}{\sOne}{\fcB}{\fcT} }
-  \foreach \p in {\gL,\gR} { \flatlag[lag two]{\p}{0}{\fcB}{\fcT} }
-  \foreach \p in {\cL,\cR} { \flatlag[lag three]{\p}{\sThree}{\fcB}{\fcT} }
-  \flatlag[disk arrow]{\gL}{0}{\lagh{q1}}{\lagh{q2}}
-  \flatlag[disk arrow]{\aR}{\sOne}{\lagh{q3}}{\lagh{q4}}
-  \flatlag[arrow at=0.3]{\gR}{0}{\lagh{q4}}{\lagh{q5}}
-  \laglabel{lagone}{({0.2+\sOne*(\fcT-1.4)},\fcT)}{\mathcal T_1}{above}
-  \laglabel{lagtwo}{(0,\fcT)}{\mathcal T_2}{above}
-  \laglabel{lagthree}{({0.2+\sThree*(\fcT-1.4)},\fcT)}{\mathcal T_3}{above}
-  \flatstop{-0.36}{0.08}
-  \fill (q6) circle[radius=2pt] (q3) circle[radius=2pt];
-  \farlabel{q3}{3}{8}
-  \draw[guide] ($(q6)+(0,3.5pt)$) -- (0.15,1.98); \node[tag, inner sep=1.5pt, anchor=south] at (0.15,1.98) {$6$};
-  \lagpoint{q1}{1}{215} \lagpoint{q2}{2}{-62} \lagpoint{q4}{4}{25} \lagpoint{q5}{5}{155}
+\begin{scope}[shift={(12.65,0.55)}, flat, x=5.35cm]
+  \def\pa{0.13}\def\pb{0.24}
+  \flatset{-0.57}{-2.85}{1.75}
+  \pgfmathsetmacro\hone{uGone(\pb)}
+  \pgfmathsetmacro\htwo{uGthr(-\pa-\pb)}
+  \pgfmathsetmacro\hfour{uGone(\pb-1)}
+  \pgfmathsetmacro\hfive{uGthr(\pa-\pb)}
+  \pgfmathsetmacro\hd{uGthr(-\pb)}
+  \pgfmathsetmacro\he{uGone(\pb-\pa)}
+  \onstrip{\foreach \n in {-1,0} \fill[disk, shift={(\n,0)}] \piece{\pa}{-uFone}{0}{\hfour} -- ({1+\pa-\pb},\hfour) -- ({1+\pa-\pb},\fcT) -- (\pa,\fcT) -- cycle;}
+  \onstrip{\foreach \n in {-1,0} \fill[disk, shift={(\n,0)}] \piece{-1+\pa}{-uFone}{0}{\hfour} -- ({\pa-\pb},\hd) -- (\pa-\pb,\fcT) -- ({-1+\pa-\pb},\fcT) -- cycle;}
+  \onstrip{\foreach \n in {-1,0} \fill[disk, shift={(\n,0)}] \piece{\pa}{+uFthr}{\htwo}{0} -- ({\pa+0.01},0.06) -- ({\pa+0.01},\fcT) -- (-\pb,\fcT) -- cycle;}
+  \onstrip{\fill[disktwo] \piece{\pa}{+uFthr}{\htwo}{\hd} -- ({\pa-\pb},\hfive) \topiece{0}{+uFthr}{\hfive}{0} -- ({-\pb},\hone) -- cycle;}
+  \wrap{disk boundary, slim}{-\pb}{nul}{\hone}{\htwo}
+  \wrap{disk boundary, slim}{\pa}{uFthr}{\htwo}{0}
+  \wrap{disk boundary, slim}{\pa}{-uFone}{0}{\hfour}
+  \wrap{disk boundary, slim}{\pa-\pb}{nul}{\hfour}{\hfive}
+  \wrap{disk boundary, slim}{0}{uFthr}{\hfive}{0}
+  \wrap{disk boundary, slim}{0}{-uFone}{0}{\hone}
+  \flatcyl{\fcL}{\fcB}{\fcT} \flatends{u}
+  \lines{uFone}{uFthr}
+  \wrap{lag two}{-\pb}{nul}{\hone}{\htwo}
+  \wrap{lag three}{\pa}{uFthr}{\htwo}{0}
+  \wrap{lag one}{\pa}{-uFone}{0}{\hfour}
+  \wrap{lag two}{\pa-\pb}{nul}{\hfour}{\hfive}
+  \wrap{lag three}{0}{uFthr}{\hfive}{0}
+  \wrap{lag one}{0}{-uFone}{0}{\hone}
+  \head{-\pb}{+nul}{(\hone+\htwo)/2}{-1}
+  \head{\pa}{+uFthr}{\htwo/2+0.05}{1}
+  \head{\pa}{-uFone}{-0.55}{-1}
+  \head{\pa-\pb}{+nul}{(\hfour+\hfive)/2-0.2}{1}
+  \head{0}{+uFthr}{\hfive*0.36}{1}
+  \head{0}{-uFone}{\hone/2+0.1}{1}
+  \flatstop{-0.505}{0.07} \branchpt{(0.07,\fcT)}{q}{90}
+  \wrap{live=c/s1}{-\pb}{nul}{\hone}{\htwo}
+  \wrap{live=c/s2}{\pa}{uFthr}{\htwo}{0}
+  \wrap{live=c/s3}{\pa}{-uFone}{0}{\hfour}
+  \wrap{live=c/s4}{\pa-\pb}{nul}{\hfour}{\hfive}
+  \wrap{live=c/s5}{0}{uFthr}{\hfive}{0}
+  \wrap{live=c/s6}{0}{-uFone}{0}{\hone}
+  \coordinate (p1) at ({-\pb},\hone); \lagpoint{p1}{1}{180}
+  \coordinate (p2) at ({-\pb},\htwo); \lagpoint{p2}{2}{235}
+  \coordinate (p3) at ({\pa},0); \lagpoint{p3}{}{0} \path (p3) node[tag, inner sep=5.2pt, anchor=188] {$3$};
+  \coordinate (p4) at ({\pa-\pb},\hfour); \lagpoint{p4}{4}{35}
+  \coordinate (p5) at ({\pa-\pb},\hfive); \lagpoint{p5}{5}{150}
+  \coordinate (p6) at ({0},0); \lagpoint{p6}{}{0} \path (p6) node[tag, inner sep=5.2pt, anchor=188] {$6$};
 \end{scope}
-\panel{(10.98,-3.0)}{c}
+\panel{(12.28,-3.0)}{c}
 \end{tikzpicture}
 \end{document}

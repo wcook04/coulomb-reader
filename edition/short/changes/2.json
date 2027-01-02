@@ -5,9 +5,10 @@
    "o2-2"
   ],
   "kinds": [
-   "reworded"
+   "reworded",
+   "definition added"
   ],
-  "why": "The first paragraph says why the section is there and which three results later sections use. The map of the multiplicative version is written $\\mu$, as in the rest of the section; the paper writes $\\mu^\\times$ here, next to $\\mu^+$. $T$, $\\mathfrak t$ and $W$ are named.",
+  "why": "Says what a reader who comes for the Floer theory needs from Sections 2 and 3. The map of the multiplicative version is written $\\mu$, as in the rest of the section; the paper writes $\\mu^\\times$ here, next to $\\mu^+$. $T$, $\\mathfrak t$ and $W$ are named, and so is the other common name of the multiplicative branch, K-theoretic.",
   "full": [
    "2-1"
   ]
@@ -36,7 +37,7 @@
    "added step",
    "definition added"
   ],
-  "why": "The bubble, the bundles on it and the spaces $T_{G,N}$ and $R_{G,N}$ are described together. The chain of isomorphisms is replaced by the data of a gluing and two sections, and by the fibers over a point of $Gr_G$. The formulas of Section 2.3 compare these fibers. The text says which section lives on which disk.",
+  "why": "The bubble, the bundles on it and the spaces $T_{G,N}$ and $R_{G,N}$ are described together. The chain of isomorphisms is replaced by the data of a gluing and two sections, and by the fibers over a point of $Gr_G$, which the formulas of Section 2.3 compare. $R_{G,N}$ gets the name that [10] gives it, variety of triples.",
   "full": [
    "2.1-2",
    "2.1-3",
@@ -57,7 +58,7 @@
    "definition added",
    "reference made exact"
   ],
-  "why": "The printed index range $1=i<j=3$ is a misprint for $1\\le i<j\\le3$: the product uses $p_{12}$, $p_{23}$ and $p_{13}$. The formula for the product, for which these maps are introduced, is written out. The coefficients of K-theory are stated: with integral coefficients $\\mathrm{Spec}\\,K^{G(\\mathcal O)}(\\mathrm{pt})$ is not the complex variety $T/W$. The theorem in [10] is for homology, and Remarks 3.9(3) and 3.14 there are for K-theory. The maps $p_{ij}$ are described as restrictions of bundles with a section, and the text says why finite dimensional approximations are needed.",
+  "why": "The printed index range $1=i<j=3$ is a misprint for $1\\le i<j\\le3$: the product uses $p_{12}$, $p_{23}$ and $p_{13}$. The formula for the product, for which these maps are introduced, is written out. The coefficients of K-theory are stated: with integral coefficients $\\mathrm{Spec}\\,K^{G(\\mathcal O)}(\\mathrm{pt})$ is not the complex variety $T/W$. The theorem in [10] is for homology, and Remarks 3.9(3) and 3.14 there are for K-theory. The notation $y^\\xi$, which the paper explains in Proposition 2.4, is introduced here.",
   "full": [
    "2.1-4",
    "2.1-5",
@@ -123,7 +124,7 @@
    "reworded",
    "definition added"
   ],
-  "why": "The term monopole operator, which later sections use with a reference to this definition, is added.",
+  "why": "The terms monopole operator, which later sections use with a reference to this definition, and dressed monopole operator, which is usual for the classes with a bundle, are added.",
   "full": [
    "2.1-18"
   ]
@@ -136,7 +137,7 @@
    "reworded",
    "added step"
   ],
-  "why": "Gives the reason for $T^\\vee\\times T$ and introduces $x^\\lambda$.",
+  "why": "Gives the reason for $T^\\vee\\times T$, says why $r_\\lambda$ is defined for every coweight of a torus, and introduces $x^\\lambda$.",
   "full": [
    "2.2-1",
    "2.2-2"
@@ -161,10 +162,13 @@
   "kinds": [
    "added step"
   ],
-  "why": "The smallest case with matter, computed from the definition. It shows where the factors $1-y^{-\\xi}$ of the proposition come from.",
+  "why": "The smallest case with matter, computed from the definition. It shows where the factors $1-y^{-\\xi}$ of the proposition come from, and what the exponent counts for each of the two orders of the signs.",
   "full": [
    "2.1-19",
    "2.1-20",
+   "2.1-21",
+   "2.1-22",
+   "2.1-23",
    "2.2-5",
    "2.2-6",
    "2.2-7",
@@ -241,7 +245,7 @@
    "added step",
    "definition added"
   ],
-  "why": "$\\chi_T$ is defined before its first use; the printed text defines it in Proposition 2.8. The Koszul resolution gives every factor $1-y^{-\\xi}$ in this section. The last sentence says how the formulas of the additive version differ, because most sources treat that version.",
+  "why": "$\\chi_T$ is defined before its first use; the printed text defines it in Proposition 2.8. The Koszul resolution gives every factor $1-y^{-\\xi}$ in this section.",
   "full": [
    "2-2",
    "2-3",
@@ -275,7 +279,7 @@
   "kinds": [
    "added step"
   ],
-  "why": "The reason why it suffices to invert the root factors for $\\iota_*$ to become an isomorphism. The subscript $loc$ is defined here, where it first occurs, with the character written $y^\\alpha$ throughout. The localization of $\\mathcal O(T\\times T^\\vee)$, which the printed text writes out after Definition 2.7, is contained in this definition.",
+  "why": "The reason why it suffices to invert the root factors for $\\iota_*$ to become an isomorphism: in a basis given by the Iwahori orbits it is triangular, and its diagonal entries come from tangent spaces whose weights are roots. The subscript $loc$ is defined here, where it first occurs, with the character written $y^\\alpha$ throughout. The localization of $\\mathcal O(T\\times T^\\vee)$, which the printed text writes out after Definition 2.7, is contained in this definition.",
   "full": [
    "2.3-6",
    "2.3-7",
@@ -309,7 +313,7 @@
   "kinds": [
    "reworded"
   ],
-  "why": "Both functions are defined in one sentence. As in the paper, the text says that they are the notation for abelianized functions.",
+  "why": "Both functions are defined in one sentence, as the notation for images under $ab$. They are the $y^\\xi$ and $x^\\lambda$ of Sections 2.1 and 2.2.",
   "full": [
    "2.3-15",
    "2.3-16"
@@ -324,7 +328,7 @@
    "reworded",
    "reference made exact"
   ],
-  "why": "$\\chi_T$ is defined in Section 2.1 by its product formula; the notation $\\wedge^*(V^\\vee[1])$ depends on a sign convention. Parentheses are added in the quotients. [11, Proposition A.2] is stated in quantized homology with Euler classes.",
+  "why": "$\\chi_T$ is defined at the beginning of Section 2.3 by its product formula; the notation $\\wedge^*(V^\\vee[1])$ depends on a sign convention. Parentheses are added in the quotients. [11, Proposition A.2] is stated in quantized homology with Euler classes.",
   "full": [
    "2.3-18",
    "2.3-19",
@@ -355,7 +359,7 @@
    "reworded",
    "definition added"
   ],
-  "why": "The weight of $T$ on each basis vector is stated, because it fixes the characters in Proposition 2.9. Points of $Gr_{GL_d}$ are identified with lattices.",
+  "why": "Says for which formula of Section 3 the case $GL_d$ is worked out. The weights of $T$ on $\\mathbb C^d$ are stated, because they fix the characters in Proposition 2.9. Points of $Gr_{GL_d}$ are identified with lattices.",
   "full": [
    "2.3-25",
    "2.3-26"
@@ -379,7 +383,7 @@
   "kinds": [
    "reworded"
   ],
-  "why": "Says where the formulas for $GL_d$ return, and what the next two results are for. The paper introduces them as results on the passage from $N$ to a subrepresentation.",
+  "why": "Says what the next two results are for. The paper introduces them as results on the passage from $N$ to a subrepresentation.",
   "full": [
    "2.3-30"
   ]
@@ -419,7 +423,7 @@
    "reference made exact",
    "added step"
   ],
-  "why": "The word `of' is supplied in `a central cocharacter of $G$', with its meaning, and the map between the two algebras is defined. The letter $\\xi$ is a coweight here, and the statement introduces it as a cocharacter.",
+  "why": "The word `of' is supplied in `a central cocharacter of $G$', with its meaning, and the map between the two algebras is defined. The cocharacter is written $\\lambda$, as all coweights in this section; the paper writes $\\xi$, which is a weight elsewhere.",
   "full": [
    "2.3-35",
    "2.3-36",
@@ -432,7 +436,7 @@
   "kinds": [
    "added step"
   ],
-  "why": "[25, Theorem 2.9] treats the additive case, and the article uses the multiplicative one. This is the argument in K-theory: the restriction is injective, $r_\\xi$ becomes invertible, and its powers move every class into the image.",
+  "why": "[25, Theorem 2.9] treats the additive case, and the article uses the multiplicative one. This is the argument in K-theory: the restriction is injective, $r_\\lambda$ becomes invertible, and its powers move every class into the image.",
   "full": [
    "2.3-39",
    "2.3-40",
@@ -451,7 +455,7 @@
    "added step",
    "reference made exact"
   ],
-  "why": "The first sentence says what Section 2.4 shows. Names the product on $K^T(R_{G,N})$, whose spectrum is taken in Lemma 2.12, and extends the abelianization map to it, so that the isomorphisms of Proposition 2.15 can be compared. The cited Lemma 5.3 is stated in homology. In K-theory the isomorphism is the cited proposition of Merkurjev, under the assumption on $\\pi_1(G)$ that this section makes.",
+  "why": "The first sentence says what Section 2.4 shows, and the second why one passes from $T/W$ to $T$. The product on $K^T(R_{G,N})$, whose spectrum is taken in Lemma 2.12, is named, and the abelianization map is extended to it, so that the isomorphisms of Proposition 2.15 can be compared. The cited Lemma 5.3 is stated in homology. In K-theory the isomorphism is the cited proposition of Merkurjev, under the assumption on $\\pi_1(G)$ that this section makes.",
   "full": [
    "2.4-1",
    "2.4-2",
@@ -483,7 +487,7 @@
   "kinds": [
    "correction"
   ],
-  "why": "The locus $y^\\chi=1$ is a subtorus only for a primitive character; for $SL_2$ and its root it has two components. For the quivers of the paper every such character is primitive. The weight $0$ is left out, since it would give all of $T$. Weights are written $\\xi$, because $w$ denotes Weyl group elements. The word downstairs, which the paper uses in $T$ and in $T/W$, is kept for $T/W$.",
+  "why": "The locus $y^\\chi=1$ is a subtorus only for a primitive character; for $SL_2$ and its root it has two components. For the quivers of the paper every such character is primitive. The weight $0$ is left out, since it would give all of $T$. Weights are written $\\xi$, because $w$ denotes Weyl group elements. The paper calls the hyperplanes in $T$ and their images in $T/W$ downstairs, and their preimages in $\\widetilde{\\mathcal M}^\\times(G,N)$ and $\\mathcal M^\\times(G,N)$ upstairs. Of the preimages only those in $\\mathcal M^\\times(G,N)$ need a name later, and they are called root and matter divisors, as in Section 1.2.",
   "full": [
    "2.4-8",
    "2.4-9"
@@ -497,7 +501,7 @@
    "moved",
    "added step"
   ],
-  "why": "The definition of $G_\\alpha$, before its first use, with the word connected added: in $GL_4$ the subgroup $GL_2\\times(\\mathbb C^*)^2$ and its extension by the permutation of the last two coordinates have the same roots. Proposition 2.5 describes the ring of invariants, and the formula here gives the unfolded ring. Section 3 uses it as the local equation at a root hyperplane.",
+  "why": "The definition of $G_\\alpha$, before its first use, with the word connected added: in $GL_4$ the subgroup $GL_2\\times(\\mathbb C^*)^2$ and its extension by the permutation of the last two coordinates have the same roots. Proposition 2.5 describes the ring of invariants, and the formula here gives the ring before invariants. Section 3 uses it as the local equation at a root hyperplane.",
   "full": [
    "2.4-10",
    "2.4-12",
@@ -519,7 +523,7 @@
   "kinds": [
    "correction"
   ],
-  "why": "$X_O$ is defined as $X\\setminus\\bigcup_iD_i$, which is how the paper describes it in the sentence after its definition. The printed formula $X_O=\\bigcap_iU(D_i^o)$ gives this set for $n\\geq2$. For one divisor, as for $GL_2$ with $N=0$, it gives $X\\setminus D_1^{sing}$. The set $X_o$ is written $X_{\\leq1}$, because $T_o$ has another meaning in Section 7. The definition does not ask for transverse intersections, which its formulas do not use. The notation $D_i^{sm}$ is not used later and is omitted.",
+  "why": "$X_O$ is defined as $X\\setminus\\bigcup_iD_i$, which is how the paper describes it in the sentence after its definition. The printed formula $X_O=\\bigcap_iU(D_i^o)$ gives this set for $n\\geq2$. For one divisor, as for $GL_2$ with $N=0$, it gives $X\\setminus D_1^{sing}$. The set $X_o$ is written $X_{\\leq1}$, because $T_o$ has another meaning in Section 7. The definition does not ask for transverse intersections, which its formulas do not use. The notation $D_i^{sm}$ is not used later and is omitted. The last sentence says what the set $X_{\\leq1}$ is for.",
   "full": [
    "2.4-21",
    "2.4-22"
@@ -541,6 +545,7 @@
    "2.4-23",
    "2.4-24",
    "2.4-25",
+   "2.4-11",
    "2.4-28",
    "2.4-29",
    "2.4-40",
@@ -571,9 +576,10 @@
  "2.5-1": {
   "from": [],
   "kinds": [
-   "added step"
+   "added step",
+   "definition added"
   ],
-  "why": "Says what the second torus is for: the parameters $a_{i,\\beta}$ are its coordinates.",
+  "why": "Names the second torus, whose coordinates are the parameters $a_{i,\\beta}$, by its usual name.",
   "full": [
    "2.5-1"
   ]
@@ -613,9 +619,8 @@
    "reworded",
    "added step"
   ],
-  "why": "The proposition is reduced to Proposition 2.4 for a larger torus, with the reason for the new factor. The second part gives the freeness over $\\mathcal O(T)$ that Section 3 uses.",
+  "why": "The proposition is reduced to Proposition 2.4 for a larger torus, with the reason for the new factor.",
   "full": [
-   "2.5-3",
    "2.5-6",
    "2.5-7"
   ]
@@ -639,8 +644,9 @@
   "kinds": [
    "added step"
   ],
-  "why": "Section 3 uses the local models for the deformed branch, where the hyperplanes of the framing have moved. The paper states them only for the undeformed branch.",
+  "why": "Section 3 uses the local models for the deformed branch, where the hyperplanes of the framing have moved. The paper states them only for the undeformed branch. The pullback to $T$, which those models describe, is defined for the deformed branch here.",
   "full": [
+   "2.5-3",
    "2.5-10",
    "2.5-11",
    "2.5-12",

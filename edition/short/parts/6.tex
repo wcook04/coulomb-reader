@@ -1,38 +1,39 @@
 \section{Gradings}\label{s:grading}
 
 \psg{6-1}
-The gradings of this section exclude outputs of disks in Sections 7 and 8, because products preserve them. For $\mathcal T^w_{c_1}>\mathcal T^w_{c_2}$ and $p\in\mathcal T^w_{c_1}\cap\mathcal T^w_{c_2}$ let $\gamma_p$ be the path of Section~\ref{s:wrapping} from $\mathcal T_{c_1}$ through $p$ to $\mathcal T_{c_2}$. If $c_1=c_2$, we close it inside this \full[6-2]{contractible} Lagrangian. The number $\deg_f(\gamma_p)$ of counter-clockwise turns of a continuous $f:\MCB(\Gamma,\vec d)\to\C^*$ along the loop makes $\End(\mathcal T_c)$ a $\Z$-graded algebra.
-If $c_1\ne c_2$, the path cannot be closed in this way, and its degree is defined only after a branch of $\arg f$ is chosen on every $\mathcal T_c$.
+We show that functions without zeros on $\MCB(\Gamma,\vec d)$ give the gradings of $\mathrm{KLRW}$ from Section~\ref{intro gradings}. Products preserve these gradings, which excludes many outputs of disks in Sections 7 and 8.
+For $p\in\mathcal T^w_{c_1}\cap\mathcal T^w_{c_2}$ with $\mathcal T^w_{c_1}>\mathcal T^w_{c_2}$ let $\gamma_p$ be the path of Section~\ref{s:wrapping} from $\mathcal T_{c_1}$ through $p$ to $\mathcal T_{c_2}$. If $c_1=c_2$, we close it inside this \full[6-2]{contractible} Lagrangian, and the number $\deg_f(\gamma_p)$ of counterclockwise turns of a continuous $f:\MCB(\Gamma,\vec d)\to\C^*$ along the loop makes $\End(\mathcal T_c)$ a $\Z$-graded algebra.
+For $c_1\ne c_2$ a degree requires a branch of $\arg f$ on every $\mathcal T_c$.
 
 \psg{6-2}
 Let
 \begin{equation*}
 f_i=\prod_{\alpha=1}^{d_i}y_{i,\alpha}\quad\text{for each vertex }i,\qquad\qquad f_0=r_{\mathbf 1}.
 \end{equation*}
-They have no zeros, $f_0$ by Proposition~\ref{removing framing}. The $f_i$ give the \textbf{equivariant $q_i$-gradings}, and $f_0$ with a correction by the $f_i$ gives the \textbf{$q$-grading}.
+They have no zeros, $f_0$ by Proposition~\ref{removing framing}. The $f_i$ give the \textbf{equivariant $q_i$-gradings}, and $f_0$, corrected by the $f_i$, the \textbf{$q$-grading}.
 
 \psg{6-3}
-On $(T^\vee\times T_O)/W$ Proposition~\ref{p:111} and \eqref{def u coord} give
+On $(T^\vee\times T_O)/W$ Proposition~\ref{p:111} and \eqref{def u coord} give, with the rules below in braces,
 \begin{equation}\label{eq:f0}
 f_0=\underbrace{\prod_{i,\alpha}u_{i,\alpha}^{-1}}_{\text{rule 1}}\cdot\underbrace{\prod_{(j)\to(i)}\prod_{\alpha,\beta}\Bigl(1-\frac{y_{j,\beta}}{y_{i,\alpha}}\Bigr)}_{\text{rule 4}}\cdot\underbrace{\prod_{i,\alpha,\beta}\Bigl(1-\frac{a_{i,\beta}}{y_{i,\alpha}}\Bigr)}_{\text{rule 3}}
 \cdot\underbrace{\prod_i\prod_{\substack{(\alpha,\beta)\\\alpha\ne\beta}}\Bigl(1-\frac{y_{i,\alpha}}{y_{i,\beta}}\Bigr)^{-1}}_{\text{rule 2}}.
 \end{equation}
 
 \psg{6-4}
-In a weighted diagram the following rules 1 to 5 add up to the $q$-degree, and rule 6 to the $q_i$-degree. The braces in \eqref{eq:f0} show their origin.
+The $q$-degree of a weighted diagram is the sum of the contributions by rules 1 to 5, its $q_i$-degree that by rule 6.
 
 \psg{6-5}
 \begin{enumerate}
-\item $w$ for a weight $w$;
+\item $w$ for a strand of weight $w$;
 \item $-1$ for a crossing of black strands with the same label;
 \item $\frac12$ for a crossing of a black $(i)$ with a red $[i]$;
 \item $\frac12$ for a crossing of black strands with labels joined by an arrow;
 \item $0$ for other crossings;
-\item $+1$ where a strand $(i)$ passes a fixed $\theta_0\in S^1\setminus F$ with increasing argument, and $-1$ with decreasing argument. A black point at $\theta_0$ is first moved slightly towards larger arguments.
+\item $+1$ where a strand $(i)$ passes a fixed $\theta_0\in S^1\setminus F$ with increasing argument, $-1$ with decreasing argument. Black points at $\theta_0$ are first moved slightly to larger arguments.
 \end{enumerate}
 
 \psg{6-6}
-For $c_1\ne c_2$ the rules come from a choice of branches on the $\mathcal T_c$. In the rest of this section we write it down and prove the rules. Of these results later sections use only Lemma~\ref{l:one-factor} and Proposition~\ref{p:degrees}. With $Y=\log y,\ s(Z)=2\sinh(Z/2)$ the identity $1-e^{-Z}=e^{-Z/2}s(Z)$ \full[6-15]{makes} \eqref{eq:f0} symmetric in the ends of an arrow, like rule 4:
+We choose branches of $\arg f$ on the $\mathcal T_c$ and prove the rules. Of what follows, later sections use only Lemma~\ref{l:one-factor} and Proposition~\ref{p:degrees}. With $Y=\log y,\ s(Z)=2\sinh(Z/2)$ the identity $1-e^{-Z}=e^{-Z/2}s(Z)$ \full[6-15]{makes} \eqref{eq:f0} symmetric in the ends of arrows, like rule 4:
 \begin{equation}\label{eq:f0-symmetric}
 \begin{aligned}
 f_0\prod_if_i^{e_i/2}&=\mathrm{const}\cdot\prod_{i,\alpha}u_{i,\alpha}^{-1}\prod_{(j)\to(i)}\prod_{\alpha,\beta}s(Y_{i,\alpha}-Y_{j,\beta})\\
@@ -40,14 +41,13 @@ f_0\prod_if_i^{e_i/2}&=\mathrm{const}\cdot\prod_{i,\alpha}u_{i,\alpha}^{-1}\prod
 e_i&=m_i+\sum_{(k)\to(i)}d_k-\sum_{(i)\to(k)}d_k .
 \end{aligned}
 \end{equation}
-In Example~\ref{smallest case} the \full[6-8]{degrees} of $v_+,v_-,\delta$ are $(\frac12,\frac12,1)=\deg_{f_0}+\frac12\deg_{f_1}$, while $f_0$ gives $(0,1,1)$.
+In Example~\ref{smallest case} the rules give $v_+,v_-,\delta$ the \full[6-8]{degrees} $(\frac12,\frac12,1)=\deg_{f_0}+\frac12\deg_{f_1}$, while $f_0$ gives $(0,1,1)$.
 
 \psg{6-7}
-The degree of a path should not change when an end moves inside its Lagrangian. On $\mathcal T_c$ the arguments of $u$ and $y$ are constant, so the argument of \eqref{eq:f0-symmetric} varies only through the factors $s(Z)$. There $\operatorname{Im}Z\notin2\pi\Z$ is constant. Let $\kappa(Z)$ be the angle from the value of $s$ at $\operatorname{Re}Z=0$ to $s(Z)$:
+The degree of a path should not change when an end moves inside its Lagrangian, so we subtract the variation of the argument of \eqref{eq:f0-symmetric} there. On $\mathcal T_c$ the arguments of $u$ and $y$ are constant, so only the factors $s(Z)$ turn, and $\operatorname{Im}s(Z)\ne0$ because $\operatorname{Im}Z\notin2\pi\Z$. Let $\kappa(Z)$ be the angle from $s(\sqrt{-1}\operatorname{Im}Z)$ to $s(Z)$:
 \begin{equation*}
 \kappa(Z)=\arg\frac{s(Z)}{\sqrt{-1}\,\sin(\frac12\operatorname{Im}Z)}\in\Bigl(-\frac\pi2,\frac\pi2\Bigr).
 \end{equation*}
-We subtract these angles at both ends of a path.
 
 \psg{6-8}
 \begin{xdefinition}[Degrees]\label{d:q-degree}
@@ -73,36 +73,36 @@ If $\mathcal T^w_{c_1}>\mathcal T^w_{c_2}$, $p\in\mathcal T^w_{c_1}\cap\mathcal 
 
 \psg{6-10}
 \begin{proof}
-Let $Z=Y_b-Y_a$, with constant $Y_a$ for red $a$. On the isotopies $Z$ avoids the simple zeros $2\pi\sqrt{-1}\,l$ of $s$, so there are $k,k'\in\Z$ with
+Let $Z=Y_b-Y_a$, with constant $Y_a$ for red $a$. The isotopies run over $T_O$, where $Z$ avoids the simple zeros $2\pi\sqrt{-1}\,l$ of $s$. On each isotopy the points with $\operatorname{Re}Z=0$ form a connected set. So there are $k,k'\in\Z$ with
 \begin{equation*}
 \operatorname{Re}Z=0\ \Longrightarrow\ \operatorname{Im}Z\in\begin{cases}(2\pi k,2\pi k+2\pi)&\text{on the isotopy of }\mathcal T_{c_1},\\(2\pi k',2\pi k'+2\pi)&\text{on the isotopy of }\mathcal T_{c_2}.\end{cases}
 \end{equation*}
-Between the isotopies $\gamma_p$ runs through $p$, and $Z$ passes beside $m=|k'-k|$ zeros, one for \full[6-22]{each crossing}. We show that it passes them upwards with $\operatorname{Re}Z>0$ or downwards with $\operatorname{Re}Z<0$, hence counter-clockwise. Each adds $\pi$ to $\arg s(Z)$.
+Between the isotopies $\gamma_p$ runs through $p$, and $Z$ passes beside $m=|k'-k|$ zeros, one for \full[6-22]{each crossing}. We show that it does so upwards with $\operatorname{Re}Z>0$ or downwards with $\operatorname{Re}Z<0$, hence counterclockwise.
 
 \psg{6-11}
-Let $\rho_a=\operatorname{Re}Y_a(p)$, $\rho_b=\operatorname{Re}Y_b(p)$. If $k'>k$, then at $\rho_a$, where the curves of $a$ meet, the curve of $b$ in $\mathcal T^w_{c_2}$ has a larger argument than that in $\mathcal T^w_{c_1}$. By Definition~\ref{def:positive} this happens only to the left of $\rho_b$, where the curves of $b$ meet. Hence $\operatorname{Re}Z(p)=\rho_b-\rho_a>0$. Similarly $k'<k$ gives $\operatorname{Re}Z(p)<0$.
+Let $\rho_a=\operatorname{Re}Y_a(p),\ \rho_b=\operatorname{Re}Y_b(p)$. If $k'>k$, at $\log|y|=\rho_a$, where the curves of $a$ meet and $\operatorname{Re}Z=0$, the curve of $b$ has a larger argument in $\mathcal T^w_{c_2}$ than in $\mathcal T^w_{c_1}$. By Definition~\ref{def:positive} this happens only for $\log|y|<\rho_b$, because the curves of $b$ meet only at $\rho_b$. Hence $\operatorname{Re}Z(p)=\rho_b-\rho_a>0$. Similarly $k'<k$ gives $\operatorname{Re}Z(p)<0$.
 
 \psg{6-12}
-Since $\arg s(Z)-\kappa(Z)$ is constant on $\mathcal T_c$, we \full[6-25]{may assume} that $\operatorname{Re}Z=\kappa(Z)=0$ on both isotopies and that $\operatorname{Re}Z$ has one sign between them. Then only the zeros contribute, together $\pi m$.
+Since $\arg s(Z)-\kappa(Z)$ is constant on $\mathcal T_c$, we \full[6-25]{may assume} that $\operatorname{Re}Z=\kappa(Z)=0$ on both isotopies and $\operatorname{Re}Z$ has one sign between them. In this closed half plane we move $Z$ to the imaginary axis with half-circles around the $m$ zeros. Only these change $\arg s(Z)$, each by $\pi$.
 \end{proof}
 
 \psg{6-13}
 \begin{xproposition}[Rules]\label{p:degrees}
 \begin{enumerate}
 \item If $\mathcal T^w_{c_1}>\mathcal T^w_{c_2}$ and $p\in\mathcal T^w_{c_1}\cap\mathcal T^w_{c_2}$, the rules give $D(p)$ the degrees $\deg_q(\gamma_p),\deg_{q_i}(\gamma_p)$.
-\item With $\deg\hbar=\deg\eta=0$ products and continuation maps preserve all degrees.
+\item With $\deg\hbar=\deg\eta=0$ degrees add in products, and continuation maps preserve them.
 \item $\deg_q=\deg_{f_0}+\frac12\sum_ie_i\deg_{f_i},\ \deg_{q_i}=\deg_{f_i}$ on $\End(\mathcal T_c)$.
 \end{enumerate}
 \end{xproposition}
 
 \psg{6-14}
 \begin{proof}
-(1) By the definition of weights and Lemma~\ref{l:one-factor}, the factors contribute
+(1) By definition of weights and Lemma~\ref{l:one-factor}, the factors contribute
 \begin{equation*}
-u^{-1}:\ w\ \text{ (rule 1)},\qquad s(Z):\ \tfrac m2\ \text{ (rules 3, 4)},\qquad s(Z)^{-2}:\ -m\ \text{ (rule 2)}.
+u^{-1}:\ w\ \text{ (rule 1)},\qquad s(Z):\ \tfrac m2\ \text{ (rules 3, 4)},\qquad s(Z)^{-2}:\ -m\ \text{ (rule 2)},\qquad\text{no factor}:\ 0\ \text{ (rule 5)}.
 \end{equation*}
-After subtraction of the end terms $B$, the turns of the strands $(i)$ \full[6-30]{add up to} rule 6.
+With the end terms $B$ the turns of the strands $(i)$ \full[6-30]{add up to} rule 6.
 
 \psg{6-15}
-(2),(3) A function without zeros does not turn along the boundary of a disk, and the end terms cancel in products and on closed paths. The disks of a continuation element have one corner $p$ and boundary homotopic to the inverse of $\gamma_p$, so $\deg p=0$.
+(2) The boundary of a triangle with output $p_{13}$ is homotopic to $\gamma_{p_{12}}\gamma_{p_{23}}\gamma_{p_{13}}^{-1}$. As $f_0,f_i$ have no zeros, they do not turn along it, and the end terms cancel. The disks of a continuation element have one corner $p$ and boundary homotopic to $\gamma_p^{-1}$, so $\deg p=0$. (3) On closed paths the end terms cancel.
 \end{proof}

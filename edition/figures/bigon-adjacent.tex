@@ -4,122 +4,127 @@
 % Corners as in the original drawing: 1, 2, 3 for vertex i and 4, 5, 6 for vertex j, where
 % 1, 4 lie on T_1 and T_2;  2, 5 on T_2 and T_3;  3, 6 on T_1 and T_3.
 % The disk drawn in (b) and (c) gives the FIRST output term, the dot on strand (i).
+% live=... is the way of the website's two moving points, 1 on S_i and 2 on S_j. In (b) equal parts of corresponding sides belong to one
+% point of the disk, because the triangles are homothetic.
+% The two copies of the disk: each is light yellow, and darker where both lie. The boundary band of S_i is yellow, that of S_j violet.
 \documentclass[tikz,border=3pt]{standalone}
 \usepackage{figstyle}
-% \hatched{path}: thin parallel lines inside a region, for the sheet of vertex j (the sheet of vertex i is filled)
-\newcommand\hatched[1]{\begin{scope}\clip #1;
-  \foreach \k in {-50,...,50} \draw[draw=nodej, line width=0.55pt] (0,0) ++({\k*0.14cm},-3cm) -- ++(6cm,6cm);\end{scope}}
+\tikzset{band j/.style={draw=nodej, line width=3.4pt}, band i/.style={disk boundary, line width=3.4pt}}
 % \topends{role}{x of i}{x of j}{name}: letters i and j at the upper ends of a pair of lines, the name of the object above them
 \newcommand\topends[4]{\node[tag, text=#1, anchor=base, yshift=5pt] at ({#2},\fcT) {$i$};
   \node[tag, text=#1, anchor=base, yshift=5pt] at ({#3},\fcT) {$j$};
-  \node[tag, text=#1, anchor=base, yshift=18pt] at ({((#2)+(#3))/2},\fcT) {$#4$};}
-% \clearpoint{p}{1}{angle}: \lagpoint with a white ground under the number, where it lies on the hatching
-\newcommand\clearpoint[3]{\path (#1) ++(#3:8.5pt) node[fill=paper, inner sep=0.8pt] {$#2$}; \fill[fill=ink] (#1) circle[radius=2pt];}
-% \pointer{from}{to}: thin line from a label to the thing it names
-\newcommand\pointer[3][ink]{\draw[draw=#1, line width=0.6pt] #2 -- #3;}
+  \node[tag, text=#1, anchor=base, yshift=17pt] at ({((#2)+(#3))/2},\fcT) {$#4$};}
+% \num{p}{1}{angle}{distance in pt}: a corner and its number, in the free sector between two lines
+\newcommand\num[4]{\path (#1) ++(#3:#4pt) node[inner sep=0pt] {$#2$}; \fill[fill=ink] (#1) circle[radius=2pt];}
 \begin{document}
 \begin{tikzpicture}
-% slopes of T_1 and T_3, the same on both cylinders and for both vertices; T_2 has slope 0
-\def\sOne{-0.26} \def\sThree{0.17}
 % -------------------------------------------------------------------------------------------------- (a) the relation
-\begin{scope}[shift={(3.05,4.3)}]
+\begin{scope}[shift={(4.3,3.85)}]
   \def\w{0.8}
   \draw[strand j] (\w,0) to[up] (0,1) to[up] (\w,2);
-  \draw[strand i] (0,0) to[up] (\w,1) to[up] (0,2);
+  \draw[strand] (0,0) to[up] (\w,1) to[up] (0,2);
+  \foreach \x/\y/\s in {0/\w/1,\w/0/2} {\draw[live=a\s/c1] (\x,0) to[up] (\y,1); \draw[live=a\s/c2] (\y,1) to[up] (\x,2);}
   \foreach \x in {0,\w} {\objbar{lagone}{(\x,0)}{}{0} \objbar{lagtwo}{(\x,1)}{}{0} \objbar{lagthree}{(\x,2)}{}{0}}
   \node[tag, inner sep=8pt, text=lagone, anchor=east] at (0,0) {$\mathcal T_1$};
   \node[tag, inner sep=8pt, text=lagtwo, anchor=east] at (0,1) {$\mathcal T_2$};
   \node[tag, inner sep=8pt, text=lagthree, anchor=east] at (0,2) {$\mathcal T_3$};
   \node[tag, anchor=east] at (0.03,0.32) {$1$}; \node[tag, anchor=west] at (\w-0.03,0.32) {$4$};
   \node[tag, anchor=west] at (\w-0.03,1.35) {$2$}; \node[tag, anchor=east] at (0.03,1.35) {$5$};
-  \foot[nodei]{(0,0)}{i} \foot[nodej]{(\w,0)}{j}
+  \foot{(0,0)}{i} \foot[nodej]{(\w,0)}{j}
   \sign{(1.75,1)}{=\,\eta}
   \begin{scope}[shift={(2.6,0)}]
-    \draw[strand i] (0,0) -- (0,2); \draw[strand j] (\w,0) -- (\w,2);
+    \draw[strand] (0,0) -- (0,2); \draw[strand j] (\w,0) -- (\w,2);
     \foreach \x in {0,\w} {\objbar{lagone}{(\x,0)}{}{0} \objbar{lagthree}{(\x,2)}{}{0}}
-    \sdot{(0,1)}
+    \sdot{(0,1)} \draw[live=a1/c3] (0,2) -- (0,0); \draw[live=a2/c3] (\w,2) -- (\w,0);
     \node[tag, anchor=east] at (0,0.5) {$3$}; \node[tag, anchor=west] at (\w,0.5) {$6$};
-    \foot[nodei]{(0,0)}{i} \foot[nodej]{(\w,0)}{j}
+    \foot{(0,0)}{i} \foot[nodej]{(\w,0)}{j}
   \end{scope}
   \sign{(4.25,1)}{{-}\,\eta}
   \begin{scope}[shift={(5.1,0)}]
-    \draw[strand i] (0,0) -- (0,2); \draw[strand j] (\w,0) -- (\w,2);
+    \draw[strand] (0,0) -- (0,2); \draw[strand j] (\w,0) -- (\w,2);
     \foreach \x in {0,\w} {\objbar{lagone}{(\x,0)}{}{0} \objbar{lagthree}{(\x,2)}{}{0}}
     \sdot{(\w,1)}
-    \foot[nodei]{(0,0)}{i} \foot[nodej]{(\w,0)}{j}
+    \foot{(0,0)}{i} \foot[nodej]{(\w,0)}{j}
   \end{scope}
-  \node[tag, anchor=east] at (-1.1,1) {$(j)\to(i)$};
-  \panel{(2.95,-1.1)}{a}
+  \node[tag, anchor=east] at (-1.5,1) {$(j)\to(i)$};
 \end{scope}
+\panel{(-1.05,5.75)}{a}
 % ---------------------------------------------------------------------------------------------- (b) the y cylinder
-% T_1: x = c + s1 h,  T_2: x = g,  T_3: x = c + s3 h,  with (c,g) = (0.04,-0.08) for i and (0.15,-0.17) for j. Heights:
-%   1: -0.12/-0.26 = 0.4615    2: -0.12/0.17 = -0.7059    3: 0
-%   4: -0.32/-0.26 = 1.2308    5: -0.32/0.17 = -1.8824    6: 0
-% The two triangles have parallel sides, so the biholomorphism that carries 4,5,6 to 1,2,3 is the homothety of log y with
-% ratio r = 0.12/0.32 = 0.375. Its only fixed point is y_0, at x = (0.04 - 0.15 r)/(1 - r) = -0.026, h = 0: there y_i = y_j.
-\begin{scope}[shift={(2.6,0)}, flat, x=5.2cm]
-  \def\ci{0.04} \def\gi{-0.08} \def\cj{0.15} \def\gj{-0.17}
-  \pgfmathsetmacro\ratio{(\ci-\gi)/(\cj-\gj)} \pgfmathsetmacro\yzero{(\ci-\ratio*\cj)/(1-\ratio)}
-  \flatset{-0.5}{-2}{2}
-  \lagmeet{b1}{\ci}{\sOne}{\gi}{0}{0} \lagmeet{b2}{\gi}{0}{\ci}{\sThree}{0} \lagmeet{b3}{\ci}{\sOne}{\ci}{\sThree}{0}
-  \lagmeet{b4}{\cj}{\sOne}{\gj}{0}{0} \lagmeet{b5}{\gj}{0}{\cj}{\sThree}{0} \lagmeet{b6}{\cj}{\sOne}{\cj}{\sThree}{0}
-  \flatdisk{\lagat{b1}{0} -- \lagat{b2}{0} -- \lagat{b3}{0} -- cycle}
-  \hatched{(b4) -- (b5) -- (b6) -- cycle}
-  \draw[disk boundary] (b1) -- (b2) -- (b3) -- cycle;
-  \draw[disk boundary] (b4) -- (b5) -- (b6) -- cycle;
-  \flatcyl{-0.5}{-2}{2} \flatends{y}
-  \foreach \c/\g in {\ci/\gi,\cj/\gj} {\flatlag[lag one]{\c}{\sOne}{\fcB}{\fcT} \flatlag[lag two]{\g}{0}{\fcB}{\fcT}
-    \flatlag[lag three]{\c}{\sThree}{\fcB}{\fcT}}
-  \foreach \c/\g/\p/\q/\r in {\ci/\gi/b1/b2/b3,\cj/\gj/b4/b5/b6} {\flatlag[disk arrow]{\g}{0}{\lagh{\p}}{\lagh{\q}}
-    \flatlag[disk arrow]{\c}{\sThree}{\lagh{\q}}{\lagh{\r}} \flatlag[disk arrow]{\c}{\sOne}{\lagh{\r}}{\lagh{\p}}}
-  \topends{lagone}{\fcx{\ci}{\sOne}{\fcT}}{\fcx{\cj}{\sOne}{\fcT}}{\mathcal T_1}
+% T_1: x = c - 0.2 h,  T_2: x = g,  T_3: x = c + 0.2 h. Triangle j has its corners at h = 1.6 (4), -1.6 (5), 0 (6), and triangle i
+% is its image under the homothety of log y with ratio r = 0.36 about y_0, the centre of the inscribed circle of triangle j. So the three
+% gaps between the triangles are equal, and y_0 is the only fixed point of the biholomorphism that carries 4,5,6 to 1,2,3: there y_i = y_j.
+\begin{scope}[shift={(2.35,0)}, flat, x=5.7cm, y=1.1cm]
+  \def\s{0.2} \def\hj{1.6} \def\r{0.36} \def\gj{-0.179}
+  \pgfmathsetmacro\cj{\gj+\s*\hj}
+  \pgfmathsetmacro\wj{(\cj-\gj)*5.7} \pgfmathsetmacro\vj{1.1*\hj}
+  \pgfmathsetmacro\rho{\vj*\wj/(\vj+veclen(\wj,\vj))} % \wj width, 2\vj height, \rho inradius of triangle j in cm
+  \pgfmathsetmacro\yzero{\gj+\rho/5.7}
+  \pgfmathsetmacro\gi{\yzero+\r*(\gj-\yzero)} \pgfmathsetmacro\ci{\yzero+\r*(\cj-\yzero)}
+  \flatset{-0.418}{-2.05}{1.9}
+  \lagmeet{b1}{\ci}{-\s}{\gi}{0}{0} \lagmeet{b2}{\gi}{0}{\ci}{\s}{0} \lagmeet{b3}{\ci}{-\s}{\ci}{\s}{0}
+  \lagmeet{b4}{\cj}{-\s}{\gj}{0}{0} \lagmeet{b5}{\gj}{0}{\cj}{\s}{0} \lagmeet{b6}{\cj}{-\s}{\cj}{\s}{0}
+  \fill[disk] (b4) -- (b5) -- (b6) -- cycle; \fill[disktwo] (b1) -- (b2) -- (b3) -- cycle;
+  \draw[band i] (b1) -- (b2) -- (b3) -- cycle;
+  \draw[band j] (b4) -- (b5) -- (b6) -- cycle;
+  \flatcyl{-0.418}{-2.05}{1.9} \flatends{y}
+  \foreach \c/\g in {\ci/\gi,\cj/\gj} {\flatlag[lag one]{\c}{-\s}{\fcB}{\fcT} \flatlag[lag two]{\g}{0}{\fcB}{\fcT}
+    \flatlag[lag three]{\c}{\s}{\fcB}{\fcT}}
+  % arrowheads on the outer triangle only; the inner one has the same orientation
+  \flatlag[disk arrow]{\gj}{0}{\lagh{b4}}{\lagh{b5}} \flatlag[disk arrow]{\cj}{\s}{\lagh{b5}}{\lagh{b6}}
+  \flatlag[disk arrow]{\cj}{-\s}{\lagh{b6}}{\lagh{b4}}
+  \topends{lagone}{\fcx{\ci}{-\s}{\fcT}}{\fcx{\cj}{-\s}{\fcT}}{\mathcal T_1}
   \topends{lagtwo}{\gi}{\gj}{\mathcal T_2}
-  \topends{lagthree}{\fcx{\ci}{\sThree}{\fcT}}{\fcx{\cj}{\sThree}{\fcT}}{\mathcal T_3}
-  \pointer{(-0.27,0.92)}{(-0.115,0.82)} \node[tag, anchor=east] at (-0.27,0.92) {$\mathcal S_j$};
-  \pointer{(-0.27,-0.46)}{(-0.056,-0.33)} \node[tag, anchor=east] at (-0.27,-0.46) {$\mathcal S_i$};
-  \pointer[mark]{(-0.27,0.08)}{(\yzero,0)}
-  \fill[fill=mark] (\yzero,0) circle[radius=2.2pt]; \node[tag, text=mark, anchor=east] at (-0.27,0.08) {$y_0$};
-  \clearpoint{b1}{1}{190} \clearpoint{b2}{2}{179} \path (b3) ++(8.2pt,0) node[inner sep=0pt] {$3$}; \fill[fill=ink] (b3) circle[radius=2pt];
-  \lagpoint{b4}{4}{25} \lagpoint{b5}{5}{165} \lagpoint{b6}{6}{0}
+  \topends{lagthree}{\fcx{\ci}{\s}{\fcT}}{\fcx{\cj}{\s}{\fcT}}{\mathcal T_3}
+  \draw[draw=mark, line width=0.6pt] (-0.295,0.64) -- (\yzero,0); \node[tag, text=mark, anchor=east, inner sep=1.5pt] at (-0.295,0.64) {$y_0$};
+  \fill[fill=mark] (\yzero,0) circle[radius=2.4pt];
+  \foreach \u/\v/\w/\s in {b1/b2/b3/1,b4/b5/b6/2} {\draw[live=b\s/s1] (\u) -- (\v); \draw[live=b\s/s2] (\v) -- (\w); \draw[live=b\s/s3] (\w) -- (\u);}
+  \num{b1}{1}{195}{9} \num{b2}{2}{165}{9} \num{b3}{3}{0}{8}
+  \num{b4}{4}{20}{9} \num{b5}{5}{160}{9} \num{b6}{6}{0}{8}
 \end{scope}
-\panel{(2.6,-2.75)}{b}
+\panel{(-1.05,2.69)}{b}
 % ---------------------------------------------------------------------------------------------- (c) the u cylinder
-% T_2: x = 0.05 for i and -0.05 for j. T_1 and T_3 are fixed by the heights at which they meet T_2:
-%   i: 1 at h = 0.9, 2 at h = 0.3;   j: 4 at h = 1.6, 5 at h = -1.0. Then 6 is at h = (0.26*1.6 - 0.17*1.0)/0.43 = 0.572,
-%   x = 0.217, winding number 0;  3 is at h = (0.26*0.9 + 0.17*0.3 - 1)/0.43 = -1.663, x = -0.284, winding number 1
-%   (clockwise turns counted: along T_1 to 3 and back along T_3, x goes from 0.284 through 0.716 to 0.999, the lift of T_3 at -0.001).
-% Ends at the top (h = 2): T_1 at -0.236 (i), -0.154 (j); T_3 at 0.339 (i), 0.460 (j). The stop is at -0.49 to -0.43,
-% which is 0.51 to 0.57 one turn on, so no Lagrangian crosses it.
-\begin{scope}[shift={(9.8,0)}, flat, x=5.2cm]
-  \def\gi{0.05} \def\gj{-0.05}
-  \pgfmathsetmacro\iOne{\gi-\sOne*0.9} \pgfmathsetmacro\iThree{\gi-\sThree*0.3}
-  \pgfmathsetmacro\jOne{\gj-\sOne*1.6} \pgfmathsetmacro\jThree{\gj+\sThree*1.0}
-  \flatset{-0.5}{-2}{2}
-  \lagmeet{c1}{\iOne}{\sOne}{\gi}{0}{0} \lagmeet{c2}{\gi}{0}{\iThree}{\sThree}{0} \lagmeet{c3}{\iOne}{\sOne}{\iThree}{\sThree}{1}
-  \lagmeet{c4}{\jOne}{\sOne}{\gj}{0}{0} \lagmeet{c5}{\gj}{0}{\jThree}{\sThree}{0} \lagmeet{c6}{\jOne}{\sOne}{\jThree}{\sThree}{0}
-  % sheet i: everything below 3 - 2 - 1 - (3 + one turn), closed off at the end u = 0; one path over two turns
-  \flatdisk{\lagat{c3}{-1} -- \lagat{c2}{-1} -- \lagat{c1}{-1} -- \lagat{c3}{0} -- \lagat{c2}{0} -- \lagat{c1}{0}
+% T_2: x = 0.06 for i and -0.06 for j. T_1 (slope -0.28) and T_3 (slope 0.18) are fixed by the heights at which they meet T_2:
+%   i: 1 at h = 0.8, 2 at h = 0.1;   j: 4 at h = 1.6, 5 at h = -0.9. Then 6 is at h = (0.28*1.6 - 0.18*0.9)/0.46 = 0.622,
+%   winding number 0;  3 is at h = (0.28*0.8 + 0.18*0.1 - 1)/0.46 = -1.648, winding number 1
+%   (clockwise turns counted: along T_1 to 3 and back along T_3).
+% T_3 reaches the top at x = 0.384 (i) and 0.444 (j), T_1 at -0.248 and -0.144. The stop is at -0.49 to -0.43, which is 0.51 to 0.57 one
+% turn on, so no Lagrangian crosses it.
+\begin{scope}[shift={(10.35,0)}, flat, x=5.7cm, y=1.1cm]
+  \def\gi{0.06} \def\gj{-0.06} \def\sa{-0.28} \def\sb{0.18}
+  \pgfmathsetmacro\iOne{\gi-\sa*0.8} \pgfmathsetmacro\iThree{\gi-\sb*0.1}
+  \pgfmathsetmacro\jOne{\gj-\sa*1.6} \pgfmathsetmacro\jThree{\gj+\sb*0.9}
+  \flatset{-0.5}{-2.05}{1.9}
+  \lagmeet{c1}{\iOne}{\sa}{\gi}{0}{0} \lagmeet{c2}{\gi}{0}{\iThree}{\sb}{0} \lagmeet{c3}{\iOne}{\sa}{\iThree}{\sb}{1}
+  \lagmeet{c4}{\jOne}{\sa}{\gj}{0}{0} \lagmeet{c5}{\gj}{0}{\jThree}{\sb}{0} \lagmeet{c6}{\jOne}{\sa}{\jThree}{\sb}{0}
+  % copy i: everything below 3 - 2 - 1 - (3 + one turn), closed off at the end u = 0; one path over two turns
+  \def\under{\lagat{c3}{-1} -- \lagat{c2}{-1} -- \lagat{c1}{-1} -- \lagat{c3}{0} -- \lagat{c2}{0} -- \lagat{c1}{0}
     -- \lagat{c3}{1} -- ({\lagx{c3}+1},\fcB) -- ({\lagx{c3}-1},\fcB) -- cycle}
-  \hatched{(c4) -- (c5) -- (c6) -- cycle}
-  \flatlag[disk boundary]{\gi}{0}{\lagh{c1}}{\lagh{c2}}
-  \flatlag[disk boundary]{\iThree}{\sThree}{\lagh{c2}}{\lagh{c3}}
-  \flatlag[disk boundary]{\iOne}{\sOne}{\lagh{c3}}{\lagh{c1}}
-  \draw[disk boundary] (c4) -- (c5) -- (c6) -- cycle;
-  \flatcyl{-0.5}{-2}{2} \flatends{u}
-  \foreach \a/\g/\b in {\iOne/\gi/\iThree,\jOne/\gj/\jThree} {\flatlag[lag one]{\a}{\sOne}{\fcB}{\fcT}
-    \flatlag[lag two]{\g}{0}{\fcB}{\fcT} \flatlag[lag three]{\b}{\sThree}{\fcB}{\fcT}}
-  \foreach \a/\g/\b/\p/\q/\r in {\iOne/\gi/\iThree/c1/c2/c3,\jOne/\gj/\jThree/c4/c5/c6} {
-    \flatlag[disk arrow]{\g}{0}{\lagh{\p}}{\lagh{\q}}
-    \flatlag[disk arrow]{\b}{\sThree}{\lagh{\q}}{\lagh{\r}} \flatlag[disk arrow]{\a}{\sOne}{\lagh{\r}}{\lagh{\p}}}
-  \topends{lagone}{\fcx{\iOne}{\sOne}{\fcT}}{\fcx{\jOne}{\sOne}{\fcT}}{\mathcal T_1}
+  \fill[disk] (c4) -- (c5) -- (c6) -- cycle;
+  \flatdisk{\under}
+  \begin{pgfinterruptboundingbox}\begin{scope}\clip \under; \fill[disktwo] (c4) -- (c5) -- (c6) -- cycle;\end{scope}\end{pgfinterruptboundingbox}
+  \flatlag[band i]{\gi}{0}{\lagh{c1}}{\lagh{c2}}
+  \flatlag[band i]{\iThree}{\sb}{\lagh{c2}}{\lagh{c3}}
+  \flatlag[band i]{\iOne}{\sa}{\lagh{c3}}{\lagh{c1}}
+  \draw[band j] (c4) -- (c5) -- (c6) -- cycle;
+  \flatcyl{-0.5}{-2.05}{1.9} \flatends{u}
+  \foreach \a/\g/\b in {\iOne/\gi/\iThree,\jOne/\gj/\jThree} {\flatlag[lag one]{\a}{\sa}{\fcB}{\fcT}
+    \flatlag[lag two]{\g}{0}{\fcB}{\fcT} \flatlag[lag three]{\b}{\sb}{\fcB}{\fcT}}
+  \foreach \a/\g/\p/\q/\r in {\iOne/\gi/c1/c2/c3,\jOne/\gj/c4/c5/c6} {
+    \flatlag[disk arrow]{\g}{0}{\lagh{\p}}{\lagh{\q}} \flatlag[disk arrow]{\a}{\sa}{\lagh{\r}}{\lagh{\p}}}
+  % on T_3 the arrowheads stand at h = -1 (i) and h = 0.08 (j), away from the crossings with the other lines
+  \flatlag[disk arrow]{\iThree}{\sb}{-0.5}{-1.5} \flatlag[disk arrow]{\jThree}{\sb}{-0.42}{0.58}
+  \topends{lagone}{\fcx{\iOne}{\sa}{\fcT}}{\fcx{\jOne}{\sa}{\fcT}}{\mathcal T_1}
   \topends{lagtwo}{\gi}{\gj}{\mathcal T_2}
-  \topends{lagthree}{\fcx{\iThree}{\sThree}{\fcT}}{\fcx{\jThree}{\sThree}{\fcT}}{\mathcal T_3}
+  \topends{lagthree}{\fcx{\iThree}{\sb}{\fcT}}{\fcx{\jThree}{\sb}{\fcT}}{\mathcal T_3}
   \flatstop{-0.46}{0.06}
-  \pointer{(-0.2,1.18)}{(-0.022,1.07)} \node[tag, anchor=east] at (-0.2,1.18) {$\mathcal S_j$};
-  \node[tag] at (0.3,-1.3) {$\mathcal S_i$};
-  \clearpoint{c1}{1}{190} \clearpoint{c2}{2}{165} \lagpoint{c3}{3}{180}
-  \lagpoint{c4}{4}{25} \lagpoint{c5}{5}{-25} \lagpoint{c6}{6}{0}
+  \draw[draw=mark, line width=0.9pt, -{Stealth[length=5.5pt, width=4.6pt]}] (0.33,-1.5) -- (0.33,-1.99);
+  \node[tag] at (0.33,-0.68) {$\mathcal S_i$}; \node[tag, text=nodej, anchor=south west, inner sep=3pt] at ({(\lagx{c4}+\lagx{c6})/2},{(\lagh{c4}+\lagh{c6})/2}) {$\mathcal S_j$};
+  \node[tag, text=mark, anchor=south, inner ysep=2pt] at (0.33,-1.5) {$y=y_0$};
+  \foreach \a/\g/\b/\p/\q/\r/\s in {\iOne/\gi/\iThree/c1/c2/c3/1,\jOne/\gj/\jThree/c4/c5/c6/2} {\flatlag[live=c\s/s1]{\g}{0}{\lagh{\p}}{\lagh{\q}}
+    \flatlag[live=c\s/s2]{\b}{\sb}{\lagh{\q}}{\lagh{\r}} \flatlag[live=c\s/s3]{\a}{\sa}{\lagh{\r}}{\lagh{\p}}}
+  \num{c1}{1}{200}{9} \num{c2}{2}{160}{9} \num{c3}{3}{180}{8}
+  \num{c4}{4}{20}{9} \num{c5}{5}{-20}{9} \num{c6}{6}{0}{8}
 \end{scope}
-\panel{(9.8,-2.75)}{c}
+\panel{(6.4,2.69)}{c}
 \end{tikzpicture}
 \end{document}

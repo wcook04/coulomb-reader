@@ -1,0 +1,47 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{figstyle}
+% Two diagrams with two crossings each, for Section 4.1: taut-bigon (left) and taut-winding (right) with the crossings marked.
+\renewcommand\rcE{0.22}
+\newcommand\ring[1]{\draw[marked, line width=1.1pt] #1 circle[radius=3.4pt];}
+\begin{document}
+\begin{tikzpicture}
+\begin{scope}
+\def\H{2.3} \def\xr{-0.03} \def\xm{0.005} \def\xd{0.165}
+\newcommand\xb[1]{(\xm+\xd*cos(360*(#1)/\H))}
+\pgfmathsetmacro\p{\H*acos((\xr-(\xm))/\xd)/360}
+\pgfmathsetmacro\q{\H-\p}
+\pgfmathsetmacro\xf{\xb{0}}
+\newcommand\blackarc[2]{plot[domain=#1:#2, samples=81] ({\rcx{\xb{\x}}},{\rcy{\xb{\x}}{\x}})}
+\roundcyl{1.15}{0}{\H}
+\fill[disk] \blackarc{\p}{\q} -- cycle;
+\draw[red strand] \roundpt{\xr}{0} -- \roundpt{\xr}{\H};
+\draw[strand] \blackarc{0}{\H};
+\ring{\roundpt{\xr}{\p}} \ring{\roundpt{\xr}{\q}}
+\redfoot{\roundpt{\xr}{0}}{i} \foot{\roundpt{\xf}{0}}{i}
+\node[tag, text=ink, anchor=base] at (0,-1.28) {a bigon: not taut};
+\end{scope}
+\begin{scope}[shift={(5.2,0)}]
+\def\H{2.3} \def\xr{-0.06} \def\xb{0.06}
+\pgfmathsetmacro\s{2/\H}
+\pgfmathsetmacro\u{(0.25-\xb)/\s}
+\pgfmathsetmacro\v{(0.75-\xb)/\s}
+\pgfmathsetmacro\w{(1.25-\xb)/\s}
+\pgfmathsetmacro\z{(1.75-\xb)/\s}
+\pgfmathsetmacro\cp{(1+\xr-\xb)/\s}
+\pgfmathsetmacro\cq{(2+\xr-\xb)/\s}
+\roundcyl{1.15}{0}{\H}
+\roundlag[strand]{\xb}{\s}{\u}{\v}
+\roundlag[strand]{\xb}{\s}{\w}{\z}
+\begin{scope}\clip (-1.3,{\rcy{\xr}{0}}) rectangle (1.3,{\rcy{\xr}{\H}});
+  \draw[draw=paper, line width=4.6pt] \roundpt{\xr}{0} -- \roundpt{\xr}{\H};\end{scope}
+\draw[outline] plot[domain=-0.25:0.25, samples=41] ({\rcx{\x}},{\rcy{\x}{0}}) plot[domain=-0.25:0.25, samples=41] ({\rcx{\x}},{\rcy{\x}{\H}});
+\draw[red strand] \roundpt{\xr}{0} -- \roundpt{\xr}{\H};
+\roundlag[strand]{\xb}{\s}{0}{\u}
+\roundlag[strand]{\xb}{\s}{\v}{\w}
+\roundlag[strand]{\xb}{\s}{\z}{\H}
+\ring{\roundpt{\xr}{\cp}} \ring{\roundpt{\xr}{\cq}}
+\redfoot{\roundpt{\xr}{0}}{i} \foot{\roundpt{\xb}{0}}{i}
+\node[tag, text=ink, anchor=base] at (0,-1.28) {no bigon: taut};
+\end{scope}
+\end{tikzpicture}
+\end{document}

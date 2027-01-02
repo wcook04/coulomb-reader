@@ -22,7 +22,7 @@ it("round-trips an answer with a Lean phrase and rejects malformed answer addres
   expect(read("#/?a=1.2-6~0").answer).toBeUndefined();
 });
 
-it("keeps the step of the longer version in the address of that tab only", () => {
+it("keeps the step of the detailed version in the address of that tab only", () => {
   const step = { v: "funnel", at: "3.5-2", t: "full", from: "3.5-17" } as const;
   expect(address(step)).toBe("#/3.5-2?t=full&f=3.5-17");
   expect(read(address(step))).toMatchObject(step);

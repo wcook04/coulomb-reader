@@ -36,7 +36,7 @@
   "kinds": [
    "definition added"
   ],
-  "why": "The paper writes $H_{root}$ here for the root divisor of Section 2.4. Its equation is added with the multiplicity, because $\\hbar$ records the intersection number: $(y_1-y_2)^2$ is a reduced equation of the diagonal in the symmetric product. The functions $h_i$ are those of Section 7.",
+  "why": "The paper writes $H_{root}$ here for the root divisor of Section 2.4. Its equation is added with the multiplicity, because $\\hbar$ records the intersection number: $(y_1-y_2)^2$ is a reduced equation of the diagonal in the symmetric product. The functions $h_i$ of Section 7 are this equation up to an invertible factor.",
   "full": [
    "8-6"
   ]
@@ -52,7 +52,7 @@
    "added step",
    "reference made exact"
   ],
-  "why": "Names the orientation data and says why $\\mathcal A$ is an ordinary category: the volume form extends over the root divisor, so all degrees are $0$. The formula for $HW$, printed in the proof of Corollary 8.3, stands before its first use. Reasons are added why there are no spheres and no disks with boundary on a single Lagrangian that are not constant.",
+  "why": "Names the orientation data and says why $\\mathcal A$ is an ordinary category: the volume form extends over the root divisor, so all degrees are $0$. The formula for $HW$, printed in the proof of Corollary 8.3, stands before its first use. The sign of Section 7.2.3 is carried over with the closure of its divisor $H$. Reasons are added why there are no spheres and why a disk with boundary on a single Lagrangian is constant.",
   "full": [
    "8-7",
    "8.4-2"
@@ -63,7 +63,7 @@
   "kinds": [
    "added step"
   ],
-  "why": "The paper works in the setting of \\cite{GPS1, GPS2}, where compactness is part of the theory. This edition proves it directly for its disk counts. With the root divisor this needs a condition on the wrapping, which the next definition states.",
+  "why": "The paper works in the setting of \\cite{GPS1, GPS2}, where compactness is part of the theory. This edition proves it directly for its disk counts. With the root divisor this needs a condition on the wrapping, because a sheet can take over weight at a branch point. The next definition states the condition.",
   "full": [
    "8-8",
    "8-9",
@@ -78,12 +78,11 @@
   "kinds": [
    "definition added"
   ],
-  "why": "This definition says how far the Lagrangians have to be wrapped apart for the points and the products of Section 8. The passages after it show that nothing is lost and why the conditions are enough.",
+  "why": "Names the points and the products that Section 8 uses. The number $t$ says how far two Lagrangians are wrapped apart at $u=0$, and both conditions are bounds on $t$. The passages after the definition show that nothing is lost and why the conditions are enough.",
   "full": [
    "8-10",
    "8-11",
-   "8-15",
-   "8-9"
+   "8-15"
   ]
  },
  "8-7": {
@@ -91,7 +90,7 @@
   "kinds": [
    "added step"
   ],
-  "why": "Says that the two conditions change neither the classes of diagrams nor the products: every point satisfies them after enough wrapping, and so do the outputs.",
+  "why": "Says that the two conditions change neither the classes of diagrams nor the products: every point is admissible after enough wrapping, and so are the outputs.",
   "full": [
    "8-9",
    "8-11"
@@ -118,7 +117,7 @@
    "reworded",
    "definition added"
   ],
-  "why": "The paper defines the filtration on $\\mathbb C\\mathcal P(c_1,c_2)$. Here it is defined over $\\mathbb C[\\eta,\\hbar]$, as Corollary 8.3 uses it, and also on the Floer complexes, as Proposition 8.2 uses it. The symbol $|\\vec k|$ is defined.",
+  "why": "The paper defines the filtration on $\\mathbb C\\mathcal P(c_1,c_2)$. Here it is defined over $\\mathbb C[\\eta,\\hbar]$, as Corollary 8.3 uses it, and also on the Floer complexes, as Proposition 8.2 uses it. The filtration by vectors is given in words, and the total filtration, which the later statements use, is displayed. The symbol $|\\vec k|$ is defined.",
   "full": [
    "8.1-2",
    "8.1-1",
@@ -130,15 +129,13 @@
   "kinds": [
    "example added"
   ],
-  "why": "The smallest product in which the crossing number can drop: a dot and a crossing of two black points of one vertex. The branch point accounts for the lost crossing, the lost dot and the factor $\\hbar$. The points are numbered from left to right, as in the relations.",
+  "why": "The smallest product in which the crossing number can drop: a dot and a crossing of two black points of one vertex. The letter $Z$ stands for a difference of two logarithms, as in Section 6. The points are numbered from left to right, as in the relations.",
   "full": [
    "8.1-4",
    "8.1-5",
    "8.1-6",
    "8.1-7",
-   "8.1-9",
-   "8.1-10",
-   "8.1-11"
+   "8.1-9"
   ]
  },
  "8.1-4": {
@@ -146,7 +143,7 @@
   "kinds": [
    "example added"
   ],
-  "why": "A drawing of the path of $\\log y_a-\\log y_b$ along the boundary of the triangle in the example. The caption gives the reason why $2-2\\cosh\\zeta$ makes one turn.",
+  "why": "A drawing of the path of $\\log y_a-\\log y_b$ along the boundary of the triangle in the example. The caption gives the reason why $2-2\\cosh Z$ makes one turn.",
   "full": [
    "8.1-8"
   ]
@@ -154,10 +151,13 @@
  "8.1-5": {
   "from": [],
   "kinds": [
-   "added step"
+   "added step",
+   "example added"
   ],
-  "why": "Says what the next lemma proves in general, after the example.",
+  "why": "The end of the example: one meeting with the diagonal gives the factor $\\hbar$, and the branch point over it accounts for the lost crossing and the lost dot. Then it says what the next lemma proves in general.",
   "full": [
+   "8.1-10",
+   "8.1-11",
    "8.1-17"
   ]
  },
@@ -254,7 +254,7 @@
   "kinds": [
    "added step"
   ],
-  "why": "The number of zeros of $h_i$ on a disk with output $D$ is $-\\mathrm{cross}_i(D)$, and it is $\\ge0$. So the disks avoid the root divisor, and the element is the one of Section 7.",
+  "why": "The number of zeros of $h_i$ on a disk with corner $p$ is $-\\mathrm{cross}_i(p)$, and it is $\\ge0$. So the disks avoid the root divisor, and the element is the one of Section 7.",
   "full": [
    "8.1-24",
    "8.1-25",
@@ -368,7 +368,7 @@
    "reworded",
    "example added"
   ],
-  "why": "Says what the subsection shows and why elementary diagrams are enough. The smallest example shows how it can fail: a crossing with a dot does not define one element of $HW$, because it is one of two different products, depending on the positions of the wrapped versions.",
+  "why": "Says what the subsection shows and why elementary diagrams are enough. The smallest example shows how it can fail: a crossing with a dot does not define one element of $HW$, because its point represents one of two different products, depending on the positions of the wrapped versions.",
   "full": [
    "8.2-1",
    "8.2-3",
@@ -384,7 +384,7 @@
    "reworded",
    "definition added"
   ],
-  "why": "The order of the four wrappings, which the paper leaves to the words continuation map, is written out, with the isotopies that define the continuation elements. The coefficient of the output is stated to be $1$, as in Corollary 7.3; the element of $HW$ defined after Proposition 8.7 uses this.",
+  "why": "The order of the four wrappings, which the paper leaves to the words continuation map, is written out, with the isotopies that define the continuation elements. A prime marks the version that is wrapped further, for both Lagrangians. The coefficient of the output is stated to be $1$, as in Corollary 7.3; the element of $HW$ defined after Proposition 8.7 uses this.",
   "full": [
    "8.2-2"
   ]
@@ -464,7 +464,7 @@
   "kinds": [
    "added step"
   ],
-  "why": "The reason for the two conditions of Definition 8.0a, first part: it defines the weight of a sheet over a strip and says how $\\log|u|$ changes along the strip.",
+  "why": "The reason for the two conditions of Definition 8.0a, first part. If disks leave every compact subset, they contain long strips on which $|u|$ is very small or very large at the beginning. The weight of a sheet over a strip is defined, and it is said how $\\log|u|$ changes along the strip.",
   "full": [
    "8-13",
    "8-16",
@@ -482,7 +482,7 @@
   "kinds": [
    "added step"
   ],
-  "why": "The reason for the two conditions, second part: if the weight of the sheet is smaller than the number of turns, $|u|$ cannot become very small. The sum of the coordinates $u$ of one label excludes very large $|u|$.",
+  "why": "The reason for the two conditions, second part: what is enough to exclude very small $|u|$, and why the sum of the coordinates $u$ of one label excludes very large $|u|$.",
   "full": [
    "8-21",
    "8-22",
@@ -496,7 +496,7 @@
   "kinds": [
    "added step"
   ],
-  "why": "The reason for the two conditions, third part: how much weight a sheet of the covering can get when crossings are lost.",
+  "why": "The reason for the two conditions, third part: how much weight a sheet of the covering can get when crossings are lost, and why this is less than the number of turns $t$.",
   "full": [
    "8-29",
    "8-30",

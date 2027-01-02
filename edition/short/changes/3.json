@@ -18,7 +18,7 @@
    "reworded",
    "definition added"
   ],
-  "why": "The framed quiver, the group and the two representations are those of the introduction. The point of $T_F$ is called $a$ throughout; the printed text calls it $\\beta$ and its coordinates $a_{i,\\alpha}$. The action of $T_F$ and the weights are stated, because the factors $1-a_{i,\\beta}/y_{i,\\alpha}$ require that $T_F$ acts on $N_F$ with the weights $a_{i,\\beta}^{-1}$.",
+  "why": "The group, its torus and the two representations are those of the introduction. The point of $T_F$ is called $a$ throughout; the printed text calls it $\\beta$ and its coordinates $a_{i,\\alpha}$. The action of $T_F$ and the weights are stated, because the factors $1-a_{i,\\beta}/y_{i,\\alpha}$ require that $T_F$ acts on $N_F$ with the weights $a_{i,\\beta}^{-1}$.",
   "full": [
    "3.1-1",
    "3.1-2",
@@ -34,7 +34,7 @@
    "reworded",
    "added step"
   ],
-  "why": "Says which example is the local model for which hyperplane, and where the proof uses it. The paper draws each quiver; here its arrow, its dimensions and the weights of $N$ are given in words.",
+  "why": "Says which example is the local model for which hyperplane, and where the proof uses it. The words internal and framing for the two kinds of matter hyperplanes, which the paper introduces in Section 3.4, are explained here. The five quivers are drawn in one row.",
   "full": [
    "3.2-1",
    "3.2-2",
@@ -74,7 +74,7 @@
   "kinds": [
    "added step"
   ],
-  "why": "The equation in the functions $u_1,u_2$ of Definition~\\ref{d:u-variable}. The proof of Theorem~\\ref{cylindrical model} and Section 7 use it.",
+  "why": "The equation in the functions $u_1,u_2$ of Definition~\\ref{d:u-variable}. It has a number with a letter, because the proof of Theorem~\\ref{cylindrical model} refers to it. Section 7 uses it too.",
   "full": [
    "3.2-9"
   ]
@@ -87,7 +87,7 @@
    "example added",
    "reworded"
   ],
-  "why": "The operators $r_1$ and $r_{-1}$ are called $p$ and $q$ in place of $u$ and $v$. By Definition~\\ref{d:u-variable} the function $u$ of this quiver is $r_{-1}$, which was called $v$. The fibers over $T$ and the equation with the parameter $a$ are added.",
+  "why": "The operators $r_1$ and $r_{-1}$ are called $p$ and $q$ in place of $u$ and $v$. By Definition~\\ref{d:u-variable} the function $u$ of this quiver is $r_{-1}$, which was called $v$. The equation with the parameter $a$ and the part that is $\\mathcal M^\\times(\\Gamma,\\vec d)$ are added.",
   "full": [
    "2.1-21",
    "2.1-22",
@@ -214,7 +214,7 @@
    "correction",
    "reworded"
   ],
-  "why": "The framing factor is $1-a_{i,\\beta}/y_{i,\\alpha}$ with the index $\\alpha$ of the sum. Printed is $y_{i,\\alpha}$ where the index of the sum is $\\alpha_i$, and $\\beta_i$ has two ranges. The ranges of the sum and of the three products are written out. Only the coweight $\\omega^\\vee_{i,1}$ is used, so only this one is defined, at every vertex, also when $d_i=1$. In the printed definition of the coweights the last factor $\\mathbb Z^{d_n}$ is a misprint for $\\mathbb Z^{d_r}$.",
+  "why": "The framing factor is $1-a_{i,\\beta}/y_{i,\\alpha}$ with the index $\\alpha$ of the sum. Printed is $y_{i,\\alpha}$ where the index of the sum is $\\alpha_i$, and $\\beta_i$ has two ranges. The ranges of the sum and of the three products are written out. Only the first fundamental coweight is used, so only this one is named, at every vertex, also when $d_i=1$. The paper writes $\\varpi_1$ for it in Section 2.3 and $\\omega^\\vee_1$ here; both places now have $\\varpi$.",
   "full": [
    "3.3-14",
    "3.3-15",
@@ -311,7 +311,7 @@
   "kinds": [
    "reworded"
   ],
-  "why": "The hyperplanes are those of Definition~\\ref{def:1.1}, so only their three functions are given.",
+  "why": "The hyperplanes are those of Definition~\\ref{def:1.1}, so only their three functions are given, in one display with the three numbers of the paper.",
   "full": [
    "3.4-4",
    "3.4-5"
@@ -338,7 +338,7 @@
   "kinds": [
    "added step"
   ],
-  "why": "The sources of the three equations are added. For $\\mathcal M^\\times(\\Gamma,\\vec d)$ the fibers do not change over the framing hyperplanes; they are removed all the same, because a coordinate $u_{i,\\alpha}$ vanishes there.",
+  "why": "The sources of the three equations are added, and the reason why the framing can be left out away from the framing hyperplanes. For $\\mathcal M^\\times(\\Gamma,\\vec d)$ the fibers do not change over the framing hyperplanes. The last sentence says that no later proof uses the next proposition.",
   "full": [
    "3.4-7",
    "3.4-8",
@@ -381,9 +381,9 @@
   ],
   "kinds": [
    "reworded",
-   "definition added"
+   "added step"
   ],
-  "why": "States what transverse means, in the form that the proof uses. At a root hyperplane the difference of the two coordinates has no sign on $C$, so the condition is on its square.",
+  "why": "Recalls the definition of transversality from Section 1.1.2. Added is why the condition at a root hyperplane is on the square: the difference of the two coordinates has no sign on $C$.",
   "full": [
    "3.5-1",
    "3.5-2"
@@ -397,7 +397,7 @@
    "correction",
    "reworded"
   ],
-  "why": "The printed condition (0) concerns only points over $C_O$. It leaves $\\Phi_u$ free at the other sheets over a point where the curve meets a hyperplane, and then some $\\Phi_u$ come from no lift. Example: $d=2$, $m=1$, $y_1=a(1+t)$, $y_2=3a$ for $|t|<1$, $\\Phi_u=t$ on the first sheet and $t^5$ on the second. The conditions are now those of Theorem~\\ref{cylindrical model intro}. The hypotheses on $\\Gamma$, $a$ and the boundary of $C$ and the description of the bijection are added.",
+  "why": "The printed condition (0) concerns only points over $C_O$. It leaves $\\Phi_u$ free at the other sheets over a point where the curve meets a hyperplane, and then some $\\Phi_u$ come from no lift. Example: $d=2$, $m=1$, $y_1=a(1+t)$, $y_2=3a$ for $|t|<1$, $\\Phi_u=t$ on the first sheet and $t^5$ on the second. The conditions are now those of Theorem~\\ref{cylindrical model intro}, to which the statement refers. The hypotheses on $\\Gamma$, $a$ and the boundary of $C$ and the description of the bijection are added.",
   "full": [
    "3.5-3"
   ]

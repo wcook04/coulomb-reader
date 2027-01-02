@@ -1,6 +1,6 @@
 {
  "name": "dot-crossing-one",
- "alt": "Three panels: a crossing followed by a dot on the left strand, with two vertical strands as output; a hexagon with corners 1 to 6 on the y cylinder; and its image on the u cylinder, which contains the whole end u = infinity.",
+ "alt": "Three panels. A crossing followed by a dot on the left strand, with two vertical strands as output. A hexagon with corners 1 to 6 on the y cylinder, whose boundary goes round twice, so that a triangle at 1 and 6 is covered twice. Its image on the u cylinder, covered up to three times, with the whole end u = infinity, where q is marked.",
  "steps": [
   {
    "text": "Read (a) from bottom to top. The crossing $s$ consists of the strands $1$ and $4$, and $t_1$ consists of the strands $5$ and $2$, with the dot on $5$. The output is the identity, with strands $6$ and $3$.",
@@ -10,7 +10,7 @@
    ]
   },
   {
-   "text": "Each object is a pair of points in (a) and a pair of parallel lines in (b) and (c). A strand from $\\mathcal T_1$ to $\\mathcal T_2$ is an intersection point of a line of $\\mathcal T_1$ with a line of $\\mathcal T_2$, and similarly for the other strands.",
+   "text": "Each object is drawn as two short bars in (a) and as two lines in (b) and (c). A strand from $\\mathcal T_1$ to $\\mathcal T_2$ is a point where a line of $\\mathcal T_1$ meets a line of $\\mathcal T_2$, and similarly for the other strands.",
    "light": [
     "lagone",
     "lagtwo",
@@ -18,27 +18,92 @@
    ]
   },
   {
-   "text": "In (b) follow the arrows through $1,2,3,4,5,6$ and back to $1$. The boundary goes round twice before it closes, so the small triangle in the middle is covered twice.",
+   "text": "In (b) follow the arrows through $1,2,3,4,5,6$ and back to $1$. The boundary goes round twice before it closes. So the triangle at $1$ and $6$, which both rounds enclose, is covered twice.",
    "light": [
+    "diskedge",
+    "disktwo"
+   ]
+  },
+  {
+   "text": "In (c) the point $5$ carries the dot and lies one turn lower on $\\mathcal T_3$. The edge from $5$ to $6$ therefore crosses the dashed side once. All of the cylinder above this edge is covered, up to the end $u=\\infty$.",
+   "light": [
+    "lagthree",
     "disk",
     "diskedge"
    ]
   },
   {
-   "text": "In (c) the edge from $4$ to $5$ is long, because $5$ carries the dot and lies one turn lower on $\\mathcal T_3$. The edge from $5$ to $6$ crosses the dashed side, and the region above the boundary contains the whole end $u=\\infty$.",
+   "text": "In (c) the boundary encloses the darker area once more, so this is covered twice. The triangle at $1$ and $6$ is covered three times. The end $u=\\infty$ is covered once, and the point of $\\mathcal S$ that goes there is $q$.",
    "light": [
-    "disk",
-    "diskedge",
-    "lagthree"
+    "disktwo",
+    "diskthree",
+    "mark"
    ]
   },
   {
-   "text": "The branch point of the double cover $\\mathcal S\\to\\mathcal D$ is sent to $u=\\infty$. The signed number of disks that satisfy this condition and have the projections (b) and (c) is the coefficient of $\\hbar\\cdot id$ in $t_1\\circ s$. This number minus the number for $s\\circ t_2$ is $1$, which gives the term $\\hbar\\cdot id$ in the relation between a dot and a crossing.",
+   "text": "The signed number of disks with these two images, in which the same point $q$ is the pole of $u$ and the ramification point of $\\mathcal S\\to\\mathcal D$, is $A$, the coefficient of $\\hbar\\cdot\\mathrm{id}$ in $t_1\\circ s$. The proof compares it with $B$ for $s\\circ t_2$.",
    "light": [
+    "mark",
     "disk",
-    "diskedge",
-    "dot"
+    "diskedge"
    ]
   }
- ]
+ ],
+ "live": {
+  "name": "the boundary of $\\mathcal S$",
+  "closed": true,
+  "sheets": 2,
+  "stops": [
+   {
+    "n": "1",
+    "say": "$1$, a strand of $s$"
+   },
+   {
+    "n": "2",
+    "say": "$2$, a strand of $t_1$"
+   },
+   {
+    "n": "3",
+    "say": "$3$, a strand of $\\mathrm{id}$"
+   },
+   {
+    "n": "4",
+    "say": "$4$, a strand of $s$"
+   },
+   {
+    "n": "5",
+    "say": "$5$, the strand of $t_1$ with the dot"
+   },
+   {
+    "n": "6",
+    "say": "$6$, a strand of $\\mathrm{id}$"
+   }
+  ],
+  "sides": [
+   {
+    "role": "lagtwo",
+    "say": "$\\mathcal T_2$, from $1$ to $2$"
+   },
+   {
+    "role": "lagthree",
+    "say": "$\\mathcal T_3$, from $2$ to $3$"
+   },
+   {
+    "role": "lagone",
+    "say": "$\\mathcal T_1$, from $3$ to $4$"
+   },
+   {
+    "role": "lagtwo",
+    "say": "$\\mathcal T_2$, from $4$ to $5$"
+   },
+   {
+    "role": "lagthree",
+    "say": "$\\mathcal T_3$, from $5$ to $6$"
+   },
+   {
+    "role": "lagone",
+    "say": "$\\mathcal T_1$, from $6$ to $1$"
+   }
+  ]
+ }
 }

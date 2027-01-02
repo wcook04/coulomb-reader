@@ -5,7 +5,7 @@ import { stepsIn } from "./FullTab";
 import { headed } from "./headed";
 
 const passage = (x: Partial<Passage>): Passage => ({ id: "x", kind: "text", html: "<p>Let it be so.</p>", ...x });
-describe("the tab of the longer version", () => {
+describe("the tab of the detailed version", () => {
   it("stands second, for every passage that has steps there, beside both texts", () => {
     for (const [id, c] of Object.entries(CHANGED)) {
       expect(tabsOf(passage({ id }), "funnel").indexOf("full"), id).toBe(c.full?.length ? 1 : -1);

@@ -1,35 +1,47 @@
 {
  "name": "hexagon",
- "alt": "A hexagon whose six sides are labelled by degenerations of a disk with six marked points, with drawings of two of them: two disks that meet at the branch point q, and a chain of three disks with nodes b and a and the branch point q in the middle disk.",
+ "alt": "A disk whose three corners at zeta_12, zeta_23 and zeta_13 are cut off by straight sides named (14), (25) and (36); the curved sides between them are arcs 1, 2 and 3. Lines lead from three positions of z_0 to the double cover over each: two disks that meet at q for z_0 on arc 2, one disk with q at its center for z_0 inside, and a chain of three disks with nodes a and b for z_0 at zeta_13.",
  "steps": [
   {
-   "text": "The interior of the hexagon parametrises the branched double covers $\\mathcal S\\to\\mathcal D$ by the position of the branch point in $\\mathcal D$. The boundary is reached when the branch point tends to the boundary of $\\mathcal D$.",
-   "light": [
-    "ink"
-   ]
-  },
-  {
-   "text": "Below the side $(36)$ the branch point has moved to the marked point under $3$ and $6$. The middle disk contains $3$, $6$ and the branch point $q$, and the nodes $a$ and $b$ join it to the disks with $4,5$ and with $1,2$. This is the label $(12b)(3a6b)(a45)$.",
-   "light": [
-    "disk",
-    "mark"
-   ]
-  },
-  {
-   "text": "On the side $(456q)(q123)$ the branch point has moved to the boundary segment between two marked points of $\\mathcal D$. The two sheets of $\\mathcal S$ then meet only at $q$, one with $1,2,3$ and one with $4,5,6$.",
+   "text": "Each point of this region is a position of the branch point $z_0$ in the disk $\\mathcal D$. Inside, the double cover $\\mathcal S$ over it is one disk with six marked points, and $q$ is the point of $\\mathcal S$ over $z_0$.",
    "light": [
     "mark",
-    "disk"
-   ]
-  },
-  {
-   "text": "The sides alternate between the two types. A side of the second type lies between the two sides that belong to the neighbouring marked points; for example $(456q)(q123)$ lies between $(36)$ and $(14)$.",
-   "light": [
     "ink"
    ]
   },
   {
-   "text": "For each of the compositions $t_1s$ and $st_2$, the conditions on the maps to $\\mathbb C^*_y$ and to $\\mathbb P^1_u$ each cut out a one-dimensional subset of this hexagon. The coefficient of $\\hbar\\cdot\\mathrm{id}$ is the intersection number of the two subsets. Figure 18 determines it from the sides on which they end and from the order of their two end points on the side $(36)$.",
+   "text": "The boundary of $\\mathcal D$ has three arcs, and arc $k$ lies on $\\mathcal T_k$. Each color occurs twice on the boundary of $\\mathcal S$, because $\\mathcal S$ covers $\\mathcal D$ twice. Opposite sides of $\\mathcal S$ lie over the same arc.",
+   "light": [
+    "lagone",
+    "lagtwo",
+    "lagthree"
+   ]
+  },
+  {
+   "text": "If $z_0$ comes to lie on arc $2$, the two green sides of $\\mathcal S$ meet at $q$. Then $\\mathcal S$ splits into two disks, one with $2,3,4$ and one with $5,6,1$. Arcs $1$ and $3$ behave in the same way.",
+   "light": [
+    "lagtwo",
+    "disk-b",
+    "mark-b"
+   ]
+  },
+  {
+   "text": "If $z_0$ tends to the marked point $\\zeta_{13}$, the points $1,2$ come together, and so do $4,5$. They split off at the nodes $b$ and $a$. The points $3$, $6$ and $q$ stay on the middle disk, so this side is called $(36)$.",
+   "light": [
+    "disk-c",
+    "mark-c",
+    "ink-c"
+   ]
+  },
+  {
+   "text": "The limit also depends on the direction in which $z_0$ tends to $\\zeta_{13}$. So the corner of $\\mathcal D$ becomes a whole side of the hexagon. The sides $(14)$ and $(25)$ come from $\\zeta_{12}$ and $\\zeta_{23}$ in the same way.",
+   "light": [
+    "ink",
+    "faint"
+   ]
+  },
+  {
+   "text": "The covers that carry a map $y$ form a curve in this hexagon, and those that carry a map $u$ form another. Their ends lie on the straight sides $(14)$, $(25)$ and $(36)$. Figure 18 counts the intersections from these ends.",
    "light": [
     "ink"
    ]

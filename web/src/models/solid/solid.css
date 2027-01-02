@@ -1,0 +1,61 @@
+/* The associahedron. What is lit has the colour of the disks beside it, and a node the colour of a mark. */
+.mo.so svg text { font-size: var(--so-font); }
+.so-stage { position: relative; }
+.so-picture { cursor: grab; touch-action: pan-y; }
+.so-picture[data-held] { cursor: grabbing; }
+.so-tools { display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; margin-top: 0.25rem; }
+.so-stage[data-wide] .so-tools { position: absolute; right: 0; bottom: 0; margin: 0; }
+.so-stage[data-wide] .so-switch { position: absolute; right: 0; bottom: calc(var(--so-high) - 2.25rem); }
+.so-switch { display: flex; gap: 0.4rem; }
+.so-stage:not([data-wide]) .so-switch { margin-right: auto; }
+.so-switch .control { min-height: 2.25rem; }
+
+.so-face { fill: var(--fig-disk); opacity: 0; transition: opacity 120ms var(--ease-out); }
+.so-face[data-lit="all"] { opacity: 1; }
+.so-face[data-lit="part"] { opacity: 0.55; }
+.so-face[data-lit][data-back="true"] { opacity: 0.4; }
+.so-edge { stroke: var(--fig-ink); stroke-linecap: round; }
+.so-hidden { stroke: var(--fig-faint); stroke-width: 1; stroke-dasharray: 3.5 3; }
+.so-band { stroke: var(--fig-diskedge); stroke-width: 10; stroke-linecap: round; }
+.so-spot { fill: var(--fig-diskedge); }
+
+.so-surface { fill: var(--fig-disk); opacity: 0.72; transition: opacity 160ms var(--ease-out); }
+.so-surface[data-lit] { opacity: 0.95; }
+.so-side { stroke: var(--fig-ink); stroke-width: 2.75; stroke-linecap: round; transition: opacity 160ms var(--ease-out); }
+.so-side[data-back="true"] { stroke-width: 2.25; stroke-dasharray: 4 4; stroke-linecap: butt; }
+.so-surface[data-off], .so-side[data-off] { opacity: 0; }
+.so-curve { stroke: var(--fig-mark); stroke-width: 3.25; stroke-linecap: round; }
+.so-end { fill: var(--fig-mark); }
+.mo.so svg .so-y { fill: var(--fig-mark); }
+
+/* The ground of a name is that of the face in which it stands. */
+.mo.so svg .so-text[data-in="true"][data-lit="all"], .mo.so svg .so-y { stroke: var(--fig-disk); }
+.mo.so svg .so-text[data-in="true"][data-lit="part"] { stroke: color-mix(in srgb, var(--fig-disk) 55%, var(--mo-ground)); }
+.so-lead { stroke: var(--fig-faint); stroke-width: 1; }
+.so-dot { fill: var(--fig-faint); }
+.so-picture text, .so-lead, .so-dot { pointer-events: none; }
+
+.so-ring { fill: none; stroke: var(--rule-control); stroke-width: 1.25; }
+.so-ring--far { opacity: 0.55; }
+.so-knob { --knob: var(--lit); }
+.so-way { fill: var(--lit); }
+.so-picture[data-pressed] .so-knob .mo-reach { stroke: none; }
+
+.so-broken { outline: none; }
+.so-focus { fill: transparent; }
+.so-picture:not([data-pressed]) .so-broken:focus-visible .so-focus { stroke: var(--lit); stroke-width: 2; }
+.so-rim { fill: none; stroke: var(--fig-ink); stroke-width: 2.8; }
+.so-disk { fill: var(--fig-disk); }
+.so-point circle { fill: var(--fig-dot); }
+.so-node { fill: var(--fig-mark); }
+
+.so-math, .so-math * { line-height: 0; }
+.so-math { font-family: KaTeX_Main, var(--font-serif); white-space: nowrap; }
+.so-math .mo-cal { font-size: 1.05em; }
+.so-math sub { font-size: 0.7em; }
+
+.so-under { animation: so-come 220ms var(--ease-out); }
+@keyframes so-come { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .so-under { animation: none; } }
+/* In a wide pane the solid and its disk stay together, in the middle. */
+.mo .so-picture { margin-inline: auto; }

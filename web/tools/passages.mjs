@@ -45,7 +45,7 @@ const passages = (version) => read(`../public/data/${version}.json`).sections.fl
   return { id, own, questions: row.note.rows?.length ?? 0, ties, symbols, destinations, uses, usedBy, labels, guide: guide?.light };
 });
 const phone = (all) => {
-  const wanted = new Set(["abstract-1", "abstract-2", "1.2-6", "1.2-8", "1.2-9", "1.1.1-1", "5.2-15", "1-4", "8.3-21", "8.3-24"]);
+  const wanted = new Set(["abstract-1", "abstract-2", "1.2-6", "1.2-8", "1.2-9", "1.1.1-1", "5.2-15", "1-4", "8.3-15", "8.3-19"]);
   for (const p of all) if (records[p.own].note.points.some((x) => (x.originalWords?.[p.id] ?? x.words ?? "").match(/\$[^$]{40,}\$/))) wanted.add(p.own);
   for (const key of [(p) => p.uses + p.usedBy, (p) => p.ties.length, (p) => p.symbols.length]) {
     for (const p of all.toSorted((a, b) => key(b) - key(a)).slice(0, 4)) wanted.add(p.own);

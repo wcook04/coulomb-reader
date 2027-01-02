@@ -1,6 +1,6 @@
 # The reader
 
-Open a passage in the funnel edition or the authors’ paper. Select a marked phrase to see the corresponding Lean declaration and how it compares with that passage. The pane also shows the explanation, definitions, dependencies and, where available, the longer version and the changes to the paper. The `?` at the top right starts a tour of about 40 seconds.
+Open a passage in the funnel edition or the authors’ paper. Select a marked phrase to see the corresponding Lean declaration and how it compares with that passage. The pane also shows the explanation, definitions, dependencies and, where available, the detailed version and the changes to the paper. The `?` at the top right starts a tour of about 40 seconds.
 
 ## Run it
 

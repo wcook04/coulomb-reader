@@ -7,7 +7,7 @@
    "reworded",
    "definition added"
   ],
-  "why": "Says what the section proves. The condition $j\\ne j'$, which the paper leaves to the reader, is written out as $\\alpha\\ne\\beta$. $T_o$ is the complement of the root hyperplanes only. The set that Section 2.4 of the paper calls $T_o$ is written $T_{\\le1}$ in this edition.",
+  "why": "Says what the section proves. The condition $j\\ne j'$, which the paper leaves to the reader, is written out as $\\alpha\\ne\\beta$. $T_o$ and $T_O$ are told apart in words: $T_o$ is the complement of the root hyperplanes only, $T_O$ of all hyperplanes. The set that Section 2.4 of the paper calls $T_o$ is written $T_{\\le1}$ in this edition.",
   "full": [
    "7-1",
    "7-2",
@@ -22,7 +22,7 @@
    "reworded",
    "definition added"
   ],
-  "why": "The number $\\mathcal D\\cdot H_{matter}$ is defined, by the function that cuts out the matter divisor.",
+  "why": "The number $\\mathcal D\\cdot H_{matter}$ is defined, by the function that cuts out the matter divisor. It is $\\ge0$ and additive under gluing, which the weights $\\eta^{\\mathcal D\\cdot H_{matter}}$ need.",
   "full": [
    "7-4"
   ]
@@ -46,7 +46,7 @@
    "reworded",
    "added step"
   ],
-  "why": "Defines the category by the morphisms and the composition of Section 5.3, for disk counts in $\\mathcal Y_o$. It is added that the Lagrangians must be wrapped far enough apart for each product, and why an output can need more wrapping than its inputs.",
+  "why": "Defines the category by the morphisms and the composition of Section 5.3, for disk counts in $\\mathcal Y_o$. It is added that the Lagrangians must be wrapped far enough apart for each product, because an output can have more dots than its inputs.",
   "full": [
    "7-5",
    "7-7",
@@ -62,7 +62,7 @@
   "kinds": [
    "added step"
   ],
-  "why": "Added: the products are associative. The disks with four marked points can be listed, and the ends of their families are the pairs of triangles that the two products count, so no gluing theorem is needed.",
+  "why": "Added: the products are associative. The disks with four marked points form a one-dimensional moduli space that can be described explicitly, and its ends are the pairs of triangles that the two products count, so no gluing theorem is needed.",
   "full": [
    "7-9",
    "7.2.4-1",
@@ -193,7 +193,7 @@
   "kinds": [
    "reworded"
   ],
-  "why": "The wrapped Lagrangians and their order are written out.",
+  "why": "The wrapped Lagrangians and their order are written out. The letters $w$ and $w'$ on $\\mathcal T_{c_1}$ are exchanged, so that the prime marks the Lagrangian that is wrapped further, as in the rest of this edition.",
   "full": [
    "7.1-17",
    "7.1-18"
@@ -227,7 +227,7 @@
   "kinds": [
    "added step"
   ],
-  "why": "Functions without zeros on $\\mathcal Y_o$ give degrees that vanish on the continuation element. This excludes crossings of equal labels, weights and powers of $\\eta$. The coefficient is then $1$ as in Section 5.",
+  "why": "Functions without zeros on $\\mathcal Y_o$ have winding number $0$ along the boundary of a disk of the continuation element. This excludes crossings of equal labels, weights and intersections with the matter divisor. The coefficient is then $1$ as in Section 5.",
   "full": [
    "7.1-22",
    "7.1-23",
@@ -272,7 +272,7 @@
    "reworded",
    "definition added"
   ],
-  "why": "Names the two diagrams and the straightened diagram that all three cases use.",
+  "why": "Names the two diagrams and the straightened diagram that all three cases use. It is said that $y_\\ell$ in $y_\\ell E$ stands for a dot and not for the coordinate $y$ of the strand.",
   "full": [
    "7.2-1",
    "7.2-2"
@@ -286,7 +286,7 @@
    "reworded",
    "added step"
   ],
-  "why": "The printed drawing of the relation is replaced by a formula. The proof says which triangle is the only candidate and why it does not lie in the space.",
+  "why": "The printed drawing of the relation is replaced by a formula. The proof says which triangle is the only candidate and why it does not lie in the space. The title names the label of the two strands, since a bigon itself has none.",
   "full": [
    "7.2.1-1",
    "7.2.1-2"
@@ -301,7 +301,7 @@
    "reworded",
    "added step"
   ],
-  "why": "The paper gives the plan of the count here: the triangle in $\\mathbb C^*_y$ fixes the interior point, and the image under $u$ has two degrees of freedom from the angles greater than $\\pi$ at $2$ and $3$. The paper gives the point $3$ the winding number $1$; here this is its weight, which counts clockwise turns as in Section 5.3 of this edition.",
+  "why": "The paper gives the plan of the count here: the triangle in $\\mathbb C^*_y$ fixes the interior point, and the image under $u$ has two degrees of freedom from the angles greater than $\\pi$ at $2$ and $3$. Here it is added that these are the lengths of two slits. The paper gives the point $3$ the winding number $1$; here this is its weight, which counts clockwise turns as in Section 5.3 of this edition.",
   "full": [
    "7.2.2-10",
    "7.2.2-44",
@@ -378,7 +378,7 @@
   "kinds": [
    "added step"
   ],
-  "why": "Proof of the lemma. The linearized problem is an isomorphism, so solutions persist under small changes. Bounds on the derivatives and on the real part show that limits of solutions are solutions.",
+  "why": "Proof of the lemma. The linearized problem is an isomorphism, so solutions persist under small changes. Bounds on the derivatives, and then on the real part near each corner, show that limits of solutions are solutions.",
   "full": [
    "7.2.2-22",
    "7.2.2-23",
@@ -429,7 +429,7 @@
    "added step",
    "reworded"
   ],
-  "why": "The result for any number of strands. It is added why the projection exists, that the other strands contribute no zeros and that the triangle is regular. The paper writes the count as a fiber product of moduli spaces. The bijection of moduli spaces in it is Lemma 7.4a. The sign is fixed in Section 7.2.3.",
+  "why": "The result for any number of strands. It is added why the projection exists, that the other strands contribute no zeros and that the triangle is regular. The paper writes the count as a fiber product of moduli spaces; here it is said in words which pairs of maps are counted, and the bijection of moduli spaces is Lemma 7.4a. The sign is fixed in Section 7.2.3.",
   "full": [
    "7.2.2-37",
    "7.2.2-38",
@@ -439,8 +439,7 @@
    "7.2.2-45",
    "7.2.2-42",
    "7.2.2-43",
-   "7.2.2-44",
-   "7.2.2-6"
+   "7.2.2-44"
   ]
  },
  "7.2.3-1": {
@@ -547,7 +546,7 @@
    "correction",
    "added step"
   ],
-  "why": "The isomorphisms are of $\\mathbb C[\\eta]$-modules; the paper prints $\\mathbb C\\mathcal P(c_1,c_2)$, as in Corollary 7.4. The map $\\Phi$ of formula (23) is defined as their composite.",
+  "why": "The isomorphisms are of $\\mathbb C[\\eta]$-modules; the paper prints $\\mathbb C\\mathcal P(c_1,c_2)$, as in Corollary 7.4. The map of formula (23) is defined as their composite and called $\\Xi$, because $\\Phi$ is the isomorphism of Proposition 4.5.",
   "full": [
    "7.3-1",
    "7.3-2",
@@ -563,7 +562,7 @@
   "kinds": [
    "reworded"
   ],
-  "why": "In (23) the paper uses the same symbol for a diagram and for the morphism that it represents. Here the morphisms in the Fukaya category are written $\\Phi(D_{23})$ and $\\Phi(D_{12})$. Proposition 4.8 is quoted here, where its two assumptions become the two cases of the proof.",
+  "why": "In (23) the paper uses the same symbol for a diagram and for the morphism that it represents. Here the morphisms in the Fukaya category are written $\\Xi(D_{23})$ and $\\Xi(D_{12})$. Proposition 4.8 is quoted here, where its two assumptions become the two cases of the proof.",
   "full": [
    "7.3-6",
    "7.3-7"

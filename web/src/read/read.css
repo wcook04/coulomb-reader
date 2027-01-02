@@ -2,14 +2,16 @@
    bar. After the Frontier Essay Reader, whose measures these are. A topic has one colour everywhere: --topic (styles/topics.css). */
 :root {
   --side: 1.5rem;
-  --measure: 37rem;
+  /* In a large window the text grows, and its column with it, so that a line keeps its number of words. */
+  --fs-paper: clamp(1.125rem, 0.75rem + 0.36vw, 1.25rem);
+  --measure: calc(var(--fs-paper) * 32.9);
   --col-contents: 13.5rem;
   --col-gap: 4.4rem;
 }
 .read { display: grid; grid-template-columns: var(--col-contents) minmax(24rem, var(--measure)) minmax(22rem, 1fr); column-gap: var(--col-gap); align-items: start; max-width: calc(var(--col-contents) + var(--measure) + 72rem + 2 * var(--col-gap) + var(--side)); margin: 0 auto; padding-left: var(--side); }
 
 /* ---- The text ---- */
-.paper { min-width: 0; padding: 2.6rem 0 40vh; font: 400 1.125rem/1.6 var(--font-serif); font-variant-numeric: lining-nums; }
+.paper { min-width: 0; padding: 2.6rem 0 40vh; font: 400 var(--fs-paper)/1.6 var(--font-serif); font-variant-numeric: lining-nums; }
 .top { margin-bottom: 1.7rem; }
 .top h1 { font-size: 2.1rem; line-height: 1.16; letter-spacing: -0.015em; text-wrap: balance; }
 .top__by { margin-top: 0.9rem; font: 500 1.0625rem/1.5 var(--font-sans); text-wrap: pretty; }
@@ -103,6 +105,15 @@
 .fig__caption :is(b, strong) { color: var(--ink); font-weight: 600; }
 .enlarge { display: block; margin: 0.6rem 0 0; font-family: var(--font-sans); padding: 0.3rem 0; border: 0; background: none; color: var(--ink-2); font-size: 1rem; text-decoration: underline 1px color-mix(in oklab, currentColor 45%, transparent); text-underline-offset: 0.18em; cursor: pointer; }
 .enlarge:hover { color: var(--ink); text-decoration-color: currentColor; }
+.enlarge svg { display: none; }
+/* Under the number of the figure, in the margin. A phone has no margin, and the button is below the drawing there. */
+@media (min-width: 56.01em) {
+  .enlarge[data-margin] { position: absolute; top: 1.7rem; right: calc(100% + 1.2rem); display: grid; place-items: center; width: 1.9rem; height: 1.9rem; margin: 0; padding: 0; border-radius: 6px; color: var(--ink-3); transition: color var(--t-hover) var(--ease-out), background-color var(--t-hover) var(--ease-out); }
+  .enlarge[data-margin]:hover { background: color-mix(in oklab, var(--ink) 8%, transparent); color: var(--ink); }
+  .enlarge[data-margin] svg { display: block; }
+  .enlarge[data-margin] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 56em) { .enlarge[data-margin]:not([data-small]) { display: none; } }
 
 /* ---- The left column ---- */
 .contents { position: sticky; top: var(--bar-over); height: calc(100dvh - var(--bar-over)); min-width: 0; padding: 2.8rem 0.5rem 1.5rem 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; font-size: 0.875rem; }
@@ -171,7 +182,7 @@
 
 /* ---- What is in it ---- */
 /* The type grows with the pane, so that a wide one is not a narrow strip beside a blank. */
-.view { min-width: 0; overflow-wrap: break-word; --fs-main: clamp(1.125rem, 0.72rem + 1.25cqi, 1.4375rem); --fs-side: max(1.0625rem, calc(var(--fs-main) * 0.86)); --fs-label: max(1rem, calc(var(--fs-main) * 0.68)); padding: 1.4rem var(--pane-inset) 1.5rem; font-size: var(--fs-side); line-height: 1.5; }
+.view { min-width: 0; overflow-wrap: break-word; --fs-main: clamp(1.125rem, 0.8rem + 0.95cqi, 1.3125rem); --fs-side: max(1.0625rem, calc(var(--fs-main) * 0.86)); --fs-label: max(1rem, calc(var(--fs-main) * 0.68)); padding: 1.4rem var(--pane-inset) 1.5rem; font-size: var(--fs-side); line-height: 1.5; }
 .bullets { margin: 0; padding-left: 1.15em; list-style: disc; font-size: var(--fs-main); line-height: 1.48; }
 .bullets[data-one] { padding-left: 0; list-style: none; }
 .bullets li { text-wrap: pretty; border-radius: 3px; }
@@ -250,8 +261,9 @@
 /* Five tabs and the button that closes the pane share one line. */
 .tabs__short { display: none; }
 @container pane (max-width: 32rem) { .tabs { gap: 0; padding-left: calc(var(--pane-inset) - 0.55rem); } .tabs__tab { padding-inline: 0.55rem; } }
-@container pane (max-width: 28.4rem) { .tabs__long { display: none; } .tabs__short { display: inline; } }
+@container pane (max-width: 30.5rem) { .tabs__long { display: none; } .tabs__short { display: inline; } }
 @container pane (max-width: 26rem) { .tabs { padding-left: 0.6rem; } .tabs__tab { padding-inline: 0.36rem; font-size: 0.9375rem; } .pane__close { width: 2.1rem; margin-right: 0.2rem; } }
+@container pane (max-width: 23rem) { .tabs { padding-left: 0.45rem; } .tabs__tab { padding-inline: 0.24rem; } }
 @container pane (min-width: 46rem) { .view { padding-top: 1.8rem; } }
 @container pane (max-width: 40rem) {
   .tbl { font-size: 0.86em; line-height: 1.45; }
@@ -326,7 +338,7 @@
   .sec > :is(h2, h3, h4) { break-after: avoid; }
 }
 
-/* ---- The Longer version tab, and the words in the text that open it ---- */
+/* ---- The Detailed version tab, and the words in the text that open it ---- */
 .full__psg { font: 400 clamp(1.0625rem, calc(var(--fs-main) * 0.9), 1.3125rem)/1.55 var(--font-serif); font-variant-numeric: lining-nums; }
 .full__one + .full__one { margin-top: 1.05rem; }
 /* The passage that carries out the words that were pressed. */

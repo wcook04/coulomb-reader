@@ -1,7 +1,9 @@
 % The associahedron: associahedron.png of the paper (main.tex:2921-2926; text at main.tex:2919).
+% First: a solid with six pentagons and three squares (heavy outline), from two sides. Then: the splitting on each face, and in (c) what it means.
 \documentclass[tikz,border=3pt]{standalone}
 \usepackage{figstyle}
 \begin{document}
+\def\size{1.78}
 % ----- the associahedron, the same block in associahedron.tex and slices.tex -----------------------------------------
 % Combinatorics. The six marked points 1,...,6 of S are the sides of a hexagon. A diagonal separates its sides into two
 % sets: 2+4 for a short diagonal (6 pentagons 12, 23, 34, 45, 56, 61) and 3+3 for a long one (3 squares 123, 234, 345).
@@ -17,8 +19,8 @@
 \def\H{1.7} \def\d{1.15}
 \pgfmathsetmacro\zq{\H*(1-\d/2)}           % height of the upper corner of a square
 \pgfmathsetmacro\wq{(2-\d)/sqrt(3)}        % half the width of a square
-\pgfmathsetmacro\az{7} \pgfmathsetmacro\el{15} % direction of view: turned by az to the right, raised by el
-\tikzset{k five/.style={scale=1.75,
+\pgfmathsetmacro\az{5} \pgfmathsetmacro\el{20} % direction of view: turned by az to the right, raised by el
+\tikzset{edge/.style={draw=ink, line width=0.7pt}, k five/.style={scale=\size,
   x={({cos(\az)*1cm},{-sin(\az)*sin(\el)*1cm})}, y={({sin(\az)*1cm},{cos(\az)*sin(\el)*1cm})}, z={(0cm,{cos(\el)*1cm})}}}
 \newcommand\kcorner[5]{% azimuth of the square, names of the upper, first, lower, second corner
   \coordinate (#2) at ({\d*cos(#1)},{\d*sin(#1)},\zq);
@@ -27,52 +29,49 @@
   \coordinate (#5) at ({\d*cos(#1)+\wq*sin(#1)},{\d*sin(#1)-\wq*cos(#1)},0);}
 \newcommand\kvertices{\coordinate (U) at (0,0,\H); \coordinate (D) at (0,0,-\H);
   \kcorner{-90}{Ft}{Fr}{Fb}{Fl} \kcorner{30}{Rt}{Rh}{Rb}{Rf} \kcorner{150}{Lt}{Lf}{Lb}{Lh}}
-% The faces 12, 56, 23, 45 and 123 are turned towards the reader; 34, 61, 234 and 345 lie at the back.
-\newcommand\kback{\draw[hidden] (Rh) -- (Lh) (Rt) -- (Rh) -- (Rb) (Lt) -- (Lh) -- (Lb);}
-\newcommand\kfront[1][]{\draw[outline, #1] (Ft) -- (Fr) -- (Fb) -- (Fl) -- cycle (U) -- (Ft) (Fb) -- (D) (Fr) -- (Rf) (Fl) -- (Lf);
-  \draw[outline] (U) -- (Rt) -- (Rf) -- (Rb) -- (D) -- (Lb) -- (Lf) -- (Lt) -- cycle;}
-\newcommand\kdots{\foreach \p in {U,D,Ft,Fr,Fb,Fl,Rt,Rf,Rb,Lt,Lf,Lb} \fill[ink] (\p) circle[radius=1.5pt];
-  \foreach \p in {Rh,Lh} \fill[faint] (\p) circle[radius=1.5pt];}
+% \kedges{style of the edges on the side of 12, 56, 23, 45, 123}{style of those on the side of 34, 61, 234, 345}; the rim is always in front.
+% For \az near 0 the first group is turned towards the reader, for \az near 180 the second.
+\newcommand\kedges[2]{\draw[#2] (Rh) -- (Lh) (Rt) -- (Rh) -- (Rb) (Lt) -- (Lh) -- (Lb);
+  \draw[#1] (Ft) -- (Fr) -- (Fb) -- (Fl) -- cycle (U) -- (Ft) (Fb) -- (D) (Fr) -- (Rf) (Fl) -- (Lf);}
+\newcommand\krim{\draw[edge] (U) -- (Rt) -- (Rf) -- (Rb) -- (D) -- (Lb) -- (Lf) -- (Lt) -- cycle;}
 % ---------------------------------------------------------------------------------------------------------------------
 \begin{tikzpicture}
-% a face is named by the two sets of marked points; the label stands at the mean of its vertices, moved where noted
-\tikzset{face/.style={tag, inner sep=1pt, font=\small}}
-\newcommand\lead[3]{\draw[guide] #1 -- #2;% name of a narrow face, outside
-  \node[face, inner sep=2pt, anchor=north] at #2 {#3};}
+% a face is named by the two sets of marked points; the name of a narrow face stands outside, and its line ends in a point of the face
+\tikzset{face/.style={tag, inner sep=1.5pt}, on face/.style={face, fill=paper}, square/.style={draw=ink, line width=1.8pt}}
+\newcommand\lead[4]{\draw[guide] #1 -- #2; \fill[faint] #1 circle[radius=1pt]; \node[face, inner sep=2pt, anchor=#4] at #2 {#3};}
 % ------------------------------------------------------------------ (a) from the front
 \begin{scope}[k five]
-  \kvertices \kback \kfront \kdots
-  \node[face] at (barycentric cs:U=1.1,Ft=1.2,Rt=1.6) {$12|3456$};
-  \node[face] at (barycentric cs:U=1.1,Ft=1.2,Lt=1.6) {$56|1234$};
-  \node[face] at (barycentric cs:D=1,Fb=1,Fr=1,Rf=1,Rb=1) {$45|6123$};
-  \lead{(barycentric cs:Fb=1,Fl=1,Lf=0.6,Lb=1.5)}{(-1.0cm,-1.08cm)}{$23|4561$}
+  \kvertices \kedges{edge}{hidden} \krim \draw[square] (Ft) -- (Fr) -- (Fb) -- (Fl) -- cycle;
+  \node[on face] at (barycentric cs:U=1,Ft=1.1,Rt=1.5,Rf=0.5) {$12|3456$};
+  \node[on face, xshift=2pt] at (barycentric cs:U=1,Ft=1.1,Lt=1.5,Lf=0.5) {$56|1234$};
   \node[face] at (barycentric cs:Ft=1,Fb=1) {$123|456$};
+  \lead{(barycentric cs:Fb=1,Fl=1,Lf=1,Lb=1,D=0.6)}{(-1.12cm,-1.25cm)}{$23|4561$}{north}
+  \lead{(barycentric cs:Fb=1,Fr=1,Rf=1,Rb=1,D=0.6)}{(1.12cm,-1.25cm)}{$45|6123$}{north}
+  \node[tag, inner sep=4pt, anchor=east] at (Lf) {$L$}; \node[tag, inner sep=4pt, anchor=west] at (Rf) {$R$};
 \end{scope}
 % ------------------------------------------------------------------ (b) the same solid, turned by 180 degrees about U D
-\begin{scope}[xshift=5.2cm]
+\begin{scope}[xshift=6.1cm]
 \pgfmathsetmacro\az{\az+180}
 \begin{scope}[k five]
-  \kvertices
-  \draw[hidden] (Ft) -- (Fr) -- (Fb) -- (Fl) -- cycle (U) -- (Ft) (Fb) -- (D) (Fr) -- (Rf) (Fl) -- (Lf);
-  \draw[outline] (Rh) -- (Lh) (Rt) -- (Rh) -- (Rb) (Lt) -- (Lh) -- (Lb)
-    (U) -- (Rt) -- (Rf) -- (Rb) -- (D) -- (Lb) -- (Lf) -- (Lt) -- cycle;
-  \foreach \p in {U,D,Rt,Rf,Rb,Rh,Lt,Lf,Lb,Lh} \fill[ink] (\p) circle[radius=1.5pt];
-  \foreach \p in {Ft,Fr,Fb,Fl} \fill[faint] (\p) circle[radius=1.5pt];
-  \node[face] at (barycentric cs:U=1,Rt=1.2,Lh=0.5) {$34|5612$};
-  \node[face] at (barycentric cs:D=1,Rb=2.2,Rh=1.3,Lh=1,Lb=0.8) {$61|2345$};
-  \lead{(barycentric cs:Rt=0.5,Rf=1.5,Rb=1)}{(-1.4cm,-1.0cm)}{$345|612$}
-  \lead{(barycentric cs:Lt=0.5,Lf=1.5,Lb=1)}{(1.4cm,-1.0cm)}{$234|561$}
+  \kvertices \kedges{hidden}{edge} \krim
+  \draw[square] (Rt) -- (Rh) -- (Rb) -- (Rf) -- cycle (Lt) -- (Lh) -- (Lb) -- (Lf) -- cycle;
+  \node[on face] at (barycentric cs:U=1,Rt=1,Lt=1,Rh=0.6,Lh=0.6) {$34|5612$};
+  \node[on face] at (barycentric cs:D=1,Rb=1,Lb=1,Rh=1,Lh=1) {$61|2345$};
+  \lead{(barycentric cs:Rt=1,Rb=1)}{(-1.12cm,-1.25cm)}{$345|612$}{north}
+  \lead{(barycentric cs:Lt=1,Lb=1)}{(1.12cm,-1.25cm)}{$234|561$}{north}
+  \node[tag, inner sep=4pt, anchor=west] at (Lf) {$L$}; \node[tag, inner sep=4pt, anchor=east] at (Rf) {$R$};
 \end{scope}\end{scope}
 % ------------------------------------------------------------------ (c) the degenerate disks on two of the faces
-% marked points in anticlockwise order, as in the figure of the hexagon at main.tex:3024-3034
+% marked points in counterclockwise order, as in the figure of the hexagon at main.tex:3024-3034
+\def\r{0.6}
 \newcommand\two[3]{% angles/labels on the left disk, on the right disk, label of the face
-  \draw[outline] (-0.55,0) circle[radius=0.55] (0.55,0) circle[radius=0.55];
-  \foreach \w/\l in {#1} {\fill[ink] ($(-0.55,0)+(\w:0.55)$) circle[radius=1.7pt]; \node[tag, font=\small] at ($(-0.55,0)+(\w:0.8)$) {$\l$};}
-  \foreach \w/\l in {#2} {\fill[ink] ($(0.55,0)+(\w:0.55)$) circle[radius=1.7pt]; \node[tag, font=\small] at ($(0.55,0)+(\w:0.8)$) {$\l$};}
-  \fill[fill=mark] (0,0) circle[radius=2.2pt];
-  \node[tag, font=\small] at (0,-1.15) {#3};}
-\begin{scope}[shift={(9.7,1.35)}] \two{125/1,235/2}{235/3,305/4,55/5,125/6}{$12|3456$} \end{scope}
-\begin{scope}[shift={(9.7,-1.25)}] \two{90/1,180/2,270/3}{270/4,0/5,90/6}{$123|456$} \end{scope}
-\panel{(0,-3.5)}{a} \panel{(5.2,-3.5)}{b} \panel{(9.7,-3.5)}{c}
+  \fill[disk] (-\r,0) circle[radius=\r] (\r,0) circle[radius=\r]; \draw[outline] (-\r,0) circle[radius=\r] (\r,0) circle[radius=\r];
+  \foreach \s/\list in {-1/{#1}, 1/{#2}} {\foreach \w/\l in \list {\path (\s*\r,0) ++(\w:\r) coordinate (m);
+    \fill[ink] (m) circle[radius=1.9pt]; \path (m) node[tag, inner sep=3.6pt, anchor=\w+180] {$\l$};}}
+  \nodept{(0,0)}{}{0}
+  \node[tag] at (0,-1.4) {#3};}
+\begin{scope}[shift={(11.2,1.55)}] \two{120/1,240/2}{240/3,300/4,60/5,120/6}{$12|3456$} \end{scope}
+\begin{scope}[shift={(11.2,-1.45)}] \two{90/1,180/2,270/3}{270/4,0/5,90/6}{$123|456$} \end{scope}
+\panel{(0,-3.5)}{a} \panel{(6.1,-3.5)}{b} \panel{(11.2,-3.5)}{c}
 \end{tikzpicture}
 \end{document}

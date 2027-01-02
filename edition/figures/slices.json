@@ -1,35 +1,34 @@
 {
  "name": "slices",
- "alt": "Two copies of the associahedron: in the first a hexagon through six of its vertices is hatched, in the second a pentagon whose sides lie in five of the six pentagonal faces.",
+ "alt": "Two copies of the associahedron. In the first a shaded hexagon passes through six of its vertices, in the second a shaded pentagon has its sides in five pentagonal faces. The same segment, labelled y, is drawn on both surfaces.",
  "steps": [
   {
-   "text": "In (a) a point of the hexagon is a disk with a double cover to $\\mathcal D$. The deck transformation takes the marked point $k$ to $k+3$, so the hexagon is the part of the associahedron fixed by that symmetry.",
+   "text": "In (a) a point of the shaded hexagon is a disk with a double cover to $\\mathcal D$. Its deck transformation exchanges the marked points $k$ and $k+3$, so the hexagon is the part of the associahedron that this symmetry fixes.",
+   "light": [
+    "disk"
+   ]
+  },
+  {
+   "text": "Three sides of the hexagon are edges of the associahedron: $(14)$, $(25)$ and $(36)$. The side $(36)$ is the edge between the faces $12|3456$ and $45|6123$. The other three sides cross the three squares.",
+   "light": [
+    "ink"
+   ]
+  },
+  {
+   "text": "In (b) a point of the shaded pentagon is a disk with a map $y$ for $t_1\\circ s$. Each of its five sides lies in the face named beside it. No side lies in $34|5612$.",
+   "light": [
+    "disk",
+    "ink"
+   ]
+  },
+  {
+   "text": "The heavy segment is the same in both panels: there the two surfaces meet. Its ends are corners of the pentagon. One lies on the side $(14)$ of the hexagon, the other on $(36)$.",
    "light": [
     "mark"
    ]
   },
   {
-   "text": "Three sides of the hexagon are edges of the associahedron. The side $(36)$ is the edge between the faces $12|3456$ and $45|6123$, where the disk is $(12b)(3a6b)(a45)$. The other three sides are diagonals of the three squares.",
-   "light": [
-    "mark",
-    "ink"
-   ]
-  },
-  {
-   "text": "In (b) the five sides of the pentagon lie in the faces $12|3456$, $45|6123$, $61|2345$, $23|4561$ and $56|1234$. The dashed side is on the face $61|2345$ at the back. The image does not meet the face $34|5612$.",
-   "light": [
-    "mark",
-    "ink"
-   ]
-  },
-  {
-   "text": "Two corners of the pentagon in (b) lie on the edges marked $(14)$ and $(36)$ in (a). The two images therefore have points in common on these two sides of the hexagon.",
-   "light": [
-    "mark"
-   ]
-  },
-  {
-   "text": "The space $\\mathcal M_{\\mathcal S\\to\\mathcal D\\times\\mathbb C^*_y}$ is the fibre product of the two spaces over $\\mathcal M_{\\mathcal S_{(6,0)}}$. For the product $t_1s$ it gives the arc in the hexagon from $(36)_y$ to $(14)_y$ that is used in the last step of the count.",
+   "text": "A point of this curve has both a double cover to $\\mathcal D$ and a map $y$. So, without the condition on the inner point, the curve for $y$ is an arc in the hexagon from $(36)$ to $(14)$, as Step 8 uses it.",
    "light": [
     "mark"
    ]

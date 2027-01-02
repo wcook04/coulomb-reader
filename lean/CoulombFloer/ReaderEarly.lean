@@ -886,7 +886,7 @@ def TorusPresentation {B A : Type} [CommRing B] [CommRing A] [Algebra B A]
     ∀ c d, r c * r d = r (c + d) * algebraMap B A
       (∏ i, (1 - (↑((z i)⁻¹) : B)) ^ opposition (pairing (ξ i) c) (pairing (ξ i) d))
 
-/-- Proposition 2.6a of the longer version. The input S is the coefficient ring with the root
+/-- Proposition 2.6a of the detailed version. The input S is the coefficient ring with the root
 equations inverted. A and M are the torus and the group K-modules. -/
 def AbelianizationMaps (S : Type) {B A M : Type} [CommRing B] [CommRing A] [Algebra B A]
     [AddCommGroup M] [Module B M] [CommRing S] [Algebra B S] [Algebra B R]
@@ -1050,7 +1050,7 @@ def LocalMove {c d : Config G} (bigons : Bool) (w w' : Word c d) : Prop :=
       ((∃ k ≤ 3, v.IsTaut D k ∧ v'.IsTaut D k) ∨
         (bigons = true ∧ v.Draws D 2 ∧ v'.IsTaut D 0))
 
-/-- Parts (1) and (3) of Lemma 4.2b of the longer version, for chains. With no bigon removals,
+/-- Parts (1) and (3) of Lemma 4.2b of the detailed version, for chains. With no bigon removals,
 two taut chains are connected precisely when their classes agree. -/
 def TautReduction (G : FramedQuiver) : Prop :=
   ∀ (c d : Config G) (w : Word c d) (D : Diag G) (k : ℕ),

@@ -1,55 +1,68 @@
 % intersection-strands.png (Figure 7(a) of the paper, main.tex:2116-2132; construction of D(p) at main.tex:2083-2096).
-% x = -arg/(2 pi) in turns, h = log|y| or log|u|. T_{c_1}^w has slope -0.40 on the y cylinder and s = -0.68 on the u cylinder; T_{c_2} is not wrapped.
+% x = -arg/(2 pi) in turns, h = log|y| or log|u|. T_{c_2} is not wrapped. The path of the construction (from c_1 on the circle h = 0
+% along T_{c_1}^w to the point, back along T_{c_2} to the circle) is drawn thick, with arrows.
+% y cylinder: T_{c_1}^w is the line x = c_1 + s h. u cylinder: x = x0 + s f(h-h0) with f(t) = (t - sqrt(t^2+d^2))/2, which is near 0 above
+% h0 and near t below it, so that T_{c_1}^w keeps its argument towards the stop. f(t) = v has the solution t = v - d^2/(4v).
 \documentclass[tikz,border=3pt]{standalone}
 \usepackage{figstyle}
 \newcommand\Tonew{\mathcal T^{w}_{c_1}} \newcommand\Ttwo{\mathcal T_{c_2}}
+\tikzset{path/.style={line width=2.3pt}, rest/.style={line width=0.9pt}}
 \begin{document}
 \begin{tikzpicture}
-\def\s{-0.68}
 \def\cOne{-0.08} \def\cTwo{0.10}% the positions of c_1 and c_2 on the circle, in turns
+\def\B{-2.31} \def\T{1.55}% the middle, -0.38, is where the arrowheads of the dashed sides stand, clear of the curves
 % ------------------------------------------------------------------------------------------------ the strand diagram
 % The strand runs from x = -0.08 to x = 0.10 + 1, that is 1.18 turns to the right (arg y decreases).
-\begin{scope}[shift={(0,-1.1)}]
+\begin{scope}[shift={(0,-1.5)}]
   \pgfmathsetmacro\slope{(\cTwo+1-(\cOne))/2.2}
   \roundcyl{0.95}{0}{2.2}
-  \roundlag[strand]{\cOne}{\slope}{0}{2.2}
+  \roundlag[strand]{\cOne}{\slope}{0}{2.2} \roundlag[live=a/s1]{\cOne}{\slope}{0}{2.2}% along T_{c_2} the argument is constant, so the strand ends at p_y
   \objbar{lagone}{\roundpt{\cOne}{0}}{c_1}{270}
   \objbar{lagthree}{\roundpt{\cTwo}{2.2}}{}{90}
-  \path \roundpt{0}{2.2} ++(0.4,0.48) node[tag, text=lagthree, anchor=south] {$c_2$};
-  \node[tag] at (-0.30,0.52) {$(2)$};
-  \node[tag] at (0,-1.2) {$D(p)$};
+  \path ({\rcx{\cTwo}},2.47) node[tag, text=lagthree, anchor=south] {$c_2$};
+  \path ({\rcx{0.06}},0.28) node[tag, anchor=south] {$(2)$};% above the rear rim, which has height 0.266
+  \node[tag] at (0,-1.1) {$D(p)$};
+  \path (0,0) ++(-1.05,0) node[tag, text=paper, anchor=east] {\phantom{$c_1$}};% the same left edge as strands-points-two, so that the cylinders of both stand under each other
 \end{scope}
-\draw[ink, {Stealth[length=6pt, width=5pt, inset=1.2pt]}-{Stealth[length=6pt, width=5pt, inset=1.2pt]}] (1.4,0) -- (2.2,0);
+\draw[ink, {Stealth[length=6pt, width=5pt, inset=1.2pt]}-{Stealth[length=6pt, width=5pt, inset=1.2pt]}] (1.3,-0.5) -- (2.1,-0.5);
 % ------------------------------------------------------------------------------------------------ the y cylinder
-% T_{c_1}^w: x = -0.08 - 0.40 (h - 1.9). It starts at c_1 on the end y = infinity and ends at x = 1.44, that is 0.44, on y = 0.
-% It meets T_{c_2} (x = 0.10 + n) at h = 1.9 - (0.18 + n)/0.40: n = 0 gives h = 1.45, n = 1 gives h = -1.05 = p_y; the others
-% lie outside |h| < 1.9. From c_1 down to p_y it makes 1.10 + 0.08 = 1.18 turns, as the strand does.
-\def\sy{-0.40}
-\pgfmathsetmacro\yOne{\cOne-(\sy)*1.9}
-\begin{scope}[shift={(5.0,0)}, flat, x=3.4cm]
-  \flatcyl{-0.5}{-1.9}{1.9} \flatends{y}
-  \flatlag[lag one]{\yOne}{\sy}{\fcB}{\fcT}
-  \flatlag[lag three]{\cTwo}{0}{\fcB}{\fcT}
-  \lagmeet{y0}{\yOne}{\sy}{\cTwo}{0}{0} \lagmeet{y1}{\yOne}{\sy}{\cTwo}{0}{1}
-  \lagpoint{y0}{}{0} \lagpoint[mark]{y1}{p_y}{20}
-  \laglabel{lagone}{({\fcx{\yOne}{\sy}{\fcB}},\fcB)}{\Tonew}{below}
+% T_{c_1}^w: x = -0.08 - 0.76 h. It meets T_{c_2} (x = 0.10 + n) at h = -(0.18 + n)/0.76: n = -1 gives h = 1.079, n = 0 gives
+% h = -0.237, n = 1 gives h = -1.553 = p_y. From c_1 down to p_y it makes 1.18 turns, as the strand does.
+\def\sy{-0.76}
+\begin{scope}[shift={(4.95,0)}, flat, x=3.4cm]
+  \flatset{-0.5}{\B}{\T} \level{0}{|y|=1}
+  \flatcyl{-0.5}{\B}{\T} \flatends{y}
+  \lagmeet{y0}{\cOne}{\sy}{\cTwo}{0}{0} \lagmeet{y1}{\cOne}{\sy}{\cTwo}{0}{1} \lagmeet{y2}{\cOne}{\sy}{\cTwo}{0}{-1}
+  \flatlag[lag one, rest]{\cOne}{\sy}{\fcB}{\fcT} \flatlag[lag three, rest]{\cTwo}{0}{\fcB}{\fcT}
+  \flatlag[lag one, path]{\cOne}{\sy}{0}{\lagh{y1}} \flatlag[lag three, path]{\cTwo}{0}{\lagh{y1}}{0}
+  \pgfmathsetmacro\hs{(0.5-(\cOne))/\sy}% the height at which the path crosses the dashed side
+  \flatlag[disk arrow]{\cOne}{\sy}{\lagh{y0}}{\hs} \flatlag[disk arrow]{\cOne}{\sy}{\hs}{\lagh{y1}} \flatlag[disk arrow]{\cTwo}{0}{\lagh{y1}}{0}
+  \flatlag[live=b/s1]{\cOne}{\sy}{0}{\lagh{y1}} \flatlag[live=b/s2]{\cTwo}{0}{\lagh{y1}}{0}
+  \postick{lagone}{(\cOne,0)}{c_1}{225} \postick{lagthree}{(\cTwo,0)}{c_2}{45}
+  \lagpoint{y0}{}{0} \lagpoint{y2}{}{0} \lagpoint[mark]{y1}{p_y}{20}
+  \laglabel{lagone}{({\fcx{\cOne}{\sy}{\fcB}},\fcB)}{\Tonew}{below}
   \laglabel{lagthree}{(\cTwo,\fcB)}{\Ttwo}{below}
-  \laglabel{lagone}{(\cOne,\fcT)}{c_1}{above} \laglabel{lagthree}{(\cTwo,\fcT)}{c_2}{above}
 \end{scope}
 % ------------------------------------------------------------------------------------------------ the u cylinder
-% The stop covers -0.345 < x < -0.255. T_{c_1}^w: x = -0.17 - 0.68 (h - 1.9) ends at x = -0.17, to the right of it.
-% It meets T_{c_2} (x = 0.05 + n) at h = 1.9 - (0.22 + n)/0.68: n = 0, 1, 2 give h = 1.576, 0.106, -1.365 = p_u. n is the weight.
-\def\uTwo{0.05}
-\pgfmathsetmacro\uOne{-0.17-(\s)*1.9}
-\begin{scope}[shift={(9.9,0)}, flat, x=3.4cm]
-  \flatcyl{-0.5}{-1.9}{1.9} \flatends{u}
-  \flatlag[lag one]{\uOne}{\s}{\fcB}{\fcT}
-  \flatlag[lag three]{\uTwo}{0}{\fcB}{\fcT}
+% The stop covers -0.345 < x < -0.255. T_{c_1}^w comes down from x = -0.17, to the right of it.
+% It meets T_{c_2} (x = 0.05 + n) where f = (0.22 + n)/s, for n = 0, 1, 2. n is the weight; n = 2 is p_u.
+\def\uOne{-0.17} \def\uTwo{0.05} \def\su{-1.4} \def\d{0.25} \def\hz{-0.30}
+\newcommand\fu[1]{\uOne+\su*((#1)-(\hz)-sqrt(((#1)-(\hz))^2+\d*\d))/2}
+\newcommand\curve[3]{\begin{scope}\clip (\fcL,\fcB) ++(0,-4pt) rectangle ([yshift=4pt]\fcL+1,\fcT);
+  \foreach \n in {0,-1,-2,-3} \draw[#1] plot[domain=#2:#3, samples=161] ({\fu{\x}+\n},\x);\end{scope}}
+\begin{scope}[shift={(10.85,0)}, flat, x=3.4cm]
+  \flatset{-0.5}{\B}{\T} \level{0}{|u|=1}
+  \flatcyl{-0.5}{\B}{\T} \flatends{u}
+  \foreach \n in {0,1,2}{ \pgfmathsetmacro\v{(\uTwo-(\uOne)+\n)/(\su)} \pgfmathsetmacro\hh{\hz+\v-\d*\d/(4*\v)}
+    \expandafter\xdef\csname hu\n\endcsname{\hh} \coordinate (u\n) at (\uTwo,\hh);}
+  \curve{lag one, rest}{\fcB}{\fcT} \flatlag[lag three, rest]{\uTwo}{0}{\fcB}{\fcT}
+  \curve{lag one, path}{\csname hu2\endcsname}{0} \flatlag[lag three, path]{\uTwo}{0}{\csname hu2\endcsname}{0}
+  \curve{disk arrow}{-0.56}{-0.60} \curve{disk arrow}{-1.27}{-1.31} \curve{disk arrow}{-1.66}{-1.70} \flatlag[disk arrow]{\uTwo}{0}{\csname hu1\endcsname}{\csname hu0\endcsname}
+  \curve{live=c/s1}{0}{\csname hu2\endcsname} \flatlag[live=c/s2]{\uTwo}{0}{\csname hu2\endcsname}{0}
   \flatstop{-0.30}{0.09}
-  \lagmeet{u0}{\uOne}{\s}{\uTwo}{0}{0} \lagmeet{u1}{\uOne}{\s}{\uTwo}{0}{1} \lagmeet{u2}{\uOne}{\s}{\uTwo}{0}{2}
-  \lagpoint{u0}{(0)}{20} \lagpoint{u1}{(1)}{20}
-  \lagpoint[mark]{u2}{p_u}{200} \weight{(u2)}{2}{20}
-  \laglabel{lagone}{({\fcx{\uOne}{\s}{\fcB}},\fcB)}{\Tonew}{below}
+  \lagpoint{u0}{(0)}{205} \lagpoint{u1}{(1)}{205}
+  \lagpoint[mark]{u2}{p_u}{20} \weight{(u2)}{2}{205}
+  \laglabel{lagone}{({\fu{\fcB}-3},\fcB)}{\Tonew}{below}
   \laglabel{lagthree}{(\uTwo,\fcB)}{\Ttwo}{below}
 \end{scope}
 \end{tikzpicture}

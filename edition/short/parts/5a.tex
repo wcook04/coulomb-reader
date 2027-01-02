@@ -6,18 +6,14 @@ This section proves Theorem~\ref{main theorem} for $\hbar=\eta=0$ (Theorem~\ref{
 \subsection{Fukaya category setup}
 
 \psg{5.1-1}
-We first fix the space. For the labels $(i,\alpha)$ of black points let
-\begin{equation*}
-T=\prod_{i,\alpha}\C^*_{y_{i,\alpha}},\qquad T^\vee=\prod_{i,\alpha}\C^*_{u_{i,\alpha}},\qquad W=\prod_iS_{d_i}.
-\end{equation*}
-The group $W$ permutes the indices $\alpha$ of both coordinates and acts freely on $T_O\subset T$ (Definition~\ref{def:1.1}).
+The space is $(T^\vee\times T_O)/W$ with the coordinates $(u_{i,\alpha},y_{i,\alpha})$ of Theorem~\ref{trivialization-intro}. The group $W$ permutes the indices $\alpha$ and acts freely.
 
 \psg{5.1-2}
-The symplectic form is that of Section~\ref{s:intro-Fuk}. The volume form
+The symplectic form is that of Section~\ref{s:intro-Fuk}. The holomorphic volume form
 \begin{equation}\label{hol vol T}
 \Omega=\bigwedge_{i,\alpha}d\log u_{i,\alpha}\wedge d\log y_{i,\alpha}
 \end{equation}
-is used only for gradings and orientations. Its factors of degree two commute, so it descends to $(T^\vee\times T_O)/W$. Only the factors $\C^*_{u_{i,\alpha}}$ have stops, each at $u_{i,\alpha}=\infty$ with a small argument $\epsilon>0$ that $\tcal_c$ avoids.
+is used only for gradings and orientations. It descends to $(T^\vee\times T_O)/W$, because its factors of degree two commute.
 
 \psg{5.1-3}
 A \textbf{product Lagrangian} is
@@ -31,62 +27,61 @@ L_1/W\cap L_2/W=\bigsqcup_{\sigma\in W}\prod_{i,\alpha}(L_{1,u_{i,\alpha}}\cap L
 
 \psg{5.1-4}
 \begin{definition}[The Lagrangian $\tcal_c$]\label{def:Tc}
-Let $c=\{\theta_{i,\alpha}\}$ be a black points configuration. We define $\tcal_c=\wt\tcal_c/W$ for the product Lagrangian
-\begin{equation*}
-\wt\tcal_c=\{(u,y)\in T^\vee\times T_O\mid\arg y_{i,\alpha}=\theta_{i,\alpha},\ \arg u_{i,\alpha}=0\text{ for all }(i,\alpha)\}.
-\end{equation*}
+For a black points configuration $c=\{\theta_{i,\alpha}\}$ the Lagrangian $\tcal_c$ of Section~\ref{s:intro-Fuk} is $\wt\tcal_c/W$ for the product Lagrangian $\wt\tcal_c$ of the rays $\arg y_{i,\alpha}=\theta_{i,\alpha}$ and $\arg u_{i,\alpha}=0$.
 \end{definition}
 
 \subsection{Floer theory in $\C^*$, $(\C^*)^2$, $(\C^*)^2\setminus\Delta$ and $\Sym^2(\C^*)\setminus\Delta$}
 
 \psg{5.2-1}
-This subsection computes the products in model cases: one strand, two that do not interact, two black strands that do, a black and a red strand, and two unordered strands with equal labels. Section~\ref{s:composition} combines them, because each condition on a triangle in $(T^\vee\times T_O)/W$ concerns at most two strands.
+We compute the products in model cases: one strand (one coordinate $y_{i,\alpha}$), two that do not interact, two black strands that do, a black and a red strand, and two unordered strands with equal labels. Section~\ref{s:composition} combines them, because each condition on a triangle in $(T^\vee\times T_O)/W$ concerns at most two strands.
 
 \psg{5.2-2}
-\textbf{Triangles.} For pairwise transverse Lagrangians $T_1,T_2,T_3$ and $i<j$ let $CF(T_i,T_j)$ be the complex over $\C$ with basis $T_i\cap T_j$. It will always lie in degree $0$. The $A_\infty$-operation $\mu_k$ has degree $2-k$, so only the product $\mu_2$ remains:
+\textbf{Triangles.} Let $T_1,T_2,T_3$ now denote pairwise transverse Lagrangians, and for $i<j$ let $CF(T_i,T_j)$ be the complex over $\C$ with basis $T_i\cap T_j$. Below it is concentrated in degree $0$ (Definition~\ref{def:positive}). As the $A_\infty$-operation $\mu_k$ has degree $2-k$, only the product $\mu_2$ remains:
 \begin{equation*}
-p_{23}\circ p_{12}=\sum_{p_{13}\in T_1\cap T_3}n(p_{12},p_{23};p_{13})\,p_{13},\qquad p_{12}\in T_1\cap T_2,\ p_{23}\in T_2\cap T_3,
+p_{23}\circ p_{12}=\sum_{p_{13}\in T_1\cap T_3}n(p_{12},p_{23};p_{13})\,p_{13},\qquad p_{12}\in T_1\cap T_2,\ p_{23}\in T_2\cap T_3.
 \end{equation*}
-where $n$ counts holomorphic triangles with signs. These are continuous maps on the closed unit disk $\D$, holomorphic inside, that send fixed points $\zeta_{ij}\in\partial\D$ to $p_{ij}$ and arc $i$ to $T_i$. The counterclockwise order on $\partial\D$ is
+Here $n$ counts with signs the holomorphic triangles: continuous maps on the closed unit disk $\D$, holomorphic inside, that send fixed marked points $\zeta_{ij}\in\partial\D$ to $p_{ij}$ and arc $i$ to $T_i$, in the counterclockwise order
 \begin{equation*}
 \zeta_{12}\xrightarrow{\text{ arc }2\ }\zeta_{23}\xrightarrow{\text{ arc }3\ }\zeta_{13}\xrightarrow{\text{ arc }1\ }\zeta_{12}.
 \end{equation*}
 
 \psg{5.2-3}
-\textbf{One strand.} Let $z=e^{\rho+\sqrt{-1}\,\theta}$ be one coordinate $y$. Wrapped rays will be sections of $\rho=\log|z|$ on $\C^*_z$ with \emph{conical ends}, that is, with $\theta$ constant near $\rho=\pm\infty$. They lift to graphs $\theta=g(\rho)$ on the universal cover. If lifts $g_1,g_2$ of two sections $T_1,T_2$ meet transversely over $p$, then in $CF(T_1,T_2)$
+\textbf{One strand.} Let $z=e^{\rho+\sqrt{-1}\,\theta}$ be one of the coordinates $y$ or $u$. Wrapped rays will be sections of $\rho=\log|z|$ on $\C^*_z$ with \emph{conical ends} ($\theta$ is constant near $\rho=\pm\infty$). They lift to graphs $\theta=g(\rho)$ on the universal cover and are graded by $\varphi=\arctan g'$, which is $0$ at the ends. If lifts $g_1,g_2$ of sections $T_1,T_2$ meet transversely over $p$, then in $CF(T_1,T_2)$
 \begin{equation*}
-\deg p=\Bigl\lfloor\frac{\varphi_2-\varphi_1}{\pi}\Bigr\rfloor+1=\begin{cases}0&\text{if }g_1'>g_2'\text{ at }p,\\1&\text{if }g_1'<g_2'\text{ at }p,\end{cases}\qquad\varphi_i=\arctan g_i'.
+\deg p=\Bigl\lfloor\frac{\varphi_2-\varphi_1}{\pi}\Bigr\rfloor+1=\begin{cases}0&\text{if }g_1'>g_2'\text{ at }p,\\1&\text{if }g_1'<g_2'\text{ at }p.\end{cases}
 \end{equation*}
 
 \psg{5.2-4}
 \begin{definition}[Positive intersection]\label{def:positive}
-Let $T_1,T_2$ be such sections, graded by $\varphi_1,\varphi_2$. Then \emph{$T_1$ intersects $T_2$ positively}, written $T_1>T_2$, if they intersect transversely and $CF(T_1,T_2)$ is concentrated in degree $0$. We write $T_1>\dots>T_n$ if $T_i>T_j$ for all $i<j$.
+Let $T_1,T_2$ be such graded sections. Then \emph{$T_1$ intersects $T_2$ positively}, written $T_1>T_2$, if they intersect transversely and $CF(T_1,T_2)$ is concentrated in degree $0$. We write $T_1>\dots>T_n$ if $T_i>T_j$ for all $i<j$.
 \end{definition}
 
 \psg{5.2-5}
 \begin{lemma}[The triangle in a cylinder]\label{lm: obvious-disk-1}
-Let $T_1>T_2>T_3$ in $\C^*_z$, and let $p_{12}\in T_1\cap T_2$ and $p_{23}\in T_2\cap T_3$. Exactly one holomorphic triangle has these inputs, and if $p_{13}\in T_1\cap T_3$ is its output, then $p_{23}\circ p_{12}=p_{13}$.
+Let $T_1>T_2>T_3$ in $\C^*_z$, $p_{12}\in T_1\cap T_2$ and $p_{23}\in T_2\cap T_3$. Exactly one holomorphic triangle has these inputs, and $p_{23}\circ p_{12}$ is its output $p_{13}\in T_1\cap T_3$.
 \end{lemma}
 
 \psg{5.2-6}
 \begin{proof}
-Two lifts $g_i,g_j$ with $i<j$ meet at most once, because $g_i-g_j$ has positive derivative at each zero. Choose lifts that meet over $p_{12}$ and $p_{23}$. Then $g_1<g_2<g_3$ far to the left and $g_1>g_2>g_3$ far to the right. Hence $g_1$ and $g_3$ meet once, over a point $p_{13}$.
+Two lifts $g_i,g_j$ with $i<j$ meet at most once, because $g_i-g_j$ has positive derivative at each zero. Choose lifts that meet over $p_{12}$ and $p_{23}$. Then $g_1<g_2<g_3$ near $\rho=-\infty$ and $g_1>g_2>g_3$ near $\rho=+\infty$. Hence $g_1$ and $g_3$ meet once, over a point $p_{13}$.
 
 \psg{5.2-7}
-Let $g_i$ and $g_j$ meet at $\rho_{ij}$. Then $\rho_{13}$ lies between $\rho_{12}$ and $\rho_{23}$, and the graphs bound a region, possibly empty, with corners over $p_{12},p_{23},p_{13}$ in counterclockwise order:
+Let $g_i,g_j$ meet at $\rho_{ij}$. Then $\rho_{13}$ lies between $\rho_{12}$ and $\rho_{23}$, and the graphs bound a region, possibly empty, with corners over $p_{12},p_{23},p_{13}$ in counterclockwise order:
 \begin{equation*}
 R=\begin{cases}\{\max(g_1(\rho),g_3(\rho))<\theta<g_2(\rho),\ \rho_{23}<\rho<\rho_{12}\}&\text{if }\rho_{23}<\rho_{12},\\\{g_2(\rho)<\theta<\min(g_1(\rho),g_3(\rho)),\ \rho_{12}<\rho<\rho_{23}\}&\text{if }\rho_{12}<\rho_{23},\\\emptyset&\text{if }\rho_{12}=\rho_{23}.\end{cases}
 \end{equation*}
-Every triangle with inputs $p_{12},p_{23}$ lifts to a map with boundary on these graphs. \full[5.2-15]{By the argument principle} it sends the interior biholomorphically to $R$, or is constant if $R=\emptyset$. By the Riemann mapping theorem there is exactly one such map, with sign $+1$ (Remark~\ref{rk:signs}), so $p_{23}\circ p_{12}=p_{13}$.
+Every triangle with these inputs lifts to a map with boundary on the graphs. \full[5.2-15]{By the argument principle} it sends the interior biholomorphically to $R$, or is constant if $R=\emptyset$. By the Riemann mapping theorem exactly one such map exists, with sign $+1$ (Remark~\ref{rk:signs}), so $p_{23}\circ p_{12}=p_{13}$.
 \end{proof}
 
 \psg{5.2-8}
 \begin{xremark}[Signs]\label{rk:signs}
-Every triangle here, constant or not, counts with $+1$. It is cut out transversely: the linearized problem has index $0$, because all corners have degree $0$, and it has no solution $f\ne0$. Such an $f$ would be a variation of the lifted map that is tangent to the graphs on $\partial\D$ and vanishes at the marked points. So \full[7.2.2-19]{up to sign} it would have the argument $\arctan g_i'$ on arc $i$. As $f$ tends to $0$ at $\zeta_{13}$, its argument there is \full[7.2.2-21]{at least as large on arc $3$ as on arc $1$}, like that of a power of a coordinate on a half-plane. This contradicts $g_1'>g_3'$ (Step 2 of the proof of Lemma~\ref{l:fiber} gives the details). The signs depend on \full[5.2-17]{generators of the orientation lines}, one real line at each intersection point. Since the possible slopes form a convex set, the generators can be chosen so that all triangles and their products have sign $+1$ \cite[Section 11]{Seidel-book}. With \full[5.2-17]{suitable spin or pin structures} the order of the factors does not matter.
+Every triangle, constant or not, counts with $+1$. It is cut out transversely. For nonconstant triangles this is automatic regularity \cite[Lemma 13.2]{Seidel-book}, \cite[Section 7]{Seidel-genus-two}. In general the linearized problem has index $0$, because all corners have degree $0$, and it has no solution $f\ne0$: on arc $i$ such an $f$ is tangent to the graph of $g_i$, so \full[7.2.2-19]{up to one sign} its argument is $\arctan g_i'$. This $f$ vanishes at $\zeta_{13}$ like a positive power of a coordinate on a half-plane, so there its argument is \full[7.2.2-21]{at least as large on arc $3$ as on arc $1$}. This contradicts $g_1'>g_3'$ (Step 2 of the proof of Lemma~\ref{l:fiber}).
+
+The signs depend on the slopes and on \full[5.2-17]{generators of the orientation lines}, one real line at each intersection point. Since the possible slopes form a convex set, the generators can be chosen so that all triangles and their products have sign $+1$ \cite[Section 11]{Seidel-book} (for polygons compare \cite[Section 3]{Abouzaid-surfaces}). With \full[5.2-17]{suitable spin or pin structures} the order of the factors does not matter.
 \end{xremark}
 
 \psg{5.2-9}
-We now describe intersection points by strands. For $c_1,c_2\in\ccal_1=S^1=\R/2\pi\Z$ let $\pcal_1(c_1,c_2)$ be the set of isotopy classes of strands without weights from $c_1$ to $c_2$. The ends $\tilde c_1,\tilde c_2\in\R$ of a lifted strand determine its class. A \emph{wrapped version} $T^w_c$ of the ray $T_c=\{\arg z=c\}$ is a section with conical ends together with an isotopy from $T_c$ through such sections.
+To describe intersection points by strands, let $\pcal_1(c_1,c_2)$ for $c_1,c_2\in\ccal_1=S^1=\R/2\pi\Z$ be the set of isotopy classes of strands without weights from $c_1$ to $c_2$. In Section 5.2 the index counts strands, in Section 4.4 crossings. The ends $\tilde c_1,\tilde c_2\in\R$ of a lifted strand determine its class. A \emph{wrapped version} $T^w_c$ of the ray $T_c=\{\arg z=c\}$ is a section with conical ends together with an isotopy from $T_c$ through such sections. Definition~\ref{def:wrapped} adds conditions at the ends.
 
 \psg{5.2-10}
 \begin{lemma}[One strand]\label{lm:baby-comparison-1}
@@ -106,9 +101,9 @@ D(p_{23}\circ p_{12})=\mathrm{concat}(D(p_{23}),D(p_{12}))\qquad\text{for all }p
 \begin{proof}
 (1) Let $D(p)$ be the class of the strand $\arg z$ along the path
 \begin{equation*}
-c_1\xrightarrow{\ U(1)\ }c_1^w\xrightarrow{\ T^w_{c_1}\ }p\xrightarrow{\ T^w_{c_2}\ }c_2^w\xrightarrow{\ U(1)\ }c_2,\qquad c_i^w\in T^w_{c_i}\cap U(1),
+c_1\xrightarrow{\text{isotopy}}c_1^w\xrightarrow{\ T^w_{c_1}\ }p\xrightarrow{\ T^w_{c_2}\ }c_2^w\xrightarrow{\text{isotopy}}c_2,\qquad c_i^w\in T^w_{c_i},\ |c_i^w|=1.
 \end{equation*}
-whose outer pieces follow the isotopies. From the ends $\tilde c_i$ of a lifted strand the isotopies give lifts of the two curves, which meet only over $p$. Hence $D(p)$ determines $p$. (2) The lifts in the proof of Lemma~\ref{lm: obvious-disk-1} belong to such $\tilde c_1,\tilde c_2,\tilde c_3$, so the strand of $p_{13}$ is the concatenation.
+The isotopies carry the lines $\theta=\tilde c_i$ to lifts of the two curves, which meet only once, over $p$. Hence $D(p)$ determines $p$. (2) The lifts in the proof of Lemma~\ref{lm: obvious-disk-1} belong to such $\tilde c_1,\tilde c_2,\tilde c_3$, so the strand of $p_{13}$ is the concatenation.
 \end{proof}
 
 \psg{5.2-12}
@@ -116,7 +111,7 @@ whose outer pieces follow the isotopies. From the ends $\tilde c_i$ of a lifted 
 \begin{equation*}
 T_{c_i}=T_{c_{i,1}}\times T_{c_{i,2}},\quad T^w_{c_i}=T^w_{c_{i,1}}\times T^w_{c_{i,2}},\quad\pcal_1^2(c_1,c_2):=\pcal_1(c_{1,1},c_{2,1})\times\pcal_1(c_{1,2},c_{2,2}).
 \end{equation*}
-We concatenate each strand separately and require $>$ in both factors.
+We concatenate each strand and require $>$ in both factors.
 
 \psg{5.2-13}
 \begin{lemma}[Two strands in $(\C^*)^2$]\label{lm:baby-comparison-1.5}
@@ -133,17 +128,17 @@ D(p_{23}\circ p_{12})=\mathrm{concat}(D(p_{23}),D(p_{12}))\qquad\text{for all }p
 
 \psg{5.2-14}
 \begin{proof}
-A triangle in $(\C^*)^2$ is a pair of triangles in $\C^*$, and the last two lemmas apply to each.
+A triangle in $(\C^*)^2$ is a pair of triangles in $\C^*$, so Lemmas~\ref{lm: obvious-disk-1} and~\ref{lm:baby-comparison-1} apply to each factor.
 \end{proof}
 
 \psg{5.2-15}
-\textbf{Two strands that interact.} Now the diagonal $\Delta$ is removed. Let $\ccal_2=(S^1)^2\setminus\Delta$, and let $\pcal_2(c_1,c_2)$ be the set of taut diagrams, up to isotopy, whose strand $k$ joins $c_{1,k}$ to $c_{2,k}$. As in Lemma~\ref{lm: KLRW composition hbar eta all zero} we set
+\textbf{Two strands that interact.} Now $y_1=y_2$ is a hyperplane, so the diagonal $\Delta$ is removed. Let $\ccal_2=(S^1)^2\setminus\Delta$, and let $\pcal_2(c_1,c_2)$ be the set of taut diagrams, up to isotopy, whose strand $k$ joins $c_{1,k}$ to $c_{2,k}$. As in Lemma~\ref{lm: KLRW composition hbar eta all zero} we set
 \begin{equation}\label{nil-cat}
 D_{23}\circ D_{12}=\begin{cases}\mathrm{concat}(D_{23},D_{12})&\text{if the concatenation is taut,}\\0&\text{if the concatenation has a bigon.}\end{cases}
 \end{equation}
 
 \psg{5.2-16}
-A wrapped version in $(\C^*)^2\setminus\Delta$ has disjoint factors \emph{at every time of the isotopy}.
+A \emph{wrapped version in $(\C^*)^2\setminus\Delta$} is a product of wrapped versions whose factors are disjoint \emph{at every time of the isotopy}.
 
 \psg{5.2-17}
 \begin{lemma}[Two strands in $(\C^*)^2\setminus\Delta$]\label{lm:baby comparison 2}
@@ -160,13 +155,13 @@ D(p_{23}\circ p_{12})=D(p_{23})\circ D(p_{12})\qquad\text{for all }p_{12}\in T^w
 
 \psg{5.2-18}
 \begin{proof}
-(1) Each element of $\pcal_1^2(c_1,c_2)$ has one taut representative, with straight lifts (Lemma~\ref{l:exchange}). Hence $\pcal_2(c_1,c_2)\cong\pcal_1^2(c_1,c_2)$, and Lemma~\ref{lm:baby-comparison-1.5}(1) applies. (2) In $(\C^*)^2$ exactly one triangle has the inputs $p_{12},p_{23}$. If it avoids $\Delta$, the product is still its output $p_{13}$. Otherwise no triangle is left, and the product is $0$. By the next lemma this happens exactly when the concatenation has a bigon (Figure~\ref{fig:enter-label}).
+(1) Each element of $\pcal_1^2(c_1,c_2)$ has one taut representative, with straight lifts (Lemma~\ref{l:exchange}). Hence $\pcal_2(c_1,c_2)\cong\pcal_1^2(c_1,c_2)$, and Lemma~\ref{lm:baby-comparison-1.5}(1) applies. (2) In $(\C^*)^2$ exactly one triangle has the inputs $p_{12},p_{23}$, and its output has the concatenation as diagram. If this triangle avoids $\Delta$, its output is still the product. Otherwise the product is $0$, which by Lemma~\ref{lm: bigon-and-diagonal} below happens exactly when the concatenation has a bigon (Figure~\ref{fig:enter-label}).
 \end{proof}
 
 \psg{5.2-19}
 \begin{figure}
 \drawing{bigon-same}
-\caption{Lifted diagrams, and the triangles $ade$ of strand $1$ and $bcf$ of strand $2$. The points of each $c_i$ are numbered from the left. (a) With a bigon the maps of both strands take the value $P$ at one point, and the composition in $(\C^*)^2\setminus\Delta$ is $0$. (b) Without one, their values $P_1,P_2$ always differ, and the composition is $D_{13}$.}
+\caption{Strands $1,2$ above their triangles $ade,bcf$, darker where both lie; dashed: the output $e,f$ in $(\C^*)^2$. Arrows lead from strand $1$ to strand $2$ over corners of $\D$. (a) With a bigon the arrow turns once along $\partial\D$, the values agree only at $P$, and the composition outside $\Delta$ is $0$. (b) Without one all arrows are equal.}
 \label{fig:enter-label}
 \end{figure}
 
@@ -212,7 +207,7 @@ Let $T^w_{c_1}>T^w_{c_2}>T^w_{c_3}$ be wrapped versions in $\C^*$ that avoid $a\
 
 \psg{5.2-28}
 \begin{proof}
-A red strand stands for a constant coordinate, so in the last proof we replace $\wt f_2$ by a logarithm $\rho_a+\sqrt{-1}\,\tilde\theta_a$ of $a$, and strand $2$ by the line at $\tilde\theta_a$. If $\wt f$ sends arc $i$ to the graph of $g_i$, the isotopy again gives signs
+A red strand stands for a constant coordinate, so in the proof of Lemma~\ref{lm: bigon-and-diagonal} we replace $\wt f_2$ by a logarithm $\rho_a+\sqrt{-1}\,\tilde\theta_a$ of $a$, and strand $2$ by the line at $\tilde\theta_a$. If $\wt f$ sends arc $i$ to the graph of $g_i$, the isotopy again gives signs
 \begin{equation*}
 \varepsilon_i=\operatorname{sign}(g_i(\rho_a)-\tilde\theta_a)=\operatorname{sign}(\tilde c_i-\tilde\theta_a),
 \end{equation*}
@@ -222,12 +217,12 @@ and \full[5.2-57]{the other steps} are the same (Figure~\ref{fig:bigon-with-red}
 \psg{5.2-29}
 \begin{figure}
 \drawing{bigon-lemma-red}
-\caption{A bigon between a black and a red strand, and the triangle that realizes $p_{13}=p_{23}\circ p_{12}$ in $\C^*$, drawn in the universal cover. It covers $a$, so the composition in $\C^*\setminus\{a\}$ is $0$.}
+\caption{A strand, the red line at $\theta_a$, and the triangle for $p_{13}=p_{23}\circ p_{12}$ in the universal cover. The dashed line is $D_{13}$, the gray line $|z|=|a|$. (a) With a bigon the triangle covers $a$, and the composition in $\C^*\setminus\{a\}$ is $0$. (b) Without one it does not, and the composition is $p_{13}$.}
 \label{fig:bigon-with-red}
 \end{figure}
 
 \psg{5.2-30}
-\textbf{Two strands with equal labels.} They have no order, so we divide by $S_2$. Let $\ccal_{[2]}=\Sym^2(S^1)\setminus\Delta$, and let $\pcal_{[2]}(c_1,c_2)$ be the set of taut diagrams whose strands join the points in either way. For an ordering $\tilde c\in\ccal_2$ of $c$ let $T_c$ and $T^w_c$ be the images of $T_{\tilde c}$ and $T^w_{\tilde c}$ in $\Sym^2(\C^*)\setminus\Delta$, with $T^w_{g\tilde c}=gT^w_{\tilde c}$ for $g\in S_2$. We require $T^w_{c_1}>T^w_{c_2}$ for all four pairs of factors, and grade by the invariant form $(d\log y_1\wedge d\log y_2)^{\otimes2}$.
+\textbf{Two strands with equal labels.} They have no order, so we divide by $S_2$. Let $\ccal_{[2]}=\Sym^2(S^1)\setminus\Delta$, and let $\pcal_{[2]}(c_1,c_2)$ be the set of taut diagrams whose strands join the points in either way. For an ordering $\hat c\in\ccal_2$ of $c$ let $T_c$ and $T^w_c$ be the images of $T_{\hat c}$ and $T^w_{\hat c}$ in $\Sym^2(\C^*)\setminus\Delta$, with $T^w_{g\hat c}=gT^w_{\hat c}$ for $g\in S_2$. We require $T^w_{c_1}>T^w_{c_2}$ for all four pairs of factors, and grade by the invariant form $(d\log y_1\wedge d\log y_2)^{\otimes2}$.
 
 \psg{5.2-31}
 \begin{lemma}[Two strands in $\Sym^2(\C^*)\setminus\Delta$]\label{lm:baby comparison 2.5}
@@ -244,9 +239,9 @@ D(p_{23}\circ p_{12})=D(p_{23})\circ D(p_{12})\qquad\text{for all }p_{12}\in T^w
 
 \psg{5.2-32}
 \begin{proof}
-(1) For fixed orderings $\tilde c_1$ and $\tilde c_2$ the permutation $g$ that matches the points gives
+(1) For fixed orderings $\hat c_1,\hat c_2$ the permutation $g$ that matches the points gives
 \begin{equation*}
-\pcal_{[2]}(c_1,c_2)=\bigsqcup_{g\in S_2}\pcal_2(\tilde c_1,g\tilde c_2),\qquad T^w_{c_1}\cap T^w_{c_2}\cong\bigsqcup_{g\in S_2}T^w_{\tilde c_1}\cap T^w_{g\tilde c_2},
+\pcal_{[2]}(c_1,c_2)=\bigsqcup_{g\in S_2}\pcal_2(\hat c_1,g\hat c_2),\qquad T^w_{c_1}\cap T^w_{c_2}\cong\bigsqcup_{g\in S_2}T^w_{\hat c_1}\cap T^w_{g\hat c_2},
 \end{equation*}
 and Lemma~\ref{lm:baby comparison 2}(1) applies to each $g$. (2) For orderings of $c_1,c_2,c_3$ that the strands preserve, triangles \full[5.2-65]{lift uniquely} to the double cover $(\C^*)^2\setminus\Delta$, with the same signs (Remark~\ref{rk:signs}), and Lemma~\ref{lm:baby comparison 2}(2) gives the product.
 \end{proof}

@@ -1,31 +1,31 @@
 {
  "name": "bigon-adjacent",
- "alt": "Three panels: a bigon of strands i and j equals eta times a dot on i minus eta times a dot on j; two nested triangles on the y cylinder with one marked common point; and, on the u cylinder, a region with corners 1, 2, 3 that contains the end u = 0 together with a triangle 4, 5, 6 that does not.",
+ "alt": "Three panels: a bigon of strands i and j equals eta times a dot on i minus eta times a dot on j; two nested triangles 123 and 456 on the y cylinder with one marked common point y_0 inside both; and, on the u cylinder, a region with corners 1, 2, 3 that contains the end u = 0 together with a triangle 456 that does not.",
  "steps": [
   {
-   "text": "In (a) the strand $(i)$ passes through $1$ and then $2$, and the strand $(j)$ through $4$ and then $5$. The first term on the right has $3$ on $(i)$, with one dot, and $6$ on $(j)$. Panels (b) and (c) show the disk for this first term.",
+   "text": "In (a) the strand $(i)$ passes through $1$ and then $2$, and the strand $(j)$ through $4$ and then $5$. The first term on the right has $3$ on $(i)$, with the dot, and $6$ on $(j)$. Panels (b) and (c) belong to this term.",
    "light": [
-    "nodei",
+    "ink",
     "nodej",
     "dot"
    ]
   },
   {
-   "text": "In (b) the filled triangle $123$ is the image of the sheet $\\mathcal S_i$ and the hatched triangle $456$ is the image of $\\mathcal S_j$; it contains $123$, so both sheets cover $123$. Their sides are parallel in pairs, because the two vertices have lines of the same three slopes.",
+   "text": "In (b) there is one triangle for each strand: $123$ with the yellow boundary for $(i)$, on the sheet $\\mathcal S_i$, and $456$ with the violet boundary for $(j)$, on $\\mathcal S_j$. Both sheets cover the darker part.",
    "light": [
-    "disk",
     "diskedge",
-    "nodej"
+    "nodej",
+    "disktwo"
    ]
   },
   {
-   "text": "Both sheets are identified with the same disk $\\mathcal D$, corner to corner. In (b) this identification of the two triangles is a contraction of the larger one onto the smaller one, and its only fixed point is $y_0$. Only there do the two sheets have the same $y$ coordinate.",
+   "text": "Each sheet is a copy of the same disk, with $4,5,6$ over $1,2,3$. So the outer triangle is mapped to the inner one, corner to corner. This map has one fixed point $y_0$. Only there do the two strands have the same $y$ coordinate.",
    "light": [
     "mark"
    ]
   },
   {
-   "text": "In (c) the sheet $\\mathcal S_i$ covers the end $u=0$, and its boundary goes once round the cylinder: from $1$ to $2$ to $3$, then along $\\mathcal T_1$ across the dashed side to $1$. The path along $\\mathcal T_1$ to $3$ and then back along $\\mathcal T_3$ goes once clockwise round $u=0$, so $3$ has winding number $1$, which is the dot on $(i)$. The hatched triangle $456$ of $\\mathcal S_j$ does not contain $u=0$, and $6$ has winding number $0$.",
+   "text": "In (c) the boundary of $\\mathcal S_i$ runs from $1$ to $2$ to $3$ and across the dashed side back to $1$, once round the cylinder. The region below belongs to $\\mathcal S_i$ and contains $u=0$. The triangle $456$ of $\\mathcal S_j$ does not.",
    "light": [
     "disk",
     "diskedge",
@@ -33,12 +33,53 @@
    ]
   },
   {
-   "text": "By the cylindrical model, $u$ has a simple zero on exactly one of the two sheets over $y_0$. Here the zero is on $\\mathcal S_i$, and the text argues that there is exactly one such disk, which gives the term with the dot on $(i)$. If the zero is on $\\mathcal S_j$ instead, the output has the dot on $(j)$; that disk is not drawn.",
+   "text": "Where $y=y_0$, the coordinate $u$ has a simple zero on exactly one sheet, here $\\mathcal S_i$. The path to $3$ along $\\mathcal T_1$ and back along $\\mathcal T_3$ then goes once round $u=0$, which is the dot on $(i)$.",
    "light": [
     "mark",
-    "disk",
+    "lagone",
+    "lagthree",
     "dot"
    ]
+  },
+  {
+   "text": "There is exactly one such disk, and it gives the term with the dot on $(i)$. If the zero is on $\\mathcal S_j$ instead, one more disk, not drawn, gives the dot on $(j)$. So the relation has two terms.",
+   "light": [
+    "dot",
+    "ink",
+    "nodej"
+   ]
   }
- ]
+ ],
+ "live": {
+  "name": "the boundary of $\\mathcal D$",
+  "closed": true,
+  "stops": [
+   {
+    "n": "1, 4",
+    "say": "$1,4\\in\\mathcal T_1\\cap\\mathcal T_2$"
+   },
+   {
+    "n": "2, 5",
+    "say": "$2,5\\in\\mathcal T_2\\cap\\mathcal T_3$"
+   },
+   {
+    "n": "3, 6",
+    "say": "$3,6\\in\\mathcal T_1\\cap\\mathcal T_3$, the output"
+   }
+  ],
+  "sides": [
+   {
+    "role": "lagtwo",
+    "say": "$\\mathcal T_2$, from $1,4$ to $2,5$"
+   },
+   {
+    "role": "lagthree",
+    "say": "$\\mathcal T_3$, from $2,5$ to $3,6$"
+   },
+   {
+    "role": "lagone",
+    "say": "$\\mathcal T_1$, from $3,6$ to $1,4$"
+   }
+  ]
+ }
 }

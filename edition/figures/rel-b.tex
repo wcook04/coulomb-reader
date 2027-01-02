@@ -1,5 +1,5 @@
 % Relation (b) of Figure 1: the bigon of strands (j), (i) with labels joined by an arrow (j) -> (i).
-% Adapted from the authors' TikZ code, main.tex:357-379. Dot on (i), the head, with +eta; dot on (j), the tail, with -eta.
+% Adapted from the authors' TikZ code, main.tex:357-379. (i) is drawn in ink and (j) in violet, as everywhere. Dot on (i), the head, with +eta; dot on (j), the tail, with -eta.
 \documentclass[tikz,border=3pt]{standalone}
 \usepackage{figstyle}
 % every sign is centred as if it were an eta, so that = and - stand at the same height in all panels and in rel-c.tex
@@ -8,23 +8,23 @@
 \begin{tikzpicture}
   % left side: (j) starts at the left; the strands cross at (0.25,0.5) and (0.25,1.5)
   \draw[strand j] (0,0) to[up] (0.5,1) to[up] (0,2);
-  \draw[strand i] (0.5,0) to[up] (0,1) to[up] (0.5,2);
-  \foot[nodej]{(0,0)}{j} \foot[nodei]{(0.5,0)}{i}
+  \draw[strand] (0.5,0) to[up] (0,1) to[up] (0.5,2);
+  \foot[nodej]{(0,0)}{j} \foot{(0.5,0)}{i}
   \evensign{(1.2,1)}{=\,\eta}
   % first term: dot on (i)
   \begin{scope}[shift={(1.9,0)}]
     \draw[strand j] (0,0) -- (0,2);
-    \draw[strand i] (0.5,0) -- (0.5,2);
+    \draw[strand] (0.5,0) -- (0.5,2);
     \sdot{(0.5,1)}
-    \foot[nodej]{(0,0)}{j} \foot[nodei]{(0.5,0)}{i}
+    \foot[nodej]{(0,0)}{j} \foot{(0.5,0)}{i}
   \end{scope}
   \evensign{(3.1,1)}{-\,\eta}
   % second term: dot on (j)
   \begin{scope}[shift={(3.8,0)}]
     \draw[strand j] (0,0) -- (0,2);
-    \draw[strand i] (0.5,0) -- (0.5,2);
+    \draw[strand] (0.5,0) -- (0.5,2);
     \sdot{(0,1)}
-    \foot[nodej]{(0,0)}{j} \foot[nodei]{(0.5,0)}{i}
+    \foot[nodej]{(0,0)}{j} \foot{(0.5,0)}{i}
   \end{scope}
 \end{tikzpicture}
 \end{document}

@@ -1,9 +1,16 @@
 {
  "name": "bigon-same",
- "alt": "Two panels. When two strands cross twice, the triangle of the first strand lies inside the triangle of the second and the two maps agree at one marked point; when the strands do not cross, the two triangles are translates of each other and overlap, but the two maps agree at no point.",
+ "alt": "Two panels, each with two strands, closed by dashed vertical lines, above two overlapping triangles. In (a) the strands cross twice, one triangle lies inside the other, and arrows between corresponding corners point away from a marked point P. In (b) the strands do not cross, the second triangle is the first moved sideways, and the three arrows are equal.",
  "steps": [
   {
-   "text": "Read each strand diagram upwards from $c_1$ through $c_2$ to $c_3$. The same three objects appear on the right as the wrapped Lagrangians $T^w_{c_1}$, $T^w_{c_2}$, $T^w_{c_3}$, with one line for each of the points $1$ and $2$.",
+   "text": "Read each strand diagram upwards from $c_1$ through $c_2$ to $c_3$. Strand $1$ consists of $a$ and then $d$, strand $2$ of $b$ and then $c$. In (a) they cross twice and bound a bigon; in (b) they do not cross. The dashed lines $e$ and $f$ are the strands of the output $p_{13}$.",
+   "light": [
+    "ink",
+    "faint"
+   ]
+  },
+  {
+   "text": "Below, each object is a pair of lines, one for each strand. The point of strand $1$ on $c_2$ stands directly above line $1$ of $T^w_{c_2}$. In (a) strand $1$ is to the left of strand $2$ at $c_1$ and $c_3$ and to its right at $c_2$, and the lines $1$ and $2$ of $T^w_{c_2}$ stand in the same order.",
    "light": [
     "lagone",
     "lagtwo",
@@ -11,31 +18,64 @@
    ]
   },
   {
-   "text": "Strand $1$ starts at the point $1$ of $c_1$. It consists of $a$ and then $d$, and its taut form is $e$; strand $2$ consists of $b$ and then $c$, and its taut form is $f$. The same letters are the corners of the two triangles on the right.",
-   "light": [
-    "ink"
-   ]
-  },
-  {
-   "text": "In (a) the strands cross twice and the triangle $a,d,e$ lies inside the triangle $b,c,f$. In (b) they do not cross, and the triangle $b,c,f$ is the triangle $a,d,e$ moved sideways.",
+   "text": "The three lines $1$ bound the triangle $ade$, and the three lines $2$ bound $bcf$. They overlap in both panels, in the darker area. The disk meets the diagonal only if both maps have the same value at the same point of the disk.",
    "light": [
     "disk",
+    "disktwo",
     "diskedge"
    ]
   },
   {
-   "text": "In (a) the two maps take the same value $P$ at one point $p$ of the disk. In (b) the triangles overlap as well, but the two values $P_1=f_1(p)$ and $P_2=f_2(p)$ at one point $p$ always differ by the same translation. For other wrappings the shapes change, but the winding number of $f_1-f_2$ along the boundary of $\\widetilde D$ is still $1$ in (a) and $0$ in (b).",
+   "text": "In (a) each arrow leads from a corner of $ade$ to the same corner of $bcf$. Along the boundary of the disk the arrow turns once around, so at one point inside it has length zero. There both maps have the value $P$.",
    "light": [
-    "mark"
+    "mark-c"
    ]
   },
   {
-   "text": "The disk meets the diagonal $\\Delta$ exactly when some lift has a point $p$ with $f_1(p)=f_2(p)$. Panel (a) shows that a bigon gives a point on $\\Delta$, and panel (b) that without a bigon there is none: the disk meets $\\Delta$ if and only if the concatenation has a bigon, and in that case the composition is zero in $(\\mathbb C^*)^2\\setminus\\Delta$.",
+   "text": "In (b) the three arrows are equal, because $bcf$ is $ade$ moved sideways. The arrow is the same at every point of the disk, so the two values always differ.",
+   "light": [
+    "mark-b"
+   ]
+  },
+  {
+   "text": "So the disk meets $\\Delta$ exactly when the strands form a bigon, and then the composition in $(\\mathbb C^*)^2\\setminus\\Delta$ is zero. The proof counts the turns of $\\widetilde f_1-\\widetilde f_2$ along the boundary for curved Lagrangians too: one in (a), none in (b).",
    "light": [
     "mark",
     "disk",
-    "diskedge"
+    "disktwo"
    ]
   }
- ]
+ ],
+ "live": {
+  "name": "the boundary of $\\mathcal D$",
+  "closed": true,
+  "stops": [
+   {
+    "n": "$p_{12}$",
+    "say": "$p_{12}=(a,b)$, strands from $c_1$ to $c_2$"
+   },
+   {
+    "n": "$p_{23}$",
+    "say": "$p_{23}=(d,c)$, strands from $c_2$ to $c_3$"
+   },
+   {
+    "n": "$p_{13}$",
+    "say": "$p_{13}=(e,f)$, the output in $(\\mathbb C^*)^2$"
+   }
+  ],
+  "sides": [
+   {
+    "role": "lagtwo",
+    "say": "$T^w_{c_2}$, from $p_{12}$ to $p_{23}$"
+   },
+   {
+    "role": "lagthree",
+    "say": "$T^w_{c_3}$, from $p_{23}$ to $p_{13}$"
+   },
+   {
+    "role": "lagone",
+    "say": "$T^w_{c_1}$, from $p_{13}$ to $p_{12}$"
+   }
+  ]
+ }
 }

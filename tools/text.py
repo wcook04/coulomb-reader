@@ -140,6 +140,9 @@ class Scan:
                 self.wrong(i, f"a display holds a diagram and also {rest!r}")
             self.drawings.append((None, m[0]))
             return self.mark("picture", len(self.drawings) - 1, a, b, numbered, labels, tex)
+        if m := re.fullmatch(r"\\shown\{([\w-]+)\}", tex):  # a drawing of the edition without a number, inside the text
+            self.drawings.append((None, m[0]))
+            return self.mark("picture", len(self.drawings) - 1, a, b, numbered, labels, tex)
         if tex == r"\qed":
             return self.mark("qed")
         if not tex:
@@ -149,6 +152,8 @@ class Scan:
     def figure(self, i, inner, added=False):
         """The drawings, captions and labels of a figure."""
         panels, caption, label, base = [], "", None, i
+        # A figure that stands out of the order of the paper names the number before its own: \setcounter{figure}{12}.
+        after = re.search(r"\\setcounter\{figure\}\{(\d+)\}", inner)
 
         def parts(s):
             c = re.search(r"\\caption\s*\{", s)
@@ -189,7 +194,7 @@ class Scan:
                 at = self.src.find(cap, base)
                 text += f"\n\n{self.mark('panel', letter)}{self.run(at, at + len(cap))}"
         end = self.line(i + len(inner))
-        return f"\n\n\\begin{{center}}{self.mark('figure', label, panels, self.line(i), end, added)}\n\n{text}\n\n\\end{{center}}\n\n"
+        return f"\n\n\\begin{{center}}{self.mark('figure', label, panels, self.line(i), end, added, after and int(after[1]))}\n\n{text}\n\n\\end{{center}}\n\n"
 
     def run(self, i, end):
         s, out, depth, tables = self.src, [], 0, 0
@@ -667,10 +672,10 @@ class Walk:
         return None
 
     def figure(self, m, rest):
-        _, label, panels, a, b, added = m
+        _, label, panels, a, b, added, after = m
         # An added figure is 1a, 1b after the authors' Figure 1.
         self.count["xfig"] = self.count["xfig"] + 1 if added else 0
-        self.count["fig"] += not added
+        self.count["fig"] = (self.count["fig"] if after is None else after) + (not added)
         n = str(self.count["fig"]) + (chr(96 + self.count["xfig"]) if added else "")
         held, env = self.cur, self.open
         self.open = []
@@ -709,7 +714,7 @@ class Walk:
             t, c = x["t"], x.get("c")
             if t == "Str":
                 # TeX prints a straight double mark as a closing one.
-                out.append(html.escape(c.replace('"', "”"), quote=False))
+                out.append(html.escape(re.sub(r'(^|[\s(\[])"(?=\S)', r"\1“", c).replace('"', "”"), quote=False))
             elif t in ("Space", "SoftBreak"):
                 out.append(" ")
             elif t == "LineBreak":
@@ -856,11 +861,27 @@ def pictures(sources, preamble):
     defs = "\n".join(l for l in preamble.splitlines() if re.match(r"\\(def|newcommand|DeclareMathOperator)", l))
     kept = Path(tempfile.gettempdir()) / "coulomb-reader-drawings"
     kept.mkdir(exist_ok=True)
+    sources = list(sources)
+    own = {t: shown(m[1]) for t in sources if (m := re.fullmatch(r"\\shown\{([\w-]+)\}", t))}
+    if own:
+        rest = [t for t in sources if t not in own]
+        made = iter(pictures(rest, preamble) if rest else [])
+        return [own[t] if t in own else next(made) for t in sources]
     names = [hashlib.sha256(f"2\n{defs}\n{t}".encode()).hexdigest()[:12] for t in sources]
     new = {n: t for n, t in zip(names, sources) if not (kept / f"{n}.json").exists()}
     if new:
         compiled(new, defs, kept)
     return [tuple(json.loads((kept / f"{n}.json").read_text())) for n in names]
+
+
+def shown(name):
+    """A drawing of edition/figures, in the size in which the PDF sets it. Its marks keep the classes of their roles."""
+    s = (EDITION / f"figures/{name}.svg").read_text()
+    w, h = map(float, re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', s).groups())
+    s = s.replace(' xmlns:xlink="http://www.w3.org/1999/xlink"', "").replace("xlink:href", "href")
+    s = re.sub(r'(id="|href="#|url\(#)', rf"\g<1>{name}-", s)
+    alt = json.loads((EDITION / f"figures/{name}.json").read_text())["alt"]
+    return re.sub(r">\s+<", "><", s).strip().replace("<svg", f'<svg data-alt="{html.escape(alt)}"', 1), 0.88 * w / 10, 0.88 * h / 10
 
 
 def compiled(sources, defs, kept):
@@ -909,7 +930,9 @@ def typeset(walk, macros, drawn, how="set"):
         pre, post = m[1] or "", m[3] or ""
         if x["picture"] is not None:
             svg, w, h = drawn[x["picture"]]
-            body = svg.replace("<svg", f'<svg class="cd" role="img" aria-label="Diagram" style="width:{w:.2f}em;height:{h:.2f}em"', 1)
+            alt = re.search(r'^<svg data-alt="([^"]*)"', svg)
+            body = svg.replace(alt[0], "<svg", 1) if alt else svg
+            body = body.replace("<svg", f'<svg class="cd" role="img" aria-label="{alt[1] if alt else "Diagram"}" style="width:{w:.2f}em;height:{h:.2f}em"', 1)
             body, b = f'<span class="katex" data-tex="{html.escape(x["tex"])}">{body}</span>', w
         else:
             body, w, b = x["html"], x["w"], x["b"]

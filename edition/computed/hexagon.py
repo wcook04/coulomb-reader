@@ -1,4 +1,4 @@
-"""The count A - B = +-1 for a dot and a crossing (longer version, passages 8.3-8 to 8.3-94), computed.
+"""The count A - B = +-1 for a dot and a crossing (detailed version, passages 8.3-8 to 8.3-94), computed.
 The numbers h1, h2, h3 below are the harmonic measures omega_1, omega_2, omega_3 of the text. The results are described in 8.3-101 to 8.3-103.
 
 SETTING. S is the unit disk in w, the branch point is w = 0, and the points 1..6 cut the circle into the arcs

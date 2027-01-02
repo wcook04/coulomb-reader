@@ -3,7 +3,7 @@
  "alt": "Two black strands with the same label that cross twice equal zero.",
  "steps": [
   {
-   "text": "Both strands are labelled $(i)$. They exchange places at the lower crossing and return at the upper crossing.",
+   "text": "Both strands are labeled $(i)$. They exchange places at the lower crossing and return at the upper crossing.",
    "light": [
     "ink"
    ]

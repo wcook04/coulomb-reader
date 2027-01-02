@@ -1,42 +1,76 @@
 {
  "name": "bigon-lemma-red",
- "alt": "A black strand crosses a red strand twice, and the corresponding triangle between three wrapped Lagrangians contains the red framing point a.",
+ "alt": "Two panels, each with a strand diagram, closed by a dashed vertical line, and a triangle. In (a) the black strand crosses the red strand twice, and the red point a lies inside the triangle. In (b) the red strand lies to the left of the same black strand without meeting it, and the point a lies outside the same triangle.",
  "steps": [
   {
-   "text": "The red strand stays at the angle $\\theta=\\arg(a)$. The cross on the right is one lift of the framing point $a$, which is removed from $\\mathbb C^*$.",
+   "text": "The red strand stays at the angle $\\theta_a=\\arg a$. The cross is a lift of the point $a$, which is removed from $\\mathbb C^*$. It is the only thing that changes from (a) to (b).",
    "light": [
     "red"
    ]
   },
   {
-   "text": "The black strand goes from $c_1$ to $c_2$ and on to $c_3$. The points $c_1$ and $c_3$ lie on one side of the red strand and $c_2$ on the other, so the strand crosses it twice.",
+   "text": "The black strand goes from $c_1$ to $c_2$ and on to $c_3$. In (a) the red strand stands between $c_2$ and the two ends, so the black strand crosses it twice. In (b) it stands beyond $c_2$ and is not crossed. The dashed line is the diagram $D_{13}$ of the output $p_{13}$.",
    "light": [
     "ink",
+    "red",
+    "faint"
+   ]
+  },
+  {
+   "text": "The three wrapped Lagrangians bound a triangle with the corners $p_{12}$, $p_{23}$, $p_{13}$. It is the disk of the composition $p_{13}=p_{23}\\circ p_{12}$ in $\\mathbb C^*$.",
+   "light": [
     "lagone",
     "lagtwo",
-    "lagthree"
+    "lagthree",
+    "diskedge"
    ]
   },
   {
-   "text": "Follow the boundary of the triangle from $p_{12}$ down $T^w_{c_2}$ to $p_{23}$, along $T^w_{c_3}$ to $p_{13}$, and back along $T^w_{c_1}$. This is the disk of the composition $p_{13}=p_{23}\\circ p_{12}$ in $\\mathbb C^*$.",
+   "text": "Follow the gray line $|z|=|a|$. Each Lagrangian meets it at the position of its point in the strand diagram, so the triangle covers the part from $c_2$ to $c_1=c_3$. The point $a$ lies in this part in (a) and outside it in (b).",
    "light": [
-    "diskedge",
-    "ink"
-   ]
-  },
-  {
-   "text": "In this drawing $T^w_{c_k}$ meets the circle $|z|=|a|=1$ at the argument $c_k$. At the height of $a$ the triangle therefore extends from the position of $c_2$ to that of $c_1=c_3$, on either side of the red strand, so $a$ lies in the triangle.",
-   "light": [
+    "faint",
     "disk",
     "red"
    ]
   },
   {
-   "text": "The lemma states that the disk covers $a$ if and only if the concatenation forms a bigon with the red line. With $\\hbar=\\eta=0$ the point $a$ is removed, so a bigon with a red strand makes the composition zero.",
+   "text": "So the triangle covers $a$ exactly when the strand forms a bigon with the red strand. Since $a$ is removed, the composition in $\\mathbb C^*\\setminus\\{a\\}$ is zero in (a) and still $p_{13}$ in (b).",
    "light": [
     "disk",
     "red"
    ]
   }
- ]
+ ],
+ "live": {
+  "name": "the boundary of $\\mathcal D$",
+  "closed": true,
+  "stops": [
+   {
+    "n": "$p_{12}$",
+    "say": "$p_{12}$, with the diagram $D_{12}$"
+   },
+   {
+    "n": "$p_{23}$",
+    "say": "$p_{23}$, with the diagram $D_{23}$"
+   },
+   {
+    "n": "$p_{13}$",
+    "say": "$p_{13}$, the output in $\\mathbb C^*$, diagram $D_{13}$"
+   }
+  ],
+  "sides": [
+   {
+    "role": "lagtwo",
+    "say": "$T^w_{c_2}$, from $p_{12}$ to $p_{23}$"
+   },
+   {
+    "role": "lagthree",
+    "say": "$T^w_{c_3}$, from $p_{23}$ to $p_{13}$"
+   },
+   {
+    "role": "lagone",
+    "say": "$T^w_{c_1}$, from $p_{13}$ to $p_{12}$"
+   }
+  ]
+ }
 }
