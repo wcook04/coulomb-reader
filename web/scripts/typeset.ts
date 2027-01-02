@@ -22,7 +22,7 @@ const math = (tex: string, displayMode: boolean) => (displayMode ? (x: string) =
 /** The html of a text, with the apostrophe of the page and with `names` of Lean as code. The signs before and after a formula stay on its line. */
 export const typeset = (s: string, render = math): string => s.replace(/\$[^$]*\$|<[^>]*>|`([^`\s]+)`|(?<=[A-Za-z])'(?=[a-z])/g, (x, name?: string) => (name ? `<code>${name}</code>` : x === "'" ? "’" : x)).replace(/\$\$([^$]+)\$\$/g, (_, x: string) => render(x, true)).replace(/([(“]?)\$([^$]+)\$([-–’”.,;:?!)]*(?:s\b)?)/g, (_, a: string, x: string, b: string) => (a || b ? `<span class="nb">${a}${render(x, false)}${b}</span>` : render(x, false)));
 /** Fields that are compared or followed, and never shown as they stand. */
-const PLAIN = new Set(["words", "originalWords", "symbol", "id", "to", "topic", "scene", "light", "from", "kinds", "code", "places"]);
+const PLAIN = new Set(["words", "originalWords", "symbol", "id", "to", "topic", "scene", "light", "from", "kinds", "code", "places", "forms", "kind", "url", "at", "not"]);
 export const typesetAll = (x: unknown, key = "", render = math): unknown => (PLAIN.has(key) ? x : typeof x === "string" ? typeset(x, render) : Array.isArray(x) ? x.map((y) => typesetAll(y, key, render)) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, y]) => [k, typesetAll(y, k, render)])) : x);
 
 /** Keep each distinct formula and each repeated KaTeX tag once in the JavaScript bundle.

@@ -653,7 +653,7 @@
    "reference made exact",
    "added step"
   ],
-  "why": "The potential is stated with its constants, and $\\mathcal W$ is its single-valued part. The passage says that the logarithms define a covering, whose deck transformations are expected to be mirror to a torus action, and names the references that establish this for the grading of KLRW.",
+  "why": "The potential is stated with its constants, and $\\mathcal W$ is its single-valued part. The passage says that the logarithms define a covering, whose deck transformations are expected to be mirror to tensoring with the characters of a torus, and names the references that establish this for the grading of KLRW.",
   "full": [
    "1.4-4",
    "1.4-5",

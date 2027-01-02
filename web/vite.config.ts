@@ -20,7 +20,7 @@ const notes = (): Plugin => ({
   name: "notes", enforce: "pre",
   transform(code, id) {
     if (id.endsWith("/content/joined.json")) return { code: JSON.stringify(packNotes(JSON.parse(code))), map: null };
-    if (/\/content\/(notes\/[^/]+|changes|lean|graph)\.json$/.test(id)) return { code: JSON.stringify(typesetAll(JSON.parse(code))), map: null };
+    if (/\/content\/(notes\/[^/]+|changes|lean|graph|aligned|glossary)\.json$/.test(id)) return { code: JSON.stringify(typesetAll(JSON.parse(code))), map: null };
   },
 });
 /** `virtual:drawings` has the file and the size of every drawing in public/figures, so that a figure keeps its place before it arrives. */

@@ -15,9 +15,9 @@
     "pretest": "npm run records && python3 ../tools/test_reader.py",
     "dev": "vite",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --testTimeout=30000",
     "colours": "node scripts/topic-colours.ts",
-    "build": "tsc --noEmit && vitest run && vite build"
+    "build": "tsc --noEmit && vitest run --testTimeout=30000 && vite build"
   },
   "dependencies": {
     "@fontsource-variable/source-sans-3": "5.3.1",

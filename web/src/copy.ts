@@ -18,21 +18,24 @@ export const SHELL = {
 /** The tour: a title of four words at most and a caption of five at most for each step (tour/logic.test.ts). */
 export const TOUR = {
   strand: { title: "Drag a strand", body: "The triangle and formula follow." },
-  longer: { title: "Press dotted words", body: "The step opens in full.", line: "opens the full step" },
+  longer: { title: "Press dashed words", body: "The step opens in full.", line: "opens the full step" },
   phrase: { title: "Press a marked phrase", body: "Its Lean statement opens.", line: "opens its Lean" },
   graph: { title: "Open the graph", body: "See what the proof uses." },
-  changes: { title: "See what changed", body: "Both versions, with the reason." },
+  term: { title: "Point at dotted words", body: "Their definitions open." },
+  changes: { title: "Show the changes", body: "Point at any marked sentence." },
+  /** Where the bar has no room for that switch. */
+  tab: { title: "See what changed", body: "Both versions, with the reason." },
   authors: { title: "Read the authors’ paper", body: "The switch keeps your place." },
   figure: { title: "Read a figure", body: "Each step lights its marks." },
   point: { title: "Follow the boundary", body: "One point in every panel." },
   /** The same steps for a finger. */
-  touch: { longer: { title: "Tap dotted words", body: "The step opens in full." }, phrase: { title: "Tap a marked phrase", body: "Its Lean statement opens." } },
+  touch: { term: { title: "Tap dotted words", body: "Their definitions open." }, changes: { title: "Show the changes", body: "Tap any marked sentence." }, longer: { title: "Tap dashed words", body: "The step opens in full." }, phrase: { title: "Tap a marked phrase", body: "Its Lean statement opens." } },
   open: "How to use this page: a short tour",
   next: "Next", back: "Back", done: "Done", close: "Close the tour",
   count: (step: number, of: number) => `Step ${step} of ${of}`,
 } as const;
 export const VERSIONS: Record<Version, string> = { original: "Authors’ paper", funnel: "Funnel edition" };
-export const SWITCH = { label: "Which text to read", short: { original: "Authors’", funnel: "Funnel" }, tip: { original: "Read this passage as the authors wrote it", funnel: "Read this passage in the funnel edition" }, failed: "This text did not load. Reload the page to try again." } as const;
+export const SWITCH = { label: "Which text to read", short: { original: "Authors’", funnel: "Funnel" }, tip: { original: "Read this passage as the authors wrote it (E)", funnel: "Read this passage in the funnel edition (E)" }, only: (name: string, v: "original" | "funnel") => `${name} is only in the ${v === "original" ? "authors’ paper" : "funnel edition"}. You are at the nearest passage.`, failed: "This text did not load. Reload the page to try again." } as const;
 const link = (to: string, words: string) => `<a href="${to}">${words}</a>`;
 /** The line under the authors in their own text. The funnel edition has the paragraph `abstract-1` there (edition/short/parts/0.tex). The
     licence asks for the source, the licence itself and a statement of what was changed. */
@@ -65,8 +68,18 @@ export const PANE = {
 export const FULL = { pdf: (page: number) => `Detailed version (PDF), page ${page}`, loading: "Loading the detailed version", failed: "The detailed version did not load. The PDF has it.", words: "Show these words in the passage", open: "Show this in the detailed version" } as const;
 /** The Changes tab. */
 export const CHANGES = {
-  why: "What changed", theirs: "Authors’ paper", ours: "Funnel edition", loading: "Loading the authors’ text", new: "The authors’ paper has no passage here.", most: "Almost all the words differ, so the differences are not marked.", mostElsewhere: "Almost all the words differ. Only those that went into another passage of the funnel edition are marked, in grey.", elsewhere: "Grey words went into another passage of the funnel edition.",
+  show: "Show changes", hide: "Hide changes", tip: "Mark what the funnel edition changed, and point at a sentence for the other text's words (C)", key: "What the colours mean",
+  theirs: "Authors’ paper", ours: "Funnel edition", loading: "Loading the other text", new: "The authors’ paper has no passage like this one.",
+  point: "Point at a sentence to see the two versions of it.", droppedNote: "A sentence with a dashed line is only in the authors’ paper.",
+  kind: { same: "Unchanged", reworded: "Reworded", added: "Added", corrected: "Corrected", dropped: "Only in the authors’ paper" }, /** In the bar over the authors’ paper. */ only: "Only here",
+  noneTheirs: "The authors’ paper does not say this.", noneOurs: "The funnel edition does not say this.",
+  saysIn: { original: "In the authors’ paper:", funnel: "In the funnel edition:" }, see: { original: "Show it in the authors’ paper", funnel: "Show it in the funnel edition" },
   kinds: { same: "Unchanged", reworded: "Reworded", correction: "Correction", "added step": "Added step", "definition added": "Added definition", "example added": "Added example", "figure redrawn": "Figure redrawn", moved: "Moved", "reference made exact": "Exact reference" } satisfies Record<ChangeKind, string>,
+} as const;
+export const GLOSSARY = {
+  title: "Glossary", open: "Every term with its definition (G)", find: (n: number) => `Search ${n} terms`, none: "No term has these words.", example: "Example.", all: "All terms", source: (n: number) => (n > 1 ? "Sources:" : "Source:"),
+  at: (name: string) => `Defined in ${name.replace(/^Proof/, "proof")}`,
+  groups: { space: "The Coulomb branch", floer: "Lagrangians and Floer theory", diagrams: "Strand diagrams and categories", covers: "Curves and coverings" },
 } as const;
 /** For a page without JavaScript, and for a link to the site. */
 export const PLAIN = {

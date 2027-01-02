@@ -70,7 +70,7 @@ it("retains a chosen answer across tabs, an edition switch and a return from a l
   showLean("abstract-2", "abstract-2~2");
   expect(read(location.hash)).toMatchObject({ t: "lean", point: "abstract-2~2", answer: "abstract-2~1" });
   show("note");
-  turnTo("original", "oabstract-1", { point: "abstract-2~2", answer: "abstract-2~1" });
+  turnTo("original", "oabstract-1", undefined, undefined, { point: "abstract-2~2", answer: "abstract-2~1" });
   expect(read(location.hash)).toMatchObject({ at: "oabstract-1", t: undefined, answer: "abstract-2~1" });
   goTo("o1.2-6", "Abstract");
   expect(read(location.hash)).toMatchObject({ at: "o1.2-6", point: undefined, answer: undefined });
@@ -84,4 +84,24 @@ it("retains a chosen answer across tabs, an edition switch and a return from a l
   showAnswer("oabstract-1", "abstract-2~1");
   release();
   expect(read(location.hash)).toMatchObject({ at: undefined, answer: undefined });
+});
+
+it("adds one entry for a turn to the other text, and none in the guided tour, which steps back once at its end", () => {
+  const entries: { state: unknown; href: string }[] = [{ state: null, href: "#/1.2-6" }];
+  let index = 0;
+  const location = { get hash() { return entries[index].href; } };
+  const history = {
+    get state() { return entries[index].state; },
+    pushState(state: unknown, _title: string, href = location.hash) { entries.splice(++index, entries.length, { state, href }); },
+    replaceState(state: unknown, _title: string, href = location.hash) { entries[index] = { state, href }; },
+  };
+  vi.stubGlobal("window", Object.assign(new EventTarget(), { location, history, scrollY: 42, matchMedia: () => ({ matches: false }) }));
+  turnTo("original", "o1.2-6", undefined, undefined);
+  turnTo("funnel", "1.2-6", undefined, undefined);
+  expect(entries).toHaveLength(2);
+  history.pushState({ tour: true }, "");
+  turnTo("original", "o1.2-6", undefined, undefined);
+  turnTo("funnel", "1.2-6", undefined, undefined);
+  expect(entries).toHaveLength(3);
+  expect(history.state).toMatchObject({ tour: true });
 });

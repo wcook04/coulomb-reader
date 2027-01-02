@@ -15,6 +15,7 @@ import "./styles/base.css";
 import "./styles/app.css";
 import "./styles/figures.css";
 import "./read/read.css";
+import "./read/tip.css";
 import { App } from "./App";
 import { READ } from "./copy";
 import { current } from "./place";

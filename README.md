@@ -27,11 +27,11 @@ the partially wrapped category in Sections 5.3 and 5.5, and this edition does no
 | [Funnel edition](https://wcook04.github.io/coulomb-reader/funnel.pdf) | 53 | The results of the paper, some of them corrected, in the same order and with the same numbers, with small examples before the general case and redrawn figures |
 
 The [funnel](https://www.youtube.com/watch?v=QIMDizV8u_I) is a process in which the steps of a paper are first written out in full and then
-condensed. The full text is the detailed version ([PDF](https://wcook04.github.io/coulomb-reader/full.pdf)). Dotted words in the funnel edition name a step whose details
+condensed. The full text is the detailed version ([PDF](https://wcook04.github.io/coulomb-reader/full.pdf)). Words with a dashed line in the funnel edition name a step whose details
 stand only there. Press them on the website, and the **Detailed version** tab opens beside the text at the passage that carries the step out.
 
 Every passage that differs from the paper has an entry with the passage it comes from, the kind of change and the reason. The website shows
-the entries under *Changes*, and the numbers in the margin of the PDF lead to them. The results are the authors’. The rewording, the added
+the entries under *Changes*. **Show changes** in the top bar marks every sentence that was added, reworded or corrected, and a card over it has the authors’ words, and the numbers in the margin of the PDF lead to them. The results are the authors’. The rewording, the added
 steps and any mistakes in them are this edition’s. The authors have not reviewed or endorsed it. The rewording, the added steps, the
 explanations and the Lean files were written with AI assistance, and no mathematician has reviewed them yet.
 
@@ -40,7 +40,9 @@ explanations and the Lean files were written with AI assistance, and no mathemat
 Press **?** at the top right for a short tour. Select a paragraph, statement, proof step or figure. The **Explanation** tab works through a calculation, an example or the reason
 for a hypothesis. Select the heading of a point to find the words it explains. The **Lean** button beside it opens the corresponding
 declaration and tells you which assumptions or conclusions differ. **Graph** shows what the passage relies on, where it is used
-and why. You can do this in either text.
+and why. You can do this in either text. The switch at the top, or the key **E**, turns to the same passage in the other text, and Back returns.
+
+Words with a dotted line are in the glossary. Point at one, or tap it, for its definition and an example from the paper. **Glossary** in the top bar has all 200 terms with their sources.
 
 Under fourteen of the drawings is a line with the corners of a triangle, or the two ends of a strand. Press the play button, or move the pointer along a curve of the drawing, and a point
 runs through all its panels at once. Beside Figures 6, 7 and 10 to 13 there is a model to work with: choose how far a Lagrangian is wrapped, pick an intersection point and see its strand, move the

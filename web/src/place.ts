@@ -1,6 +1,7 @@
 // The address says which text is open, which passage is held and what the pane shows of it:  #/3.5-2?t=changes  and  #/o3.5-2
 // The passages of the authors' text begin with "o". Every other address of that text has v=original. A path without a hyphen is a section.
-// Without a passage the pane follows the text. Holding a passage changes the entry in the browser's history. A link inside the page
+// Without a passage the pane follows the text, and `s` says which passage the reader is at, so that a copied address opens there. `c=1`
+// shows the changes. Holding a passage changes the entry in the browser's history. A link inside the page
 // adds one, and so does the sheet of a narrow window, so that Back closes it.
 import { useSyncExternalStore } from "react";
 import type { Place, Tab, Version } from "./types";
@@ -8,6 +9,7 @@ import type { Place, Tab, Version } from "./types";
 export const ONE_COLUMN = "print, (max-width: 56em)";
 const CHANGED = "place", TABS = new Set(["full", "graph", "changes", "lean"]);
 const NOTE_ITEM = /^(?:abstract|\d+(?:\.\d+)*)-[1-9]\d*~(?:0|[1-9]\d*)$/;
+const NEAR = /^o?(?:abstract|ref|\d+(?:\.\d+)*)-[1-9]\d*$/;
 const FULL_PASSAGE = /^\d+(?:\.\d+)*-[1-9]\d*$/;
 const theirs = (at?: string) => /^o(\d|abstract|ref)/.test(at ?? "");
 /** An address that somebody cut short or mistyped, such as “#/%”, is no place, and the paper opens at its beginning. */
@@ -18,16 +20,19 @@ export function read(hash: string): Place {
   return {
     v: theirs(at) || q.get("v") === "original" ? "original" : "funnel",
     at, t: TABS.has(t) ? (t as Tab) : undefined,
-    point: item("p"), answer: item("a"), ...(at && t === "full" && FULL_PASSAGE.test(q.get("f") ?? "") ? { from: q.get("f")! } : {}),
+    point: item("p"), answer: item("a"), ...(at && t === "full" && FULL_PASSAGE.test(q.get("f") ?? "") ? { from: q.get("f")! } : {}), ...(!at && NEAR.test(q.get("s") ?? "") ? { near: q.get("s")! } : {}),
   };
 }
-export function address({ v, at, t, point, answer, from }: Place): string {
+let marked = typeof window !== "undefined" && /[?&]c=1\b/.test(window.location.hash);
+export function address({ v, at, t, point, answer, from, near }: Place): string {
   const q = new URLSearchParams();
   if (v === "original" && !theirs(at)) q.set("v", v);
   if (t && t !== "note") q.set("t", t);
   if (at && point && NOTE_ITEM.test(point)) q.set("p", point);
   if (at && answer && NOTE_ITEM.test(answer)) q.set("a", answer);
   if (at && t === "full" && from) q.set("f", from);
+  if (!at && near) q.set("s", near);
+  if (marked) q.set("c", "1");
   return `#/${at ?? ""}${q.size ? `?${q}` : ""}`;
 }
 export const tabOf = ({ t }: Place): Tab => t ?? "note";
@@ -39,7 +44,14 @@ const tell = (what = CHANGED) => window.dispatchEvent(new Event(what));
 const listen = (f: () => void) => { for (const e of [CHANGED, "popstate", "hashchange"]) window.addEventListener(e, f); return () => { for (const e of [CHANGED, "popstate", "hashchange"]) window.removeEventListener(e, f); }; };
 export const usePlace = (): Place => useSyncExternalStore(listen, current);
 
-export interface Left { /** This entry opened the sheet. */ sheet?: boolean; /** The name of the place that a link was in. */ from?: string; y?: number; spot?: unknown }
+/** Whether the text shows what was changed. */
+export const useMarks = (): boolean => useSyncExternalStore(listen, () => marked);
+export const marksOn = (): boolean => marked;
+export function setMarks(on: boolean): void { marked = on; window.history.replaceState(window.history.state, "", address(current())); tell(); }
+/** Writes the passage that the reader is at into the address. Nothing on the page depends on it. */
+export function keepNear(near: string | undefined, state: unknown): void { const now = current(); window.history.replaceState(state, "", now.at ? undefined : address({ ...now, near })); }
+
+export interface Left { /** This entry was made by turning to the other text. */ turned?: boolean; /** The guided tour made this entry, and steps back from it at its end. */ tour?: boolean; /** This entry opened the sheet. */ sheet?: boolean; /** The name of the place that a link was in. */ from?: string; y?: number; spot?: unknown }
 export const left = (): Left => (window.history.state ?? {}) as Left;
 
 /** What the pane shows changes, and the page stays where it is. */
@@ -89,8 +101,11 @@ export function showAnswer(at: string, answer?: string): void {
   set({ v: was.v, at, point: was.at === at ? was.point : undefined, answer });
 }
 /** The other text, at the passage that corresponds to the held one. The way back from a link belongs to the text that is left. */
-export function turnTo(v: Version, at?: string, selection?: Pick<Place, "point" | "answer">): void {
-  window.history.replaceState({ ...left(), from: undefined, y: undefined, spot: undefined }, "", address({ v, at, t: current().t, ...selection }));
+export function turnTo(v: Version, at: string | undefined, near: string | undefined, spot: unknown, selection?: Pick<Place, "point" | "answer">): void {
+  const was = left(), to = address({ v, at, near, t: current().t, ...selection });
+  // The first turn adds an entry, so that Back returns to the text that was left. Further turns there and back do not pile up.
+  if (was.sheet || was.turned || was.tour) window.history.replaceState({ ...was, from: undefined, y: undefined, spot: undefined }, "", to);
+  else { window.history.replaceState({ ...was, y: window.scrollY, spot }, ""); window.history.pushState({ turned: true }, "", to); }
   tell();
 }
 

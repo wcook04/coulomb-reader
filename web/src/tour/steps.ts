@@ -84,6 +84,14 @@ export const STEPS: TourStep[] = [
     demo: [{ press: [`${PASSAGE} .rd-words[data-note="1.2-6~1"]`], wait: 500, hold: 2100 }],
   },
   {
+    id: "term",
+    ...TOUR.term,
+    at: THEOREM,
+    target: [`${PASSAGE} .term`],
+    sides: ["above", "left", "right"],
+    demo: [{ press: [`${PASSAGE} .term`], wait: 500, hold: 3000 }],
+  },
+  {
     id: "graph",
     ...TOUR.graph,
     at: THEOREM,
@@ -97,10 +105,11 @@ export const STEPS: TourStep[] = [
     id: "changes",
     ...TOUR.changes,
     at: THEOREM,
-    target: [".pane"],
-    sides: ["left", "above", "below"],
+    target: [".marks"],
+    sides: ["below", "right"],
     also: [LIT],
-    demo: [{ press: ["#tab-changes"], wait: 300, hold: 2300 }],
+    demo: [{ press: ['.marks[aria-checked="false"]'], wait: 400, hold: 1100 }, { press: [`${PASSAGE} .sx[data-kind="reworded"]`], hold: 3000 }],
+    leave: ['.marks[aria-checked="true"]'],
   },
   {
     id: "authors",
@@ -140,7 +149,9 @@ export const TOUCH_STEPS: TourStep[] = STEPS.map((step) => ({ ...step, ...finger
 
 /** In one column the pane is a sheet over the lower part of the text. There is no room between them for a line. Where the pane is the
     subject, the card covers the text above it, which is then not lit. A figure and its steps leave no room for the card but the foot. */
-export const NARROW_STEPS: TourStep[] = TOUCH_STEPS.map((step) => {
+export const NARROW_STEPS: TourStep[] = TOUCH_STEPS.map((all) => {
+  // A phone has the switch for the changes in its list of sections. The tour shows the tab.
+  const step: TourStep = all.id === "changes" ? { ...all, ...TOUR.tab, target: [".pane"], sides: ["above"], demo: [{ press: ["#tab-changes"], wait: 300, hold: 2300 }], leave: undefined } : all;
   const sheet = step.target[0] === ".pane";
   return { ...step, link: undefined, linkWords: undefined, also: sheet ? undefined : step.also, edge: sheet ? "top" : step.id === "figure" || step.id === "point" ? "foot" : undefined };
 });

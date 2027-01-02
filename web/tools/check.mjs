@@ -5,6 +5,7 @@
 // the sheet of a phone, the keyboard, and the place kept. The text has hundreds of passages: two sizes press all of them, the others a part.
 //   node tools/check.mjs [name of a size]          (with the site running; SITE is another address, PAGES=3 opens three browsers of about 2 GB each)
 //   ONLY=links,dark node tools/check.mjs          only those of the checks below; ALL=1 prints every place of a fault, TIMES=1 how long each check takes
+//   LONG=1500 ONLY=dark node tools/check.mjs little    more seconds for each check, on a busy computer
 //   SHARE=2/8 ONLY=notes node tools/check.mjs phone    the second eighth of the notes, so that all of them can be read side by side
 //   SAMPLE=1 ONLY=passages,dark node tools/check.mjs phone    a shorter sample of passage holds and dark mode
 //   BREAK='<JavaScript>' node tools/check.mjs      runs that in the page first, to see that a check can fail
@@ -14,14 +15,14 @@ import { labelOf } from "../src/graph/graph.ts";
 
 const SIZES = [["laptop", 1440, 790], ["phone", 390, 844], ["small", 1100, 760], ["tablet", 820, 1180], ["monitor", 2560, 1313], ["little", 360, 640], ["desktop", 2000, 1040], ["narrow", 900, 700]];
 /** The sizes that press everything, one for each kind of page. The others repeat only a part of it. */
-const FULL = ["laptop", "phone"], PAGES = Number(process.env.PAGES ?? 1), LONG = 600, [SHARE, SHARES] = (process.env.SHARE ?? "1/1").split("/").map(Number);
+const FULL = ["laptop", "phone"], PAGES = Number(process.env.PAGES ?? 1), LONG = Number(process.env.LONG ?? 600), [SHARE, SHARES] = (process.env.SHARE ?? "1/1").split("/").map(Number);
 const began = Date.now(), file = (f, none) => { const u = new URL(f, import.meta.url); return existsSync(u) ? JSON.parse(readFileSync(u, "utf8")) : none; };
 
 /** Check the joined records against the passages served by this site. Quoted words keep
     their own index even when several passages of the edition come from one paragraph. */
 const { records, graph: MAP, original } = file("../content/joined.json");
 const NOTES = Object.fromEntries(Object.entries(records).map(([id, r]) => [id, r.note]));
-const CHANGES = file("../content/changes.json", {}), GRAPH = new Set(MAP.nodes.map((n) => n.id));
+const CHANGES = file("../content/changes.json", {}), PAIRS = file("../content/aligned.json", {}), GRAPH = new Set(MAP.nodes.map((n) => n.id));
 const PAPERS = Object.fromEntries(await Promise.all(["funnel", "original"].map(async (v) => {
   const r = await fetch(`${SITE}data/${v}.json`);
   if (!r.ok) throw new Error(`${r.status} data/${v}.json`);
@@ -112,7 +113,8 @@ function look(scope) {
       // The letters of a model let a press through to what lies under them. What is drawn after a letter covers it, if it is not transparent.
       const model = el.closest(".mo svg");
       if (model?.contains(top)) { const q = getComputedStyle(top); if (!(top.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING) || q.fill === "none" || rgba(q.fill)[3] * q.fillOpacity * q.opacity < 0.5) continue; }
-      if (!top.contains(el) && !el.contains(top) && !(top.closest(".katex") && top.closest(".psg, .view, .ln, figcaption")?.contains(el)) && !(top.closest(LAYERS) && top.closest(LAYERS) !== layer)) out.push(`covered by ${top.className?.baseVal ?? (top.className || top.tagName)}: ${short(t.data)}`);
+      // A formula has helper boxes without a height, which draw nothing.
+      if (!top.contains(el) && !el.contains(top) && !(top.closest(".katex") && top.getBoundingClientRect().height < 1) && !(top.closest(".katex") && top.closest(".psg, .view, .ln, figcaption")?.contains(el)) && !(top.closest(LAYERS) && top.closest(LAYERS) !== layer)) out.push(`covered by ${top.className?.baseVal ?? (top.className || top.tagName)}: ${short(t.data)}`);
     }
   }
   // A formula is read as a whole: its signs stand over each other by design.
@@ -172,9 +174,10 @@ function hands({ all, sections, one }) {
     const it = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
     while (it.nextNode()) {
       const t = it.currentNode, el = t.parentElement;
-      if (!t.data.trim() || el.closest("a, button, [role=button], svg, .visually-hidden, .katex") || !el.checkVisibility()) continue;
+      // On a phone a dotted word opens its definition, which the check of the marks covers.
+      if (!t.data.trim() || el.closest("a, button, [role=button], .term, svg, .visually-hidden, .katex") || !el.checkVisibility()) continue;
       const r = document.createRange(); r.selectNodeContents(t);
-      const box = [...r.getClientRects()].find((b) => b.width > 6);
+      const box = [...r.getClientRects()].find((b) => b.width > 16);
       if (box) return { el, box };
     }
     // A paragraph can consist entirely of a linked display. Its margin remains a passage target.
@@ -274,7 +277,7 @@ const CHECKS = {
           if (has !== x.tabs.join(" ")) T.say(`its tabs are ${has} and not ${x.tabs.join(" ")}`, id);
           if (now !== shown || $(".pane").dataset.tab !== shown) T.say(`the tab is ${now} and not ${shown}`, where);
           if (shown === "note" && x.points) { const n = [$$(".bullets li").length, $$(".ask__q").length, $$(".steps .step").length].join(); if (n !== [x.points, x.asks, x.steps].join()) T.say(`points, questions and steps are ${n}`, where); if ($$(".note__edition").length !== x.funnelOnly) T.say("the funnel-edition labels do not match the supplementary explanations", where); if (x.scene && !$(".note__scene svg, .note__scene canvas")) T.say("the moving picture is missing", where); }
-          if (shown === "changes") { if ($$(".kinds__one").length !== x.kinds) T.say("the kinds of change are not those of the passage", where); if ($$(".changes section").length < 1) T.say("the Changes tab shows no text", where); }
+          if (shown === "changes") { if ($$(".kinds__one").length !== x.kinds) T.say("the kinds of change are not those of the passage", where); /* A passage that the paper does not have says so. */ if ($$(".changes section").length < 1 && !$(".changes > .changes__most")) T.say("the Changes tab shows no text", where); }
           if (shown === tab) { T.look(".pane", where); T.count("tabs read"); }
           // The sheet closes in five ways, and the page is where it was.
           if (one) {
@@ -319,7 +322,9 @@ const CHECKS = {
         if (i % 6 === 0) { T.look(".topbar", "after the switch"); if ($(".pane")) T.look(".pane", `beside the authors’ text, ${now}`); }
         await other("funnel"); const back = T.lit()[0];
         if (!one && back !== id) T.say(`the switch back lights ${back}`, where);
-        if (back === id && Math.abs(top(id) - was) > 3 && before > 2) T.say(`after two switches the passage is ${Math.round(top(id) - was)} px from where it was`, where);
+        // The passages above take their heights first.
+        if (back === id) await T.until(() => Math.abs(top(id) - was) <= 6, 4500);
+        if (back === id && Math.abs(top(id) - was) > 6 && before > 2) T.say(`after two switches the passage is ${Math.round(top(id) - was)} px from where it was`, where);
         if (!location.hash.includes("v=original") === false) T.say("the address still names the authors’ text", where);
       }
     }, { list: [...new Set(["1.2-6", ...sample])], targets });
@@ -626,6 +631,55 @@ const CHECKS = {
     // A page that the reader has scrolled with the sheet open stays where it is when the sheet closes.
     await p.evaluate(async ([h, id]) => { const { T } = window; await T.hold(id, 0.8); scrollBy(0, h * 0.6); await T.frame(); const y = scrollY; await T.close(); await T.frame(); if (Math.abs(scrollY - y) > 1) T.say(`closing the sheet moves a page that was scrolled since by ${Math.round(scrollY - y)} px`); }, [h, ONE]);
   },
+  /** The marks of the changes with their cards, the terms of the glossary, and what the address and Back do after a turn to the other text. */
+  async marks(p, { full, start }) {
+    const say = (what, where) => p.evaluate(([a, b]) => window.T.say(a, b), [what, where]);
+    await p.evaluate(async ({ list, pairs }) => {
+      const { T } = window, { $, $$ } = T, card = () => $(".tip"), key = (k) => dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true }));
+      const open = async (el) => { T.put(el); await T.frame(); await new Promise((r) => setTimeout(r, 60)); el.click(); return T.until(card, 800); };
+      const on = () => $(".paper").hasAttribute("data-changes"), turn = async () => { key("c"); await T.frame(); };
+      const inside = (where) => { const b = card().getBoundingClientRect(); if (b.left < 0 || b.right > innerWidth || b.top < T.bar() - 1 || b.bottom > innerHeight) T.say("a card reaches over the edge of the window", where); if (card().scrollWidth > card().clientWidth + 1) T.say("the words of a card are wider than the card", where); T.look(".tip", where); };
+      if (on()) T.say("the changes are marked before anybody asks");
+      const plain = $(".paper").textContent.length; await turn(); if (!on()) T.say("the key C does not show the changes");
+      for (const id of list) {
+        T.put(T.target(id)); if (!await T.until(() => $(".sx", T.target(id)) || !pairs[id].some((x) => x.kind !== "same"), 2000)) { T.say("a passage that was changed has no mark", id); continue; }
+        for (const [n, x] of pairs[id].entries()) {
+          const where = `${id}/${n}`, el = $$(`.sx[data-sx="${where}"]`).find((y) => !y.closest("a")) ?? $(`.sx[data-sx="${where}"]`); if (x.kind === "same") { if (el) T.say("an unchanged sentence is marked", where); continue; }
+          if (!el) { T.say("a changed sentence has no mark", where); continue; }
+          if (el.dataset.kind !== x.kind) T.say("a mark has another kind than its sentence", where);
+          if (n > 2) continue;
+          if (!await open(el)) { T.say("a changed sentence opens no card", where); continue; }
+          await T.until(() => !x.from || $(".tip__said"), 6000); await T.frame(); T.count("cards of sentences");
+          if ($$(".tip__said").length !== (x.from?.length ?? 0)) T.say("a card does not have the sentences of the other text", where);
+          inside(where);
+        }
+        await T.key("Escape"); await T.frame(); if (card()) T.say("Escape does not close a card", id); if (T.held() && T.one) await T.close();
+      }
+      await turn(); if (on()) T.say("the key C does not hide the changes"); if ($(".paper").textContent.length !== plain) T.say("the marks leave something behind in the text");
+      for (const el of $$(".paper .term").filter((_, i, all) => i % Math.ceil(all.length / (list.length * 2)) === 0)) {
+        const where = `${el.dataset.term}, ${el.closest(".blk").id}`; if (!await open(el)) { T.say("a term opens no card", where); continue; }
+        T.count("cards of terms"); inside(where); await T.key("Escape"); if (T.held() && T.one) await T.close();
+      }
+      key("g"); if (!await T.until(() => $("dialog.book[open]"), 1000)) return T.say("the key G does not open the glossary");
+      T.look("dialog.book .gloss", "the glossary"); for (const _ of $$(".gloss")) T.count("terms in the glossary");
+      const body = $(".book__body"); if (body.scrollWidth > body.clientWidth + 1) T.say("the glossary is wider than its window");
+      $("dialog.book .control").click(); await T.frame(); if ($("dialog.book")) T.say("the glossary does not close");
+    }, { list: Object.keys(PAIRS).filter((_, i, all) => i % Math.ceil(all.length / (full ? 14 : 4)) === 3), pairs: PAIRS });
+    // A turn to the other text: its address opens at the same place, and Back returns to the text that was left.
+    // The scroll position itself changes as the passages above are measured, so the place is that of the passage.
+    const state = (id) => p.evaluate((id) => ({ hash: location.hash, y: scrollY, top: document.getElementById(`p-${id}`)?.getBoundingClientRect().top, v: document.querySelector(".paper").dataset.v }), id);
+    for (const id of ["3.2-5", "8.3-12"]) {
+      await start(`#/?s=${id}`); await p.waitForTimeout(700); const was = await state(id);
+      if (was.y < 500) await say("an address that names the place of the reader opens somewhere else", id);
+      await p.evaluate(() => { const { T } = window; T.$('.versions__one[data-v="original"]').click(); return T.until(() => T.$(".paper")?.dataset.v === "original", 8000); }); await p.waitForTimeout(900);
+      const there = await state(); if (!/[?&]s=o/.test(there.hash)) await say("the address does not say where the reader is after the switch", `${id}, ${there.hash}`);
+      // A busy computer can take a second to begin. The place counts once the page has come to rest.
+      await p.evaluate(() => history.back()); let back; for (let i = 0, last; i < 16; i++) { await p.waitForTimeout(500); back = await state(id); if (back.v === "funnel" && back.y === last) break; last = back.y; }
+      if (back.v !== "funnel" || !(Math.abs(back.top - was.top) <= 6)) await say("Back after the switch does not return to the text that was left", `${id}, ${back.v}, ${Math.round(back.top - was.top)} px`);
+      await start(there.hash); await p.waitForTimeout(700); const copied = await state(); if (copied.y < 500 || copied.v !== "original") await say("the copied address opens somewhere else", there.hash);
+      await p.evaluate(() => window.T.count("turns and back"));
+    }
+  },
   /** The bar at many widths: its groups of words and buttons keep apart, also in the sections with the longest names and beside the way back. */
   async bar(p, { full, touch, w, h, start }) {
     if (!full) return;
@@ -639,7 +693,7 @@ const CHECKS = {
         await p.evaluate(([where, width]) => {
           const { T } = window, { $, $$ } = T; T.count("widths of the bar");
           const ink = (g) => { const b = $$("*", g).filter((e) => e.checkVisibility() && (e.matches("svg, img, button") || [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()))).map((e) => e.getBoundingClientRect()).filter((r) => r.width); return { name: g.className, left: Math.min(...b.map((r) => r.left)), right: Math.max(...b.map((r) => r.right)) }; };
-          const groups = [".fam-lockup", ".topbar__back", ".versions", ".where", ".topbar__views"].map((s) => $(s)).filter((e) => e?.checkVisibility()).map((g) => (g.matches("button") ? { name: g.className, left: g.getBoundingClientRect().left, right: g.getBoundingClientRect().right } : ink(g))).sort((a, b) => a.left - b.left);
+          const groups = [".fam-lockup", ".topbar__back", ".versions", ".marks", ".where", ".topbar__views"].map((s) => $(s)).filter((e) => e?.checkVisibility()).map((g) => (g.matches("button") ? { name: g.className, left: g.getBoundingClientRect().left, right: g.getBoundingClientRect().right } : ink(g))).sort((a, b) => a.left - b.left);
           groups.slice(1).forEach((g, i) => { const gap = Math.round(g.left - groups[i].right); if (gap < 3) T.say(`${groups[i].name} and ${g.name} in the bar are ${gap} px apart`, `${width} px wide, ${where || "the top"}`); });
           if (groups.at(-1).right > innerWidth - 4 || groups[0].left < 4) T.say("the bar reaches the edge of the window", `${width} px wide, ${where || "the top"}`);
         }, [at, width]);
@@ -697,12 +751,12 @@ const CHECKS = {
   },
 };
 /** What each check has to have done, or it found nothing to press. */
-const LEAST = { page: { "passages read": PASSAGES.length }, passages: { "passages held": 15, "tabs read": 15 }, switch: { "turns of the text": 2 }, sections: { sections: 7 }, keyboard: { "steps by keys": 40, "stops of Tab": 20, "names of controls": 20 }, links: { links: 3 }, dark: { "tabs read in the dark": 5 }, place: { reloads: 1, addresses: 2 } };
+const LEAST = { page: { "passages read": PASSAGES.length }, passages: { "passages held": 15, "tabs read": 15 }, switch: { "turns of the text": 2 }, sections: { sections: 7 }, keyboard: { "steps by keys": 40, "stops of Tab": 20, "names of controls": 20 }, marks: { "cards of sentences": 4, "cards of terms": 4, "terms in the glossary": 150, "turns and back": 2 }, links: { links: 3 }, dark: { "tabs read in the dark": 5 }, place: { reloads: 1, addresses: 2 } };
 
-/** The checks of each part of a size. The two full sizes are done in three parts at the same time. The others leave out what depends only on the
+/** The checks of each part of a size. The two full sizes are done in four parts at the same time. The others leave out what depends only on the
     kind of the page, and do not load it again between the checks. */
-const PARTS = [["page", "passages", "notes", "guides", "moving"], ["switch", "links", "dark", "motion", "bar"], ["sections", "follow", "keyboard", "sheet", "place"]];
-const SHORT = { follow: ["narrow", "monitor"], keyboard: ["narrow", "tablet"], place: ["tablet", "little"], sheet: ["little"], motion: [], bar: [] };
+const PARTS = [["page", "passages", "notes", "guides", "moving"], ["switch", "links", "dark", "motion", "bar"], ["marks"], ["sections", "follow", "keyboard", "sheet", "place"]];
+const SHORT = { marks: ["narrow", "monitor"], follow: ["narrow", "monitor"], keyboard: ["narrow", "tablet"], place: ["tablet", "little"], sheet: ["little"], motion: [], bar: [] };
 
 async function size(browser, [name, w, h], part) {
   const found = new Map(), did = {}, one = w <= 896, touch = one, full = FULL.includes(name), column = w >= 1399;

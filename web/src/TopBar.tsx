@@ -1,8 +1,11 @@
 // One line across the top: Will Cook's plait and name, the site's mark and name, the switch between the two texts, the section in sight,
 // and the links to the PDF and to arXiv.
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ADDRESS, EDITOR, READ, SHELL, SITE_NAME, SWITCH, TOUR, VERSIONS } from "./copy";
-import { address, goTo, usePlace } from "./place";
+import { ADDRESS, CHANGES, EDITOR, GLOSSARY, READ, SHELL, SITE_NAME, SWITCH, TOUR, VERSIONS } from "./copy";
+import { address, goTo, setMarks, useMarks, usePlace } from "./place";
+import type { Kind } from "./read/changed";
+import { openGlossary } from "./read/Glossary";
+import { useNotice } from "./read/notice";
 import { listed } from "./read/Contents";
 import { short } from "./read/paper";
 import { Html } from "./read/Html";
@@ -46,7 +49,7 @@ function useSection(paper?: Paper): Section | undefined {
 }
 
 function Sections({ paper, now, title }: { paper: Paper; now: Section; /** The title is in sight. */ title: boolean }) {
-  const [open, setOpen] = useState(false), button = useRef<HTMLButtonElement>(null), menu = useRef<HTMLDivElement>(null);
+  const marked = useMarks(), [open, setOpen] = useState(false), button = useRef<HTMLButtonElement>(null), menu = useRef<HTMLDivElement>(null);
   // The list opens with the present section in sight. Only the list scrolls for it.
   useLayoutEffect(() => {
     const list = menu.current, at = open && list?.querySelector<HTMLElement>("[aria-current]");
@@ -58,7 +61,7 @@ function Sections({ paper, now, title }: { paper: Paper; now: Section; /** The t
     if (!open) return;
     const outside = (e: globalThis.PointerEvent) => { if (!menu.current?.contains(e.target as Node) && !button.current?.contains(e.target as Node)) setOpen(false); };
     const key = (e: KeyboardEvent) => {
-      const items = [...menu.current!.querySelectorAll<HTMLElement>("a")].filter((a) => a.offsetParent), i = items.indexOf(document.activeElement as HTMLElement);
+      const items = [...menu.current!.querySelectorAll<HTMLElement>("a, button")].filter((a) => a.offsetParent), i = items.indexOf(document.activeElement as HTMLElement);
       if (e.key === "Escape") { setOpen(false); button.current?.focus({ preventScroll: true }); }
       else if (e.key === "ArrowDown") items[(i + 1) % items.length].focus();
       else if (e.key === "ArrowUp") items[(i - 1 + items.length) % items.length].focus();
@@ -79,7 +82,7 @@ function Sections({ paper, now, title }: { paper: Paper; now: Section; /** The t
       {open && (
         <div ref={menu} className="where__list" role="menu" aria-label={READ.sections}>
           {listed(paper.sections, now).map((s) => <a key={s.id} role="menuitem" href={address({ v: paper.version, at: s.id })} data-level={s.level} aria-current={s.id === now.id ? "location" : undefined} onClick={go(s)}><i>{s.number}</i><Html as="span" html={s.id === "abstract" ? READ.title : bare(s.title)} /></a>)}
-          <div className="where__files">{FILES(paper.version).map(([words, to]) => <a key={to} role="menuitem" href={to}><i /><span>{words}</span></a>)}</div>
+          <div className="where__files"><button type="button" role="menuitem" onClick={() => { setOpen(false); openGlossary(); }}>{GLOSSARY.title}</button><button type="button" role="menuitem" onClick={() => { setOpen(false); setMarks(!marked); }}>{marked ? CHANGES.hide : CHANGES.show}</button>{FILES(paper.version).map(([words, to]) => <a key={to} role="menuitem" href={to}><i /><span>{words}</span></a>)}</div>
         </div>
       )}
     </div>
@@ -89,9 +92,26 @@ function Sections({ paper, now, title }: { paper: Paper; now: Section; /** The t
 /** Authors’ paper | Funnel edition. `wanted` is a text that has been asked for and is on its way. */
 function Switch({ v, wanted, failed, onTurn }: { v: Version; wanted?: Version; failed: Partial<Record<Version, boolean>>; onTurn(v: Version): void }) {
   return (
-    <div className="versions" role="group" aria-label={SWITCH.label}>
-      {(["original", "funnel"] as const).map((x) => <button key={x} type="button" className="versions__one" data-v={x} aria-label={VERSIONS[x]} aria-pressed={x === v} aria-busy={x === wanted || undefined} disabled={failed[x]} title={failed[x] ? SWITCH.failed : x === v ? undefined : SWITCH.tip[x]} onClick={() => { if (x !== v) onTurn(x); }}><span className="versions__long" data-words={VERSIONS[x]}>{VERSIONS[x]}</span><span className="versions__short" data-words={SWITCH.short[x]} aria-hidden="true">{SWITCH.short[x]}</span></button>)}
+    <div className="versions" role="group" aria-label={SWITCH.label} data-v={v}>
+      {(["original", "funnel"] as const).map((x) => (
+        <button key={x} type="button" className="versions__one" data-v={x} aria-label={VERSIONS[x]} aria-pressed={x === v} aria-busy={x === wanted || undefined} aria-keyshortcuts={x === v ? undefined : "E"} disabled={failed[x]}
+          title={failed[x] ? SWITCH.failed : x === v ? undefined : SWITCH.tip[x]} onClick={() => { if (x !== v) onTurn(x); }}>
+          <span className="versions__long" data-words={VERSIONS[x]}>{VERSIONS[x]}</span><span className="versions__short" data-words={SWITCH.short[x]}>{SWITCH.short[x]}</span>
+        </button>
+      ))}
     </div>
+  );
+}
+const KEY: Record<Version, Kind[]> = { funnel: ["added", "reworded", "corrected"], original: ["reworded", "corrected", "dropped"] };
+/** The button that marks the changes, and what their colours mean. For a few seconds after a turn to a text without the passage a sentence says so here. */
+function Marks({ v }: { v: Version }) {
+  const on = useMarks(), notice = useNotice();
+  return (
+    <>
+      <button type="button" className="marks" role="switch" aria-checked={on} aria-keyshortcuts="C" title={CHANGES.tip} onClick={() => setMarks(!on)}><i aria-hidden="true" /><span>{CHANGES.show}</span></button>
+      <p className="topbar__notice" role="status">{notice}</p>
+      {on && !notice && <ul className="marks__key" aria-label={CHANGES.key}>{KEY[v].map((k) => <li key={k}><i className="swatch" data-kind={k} aria-hidden="true" />{k === "dropped" ? CHANGES.only : CHANGES.kind[k]}</li>)}</ul>}
+    </>
   );
 }
 
@@ -140,8 +160,10 @@ export function TopBar({ paper, v, wanted, failed, onTurn }: { paper?: Paper; v:
         </a>
       </span>
       <Switch v={v} wanted={wanted} failed={failed} onTurn={onTurn} />
+      <Marks v={v} />
       {paper && <Sections paper={paper} now={now ?? paper.sections[0]} title={!now} />}
       <nav className="topbar__views" aria-label={READ.files}>
+        <button type="button" className="topbar__view topbar__book" aria-haspopup="dialog" aria-keyshortcuts="G" title={GLOSSARY.open} onClick={() => openGlossary()}>{GLOSSARY.title}</button>
         {FILES(v).map(([words, to]) => <a key={to} className="topbar__view" data-file={words.toLowerCase()} href={to}>{words}</a>)}
         {/* Until this browser has been through the tour its button has a gold edge. Afterwards it is one quiet mark. */}
         <button type="button" className="control control--plain topbar__tour" data-new={taken ? undefined : ""} onClick={tour.start} onPointerEnter={warmTour} onFocus={warmTour} aria-label={TOUR.open} title={TOUR.open} aria-keyshortcuts="?">

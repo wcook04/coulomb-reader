@@ -14,7 +14,7 @@ import { open, SITE } from "./browser.mjs";
 
 const sizes = process.argv.slice(2).length ? process.argv.slice(2) : ["2560x1440", "2000x1040", "1440x900", "1440x790", "390x844"];
 const { OUT, AT = "#/3.5-1", DARK, EVERY = 800, ONLY } = process.env;
-const STEPS = 8;   // as many as src/tour/steps.ts has
+const STEPS = 9;   // as many as src/tour/steps.ts has
 const browser = await open(), faults = [];
 
 /** On a busy computer the page can still be moving to its place: until it stood still for half a second there is nothing to compare. */

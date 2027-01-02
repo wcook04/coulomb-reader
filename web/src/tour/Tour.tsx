@@ -361,7 +361,7 @@ export function Tour() {
       later(() => setTravel(false), 780);
       // The page may still move a moment later (the sheet of a phone takes another height with another
       // tab). If that has carried the thing out of view, bring it back once.
-      if (to) later(() => el && el.isConnected && !inRoom(el, sheetHeight()) && bringIntoView(el, sheetHeight()), 900);
+      if (to) later(() => !ended.current && el && el.isConnected && !inRoom(el, sheetHeight()) && bringIntoView(el, sheetHeight()), 900);
     };
     // Each frame while settling: the thing's box, until it has held still for four frames (or a second).
     const settle = (startedAt: number) => {

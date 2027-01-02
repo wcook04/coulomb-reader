@@ -70,4 +70,4 @@ export type FullPart = Record<string, Omit<Passage, "id">>;
 
 export type Tab = "note" | "full" | "graph" | "changes" | "lean";
 /** The text, the passage that is held, the tab and its selected phrase, answer or step. */
-export interface Place { v?: Version; at?: string; t?: Tab; point?: string; answer?: string; /** The passage of the detailed version at which that tab opens. */ from?: string }
+export interface Place { v?: Version; at?: string; t?: Tab; point?: string; answer?: string; /** The passage of the detailed version at which that tab opens. */ from?: string; /** The passage that the reader is at, while none is held. */ near?: string }

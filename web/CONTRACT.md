@@ -13,12 +13,18 @@ Opening a follow-up question holds the passage and updates the address. Copy `#/
 The pane follows the reading line in **Auto select** and stays with a held passage in **Manual**. On narrow screens it opens as a sheet. Tabs appear in this order when they have content.
 
 - **Explanation** gives one to four points, each for a marked phrase. Select the bold opening to locate the phrase. Select the phrase in the text or the point’s **Lean** button to read the comparison. A phrase whose point has no Lean opens this tab. Existing references keep their own destinations.
-- **Detailed version** shows the passages in which the steps of this one are written out. Words with a dotted line in the text name such a step. Press them to open the tab at the passage that carries it out, for example `#/3.5-2?t=full&f=3.5-17`. The same words stand above that passage, and a press on them shows their place in the text. The links of the detailed version lead back to the funnel edition.
+- **Detailed version** shows the passages in which the steps of this one are written out. Words with a dashed line in the text name such a step. Press them to open the tab at the passage that carries it out, for example `#/3.5-2?t=full&f=3.5-17`. The same words stand above that passage, and a press on them shows their place in the text. The links of the detailed version lead back to the funnel edition.
 - **Graph** shows what this passage uses, what uses it and why. **Whole proof** follows the principal statements of the argument.
-- **Changes** appears in the funnel edition for a recorded change or explanation.
+- **Changes** appears in the funnel edition for a recorded change or explanation. It has the kinds of change, the reason and the authors’ passage. Its sentences light together with those of the text that say the same.
 - **Lean** keeps a separate comparison for each point that has one, even if two points use the same declaration. One line says whether the code is a proof, a statement without a proof or a definition. A long comment in the code is folded to its first line. The source link opens the local file at the declaration.
 
-**The tour** starts from the `?` at the top right or with the key `?`. Its seven steps run by themselves on the real page: a drawn pointer drags a strand, presses dotted words and a marked phrase, opens the graph and the changes, switches the text and reads a figure. A click or an arrow key goes on, and Escape ends it. The page then returns to the line, the tab and the text where the reader was.
+**Show changes**, or the key `c`, marks every sentence that was added, reworded or corrected. `content/aligned.json` pairs the sentences of the two texts, and [changed.ts](src/read/changed.ts) reads it. The pairs were made by reading, since most sentences were rewritten. `node --experimental-strip-types tools/aligned.mjs list PART` numbers the sentences of a part. A change in the text that adds or removes a sentence needs its entry there, and a unit test fails without it. `c=1` in an address shows the changes.
+
+**The glossary** is `content/glossary.json`. `python3 tools/glossary.py` checks it. [terms.ts](src/read/terms.ts) marks the first use of a term in each passage and note, and [Tip.tsx](src/read/Tip.tsx) draws the card. The key `g` opens the whole glossary.
+
+**The address** names the passage that is held, or after `s=` the one that the reader is at. The switch between the texts, or the key `e`, adds one entry to the history, so that Back returns to the text that was left.
+
+**The tour** starts from the `?` at the top right or with the key `?`. Its nine steps run by themselves on the real page: a drawn pointer drags a strand, presses dashed words and a marked phrase, opens a definition, opens the graph and the changes, switches the text and reads a figure. A click or an arrow key goes on, and Escape ends it. The page then returns to the line, the tab and the text where the reader was.
 
 ## Who owns what
 

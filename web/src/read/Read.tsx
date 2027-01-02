@@ -1,9 +1,9 @@
 // The open text with one passage lit, and the pane that is about it. In a wide window the sections and topics stand on the left.
 import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type RefObject } from "react";
 import { flushSync } from "react-dom";
-import { CREDIT, PANE, READ } from "../copy";
+import { CREDIT, PANE, READ, SWITCH } from "../copy";
 import { GraphTab, LeanTab } from "../parts";
-import { goTo, hold, left, ONE_COLUMN, read, release, show, showFull, showLean, tabOf, turnTo, usePlace } from "../place";
+import { goTo, hold, left, ONE_COLUMN, read, release, show, showFull, showLean, tabOf, turnTo, usePlace, useMarks } from "../place";
 import { reducedMotion } from "../theme";
 import type { Paper, Tab, Version } from "../types";
 import { ChangesTab } from "./ChangesTab";
@@ -21,7 +21,10 @@ import { Pane } from "./Pane";
 import { inside, proofEnds, refNumber, seats, short, type Papers, type Seat } from "./paper";
 import { goToSpot, keepSpot, spotNow } from "./spot";
 import type { TopicId } from "./topics";
-import { turned } from "./twin";
+import { exact, turned } from "./twin";
+import { marks } from "./changed";
+import { termed } from "./terms";
+import { say } from "./notice";
 import { barFoot, litNow, passageAt, readingLine, sectionsOf, useAway, useFollow } from "./useFollow";
 
 function useMedia(query: string, print = false): boolean {
@@ -35,20 +38,34 @@ function useMedia(query: string, print = false): boolean {
   return on;
 }
 
+/** Whether a passage is near the window, or has been since the changes were shown. */
+function useNear(el: RefObject<HTMLElement | null>, on: boolean): boolean {
+  const [near, set] = useState(false);
+  useEffect(() => {
+    if (!on) return set(false);
+    const see = new IntersectionObserver((all) => { if (all.some((x) => x.isIntersecting)) { set(true); see.disconnect(); } }, { rootMargin: "1200px 0px" });
+    see.observe(el.current!);
+    return () => see.disconnect();
+  }, [el, on]);
+  return near;
+}
+
 /** One passage, with its number in the margin. Its topic gives the number, the bar and the wash their colour. */
-const Block = memo(function Block({ seat: { passage: p, n, name }, topic, ours, ends }: { seat: Seat; topic?: TopicId; /** The passage of the funnel edition whose note stands beside it. */ ours?: string; ends?: { first: boolean; last: boolean } }) {
+const Block = memo(function Block({ seat: { passage: p, n, name }, topic, ours, ends, changes: asked }: { /** Its changed sentences are marked. */ changes?: boolean; seat: Seat; topic?: TopicId; /** The passage of the funnel edition whose note stands beside it. */ ours?: string; ends?: { first: boolean; last: boolean } }) {
+  const el = useRef<HTMLElement>(null), near = useNear(el, !!asked), changes = asked && near;
   const { html, panels } = useMemo(() => {
-    const reading = readingOf(p.id, ours);
-    const marks = (reading?.points ?? []).flatMap(({ words, tie, lean }) => words ? [{ id: tie, words, interactive: true, title: lean ? "Read in Lean" : "Read the explanation" }] : []);
+    const reading = readingOf(p.id, ours), text = changes ? marks(p.id, p.html) : p.html;
+    const points = (reading?.points ?? []).flatMap(({ words, tie, lean }) => words ? [{ id: tie, words, interactive: true, title: lean ? "Read in Lean" : "Read the explanation" }] : []);
     // Make the ties before detaching panel captions. Their words sit under the individual drawings.
-    const tied = annotated(p.html, marks, reading?.symbols, p.id);
+    const tied = annotated(text, points, reading?.symbols, p.id);
     const caption = p.kind === "figure" ? captions({ ...p, html: tied }) : undefined;
-    return { panels: caption?.each, html: headed(p, caption?.all ?? tied, ends) };
-  }, [p, ours, ends]);
+    const seen = new Set<string>();
+    return { html: termed(headed(p, caption?.all ?? tied, ends), p.kind === "ref" ? undefined : ours ?? p.id, seen), panels: caption?.each.map((x) => termed(x, ours, seen)) };
+  }, [p, ours, ends, changes]);
   const number = <button type="button" className="blk__n" aria-label={PANE.open(inside(name))} title={n ? undefined : PANE.open(inside(name))} data-hold={p.id}>{n}</button>, id = `p-${p.id}`;
-  if (p.kind === "figure") return <figure className="blk fig" id={id} data-topic={topic} tabIndex={-1}>{number}<Drawings passage={p} panels={panels} at={ours} name={name} margin /><Html as="figcaption" className="fig__caption" html={`<b>${p.n ? `${p.what ?? "Figure"} ${p.n}.` : ""}</b> ${html}`} /></figure>;
+  if (p.kind === "figure") return <figure ref={el} className="blk fig" id={id} data-topic={topic} tabIndex={-1}>{number}<Drawings passage={p} panels={panels} at={ours} name={name} margin /><Html as="figcaption" className="fig__caption" html={`<b>${p.n ? `${p.what ?? "Figure"} ${p.n}.` : ""}</b> ${html}`} /></figure>;
   // A work has its number in the text, as the citations write it.
-  return <div className={`blk blk--${p.kind}`} id={id} data-topic={topic} tabIndex={-1}>{number}<Html className={`psg psg--${p.kind}`} html={p.kind === "ref" ? `<p><span class="refno">[${refNumber(p)}]</span> ${html}</p>` : html} /></div>;
+  return <div ref={el as RefObject<HTMLDivElement>} className={`blk blk--${p.kind}`} id={id} data-topic={topic} tabIndex={-1}>{number}<Html className={`psg psg--${p.kind}`} html={p.kind === "ref" ? `<p><span class="refno">[${refNumber(p)}]</span> ${html}</p>` : html} /></div>;
 });
 
 /** A phrase can cross an emphasis, a citation or a panel caption. Restrict the search to its
@@ -145,6 +162,7 @@ export function Read({ papers, paper, turn: turnRef }: { papers: Papers; paper: 
     const from = one && !held ? (still ?? passageAt(root.current!) ?? first) : here, a = document.getElementById(`p-${from}`)!.getBoundingClientRect(), twin = turned(from, paper, next, CHANGED, original);
     const keepHeld = held && (held === from ? twin : turned(held, paper, next, CHANGED, original)), line = readingLine(), part = a.top >= barFoot() ? undefined : ((from === still && turnedPart.current) || (line - a.top) / a.height);
     settling.current?.disconnect(); turnedTo.current = twin; turnedPart.current = part;
+    const spot = spotNow(root.current!), name = all.get(from)!.name, alike = from.endsWith("abstract-1") || !!exact(from, paper, next, CHANGED, original);
     const settle = () => {
       const b = twin && document.getElementById(`p-${twin}`)?.getBoundingClientRect();
       if (b) window.scrollBy({ top: part === undefined ? b.top - a.top : b.top + b.height * part - line, behavior: "instant" });
@@ -153,8 +171,11 @@ export function Read({ papers, paper, turn: turnRef }: { papers: Papers; paper: 
     const reading = keepHeld ? readingOf(keepHeld) : undefined;
     const point = tieForPoint(reading, place.point) ? place.point : undefined;
     const answer = rowForAnswer(reading, place.answer) !== undefined ? place.answer : undefined;
-    flushSync(() => { setLater(true); turnTo(to, one ? undefined : keepHeld, { point, answer }); if (!one && !held && !alone) { keptAt.current = window.scrollY; setKept(twin); } });
+    flushSync(() => { setLater(true); turnTo(to, one ? undefined : keepHeld, twin, spot, { point, answer }); if (!one && !held && !alone) { keptAt.current = window.scrollY; setKept(twin); } });
     settle();
+    say(alike ? undefined : SWITCH.only(name, v));
+    const arrived = twin ? document.getElementById(`p-${twin}`) : null;
+    arrived?.setAttribute("data-arrived", ""); window.setTimeout(() => arrived?.removeAttribute("data-arrived"), 1500);
     // Sections and drawings take their sizes a moment later. A press, a key or a scroll by the reader ends this.
     const sizes = settling.current = new ResizeObserver(settle), ends = ["wheel", "touchstart", "pointerdown", "keydown", "resize", "place", "popstate"];
     const end = () => { sizes.disconnect(); clearTimeout(timer); for (const e of ends) window.removeEventListener(e, end, true); }, timer = window.setTimeout(end, 4000);
@@ -293,6 +314,8 @@ export function Read({ papers, paper, turn: turnRef }: { papers: Papers; paper: 
       if (to) { if (id && !one) hold(id); go(to, id ? inside(all.get(id)!.name) : s ? short(s) : ""); }
       return;
     }
+    // On a phone a press on a marked word opens its card (Tip.tsx), and the sheet would cover it.
+    if (one && !held && target.closest(".term, .sx")) return;
     const number = target.closest<HTMLElement>("[data-hold]");
     if (number) { hold(number.dataset.hold!); setAlone(false); return enter(number); }
     if (link || target.closest("button, dialog") || window.getSelection()?.isCollapsed === false) return;
@@ -339,12 +362,13 @@ export function Read({ papers, paper, turn: turnRef }: { papers: Papers; paper: 
     return () => window.removeEventListener("keydown", key);
   });
 
+  const marked = useMarks(), shownOne = tab === "changes" && !hidden ? at : undefined;
   const body = useMemo(() => paper.sections.map((s) => (
     <section key={s.id} className={`sec sec--${/^\d/.test(s.id) ? "n" : s.id}`} data-section={s.id} aria-labelledby={`h-${s.id}`}>
       {(() => { const H = `h${s.level}` as "h2"; return <H id={`h-${s.id}`} tabIndex={-1}>{s.number && <span className="sec__n">{s.number}</span>}<span dangerouslySetInnerHTML={{ __html: s.title }} /></H>; })()}
-      {s.passages.filter((p) => p.id !== "abstract-1").map((p) => <Block key={p.id} seat={all.get(p.id)!} topic={topics.get(p.id)} ours={ours.get(p.id)} ends={ends.get(p.id)} />)}
+      {s.passages.filter((p) => p.id !== "abstract-1").map((p) => <Block key={p.id} seat={all.get(p.id)!} topic={topics.get(p.id)} ours={ours.get(p.id)} ends={ends.get(p.id)} changes={p.kind !== "ref" && (marked || p.id === shownOne)} />)}
     </section>
-  )), [paper, all, topics, ours, ends]);
+  )), [paper, all, topics, ours, ends, marked, shownOne]);
   const note = at ? ours.get(at) : undefined, reading = at ? readingOf(at, note) : undefined, label = seat && labelOf(seat.passage, note), drawn = v === "original" && note && NOTES[note]?.guide ? funnel.get(note) : undefined;
   const items = seat && tab === "lean" ? leanOf(seat.passage, note, funnel) : [];
   const graph = useMemo(() => tab === "graph" ? graphFor(v, at) : undefined, [v, at, tab]);
@@ -372,7 +396,7 @@ export function Read({ papers, paper, turn: turnRef }: { papers: Papers; paper: 
   return (
     <div className="read" data-alone={(alone && !one) || undefined} onMouseOver={(e) => light(e.target)} onMouseLeave={() => light(null)} onFocus={(e) => light(e.target)} onBlur={(e) => light(e.relatedTarget)}>
       {wide && <Contents paper={paper} all={all} topics={topics} at={here} onOver={setOver} onSection={(s) => goTo(s.id, short(all.get(follow)!.section), spotNow(root.current!))} onTopic={(t, back) => { setAlone(false); step(back ? -1 : 1, topicsIn(topics).find((x) => x.id === t)!.at); }} />}
-      <article className="paper" ref={root} data-v={v} data-later={later || undefined} onClickCapture={pressed} onClick={click}>
+      <article className="paper" ref={root} data-v={v} data-later={later || undefined} data-changes={marked || undefined} onClickCapture={pressed} onClick={click}>
         <Fragment key={v}>
           <header className="top">
             <h1 id="top" dangerouslySetInnerHTML={{ __html: paper.title }} />
@@ -389,7 +413,7 @@ export function Read({ papers, paper, turn: turnRef }: { papers: Papers; paper: 
         {tab === "note" && (note && reading ? <NoteTab key={at} onLean={(item) => openLean(at!, item)} onLocate={choose} selected={picked} addressedAnswer={answer} matches={definitions?.id === at ? definitions?.matches : undefined} note={reading} at={note} here={at!} redrawn={drawn && { passage: drawn.passage, name: drawn.name }} /> : <Places seat={seat} link={links.get(at!)} all={all} />)}
         {tab === "full" && <FullTab key={at} ids={CHANGED[note ?? ""]?.full ?? []} from={held ? place.from : undefined} steps={steps} onStep={(from, nth) => { showFull(at!, from); reveal(wordsOf(at!, from)[nth]); }} />}
         {graph && <GraphTab label={label} graph={graph} onGo={leave} />}
-        {tab === "changes" && <ChangesTab key={at} seat={seat} change={CHANGED[at!]} theirs={theirs} ours={all} />}
+        {tab === "changes" && <ChangesTab key={at} change={CHANGED[at!]} theirs={theirs} />}
         {tab === "lean" && <LeanTab items={items} symbols={reading ? reading.symbols : undefined} here={at} selected={chosen} onSelect={choose} />}
       </Pane>}
       {alone && !one && <button type="button" className="pane-open" onClick={() => columns(() => setAlone(false))}>{PANE.notes}</button>}

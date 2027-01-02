@@ -4398,7 +4398,7 @@
    },
    {
     "lead": "Translations and characters.",
-    "words": "should be mirror to a torus action",
+    "words": "should be mirror to the tensor product",
     "text": "Moving a Lagrangian on the covering by a deck transformation $n\\in\\Z^r$ should be mirror to tensoring an equivariant sheaf with the character $n$ of $(\\C^*)^r$. Morphisms into the moved Lagrangian are those on $\\MCB(\\Gamma,\\vec d)$ along which $f_i$ and $f_0$ turn $n_i$ and $n_0$ times (<a class=\"ref\" href=\"#/1.3-2\">Section 1.3</a>). Invariant morphisms into the new sheaf are those into the old one of weight $n$, up to sign.",
     "originalWords": {
      "o1.4-6": "how a torus action in the B-model"

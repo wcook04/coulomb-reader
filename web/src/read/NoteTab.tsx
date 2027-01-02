@@ -11,6 +11,7 @@ import { partsOf, pointAt } from "./guide";
 import { Html } from "./Html";
 import { defined } from "./mark";
 import { bare, opening } from "./pieces";
+import { termed } from "./terms";
 import { short, type Seat } from "./paper";
 import { barFoot } from "./useFollow";
 
@@ -121,7 +122,9 @@ export function NoteTab({ note: n, at, here, redrawn, onLean, onLocate, selected
     else if (i === addressedAnswer) showAnswer(here);
   };
   const cites: Cites = (s) => { const i = sources.findIndex((x) => same(x, s)); return { n: i + 1, go: () => { hold(here); setLit(i); requestAnimationFrame(() => see(root.current?.querySelector(`[data-src="${i + 1}"]`))); } }; };
-  const answer = (r: Row) => <div className="ask__a"><p><Said html={defined(r.html, n.symbols, here)} source={r.source} cites={cites} /></p></div>;
+  /** A term is marked once in the whole note. */
+  const seen = new Set<string>();
+  const answer = (r: Row) => <div className="ask__a"><p><Said html={termed(defined(r.html, n.symbols, here), at, seen)} source={r.source} cites={cites} /></p></div>;
   return (
     <div className="view note" ref={root}>
       {n.scene && <div className="note__scene"><Model key={n.scene} scene={n.scene} /></div>}
@@ -136,7 +139,7 @@ export function NoteTab({ note: n, at, here, redrawn, onLean, onLocate, selected
               /* A span and not a button, which would be a box of its own: a long heading runs on like the words after it. */
               <span role="button" tabIndex={0} className="note__locate" title="Show these words in the passage" aria-pressed={selected === tie} onClick={() => onLocate(tie)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onLocate(tie); } }}>
                 <Html as="b" html={p.lead} />
-              </span> : <Html as="b" html={p.lead} />} <Said html={defined(p.text, n.symbols, here)} source={p.source} cites={cites} />
+              </span> : <Html as="b" html={p.lead} />} <Said html={termed(defined(p.text, n.symbols, here), at, seen)} source={p.source} cites={cites} />
             {p.lean && <> <button type="button" className="note__lean" aria-label={`Read ${p.lean.name} in Lean`} onClick={() => onLean(tie)}>Lean</button></>}
           </li>;
         })}
